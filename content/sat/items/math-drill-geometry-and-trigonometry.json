@@ -19384,6 +19384,2287 @@
     "D": "m-formula"
    },
    "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "The total surface area of a cube is 96 square centimeters. What is the volume of the cube, in cubic centimeters?",
+   "correct_answer": "64",
+   "explanation": "A cube has six equal faces, so one face has area 96/6 = 16. Its edge is 4, so the volume is 4^3 = 64.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "64",
+    "64.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cube_surface",
+   "hints": [
+    "How many faces does a cube have, and what do they have in common?",
+    "Divide the total surface area by the number of faces to get the area of one face, then find the edge length.",
+    "Cube the edge length to get the volume."
+   ],
+   "solution_steps": [
+    "A cube has six equal faces, so one face has area 96/6 = 16.",
+    "Its edge is 4, so the volume is 4^3 = 64."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has radius 6 inches and height 16 inches. A second right circular cylinder has radius 12 inches and height 8 inches. The volume of the second cylinder is how many times the volume of the first?",
+   "correct_answer": "D",
+   "explanation": "Volume is pi * r^2 * h. The radius is multiplied by 2, so r^2 is multiplied by 4. The height is divided by 2. The volume is multiplied by 4/2 = 2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3",
+    "B) 1",
+    "C) 4",
+    "D) 2"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cylinder_change",
+   "hints": [
+    "Which dimension is squared in the volume formula, and which is not?",
+    "Work out the factor each dimension changes by, square the factor for the radius, and multiply the factors.",
+    "Do not compute either volume in full; compare them through the factors."
+   ],
+   "solution_steps": [
+    "Volume is pi * r^2 * h.",
+    "The radius is multiplied by 2, so r^2 is multiplied by 4.",
+    "The height is divided by 2.",
+    "The volume is multiplied by 4/2 = 2."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "A right circular cone has a base radius of 12 centimeters and a height of 16 centimeters. The volume of the cone is k*pi cubic centimeters. What is the value of k?",
+   "correct_answer": "768",
+   "explanation": "The volume of a cone is (1/3) * pi * r^2 * h = (1/3) * pi * 144 * 16 = 768*pi, so k = 768.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "768",
+    "768.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cone",
+   "hints": [
+    "What is the volume formula for a cone, and which measurements does it need?",
+    "Substitute the base radius and the height into one-third times pi times radius squared times height.",
+    "Collect everything except pi: that product is the value of k."
+   ],
+   "solution_steps": [
+    "The volume of a cone is (1/3) * pi * r^2 * h = (1/3) * pi * 144 * 16 = 768*pi.",
+    "k = 768."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "The total surface area of a cube is 150 square centimeters. What is the volume of the cube, in cubic centimeters?",
+   "correct_answer": "125",
+   "explanation": "A cube has six equal faces, so one face has area 150/6 = 25. Its edge is 5, so the volume is 5^3 = 125.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "125",
+    "125.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cube_surface",
+   "hints": [
+    "How many faces does a cube have, and what do they have in common?",
+    "Divide the total surface area by the number of faces to get the area of one face, then find the edge length.",
+    "Cube the edge length to get the volume."
+   ],
+   "solution_steps": [
+    "A cube has six equal faces, so one face has area 150/6 = 25.",
+    "Its edge is 5, so the volume is 5^3 = 125."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has radius 3 inches and height 4 inches. A second right circular cylinder has radius 6 inches and height 4 inches. The volume of the second cylinder is how many times the volume of the first?",
+   "correct_answer": "A",
+   "explanation": "Volume is pi * r^2 * h. The radius is multiplied by 2, so r^2 is multiplied by 4. The height is divided by 1. The volume is multiplied by 4/1 = 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4",
+    "B) 3",
+    "C) -4",
+    "D) 6"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cylinder_change",
+   "hints": [
+    "Which dimension is squared in the volume formula, and which is not?",
+    "Work out the factor each dimension changes by, square the factor for the radius, and multiply the factors.",
+    "Do not compute either volume in full; compare them through the factors."
+   ],
+   "solution_steps": [
+    "Volume is pi * r^2 * h.",
+    "The radius is multiplied by 2, so r^2 is multiplied by 4.",
+    "The height is divided by 1.",
+    "The volume is multiplied by 4/1 = 4."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cone has a base radius of 9 centimeters and a height of 12 centimeters. The volume of the cone is k*pi cubic centimeters. What is the value of k?",
+   "correct_answer": "A",
+   "explanation": "The volume of a cone is (1/3) * pi * r^2 * h = (1/3) * pi * 81 * 12 = 324*pi, so k = 324.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 324",
+    "B) 648",
+    "C) 325",
+    "D) -324"
+   ],
+   "distractor_rationales": {
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cone",
+   "hints": [
+    "What is the volume formula for a cone, and which measurements does it need?",
+    "Substitute the base radius and the height into one-third times pi times radius squared times height.",
+    "Collect everything except pi: that product is the value of k."
+   ],
+   "solution_steps": [
+    "The volume of a cone is (1/3) * pi * r^2 * h = (1/3) * pi * 81 * 12 = 324*pi.",
+    "k = 324."
+   ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-slip",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "The total surface area of a cube is 726 square centimeters. What is the volume of the cube, in cubic centimeters?",
+   "correct_answer": "1331",
+   "explanation": "A cube has six equal faces, so one face has area 726/6 = 121. Its edge is 11, so the volume is 11^3 = 1331.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1331"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cube_surface",
+   "hints": [
+    "How many faces does a cube have, and what do they have in common?",
+    "Divide the total surface area by the number of faces to get the area of one face, then find the edge length.",
+    "Cube the edge length to get the volume."
+   ],
+   "solution_steps": [
+    "A cube has six equal faces, so one face has area 726/6 = 121.",
+    "Its edge is 11, so the volume is 11^3 = 1331."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "A right circular cylinder has radius 6 inches and height 6 inches. A second right circular cylinder has radius 12 inches and height 3 inches. The volume of the second cylinder is how many times the volume of the first?",
+   "correct_answer": "2",
+   "explanation": "Volume is pi * r^2 * h. The radius is multiplied by 2, so r^2 is multiplied by 4. The height is divided by 2. The volume is multiplied by 4/2 = 2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "2",
+    "2.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cylinder_change",
+   "hints": [
+    "Which dimension is squared in the volume formula, and which is not?",
+    "Work out the factor each dimension changes by, square the factor for the radius, and multiply the factors.",
+    "Do not compute either volume in full; compare them through the factors."
+   ],
+   "solution_steps": [
+    "Volume is pi * r^2 * h.",
+    "The radius is multiplied by 2, so r^2 is multiplied by 4.",
+    "The height is divided by 2.",
+    "The volume is multiplied by 4/2 = 2."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "The total surface area of a cube is 384 square centimeters. What is the volume of the cube, in cubic centimeters?",
+   "correct_answer": "A",
+   "explanation": "A cube has six equal faces, so one face has area 384/6 = 64. Its edge is 8, so the volume is 8^3 = 512.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 512",
+    "B) 513",
+    "C) 510",
+    "D) 256"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Half the correct value: divided one time too many."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cube_surface",
+   "hints": [
+    "How many faces does a cube have, and what do they have in common?",
+    "Divide the total surface area by the number of faces to get the area of one face, then find the edge length.",
+    "Cube the edge length to get the volume."
+   ],
+   "solution_steps": [
+    "A cube has six equal faces, so one face has area 384/6 = 64.",
+    "Its edge is 8, so the volume is 8^3 = 512."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has radius 5 inches and height 3 inches. A second right circular cylinder has radius 15 inches and height 3 inches. The volume of the second cylinder is how many times the volume of the first?",
+   "correct_answer": "A",
+   "explanation": "Volume is pi * r^2 * h. The radius is multiplied by 3, so r^2 is multiplied by 9. The height is divided by 1. The volume is multiplied by 9/1 = 9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 9",
+    "B) 10",
+    "C) 18",
+    "D) -9"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cylinder_change",
+   "hints": [
+    "Which dimension is squared in the volume formula, and which is not?",
+    "Work out the factor each dimension changes by, square the factor for the radius, and multiply the factors.",
+    "Do not compute either volume in full; compare them through the factors."
+   ],
+   "solution_steps": [
+    "Volume is pi * r^2 * h.",
+    "The radius is multiplied by 3, so r^2 is multiplied by 9.",
+    "The height is divided by 1.",
+    "The volume is multiplied by 9/1 = 9."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "A right circular cone has a base radius of 8 centimeters and a height of 6 centimeters. The volume of the cone is k*pi cubic centimeters. What is the value of k?",
+   "correct_answer": "128",
+   "explanation": "The volume of a cone is (1/3) * pi * r^2 * h = (1/3) * pi * 64 * 6 = 128*pi, so k = 128.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "128",
+    "128.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cone",
+   "hints": [
+    "What is the volume formula for a cone, and which measurements does it need?",
+    "Substitute the base radius and the height into one-third times pi times radius squared times height.",
+    "Collect everything except pi: that product is the value of k."
+   ],
+   "solution_steps": [
+    "The volume of a cone is (1/3) * pi * r^2 * h = (1/3) * pi * 64 * 6 = 128*pi.",
+    "k = 128."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "The total surface area of a cube is 294 square centimeters. What is the volume of the cube, in cubic centimeters?",
+   "correct_answer": "343",
+   "explanation": "A cube has six equal faces, so one face has area 294/6 = 49. Its edge is 7, so the volume is 7^3 = 343.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "343",
+    "343.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cube_surface",
+   "hints": [
+    "How many faces does a cube have, and what do they have in common?",
+    "Divide the total surface area by the number of faces to get the area of one face, then find the edge length.",
+    "Cube the edge length to get the volume."
+   ],
+   "solution_steps": [
+    "A cube has six equal faces, so one face has area 294/6 = 49.",
+    "Its edge is 7, so the volume is 7^3 = 343."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has radius 3 inches and height 8 inches. A second right circular cylinder has radius 12 inches and height 4 inches. The volume of the second cylinder is how many times the volume of the first?",
+   "correct_answer": "A",
+   "explanation": "Volume is pi * r^2 * h. The radius is multiplied by 4, so r^2 is multiplied by 16. The height is divided by 2. The volume is multiplied by 16/2 = 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 8",
+    "B) 6",
+    "C) 4",
+    "D) 16"
+   ],
+   "distractor_rationales": {
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cylinder_change",
+   "hints": [
+    "Which dimension is squared in the volume formula, and which is not?",
+    "Work out the factor each dimension changes by, square the factor for the radius, and multiply the factors.",
+    "Do not compute either volume in full; compare them through the factors."
+   ],
+   "solution_steps": [
+    "Volume is pi * r^2 * h.",
+    "The radius is multiplied by 4, so r^2 is multiplied by 16.",
+    "The height is divided by 2.",
+    "The volume is multiplied by 16/2 = 8."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "A right circular cone has a base radius of 12 centimeters and a height of 5 centimeters. The volume of the cone is k*pi cubic centimeters. What is the value of k?",
+   "correct_answer": "240",
+   "explanation": "The volume of a cone is (1/3) * pi * r^2 * h = (1/3) * pi * 144 * 5 = 240*pi, so k = 240.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "240",
+    "240.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cone",
+   "hints": [
+    "What is the volume formula for a cone, and which measurements does it need?",
+    "Substitute the base radius and the height into one-third times pi times radius squared times height.",
+    "Collect everything except pi: that product is the value of k."
+   ],
+   "solution_steps": [
+    "The volume of a cone is (1/3) * pi * r^2 * h = (1/3) * pi * 144 * 5 = 240*pi.",
+    "k = 240."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has radius 6 inches and height 10 inches. A second right circular cylinder has radius 24 inches and height 5 inches. The volume of the second cylinder is how many times the volume of the first?",
+   "correct_answer": "A",
+   "explanation": "Volume is pi * r^2 * h. The radius is multiplied by 4, so r^2 is multiplied by 16. The height is divided by 2. The volume is multiplied by 16/2 = 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 8",
+    "B) 6",
+    "C) -8",
+    "D) 64"
+   ],
+   "distractor_rationales": {
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cylinder_change",
+   "hints": [
+    "Which dimension is squared in the volume formula, and which is not?",
+    "Work out the factor each dimension changes by, square the factor for the radius, and multiply the factors.",
+    "Do not compute either volume in full; compare them through the factors."
+   ],
+   "solution_steps": [
+    "Volume is pi * r^2 * h.",
+    "The radius is multiplied by 4, so r^2 is multiplied by 16.",
+    "The height is divided by 2.",
+    "The volume is multiplied by 16/2 = 8."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-sign",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has radius 3 inches and height 6 inches. A second right circular cylinder has radius 12 inches and height 3 inches. The volume of the second cylinder is how many times the volume of the first?",
+   "correct_answer": "C",
+   "explanation": "Volume is pi * r^2 * h. The radius is multiplied by 4, so r^2 is multiplied by 16. The height is divided by 2. The volume is multiplied by 16/2 = 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 64",
+    "B) 6",
+    "C) 8",
+    "D) 7"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cylinder_change",
+   "hints": [
+    "Which dimension is squared in the volume formula, and which is not?",
+    "Work out the factor each dimension changes by, square the factor for the radius, and multiply the factors.",
+    "Do not compute either volume in full; compare them through the factors."
+   ],
+   "solution_steps": [
+    "Volume is pi * r^2 * h.",
+    "The radius is multiplied by 4, so r^2 is multiplied by 16.",
+    "The height is divided by 2.",
+    "The volume is multiplied by 16/2 = 8."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "A right circular cylinder has radius 6 inches and height 6 inches. A second right circular cylinder has radius 18 inches and height 2 inches. The volume of the second cylinder is how many times the volume of the first?",
+   "correct_answer": "3",
+   "explanation": "Volume is pi * r^2 * h. The radius is multiplied by 3, so r^2 is multiplied by 9. The height is divided by 3. The volume is multiplied by 9/3 = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cylinder_change",
+   "hints": [
+    "Which dimension is squared in the volume formula, and which is not?",
+    "Work out the factor each dimension changes by, square the factor for the radius, and multiply the factors.",
+    "Do not compute either volume in full; compare them through the factors."
+   ],
+   "solution_steps": [
+    "Volume is pi * r^2 * h.",
+    "The radius is multiplied by 3, so r^2 is multiplied by 9.",
+    "The height is divided by 3.",
+    "The volume is multiplied by 9/3 = 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cone has a base radius of 6 centimeters and a height of 8 centimeters. The volume of the cone is k*pi cubic centimeters. What is the value of k?",
+   "correct_answer": "D",
+   "explanation": "The volume of a cone is (1/3) * pi * r^2 * h = (1/3) * pi * 36 * 8 = 96*pi, so k = 96.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 95",
+    "B) 192",
+    "C) -96",
+    "D) 96"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cone",
+   "hints": [
+    "What is the volume formula for a cone, and which measurements does it need?",
+    "Substitute the base radius and the height into one-third times pi times radius squared times height.",
+    "Collect everything except pi: that product is the value of k."
+   ],
+   "solution_steps": [
+    "The volume of a cone is (1/3) * pi * r^2 * h = (1/3) * pi * 36 * 8 = 96*pi.",
+    "k = 96."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "C": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "A right circular cylinder has radius 7 inches and height 20 inches. A second right circular cylinder has radius 14 inches and height 5 inches. The volume of the second cylinder is how many times the volume of the first?",
+   "correct_answer": "1",
+   "explanation": "Volume is pi * r^2 * h. The radius is multiplied by 2, so r^2 is multiplied by 4. The height is divided by 4. The volume is multiplied by 4/4 = 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1",
+    "1.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cylinder_change",
+   "hints": [
+    "Which dimension is squared in the volume formula, and which is not?",
+    "Work out the factor each dimension changes by, square the factor for the radius, and multiply the factors.",
+    "Do not compute either volume in full; compare them through the factors."
+   ],
+   "solution_steps": [
+    "Volume is pi * r^2 * h.",
+    "The radius is multiplied by 2, so r^2 is multiplied by 4.",
+    "The height is divided by 4.",
+    "The volume is multiplied by 4/4 = 1."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "The total surface area of a cube is 1014 square centimeters. What is the volume of the cube, in cubic centimeters?",
+   "correct_answer": "2197",
+   "explanation": "A cube has six equal faces, so one face has area 1014/6 = 169. Its edge is 13, so the volume is 13^3 = 2197.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "2197"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cube_surface",
+   "hints": [
+    "How many faces does a cube have, and what do they have in common?",
+    "Divide the total surface area by the number of faces to get the area of one face, then find the edge length.",
+    "Cube the edge length to get the volume."
+   ],
+   "solution_steps": [
+    "A cube has six equal faces, so one face has area 1014/6 = 169.",
+    "Its edge is 13, so the volume is 13^3 = 2197."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0021",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has radius 2 inches and height 2 inches. A second right circular cylinder has radius 6 inches and height 2 inches. The volume of the second cylinder is how many times the volume of the first?",
+   "correct_answer": "D",
+   "explanation": "Volume is pi * r^2 * h. The radius is multiplied by 3, so r^2 is multiplied by 9. The height is divided by 1. The volume is multiplied by 9/1 = 9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 10",
+    "B) -9",
+    "C) 7",
+    "D) 9"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Right size, wrong sign.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cylinder_change",
+   "hints": [
+    "Which dimension is squared in the volume formula, and which is not?",
+    "Work out the factor each dimension changes by, square the factor for the radius, and multiply the factors.",
+    "Do not compute either volume in full; compare them through the factors."
+   ],
+   "solution_steps": [
+    "Volume is pi * r^2 * h.",
+    "The radius is multiplied by 3, so r^2 is multiplied by 9.",
+    "The height is divided by 1.",
+    "The volume is multiplied by 9/1 = 9."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-sign",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0022",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cone has a base radius of 5 centimeters and a height of 12 centimeters. The volume of the cone is k*pi cubic centimeters. What is the value of k?",
+   "correct_answer": "C",
+   "explanation": "The volume of a cone is (1/3) * pi * r^2 * h = (1/3) * pi * 25 * 12 = 100*pi, so k = 100.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 200",
+    "B) -100",
+    "C) 100",
+    "D) 101"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Right size, wrong sign.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cone",
+   "hints": [
+    "What is the volume formula for a cone, and which measurements does it need?",
+    "Substitute the base radius and the height into one-third times pi times radius squared times height.",
+    "Collect everything except pi: that product is the value of k."
+   ],
+   "solution_steps": [
+    "The volume of a cone is (1/3) * pi * r^2 * h = (1/3) * pi * 25 * 12 = 100*pi.",
+    "k = 100."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0023",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "The total surface area of a cube is 486 square centimeters. What is the volume of the cube, in cubic centimeters?",
+   "correct_answer": "729",
+   "explanation": "A cube has six equal faces, so one face has area 486/6 = 81. Its edge is 9, so the volume is 9^3 = 729.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "729",
+    "729.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cube_surface",
+   "hints": [
+    "How many faces does a cube have, and what do they have in common?",
+    "Divide the total surface area by the number of faces to get the area of one face, then find the edge length.",
+    "Cube the edge length to get the volume."
+   ],
+   "solution_steps": [
+    "A cube has six equal faces, so one face has area 486/6 = 81.",
+    "Its edge is 9, so the volume is 9^3 = 729."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO01M7-0024",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has radius 8 inches and height 10 inches. A second right circular cylinder has radius 40 inches and height 2 inches. The volume of the second cylinder is how many times the volume of the first?",
+   "correct_answer": "B",
+   "explanation": "Volume is pi * r^2 * h. The radius is multiplied by 5, so r^2 is multiplied by 25. The height is divided by 5. The volume is multiplied by 25/5 = 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 6",
+    "B) 5",
+    "C) 3",
+    "D) 10"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:t7_cylinder_change",
+   "hints": [
+    "Which dimension is squared in the volume formula, and which is not?",
+    "Work out the factor each dimension changes by, square the factor for the radius, and multiply the factors.",
+    "Do not compute either volume in full; compare them through the factors."
+   ],
+   "solution_steps": [
+    "Volume is pi * r^2 * h.",
+    "The radius is multiplied by 5, so r^2 is multiplied by 25.",
+    "The height is divided by 5.",
+    "The volume is multiplied by 25/5 = 5."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Two parallel lines are cut by a transversal. Two alternate interior angles measure (4x + 5) degrees and (3x + 29) degrees. What is the measure, in degrees, of one of these angles?",
+   "correct_answer": "D",
+   "explanation": "Alternate interior angles are equal: 4x + 5 = 3x + 29, so x = 24 and x = 24. The angle is 4(24) + 5 = 101 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 100",
+    "B) 102",
+    "C) -101",
+    "D) 101"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_parallel",
+   "hints": [
+    "What does a transversal tell you about the two angles named in the question?",
+    "Decide whether the angles are equal or add to a straight angle, then write that equation and solve for x.",
+    "After finding x, substitute it back into the expression for the angle the question asks about."
+   ],
+   "solution_steps": [
+    "Alternate interior angles are equal: 4x + 5 = 3x + 29, so x = 24 and x = 24.",
+    "The angle is 4(24) + 5 = 101 degrees."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Two sides of a triangle have lengths 14 and 14. The third side has an integer length. How many different integer lengths are possible for the third side?",
+   "correct_answer": "A",
+   "explanation": "By the triangle inequality the third side is greater than 0 and less than 28. The integers from 1 to 27 give 27 possible lengths.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 27",
+    "B) 54",
+    "C) 28",
+    "D) 26"
+   ],
+   "distractor_rationales": {
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_third_side",
+   "hints": [
+    "What must be true of any two sides compared with the third side of a triangle?",
+    "The third side is greater than the difference of the other two and less than their sum.",
+    "Count the whole numbers strictly between those two limits."
+   ],
+   "solution_steps": [
+    "By the triangle inequality the third side is greater than 0 and less than 28.",
+    "The integers from 1 to 27 give 27 possible lengths."
+   ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "In triangle ABC, AB = AC, and the measure of angle A is 7 times the measure of angle B. What is the measure, in degrees, of angle B?",
+   "correct_answer": "C",
+   "explanation": "AB = AC, so angles B and C are equal. Let angle B be b. Then 7b + b + b = 180, so b = 20 and angle A = 140. Angle B is 20 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -20",
+    "B) 10",
+    "C) 20",
+    "D) 21"
+   ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Half the correct value: divided one time too many.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_isosceles",
+   "hints": [
+    "Which two angles of an isosceles triangle are equal?",
+    "Write all three angles using one letter, then set their sum equal to the angle sum of a triangle.",
+    "Solve for the letter, then compute the angle the question names."
+   ],
+   "solution_steps": [
+    "AB = AC, so angles B and C are equal.",
+    "Let angle B be b.",
+    "Then 7b + b + b = 180, so b = 20 and angle A = 140.",
+    "Angle B is 20 degrees."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Two parallel lines are cut by a transversal. Two same-side interior angles measure (5x + 6) degrees and (3x + 70) degrees. What is the measure, in degrees, of the first of these angles?",
+   "correct_answer": "D",
+   "explanation": "Same-side interior angles between parallel lines add to 180: 5x + 6 + 3x + 70 = 180, so 8x = 104 and x = 13. The first angle is 5(13) + 6 = 71 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 142",
+    "B) -71",
+    "C) 5041",
+    "D) 71"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Right size, wrong sign.",
+    "C": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_parallel",
+   "hints": [
+    "What does a transversal tell you about the two angles named in the question?",
+    "Decide whether the angles are equal or add to a straight angle, then write that equation and solve for x.",
+    "After finding x, substitute it back into the expression for the angle the question asks about."
+   ],
+   "solution_steps": [
+    "Same-side interior angles between parallel lines add to 180: 5x + 6 + 3x + 70 = 180, so 8x = 104 and x = 13.",
+    "The first angle is 5(13) + 6 = 71 degrees."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-sign",
+    "C": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Two sides of a triangle have lengths 15 and 8. The third side has an integer length. How many different integer lengths are possible for the third side?",
+   "correct_answer": "A",
+   "explanation": "By the triangle inequality the third side is greater than 7 and less than 23. The integers from 8 to 22 give 15 possible lengths.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 15",
+    "B) 16",
+    "C) 30",
+    "D) 13"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_third_side",
+   "hints": [
+    "What must be true of any two sides compared with the third side of a triangle?",
+    "The third side is greater than the difference of the other two and less than their sum.",
+    "Count the whole numbers strictly between those two limits."
+   ],
+   "solution_steps": [
+    "By the triangle inequality the third side is greater than 7 and less than 23.",
+    "The integers from 8 to 22 give 15 possible lengths."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "In triangle ABC, AB = AC, and the measure of angle A is 13 times the measure of angle B. What is the measure, in degrees, of angle B?",
+   "correct_answer": "D",
+   "explanation": "AB = AC, so angles B and C are equal. Let angle B be b. Then 13b + b + b = 180, so b = 12 and angle A = 156. Angle B is 12 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 6",
+    "B) -12",
+    "C) 14",
+    "D) 12"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Right size, wrong sign.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_isosceles",
+   "hints": [
+    "Which two angles of an isosceles triangle are equal?",
+    "Write all three angles using one letter, then set their sum equal to the angle sum of a triangle.",
+    "Solve for the letter, then compute the angle the question names."
+   ],
+   "solution_steps": [
+    "AB = AC, so angles B and C are equal.",
+    "Let angle B be b.",
+    "Then 13b + b + b = 180, so b = 12 and angle A = 156.",
+    "Angle B is 12 degrees."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-sign",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "Two parallel lines are cut by a transversal. Two alternate interior angles measure (5x + 7) degrees and (4x + 30) degrees. What is the measure, in degrees, of one of these angles?",
+   "correct_answer": "122",
+   "explanation": "Alternate interior angles are equal: 5x + 7 = 4x + 30, so x = 23 and x = 23. The angle is 5(23) + 7 = 122 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "122",
+    "122.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_parallel",
+   "hints": [
+    "What does a transversal tell you about the two angles named in the question?",
+    "Decide whether the angles are equal or add to a straight angle, then write that equation and solve for x.",
+    "After finding x, substitute it back into the expression for the angle the question asks about."
+   ],
+   "solution_steps": [
+    "Alternate interior angles are equal: 5x + 7 = 4x + 30, so x = 23 and x = 23.",
+    "The angle is 5(23) + 7 = 122 degrees."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "Two sides of a triangle have lengths 9 and 13. The third side has an integer length. How many different integer lengths are possible for the third side?",
+   "correct_answer": "17",
+   "explanation": "By the triangle inequality the third side is greater than 4 and less than 22. The integers from 5 to 21 give 17 possible lengths.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "17",
+    "17.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_third_side",
+   "hints": [
+    "What must be true of any two sides compared with the third side of a triangle?",
+    "The third side is greater than the difference of the other two and less than their sum.",
+    "Count the whole numbers strictly between those two limits."
+   ],
+   "solution_steps": [
+    "By the triangle inequality the third side is greater than 4 and less than 22.",
+    "The integers from 5 to 21 give 17 possible lengths."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "In triangle ABC, AB = AC, and the measure of angle A is 10 times the measure of angle B. What is the measure, in degrees, of angle B?",
+   "correct_answer": "D",
+   "explanation": "AB = AC, so angles B and C are equal. Let angle B be b. Then 10b + b + b = 180, so b = 15 and angle A = 150. Angle B is 15 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 225",
+    "B) 30",
+    "C) 13",
+    "D) 15"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_isosceles",
+   "hints": [
+    "Which two angles of an isosceles triangle are equal?",
+    "Write all three angles using one letter, then set their sum equal to the angle sum of a triangle.",
+    "Solve for the letter, then compute the angle the question names."
+   ],
+   "solution_steps": [
+    "AB = AC, so angles B and C are equal.",
+    "Let angle B be b.",
+    "Then 10b + b + b = 180, so b = 15 and angle A = 150.",
+    "Angle B is 15 degrees."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-factor",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "Two parallel lines are cut by a transversal. Two alternate interior angles measure (6x + 21) degrees and (5x + 32) degrees. What is the measure, in degrees, of one of these angles?",
+   "correct_answer": "87",
+   "explanation": "Alternate interior angles are equal: 6x + 21 = 5x + 32, so x = 11 and x = 11. The angle is 6(11) + 21 = 87 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "87",
+    "87.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_parallel",
+   "hints": [
+    "What does a transversal tell you about the two angles named in the question?",
+    "Decide whether the angles are equal or add to a straight angle, then write that equation and solve for x.",
+    "After finding x, substitute it back into the expression for the angle the question asks about."
+   ],
+   "solution_steps": [
+    "Alternate interior angles are equal: 6x + 21 = 5x + 32, so x = 11 and x = 11.",
+    "The angle is 6(11) + 21 = 87 degrees."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Two sides of a triangle have lengths 3 and 5. The third side has an integer length. How many different integer lengths are possible for the third side?",
+   "correct_answer": "C",
+   "explanation": "By the triangle inequality the third side is greater than 2 and less than 8. The integers from 3 to 7 give 5 possible lengths.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3",
+    "B) 4",
+    "C) 5",
+    "D) 10"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_third_side",
+   "hints": [
+    "What must be true of any two sides compared with the third side of a triangle?",
+    "The third side is greater than the difference of the other two and less than their sum.",
+    "Count the whole numbers strictly between those two limits."
+   ],
+   "solution_steps": [
+    "By the triangle inequality the third side is greater than 2 and less than 8.",
+    "The integers from 3 to 7 give 5 possible lengths."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "In triangle ABC, AB = AC, and the measure of angle A is 13 times the measure of angle B. What is the measure, in degrees, of angle A?",
+   "correct_answer": "156",
+   "explanation": "AB = AC, so angles B and C are equal. Let angle B be b. Then 13b + b + b = 180, so b = 12 and angle A = 156. Angle A is 156 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "156",
+    "156.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_isosceles",
+   "hints": [
+    "Which two angles of an isosceles triangle are equal?",
+    "Write all three angles using one letter, then set their sum equal to the angle sum of a triangle.",
+    "Solve for the letter, then compute the angle the question names."
+   ],
+   "solution_steps": [
+    "AB = AC, so angles B and C are equal.",
+    "Let angle B be b.",
+    "Then 13b + b + b = 180, so b = 12 and angle A = 156.",
+    "Angle A is 156 degrees."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Two parallel lines are cut by a transversal. Two same-side interior angles measure (4x + 10) degrees and (4x + 106) degrees. What is the measure, in degrees, of the first of these angles?",
+   "correct_answer": "B",
+   "explanation": "Same-side interior angles between parallel lines add to 180: 4x + 10 + 4x + 106 = 180, so 8x = 64 and x = 8. The first angle is 4(8) + 10 = 42 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 21",
+    "B) 42",
+    "C) 84",
+    "D) 1764"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_parallel",
+   "hints": [
+    "What does a transversal tell you about the two angles named in the question?",
+    "Decide whether the angles are equal or add to a straight angle, then write that equation and solve for x.",
+    "After finding x, substitute it back into the expression for the angle the question asks about."
+   ],
+   "solution_steps": [
+    "Same-side interior angles between parallel lines add to 180: 4x + 10 + 4x + 106 = 180, so 8x = 64 and x = 8.",
+    "The first angle is 4(8) + 10 = 42 degrees."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-factor",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "Two sides of a triangle have lengths 14 and 3. The third side has an integer length. How many different integer lengths are possible for the third side?",
+   "correct_answer": "5",
+   "explanation": "By the triangle inequality the third side is greater than 11 and less than 17. The integers from 12 to 16 give 5 possible lengths.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "5",
+    "5.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_third_side",
+   "hints": [
+    "What must be true of any two sides compared with the third side of a triangle?",
+    "The third side is greater than the difference of the other two and less than their sum.",
+    "Count the whole numbers strictly between those two limits."
+   ],
+   "solution_steps": [
+    "By the triangle inequality the third side is greater than 11 and less than 17.",
+    "The integers from 12 to 16 give 5 possible lengths."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "In triangle ABC, AB = AC, and the measure of angle A is 4 times the measure of angle B. What is the measure, in degrees, of angle B?",
+   "correct_answer": "A",
+   "explanation": "AB = AC, so angles B and C are equal. Let angle B be b. Then 4b + b + b = 180, so b = 30 and angle A = 120. Angle B is 30 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 30",
+    "B) 60",
+    "C) 900",
+    "D) 29"
+   ],
+   "distractor_rationales": {
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_isosceles",
+   "hints": [
+    "Which two angles of an isosceles triangle are equal?",
+    "Write all three angles using one letter, then set their sum equal to the angle sum of a triangle.",
+    "Solve for the letter, then compute the angle the question names."
+   ],
+   "solution_steps": [
+    "AB = AC, so angles B and C are equal.",
+    "Let angle B be b.",
+    "Then 4b + b + b = 180, so b = 30 and angle A = 120.",
+    "Angle B is 30 degrees."
+   ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-extra",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Two parallel lines are cut by a transversal. Two same-side interior angles measure (4x + 16) degrees and (4x + 36) degrees. What is the measure, in degrees, of the first of these angles?",
+   "correct_answer": "C",
+   "explanation": "Same-side interior angles between parallel lines add to 180: 4x + 16 + 4x + 36 = 180, so 8x = 128 and x = 16. The first angle is 4(16) + 16 = 80 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 82",
+    "B) 79",
+    "C) 80",
+    "D) 40"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Half the correct value: divided one time too many."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_parallel",
+   "hints": [
+    "What does a transversal tell you about the two angles named in the question?",
+    "Decide whether the angles are equal or add to a straight angle, then write that equation and solve for x.",
+    "After finding x, substitute it back into the expression for the angle the question asks about."
+   ],
+   "solution_steps": [
+    "Same-side interior angles between parallel lines add to 180: 4x + 16 + 4x + 36 = 180, so 8x = 128 and x = 16.",
+    "The first angle is 4(16) + 16 = 80 degrees."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "Two sides of a triangle have lengths 13 and 4. The third side has an integer length. How many different integer lengths are possible for the third side?",
+   "correct_answer": "7",
+   "explanation": "By the triangle inequality the third side is greater than 9 and less than 17. The integers from 10 to 16 give 7 possible lengths.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "7",
+    "7.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_third_side",
+   "hints": [
+    "What must be true of any two sides compared with the third side of a triangle?",
+    "The third side is greater than the difference of the other two and less than their sum.",
+    "Count the whole numbers strictly between those two limits."
+   ],
+   "solution_steps": [
+    "By the triangle inequality the third side is greater than 9 and less than 17.",
+    "The integers from 10 to 16 give 7 possible lengths."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Two parallel lines are cut by a transversal. Two same-side interior angles measure (4x + 18) degrees and (3x + 106) degrees. What is the measure, in degrees, of the first of these angles?",
+   "correct_answer": "B",
+   "explanation": "Same-side interior angles between parallel lines add to 180: 4x + 18 + 3x + 106 = 180, so 7x = 56 and x = 8. The first angle is 4(8) + 18 = 50 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 52",
+    "B) 50",
+    "C) 25",
+    "D) 49"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_parallel",
+   "hints": [
+    "What does a transversal tell you about the two angles named in the question?",
+    "Decide whether the angles are equal or add to a straight angle, then write that equation and solve for x.",
+    "After finding x, substitute it back into the expression for the angle the question asks about."
+   ],
+   "solution_steps": [
+    "Same-side interior angles between parallel lines add to 180: 4x + 18 + 3x + 106 = 180, so 7x = 56 and x = 8.",
+    "The first angle is 4(8) + 18 = 50 degrees."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Two sides of a triangle have lengths 6 and 6. The third side has an integer length. How many different integer lengths are possible for the third side?",
+   "correct_answer": "A",
+   "explanation": "By the triangle inequality the third side is greater than 0 and less than 12. The integers from 1 to 11 give 11 possible lengths.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 11",
+    "B) 22",
+    "C) 13",
+    "D) -11"
+   ],
+   "distractor_rationales": {
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_third_side",
+   "hints": [
+    "What must be true of any two sides compared with the third side of a triangle?",
+    "The third side is greater than the difference of the other two and less than their sum.",
+    "Count the whole numbers strictly between those two limits."
+   ],
+   "solution_steps": [
+    "By the triangle inequality the third side is greater than 0 and less than 12.",
+    "The integers from 1 to 11 give 11 possible lengths."
+   ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-slip",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "In triangle ABC, AB = AC, and the measure of angle A is 7 times the measure of angle B. What is the measure, in degrees, of angle A?",
+   "correct_answer": "D",
+   "explanation": "AB = AC, so angles B and C are equal. Let angle B be b. Then 7b + b + b = 180, so b = 20 and angle A = 140. Angle A is 140 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 280",
+    "B) 142",
+    "C) 70",
+    "D) 140"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Half the correct value: divided one time too many."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_isosceles",
+   "hints": [
+    "Which two angles of an isosceles triangle are equal?",
+    "Write all three angles using one letter, then set their sum equal to the angle sum of a triangle.",
+    "Solve for the letter, then compute the angle the question names."
+   ],
+   "solution_steps": [
+    "AB = AC, so angles B and C are equal.",
+    "Let angle B be b.",
+    "Then 7b + b + b = 180, so b = 20 and angle A = 140.",
+    "Angle A is 140 degrees."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "C": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0021",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "Two parallel lines are cut by a transversal. Two alternate interior angles measure (3x + 30) degrees and (5x + 18) degrees. What is the measure, in degrees, of one of these angles?",
+   "correct_answer": "48",
+   "explanation": "Alternate interior angles are equal: 3x + 30 = 5x + 18, so -2x = -12 and x = 6. The angle is 3(6) + 30 = 48 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "48",
+    "48.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_parallel",
+   "hints": [
+    "What does a transversal tell you about the two angles named in the question?",
+    "Decide whether the angles are equal or add to a straight angle, then write that equation and solve for x.",
+    "After finding x, substitute it back into the expression for the angle the question asks about."
+   ],
+   "solution_steps": [
+    "Alternate interior angles are equal: 3x + 30 = 5x + 18, so -2x = -12 and x = 6.",
+    "The angle is 3(6) + 30 = 48 degrees."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0022",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Two sides of a triangle have lengths 12 and 15. The third side has an integer length. How many different integer lengths are possible for the third side?",
+   "correct_answer": "C",
+   "explanation": "By the triangle inequality the third side is greater than 3 and less than 27. The integers from 4 to 26 give 23 possible lengths.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 529",
+    "B) 22",
+    "C) 23",
+    "D) 46"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_third_side",
+   "hints": [
+    "What must be true of any two sides compared with the third side of a triangle?",
+    "The third side is greater than the difference of the other two and less than their sum.",
+    "Count the whole numbers strictly between those two limits."
+   ],
+   "solution_steps": [
+    "By the triangle inequality the third side is greater than 3 and less than 27.",
+    "The integers from 4 to 26 give 23 possible lengths."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0023",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Two parallel lines are cut by a transversal. Two same-side interior angles measure (2x + 19) degrees and (4x + 119) degrees. What is the measure, in degrees, of the first of these angles?",
+   "correct_answer": "B",
+   "explanation": "Same-side interior angles between parallel lines add to 180: 2x + 19 + 4x + 119 = 180, so 6x = 42 and x = 7. The first angle is 2(7) + 19 = 33 degrees.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 34",
+    "B) 33",
+    "C) 66",
+    "D) 1089"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_parallel",
+   "hints": [
+    "What does a transversal tell you about the two angles named in the question?",
+    "Decide whether the angles are equal or add to a straight angle, then write that equation and solve for x.",
+    "After finding x, substitute it back into the expression for the angle the question asks about."
+   ],
+   "solution_steps": [
+    "Same-side interior angles between parallel lines add to 180: 2x + 19 + 4x + 119 = 180, so 6x = 42 and x = 7.",
+    "The first angle is 2(7) + 19 = 33 degrees."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-factor",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO02M7-0024",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Two sides of a triangle have lengths 12 and 9. The third side has an integer length. How many different integer lengths are possible for the third side?",
+   "correct_answer": "A",
+   "explanation": "By the triangle inequality the third side is greater than 3 and less than 21. The integers from 4 to 20 give 17 possible lengths.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 17",
+    "B) -17",
+    "C) 16",
+    "D) 15"
+   ],
+   "distractor_rationales": {
+    "B": "Right size, wrong sign.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:t8_third_side",
+   "hints": [
+    "What must be true of any two sides compared with the third side of a triangle?",
+    "The third side is greater than the difference of the other two and less than their sum.",
+    "Count the whole numbers strictly between those two limits."
+   ],
+   "solution_steps": [
+    "By the triangle inequality the third side is greater than 3 and less than 21.",
+    "The integers from 4 to 20 give 17 possible lengths."
+   ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
   }
  ]
 }

@@ -33497,6 +33497,754 @@
     "C": "m-asked"
    },
    "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "At a school store, 5 pens and 1 notebook cost $34. 2 pens and 1 notebook cost $16. What is the cost of one pen, in dollars?",
+   "correct_answer": "6",
+   "explanation": "Subtract the second equation from the first: 3 pens cost $18. So one pen costs $18/3 = $6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "6",
+    "6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_pens",
+   "hints": [
+    "What happens to the notebook when you subtract one purchase from the other?",
+    "Subtracting the equations eliminates the notebook, leaving the extra pens and the extra cost.",
+    "Divide the extra cost by the number of extra pens."
+   ],
+   "solution_steps": [
+    "Subtract the second equation from the first: 3 pens cost $18.",
+    "So one pen costs $18/3 = $6."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The sum of two numbers is 50, and their difference is 14. What is the greater number?",
+   "correct_answer": "C",
+   "explanation": "Let the numbers be x and y. Then x + y = 50 and x - y = 14. Adding the equations gives 2x = 64, so x = 32.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 34",
+    "B) 16",
+    "C) 32",
+    "D) 1024"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Half the correct value: divided one time too many.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_sum_diff",
+   "hints": [
+    "If you add the two equations, what happens to one of the unknowns?",
+    "Adding the equations eliminates the lesser number, leaving an equation in one unknown.",
+    "Divide the result by two to find the greater number."
+   ],
+   "solution_steps": [
+    "Let the numbers be x and y.",
+    "Then x + y = 50 and x - y = 14.",
+    "Adding the equations gives 2x = 64, so x = 32."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "At a school store, 2 pens and 1 notebook cost $17. 4 pens and 1 notebook cost $25. What is the cost of one pen, in dollars?",
+   "correct_answer": "D",
+   "explanation": "Subtract the second equation from the first: -2 pen cost $-8. So one pen costs $-8/-2 = $4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -4",
+    "B) 5",
+    "C) 3",
+    "D) 4"
+   ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_pens",
+   "hints": [
+    "What happens to the notebook when you subtract one purchase from the other?",
+    "Subtracting the equations eliminates the notebook, leaving the extra pens and the extra cost.",
+    "Divide the extra cost by the number of extra pens."
+   ],
+   "solution_steps": [
+    "Subtract the second equation from the first: -2 pen cost $-8.",
+    "So one pen costs $-8/-2 = $4."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The sum of two numbers is 18, and their difference is 4. What is the greater number?",
+   "correct_answer": "11",
+   "explanation": "Let the numbers be x and y. Then x + y = 18 and x - y = 4. Adding the equations gives 2x = 22, so x = 11.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "11",
+    "11.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_sum_diff",
+   "hints": [
+    "If you add the two equations, what happens to one of the unknowns?",
+    "Adding the equations eliminates the lesser number, leaving an equation in one unknown.",
+    "Divide the result by two to find the greater number."
+   ],
+   "solution_steps": [
+    "Let the numbers be x and y.",
+    "Then x + y = 18 and x - y = 4.",
+    "Adding the equations gives 2x = 22, so x = 11."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "At a school store, 5 pens and 1 notebook cost $11. 3 pens and 1 notebook cost $9. What is the cost of one pen, in dollars?",
+   "correct_answer": "B",
+   "explanation": "Subtract the second equation from the first: 2 pens cost $2. So one pen costs $2/2 = $1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 2",
+    "B) 1",
+    "C) -1",
+    "D) 3"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "C": "Right size, wrong sign.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_pens",
+   "hints": [
+    "What happens to the notebook when you subtract one purchase from the other?",
+    "Subtracting the equations eliminates the notebook, leaving the extra pens and the extra cost.",
+    "Divide the extra cost by the number of extra pens."
+   ],
+   "solution_steps": [
+    "Subtract the second equation from the first: 2 pens cost $2.",
+    "So one pen costs $2/2 = $1."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The sum of two numbers is 17, and their difference is 13. What is the greater number?",
+   "correct_answer": "15",
+   "explanation": "Let the numbers be x and y. Then x + y = 17 and x - y = 13. Adding the equations gives 2x = 30, so x = 15.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "15",
+    "15.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_sum_diff",
+   "hints": [
+    "If you add the two equations, what happens to one of the unknowns?",
+    "Adding the equations eliminates the lesser number, leaving an equation in one unknown.",
+    "Divide the result by two to find the greater number."
+   ],
+   "solution_steps": [
+    "Let the numbers be x and y.",
+    "Then x + y = 17 and x - y = 13.",
+    "Adding the equations gives 2x = 30, so x = 15."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "At a school store, 4 pens and 1 notebook cost $28. 2 pens and 1 notebook cost $16. What is the cost of one pen, in dollars?",
+   "correct_answer": "6",
+   "explanation": "Subtract the second equation from the first: 2 pens cost $12. So one pen costs $12/2 = $6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "6",
+    "6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_pens",
+   "hints": [
+    "What happens to the notebook when you subtract one purchase from the other?",
+    "Subtracting the equations eliminates the notebook, leaving the extra pens and the extra cost.",
+    "Divide the extra cost by the number of extra pens."
+   ],
+   "solution_steps": [
+    "Subtract the second equation from the first: 2 pens cost $12.",
+    "So one pen costs $12/2 = $6."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The sum of two numbers is 19, and their difference is 5. What is the greater number?",
+   "correct_answer": "C",
+   "explanation": "Let the numbers be x and y. Then x + y = 19 and x - y = 5. Adding the equations gives 2x = 24, so x = 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 144",
+    "B) 10",
+    "C) 12",
+    "D) 13"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_sum_diff",
+   "hints": [
+    "If you add the two equations, what happens to one of the unknowns?",
+    "Adding the equations eliminates the lesser number, leaving an equation in one unknown.",
+    "Divide the result by two to find the greater number."
+   ],
+   "solution_steps": [
+    "Let the numbers be x and y.",
+    "Then x + y = 19 and x - y = 5.",
+    "Adding the equations gives 2x = 24, so x = 12."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "At a school store, 2 pens and 1 notebook cost $14. 1 pen and 1 notebook cost $10. What is the cost of one pen, in dollars?",
+   "correct_answer": "B",
+   "explanation": "Subtract the second equation from the first: 1 pen cost $4. So one pen costs $4/1 = $4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 8",
+    "B) 4",
+    "C) 2",
+    "D) 6"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_pens",
+   "hints": [
+    "What happens to the notebook when you subtract one purchase from the other?",
+    "Subtracting the equations eliminates the notebook, leaving the extra pens and the extra cost.",
+    "Divide the extra cost by the number of extra pens."
+   ],
+   "solution_steps": [
+    "Subtract the second equation from the first: 1 pen cost $4.",
+    "So one pen costs $4/1 = $4."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "At a school store, 3 pens and 1 notebook cost $17. 1 pen and 1 notebook cost $9. What is the cost of one pen, in dollars?",
+   "correct_answer": "B",
+   "explanation": "Subtract the second equation from the first: 2 pens cost $8. So one pen costs $8/2 = $4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3",
+    "B) 4",
+    "C) 5",
+    "D) 2"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Half the correct value: divided one time too many."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_pens",
+   "hints": [
+    "What happens to the notebook when you subtract one purchase from the other?",
+    "Subtracting the equations eliminates the notebook, leaving the extra pens and the extra cost.",
+    "Divide the extra cost by the number of extra pens."
+   ],
+   "solution_steps": [
+    "Subtract the second equation from the first: 2 pens cost $8.",
+    "So one pen costs $8/2 = $4."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The sum of two numbers is 50, and their difference is 30. What is the greater number?",
+   "correct_answer": "40",
+   "explanation": "Let the numbers be x and y. Then x + y = 50 and x - y = 30. Adding the equations gives 2x = 80, so x = 40.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "40",
+    "40.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_sum_diff",
+   "hints": [
+    "If you add the two equations, what happens to one of the unknowns?",
+    "Adding the equations eliminates the lesser number, leaving an equation in one unknown.",
+    "Divide the result by two to find the greater number."
+   ],
+   "solution_steps": [
+    "Let the numbers be x and y.",
+    "Then x + y = 50 and x - y = 30.",
+    "Adding the equations gives 2x = 80, so x = 40."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "At a school store, 4 pens and 1 notebook cost $28. 1 pen and 1 notebook cost $13. What is the cost of one pen, in dollars?",
+   "correct_answer": "A",
+   "explanation": "Subtract the second equation from the first: 3 pens cost $15. So one pen costs $15/3 = $5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 5",
+    "B) 6",
+    "C) 25",
+    "D) 4"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_pens",
+   "hints": [
+    "What happens to the notebook when you subtract one purchase from the other?",
+    "Subtracting the equations eliminates the notebook, leaving the extra pens and the extra cost.",
+    "Divide the extra cost by the number of extra pens."
+   ],
+   "solution_steps": [
+    "Subtract the second equation from the first: 3 pens cost $15.",
+    "So one pen costs $15/3 = $5."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-extra",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The sum of two numbers is 16, and their difference is 4. What is the greater number?",
+   "correct_answer": "10",
+   "explanation": "Let the numbers be x and y. Then x + y = 16 and x - y = 4. Adding the equations gives 2x = 20, so x = 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "10",
+    "10.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_sum_diff",
+   "hints": [
+    "If you add the two equations, what happens to one of the unknowns?",
+    "Adding the equations eliminates the lesser number, leaving an equation in one unknown.",
+    "Divide the result by two to find the greater number."
+   ],
+   "solution_steps": [
+    "Let the numbers be x and y.",
+    "Then x + y = 16 and x - y = 4.",
+    "Adding the equations gives 2x = 20, so x = 10."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "At a school store, 4 pens and 1 notebook cost $13. 1 pen and 1 notebook cost $7. What is the cost of one pen, in dollars?",
+   "correct_answer": "B",
+   "explanation": "Subtract the second equation from the first: 3 pens cost $6. So one pen costs $6/3 = $2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 0",
+    "B) 2",
+    "C) 4",
+    "D) 1"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_pens",
+   "hints": [
+    "What happens to the notebook when you subtract one purchase from the other?",
+    "Subtracting the equations eliminates the notebook, leaving the extra pens and the extra cost.",
+    "Divide the extra cost by the number of extra pens."
+   ],
+   "solution_steps": [
+    "Subtract the second equation from the first: 3 pens cost $6.",
+    "So one pen costs $6/3 = $2."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "At a school store, 5 pens and 1 notebook cost $7. 1 pen and 1 notebook cost $3. What is the cost of one pen, in dollars?",
+   "correct_answer": "1",
+   "explanation": "Subtract the second equation from the first: 4 pens cost $4. So one pen costs $4/4 = $1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1",
+    "1.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_pens",
+   "hints": [
+    "What happens to the notebook when you subtract one purchase from the other?",
+    "Subtracting the equations eliminates the notebook, leaving the extra pens and the extra cost.",
+    "Divide the extra cost by the number of extra pens."
+   ],
+   "solution_steps": [
+    "Subtract the second equation from the first: 4 pens cost $4.",
+    "So one pen costs $4/4 = $1."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04E7-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The sum of two numbers is 21, and their difference is 1. What is the greater number?",
+   "correct_answer": "A",
+   "explanation": "Let the numbers be x and y. Then x + y = 21 and x - y = 1. Adding the equations gives 2x = 22, so x = 11.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 11",
+    "B) 12",
+    "C) -11",
+    "D) 121"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4e_sum_diff",
+   "hints": [
+    "If you add the two equations, what happens to one of the unknowns?",
+    "Adding the equations eliminates the lesser number, leaving an equation in one unknown.",
+    "Divide the result by two to find the greater number."
+   ],
+   "solution_steps": [
+    "Let the numbers be x and y.",
+    "Then x + y = 21 and x - y = 1.",
+    "Adding the equations gives 2x = 22, so x = 11."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-sign",
+    "D": "m-extra"
+   }
   }
  ]
 }
