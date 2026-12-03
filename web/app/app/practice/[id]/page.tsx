@@ -11,6 +11,7 @@ import { SafetyCard } from "@/components/traps";
 import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { learningPath, sectionPace, skillName } from "@/lib/catalogue";
 import { sectionName } from "@/lib/sections";
+import { levelNote, levelTag } from "@/lib/practice-level";
 import { useCurrentStudent } from "@/lib/current-student";
 
 type Summary = {
@@ -195,6 +196,9 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
           <PaceClock key={item.position} since={shownAt} target={testPace(set, q.section)} />
         )}
         <QuestionNav items={set.items} index={index} frontier={frontier} onGo={go} />
+        {levelNote(set.selection, set.items.length) && (
+          <p className="text-xs text-muted-foreground">{levelNote(set.selection, set.items.length)}</p>
+        )}
       </div>
       {q.unreviewed && (
         <p className="rounded-sm bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
@@ -284,6 +288,11 @@ function PaceClock({ since, target }: { since: number; target: number }) {
 
 /** What this set is, from the selection the server stored when it was made. */
 function setTitle(set: PracticeSet): string {
+  const tag = levelTag(set.selection);
+  return tag ? `${baseTitle(set)} · ${tag}` : baseTitle(set);
+}
+
+function baseTitle(set: PracticeSet): string {
   const sel = set.selection ?? {};
   if (typeof sel.unit_id === "string") {
     const unit = learningPath.subjects.flatMap((s) => s.units).find((u) => u.id === sel.unit_id);

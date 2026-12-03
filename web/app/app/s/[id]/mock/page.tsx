@@ -1,7 +1,7 @@
 "use client";
 
 import { use, useState } from "react";
-import { Calculator, Clock, Coffee, DoorOpen, Laptop, ListChecks } from "lucide-react";
+import { Award, Calculator, Clock, Coffee, DoorOpen, Laptop, ListChecks } from "lucide-react";
 import { ApiError, newKey, post, type ExamState } from "@/lib/api";
 import { catalogue, outlineOf } from "@/lib/catalogue";
 import { sectionName } from "@/lib/sections";
@@ -9,10 +9,20 @@ import { useCourse } from "@/components/course";
 import { PageTitle } from "@/components/app-nav";
 import { LiveExam } from "@/components/live-exam";
 import { GmatStart } from "@/components/exam/gmat-start";
+import { MockTrendCard } from "@/components/mock-trend";
 import { Button, Card, ErrorNote } from "@/components/ui";
 import { useLearnData } from "@/components/learn-tracker";
 import { ContinueCard, UnitCard, VideoShelf } from "@/components/path-cards";
 import { watchHref } from "@/lib/learning-path";
+
+// Who publishes the official practice tests for each course. Students trust the official tests
+// most (docs/product/COMPETITOR_REVIEW_2026-12-03.md), so we point to them and never claim to
+// replace them (invariant 9). Names only: no links to keep up to date, no affiliation implied.
+const OFFICIAL: Record<string, string> = {
+  sat: "the College Board (in its Bluebook app)",
+  gre: "ETS (its POWERPREP tests)",
+  gmat: "GMAC (on mba.com)",
+};
 
 // The Mock hub: the full mock first (mock or practice mode), then the exam guide that gets a
 // student familiar with the digital SAT (how the test is built, the on-screen tools, pacing,
@@ -94,6 +104,7 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
         </Button>
         <p className="text-sm text-muted-foreground">Examutor simulation; not an official {course.short} score.</p>
       </Card>}
+      <MockTrendCard studentId={id} exam={course.exam} short={course.short} />
       <Card className="flex flex-col gap-3">
         <h2 className="font-display text-2xl leading-[0.95]">Before you start</h2>
         <ul className="flex flex-col gap-3 text-sm">
@@ -107,7 +118,11 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
                 : "Math has a calculator and a formula list on screen. Reading and Writing has a highlighter and line reader."}
           </Tip>
           <Tip icon={<DoorOpen />}>Need to stop? Leave for now and resume from here, or end the test. An ended test is not scored.</Tip>
-          <Tip icon={<ListChecks />}>Afterwards you get counts by section, module and skill, with every question explained.</Tip>
+          <Tip icon={<ListChecks />}>Afterwards you get counts by section, module and skill, where your time went, and every question explained.</Tip>
+          <Tip icon={<Award />}>
+            Our questions are written for Examutor. Take the official practice tests from {OFFICIAL[course.exam] ?? "the exam body"} as
+            well, and save one for the last week before your test.
+          </Tip>
         </ul>
       </Card>
       {lessons && otherExam !== "sat" && (

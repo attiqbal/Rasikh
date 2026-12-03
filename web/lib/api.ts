@@ -219,10 +219,43 @@ export type Report = {
     counted: boolean;
     your_answer: string | null;
     correct: boolean;
+    /** Time on the question up to the last change to it; null when none was recorded. */
+    seconds: number | null;
+    pace: "rushed" | "steady" | "slow" | null;
     question: Question;
     feedback: Feedback;
   }[];
+  /** Where the time went, by section (backend mock_pace.py). A study aid; never changes marks. */
+  pacing: {
+    pace_version: string;
+    timed: number;
+    sections: Record<
+      string,
+      {
+        target_seconds: number | null;
+        questions: number;
+        timed: number;
+        median_seconds: number | null;
+        rushed_misses: number;
+        slow_misses: number;
+        slow_correct: number;
+      }
+    >;
+  };
 };
+/** One finished mock in the trend (GET /students/{id}/exams/history, oldest first). */
+export type MockTrendRow = {
+  id: string;
+  exam: string;
+  mode: "mock" | "practice";
+  finished_at: string;
+  estimate: null | { score: number; low: number; high: number };
+  sections: Record<string, { correct: number; scored: number }>;
+  correct: number;
+  scored: number;
+  percent: number | null;
+};
+export type MockTrend = { trend_version: string; mocks: MockTrendRow[] };
 
 export type SkillLevel = "not_started" | "building" | "solid" | "mastered";
 export type SkillRow = {

@@ -15,6 +15,7 @@ a drop-down (hamburger) on phones, plus a "Start free" bar in the thumb zone.
 | Digital SAT course | `/courses/sat` | Test format, every skill with its lesson title, minutes and video count, getting-started videos |
 | GRE and GMAT courses | `/courses/gre`, `/courses/gmat` | One page per live course other than the SAT (`web/app/courses/[exam]`), built from that course's outline in the catalogue: format, sections, every skill with its lesson. "Start free" carries the course to sign-up (`/sign-up?course=gre`) |
 | How it works | `/how-it-works` | Test, learn, practise, re-test loop; the four in-app tabs; our promises; devices; the general FAQ (`#faq`) |
+| Why Examutor | `/why-examutor` | Common complaints about test prep (renewals, guarantee fine print, video hours, unclear explanations) and what we do; ends with what we do not have yet. No rival is named (2026-12-03) |
 | Packages | `/packages` (`/plans` redirects) | Free starter, Sprint, Prep, Mastery cards with prices from the API (Admin edits them), voucher code box, add-ons, free vs plan table, FAQ |
 | About | `/about` | How we work, where we are, disclaimers |
 | Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account. Sign-up asks "I want to study" or "I'm a parent" (`?as=learner` / `?as=parent` skip the question); under-18s get a link to send a parent. A learner picks their course (`?course=` preselects it). `?package=` (from a package card) is remembered on the device, so the first sign-in opens Packages and codes with that package chosen |

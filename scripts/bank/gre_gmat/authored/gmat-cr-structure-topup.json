@@ -1,0 +1,77 @@
+{
+ "exam": "gmat",
+ "tag": "AV3",
+ "note": "Original GMAT Verbal top-up (2026-12-03): hard critical-reasoning boldface (argument structure) items. Author keys: each needs an independent blind solve.",
+ "items": [
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 6,
+   "stem": "A regional bus operator plans to cut its least-used routes to save money. **The operator's analysts note that these routes carry fewer than ten passengers per trip, and conclude that ending them will have little effect on ridership.** However, many riders on the least-used routes transfer to busier routes; **if they lose their local service, they will stop using the busier routes as well.** Therefore, ending the least-used routes will probably reduce ridership overall.\n\nIn the argument above, the two boldfaced portions play which of the following roles?",
+   "key": "The first is a position that the argument as a whole opposes; the second is a consideration offered in support of the argument's conclusion.",
+   "wrong": [
+    "The first is the argument's main conclusion; the second is evidence offered against that conclusion.",
+    "The first is evidence that the argument accepts; the second is the argument's main conclusion.",
+    "The first is a consideration that the argument grants; the second is a prediction that weakens the argument's main conclusion.",
+    "The first is a premise supporting the argument's main conclusion; the second is a position the argument opposes."
+   ],
+   "explanation": "The analysts' conclusion is what the argument rejects (\"However...\"). The second boldface states why: lost local service would cut use of the busier routes, which supports the final sentence, the main conclusion."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 6,
+   "stem": "Historians have long attributed the abandonment of the hilltop settlement at Kerrow to a prolonged drought. **Pollen records from a nearby lake, however, show no sign of drought during the decades in which Kerrow was abandoned.** Some scholars respond that the lake's records may reflect local conditions rather than the hilltop's. **But the lake is only two kilometers from the settlement, and the plant species in the pollen are ones that are highly sensitive to rainfall.** Thus the drought explanation is doubtful.\n\nIn the argument above, the two boldfaced portions play which of the following roles?",
+   "key": "The first is evidence that counts against a view the argument rejects; the second is offered to defend that evidence against an objection.",
+   "wrong": [
+    "The first is the argument's main conclusion; the second is evidence offered in support of it.",
+    "The first is evidence for the view the argument rejects; the second is an objection to that view.",
+    "The first is an objection to the argument's conclusion; the second is the argument's reply, which concedes the objection.",
+    "The first is a claim that the argument supports; the second is a conclusion drawn from that claim."
+   ],
+   "explanation": "The pollen evidence undermines the drought view, and the objection is that the lake may not be representative. The second boldface answers that objection (close, rainfall-sensitive plants), so it defends the first."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 6,
+   "stem": "The city council argues that adding bike lanes will reduce downtown car traffic. **Traffic counts from the pilot district showed car volume fell 12 percent after lanes were added.** But the pilot coincided with a month-long closure of a major road nearby, **which alone could account for much of the drop.** Hence the pilot data do not show that bike lanes reduce traffic.\n\nIn the argument above, the two boldfaced portions play which of the following roles?",
+   "key": "The first is evidence supporting a claim that the argument ultimately doubts; the second is a consideration that weakens that evidence.",
+   "wrong": [
+    "The first is the argument's main conclusion; the second is a premise supporting it.",
+    "The first is evidence that the argument accepts as decisive; the second is a possible objection that the argument dismisses.",
+    "The first is a claim the argument opposes; the second is the evidence on which that claim rests.",
+    "The first is a premise supporting the argument's conclusion; the second is a restatement of that conclusion."
+   ],
+   "explanation": "The 12 percent fall is what the council relies on, but the closure offers another explanation for it, so the second boldface weakens the first. The final sentence is the main conclusion."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 5,
+   "stem": "The firm's controller recommends buying the new accounting software. Although **the software is expensive**, she argues, **it would cut month-end closing from eight days to three, freeing analysts for higher-value work.** She therefore concludes that the purchase is justified.\n\nIn the argument above, the two boldfaced portions play which of the following roles?",
+   "key": "The first is a consideration that counts against the controller's conclusion; the second is the reason offered to outweigh it.",
+   "wrong": [
+    "The first is the controller's conclusion; the second is a premise supporting that conclusion.",
+    "The first is evidence supporting the controller's conclusion; the second is a consideration against it.",
+    "The first is an objection the controller rejects as false; the second is a prediction that she doubts.",
+    "The first is a premise that the controller supports with the second, which is her main conclusion."
+   ],
+   "explanation": "\"Although\" signals a concession: the cost counts against buying. The second boldface gives the benefit that outweighs it, and the final sentence is the conclusion."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 7,
+   "stem": "Most commentators expect the proposed merger of the two shipping firms to raise freight prices, since fewer competitors usually mean less pressure on prices. **The merging firms' chief executive replies that the merger will lower costs enough to hold prices steady.** However, **the executive's own filings show that most of the projected savings come from cutting routes, not from lowering the cost of carrying each shipment.** Reduced routes would leave many shippers with fewer choices. So the merger is more likely to raise prices than to hold them.\n\nIn the argument above, the two boldfaced portions play which of the following roles?",
+   "key": "The first is a claim that the argument goes on to challenge; the second is evidence offered to undermine that claim.",
+   "wrong": [
+    "The first is a claim the argument supports; the second is evidence that the claim is only partly true.",
+    "The first is the argument's main conclusion; the second is a premise supporting it.",
+    "The first is the commentators' position; the second is evidence supporting that position.",
+    "The first is evidence for the argument's conclusion; the second is a counterexample to that evidence."
+   ],
+   "explanation": "The executive's reply is the view being challenged. The second boldface, taken from the executive's own filings, shows the savings are mostly from fewer routes, which weakens the reply. The main conclusion is the final sentence."
+  }
+ ]
+}

@@ -9,6 +9,7 @@ import { RichText } from "@/components/rich-text";
 import { Bar } from "@/components/progress";
 import { skillName } from "@/lib/catalogue";
 import { useCurrentStudent } from "@/lib/current-student";
+import { PACE_LABEL, paceAdvice, span } from "@/lib/mock-pace";
 
 const NAMES = SECTION_NAMES;
 
@@ -65,6 +66,37 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
           </ul>
         </Card>
       ))}
+      {rep.pacing.timed > 0 && (
+        <Card className="flex flex-col gap-4">
+          <div>
+            <h2 className="font-display text-2xl leading-[0.95]">Where your time went</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Your usual time on a question against the time the test allows for one. A study aid: time never changes a mark.
+            </p>
+          </div>
+          <ul className="flex flex-col gap-4">
+            {Object.entries(rep.pacing.sections).filter(([, p]) => p.timed > 0 && p.median_seconds !== null).map(([sec, p]) => {
+              const advice = paceAdvice(p);
+              return (
+                <li key={sec} className="flex flex-col gap-2 rounded-md bg-muted px-4 py-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <span className="font-semibold text-heading">{NAMES[sec] ?? sec}</span>
+                    <span className="text-sm tabular-nums">
+                      You: {span(p.median_seconds!)} a question{p.target_seconds ? ` · Test allows: ${span(p.target_seconds)}` : ""}
+                    </span>
+                  </div>
+                  <dl className="grid grid-cols-3 gap-2 text-center text-sm">
+                    <Stat n={p.rushed_misses} label="Rushed misses" />
+                    <Stat n={p.slow_misses} label="Slow misses" />
+                    <Stat n={p.slow_correct} label="Slow but right" />
+                  </dl>
+                  {advice && <p className="text-sm">{advice}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
+      )}
       {area && toWork.length > 0 && (
         <Card className="flex flex-col gap-3 border-2 border-primary">
           <h2 className="font-display text-2xl leading-[0.95]">What to work on next</h2>
@@ -114,6 +146,11 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
           <p className="font-semibold">
             {r.correct ? "Correct" : "Incorrect"}. Your answer: {r.your_answer ?? "no answer"}. Correct answer: {r.feedback.correct_answer}.
           </p>
+          {r.seconds !== null && (
+            <p className="text-sm text-muted-foreground">
+              Time: {span(r.seconds)}{r.pace ? ` · ${PACE_LABEL[r.pace]}` : ""}
+            </p>
+          )}
           {r.feedback.explanation && (
             <RichText text={r.feedback.explanation} math={r.question.section === "math"} className="text-sm" />
           )}
@@ -124,6 +161,15 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
         <a href={area ? `${area}/mock` : "/app/exam"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Mock exams</a>
         <a href={area ?? "/app"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Home</a>
       </div>
+    </div>
+  );
+}
+
+function Stat({ n, label }: { n: number; label: string }) {
+  return (
+    <div className="flex flex-col-reverse rounded-md bg-card px-2 py-2">
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className="font-display text-2xl tabular-nums text-heading">{n}</dd>
     </div>
   );
 }

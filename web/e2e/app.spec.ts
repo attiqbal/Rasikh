@@ -379,3 +379,79 @@ test("a returning visitor who is still signed in is not asked to sign in again",
   await expect(header.getByRole("link", { name: "My study area" })).toBeVisible();
   await expect(header.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
 });
+
+// Past mocks on the Mock tab and the pacing breakdown in a report. Both are served by the test
+// (the seeded bank is too small for a real mock form); the figures themselves are covered by
+// backend/tests/test_mock_pace.py.
+test("the mock tab lists finished mocks and a report shows where the time went", async ({ page }) => {
+  const student = await openStudent(page);
+  const q = (stem: string) => ({ question_id: stem, answer_type: "multiple_choice", section: "math", stem, options: ["2", "3", "4", "5"] });
+  const sections = { math: { correct: 1, scored: 2, modules: { "1": { correct: 1, scored: 2, route: null } } } };
+  await page.route("**/api/v1/students/*/exams/history?exam=sat", (r) => r.fulfill({ json: {
+    trend_version: "mock-pace-v1",
+    mocks: [
+      { id: "m1", exam: "sat", mode: "practice", finished_at: "2026-11-20T10:00:00+00:00", estimate: null, sections: { math: { correct: 20, scored: 44 } }, correct: 49, scored: 98, percent: 50 },
+      { id: "m2", exam: "sat", mode: "mock", finished_at: "2026-11-27T10:00:00+00:00", estimate: null, sections: { math: { correct: 30, scored: 44 } }, correct: 61, scored: 98, percent: 62 },
+    ],
+  } }));
+  await page.route("**/api/v1/exams/m2/report", (r) => r.fulfill({ json: {
+    id: "m2", mode: "mock", label: "Examutor simulation; not an official SAT score", estimate: null,
+    score_method_version: "raw-counts-v1", routing_policy_version: "routing-v1-fraction",
+    counts: { sections, domains: {}, skills: { "MATH-ALG-01": { correct: 1, scored: 2 } } },
+    pacing: { pace_version: "mock-pace-v1", timed: 2, sections: { math: {
+      target_seconds: 95, questions: 2, timed: 2, median_seconds: 105, rushed_misses: 1, slow_misses: 0, slow_correct: 1 } } },
+    review: [
+      { section: "math", module_no: 1, position: 1, counted: true, your_answer: "A", correct: false, seconds: 12, pace: "rushed",
+        question: q("If 3x + 2 = 11, what is the value of x?"), feedback: { correct_answer: "B", explanation: "Subtract 2, then divide by 3." } },
+      { section: "math", module_no: 1, position: 2, counted: true, your_answer: "C", correct: true, seconds: 198, pace: "slow",
+        question: q("If 2x = 8, what is the value of x?"), feedback: { correct_answer: "C", explanation: "Divide by 2." } },
+    ],
+  } }));
+
+  await page.goto(`${student}/mock`);
+  const trend = page.getByRole("heading", { name: "Your mocks so far" });
+  await expect(trend).toBeVisible();
+  await expect(page.getByText("61 of 98 right (62%)")).toBeVisible();
+  await expect(page.getByText("up 12 percentage points")).toBeVisible();
+  await expect(page.getByText("Your starting point")).toBeVisible();
+  await expect(page.getByText(/Take the official practice tests from the College Board/)).toBeVisible();
+  await accessible(page, "mock hub with trend");
+
+  await page.getByRole("link", { name: /Mock 2 ·/ }).click();
+  await page.waitForURL("**/app/exam/m2/report");
+  await expect(page.getByRole("heading", { name: "Where your time went" })).toBeVisible();
+  await expect(page.getByText("You: 1 min 45 s a question · Test allows: 1 min 35 s")).toBeVisible();
+  await expect(page.getByText(/^1 miss came from answers given in a hurry/)).toBeVisible();
+  await expect(page.getByText("Time: 12 s · Rushed")).toBeVisible();
+  await page.getByRole("button", { name: "Show all" }).click();
+  await expect(page.getByText("Time: 3 min 18 s · Slow")).toBeVisible();
+  await accessible(page, "mock report with pacing");
+});
+
+test("why examutor page answers common complaints and says what is missing", async ({ page }) => {
+  await page.goto("/why-examutor");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Fixing what students");
+  await expect(page.getByText("Nothing renews by itself", { exact: false })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What we do not have yet" })).toBeVisible();
+  await accessible(page, "why examutor");
+});
+
+// The set builder: skill, level and number of questions. The seeded bank has no harder
+// questions, so the set is topped up from the other levels and says so.
+test("build a practice set by skill and level", async ({ page }) => {
+  const student = await openStudent(page);
+  await page.goto(`${student}/practice`);
+  await expect(page.getByRole("heading", { name: "Quick set" })).toBeVisible();
+  await page.getByRole("combobox", { name: "Section", exact: true }).selectOption("math");
+  const skill = page.getByRole("combobox", { name: "Skill", exact: true });
+  await expect(skill.locator("option")).not.toHaveCount(1); // the skill list has loaded
+  await skill.selectOption({ index: 1 });
+  await page.getByRole("combobox", { name: "Level", exact: true }).selectOption("hard");
+  await page.getByRole("combobox", { name: "Questions", exact: true }).selectOption("5");
+  await accessible(page, "set builder");
+  await page.getByRole("button", { name: "Start timed practice" }).click();
+  await page.waitForURL("**/app/practice/**");
+  await expect(page.getByText("Question 1 of 5")).toBeVisible();
+  await expect(page.getByText(/· Harder$/)).toBeVisible();
+  await expect(page.getByText(/There are no harder questions left for this choice/)).toBeVisible();
+});

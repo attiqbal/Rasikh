@@ -4,6 +4,7 @@ import { use, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Bookmark, CalculatorIcon, Eye, EyeOff, LogOut, WifiOff } from "lucide-react";
 import { ApiError, get, post, type ExamQuestion, type ExamState } from "@/lib/api";
 import { enqueue, flush, readQueue } from "@/lib/outbox";
+import { leave, startDwell, total } from "@/lib/dwell";
 import { AskExaminer } from "@/components/exam/ask-examiner";
 import { Calculator } from "@/components/exam/calculator";
 import { AnswerEntry, QuestionBody } from "@/components/question-view";
@@ -246,7 +247,8 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
   const [calc, setCalc] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirm, setConfirm] = useState(false);
-  const shown = useRef(Date.now());
+  // Time on each question, added up over every visit (lib/dwell.ts); feeds the pacing report.
+  const dwell = useRef(startDwell(Date.now()));
   const left = new Date(mod.deadline_at).getTime() - serverNow;
   const q = questions[index];
   const alert5 = left <= 5 * 60 * 1000 && left > 0;
@@ -265,14 +267,14 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
         revision: merged.revision,
         flagged: merged.flagged,
         eliminated: merged.eliminated,
-        dwell_ms: Date.now() - shown.current,
+        dwell_ms: total(dwell.current, merged.position, Date.now()),
       },
     });
     void onQueued();
   }, [id, index, questions, mod.section, mod.module_no, onQueued]);
 
   const go = (i: number) => {
-    shown.current = Date.now();
+    if (questions[index]) leave(dwell.current, questions[index].position, Date.now());
     setIndex(i);
     setView("question");
   };
