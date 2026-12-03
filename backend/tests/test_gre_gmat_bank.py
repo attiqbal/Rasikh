@@ -134,12 +134,14 @@ def test_gre_bank_holds_several_forms_without_near_clones() -> None:
         assert sum(len(v) for v in per_band.values()) >= 42 * forms_wanted, section
 
 
-def test_issue_prompts_are_original_drafts() -> None:
+def test_issue_prompts_are_original_and_released() -> None:
     d = json.loads((CONTENT / "gre/writing/issue_prompts.json").read_text())
     ids = [p["prompt_id"] for p in d["prompts"]]
     assert len(ids) == len(set(ids)) >= 20
     for p in d["prompts"]:
-        assert p["status"] == "draft" and p["provenance"] == "original_ai_assisted"
+        # Released on Atif's approval of 2026-12-03 (content/gre/review/release-2026-12-03.json).
+        assert p["status"] == "approved" and p["provenance"] == "original_ai_assisted"
+        assert p["review_method"].startswith("owner-release-v1")
         assert p["skill_id"] == "GRE-AW-01" and p["claim"] and p["instruction"]
 
 
