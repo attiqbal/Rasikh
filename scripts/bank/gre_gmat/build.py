@@ -22,6 +22,7 @@ import ds_frames  # noqa: E402
 import quant  # noqa: E402
 import quant_frames  # noqa: E402
 import quant_hard2  # noqa: E402
+import quant_topup4  # noqa: E402
 import quant_hard_gre  # noqa: E402
 import quant_hard_tpl  # noqa: E402
 import verbal_gmat  # noqa: E402
@@ -206,6 +207,16 @@ def outputs() -> dict[Path, tuple[str, str, list]]:
             "GM-VW4", "Fourth batch of hand-written GMAT Verbal drafts: easy and hard critical reasoning and reading. "
             "Author keys: each needs an independent blind solve and review.",
             verbal_gmat4.build().items),
+        # 2026-12-03 top-up: thinnest quantitative skills, easy to hard
+        ROOT / "content/gre/items/quant-topup-4.json": (
+            "GRE-QT4", "GRE Quantitative top-up drafts for the thinnest skills (exponents and functions, fractions "
+            "and estimation, quantitative comparison, data interpretation, coordinate geometry). Keys are recomputed "
+            "in quant_topup4.py at build time. Needs a blind solve and subject review.",
+            quant_topup4.build_gre().items),
+        ROOT / "content/gmat/items/quant-topup-4.json": (
+            "GM-QT4", "GMAT Quantitative top-up drafts: mental maths and estimation (no calculator). Keys are "
+            "recomputed in quant_topup4.py at build time. Needs a blind solve and subject review.",
+            quant_topup4.build_gmat().items),
     }
     # 2026-11-12 expansion: hand-authored files in authored/*.json, one output file each
     for path in authored.files():

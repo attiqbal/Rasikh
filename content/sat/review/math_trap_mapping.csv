@@ -1,11 +1,11 @@
 pattern,options,proposed_code,why,example,reviewed_code,reviewer_note
-Off by one: a small arithmetic slip.,592,m-slip,arithmetic or algebra slip,EX-M-ADV02-0007: Off by one: a small arithmetic slip.,m-slip,
-Off by two: an arithmetic slip.,592,m-slip,arithmetic or algebra slip,EX-M-ADV02-0005: Off by two: an arithmetic slip.,m-slip,
-Double the correct value: skipped a division by #.,303,m-factor,answer off by a factor of 2,EX-M-ADV02-0005: Double the correct value: skipped a division by 2.,m-factor,
-Squared the answer instead of stopping.,292,m-extra,did one step too many,EX-M-ADV02-0007: Squared the answer instead of stopping.,m-extra,
-"Right size, wrong sign.",280,m-sign,sign error,"EX-M-ADV02-0005: Right size, wrong sign.",m-sign,
-overreaches what the design supports,212,m-read,"misread the graph, table, model or study",EX-M-PSD07-0001: overreaches what the design supports,m-asked,"No code fits ""overreaching from a study design"" exactly; closest is answering a bigger question than the design supports. Consider a future stats-reasoning trap page."
-Half the correct value: divided one time too many.,181,m-factor,answer off by a factor of 2,EX-M-ADV02-0013: Half the correct value: divided one time too many.,m-factor,
+Off by one: a small arithmetic slip.,638,m-slip,arithmetic or algebra slip,EX-M-ADV02-0007: Off by one: a small arithmetic slip.,m-slip,
+Off by two: an arithmetic slip.,632,m-slip,arithmetic or algebra slip,EX-M-ADV02-0005: Off by two: an arithmetic slip.,m-slip,
+Double the correct value: skipped a division by #.,330,m-factor,answer off by a factor of 2,EX-M-ADV02-0005: Double the correct value: skipped a division by 2.,m-factor,
+Squared the answer instead of stopping.,309,m-extra,did one step too many,EX-M-ADV02-0007: Squared the answer instead of stopping.,m-extra,
+"Right size, wrong sign.",301,m-sign,sign error,"EX-M-ADV02-0005: Right size, wrong sign.",m-sign,
+overreaches what the design supports,236,m-read,"misread the graph, table, model or study",EX-M-PSD07-0001: overreaches what the design supports,m-asked,"No code fits ""overreaching from a study design"" exactly; closest is answering a bigger question than the design supports. Consider a future stats-reasoning trap page."
+Half the correct value: divided one time too many.,192,m-factor,answer off by a factor of 2,EX-M-ADV02-0013: Half the correct value: divided one time too many.,m-factor,
 wrong discriminant reasoning,75,m-rule,misused an algebra rule,EX-M-ADV02-0004: wrong discriminant reasoning,m-rule,
 flipped one sign,69,m-sign,sign error,EX-M-ADV01-0002: flipped one sign,m-sign,
 sign error,53,m-sign,sign error,EX-M-ADV01H5-0001: sign error,m-sign,
