@@ -1,6 +1,7 @@
 """Built-in tutor v2: skill playbooks, coaching after an answer, walkthrough, safety for minors."""
 
 import json
+from dataclasses import replace
 from uuid import uuid4
 
 import pytest
@@ -60,7 +61,13 @@ def test_every_skill_has_a_playbook_with_a_three_step_ladder() -> None:
             assert "answer is" not in line.lower() and "the correct choice" not in line.lower()
 
 
-def test_draft_playbooks_are_only_served_in_a_private_test() -> None:
+def test_draft_playbooks_are_only_served_in_a_private_test(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The committed playbooks were released on 2026-12-03, so they always show ...
+    assert playbooks.load_all()["RW-SEC-01"].status == "approved"
+    assert playbooks.for_skill(Settings(serve_unreviewed_items=False), "RW-SEC-01") is not None
+    # ... and a draft one still only shows in a private test.
+    draft = {k: replace(v, status="draft") for k, v in playbooks.load_all().items()}
+    monkeypatch.setattr(playbooks, "load_all", lambda: draft)
     assert playbooks.for_skill(Settings(serve_unreviewed_items=False), "RW-SEC-01") is None
     assert playbooks.for_skill(Settings(serve_unreviewed_items=True), "RW-SEC-01") is not None
     assert playbooks.for_skill(Settings(serve_unreviewed_items=True), "NOPE") is None

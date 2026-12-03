@@ -173,9 +173,13 @@ Before setting `EXAMUTOR_RETENTION_ENABLED=true`, show Atif the last line of
 `/var/log/examutor-retention.log` (or run `sudo deploy/retention.sh --dry-run`): the counts are
 what the first real run deletes. He decides; it cannot be undone except from a backup.
 
-Do not switch `EXAMUTOR_SERVE_UNREVIEWED_ITEMS` to `false` until the release of the GRE and GMAT
-lessons and decks has been deployed, or those courses lose their lessons. This guide is updated on
-the branch when that release lands; read it again before Part 4.
+The content release landed on 2026-12-03 (Atif's approval; `scripts/review/release_content_2026_12_03.py`,
+records in `content/<exam>/review/release-2026-12-03.json`): every SAT, GRE and GMAT lesson, study
+plan, flashcard deck, GRE essay prompt and SAT tutor playbook is now approved. Once that commit is
+deployed, `EXAMUTOR_SERVE_UNREVIEWED_ITEMS=false` and an unset `EXAMUTOR_SHOW_DRAFT_DECKS` lose
+nothing but the newest draft questions (SAT 155, GRE 66, GMAT 15 on 2026-12-03), which still wait
+for their key check. Do not switch it off on a server that runs an older commit, or the courses
+lose their lessons.
 
 After a change to `deploy/.env`:
 
