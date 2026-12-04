@@ -12,5 +12,3 @@ export const SECTION_NAMES: Record<string, string> = {
 };
 export const sectionName = (s: string) => SECTION_NAMES[s] ?? s;
 
-/** Sections where the exam gives an on-screen calculator (SAT Math; GMAT Data Insights). */
-export const CALCULATOR_SECTIONS = ["math", "data_insights"];

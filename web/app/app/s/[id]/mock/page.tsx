@@ -22,6 +22,9 @@ const OFFICIAL: Record<string, string> = {
   sat: "the College Board (in its Bluebook app)",
   gre: "ETS (its POWERPREP tests)",
   gmat: "GMAC (on mba.com)",
+  "cfa-l1": "CFA Institute",
+  "cfa-l2": "CFA Institute",
+  "cfa-l3": "CFA Institute",
 };
 
 // The Mock hub: the full mock first (mock or practice mode), then the exam guide that gets a
@@ -45,7 +48,7 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
   const essay = outline?.sections.find((s) => !s.questions);
   const total = outline
     ? outline.sections.filter((s) => s.questions).reduce((n, s) => n + (s.minutes ?? 0), 0)
-    : catalogue.sections.reduce((n, s) => n + s.minutes, 0) + 10;
+    : catalogue.sections.reduce((n, s) => n + s.minutes, 0);
   const { lessons, view } = useLearnData(id);
   const guide = view.guide;
 
@@ -94,14 +97,19 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
           ))}
         </ol>
         <p className="text-sm text-muted-foreground">
-          About {Math.floor(total / 60)} hour{Math.floor(total / 60) === 1 ? "" : "s"} {total % 60} minutes in all. The second {course.isSat ? "module" : "part"} of each section gets
+          About {Math.floor(total / 60)} hour{Math.floor(total / 60) === 1 ? "" : "s"} {total % 60} minutes of testing{course.isSat ? ", plus a 10-minute break" : ""}. The second {course.isSat ? "module" : "part"} of each section gets
           easier or harder depending on how the first one went.
+          {course.exam === "gre" && " The real GRE has a 1-minute break between sections and a 10-minute break after the third section; this mock has none."}
+          {course.isSat && " Each module has 2 unscored questions, as on the real test, and you may finish a module early here (the real test does not allow it)."}
           {essay && <>{" "}The {sectionName(essay.id)} essay is not part of the mock: <a className="font-semibold text-primary underline underline-offset-4" href={`/app/s/${id}/writing`}>write it against the clock here</a>.</>}
         </p>
         <Button onClick={() => start("mock")} disabled={busy !== null}>{busy === "mock" ? "Building your mock…" : "Start a mock exam"}</Button>
-        <Button variant="ghost" onClick={() => start("practice")} disabled={busy !== null}>
-          {busy === "practice" ? "Building your mock…" : course.isSat ? "Start in practice mode (breaks can be skipped)" : "Start in practice mode (relaxed)"}
-        </Button>
+        {/* Practice mode only differs from a mock where there is a break to skip (the SAT). */}
+        {course.isSat && (
+          <Button variant="ghost" onClick={() => start("practice")} disabled={busy !== null}>
+            {busy === "practice" ? "Building your mock…" : "Start in practice mode (breaks can be skipped)"}
+          </Button>
+        )}
         <p className="text-sm text-muted-foreground">Examutor simulation; not an official {course.short} score.</p>
       </Card>}
       <MockTrendCard studentId={id} exam={course.exam} short={course.short} />

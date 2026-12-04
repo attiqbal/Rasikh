@@ -396,9 +396,10 @@ def mock_report_ready(ctx: MailContext, *, name: str, exam: ExamInfo, mock_name:
         category="learning", icon="chart", exam=exam, estimate_notice=True,
         preheader="See where you gained and what to practise next.",
         heading="Your mock report is ready", greeting=_hi(name),
-        paragraphs=(f"You finished {mock_name}. The report shows your results by skill, the "
-                    "questions to review and what to practise next. It is a labelled estimate "
-                    "that can be off by tens of points, and the method may improve over time.",),
+        paragraphs=(f"You finished {mock_name}. The report shows how many questions you got "
+                    "right in each section and skill, the questions to review and what to "
+                    "practise next. Examutor does not give a score estimate yet, so the report "
+                    "shows exact counts only.",),
         button=Button("Open my report", link),
     )
 

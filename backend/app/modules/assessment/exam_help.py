@@ -4,9 +4,11 @@ The examiner answers questions about the test (timing, tools, the break, connect
 feeling unwell), never about the questions in it. Written answers live in the web app; anything
 they do not cover is stored here for a person on the support team. Nothing here is sent to an
 AI and nothing here changes the clock (invariants 1 and 5): extra minutes, if a problem on our
-side cost a student time, are a separate decision by staff.
+side cost a student time, are a separate decision by staff. Until staff have a tool for that,
+the app tells students plainly that messages are read after the test.
 """
 
+import re
 from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
@@ -18,7 +20,17 @@ from app.modules.assessment.models import ExamHelpRequest
 from app.modules.identity.models import User
 
 TOPICS = ("timing", "calculator", "tools", "break", "connection", "device", "unwell", "other")
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_PHONE = re.compile(r"(?<!\d)(?:\+?\d[\s().-]?){7,15}(?!\d)")
+_TAGS = re.compile(r"<[^>]*>")
 MAX_PER_ATTEMPT = 20  # a stuck student can ask again; this only stops runaway loops
+
+
+def clean_message(text: str) -> tuple[str, bool]:
+    """The message without e-mail addresses, phone numbers or markup (invariant 8), and whether
+    anything was removed. The student is told, so nobody wonders why a detail went missing."""
+    cleaned = _PHONE.sub("[number]", _EMAIL.sub("[email]", _TAGS.sub("", text))).strip()
+    return cleaned, cleaned != text.strip()
 
 
 @dataclass
@@ -39,13 +51,16 @@ class ExamHelpService:
         left = None
         if module is not None:
             left = max(0, int((module.deadline_at - self.exam.now()).total_seconds()))
+        text, redacted = clean_message(message)
+        if not text:
+            raise Conflict("Write a short message about the problem, without contact details.")
         request = ExamHelpRequest(
-            exam_attempt_id=attempt.id, topic=topic, message=message.strip(),
+            exam_attempt_id=attempt.id, topic=topic, message=text,
             section=module.section if module else None,
             module_no=module.module_no if module else None, seconds_left=left)
         db.add(request)
         db.flush()
-        return self._view(request)
+        return {**self._view(request), "redacted": redacted}
 
     def list(self, user: User, attempt_id: UUID) -> list[dict[str, Any]]:
         attempt = self.exam.owned_attempt(user, attempt_id)

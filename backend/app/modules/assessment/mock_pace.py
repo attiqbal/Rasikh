@@ -71,7 +71,15 @@ def trend_row(counts: dict[str, Any]) -> dict[str, Any]:
     """What one finished mock adds to the trend: exact counts per section and in all."""
     sections = {name: {"correct": int(v.get("correct", 0)), "scored": int(v.get("scored", 0))}
                 for name, v in (counts.get("sections") or {}).items()}
+    routes = [m.get("route") for v in (counts.get("sections") or {}).values()
+              for m in v.get("modules", {}).values() if m.get("route")]
+    bands = [m["band"] for v in (counts.get("sections") or {}).values()
+             for m in v.get("modules", {}).values() if m.get("band") is not None]
     correct = sum(v["correct"] for v in sections.values())
     scored = sum(v["scored"] for v in sections.values())
     return {"sections": sections, "correct": correct, "scored": scored,
-            "percent": round(100 * correct / scored) if scored else None}
+            "percent": round(100 * correct / scored) if scored else None,
+            # What explains a raw count: the route reached (SAT, GRE) or the band (GMAT).
+            "route": "/".join(routes) if routes else None,
+            "band": round(sum(bands) / len(bands), 1) if bands else None,
+            "incomplete": bool(counts.get("incomplete"))}

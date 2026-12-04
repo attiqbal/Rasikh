@@ -26,7 +26,14 @@
         "Expression of Ideas",
         "Standard English Conventions"
       ],
-      "domain_counts": "not published on the pages fetched; verify"
+      "domain_counts": "not published on the pages fetched; verify",
+      "domain_shares_note": "Examutor's mock mix, from the approximate shares the College Board publishes for the digital SAT (about 26% / 28% / 20% / 26%); not an exact per-test count",
+      "domain_shares": {
+        "Information and Ideas": 0.26,
+        "Craft and Structure": 0.28,
+        "Expression of Ideas": 0.2,
+        "Standard English Conventions": 0.26
+      }
     },
     {
       "section": "math",
@@ -49,7 +56,13 @@
         "Problem-Solving and Data Analysis": "5-7",
         "Geometry and Trigonometry": "5-7"
       },
-      "domain_counts_scope": "UNVERIFIED: per test or per module"
+      "domain_counts_scope": "UNVERIFIED: per test or per module",
+      "domain_shares": {
+        "Algebra": 0.35,
+        "Advanced Math": 0.35,
+        "Problem-Solving and Data Analysis": 0.15,
+        "Geometry and Trigonometry": 0.15
+      }
     }
   ],
   "break_minutes": 10,
