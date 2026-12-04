@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     # written explanations, steps, choice rationales and lesson notes (no AI, no network).
     # The AI tutor is on top of that and is decided by the server:
     #   ai_provider: "builtin" (no AI), "anthropic" (needs ai_api_key), "stub" (tests only).
-    #   ai_tutor_access: "off" (nobody), "all" (private testing only), later "paid" with billing.
+    #   ai_tutor_access: "off" (nobody), "all" (private testing only); otherwise grants decide.
     # A student also needs the guardian's separate AI-tutor consent before anything goes to an AI.
     ai_provider: str = "builtin"
     ai_api_key: str = ""  # secret: set only through the environment, never committed

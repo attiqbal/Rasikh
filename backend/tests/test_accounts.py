@@ -279,6 +279,16 @@ def test_login_is_rate_limited(client: TestClient, mail: FakeEmailSender) -> Non
     assert codes[:10] == [401] * 10 and codes[10:] == [429, 429]
 
 
+def test_login_lockout_is_per_email_and_address(client: TestClient, mail: FakeEmailSender) -> None:
+    """An attacker hammering the owner's email from one address must not lock the owner out."""
+    signup(client, mail)
+    for _ in range(11):
+        client.post("/api/v1/auth/login", json={"email": "g@example.com", "password": OTHER})
+    owner = TestClient(app, client=("203.0.113.9", 5000))
+    r = owner.post("/api/v1/auth/login", json={"email": "g@example.com", "password": OTHER})
+    assert r.status_code == 401  # wrong password, but not rate limited
+
+
 def make_student(client: TestClient, csrf: dict[str, str], key: str = ONCE,
                  nickname: str = "Sam") -> dict[str, object]:
     r = client.post("/api/v1/students", json={"nickname": nickname, "age_band": "16-17"},

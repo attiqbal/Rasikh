@@ -177,7 +177,12 @@ def verify_email(body: TokenIn, identity: Identity) -> dict[str, str]:
 def login(body: LoginIn, request: Request, response: Response, identity: Identity,
           limiter: Limiter, settings: Annotated[Settings, Depends(get_settings)]) -> dict[str, Any]:
     limit(request, limiter, "login-ip", client_key(request), 30, 900)
-    limit(request, limiter, "login-email", body.email.strip().lower(), 10, 900)
+    # Keyed by email AND address, so someone typing a victim's email over and over locks only
+    # themselves out, not the real owner (the admin) on another connection. A much higher
+    # per-email ceiling still stops guessing spread over many addresses.
+    email = body.email.strip().lower()
+    limit(request, limiter, "login-email-ip", f"{email}|{client_key(request)}", 10, 900)
+    limit(request, limiter, "login-email", email, 100, 900)
     try:
         issued = identity.login(body.email, body.password)
     except EmailNotVerified as exc:

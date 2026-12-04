@@ -157,7 +157,8 @@ data from the account menu and download a student's data.
 
 ## Part 4: launch settings (only when Atif says so)
 
-The server has run with private-test switches. They are changed together at launch, after
+`deploy/env.example` now ships the launch values, so a fresh server starts safe. A server that
+still has private-test switches is changed together at launch, after
 Atif's go-ahead, because they decide what is free and what is paid:
 
 | Variable in `deploy/.env` | Private test | Public launch |
@@ -167,6 +168,7 @@ Atif's go-ahead, because they decide what is free and what is paid:
 | `EXAMUTOR_AI_TUTOR_ACCESS` | `all` | `off` (the AI add-on is bought or granted) |
 | `EXAMUTOR_STUDY_PLAN_ACCESS` | `all` | `off` (plans come with a package or a code) |
 | `EXAMUTOR_DESMOS_ACCESS` | `all` | `off` |
+| `EXAMUTOR_EMAIL_PROVIDER` | `console` (no email is delivered) | `postmark` or `resend`, with `EXAMUTOR_POSTMARK_SERVER_TOKEN` or `EXAMUTOR_RESEND_API_KEY` set; test a sign-up email first |
 | `EXAMUTOR_RETENTION_ENABLED` | unset (the nightly privacy job only reports) | `true` (it deletes what the retention policy says) |
 
 Before setting `EXAMUTOR_RETENTION_ENABLED=true`, show Atif the last line of
@@ -180,6 +182,9 @@ deployed, `EXAMUTOR_SERVE_UNREVIEWED_ITEMS=false` and an unset `EXAMUTOR_SHOW_DR
 nothing but the newest draft questions (SAT 155, GRE 66, GMAT 15 on 2026-12-03), which still wait
 for their key check. Do not switch it off on a server that runs an older commit, or the courses
 lose their lessons.
+
+`deploy/deploy.sh` refuses to start when `EXAMUTOR_ENV` is not `development` and any of the
+free switches is on, unless `EXAMUTOR_ALLOW_TEST_SWITCHES=1` is set (only for a locked test server).
 
 After a change to `deploy/.env`:
 

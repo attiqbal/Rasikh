@@ -30,6 +30,22 @@ jobs:
       - run: uv run mypy
       - run: uv run lint-imports
       - run: uv run pytest -q
+      # Known-vulnerability scan of the locked dependencies.
+      - name: pip-audit (reports; does not block until the first clean run)
+        shell: bash
+        run: uv export --no-hashes --no-emit-project -q > "$RUNNER_TEMP/req.txt" && uvx pip-audit --progress-spinner off -r "$RUNNER_TEMP/req.txt"
+        continue-on-error: true
+  deploy-config:
+    # The compose file must parse and the shell scripts must be valid bash.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          touch deploy/.env
+          POSTGRES_PASSWORD=x EXAMUTOR_DOMAIN=ci.example ACME_EMAIL=ci@example.com \
+            docker compose -f deploy/compose.yml config -q
+          rm deploy/.env
+      - run: for f in deploy/*.sh; do bash -n "$f"; done
   web:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: web } }
@@ -41,6 +57,9 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: npm audit (reports; does not block until the first clean run)
+        run: npm audit --audit-level=high
+        continue-on-error: true
   e2e:
     # Real browser on a phone-sized screen against the real API and a seeded throwaway database:
     # sign in, practise, finish a lesson, ask the tutor, flashcards, with an axe accessibility
