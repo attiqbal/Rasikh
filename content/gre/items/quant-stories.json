@@ -781,7 +781,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A furniture store tags a sofa at $525 and cuts the tag price by 10%. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the sofa? Round to the nearest cent.",
    "correct_answer": "C",
@@ -3706,50 +3706,43 @@
   },
   {
    "question_id": "GRE-QR-02-S082",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Of the 1,900 employees at a firm, 60% work remotely. Of those, 50% are managers. How many are remote managers?",
-   "correct_answer": "A",
+   "correct_answer": "B",
    "explanation": "60% of 1,900 is 1,140; 50% of that is 570.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GRE-QR-02:nested_percent:0 (exact arithmetic)",
-    "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:0",
    "options": [
-    "A) 570",
-    "B) 950",
-    "C) 1140",
-    "D) 2090",
-    "E) 5700"
+    "A) 380",
+    "B) 570",
+    "C) 760",
+    "D) 950",
+    "E) 1140"
    ],
    "solution_steps": [
     "1,900 × 0.6 = 1,140.",
     "× 0.5 = 570."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S083",
@@ -4952,7 +4945,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "After a 15% pay rise, Dev earns $3,680 a month. What did Dev earn a month before the rise?",
    "correct_answer": "D",
@@ -4966,7 +4959,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:reverse_percent_story:2 (exact arithmetic)"
+    "check": "GRE-QR-02:reverse_percent_story:2 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:reverse_percent_story:2",
    "options": [
@@ -5687,7 +5682,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A baker makes a wedding cake that costs $1,100 to produce, sets the price 40% above cost and gives a 10% discount to a regular customer. What is the profit? (A negative answer is a loss.)",
    "correct_answer": "E",
@@ -5701,7 +5696,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:markup_profit:1 (exact arithmetic)"
+    "check": "GRE-QR-02:markup_profit:1 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:markup_profit:1",
    "options": [
@@ -5765,7 +5762,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A baker makes a wedding cake that costs $480 to produce, sets the price 25% above cost and gives a 25% discount to a regular customer. What is the profit? (A negative answer is a loss.)",
    "correct_answer": "B",
@@ -5779,7 +5776,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:markup_profit:1 (exact arithmetic)"
+    "check": "GRE-QR-02:markup_profit:1 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:markup_profit:1",
    "options": [
@@ -7492,7 +7491,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "One harvester can harvest a field in 6 hours, and a second harvester can do it in 18 hours. Both working together at those rates, how many hours does the job take?",
    "correct_answer": "E",
@@ -7532,7 +7531,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "One harvester can harvest a field in 15 hours, and a second harvester can do it in 18 hours. Both working together at those rates, how many hours does the job take?",
    "correct_answer": "A",
@@ -9157,7 +9156,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A fishing boat leaves the harbour travelling at 21 km/h. 2.5 hours later, a rescue boat leaves from the same point along the same route at 51 km/h. How many hours after the second one sets off does it catch up?",
    "correct_answer": "A",
@@ -9171,7 +9170,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:catch_up_story:3 (exact arithmetic)"
+    "check": "GRE-QR-08:catch_up_story:3 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:catch_up_story:3",
    "options": [
@@ -9196,7 +9197,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A fishing boat leaves the harbour travelling at 36 km/h. 2 hours later, a rescue boat leaves from the same point along the same route at 54 km/h. How many hours after the second one sets off does it catch up?",
    "correct_answer": "C",
@@ -9210,7 +9211,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:catch_up_story:3 (exact arithmetic)"
+    "check": "GRE-QR-08:catch_up_story:3 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:catch_up_story:3",
    "options": [
@@ -9562,7 +9565,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A traveller takes a coach to a mountain village at an average of 66 km/h and takes the coach back along the same road at 55 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "C",
@@ -9576,7 +9579,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:1 (exact arithmetic)"
+    "check": "GRE-QR-08:avg_speed_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:1",
    "options": [
@@ -9749,7 +9754,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "numeric_entry",
    "stem": "A traveller takes a regional train to a coastal town at an average of 78 km/h and returns by a different service along the same line at 26 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "39",
@@ -9763,7 +9768,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:3 (exact arithmetic)"
+    "check": "GRE-QR-08:avg_speed_story:3 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:3",
    "accepted_answers": [
@@ -10193,7 +10200,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A bakery is six times as old as the café next door. In 2 years, the bakery will be four times as old as the café. How old is the café now, in years?",
    "correct_answer": "C",
@@ -10207,7 +10214,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:ages_story:1 (exact arithmetic)"
+    "check": "GRE-QR-08:ages_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:ages_story:1",
    "options": [
@@ -10346,7 +10355,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A vintage clock is five times as old as a newer clock in the same shop. In 21 years, the vintage clock will be twice as old as the newer clock. How old is the newer clock now, in years?",
    "correct_answer": "D",
@@ -10360,7 +10369,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:ages_story:2 (exact arithmetic)"
+    "check": "GRE-QR-08:ages_story:2 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:ages_story:2",
    "options": [
@@ -10961,12 +10972,12 @@
   },
   {
    "question_id": "GRE-QR-03-S006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A theatre sold 95 tickets: adult tickets at $14 and child tickets at $8. Takings were $1,252. How many adult tickets were sold?",
    "correct_answer": "C",
@@ -10976,33 +10987,28 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GRE-QR-03:two_kinds_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "clone_group": "GRE-QR-03:two_kinds_story:1",
    "options": [
-    "A) 95/2",
-    "B) 79",
+    "A) 79",
+    "B) 80",
     "C) 82",
     "D) 84",
-    "E) 626/7"
+    "E) 86"
    ],
    "solution_steps": [
     "8(95 - y) + 14y = 1252.",
     "y = 82."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S007",
@@ -11315,12 +11321,12 @@
   },
   {
    "question_id": "GRE-QR-03-S014",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A café sold 23 drinks: teas at $3 and smoothies at $7, taking $149. How many smoothies were sold?",
    "correct_answer": "D",
@@ -11330,42 +11336,37 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GRE-QR-03:two_kinds_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "clone_group": "GRE-QR-03:two_kinds_story:3",
    "options": [
     "A) 3",
-    "B) 23/2",
-    "C) 17",
+    "B) 17",
+    "C) 19",
     "D) 20",
-    "E) 149/7"
+    "E) 22"
    ],
    "solution_steps": [
     "3(23 - y) + 7y = 149.",
     "y = 20."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S015",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A café sold 61 drinks: teas at $3 and smoothies at $7, taking $327. How many smoothies were sold?",
    "correct_answer": "E",
@@ -11375,24 +11376,20 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GRE-QR-03:two_kinds_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "clone_group": "GRE-QR-03:two_kinds_story:3",
    "options": [
     "A) 25",
     "B) 30",
-    "C) 61/2",
-    "D) 33",
+    "C) 33",
+    "D) 34",
     "E) 36"
    ],
    "solution_steps": [
@@ -11400,8 +11397,7 @@
     "y = 36."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S016",
@@ -11855,7 +11851,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A small business puts $2,000 into a savings account at 4% annual interest for 2 years. How much more interest is earned if the interest is compounded annually than if it is simple interest?",
    "correct_answer": "C",
@@ -11869,7 +11865,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:interest_story:1 (exact arithmetic)"
+    "check": "GRE-QR-02:interest_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:interest_story:1",
    "options": [
@@ -13341,40 +13339,36 @@
   },
   {
    "question_id": "GRE-QR-01-S007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "When some chairs are set out in rows of 8, 2 are left over; in rows of 11, 9 are left over. There are more than 34. What is the least possible number of chairs?",
-   "correct_answer": "E",
+   "correct_answer": "D",
    "explanation": "List numbers more than 34 that leave 2 when divided by 8 and check the remainder on division by 11. The first that works is 42; solutions repeat every 88.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GRE-QR-01:remainder_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "clone_group": "GRE-QR-01:remainder_story:1",
    "options": [
-    "A) 34",
-    "B) 36",
-    "C) 38",
-    "D) 41",
-    "E) 42"
+    "A) 36",
+    "B) 38",
+    "C) 41",
+    "D) 42",
+    "E) 43"
    ],
    "solution_steps": [
     "n = 8k + 2.",
@@ -13382,8 +13376,7 @@
     "Least n above 34: 42."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-01-S008",
@@ -13657,40 +13650,36 @@
   },
   {
    "question_id": "GRE-QR-01-S014",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "When some marbles are put into bags of 9, 6 are left over; into bags of 7, 6 are left over. There are more than 124. What is the least possible number of marbles?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "List numbers more than 124 that leave 6 when divided by 9 and check the remainder on division by 7. The first that works is 132; solutions repeat every 63.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GRE-QR-01:remainder_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "clone_group": "GRE-QR-01:remainder_story:3",
    "options": [
-    "A) 106",
-    "B) 119",
-    "C) 130",
-    "D) 131",
-    "E) 132"
+    "A) 130",
+    "B) 131",
+    "C) 132",
+    "D) 133",
+    "E) 140"
    ],
    "solution_steps": [
     "n = 9k + 6.",
@@ -13698,8 +13687,7 @@
     "Least n above 124: 132."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-01-S015",
@@ -16616,8 +16604,8 @@
   },
   {
    "question_id": "GRE-QR-01-S079",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "retired",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-01",
@@ -16636,12 +16624,7 @@
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
     "check": "GRE-QR-01:digits_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "retired": "retired as an exact duplicate of GRE-QR-01-S076"
    },
    "clone_group": "GRE-QR-01:digits_story:2",
    "options": [
@@ -16657,8 +16640,7 @@
     "Number 45."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-01-S080",
@@ -17954,8 +17936,8 @@
   },
   {
    "question_id": "GRE-QR-01-S109",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "retired",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-01",
@@ -17974,12 +17956,7 @@
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
     "check": "GRE-QR-01:arrange_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "retired": "retired as a near-duplicate of GRE-QR-01-S105 and S116"
    },
    "clone_group": "GRE-QR-01:arrange_story:2",
    "options": [
@@ -17994,8 +17971,7 @@
     "Exclude 1 and 36: 7."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-01-S110",
@@ -21152,7 +21128,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A thermostat holds a room at 94 degrees, allowing the temperature to drift less than 11 degrees either way. How many whole-number values meet the requirement?",
    "correct_answer": "D",
@@ -21166,7 +21142,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:1 (exact arithmetic)"
+    "check": "GRE-QR-03:tolerance_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-03:tolerance_story:1",
    "options": [
@@ -26180,7 +26158,7 @@
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The city branch has 36 people with a mean monthly salary (in hundreds of dollars) of 84. The suburban branch has 24 people with a mean of 89. What is the mean monthly salary (in hundreds of dollars) of all 60 people?",
    "correct_answer": "A",
@@ -26194,7 +26172,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:1 (exact arithmetic)"
+    "check": "GRE-QR-06:weighted_mean_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:1",
    "options": [
@@ -26370,7 +26350,7 @@
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The junior squad has 6 people with a mean fitness test score of 86. The senior squad has 6 people with a mean of 88. What is the mean fitness test score of all 12 people?",
    "correct_answer": "A",
@@ -26384,7 +26364,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:2 (exact arithmetic)"
+    "check": "GRE-QR-06:weighted_mean_story:2 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:2",
    "options": [
@@ -26522,7 +26504,7 @@
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "The first batch of bulbs has 39 bulbs with a mean lifetime (in hundreds of hours) of 71. The second batch has 13 bulbs with a mean of 65. What is the mean lifetime (in hundreds of hours) of all 52 bulbs?",
    "correct_answer": "B",
@@ -26536,7 +26518,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:3 (exact arithmetic)"
+    "check": "GRE-QR-06:weighted_mean_story:3 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:3",
    "options": [
@@ -31110,7 +31094,7 @@
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A garden gate 2.4 m high casts a shadow 3.6 m long. At the same moment a building casts a shadow 28.8 m long. How tall is the building, in metres?",
    "correct_answer": "E",
@@ -31124,7 +31108,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:shadow_story:1 (exact arithmetic)"
+    "check": "GRE-QR-05:shadow_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-05:shadow_story:1",
    "options": [
@@ -31148,7 +31134,7 @@
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A garden gate 2.3 m high casts a shadow 1.5 m long. At the same moment a building casts a shadow 7.5 m long. How tall is the building, in metres?",
    "correct_answer": "D",
@@ -31162,7 +31148,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:shadow_story:1 (exact arithmetic)"
+    "check": "GRE-QR-05:shadow_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-05:shadow_story:1",
    "options": [
@@ -31667,7 +31655,7 @@
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A cylindrical water tank has radius 5 m and height 2 m. A hose fills it at π cubic metres per hour. How many hours does it take to fill it from empty?",
    "correct_answer": "D",
@@ -31681,7 +31669,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:tank_story:0 (exact arithmetic)"
+    "check": "GRE-QR-05:tank_story:0 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-05:tank_story:0",
    "options": [
@@ -32075,7 +32065,7 @@
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A circular storage reservoir with vertical sides has radius 5 m and height 5 m. It is filled at 5π cubic metres per hour. How many hours does it take to fill it from empty?",
    "correct_answer": "E",
@@ -32089,7 +32079,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:tank_story:2 (exact arithmetic)"
+    "check": "GRE-QR-05:tank_story:2 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-05:tank_story:2",
    "options": [

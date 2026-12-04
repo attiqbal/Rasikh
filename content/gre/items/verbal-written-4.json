@@ -195,31 +195,25 @@
   },
   {
    "question_id": "GRE-VR-01-A006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "The witness gave an ______ account of the accident, changing key details each time she was questioned.",
+   "stem": "The witness's account of the accident was ______, changing key details each time she was questioned.",
    "correct_answer": "D",
    "explanation": "Changing key details each time makes an account inconsistent. Reliable is the opposite.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) emotional",
@@ -228,8 +222,7 @@
     "D) inconsistent",
     "E) vivid"
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-01-A007",
@@ -4250,8 +4243,8 @@
   },
   {
    "question_id": "GRE-VR-04-A001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -4263,21 +4256,15 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
-    "A) needs no watering and requires very little care",
+    "A) is easy to maintain",
     "B) is cheaper than any other kind of roof covering",
     "C) makes older buildings look newer than they are",
     "D) was recommended by the town's building office",
@@ -4285,8 +4272,7 @@
    ],
    "stimulus": "In the town of Brennick, a number of flat roofs have been covered with a low-growing moss. Owners first chose the moss because it needs no watering and little care. A survey by the town's building office has since found that rooms directly beneath mossy roofs stay several degrees cooler on summer afternoons than rooms beneath bare roofs. The office cautions, however, that most of the mossy roofs are on newer buildings, which also tend to have better insulation. Until roofs of the same age and construction are compared, it says, the share of the cooling that belongs to the moss itself cannot be known.",
    "passage_id": "GRE-P60",
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GRE-VR-05-A001",
@@ -4330,8 +4316,8 @@
   },
   {
    "question_id": "GRE-VR-05-A002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-05",
@@ -4343,30 +4329,23 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) insulation is the only cause of the cooler rooms",
     "B) the survey proves the moss is worth installing",
     "C) bare roofs keep rooms cooler than mossy roofs do",
     "D) the moss should be removed from all older buildings",
-    "E) the moss's share of the cooling is not yet known"
+    "E) how much of the cooling is due to the moss itself remains undetermined"
    ],
    "stimulus": "In the town of Brennick, a number of flat roofs have been covered with a low-growing moss. Owners first chose the moss because it needs no watering and little care. A survey by the town's building office has since found that rooms directly beneath mossy roofs stay several degrees cooler on summer afternoons than rooms beneath bare roofs. The office cautions, however, that most of the mossy roofs are on newer buildings, which also tend to have better insulation. Until roofs of the same age and construction are compared, it says, the share of the cooling that belongs to the moss itself cannot be known.",
    "passage_id": "GRE-P60",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-04-A002",
@@ -4410,8 +4389,8 @@
   },
   {
    "question_id": "GRE-VR-04-A003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -4423,30 +4402,23 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) sailors deciding whether to leave the harbour that day",
     "B) the keepers who would later take over the lighthouse",
     "C) the scientists who supplied the lighthouse's thermometer",
     "D) climate researchers studying long-term change on the coast",
-    "E) the shipping company that wanted to know about storms"
+    "E) a company that tracked when bad weather had delayed its vessels"
    ],
    "stimulus": "For more than a century, the keepers of the lighthouse at Cape Morrow wrote the weather into their logbooks three times a day. They recorded it not for science but for the shipping company, which wanted to know when storms had kept vessels in harbour. Climate researchers have recently begun to use the logbooks, since few other records from the coast go back so far. The researchers note one difficulty. Keepers changed every few years, and each described the wind in his own words, so that one man's 'strong breeze' may have been another man's 'gale'. The temperatures, read from the same thermometer, are far easier to compare.",
    "passage_id": "GRE-P61",
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GRE-VR-05-A003",
@@ -4530,8 +4502,8 @@
   },
   {
    "question_id": "GRE-VR-04-A005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -4543,30 +4515,23 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) cheerful pieces about life in the countryside",
     "B) settings of poems written by her publisher",
     "C) quick and light, like her three famous songs",
-    "D) slow and sombre, many of them about loss",
-    "E) lost, since her notebooks were never found"
+    "D) mournful in mood and unhurried in pace, many on the theme of loss",
+    "E) unfinished, since she never completed most of them"
    ],
    "stimulus": "The composer Anna Velt wrote more than forty songs, but for decades only three were performed, all of them cheerful pieces about the countryside. Listeners therefore came to think of her as a light, pastoral composer. When her notebooks were catalogued, they revealed that most of her songs are slow and sombre, many of them settings of poems about loss. The three famous songs, it turns out, were chosen by a publisher who thought sad songs would not sell. Velt's reputation, in other words, rested less on her work than on one publisher's guess about the market.",
    "passage_id": "GRE-P62",
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GRE-VR-05-A004",
@@ -4650,8 +4615,8 @@
   },
   {
    "question_id": "GRE-VR-04-A007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -4663,30 +4628,23 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) grew faster because its roots were left undisturbed",
     "B) was eaten by other animals that moved into the plots",
     "C) grew at the same rate as the grass outside the fences",
-    "D) grew more slowly than in plots where crabs could dig",
+    "D) showed weaker growth than grass where the crabs were present",
     "E) died once the mud around the roots became loose"
    ],
    "stimulus": "On the salt marshes of the Orran estuary, a small crab digs burrows among the roots of marsh grass. Ecologists once assumed that the crab harmed the grass, since its burrows loosen the mud around the roots. Experiments have shown the opposite. When crabs were kept out of fenced plots, the grass grew more slowly than in plots where they were free to dig. The burrows, it seems, let air reach the roots, which otherwise sit in airless, waterlogged mud. The crab and the grass are not enemies after all; on these marshes, at least, the digging helps the grass to grow.",
    "passage_id": "GRE-P63",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-05-A005",
@@ -4810,8 +4768,8 @@
   },
   {
    "question_id": "GRE-VR-04-A009",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -4823,35 +4781,28 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) towns farther east refused to accept the new time",
-    "B) the town clock no longer matched the sun's position",
+    "B) the time on the town clock had drifted away from the sun's",
     "C) the market moved its opening hour to a later time",
     "D) the railway timetable was too difficult to understand",
     "E) the shared time made connections harder to catch"
    ],
    "stimulus": "Before the railway reached the town of Gelden, its clocks were set by the sun, so that noon came when the sun stood highest over the market square. Towns farther east kept a time a few minutes ahead. No one minded, since few people travelled quickly enough to notice. The railway changed this. A timetable that listed each town's local time was confusing, and missed connections became common. Within a few years, Gelden and its neighbours agreed to keep a single shared time. Some residents complained that the town clock no longer matched the sun, but the convenience of a timetable that everyone could read soon silenced most objections.",
    "passage_id": "GRE-P64",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-04-A010",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -4863,30 +4814,23 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) matching each piece to records kept by the kilns",
     "B) counting the fragments found at each trade site",
     "C) comparing the colour and pattern of each glaze",
     "D) measuring how far each piece travelled by road",
-    "E) analysing the chemistry of the clay itself"
+    "E) testing what the clay of each piece is made of"
    ],
    "stimulus": "Fragments of glazed pottery turn up at many sites along the old trade routes of the Sarel coast. For years, archaeologists sorted them by colour and pattern, which allowed rough guesses about where each piece was made. A newer method analyses the chemistry of the clay itself, which differs from one riverbank to the next. The results have surprised some researchers. Many pieces long attributed to the famous kilns at Orvasse were in fact made from clay dug far to the south, suggesting that other potters copied the Orvasse style. The method cannot say who made the copies, but it does show that the Orvasse pattern travelled farther than the Orvasse clay.",
    "passage_id": "GRE-P65",
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GRE-VR-05-A007",
@@ -5250,8 +5194,8 @@
   },
   {
    "question_id": "GRE-VR-04-A015",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -5263,21 +5207,15 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
-    "A) the farm labourers and servants of the town",
+    "A) the working people who made up most of the town",
     "B) the scandals that were talked about locally",
     "C) his own life and business as a merchant",
     "D) the quarrels between the town's merchants",
@@ -5285,8 +5223,7 @@
    ],
    "stimulus": "Historians of the town of Marsby have relied heavily on the letters of Tomas Rell, a wool merchant who wrote to his brother nearly every week for thirty years. The letters are lively and full of detail, describing prices, quarrels and local scandals. Yet Rell was wealthy, and he moved among other merchants. He wrote almost nothing about farm labourers or servants, who made up most of the town's people. A history of Marsby built on his letters, however vivid, is therefore a history of a narrow circle, and it should not be mistaken for a picture of the town as a whole.",
    "passage_id": "GRE-P68",
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GRE-VR-05-A012",
@@ -5450,8 +5387,8 @@
   },
   {
    "question_id": "GRE-VR-04-A017",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -5463,30 +5400,23 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) must pay a fine to the government",
     "B) is allowed to set fewer nets for a week",
     "C) has to leave the village of Pellam",
-    "D) loses the right to fish for a season",
+    "D) is shut out of fishing in the bay for a period",
     "E) must fish only during the spawning weeks"
    ],
    "stimulus": "Fishers in the village of Pellam have shared a single bay for generations without emptying it of fish. Outsiders have sometimes assumed that the bay is simply too large to overfish. The fishers themselves point to their rules. Each family may set only a fixed number of nets, nets may not be set during the spawning weeks, and anyone who breaks a rule loses the right to fish for a season. The rules are enforced not by any government but by a council of the fishers. Pellam's example suggests that people sharing a resource can sometimes protect it themselves, without waiting for an outside authority to do so.",
    "passage_id": "GRE-P70",
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GRE-VR-05-A015",
@@ -5650,8 +5580,8 @@
   },
   {
    "question_id": "GRE-VR-04-A020",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -5663,30 +5593,23 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) pay less to heat their homes at night",
-    "B) spend heavily on fans and heaters",
+    "B) pay a lot to keep their rooms at a comfortable temperature",
     "C) have rooms that stay cool all afternoon",
     "D) prefer earth to concrete for new houses",
     "E) build walls a metre thick to save money"
    ],
    "stimulus": "Old houses in the hot, dry region of Sarrow have walls of packed earth nearly a metre thick. Visitors often take the thickness for a sign of poverty or of a lack of better materials. In fact, it serves a purpose. Thick earth walls absorb the day's heat slowly, so that the rooms inside stay cool through the afternoon, and they release the heat slowly at night, when the desert air turns cold. Many newer houses in the region, built with thin concrete walls, are hotter by day and colder by night, and their owners spend heavily on fans and heaters to make up the difference.",
    "passage_id": "GRE-P71",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-06-A001",
@@ -5885,8 +5808,8 @@
   },
   {
    "question_id": "GRE-VR-06-A006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-06",
@@ -5894,22 +5817,16 @@
    "answer_type": "multiple_choice",
    "stem": "The plan's success depends on which of the following assumptions?",
    "correct_answer": "B",
-   "explanation": "At half price, profit from tickets rises only if more than twice as many people come, all else equal.",
+   "explanation": "At half price, ticket income rises only if more than twice as many people come, all else equal.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) Most of the cinema's customers prefer to visit at weekends.",
@@ -5918,9 +5835,8 @@
     "D) Customers will not mind that films are shown later on Tuesdays.",
     "E) The cinema's snack bar is open on Tuesdays as well as weekends."
    ],
-   "stimulus": "The Orbel Cinema plans to cut its ticket price on Tuesdays by half in order to increase its profits on that day.",
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The Orbel Cinema plans to cut its ticket price on Tuesdays by half in order to increase its ticket income on that day.",
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GRE-VR-06-A007",
@@ -8360,31 +8276,27 @@
   },
   {
    "question_id": "GRE-VR-02-B019",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "text_completion",
-   "stem": "The firm's chief executive had (i)______ the merger for months, so her sudden (ii)______ of it surprised analysts, who had expected her to (iii)______ the deal to the end.",
+   "stem": "The chief executive had (i)______ the merger in every public statement since it was announced, so her sudden (ii)______ of it, revealed in a two-line email, dismayed the colleagues who had counted on her to (iii)______ the deal to the end.",
    "correct_answer": "B|B|B",
-   "explanation": "Analysts expected her to defend the deal because she had championed it; what surprised them was her abandonment of it.",
+   "explanation": "Colleagues who 'counted on her' to see the deal through had every reason to expect a defender, so she had championed the merger; their dismay shows she then dropped it (abandonment), when they had counted on her to defend it. Opposed, approval or undermine would not leave supporters dismayed.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "blanks": [
     {
@@ -8418,8 +8330,7 @@
      "correct_letter": "B"
     }
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GRE-VR-02-B020",
@@ -8486,12 +8397,12 @@
   },
   {
    "question_id": "GRE-VR-02-B021",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "text_completion",
    "stem": "The drought had left the reservoir (i)______, and engineers feared the town's supply would fail. A week of heavy rain (ii)______ those fears, though officials still (iii)______ residents to keep saving water.",
    "correct_answer": "B|B|A",
@@ -8499,18 +8410,14 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "blanks": [
     {
@@ -8538,14 +8445,13 @@
      "options": [
       "urged",
       "forbade",
-      "paid"
+      "dissuaded"
      ],
      "correct": "urged",
      "correct_letter": "A"
     }
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GRE-VR-02-B022",
@@ -8990,12 +8896,12 @@
   },
   {
    "question_id": "GRE-VR-02-B029",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "text_completion",
    "stem": "The trail is (i)______ for the first mile, a gentle path through meadows, but it then grows (ii)______, and walkers without proper boots often (iii)______ before the summit.",
    "correct_answer": "C|B|C",
@@ -9003,18 +8909,14 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "blanks": [
     {
@@ -9032,7 +8934,7 @@
      "options": [
       "monotonous",
       "steep",
-      "flat"
+      "exposed"
      ],
      "correct": "steep",
      "correct_letter": "B"
@@ -9040,7 +8942,7 @@
     {
      "label": "iii",
      "options": [
-      "sprint",
+      "rest",
       "press on",
       "turn back"
      ],
@@ -9048,8 +8950,7 @@
      "correct_letter": "C"
     }
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GRE-VR-02-B030",
@@ -10276,31 +10177,27 @@
   },
   {
    "question_id": "GRE-VR-03-B030",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multi_select",
-   "stem": "Investors who had ______ the startup's prospects were vindicated when it was bought for ten times its value.",
+   "stem": "Investors who had ______ the startup's prospects were vindicated when it was bought for ten times its earlier valuation.",
    "correct_answer": "C,F",
    "explanation": "Being vindicated by a high sale means they had loudly praised its prospects: touted, trumpeted. Doubted and questioned would have been proved wrong.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "options": [
     "A) doubted",
@@ -10311,8 +10208,7 @@
     "F) trumpeted"
    ],
    "select_count": 2,
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GRE-VR-04-B001",

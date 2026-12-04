@@ -251,7 +251,7 @@ function MultiSelect({ q, value, onChange }: { q: Question; value: string | null
   return (
     <fieldset className="flex flex-col gap-2">
       <legend className="mb-1 text-sm font-medium">
-        {q.select_count ? `Select ${q.select_count}.` : "Select all that apply."}
+        {Number.isInteger(q.select_count) ? `Select ${q.select_count}.` : "Select all that apply."}
       </legend>
       {(q.options ?? []).map((text, i) => {
         const l = LETTERS[i];

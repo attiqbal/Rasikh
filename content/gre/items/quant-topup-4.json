@@ -1323,7 +1323,7 @@
   {
    "question_id": "GRE-QR-09-N004",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-09",
@@ -1340,7 +1340,8 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_topup4.py; needs blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "retired": "retired as an exact duplicate of GRE-QR-09-G001"
    },
    "options": [
     "A) Quantity A is greater.",
@@ -1478,7 +1479,7 @@
   {
    "question_id": "GRE-QR-09-N009",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-09",
@@ -1495,7 +1496,8 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_topup4.py; needs blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "retired": "retired as a near-duplicate of GRE-QR-09-W003"
    },
    "options": [
     "A) Quantity A is greater.",
