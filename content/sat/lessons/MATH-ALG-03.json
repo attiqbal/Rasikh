@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-MATH-ALG-03",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "MATH-ALG-03",
   "title": "Linear functions",
-  "summary": "Read slope as a rate and the y-intercept as a starting value, in equations, tables and graphs.",
-  "minutes": 8,
+  "summary": "Read and write linear functions: function notation, rate of change, starting value, tables and graphs.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -37,6 +37,49 @@
       "body": "In a table, the function is linear if equal steps in x give equal steps in y. The rate is the y-step divided by the x-step.\n\nOn a graph, the slope is rise over run and the y-intercept is where the line crosses the vertical axis. A steeper line has a larger rate; a line falling to the right has a negative slope."
     },
     {
+      "type": "text",
+      "title": "Function notation",
+      "body": "f(5) means 'the output when the input is 5'. Substitute 5 for every x. If you are told f(3) = 11, that is the point (3, 11).\n\nTo find an input for a given output, set the rule equal to that output and solve."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: build from two outputs",
+      "problem": "A linear function has f(3) = 11 and f(7) = 23. Find f(x), then f(10).",
+      "steps": [
+        "Slope: (23 - 11)/(7 - 3) = 12/4 = 3.",
+        "Use (3, 11): 11 = 3(3) + b, so b = 2, and f(x) = 3x + 2.",
+        "f(10) = 3(10) + 2 = 32."
+      ],
+      "answer": "f(x) = 3x + 2; f(10) = 32"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a membership",
+      "problem": "A gym charges a $25 sign-up fee and $18 per month. Write C(m), find the cost after 6 months, and find how many months cost $205.",
+      "steps": [
+        "C(m) = 18m + 25.",
+        "C(6) = 108 + 25 = 133 dollars.",
+        "18m + 25 = 205, so 18m = 180 and m = 10 months."
+      ],
+      "answer": "C(m) = 18m + 25; $133; 10 months"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Treating f(3) as f times 3.",
+        "Mixing up which number is the input and which is the output.",
+        "Reporting the slope without units in a context question.",
+        "Using the y-value of a point as the slope.",
+        "Reading the starting value from the wrong row of a table."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -54,5 +97,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

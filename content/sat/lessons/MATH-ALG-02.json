@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-MATH-ALG-02",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "MATH-ALG-02",
   "title": "Linear equations in two variables",
-  "summary": "Write and read equations like ax + by = c that describe two quantities that trade off against each other.",
-  "minutes": 8,
+  "summary": "Write and read linear equations in two variables: slope, intercepts, slope-intercept form, parallel and perpendicular lines.",
+  "minutes": 10,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -38,6 +38,60 @@
       "body": "Setting one variable to 0 gives an intercept. In 3x + 5y = 60, if x = 0 then y = 12: you could buy 12 notebooks and no pens. If y = 0 then x = 20.\n\nThe slope of 3x + 5y = 60 is -3/5. Each extra notebook costs the same as 5/3 pens, so buying one more notebook means 5/3 fewer pens."
     },
     {
+      "type": "text",
+      "title": "Slope-intercept form and parallel lines",
+      "body": "Rearranged into y = mx + b, the slope is m and the y-intercept is b. Parallel lines have equal slopes. Perpendicular lines have slopes that are negative reciprocals: 2 and -1/2.\n\nTo write the line through two points, find the slope first, then use one point to find b."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: slope-intercept form",
+      "problem": "Write 3x + 5y = 60 as y = mx + b.",
+      "steps": [
+        "Subtract 3x from both sides: 5y = -3x + 60.",
+        "Divide every term by 5: y = -3/5 x + 12.",
+        "Check at x = 5: y = -3 + 12 = 9, and 3(5) + 5(9) = 60."
+      ],
+      "answer": "y = -3/5 x + 12"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a line through two points",
+      "problem": "Find the equation of the line through (2, 3) and (6, 11).",
+      "steps": [
+        "Slope: (11 - 3)/(6 - 2) = 8/4 = 2.",
+        "Use (2, 3): 3 = 2(2) + b, so b = -1.",
+        "y = 2x - 1.",
+        "Check (6, 11): 2(6) - 1 = 11."
+      ],
+      "answer": "y = 2x - 1"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: parallel and perpendicular",
+      "problem": "Find the line through (1, 7) parallel to y = 3x + 2, and the line through (4, 0) perpendicular to y = 2x + 1.",
+      "steps": [
+        "Parallel: same slope 3. 7 = 3(1) + b gives b = 4, so y = 3x + 4.",
+        "Perpendicular: slope is -1/2. 0 = -1/2 (4) + b gives b = 2, so y = -1/2 x + 2.",
+        "Check the perpendicular slopes: 2 × (-1/2) = -1."
+      ],
+      "answer": "y = 3x + 4; y = -1/2 x + 2"
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Using the coefficient of x as the slope without first isolating y.",
+        "Flipping the sign of the slope when you take the reciprocal for a perpendicular line: it must also change sign.",
+        "Swapping x and y in the slope formula.",
+        "Treating the intercepts as the same thing in a context question: the x-intercept and y-intercept mean different things."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -55,5 +109,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

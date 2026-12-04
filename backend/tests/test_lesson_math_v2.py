@@ -70,3 +70,26 @@ def test_geo03_trig_radians_special_triangles() -> None:
 def test_psd07_interval_for_a_majority_claim() -> None:
     assert (52 - 4, 52 + 4) == (48, 56) and 48 < 50 < 56
     assert R(400, 8000) == R(1, 20)
+
+
+def test_algebra_lessons_v2() -> None:
+    assert sp.solve(x / 3 + x / 4 - 14, x) == [24] and 24 / 3 + 24 / 4 == 14
+    assert sp.solve(4 - 2 * (x - 3) - 12, x) == [-1] and 4 - 2 * (-1 - 3) == 12
+    assert 3 * 6 - 7 == 11 and 6 * 6 - 14 == 22 == 2 * 11
+    # ALG-02
+    assert sp.solve(3 * x + 5 * y - 60, y) == [-R(3, 5) * x + 12] and -3 + 12 == 9 and 3 * 5 + 5 * 9 == 60
+    assert R(11 - 3, 6 - 2) == 2 and 2 * 6 - 1 == 11 and 3 - 2 * 2 == -1
+    assert 7 - 3 * 1 == 4 and 0 + R(1, 2) * 4 == 2 and 2 * -R(1, 2) == -1
+    # ALG-03
+    assert R(23 - 11, 7 - 3) == 3 and 11 - 3 * 3 == 2 and 3 * 10 + 2 == 32
+    assert 18 * 6 + 25 == 133 and sp.solve(18 * x + 25 - 205, x) == [10]
+    # ALG-04
+    assert sp.solve([y - (2 * x - 1), 3 * x + 2 * y - 12], [x, y]) == {x: 2, y: 3}
+    assert sp.solve([x + y - 12, 3 * x + 5 * y - 48], [x, y]) == {x: 6, y: 6} and 18 + 30 == 48
+    assert 6 * 1 == 3 * 2 and 8 != 10  # a = 6 gives parallel, distinct lines
+    # ALG-05
+    assert sp.solve(-3 * x + 7 >= 22, x).as_set() == sp.Interval(-sp.oo, -5) and -3 * -6 + 7 == 25
+    assert sp.solve(2 * (x - 1) < 10, x).as_set() == sp.Interval.open(-sp.oo, 6)
+    assert sp.solve(x + 3 >= 1, x).as_set() == sp.Interval(-2, sp.oo)
+    assert sp.solve(sp.Abs(x - 3) < 5, x).as_set() == sp.Interval.open(-2, 8) and abs(0 - 3) < 5
+    assert 5 * 4 == 20 and sp.solve(20 + 2 * x <= 30, x).as_set() == sp.Interval(-sp.oo, 5)
