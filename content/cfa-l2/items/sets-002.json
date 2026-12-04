@@ -4,8 +4,8 @@
  "items": [
   {
    "question_id": "CFA2-AI-Sebd17162-Q1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "AI",
    "domain": "Alternative Investments",
    "skill_id": "CFA2-AI-02",
@@ -14,7 +14,7 @@
    "set_id": "CFA2-AI-Sebd17162",
    "set_position": 1,
    "set_size": 4,
-   "stimulus": "Aino Lindqvist evaluates real estate for the Fennmark Pension Plan, a fictional plan. She is looking at a direct purchase of Harbourline Centre, a multi-tenant office building, and at shares of Corrin Property Trust, a listed equity REIT.\n\nHarbourline Centre, forecast for the next 12 months: gross potential rent 4,800,000; vacancy and collection loss 8% of gross potential rent; other income (parking) 150,000; operating expenses including property taxes and insurance 1,350,000; depreciation 400,000; interest on the seller's existing mortgage 1,200,000. Lindqvist uses an 8.25% discount rate and expects NOI to grow at a constant 2.0% a year.\n\nCorrin Property Trust, last fiscal year (amounts in millions): net income 62.0; depreciation of real estate 48.0; gain on sale of a property 9.0; straight-line rent adjustment (non-cash) 4.0; recurring capital expenditures 11.0. Corrin has 40.0 million shares that trade at 38.00. For a net asset value estimate, Lindqvist uses Corrin's last-year NOI of 128.0 (expected to grow 2.0% next year), a market cap rate of 6.5% applied to next year's NOI, cash of 35.0, receivables of 20.0, debt of 820.0 and other liabilities of 45.0.",
+   "stimulus": "Aino Lindqvist evaluates real estate for the Fennmark Pension Plan, a fictional plan. She is looking at a direct purchase of Harbourline Centre, a multi-tenant office building, and at shares of Corrin Property Trust, a listed equity REIT.\n\nHarbourline Centre, forecast for the next 12 months: gross potential rent 4,800,000; vacancy and collection loss 8% of gross potential rent; other income (parking) 150,000; operating expenses including property taxes and insurance 1,350,000; depreciation 400,000; interest on the seller's existing mortgage 1,200,000. Lindqvist uses an 8.25% discount rate and expects NOI to grow at a constant 2.0% a year.\n\nCorrin Property Trust, last fiscal year (amounts in millions): net income 62.0; depreciation of real estate 48.0; gain on sale of a property 9.0; straight-line rent adjustment (non-cash) 4.0; recurring capital expenditures 11.0. Corrin has 40.0 million shares that trade at 38.00. For a net asset value estimate, Lindqvist uses Corrin's last-year cash NOI of 128.0 (already net of the non-cash straight-line rent adjustment, so no further deduction is needed; expected to grow 2.0% next year), a market cap rate of 6.5% applied to next year's NOI, cash of 35.0, receivables of 20.0, debt of 820.0 and other liabilities of 45.0.",
    "stem": "Harbourline Centre's forecast net operating income (NOI) is closest to:",
    "options": [
     "A) 2,816,000",
@@ -31,20 +31,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-AI-Sebd17162-Q2",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "AI",
    "domain": "Alternative Investments",
    "skill_id": "CFA2-AI-02",
@@ -53,7 +45,7 @@
    "set_id": "CFA2-AI-Sebd17162",
    "set_position": 2,
    "set_size": 4,
-   "stimulus": "Aino Lindqvist evaluates real estate for the Fennmark Pension Plan, a fictional plan. She is looking at a direct purchase of Harbourline Centre, a multi-tenant office building, and at shares of Corrin Property Trust, a listed equity REIT.\n\nHarbourline Centre, forecast for the next 12 months: gross potential rent 4,800,000; vacancy and collection loss 8% of gross potential rent; other income (parking) 150,000; operating expenses including property taxes and insurance 1,350,000; depreciation 400,000; interest on the seller's existing mortgage 1,200,000. Lindqvist uses an 8.25% discount rate and expects NOI to grow at a constant 2.0% a year.\n\nCorrin Property Trust, last fiscal year (amounts in millions): net income 62.0; depreciation of real estate 48.0; gain on sale of a property 9.0; straight-line rent adjustment (non-cash) 4.0; recurring capital expenditures 11.0. Corrin has 40.0 million shares that trade at 38.00. For a net asset value estimate, Lindqvist uses Corrin's last-year NOI of 128.0 (expected to grow 2.0% next year), a market cap rate of 6.5% applied to next year's NOI, cash of 35.0, receivables of 20.0, debt of 820.0 and other liabilities of 45.0.",
+   "stimulus": "Aino Lindqvist evaluates real estate for the Fennmark Pension Plan, a fictional plan. She is looking at a direct purchase of Harbourline Centre, a multi-tenant office building, and at shares of Corrin Property Trust, a listed equity REIT.\n\nHarbourline Centre, forecast for the next 12 months: gross potential rent 4,800,000; vacancy and collection loss 8% of gross potential rent; other income (parking) 150,000; operating expenses including property taxes and insurance 1,350,000; depreciation 400,000; interest on the seller's existing mortgage 1,200,000. Lindqvist uses an 8.25% discount rate and expects NOI to grow at a constant 2.0% a year.\n\nCorrin Property Trust, last fiscal year (amounts in millions): net income 62.0; depreciation of real estate 48.0; gain on sale of a property 9.0; straight-line rent adjustment (non-cash) 4.0; recurring capital expenditures 11.0. Corrin has 40.0 million shares that trade at 38.00. For a net asset value estimate, Lindqvist uses Corrin's last-year cash NOI of 128.0 (already net of the non-cash straight-line rent adjustment, so no further deduction is needed; expected to grow 2.0% next year), a market cap rate of 6.5% applied to next year's NOI, cash of 35.0, receivables of 20.0, debt of 820.0 and other liabilities of 45.0.",
    "stem": "Using the income approach with Lindqvist's discount rate and growth assumption, the value of Harbourline Centre is closest to:",
    "options": [
     "A) 38,981,818",
@@ -70,20 +62,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-AI-Sebd17162-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "AI",
    "domain": "Alternative Investments",
    "skill_id": "CFA2-AI-03",
@@ -92,7 +76,7 @@
    "set_id": "CFA2-AI-Sebd17162",
    "set_position": 3,
    "set_size": 4,
-   "stimulus": "Aino Lindqvist evaluates real estate for the Fennmark Pension Plan, a fictional plan. She is looking at a direct purchase of Harbourline Centre, a multi-tenant office building, and at shares of Corrin Property Trust, a listed equity REIT.\n\nHarbourline Centre, forecast for the next 12 months: gross potential rent 4,800,000; vacancy and collection loss 8% of gross potential rent; other income (parking) 150,000; operating expenses including property taxes and insurance 1,350,000; depreciation 400,000; interest on the seller's existing mortgage 1,200,000. Lindqvist uses an 8.25% discount rate and expects NOI to grow at a constant 2.0% a year.\n\nCorrin Property Trust, last fiscal year (amounts in millions): net income 62.0; depreciation of real estate 48.0; gain on sale of a property 9.0; straight-line rent adjustment (non-cash) 4.0; recurring capital expenditures 11.0. Corrin has 40.0 million shares that trade at 38.00. For a net asset value estimate, Lindqvist uses Corrin's last-year NOI of 128.0 (expected to grow 2.0% next year), a market cap rate of 6.5% applied to next year's NOI, cash of 35.0, receivables of 20.0, debt of 820.0 and other liabilities of 45.0.",
+   "stimulus": "Aino Lindqvist evaluates real estate for the Fennmark Pension Plan, a fictional plan. She is looking at a direct purchase of Harbourline Centre, a multi-tenant office building, and at shares of Corrin Property Trust, a listed equity REIT.\n\nHarbourline Centre, forecast for the next 12 months: gross potential rent 4,800,000; vacancy and collection loss 8% of gross potential rent; other income (parking) 150,000; operating expenses including property taxes and insurance 1,350,000; depreciation 400,000; interest on the seller's existing mortgage 1,200,000. Lindqvist uses an 8.25% discount rate and expects NOI to grow at a constant 2.0% a year.\n\nCorrin Property Trust, last fiscal year (amounts in millions): net income 62.0; depreciation of real estate 48.0; gain on sale of a property 9.0; straight-line rent adjustment (non-cash) 4.0; recurring capital expenditures 11.0. Corrin has 40.0 million shares that trade at 38.00. For a net asset value estimate, Lindqvist uses Corrin's last-year cash NOI of 128.0 (already net of the non-cash straight-line rent adjustment, so no further deduction is needed; expected to grow 2.0% next year), a market cap rate of 6.5% applied to next year's NOI, cash of 35.0, receivables of 20.0, debt of 820.0 and other liabilities of 45.0.",
    "stem": "Corrin Property Trust's price-to-AFFO multiple is closest to:",
    "options": [
     "A) 17.7x",
@@ -109,20 +93,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-AI-Sebd17162-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "AI",
    "domain": "Alternative Investments",
    "skill_id": "CFA2-AI-03",
@@ -131,7 +107,7 @@
    "set_id": "CFA2-AI-Sebd17162",
    "set_position": 4,
    "set_size": 4,
-   "stimulus": "Aino Lindqvist evaluates real estate for the Fennmark Pension Plan, a fictional plan. She is looking at a direct purchase of Harbourline Centre, a multi-tenant office building, and at shares of Corrin Property Trust, a listed equity REIT.\n\nHarbourline Centre, forecast for the next 12 months: gross potential rent 4,800,000; vacancy and collection loss 8% of gross potential rent; other income (parking) 150,000; operating expenses including property taxes and insurance 1,350,000; depreciation 400,000; interest on the seller's existing mortgage 1,200,000. Lindqvist uses an 8.25% discount rate and expects NOI to grow at a constant 2.0% a year.\n\nCorrin Property Trust, last fiscal year (amounts in millions): net income 62.0; depreciation of real estate 48.0; gain on sale of a property 9.0; straight-line rent adjustment (non-cash) 4.0; recurring capital expenditures 11.0. Corrin has 40.0 million shares that trade at 38.00. For a net asset value estimate, Lindqvist uses Corrin's last-year NOI of 128.0 (expected to grow 2.0% next year), a market cap rate of 6.5% applied to next year's NOI, cash of 35.0, receivables of 20.0, debt of 820.0 and other liabilities of 45.0.",
+   "stimulus": "Aino Lindqvist evaluates real estate for the Fennmark Pension Plan, a fictional plan. She is looking at a direct purchase of Harbourline Centre, a multi-tenant office building, and at shares of Corrin Property Trust, a listed equity REIT.\n\nHarbourline Centre, forecast for the next 12 months: gross potential rent 4,800,000; vacancy and collection loss 8% of gross potential rent; other income (parking) 150,000; operating expenses including property taxes and insurance 1,350,000; depreciation 400,000; interest on the seller's existing mortgage 1,200,000. Lindqvist uses an 8.25% discount rate and expects NOI to grow at a constant 2.0% a year.\n\nCorrin Property Trust, last fiscal year (amounts in millions): net income 62.0; depreciation of real estate 48.0; gain on sale of a property 9.0; straight-line rent adjustment (non-cash) 4.0; recurring capital expenditures 11.0. Corrin has 40.0 million shares that trade at 38.00. For a net asset value estimate, Lindqvist uses Corrin's last-year cash NOI of 128.0 (already net of the non-cash straight-line rent adjustment, so no further deduction is needed; expected to grow 2.0% next year), a market cap rate of 6.5% applied to next year's NOI, cash of 35.0, receivables of 20.0, debt of 820.0 and other liabilities of 45.0.",
    "stem": "Corrin's net asset value (NAV) per share is closest to:",
    "options": [
     "A) 28.98",
@@ -139,7 +115,7 @@
     "C) 31.09"
    ],
    "correct_answer": "B",
-   "explanation": "Next-year NOI = 128.0 x 1.02 = 130.56; property value = 130.56/0.065 = 2,008.6. NAV = 2,008.6 + 35.0 + 20.0 - 820.0 - 45.0 = 1,198.6, or 29.97 per share.",
+   "explanation": "The 128.0 is already cash NOI, so the straight-line adjustment is not deducted again. Next-year NOI = 128.0 x 1.02 = 130.56; property value = 130.56/0.065 = 2,008.6. NAV = 2,008.6 + 35.0 + 20.0 - 820.0 - 45.0 = 1,198.6, or 29.97 per share.",
    "distractors": {
     "A": "Capitalises last year's NOI (128.0) instead of next year's NOI.",
     "C": "Leaves out the 45.0 of other liabilities."
@@ -148,20 +124,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-AI-S6560765f-Q1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "AI",
    "domain": "Alternative Investments",
    "skill_id": "CFA2-AI-04",
@@ -170,7 +138,7 @@
    "set_id": "CFA2-AI-S6560765f",
    "set_position": 1,
    "set_size": 4,
-   "stimulus": "Hanne Sorvik selects hedge fund managers for Bramwell Fund of Funds, a fictional firm. She is reviewing three managers.\n\nManager 1 runs merger arbitrage. Its largest current trade involves Ostrova Group's stock-for-stock offer for Pellam Foods. The offer gives 0.80 Ostrova shares for each Pellam share. Ostrova trades at 52.00 and Pellam trades at 38.20. Ignore dividends and financing costs.\n\nManager 2 runs convertible bond arbitrage. It holds 1,200 convertible bonds of Weylan Systems. Each bond converts into 25 Weylan shares, and the convertible's delta with respect to the share price is 0.55 per share of conversion value. The manager keeps the position delta-neutral using Weylan shares.\n\nManager 3 runs a discretionary global macro fund. It takes directional positions in currencies, government bonds and equity index futures based on top-down views.\n\nSorvik wants to understand each manager's position and how each strategy's returns are likely to behave, especially during periods of market stress.",
+   "stimulus": "Hanne Sorvik selects hedge fund managers for Bramwell Fund of Funds, a fictional firm. She is reviewing three managers.\n\nManager 1 runs merger arbitrage. Its largest current trade involves Ostrova Group's stock-for-stock offer for Pellam Foods. The offer gives 0.80 Ostrova shares for each Pellam share. Ostrova trades at 52.00 and Pellam trades at 38.20. Ignore dividends and financing costs.\n\nManager 2 runs convertible bond arbitrage. It holds 1,200 convertible bonds of Weylan Systems. Each bond converts into 25 Weylan shares, and the convertible's delta is 0.55 per underlying share. The manager keeps the position delta-neutral using Weylan shares.\n\nManager 3 runs a discretionary global macro fund. It takes directional positions in currencies, government bonds and equity index futures based on top-down views.\n\nSorvik wants to understand each manager's position and how each strategy's returns are likely to behave, especially during periods of market stress.",
    "stem": "For the Ostrova/Pellam trade, Manager 1's position and the gross deal spread (as a percentage of Pellam's price) are:",
    "options": [
     "A) long Pellam and short 0.80 Ostrova shares; spread of about 6.5%",
@@ -187,20 +155,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-AI-S6560765f-Q2",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "AI",
    "domain": "Alternative Investments",
    "skill_id": "CFA2-AI-04",
@@ -209,7 +169,7 @@
    "set_id": "CFA2-AI-S6560765f",
    "set_position": 2,
    "set_size": 4,
-   "stimulus": "Hanne Sorvik selects hedge fund managers for Bramwell Fund of Funds, a fictional firm. She is reviewing three managers.\n\nManager 1 runs merger arbitrage. Its largest current trade involves Ostrova Group's stock-for-stock offer for Pellam Foods. The offer gives 0.80 Ostrova shares for each Pellam share. Ostrova trades at 52.00 and Pellam trades at 38.20. Ignore dividends and financing costs.\n\nManager 2 runs convertible bond arbitrage. It holds 1,200 convertible bonds of Weylan Systems. Each bond converts into 25 Weylan shares, and the convertible's delta with respect to the share price is 0.55 per share of conversion value. The manager keeps the position delta-neutral using Weylan shares.\n\nManager 3 runs a discretionary global macro fund. It takes directional positions in currencies, government bonds and equity index futures based on top-down views.\n\nSorvik wants to understand each manager's position and how each strategy's returns are likely to behave, especially during periods of market stress.",
+   "stimulus": "Hanne Sorvik selects hedge fund managers for Bramwell Fund of Funds, a fictional firm. She is reviewing three managers.\n\nManager 1 runs merger arbitrage. Its largest current trade involves Ostrova Group's stock-for-stock offer for Pellam Foods. The offer gives 0.80 Ostrova shares for each Pellam share. Ostrova trades at 52.00 and Pellam trades at 38.20. Ignore dividends and financing costs.\n\nManager 2 runs convertible bond arbitrage. It holds 1,200 convertible bonds of Weylan Systems. Each bond converts into 25 Weylan shares, and the convertible's delta is 0.55 per underlying share. The manager keeps the position delta-neutral using Weylan shares.\n\nManager 3 runs a discretionary global macro fund. It takes directional positions in currencies, government bonds and equity index futures based on top-down views.\n\nSorvik wants to understand each manager's position and how each strategy's returns are likely to behave, especially during periods of market stress.",
    "stem": "To keep the convertible position delta-neutral, Manager 2 should hold:",
    "options": [
     "A) a short position of 16,500 Weylan shares",
@@ -226,37 +186,29 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-AI-S6560765f-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "AI",
    "domain": "Alternative Investments",
    "skill_id": "CFA2-AI-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "set_id": "CFA2-AI-S6560765f",
    "set_position": 3,
    "set_size": 4,
-   "stimulus": "Hanne Sorvik selects hedge fund managers for Bramwell Fund of Funds, a fictional firm. She is reviewing three managers.\n\nManager 1 runs merger arbitrage. Its largest current trade involves Ostrova Group's stock-for-stock offer for Pellam Foods. The offer gives 0.80 Ostrova shares for each Pellam share. Ostrova trades at 52.00 and Pellam trades at 38.20. Ignore dividends and financing costs.\n\nManager 2 runs convertible bond arbitrage. It holds 1,200 convertible bonds of Weylan Systems. Each bond converts into 25 Weylan shares, and the convertible's delta with respect to the share price is 0.55 per share of conversion value. The manager keeps the position delta-neutral using Weylan shares.\n\nManager 3 runs a discretionary global macro fund. It takes directional positions in currencies, government bonds and equity index futures based on top-down views.\n\nSorvik wants to understand each manager's position and how each strategy's returns are likely to behave, especially during periods of market stress.",
-   "stem": "Manager 1's merger arbitrage return profile is most similar to that of:",
+   "stimulus": "Hanne Sorvik selects hedge fund managers for Bramwell Fund of Funds, a fictional firm. She is reviewing three managers.\n\nManager 1 runs merger arbitrage. Its largest current trade involves Ostrova Group's stock-for-stock offer for Pellam Foods. The offer gives 0.80 Ostrova shares for each Pellam share. Ostrova trades at 52.00 and Pellam trades at 38.20. Ignore dividends and financing costs.\n\nManager 2 runs convertible bond arbitrage. It holds 1,200 convertible bonds of Weylan Systems. Each bond converts into 25 Weylan shares, and the convertible's delta is 0.55 per underlying share. The manager keeps the position delta-neutral using Weylan shares.\n\nManager 3 runs a discretionary global macro fund. It takes directional positions in currencies, government bonds and equity index futures based on top-down views.\n\nSorvik wants to understand each manager's position and how each strategy's returns are likely to behave, especially during periods of market stress.",
+   "stem": "If the Ostrova offer for Pellam collapses and Pellam falls back toward its pre-offer price, Manager 1's position is most similar to:",
    "options": [
     "A) a long call option on the equity market",
     "B) a short put option on the equity market",
     "C) a long straddle on the equity market"
    ],
    "correct_answer": "B",
-   "explanation": "Merger arbitrage earns small, steady spreads when deals close but suffers large losses when deals fail, and failures cluster in market sell-offs. This is the concave payoff of a short put.",
+   "explanation": "If the deal breaks, Pellam falls back and the position loses far more than the small spread it was earning. Merger arbitrage earns small, steady spreads when deals close but suffers large losses when deals fail, and failures cluster in market sell-offs. This is the concave payoff of a short put.",
    "distractors": {
     "A": "A long call has limited downside and open upside, the opposite of merger arbitrage's profile.",
     "C": "A long straddle gains from large moves in either direction; merger arbitrage loses in sharp sell-offs."
@@ -265,20 +217,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-AI-S6560765f-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "AI",
    "domain": "Alternative Investments",
    "skill_id": "CFA2-AI-04",
@@ -287,7 +231,7 @@
    "set_id": "CFA2-AI-S6560765f",
    "set_position": 4,
    "set_size": 4,
-   "stimulus": "Hanne Sorvik selects hedge fund managers for Bramwell Fund of Funds, a fictional firm. She is reviewing three managers.\n\nManager 1 runs merger arbitrage. Its largest current trade involves Ostrova Group's stock-for-stock offer for Pellam Foods. The offer gives 0.80 Ostrova shares for each Pellam share. Ostrova trades at 52.00 and Pellam trades at 38.20. Ignore dividends and financing costs.\n\nManager 2 runs convertible bond arbitrage. It holds 1,200 convertible bonds of Weylan Systems. Each bond converts into 25 Weylan shares, and the convertible's delta with respect to the share price is 0.55 per share of conversion value. The manager keeps the position delta-neutral using Weylan shares.\n\nManager 3 runs a discretionary global macro fund. It takes directional positions in currencies, government bonds and equity index futures based on top-down views.\n\nSorvik wants to understand each manager's position and how each strategy's returns are likely to behave, especially during periods of market stress.",
+   "stimulus": "Hanne Sorvik selects hedge fund managers for Bramwell Fund of Funds, a fictional firm. She is reviewing three managers.\n\nManager 1 runs merger arbitrage. Its largest current trade involves Ostrova Group's stock-for-stock offer for Pellam Foods. The offer gives 0.80 Ostrova shares for each Pellam share. Ostrova trades at 52.00 and Pellam trades at 38.20. Ignore dividends and financing costs.\n\nManager 2 runs convertible bond arbitrage. It holds 1,200 convertible bonds of Weylan Systems. Each bond converts into 25 Weylan shares, and the convertible's delta is 0.55 per underlying share. The manager keeps the position delta-neutral using Weylan shares.\n\nManager 3 runs a discretionary global macro fund. It takes directional positions in currencies, government bonds and equity index futures based on top-down views.\n\nSorvik wants to understand each manager's position and how each strategy's returns are likely to behave, especially during periods of market stress.",
    "stem": "Compared with Managers 1 and 2, Manager 3's returns are most likely to:",
    "options": [
     "A) depend mainly on spreads between related securities converging",
@@ -297,27 +241,19 @@
    "correct_answer": "C",
    "explanation": "Discretionary global macro funds take directional views and tend to benefit from large market moves, so their returns typically show right-tail (positive) skewness and can do well in stress periods.",
    "distractors": {
-    "A": "Spread convergence describes relative value strategies such as Managers 1 and 2, not global macro.",
+    "A": "Spread convergence describes arbitrage-type strategies such as merger arbitrage (event-driven) and convertible arbitrage (relative value), not global macro.",
     "B": "A short-volatility, negatively skewed profile is typical of merger and convertible arbitrage."
    },
    "generator": "claude-authored-sets-v1",
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-CF-S8d902967-Q1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "CF",
    "domain": "Corporate Finance",
    "skill_id": "CFA2-CF-03",
@@ -326,7 +262,7 @@
    "set_id": "CFA2-CF-S8d902967",
    "set_position": 1,
    "set_size": 4,
-   "stimulus": "Analyst Hana Kim is valuing Danvers Robotics, which makes warehouse automation systems and does all its business in the fictional emerging market of Ostravia. Danvers is not publicly traded, so Kim uses a listed developed-market comparable, Velocor Systems, which has a levered equity beta of 1.40 and a debt-to-equity ratio of 0.50. Both companies face a 25% marginal tax rate. Danvers' target debt-to-equity ratio is 0.30, and its pre-tax cost of debt is 6.0%.\n\nKim's market inputs: risk-free rate 3.5%; developed-market equity risk premium 5.5%; Ostravian USD sovereign bond spread over US Treasuries 3.0%; annualised volatility of Ostravia's equity index 1.5 times that of its sovereign bond. Kim adds a country risk premium to the equity risk premium before multiplying by beta, and she uses the Hamada (debt has zero beta) approach to unlever and relever beta.\n\nKim also learns that Ostravia's labour inspectorate is likely to fine Danvers over safety failures at its main plant. Based on comparable cases, she estimates a 60% probability of a USD 20 million fine payable in year 2. No provision has been recognised in Danvers' accounts.",
+   "stimulus": "Analyst Hana Kim is valuing Danvers Robotics, which makes warehouse automation systems and does all its business in the fictional emerging market of Ostravia. Danvers is not publicly traded, so Kim uses a listed developed-market comparable, Velocor Systems, which has a levered equity beta of 1.40 and a debt-to-equity ratio of 0.50. Both companies face a 25% marginal tax rate. Danvers' target debt-to-equity ratio is 0.30, and its pre-tax cost of debt is 8.0%, above the 6.5% yield on Ostravia's USD sovereign debt.\n\nKim's market inputs: risk-free rate 3.5%; developed-market equity risk premium 5.5%; Ostravian USD sovereign bond spread over US Treasuries 3.0%; annualised volatility of Ostravia's equity index 1.5 times that of its sovereign bond. Kim adds a country risk premium to the equity risk premium before multiplying by beta, and she uses the Hamada (debt has zero beta) approach to unlever and relever beta.\n\nKim also learns that Ostravia's labour inspectorate is likely to fine Danvers over safety failures at its main plant. Based on comparable cases, she estimates a 60% probability of a USD 20 million fine payable in year 2. No provision has been recognised in Danvers' accounts.",
    "stem": "The relevered equity beta Kim should use for Danvers is closest to:",
    "options": [
     "A) 1.40",
@@ -343,20 +279,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-CF-S8d902967-Q2",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "CF",
    "domain": "Corporate Finance",
    "skill_id": "CFA2-CF-03",
@@ -365,7 +293,7 @@
    "set_id": "CFA2-CF-S8d902967",
    "set_position": 2,
    "set_size": 4,
-   "stimulus": "Analyst Hana Kim is valuing Danvers Robotics, which makes warehouse automation systems and does all its business in the fictional emerging market of Ostravia. Danvers is not publicly traded, so Kim uses a listed developed-market comparable, Velocor Systems, which has a levered equity beta of 1.40 and a debt-to-equity ratio of 0.50. Both companies face a 25% marginal tax rate. Danvers' target debt-to-equity ratio is 0.30, and its pre-tax cost of debt is 6.0%.\n\nKim's market inputs: risk-free rate 3.5%; developed-market equity risk premium 5.5%; Ostravian USD sovereign bond spread over US Treasuries 3.0%; annualised volatility of Ostravia's equity index 1.5 times that of its sovereign bond. Kim adds a country risk premium to the equity risk premium before multiplying by beta, and she uses the Hamada (debt has zero beta) approach to unlever and relever beta.\n\nKim also learns that Ostravia's labour inspectorate is likely to fine Danvers over safety failures at its main plant. Based on comparable cases, she estimates a 60% probability of a USD 20 million fine payable in year 2. No provision has been recognised in Danvers' accounts.",
+   "stimulus": "Analyst Hana Kim is valuing Danvers Robotics, which makes warehouse automation systems and does all its business in the fictional emerging market of Ostravia. Danvers is not publicly traded, so Kim uses a listed developed-market comparable, Velocor Systems, which has a levered equity beta of 1.40 and a debt-to-equity ratio of 0.50. Both companies face a 25% marginal tax rate. Danvers' target debt-to-equity ratio is 0.30, and its pre-tax cost of debt is 8.0%, above the 6.5% yield on Ostravia's USD sovereign debt.\n\nKim's market inputs: risk-free rate 3.5%; developed-market equity risk premium 5.5%; Ostravian USD sovereign bond spread over US Treasuries 3.0%; annualised volatility of Ostravia's equity index 1.5 times that of its sovereign bond. Kim adds a country risk premium to the equity risk premium before multiplying by beta, and she uses the Hamada (debt has zero beta) approach to unlever and relever beta.\n\nKim also learns that Ostravia's labour inspectorate is likely to fine Danvers over safety failures at its main plant. Based on comparable cases, she estimates a 60% probability of a USD 20 million fine payable in year 2. No provision has been recognised in Danvers' accounts.",
    "stem": "Danvers' cost of equity under Kim's approach is closest to:",
    "options": [
     "A) 14.86%",
@@ -382,20 +310,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-CF-S8d902967-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "CF",
    "domain": "Corporate Finance",
    "skill_id": "CFA2-CF-03",
@@ -404,15 +324,15 @@
    "set_id": "CFA2-CF-S8d902967",
    "set_position": 3,
    "set_size": 4,
-   "stimulus": "Analyst Hana Kim is valuing Danvers Robotics, which makes warehouse automation systems and does all its business in the fictional emerging market of Ostravia. Danvers is not publicly traded, so Kim uses a listed developed-market comparable, Velocor Systems, which has a levered equity beta of 1.40 and a debt-to-equity ratio of 0.50. Both companies face a 25% marginal tax rate. Danvers' target debt-to-equity ratio is 0.30, and its pre-tax cost of debt is 6.0%.\n\nKim's market inputs: risk-free rate 3.5%; developed-market equity risk premium 5.5%; Ostravian USD sovereign bond spread over US Treasuries 3.0%; annualised volatility of Ostravia's equity index 1.5 times that of its sovereign bond. Kim adds a country risk premium to the equity risk premium before multiplying by beta, and she uses the Hamada (debt has zero beta) approach to unlever and relever beta.\n\nKim also learns that Ostravia's labour inspectorate is likely to fine Danvers over safety failures at its main plant. Based on comparable cases, she estimates a 60% probability of a USD 20 million fine payable in year 2. No provision has been recognised in Danvers' accounts.",
+   "stimulus": "Analyst Hana Kim is valuing Danvers Robotics, which makes warehouse automation systems and does all its business in the fictional emerging market of Ostravia. Danvers is not publicly traded, so Kim uses a listed developed-market comparable, Velocor Systems, which has a levered equity beta of 1.40 and a debt-to-equity ratio of 0.50. Both companies face a 25% marginal tax rate. Danvers' target debt-to-equity ratio is 0.30, and its pre-tax cost of debt is 8.0%, above the 6.5% yield on Ostravia's USD sovereign debt.\n\nKim's market inputs: risk-free rate 3.5%; developed-market equity risk premium 5.5%; Ostravian USD sovereign bond spread over US Treasuries 3.0%; annualised volatility of Ostravia's equity index 1.5 times that of its sovereign bond. Kim adds a country risk premium to the equity risk premium before multiplying by beta, and she uses the Hamada (debt has zero beta) approach to unlever and relever beta.\n\nKim also learns that Ostravia's labour inspectorate is likely to fine Danvers over safety failures at its main plant. Based on comparable cases, she estimates a 60% probability of a USD 20 million fine payable in year 2. No provision has been recognised in Danvers' accounts.",
    "stem": "Using the cost of equity of 15.97%, Danvers' WACC is closest to:",
    "options": [
-    "A) 13.33%",
-    "B) 13.67%",
-    "C) 12.53%"
+    "A) 13.67%",
+    "B) 14.13%",
+    "C) 12.98%"
    ],
    "correct_answer": "A",
-   "explanation": "Debt weight = 0.30 / 1.30 = 0.2308; equity weight 0.7692. WACC = 0.2308 x 6.0% x (1 - 0.25) + 0.7692 x 15.97% = 1.04% + 12.29% = 13.33%.",
+   "explanation": "Debt weight = 0.30 / 1.30 = 0.2308; equity weight 0.7692. WACC = 0.2308 x 8.0% x (1 - 0.25) + 0.7692 x 15.97% = 1.385% + 12.285% = 13.67%.",
    "distractors": {
     "B": "Leaves out the tax shield on debt.",
     "C": "Uses D/E of 0.30 as the debt weight instead of D/(D+E) = 0.231."
@@ -421,20 +341,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-CF-S8d902967-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "CF",
    "domain": "Corporate Finance",
    "skill_id": "CFA2-CF-02",
@@ -443,32 +355,24 @@
    "set_id": "CFA2-CF-S8d902967",
    "set_position": 4,
    "set_size": 4,
-   "stimulus": "Analyst Hana Kim is valuing Danvers Robotics, which makes warehouse automation systems and does all its business in the fictional emerging market of Ostravia. Danvers is not publicly traded, so Kim uses a listed developed-market comparable, Velocor Systems, which has a levered equity beta of 1.40 and a debt-to-equity ratio of 0.50. Both companies face a 25% marginal tax rate. Danvers' target debt-to-equity ratio is 0.30, and its pre-tax cost of debt is 6.0%.\n\nKim's market inputs: risk-free rate 3.5%; developed-market equity risk premium 5.5%; Ostravian USD sovereign bond spread over US Treasuries 3.0%; annualised volatility of Ostravia's equity index 1.5 times that of its sovereign bond. Kim adds a country risk premium to the equity risk premium before multiplying by beta, and she uses the Hamada (debt has zero beta) approach to unlever and relever beta.\n\nKim also learns that Ostravia's labour inspectorate is likely to fine Danvers over safety failures at its main plant. Based on comparable cases, she estimates a 60% probability of a USD 20 million fine payable in year 2. No provision has been recognised in Danvers' accounts.",
+   "stimulus": "Analyst Hana Kim is valuing Danvers Robotics, which makes warehouse automation systems and does all its business in the fictional emerging market of Ostravia. Danvers is not publicly traded, so Kim uses a listed developed-market comparable, Velocor Systems, which has a levered equity beta of 1.40 and a debt-to-equity ratio of 0.50. Both companies face a 25% marginal tax rate. Danvers' target debt-to-equity ratio is 0.30, and its pre-tax cost of debt is 8.0%, above the 6.5% yield on Ostravia's USD sovereign debt.\n\nKim's market inputs: risk-free rate 3.5%; developed-market equity risk premium 5.5%; Ostravian USD sovereign bond spread over US Treasuries 3.0%; annualised volatility of Ostravia's equity index 1.5 times that of its sovereign bond. Kim adds a country risk premium to the equity risk premium before multiplying by beta, and she uses the Hamada (debt has zero beta) approach to unlever and relever beta.\n\nKim also learns that Ostravia's labour inspectorate is likely to fine Danvers over safety failures at its main plant. Based on comparable cases, she estimates a 60% probability of a USD 20 million fine payable in year 2. No provision has been recognised in Danvers' accounts.",
    "stem": "The most appropriate way for Kim to reflect the expected safety fine in her valuation is to:",
    "options": [
-    "A) add a premium reflecting the fine to the Ostravian risk-free rate",
+    "A) add a premium for the fine to Danvers' cost of equity instead of adjusting cash flows",
     "B) deduct the USD 12 million expected fine from year-2 cash flow",
     "C) ignore the fine, because no provision has been recognised yet"
    ],
    "correct_answer": "B",
-   "explanation": "A material, firm-specific ESG cost with an estimable probability and timing is best reflected in forecast cash flows: 0.60 x 20 = 12 expected outflow in year 2. Loading it into the risk-free rate is wrong because that rate is not firm-specific. Waiting for an accounting provision would ignore a probable, value-relevant outflow.",
+   "explanation": "A material, firm-specific ESG cost with an estimable probability and timing is best reflected in forecast cash flows: 0.60 x 20 = 12 expected outflow in year 2. Loading it into the discount rate instead is a rougher treatment, reserved for risks that cannot be quantified, and it would spread a one-off, dated cost over every year's value. Waiting for an accounting provision would ignore a probable, value-relevant outflow.",
    "distractors": {
-    "A": "The risk-free rate is market-wide and cannot carry a firm-specific cost.",
+    "A": "A premium in the discount rate suits risks that cannot be estimated; here probability, amount and timing are known, so cash flows should carry the cost.",
     "C": "Valuation is forward-looking; accounting recognition rules do not decide whether a cost is valued."
    },
    "generator": "claude-authored-sets-v1",
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-CF-S03e77b6b-Q1",
@@ -784,8 +688,8 @@
   },
   {
    "question_id": "CFA2-DER-S6f60dc3f-Q1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA2-DER-01",
@@ -794,7 +698,7 @@
    "set_id": "CFA2-DER-S6f60dc3f",
    "set_position": 1,
    "set_size": 4,
-   "stimulus": "Marta Quell manages interest rate risk for Brisa Logistics, a fictional company. Brisa enters a 4-year interest rate swap, notional 50 million, with annual settlement. Brisa pays fixed and receives the market reference rate. Present value factors at the start:\n\n| Year | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| PV factor | 0.9709 | 0.9416 | 0.9115 | 0.8800 |\n\nOne year later, just after the first settlement, rates have risen. The present value factors for the three remaining settlement dates are 0.9662, 0.9320 and 0.8960.\n\nQuell's treasury committee asks her to explain the swap's economic equivalent in bond terms. A committee member also notes that the company sometimes hedges with exchange-traded interest rate futures rather than forwards. He asks how futures and forward prices on the same underlying would compare when futures prices are positively correlated with interest rates.",
+   "stimulus": "Marta Quell manages interest rate risk for Brisa Logistics, a fictional company. Brisa enters a 4-year interest rate swap, notional 50 million, with annual settlement. Brisa pays fixed and receives the market reference rate. Present value factors at the start:\n\n| Year | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| PV factor | 0.9709 | 0.9416 | 0.9115 | 0.8800 |\n\nOne year later, just after the first settlement, rates have risen. The present value factors for the three remaining settlement dates are 0.9662, 0.9320 and 0.8960.\n\nQuell's treasury committee asks her to explain the swap's economic equivalent in bond terms. A committee member also notes that the company sometimes hedges with exchange-traded interest rate futures rather than forwards. He asks how futures and forward prices on the same underlying, for example a commodity or an equity index, would compare when the futures price is positively correlated with interest rates.",
    "stem": "The fixed rate on the swap at the start is closest to:",
    "options": [
     "A) 3.00%",
@@ -811,20 +715,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-DER-S6f60dc3f-Q2",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA2-DER-01",
@@ -833,7 +729,7 @@
    "set_id": "CFA2-DER-S6f60dc3f",
    "set_position": 2,
    "set_size": 4,
-   "stimulus": "Marta Quell manages interest rate risk for Brisa Logistics, a fictional company. Brisa enters a 4-year interest rate swap, notional 50 million, with annual settlement. Brisa pays fixed and receives the market reference rate. Present value factors at the start:\n\n| Year | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| PV factor | 0.9709 | 0.9416 | 0.9115 | 0.8800 |\n\nOne year later, just after the first settlement, rates have risen. The present value factors for the three remaining settlement dates are 0.9662, 0.9320 and 0.8960.\n\nQuell's treasury committee asks her to explain the swap's economic equivalent in bond terms. A committee member also notes that the company sometimes hedges with exchange-traded interest rate futures rather than forwards. He asks how futures and forward prices on the same underlying would compare when futures prices are positively correlated with interest rates.",
+   "stimulus": "Marta Quell manages interest rate risk for Brisa Logistics, a fictional company. Brisa enters a 4-year interest rate swap, notional 50 million, with annual settlement. Brisa pays fixed and receives the market reference rate. Present value factors at the start:\n\n| Year | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| PV factor | 0.9709 | 0.9416 | 0.9115 | 0.8800 |\n\nOne year later, just after the first settlement, rates have risen. The present value factors for the three remaining settlement dates are 0.9662, 0.9320 and 0.8960.\n\nQuell's treasury committee asks her to explain the swap's economic equivalent in bond terms. A committee member also notes that the company sometimes hedges with exchange-traded interest rate futures rather than forwards. He asks how futures and forward prices on the same underlying, for example a commodity or an equity index, would compare when the futures price is positively correlated with interest rates.",
    "stem": "One year later, the value of the swap to Brisa is closest to:",
    "options": [
     "A) +0.72 million",
@@ -850,20 +746,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-DER-S6f60dc3f-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA2-DER-01",
@@ -872,7 +760,7 @@
    "set_id": "CFA2-DER-S6f60dc3f",
    "set_position": 3,
    "set_size": 4,
-   "stimulus": "Marta Quell manages interest rate risk for Brisa Logistics, a fictional company. Brisa enters a 4-year interest rate swap, notional 50 million, with annual settlement. Brisa pays fixed and receives the market reference rate. Present value factors at the start:\n\n| Year | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| PV factor | 0.9709 | 0.9416 | 0.9115 | 0.8800 |\n\nOne year later, just after the first settlement, rates have risen. The present value factors for the three remaining settlement dates are 0.9662, 0.9320 and 0.8960.\n\nQuell's treasury committee asks her to explain the swap's economic equivalent in bond terms. A committee member also notes that the company sometimes hedges with exchange-traded interest rate futures rather than forwards. He asks how futures and forward prices on the same underlying would compare when futures prices are positively correlated with interest rates.",
+   "stimulus": "Marta Quell manages interest rate risk for Brisa Logistics, a fictional company. Brisa enters a 4-year interest rate swap, notional 50 million, with annual settlement. Brisa pays fixed and receives the market reference rate. Present value factors at the start:\n\n| Year | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| PV factor | 0.9709 | 0.9416 | 0.9115 | 0.8800 |\n\nOne year later, just after the first settlement, rates have risen. The present value factors for the three remaining settlement dates are 0.9662, 0.9320 and 0.8960.\n\nQuell's treasury committee asks her to explain the swap's economic equivalent in bond terms. A committee member also notes that the company sometimes hedges with exchange-traded interest rate futures rather than forwards. He asks how futures and forward prices on the same underlying, for example a commodity or an equity index, would compare when the futures price is positively correlated with interest rates.",
    "stem": "From Brisa's point of view, the swap is equivalent to:",
    "options": [
     "A) issuing a fixed-rate bond and buying a floating-rate note",
@@ -889,29 +777,21 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-DER-S6f60dc3f-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA2-DER-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "set_id": "CFA2-DER-S6f60dc3f",
    "set_position": 4,
    "set_size": 4,
-   "stimulus": "Marta Quell manages interest rate risk for Brisa Logistics, a fictional company. Brisa enters a 4-year interest rate swap, notional 50 million, with annual settlement. Brisa pays fixed and receives the market reference rate. Present value factors at the start:\n\n| Year | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| PV factor | 0.9709 | 0.9416 | 0.9115 | 0.8800 |\n\nOne year later, just after the first settlement, rates have risen. The present value factors for the three remaining settlement dates are 0.9662, 0.9320 and 0.8960.\n\nQuell's treasury committee asks her to explain the swap's economic equivalent in bond terms. A committee member also notes that the company sometimes hedges with exchange-traded interest rate futures rather than forwards. He asks how futures and forward prices on the same underlying would compare when futures prices are positively correlated with interest rates.",
+   "stimulus": "Marta Quell manages interest rate risk for Brisa Logistics, a fictional company. Brisa enters a 4-year interest rate swap, notional 50 million, with annual settlement. Brisa pays fixed and receives the market reference rate. Present value factors at the start:\n\n| Year | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| PV factor | 0.9709 | 0.9416 | 0.9115 | 0.8800 |\n\nOne year later, just after the first settlement, rates have risen. The present value factors for the three remaining settlement dates are 0.9662, 0.9320 and 0.8960.\n\nQuell's treasury committee asks her to explain the swap's economic equivalent in bond terms. A committee member also notes that the company sometimes hedges with exchange-traded interest rate futures rather than forwards. He asks how futures and forward prices on the same underlying, for example a commodity or an equity index, would compare when the futures price is positively correlated with interest rates.",
    "stem": "When futures prices are positively correlated with interest rates, futures prices compared with forward prices on the same underlying are most likely:",
    "options": [
     "A) lower, because daily settlement losses tend to be financed at higher rates",
@@ -928,15 +808,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-DER-Se8f43297-Q1",
@@ -1174,8 +1046,8 @@
   },
   {
    "question_id": "CFA2-ECO-S21dcba1c-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ECO",
    "domain": "Economics",
    "skill_id": "CFA2-ECO-01",
@@ -1185,7 +1057,7 @@
    "set_position": 3,
    "set_size": 4,
    "stimulus": "Selma Haugen, a currency strategist at Rivenmoor Bank, covers the Norvalian krona (NVK), the Castellan dollar (CSD) and the Teravian franc (TVF), all currencies of fictional economies. Quotes are price currency per unit of base currency (for example, NVK/CSD is the number of NVK per one CSD).\n\n| Quote | Bid | Ask |\n|---|---|---|\n| NVK/CSD spot | 7.4210 | 7.4230 |\n| TVF/CSD spot | 0.9150 | 0.9160 |\n\nAnnual money-market rates (actual/360): NVK 3.80%, CSD 1.20%.\n\nHaugen notes three further items:\n1. A client plans to hedge with a 180-day NVK/CSD forward priced off the spot mid-rate of 7.4220.\n2. A year ago, a hedge fund borrowed CSD at 1.20% for one year and invested the proceeds in a one-year NVK deposit at 3.80%, converting at 7.4220. Today, at maturity, NVK/CSD is 7.6000.\n3. Norvalia, which has high capital mobility and a floating currency, has just announced a large fiscal expansion. At the same time its central bank has raised its policy rate sharply.",
-   "stem": "The hedge fund's one-year carry trade return, as a percentage of the CSD amount borrowed, is closest to:",
+   "stem": "Treating each annual rate as applying to a full year, the hedge fund's one-year carry trade return, as a percentage of the CSD amount borrowed, is closest to:",
    "options": [
     "A) 2.60%",
     "B) 0.17%",
@@ -1201,15 +1073,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-ECO-S21dcba1c-Q4",
@@ -1564,8 +1428,8 @@
   },
   {
    "question_id": "CFA2-EQ-S706584df-Q1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "EQ",
    "domain": "Equities",
    "skill_id": "CFA2-EQ-02",
@@ -1574,7 +1438,7 @@
    "set_id": "CFA2-EQ-S706584df",
    "set_position": 1,
    "set_size": 4,
-   "stimulus": "Analyst Owen Brennan covers Saltmere Water, a regulated utility. Brennan's base case for Saltmere:\n\n| Input | Value |\n|---|---|\n| Book value per share, start of year (B0) | USD 25.00 |\n| Expected return on equity (constant) | 12% |\n| Expected EPS next year (E1) | USD 3.00 |\n| Expected dividend next year (D1) | USD 2.00 |\n| Required return on equity | 8% |\n| Long-term dividend and earnings growth | 4% |\n\nBrennan checks that his inputs are internally consistent: retention is one-third, so sustainable growth is 12% x 1/3 = 4%. He values Saltmere with both a Gordon growth model and a single-stage residual income model, assuming clean surplus accounting.\n\nIn an alternative scenario linked to a pending rate case, Brennan assumes D1 is still USD 2.00, dividends grow 10% in year 2, and growth then falls permanently to 4% from year 3 on. He is also assessing whether residual income valuation would suit Corrin Biotech, a loss-making early-stage firm that pays no dividends and expects negative free cash flow for at least five years but has reliable, IFRS-compliant book values.",
+   "stimulus": "Analyst Owen Brennan covers Saltmere Water, a regulated utility. Brennan's base case for Saltmere:\n\n| Input | Value |\n|---|---|\n| Book value per share, start of year (B0) | USD 25.00 |\n| Expected return on equity (constant) | 12% |\n| Expected EPS next year (E1) | USD 3.00 |\n| Expected dividend next year (D1) | USD 2.00 |\n| Required return on equity | 8% |\n| Long-term dividend and earnings growth | 4% |\n\nBrennan checks that his inputs are internally consistent: retention is one-third, so sustainable growth is 12% x 1/3 = 4%. He values Saltmere with both a Gordon growth model and a single-stage residual income model, assuming clean surplus accounting.\n\nIn an alternative scenario linked to a pending rate case, Brennan assumes D1 is still USD 2.00, dividends grow 10% in year 2, and growth then falls permanently to 4% from year 3 on. He is also assessing whether residual income valuation would suit Verrin Biotech, a loss-making early-stage firm that pays no dividends and expects negative free cash flow for at least five years but has reliable, IFRS-compliant book values.",
    "stem": "Under the base case, the present value of growth opportunities (PVGO) per Saltmere share is closest to:",
    "options": [
     "A) USD 12.50",
@@ -1591,20 +1455,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-EQ-S706584df-Q2",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "EQ",
    "domain": "Equities",
    "skill_id": "CFA2-EQ-05",
@@ -1613,7 +1469,7 @@
    "set_id": "CFA2-EQ-S706584df",
    "set_position": 2,
    "set_size": 4,
-   "stimulus": "Analyst Owen Brennan covers Saltmere Water, a regulated utility. Brennan's base case for Saltmere:\n\n| Input | Value |\n|---|---|\n| Book value per share, start of year (B0) | USD 25.00 |\n| Expected return on equity (constant) | 12% |\n| Expected EPS next year (E1) | USD 3.00 |\n| Expected dividend next year (D1) | USD 2.00 |\n| Required return on equity | 8% |\n| Long-term dividend and earnings growth | 4% |\n\nBrennan checks that his inputs are internally consistent: retention is one-third, so sustainable growth is 12% x 1/3 = 4%. He values Saltmere with both a Gordon growth model and a single-stage residual income model, assuming clean surplus accounting.\n\nIn an alternative scenario linked to a pending rate case, Brennan assumes D1 is still USD 2.00, dividends grow 10% in year 2, and growth then falls permanently to 4% from year 3 on. He is also assessing whether residual income valuation would suit Corrin Biotech, a loss-making early-stage firm that pays no dividends and expects negative free cash flow for at least five years but has reliable, IFRS-compliant book values.",
+   "stimulus": "Analyst Owen Brennan covers Saltmere Water, a regulated utility. Brennan's base case for Saltmere:\n\n| Input | Value |\n|---|---|\n| Book value per share, start of year (B0) | USD 25.00 |\n| Expected return on equity (constant) | 12% |\n| Expected EPS next year (E1) | USD 3.00 |\n| Expected dividend next year (D1) | USD 2.00 |\n| Required return on equity | 8% |\n| Long-term dividend and earnings growth | 4% |\n\nBrennan checks that his inputs are internally consistent: retention is one-third, so sustainable growth is 12% x 1/3 = 4%. He values Saltmere with both a Gordon growth model and a single-stage residual income model, assuming clean surplus accounting.\n\nIn an alternative scenario linked to a pending rate case, Brennan assumes D1 is still USD 2.00, dividends grow 10% in year 2, and growth then falls permanently to 4% from year 3 on. He is also assessing whether residual income valuation would suit Verrin Biotech, a loss-making early-stage firm that pays no dividends and expects negative free cash flow for at least five years but has reliable, IFRS-compliant book values.",
    "stem": "Saltmere's justified price-to-book ratio from the single-stage residual income model is closest to:",
    "options": [
     "A) 1.5",
@@ -1630,20 +1486,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-EQ-S706584df-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "EQ",
    "domain": "Equities",
    "skill_id": "CFA2-EQ-02",
@@ -1652,7 +1500,7 @@
    "set_id": "CFA2-EQ-S706584df",
    "set_position": 3,
    "set_size": 4,
-   "stimulus": "Analyst Owen Brennan covers Saltmere Water, a regulated utility. Brennan's base case for Saltmere:\n\n| Input | Value |\n|---|---|\n| Book value per share, start of year (B0) | USD 25.00 |\n| Expected return on equity (constant) | 12% |\n| Expected EPS next year (E1) | USD 3.00 |\n| Expected dividend next year (D1) | USD 2.00 |\n| Required return on equity | 8% |\n| Long-term dividend and earnings growth | 4% |\n\nBrennan checks that his inputs are internally consistent: retention is one-third, so sustainable growth is 12% x 1/3 = 4%. He values Saltmere with both a Gordon growth model and a single-stage residual income model, assuming clean surplus accounting.\n\nIn an alternative scenario linked to a pending rate case, Brennan assumes D1 is still USD 2.00, dividends grow 10% in year 2, and growth then falls permanently to 4% from year 3 on. He is also assessing whether residual income valuation would suit Corrin Biotech, a loss-making early-stage firm that pays no dividends and expects negative free cash flow for at least five years but has reliable, IFRS-compliant book values.",
+   "stimulus": "Analyst Owen Brennan covers Saltmere Water, a regulated utility. Brennan's base case for Saltmere:\n\n| Input | Value |\n|---|---|\n| Book value per share, start of year (B0) | USD 25.00 |\n| Expected return on equity (constant) | 12% |\n| Expected EPS next year (E1) | USD 3.00 |\n| Expected dividend next year (D1) | USD 2.00 |\n| Required return on equity | 8% |\n| Long-term dividend and earnings growth | 4% |\n\nBrennan checks that his inputs are internally consistent: retention is one-third, so sustainable growth is 12% x 1/3 = 4%. He values Saltmere with both a Gordon growth model and a single-stage residual income model, assuming clean surplus accounting.\n\nIn an alternative scenario linked to a pending rate case, Brennan assumes D1 is still USD 2.00, dividends grow 10% in year 2, and growth then falls permanently to 4% from year 3 on. He is also assessing whether residual income valuation would suit Verrin Biotech, a loss-making early-stage firm that pays no dividends and expects negative free cash flow for at least five years but has reliable, IFRS-compliant book values.",
    "stem": "Under the alternative scenario, Saltmere's intrinsic value per share is closest to:",
    "options": [
     "A) USD 49.15",
@@ -1669,20 +1517,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-EQ-S706584df-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "EQ",
    "domain": "Equities",
    "skill_id": "CFA2-EQ-05",
@@ -1691,8 +1531,8 @@
    "set_id": "CFA2-EQ-S706584df",
    "set_position": 4,
    "set_size": 4,
-   "stimulus": "Analyst Owen Brennan covers Saltmere Water, a regulated utility. Brennan's base case for Saltmere:\n\n| Input | Value |\n|---|---|\n| Book value per share, start of year (B0) | USD 25.00 |\n| Expected return on equity (constant) | 12% |\n| Expected EPS next year (E1) | USD 3.00 |\n| Expected dividend next year (D1) | USD 2.00 |\n| Required return on equity | 8% |\n| Long-term dividend and earnings growth | 4% |\n\nBrennan checks that his inputs are internally consistent: retention is one-third, so sustainable growth is 12% x 1/3 = 4%. He values Saltmere with both a Gordon growth model and a single-stage residual income model, assuming clean surplus accounting.\n\nIn an alternative scenario linked to a pending rate case, Brennan assumes D1 is still USD 2.00, dividends grow 10% in year 2, and growth then falls permanently to 4% from year 3 on. He is also assessing whether residual income valuation would suit Corrin Biotech, a loss-making early-stage firm that pays no dividends and expects negative free cash flow for at least five years but has reliable, IFRS-compliant book values.",
-   "stem": "Residual income valuation is most likely appropriate for Corrin Biotech because Corrin:",
+   "stimulus": "Analyst Owen Brennan covers Saltmere Water, a regulated utility. Brennan's base case for Saltmere:\n\n| Input | Value |\n|---|---|\n| Book value per share, start of year (B0) | USD 25.00 |\n| Expected return on equity (constant) | 12% |\n| Expected EPS next year (E1) | USD 3.00 |\n| Expected dividend next year (D1) | USD 2.00 |\n| Required return on equity | 8% |\n| Long-term dividend and earnings growth | 4% |\n\nBrennan checks that his inputs are internally consistent: retention is one-third, so sustainable growth is 12% x 1/3 = 4%. He values Saltmere with both a Gordon growth model and a single-stage residual income model, assuming clean surplus accounting.\n\nIn an alternative scenario linked to a pending rate case, Brennan assumes D1 is still USD 2.00, dividends grow 10% in year 2, and growth then falls permanently to 4% from year 3 on. He is also assessing whether residual income valuation would suit Verrin Biotech, a loss-making early-stage firm that pays no dividends and expects negative free cash flow for at least five years but has reliable, IFRS-compliant book values.",
+   "stem": "Residual income valuation is most likely appropriate for Verrin Biotech because Corrin:",
    "options": [
     "A) has many large items that bypass the income statement each year",
     "B) pays no dividends and has negative near-term free cash flow",
@@ -1708,15 +1548,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-EQ-Sdcc53f8d-Q1",
@@ -1954,12 +1786,12 @@
   },
   {
    "question_id": "CFA2-EQ-Sab21d3ba-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "EQ",
    "domain": "Equities",
    "skill_id": "CFA2-EQ-06",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "set_id": "CFA2-EQ-Sab21d3ba",
    "set_position": 3,
@@ -1981,15 +1813,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-EQ-Sab21d3ba-Q4",
@@ -2032,8 +1856,8 @@
   },
   {
    "question_id": "CFA2-ETH-S9d52d923-Q1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA2-ETH-03",
@@ -2045,7 +1869,7 @@
    "stimulus": "Mara Velde, a charterholder, covers mining companies for Kestrel Ridge Securities, a broker-dealer that publishes research for institutional clients and also runs an investment banking department. Kestrel is lead underwriter for a bond issue that Tarnwick Mining plans to close next month. Velde has rated Tarnwick a buy for two years.\n\nEvent 1: Working only from public data on falling copper prices and rising energy costs, Velde concludes that Tarnwick should be cut to sell. Before she publishes, Kestrel's head of investment banking asks her to keep the buy rating until the bond deal closes, reminding her that part of her bonus depends on banking revenue.\n\nEvent 2: At an industry dinner the following week, Tarnwick's chief financial officer tells Velde privately that its largest pit has flooded and that quarterly output will be roughly 30% below guidance. The company intends to announce this in two weeks.\n\nEvent 3: Velde's draft report contains the sentence: \"Tarnwick will grow copper output by 12% a year through 2030.\" The figure comes from a long-range plan that management presented at an investor day.\n\nEvent 4: Velde owns 2,000 Tarnwick shares in her personal account, bought two years ago. Kestrel's policy requires analysts to report such holdings to the compliance department only, and she has done so.",
    "stem": "Regarding the information the chief financial officer gave her in Event 2, Velde should most appropriately:",
    "options": [
-    "A) downgrade Tarnwick at once and give all clients the reason at the same time.",
+    "A) downgrade Tarnwick at once, citing the flooding, and give all clients the reason at the same time.",
     "B) not act on it and encourage Tarnwick to disclose it to the public promptly.",
     "C) trade on it for clients only after telling compliance where it came from."
    ],
@@ -2059,15 +1883,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-ETH-S9d52d923-Q2",
@@ -2149,12 +1965,12 @@
   },
   {
    "question_id": "CFA2-ETH-S9d52d923-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA2-ETH-07",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "set_id": "CFA2-ETH-S9d52d923",
    "set_position": 4,
@@ -2176,15 +1992,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-ETH-Sb2dca5d2-Q1",
@@ -2227,8 +2035,8 @@
   },
   {
    "question_id": "CFA2-ETH-Sb2dca5d2-Q2",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA2-ETH-07",
@@ -2238,7 +2046,7 @@
    "set_position": 2,
    "set_size": 4,
    "stimulus": "Jonas Ekvall, a charterholder, manages discretionary accounts at Brenholt Private Wealth.\n\nIPO allocation: Brenholt received 6,000 shares of an oversubscribed initial public offering by Solvane Biotech, far fewer than it ordered. Ekvall judges the issue suitable for 40 accounts, one of which belongs to his father, a client who pays Brenholt's standard fees. Ekvall gives all 6,000 shares to the five largest accounts, saying they \"bring in most of the firm's revenue\". He leaves his father's account out to avoid any appearance of a conflict.\n\nCustody referrals: Harlow Brokerage pays Brenholt a fee for every client it refers to Harlow's custody service. Brenholt's management approved the arrangement, but clients are not told about it. Ekvall has referred 12 clients this year.\n\nClient bonus: Client Ines Corvo offers Ekvall a week at her holiday villa in any year in which her portfolio beats its benchmark by at least 2 percentage points. Ekvall accepts orally and plans to mention it to his supervisor at his year-end review.\n\nCorvo's account: Corvo's investment policy statement names capital preservation as the main objective and a three-year horizon, as she plans to buy a house. During a phone call she tells Ekvall to \"do whatever makes money\". He then puts 30% of her account into a leveraged emerging-market equity fund.",
-   "stem": "With respect to the custody referral arrangement with Harlow Brokerage, Brenholt and Ekvall are most likely:",
+   "stem": "With respect to the custody referral arrangement with Harlow Brokerage, Ekvall is most likely:",
    "options": [
     "A) in compliance, because the fee is paid to Brenholt and not to Ekvall.",
     "B) in compliance, because Brenholt's management has approved it.",
@@ -2254,15 +2062,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-ETH-Sb2dca5d2-Q3",
@@ -2305,12 +2105,12 @@
   },
   {
    "question_id": "CFA2-ETH-Sb2dca5d2-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA2-ETH-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "set_id": "CFA2-ETH-Sb2dca5d2",
    "set_position": 4,
@@ -2319,33 +2119,25 @@
    "stem": "Regarding Corvo's account, Ekvall's most appropriate course of action is to:",
    "options": [
     "A) keep the fund position, as her phone instruction widened his discretion.",
-    "B) keep the position but have Corvo sign a waiver acknowledging its risk.",
+    "B) reduce the position by half and document her phone instruction.",
     "C) bring the account back in line with her policy statement unless it is updated."
    ],
    "correct_answer": "C",
-   "explanation": "The Standard on suitability requires investment actions to be consistent with the client's written objectives and constraints. A vague remark in a phone call does not replace a policy statement that stresses capital preservation over a short horizon. If Corvo's circumstances or risk tolerance have truly changed, Ekvall should update the policy statement first; until then the leveraged position should be removed. A risk waiver does not make an unsuitable discretionary investment suitable.",
+   "explanation": "The Standard on suitability requires investment actions to be consistent with the client's written objectives and constraints. A vague remark in a phone call does not replace a policy statement that stresses capital preservation over a short horizon. If Corvo's circumstances or risk tolerance have truly changed, Ekvall should update the policy statement first; until then the leveraged position should be removed. Halving the position or documenting the phone call does not fix the mismatch with the policy statement.",
    "distractors": {
     "A": "An informal comment does not override the documented objectives and constraints; any change must be reflected in an updated policy statement.",
-    "B": "A waiver may document an unsolicited client trade, but this was Ekvall's discretionary decision and remains unsuitable for the stated objectives."
+    "B": "A partial reduction still leaves the account out of line with the documented objectives; only an updated policy statement can change them."
    },
    "generator": "claude-authored-sets-v1",
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-ETH-Sb057b659-Q1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA2-ETH-05",
@@ -2354,7 +2146,7 @@
    "set_id": "CFA2-ETH-Sb057b659",
    "set_position": 1,
    "set_size": 4,
-   "stimulus": "Dario Lenz, a charterholder, is a senior equity analyst at Quillon Asset Management. He has no non-compete or non-solicitation agreement. He plans to leave Quillon in three weeks to start his own advisory firm and has told nobody at Quillon.\n\nWhile still employed, Lenz does the following:\n- On weekends, he registers his new firm with the regulator and signs a lease for office space.\n- From his personal email account, he writes to 15 Quillon clients telling them he is leaving and inviting them to move their accounts to his new firm once it opens.\n- On his last day, he copies onto a USB drive the valuation models he built at Quillon during working hours, planning to use them at his new firm.\n\nLeah Moreno, Quillon's head of research and Lenz's supervisor, learns of the emails from a client. She calls Lenz, who promises not to contact any more clients. Because he is leaving within days anyway, Moreno takes no further action.\n\nAfter Lenz opens his firm, its website states: \"Dario Lenz passed all three levels of the charter examinations on his first attempts, which proves he will deliver superior returns for his clients.\" The first part of the sentence is true.",
+   "stimulus": "Dario Lenz, a charterholder, is a senior equity analyst at Quillon Asset Management. He has no non-compete or non-solicitation agreement. He plans to leave Quillon in three weeks to start his own advisory firm and has told nobody at Quillon.\n\nWhile still employed, Lenz does the following:\n- On weekends, he registers his new firm with the regulator and signs a lease for office space.\n- From his personal email account, he writes to 15 Quillon clients telling them he is leaving and inviting them to move their accounts to his new firm once it opens.\n- On his last day, he copies onto a USB drive the valuation models he built at Quillon during working hours, planning to use them at his new firm.\n\nLeah Moreno, CFA, Quillon's head of research and Lenz's supervisor, learns of the emails from a client. She calls Lenz, who promises not to contact any more clients. Because he is leaving within days anyway, Moreno takes no further action.\n\nAfter Lenz opens his firm, its website states: \"Dario Lenz passed all three levels of the charter examinations on his first attempts, which proves he will deliver superior returns for his clients.\" The first part of the sentence is true.",
    "stem": "Which of Lenz's preparatory activities while still at Quillon most likely violates his duty of loyalty to his employer?",
    "options": [
     "A) Registering his new advisory firm with the regulator",
@@ -2371,20 +2163,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-ETH-Sb057b659-Q2",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA2-ETH-06",
@@ -2393,7 +2177,7 @@
    "set_id": "CFA2-ETH-Sb057b659",
    "set_position": 2,
    "set_size": 4,
-   "stimulus": "Dario Lenz, a charterholder, is a senior equity analyst at Quillon Asset Management. He has no non-compete or non-solicitation agreement. He plans to leave Quillon in three weeks to start his own advisory firm and has told nobody at Quillon.\n\nWhile still employed, Lenz does the following:\n- On weekends, he registers his new firm with the regulator and signs a lease for office space.\n- From his personal email account, he writes to 15 Quillon clients telling them he is leaving and inviting them to move their accounts to his new firm once it opens.\n- On his last day, he copies onto a USB drive the valuation models he built at Quillon during working hours, planning to use them at his new firm.\n\nLeah Moreno, Quillon's head of research and Lenz's supervisor, learns of the emails from a client. She calls Lenz, who promises not to contact any more clients. Because he is leaving within days anyway, Moreno takes no further action.\n\nAfter Lenz opens his firm, its website states: \"Dario Lenz passed all three levels of the charter examinations on his first attempts, which proves he will deliver superior returns for his clients.\" The first part of the sentence is true.",
+   "stimulus": "Dario Lenz, a charterholder, is a senior equity analyst at Quillon Asset Management. He has no non-compete or non-solicitation agreement. He plans to leave Quillon in three weeks to start his own advisory firm and has told nobody at Quillon.\n\nWhile still employed, Lenz does the following:\n- On weekends, he registers his new firm with the regulator and signs a lease for office space.\n- From his personal email account, he writes to 15 Quillon clients telling them he is leaving and inviting them to move their accounts to his new firm once it opens.\n- On his last day, he copies onto a USB drive the valuation models he built at Quillon during working hours, planning to use them at his new firm.\n\nLeah Moreno, CFA, Quillon's head of research and Lenz's supervisor, learns of the emails from a client. She calls Lenz, who promises not to contact any more clients. Because he is leaving within days anyway, Moreno takes no further action.\n\nAfter Lenz opens his firm, its website states: \"Dario Lenz passed all three levels of the charter examinations on his first attempts, which proves he will deliver superior returns for his clients.\" The first part of the sentence is true.",
    "stem": "Under the Standards, the valuation models Lenz copied are best described as:",
    "options": [
     "A) Quillon's records, which he may not take without Quillon's permission.",
@@ -2401,7 +2185,7 @@
     "C) usable at his new firm if he first deletes all Quillon client data."
    ],
    "correct_answer": "A",
-   "explanation": "Research records and models created during employment are the property of the employer. Under the Standards on record retention and loyalty, Lenz may not take them without permission. After he leaves he may rebuild his work from memory and public sources, but not from copies of the firm's files. Removing client data does not change who owns the models.",
+   "explanation": "Research records and models created during employment are the property of the employer. Under the Standards on record retention and loyalty, Lenz may not take them without permission. After he leaves he may re-create supporting records at the new firm only from public sources or information obtained directly from the covered companies, not from memory and not from copies of Quillon's files. Removing client data does not change who owns the models.",
    "distractors": {
     "B": "Work created in the course of employment belongs to the employer, even if the employee personally built it.",
     "C": "Ownership, not only client confidentiality, is the issue; deleting client data does not give him the right to take the models."
@@ -2410,20 +2194,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-ETH-Sb057b659-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA2-ETH-05",
@@ -2432,7 +2208,7 @@
    "set_id": "CFA2-ETH-Sb057b659",
    "set_position": 3,
    "set_size": 4,
-   "stimulus": "Dario Lenz, a charterholder, is a senior equity analyst at Quillon Asset Management. He has no non-compete or non-solicitation agreement. He plans to leave Quillon in three weeks to start his own advisory firm and has told nobody at Quillon.\n\nWhile still employed, Lenz does the following:\n- On weekends, he registers his new firm with the regulator and signs a lease for office space.\n- From his personal email account, he writes to 15 Quillon clients telling them he is leaving and inviting them to move their accounts to his new firm once it opens.\n- On his last day, he copies onto a USB drive the valuation models he built at Quillon during working hours, planning to use them at his new firm.\n\nLeah Moreno, Quillon's head of research and Lenz's supervisor, learns of the emails from a client. She calls Lenz, who promises not to contact any more clients. Because he is leaving within days anyway, Moreno takes no further action.\n\nAfter Lenz opens his firm, its website states: \"Dario Lenz passed all three levels of the charter examinations on his first attempts, which proves he will deliver superior returns for his clients.\" The first part of the sentence is true.",
+   "stimulus": "Dario Lenz, a charterholder, is a senior equity analyst at Quillon Asset Management. He has no non-compete or non-solicitation agreement. He plans to leave Quillon in three weeks to start his own advisory firm and has told nobody at Quillon.\n\nWhile still employed, Lenz does the following:\n- On weekends, he registers his new firm with the regulator and signs a lease for office space.\n- From his personal email account, he writes to 15 Quillon clients telling them he is leaving and inviting them to move their accounts to his new firm once it opens.\n- On his last day, he copies onto a USB drive the valuation models he built at Quillon during working hours, planning to use them at his new firm.\n\nLeah Moreno, CFA, Quillon's head of research and Lenz's supervisor, learns of the emails from a client. She calls Lenz, who promises not to contact any more clients. Because he is leaving within days anyway, Moreno takes no further action.\n\nAfter Lenz opens his firm, its website states: \"Dario Lenz passed all three levels of the charter examinations on his first attempts, which proves he will deliver superior returns for his clients.\" The first part of the sentence is true.",
    "stem": "Moreno's response to learning of Lenz's emails is best described as:",
    "options": [
     "A) adequate, because Lenz promised not to contact any further clients.",
@@ -2449,20 +2225,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-ETH-Sb057b659-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA2-ETH-08",
@@ -2471,7 +2239,7 @@
    "set_id": "CFA2-ETH-Sb057b659",
    "set_position": 4,
    "set_size": 4,
-   "stimulus": "Dario Lenz, a charterholder, is a senior equity analyst at Quillon Asset Management. He has no non-compete or non-solicitation agreement. He plans to leave Quillon in three weeks to start his own advisory firm and has told nobody at Quillon.\n\nWhile still employed, Lenz does the following:\n- On weekends, he registers his new firm with the regulator and signs a lease for office space.\n- From his personal email account, he writes to 15 Quillon clients telling them he is leaving and inviting them to move their accounts to his new firm once it opens.\n- On his last day, he copies onto a USB drive the valuation models he built at Quillon during working hours, planning to use them at his new firm.\n\nLeah Moreno, Quillon's head of research and Lenz's supervisor, learns of the emails from a client. She calls Lenz, who promises not to contact any more clients. Because he is leaving within days anyway, Moreno takes no further action.\n\nAfter Lenz opens his firm, its website states: \"Dario Lenz passed all three levels of the charter examinations on his first attempts, which proves he will deliver superior returns for his clients.\" The first part of the sentence is true.",
+   "stimulus": "Dario Lenz, a charterholder, is a senior equity analyst at Quillon Asset Management. He has no non-compete or non-solicitation agreement. He plans to leave Quillon in three weeks to start his own advisory firm and has told nobody at Quillon.\n\nWhile still employed, Lenz does the following:\n- On weekends, he registers his new firm with the regulator and signs a lease for office space.\n- From his personal email account, he writes to 15 Quillon clients telling them he is leaving and inviting them to move their accounts to his new firm once it opens.\n- On his last day, he copies onto a USB drive the valuation models he built at Quillon during working hours, planning to use them at his new firm.\n\nLeah Moreno, CFA, Quillon's head of research and Lenz's supervisor, learns of the emails from a client. She calls Lenz, who promises not to contact any more clients. Because he is leaving within days anyway, Moreno takes no further action.\n\nAfter Lenz opens his firm, its website states: \"Dario Lenz passed all three levels of the charter examinations on his first attempts, which proves he will deliver superior returns for his clients.\" The first part of the sentence is true.",
    "stem": "The statement on the website of Lenz's new firm most likely:",
    "options": [
     "A) violates the Standards, as it claims the exams indicate superior results.",
@@ -2488,15 +2256,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-FI-S6daf0b2f-Q1",
@@ -2539,8 +2299,8 @@
   },
   {
    "question_id": "CFA2-FI-S6daf0b2f-Q2",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FI",
    "domain": "Fixed Income",
    "skill_id": "CFA2-FI-01",
@@ -2550,7 +2310,7 @@
    "set_position": 2,
    "set_size": 4,
    "stimulus": "Mira Okonkwo, a fixed-income analyst at Halden Capital, is studying the government curve of Veridia, a fictional sovereign issuer with no default risk. The table shows current par yields for annual-coupon Veridian government bonds. All rates are annual-pay with annual compounding.\n\n| Maturity | Par yield |\n|---|---|\n| 1 year | 2.00% |\n| 2 years | 3.00% |\n| 3 years | 3.50% |\n\nOkonkwo plans to bootstrap spot rates from the par curve and use them to derive implied forward rates and to price a Veridian 3-year bond with a 5.00% annual coupon and a face value of 100. She also manages a portfolio with a two-year investment horizon. Her base case is that the yield curve will keep its current level and shape over the next two years, and she is comparing buying a 2-year bond and holding it to maturity with buying the 3-year bond and selling it after two years.",
-   "stem": "The implied one-year forward rate one year from now (1y1y) is closest to:",
+   "stem": "The implied one-year forward rate one year from now (1y1y) is closest to: Use unrounded spot rates.",
    "options": [
     "A) 4.01%",
     "B) 4.04%",
@@ -2566,20 +2326,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-FI-S6daf0b2f-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FI",
    "domain": "Fixed Income",
    "skill_id": "CFA2-FI-02",
@@ -2589,7 +2341,7 @@
    "set_position": 3,
    "set_size": 4,
    "stimulus": "Mira Okonkwo, a fixed-income analyst at Halden Capital, is studying the government curve of Veridia, a fictional sovereign issuer with no default risk. The table shows current par yields for annual-coupon Veridian government bonds. All rates are annual-pay with annual compounding.\n\n| Maturity | Par yield |\n|---|---|\n| 1 year | 2.00% |\n| 2 years | 3.00% |\n| 3 years | 3.50% |\n\nOkonkwo plans to bootstrap spot rates from the par curve and use them to derive implied forward rates and to price a Veridian 3-year bond with a 5.00% annual coupon and a face value of 100. She also manages a portfolio with a two-year investment horizon. Her base case is that the yield curve will keep its current level and shape over the next two years, and she is comparing buying a 2-year bond and holding it to maturity with buying the 3-year bond and selling it after two years.",
-   "stem": "Using bootstrapped spot rates, the arbitrage-free value of the 3-year 5.00% Veridian bond is closest to:",
+   "stem": "Using bootstrapped spot rates, the arbitrage-free value of the 3-year 5.00% Veridian bond is closest to: Use unrounded spot rates.",
    "options": [
     "A) 104.24",
     "B) 104.20",
@@ -2605,15 +2357,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-FI-S6daf0b2f-Q4",
@@ -2695,8 +2439,8 @@
   },
   {
    "question_id": "CFA2-FI-S6aa6a61c-Q2",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FI",
    "domain": "Fixed Income",
    "skill_id": "CFA2-FI-03",
@@ -2713,7 +2457,7 @@
     "C) 104.05"
    ],
    "correct_answer": "A",
-   "explanation": "At each year-2 and year-1 node the value is capped at the call price of 100. Year-2 values become 98.743, 100, 100; year-1 values become 99.829 and 100 (capped from 101.115); year-0 value = 0.5(99.829+4.5+100+4.5)/1.025 = 101.87.",
+   "explanation": "At each year-2 and year-1 node the value is capped at the call price of 100. Year-2 values become 98.743, 100, 100; year-1 values become 99.829 and 100 (capped from 101.456); year-0 value = 0.5(99.829+4.5+100+4.5)/1.025 = 101.87.",
    "distractors": {
     "B": "Applies the call cap only at the year-2 nodes and ignores the call at the end of year 1.",
     "C": "Adds the value of the embedded call (about 1.09) to the straight bond instead of subtracting it."
@@ -2722,15 +2466,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-FI-S6aa6a61c-Q3",
@@ -2773,12 +2509,12 @@
   },
   {
    "question_id": "CFA2-FI-S6aa6a61c-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FI",
    "domain": "Fixed Income",
    "skill_id": "CFA2-FI-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "set_id": "CFA2-FI-S6aa6a61c",
    "set_position": 4,
@@ -2800,15 +2536,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-FI-S941b1440-Q1",
@@ -3046,8 +2774,8 @@
   },
   {
    "question_id": "CFA2-FSA-Sa69c56a8-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FSA",
    "domain": "Financial Statement Analysis",
    "skill_id": "CFA2-FSA-06",
@@ -3057,7 +2785,7 @@
    "set_position": 3,
    "set_size": 4,
    "stimulus": "Halvorsen Industrial (IFRS reporter) bought 30% of the ordinary shares of Brightwater Components for EUR 48 million on 1 January 2026 and obtained significant influence. At that date Brightwater's net assets had a book value of EUR 120 million. An appraisal showed that Brightwater's plant had a fair value EUR 20 million above book value (remaining useful life 10 years, straight-line) and that Brightwater held an internally generated customer list, not recognised on its own balance sheet, with a fair value of EUR 10 million (useful life 5 years, straight-line). All other assets and liabilities were at fair value.\n\nFor 2026 Brightwater reported net income of EUR 18 million and paid dividends of EUR 6 million. During 2026 Halvorsen sold goods to Brightwater for EUR 10 million at a gross profit of EUR 2 million; 40% of these goods were still in Brightwater's inventory at 31 December 2026. Ignore taxes.\n\nHalvorsen's analyst, Mirela Dunst, is also reviewing a separate 12% stake that Halvorsen's treasury unit holds in Kestrel Polymers. Halvorsen has no influence over Kestrel and irrevocably elected at purchase to measure the stake at fair value through other comprehensive income (FVOCI). In 2026 the Kestrel stake rose in fair value by EUR 5 million and paid Halvorsen a dividend of EUR 0.4 million.",
-   "stem": "If Halvorsen had instead acquired control of Brightwater and consolidated it, compared with the equity method Halvorsen's consolidated statements would most likely show:",
+   "stem": "Compared with the equity method, consolidating the same Brightwater interest (assume the same economic ownership and define ROA as profit attributable to the parent shareholders divided by total assets) would most likely show Halvorsen's statements with:",
    "options": [
     "A) higher profit attributable to parent shareholders and the same ROA",
     "B) lower profit attributable to parent shareholders and a higher margin",
@@ -3073,15 +2801,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-FSA-Sa69c56a8-Q4",
@@ -3124,8 +2844,8 @@
   },
   {
    "question_id": "CFA2-FSA-S9c78270d-Q1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FSA",
    "domain": "Financial Statement Analysis",
    "skill_id": "CFA2-FSA-03",
@@ -3134,7 +2854,7 @@
    "set_id": "CFA2-FSA-S9c78270d",
    "set_position": 1,
    "set_size": 4,
-   "stimulus": "Ardent Tools (US-based, reports in USD) owns 100% of Tarvel AB, a subsidiary in the fictional country of Norvania whose currency is the Norvanian krona (NVK). Tarvel's 31 December 2026 balance sheet in NVK millions:\n\n| Assets | NVK | Liabilities and equity | NVK |\n|---|---|---|---|\n| Cash | 100 | Accounts payable | 250 |\n| Receivables | 200 | Long-term debt | 350 |\n| Inventory (at cost) | 300 | Common stock | 400 |\n| Plant (net) | 500 | Retained earnings | 100 |\n| Total | 1,100 | Total | 1,100 |\n\nExchange rates (USD per NVK): when the plant was bought and the stock issued 0.80; 1 January 2026 0.75; 2026 average 0.72; when the closing inventory was bought 0.73; 31 December 2026 0.70. The balance sheet amounts did not change much during the year.\n\nAnalyst Priya Ostrander is unsure whether Tarvel's functional currency is the NVK or the USD. She also notes that Ardent's 2026 net income includes a large foreign-currency remeasurement gain from Tarvel, which management highlights when presenting 'record earnings'. Norvania's cumulative three-year inflation is about 20%.",
+   "stimulus": "Ardent Tools (US-based, reports in USD) owns 100% of Tarvel AB, a subsidiary in the fictional country of Norvania whose currency is the Norvanian krona (NVK). Tarvel's 31 December 2026 balance sheet in NVK millions:\n\n| Assets | NVK | Liabilities and equity | NVK |\n|---|---|---|---|\n| Cash | 100 | Accounts payable | 250 |\n| Receivables | 200 | Long-term debt | 350 |\n| Inventory (at cost) | 300 | Common stock | 400 |\n| Plant (net) | 500 | Retained earnings | 100 |\n| Total | 1,100 | Total | 1,100 |\n\nExchange rates (USD per NVK): when the plant was bought and the stock issued 0.80; 1 January 2026 0.75; 2026 average 0.72; when the closing inventory was bought 0.73; 31 December 2026 0.70. The balance sheet amounts did not change much during the year.\n\nAnalyst Priya Ostrander is unsure whether Tarvel's functional currency is the NVK or the USD. Management presents Ardent's 2026 results as 'record earnings', and she wants to understand how currency effects at Tarvel feed into them. Norvania's cumulative three-year inflation is about 20%.",
    "stem": "If the NVK is Tarvel's functional currency, Tarvel's total assets translated into USD at 31 December 2026 are closest to:",
    "options": [
     "A) USD 829 million",
@@ -3151,20 +2871,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-FSA-S9c78270d-Q2",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FSA",
    "domain": "Financial Statement Analysis",
    "skill_id": "CFA2-FSA-03",
@@ -3173,7 +2885,7 @@
    "set_id": "CFA2-FSA-S9c78270d",
    "set_position": 2,
    "set_size": 4,
-   "stimulus": "Ardent Tools (US-based, reports in USD) owns 100% of Tarvel AB, a subsidiary in the fictional country of Norvania whose currency is the Norvanian krona (NVK). Tarvel's 31 December 2026 balance sheet in NVK millions:\n\n| Assets | NVK | Liabilities and equity | NVK |\n|---|---|---|---|\n| Cash | 100 | Accounts payable | 250 |\n| Receivables | 200 | Long-term debt | 350 |\n| Inventory (at cost) | 300 | Common stock | 400 |\n| Plant (net) | 500 | Retained earnings | 100 |\n| Total | 1,100 | Total | 1,100 |\n\nExchange rates (USD per NVK): when the plant was bought and the stock issued 0.80; 1 January 2026 0.75; 2026 average 0.72; when the closing inventory was bought 0.73; 31 December 2026 0.70. The balance sheet amounts did not change much during the year.\n\nAnalyst Priya Ostrander is unsure whether Tarvel's functional currency is the NVK or the USD. She also notes that Ardent's 2026 net income includes a large foreign-currency remeasurement gain from Tarvel, which management highlights when presenting 'record earnings'. Norvania's cumulative three-year inflation is about 20%.",
+   "stimulus": "Ardent Tools (US-based, reports in USD) owns 100% of Tarvel AB, a subsidiary in the fictional country of Norvania whose currency is the Norvanian krona (NVK). Tarvel's 31 December 2026 balance sheet in NVK millions:\n\n| Assets | NVK | Liabilities and equity | NVK |\n|---|---|---|---|\n| Cash | 100 | Accounts payable | 250 |\n| Receivables | 200 | Long-term debt | 350 |\n| Inventory (at cost) | 300 | Common stock | 400 |\n| Plant (net) | 500 | Retained earnings | 100 |\n| Total | 1,100 | Total | 1,100 |\n\nExchange rates (USD per NVK): when the plant was bought and the stock issued 0.80; 1 January 2026 0.75; 2026 average 0.72; when the closing inventory was bought 0.73; 31 December 2026 0.70. The balance sheet amounts did not change much during the year.\n\nAnalyst Priya Ostrander is unsure whether Tarvel's functional currency is the NVK or the USD. Management presents Ardent's 2026 results as 'record earnings', and she wants to understand how currency effects at Tarvel feed into them. Norvania's cumulative three-year inflation is about 20%.",
    "stem": "If the USD is Tarvel's functional currency, the USD amount of Tarvel's inventory plus plant on Ardent's consolidated balance sheet is closest to:",
    "options": [
     "A) USD 560 million",
@@ -3190,29 +2902,21 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-FSA-S9c78270d-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FSA",
    "domain": "Financial Statement Analysis",
    "skill_id": "CFA2-FSA-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "set_id": "CFA2-FSA-S9c78270d",
    "set_position": 3,
    "set_size": 4,
-   "stimulus": "Ardent Tools (US-based, reports in USD) owns 100% of Tarvel AB, a subsidiary in the fictional country of Norvania whose currency is the Norvanian krona (NVK). Tarvel's 31 December 2026 balance sheet in NVK millions:\n\n| Assets | NVK | Liabilities and equity | NVK |\n|---|---|---|---|\n| Cash | 100 | Accounts payable | 250 |\n| Receivables | 200 | Long-term debt | 350 |\n| Inventory (at cost) | 300 | Common stock | 400 |\n| Plant (net) | 500 | Retained earnings | 100 |\n| Total | 1,100 | Total | 1,100 |\n\nExchange rates (USD per NVK): when the plant was bought and the stock issued 0.80; 1 January 2026 0.75; 2026 average 0.72; when the closing inventory was bought 0.73; 31 December 2026 0.70. The balance sheet amounts did not change much during the year.\n\nAnalyst Priya Ostrander is unsure whether Tarvel's functional currency is the NVK or the USD. She also notes that Ardent's 2026 net income includes a large foreign-currency remeasurement gain from Tarvel, which management highlights when presenting 'record earnings'. Norvania's cumulative three-year inflation is about 20%.",
+   "stimulus": "Ardent Tools (US-based, reports in USD) owns 100% of Tarvel AB, a subsidiary in the fictional country of Norvania whose currency is the Norvanian krona (NVK). Tarvel's 31 December 2026 balance sheet in NVK millions:\n\n| Assets | NVK | Liabilities and equity | NVK |\n|---|---|---|---|\n| Cash | 100 | Accounts payable | 250 |\n| Receivables | 200 | Long-term debt | 350 |\n| Inventory (at cost) | 300 | Common stock | 400 |\n| Plant (net) | 500 | Retained earnings | 100 |\n| Total | 1,100 | Total | 1,100 |\n\nExchange rates (USD per NVK): when the plant was bought and the stock issued 0.80; 1 January 2026 0.75; 2026 average 0.72; when the closing inventory was bought 0.73; 31 December 2026 0.70. The balance sheet amounts did not change much during the year.\n\nAnalyst Priya Ostrander is unsure whether Tarvel's functional currency is the NVK or the USD. Management presents Ardent's 2026 results as 'record earnings', and she wants to understand how currency effects at Tarvel feed into them. Norvania's cumulative three-year inflation is about 20%.",
    "stem": "Given the change in the NVK during 2026, which combination of effects is most likely?",
    "options": [
     "A) Temporal method: gain in net income; current rate: loss in OCI",
@@ -3229,20 +2933,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-FSA-S9c78270d-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FSA",
    "domain": "Financial Statement Analysis",
    "skill_id": "CFA2-FSA-05",
@@ -3251,8 +2947,8 @@
    "set_id": "CFA2-FSA-S9c78270d",
    "set_position": 4,
    "set_size": 4,
-   "stimulus": "Ardent Tools (US-based, reports in USD) owns 100% of Tarvel AB, a subsidiary in the fictional country of Norvania whose currency is the Norvanian krona (NVK). Tarvel's 31 December 2026 balance sheet in NVK millions:\n\n| Assets | NVK | Liabilities and equity | NVK |\n|---|---|---|---|\n| Cash | 100 | Accounts payable | 250 |\n| Receivables | 200 | Long-term debt | 350 |\n| Inventory (at cost) | 300 | Common stock | 400 |\n| Plant (net) | 500 | Retained earnings | 100 |\n| Total | 1,100 | Total | 1,100 |\n\nExchange rates (USD per NVK): when the plant was bought and the stock issued 0.80; 1 January 2026 0.75; 2026 average 0.72; when the closing inventory was bought 0.73; 31 December 2026 0.70. The balance sheet amounts did not change much during the year.\n\nAnalyst Priya Ostrander is unsure whether Tarvel's functional currency is the NVK or the USD. She also notes that Ardent's 2026 net income includes a large foreign-currency remeasurement gain from Tarvel, which management highlights when presenting 'record earnings'. Norvania's cumulative three-year inflation is about 20%.",
-   "stem": "In assessing the quality of Ardent's 2026 earnings, Ostrander should most appropriately treat Tarvel's remeasurement gain as:",
+   "stimulus": "Ardent Tools (US-based, reports in USD) owns 100% of Tarvel AB, a subsidiary in the fictional country of Norvania whose currency is the Norvanian krona (NVK). Tarvel's 31 December 2026 balance sheet in NVK millions:\n\n| Assets | NVK | Liabilities and equity | NVK |\n|---|---|---|---|\n| Cash | 100 | Accounts payable | 250 |\n| Receivables | 200 | Long-term debt | 350 |\n| Inventory (at cost) | 300 | Common stock | 400 |\n| Plant (net) | 500 | Retained earnings | 100 |\n| Total | 1,100 | Total | 1,100 |\n\nExchange rates (USD per NVK): when the plant was bought and the stock issued 0.80; 1 January 2026 0.75; 2026 average 0.72; when the closing inventory was bought 0.73; 31 December 2026 0.70. The balance sheet amounts did not change much during the year.\n\nAnalyst Priya Ostrander is unsure whether Tarvel's functional currency is the NVK or the USD. Management presents Ardent's 2026 results as 'record earnings', and she wants to understand how currency effects at Tarvel feed into them. Norvania's cumulative three-year inflation is about 20%.",
+   "stem": "Assume the USD is Tarvel's functional currency and Ardent's 2026 net income includes a remeasurement gain from Tarvel. In assessing earnings quality, Ostrander should most appropriately treat that gain as:",
    "options": [
     "A) recurring and fully included in core earnings forecasts",
     "B) an OCI item that is added back to total comprehensive income",
@@ -3268,15 +2964,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-PC-S8b1a35b8-Q1",
@@ -3358,12 +3046,12 @@
   },
   {
    "question_id": "CFA2-PC-S8b1a35b8-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "PC",
    "domain": "Portfolio Construction",
    "skill_id": "CFA2-PC-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "set_id": "CFA2-PC-S8b1a35b8",
    "set_position": 3,
@@ -3385,15 +3073,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-PC-S8b1a35b8-Q4",
@@ -3436,8 +3116,8 @@
   },
   {
    "question_id": "CFA2-PC-S384c1602-Q1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "PC",
    "domain": "Portfolio Construction",
    "skill_id": "CFA2-PC-05",
@@ -3447,7 +3127,7 @@
    "set_position": 1,
    "set_size": 4,
    "stimulus": "Ingrid Moss is head of market risk at Torvik Bank, a fictional bank. The bank's multi-asset trading portfolio is worth 250 million. Its returns are assumed to be normally distributed, with an expected annual return of 7.0% and an annual standard deviation of 16.0%. The bank uses 250 trading days a year, and the one-tailed 5% z-value is 1.645.\n\nWithin the portfolio is a government bond sleeve worth 80 million, with modified duration 6.2 and convexity 55. Moss estimates price changes as -duration x change in yield + 0.5 x convexity x (change in yield)^2.\n\nNext quarter the desk will add a large book of long-dated equity index options. Moss is reviewing which VaR method to use after that change.\n\nMoss is also reviewing a quant team's backtest of a value strategy on Torvik's home market from 2010 to 2025. The team: (1) built the stock universe from the companies in the market index at the end of 2025; and (2) ranked stocks each month using earnings as later restated, matched to the fiscal period end date rather than the date the figures were published.",
-   "stem": "The portfolio's 1-day 5% parametric VaR is closest to:",
+   "stem": "The portfolio's 1-day 5% parametric VaR, including the expected return, is closest to:",
    "options": [
     "A) 4.16 million",
     "B) 4.09 million",
@@ -3463,15 +3143,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-PC-S384c1602-Q2",
@@ -3514,12 +3186,12 @@
   },
   {
    "question_id": "CFA2-PC-S384c1602-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "PC",
    "domain": "Portfolio Construction",
    "skill_id": "CFA2-PC-05",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "set_id": "CFA2-PC-S384c1602",
    "set_position": 3,
@@ -3541,15 +3213,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-PC-S384c1602-Q4",
@@ -3787,8 +3451,8 @@
   },
   {
    "question_id": "CFA2-QM-S34e3a307-Q2",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "QM",
    "domain": "Quantitative Methods",
    "skill_id": "CFA2-QM-02",
@@ -3805,7 +3469,7 @@
     "C) 78.69"
    ],
    "correct_answer": "A",
-   "explanation": "F = (RSS / k) / (SSE / (n - k - 1)) = (412.6 / 4) / (288.4 / 55) = 103.15 / 5.244 = 19.67. This far exceeds any usual critical value for F(4, 55), so the slopes are jointly significant. Using k = 3 (leaving out the dummy) gives 26.71; not dividing the regression sum of squares by k gives 78.69.",
+   "explanation": "F = (SSR / k) / (SSE / (n - k - 1)), where SSR is the regression sum of squares and SSE the sum of squared errors, = (412.6 / 4) / (288.4 / 55) = 103.15 / 5.244 = 19.67. This far exceeds any usual critical value for F(4, 55), so the slopes are jointly significant. Using k = 3 (leaving out the dummy) gives 26.71; not dividing the regression sum of squares by k gives 78.69.",
    "distractors": {
     "B": "Treats the model as having three regressors, ignoring the HIKE dummy: (412.6/3)/(288.4/56).",
     "C": "Fails to divide the regression sum of squares by its degrees of freedom k = 4: 412.6/(288.4/55)."
@@ -3814,24 +3478,16 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-QM-S34e3a307-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "QM",
    "domain": "Quantitative Methods",
    "skill_id": "CFA2-QM-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "set_id": "CFA2-QM-S34e3a307",
    "set_position": 3,
@@ -3853,15 +3509,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-QM-S34e3a307-Q4",
@@ -3982,8 +3630,8 @@
   },
   {
    "question_id": "CFA2-QM-Sb3fd4f68-Q3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "QM",
    "domain": "Quantitative Methods",
    "skill_id": "CFA2-QM-05",
@@ -4000,7 +3648,7 @@
     "C) has a unit root, so the growth series should be first-differenced."
    ],
    "correct_answer": "A",
-   "explanation": "The standard error of a residual autocorrelation is 1 / sqrt(T) = 1 / sqrt(80) = 0.112. The lag-4 t-statistic is 0.38 / 0.112 = 3.40 > 2.0, while lags 1 to 3 are not significant. With quarterly data a significant fourth-lag autocorrelation signals seasonality, which is fixed by adding x(t-4) to the model. Checking only lag 1 misses this, and residual seasonality is not evidence of a unit root.",
+   "explanation": "The standard error of a residual autocorrelation is 1 / sqrt(T) = 1 / sqrt(80), about 0.11,. The lag-4 t-statistic is 0.38 / 0.11 = 3.4 > 2.0, while lags 1 to 3 are not significant. With quarterly data a significant fourth-lag autocorrelation signals seasonality, which is fixed by adding x(t-4) to the model. Checking only lag 1 misses this, and residual seasonality is not evidence of a unit root.",
    "distractors": {
     "B": "Ignores lag 4; the model is misspecified if any residual autocorrelation is significant.",
     "C": "A significant seasonal residual autocorrelation is not a unit-root signal; with b1 = 0.40 the series is mean reverting."
@@ -4009,24 +3657,16 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-QM-Sb3fd4f68-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "QM",
    "domain": "Quantitative Methods",
    "skill_id": "CFA2-QM-05",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "set_id": "CFA2-QM-Sb3fd4f68",
    "set_position": 4,
@@ -4048,15 +3688,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-QM-S70ba3851-Q1",
