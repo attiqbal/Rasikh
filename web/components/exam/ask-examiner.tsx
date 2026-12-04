@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Hand, X } from "lucide-react";
-import { ApiError, newKey, post } from "@/lib/api";
+import { ApiError, newKey, post, type ExamRules } from "@/lib/api";
 import { Button } from "@/components/ui";
 
 // "Ask examiner": the test-day "raise your hand". The examiner explains how the test works and
@@ -12,52 +12,8 @@ import { Button } from "@/components/ui";
 
 type Topic = "timing" | "calculator" | "tools" | "break" | "connection" | "device" | "unwell" | "other";
 
-const FAQ: { topic: Topic | "questions"; q: string; a: (mock: boolean) => string }[] = [
-  {
-    topic: "timing",
-    q: "How does the timer work?",
-    a: () =>
-      "Our server keeps the time, so the clock keeps running even if you close the page or lose connection. Reading and Writing modules are 32 minutes each, Math modules 35 minutes (longer with extended time). You can hide the timer, and it comes back for the last 5 minutes. When time runs out, your saved answers are handed in and the next part starts.",
-  },
-  {
-    topic: "questions",
-    q: "Can you help me with a question?",
-    a: () =>
-      "No. Just like on test day, the examiner can't explain, hint at or check any question. There is no penalty for a wrong answer, so if you are stuck, make your best guess, mark it for review and move on.",
-  },
-  {
-    topic: "calculator",
-    q: "Where is the calculator?",
-    a: () =>
-      "In Math, tap the calculator button at the top of the screen. You can use it on every Math question. The Formulas button above each Math question opens the formula list.",
-  },
-  {
-    topic: "tools",
-    q: "How do I mark, cross out or highlight?",
-    a: () =>
-      "Mark for review puts a bookmark on the question so you can find it in the question list. Tap the small button next to a choice to cross it out. Select some text and tap Highlight selection to highlight it. The Line reader helps you keep your place.",
-  },
-  {
-    topic: "break",
-    q: "When is the break?",
-    a: (mock) =>
-      mock
-        ? "There is a 10-minute break between Reading and Writing and Math. In a mock it runs for the full 10 minutes, like the real SAT."
-        : "There is a 10-minute break between Reading and Writing and Math. In practice mode you can end it early.",
-  },
-  {
-    topic: "connection",
-    q: "My internet dropped. Are my answers safe?",
-    a: () =>
-      "Yes. Answers are saved on this device and sent as soon as you are back online. The clock keeps running while you are offline. If a problem on our side cost you time, tell the examiner below; support can add minutes or let you start again.",
-  },
-  {
-    topic: "unwell",
-    q: "I don't feel well",
-    a: () =>
-      "Look after yourself first. The clock keeps running, so tell the examiner below and we will see what we can do. You can always take another mock later.",
-  },
-];
+// The answers come from the server (backend mock_rules.py), one set per exam, so a GRE or GMAT
+// mock never shows SAT minutes or SAT tools.
 
 const TOPICS: { id: Topic; label: string }[] = [
   { id: "timing", label: "Timing" },
@@ -70,7 +26,7 @@ const TOPICS: { id: Topic; label: string }[] = [
   { id: "other", label: "Something else" },
 ];
 
-export function AskExaminer({ examId, mock, compact = false }: { examId: string; mock: boolean; compact?: boolean }) {
+export function AskExaminer({ examId, mock, rules, compact = false }: { examId: string; mock: boolean; rules?: ExamRules; compact?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -88,18 +44,19 @@ export function AskExaminer({ examId, mock, compact = false }: { examId: string;
         {/* On a narrow phone the header also holds the timer, so the word "Ask" drops out. */}
         {compact ? <span><span className="hidden min-[420px]:inline">Ask e</span><span className="min-[420px]:hidden">E</span>xaminer</span> : "Ask examiner"}
       </button>
-      {open && <Sheet examId={examId} mock={mock} onClose={() => setOpen(false)} />}
+      {open && <Sheet examId={examId} mock={mock} faq={rules?.faq ?? []} onClose={() => setOpen(false)} />}
     </>
   );
 }
 
-function Sheet({ examId, mock, onClose }: { examId: string; mock: boolean; onClose: () => void }) {
+function Sheet({ examId, faq, onClose }: { examId: string; mock: boolean; faq: { topic: string; q: string; a: string }[]; onClose: () => void }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [topic, setTopic] = useState<Topic>("other");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const [removed, setRemoved] = useState(false);
   const key = useRef(newKey("help")); // one key per message, so a double tap sends it once
   const close = useRef<HTMLButtonElement>(null);
 
@@ -116,7 +73,8 @@ function Sheet({ examId, mock, onClose }: { examId: string; mock: boolean; onClo
     setBusy(true);
     setNote(null);
     try {
-      await post(`/exams/${examId}/help`, { topic, message: text }, key.current);
+      const r = await post<{ redacted?: boolean }>(`/exams/${examId}/help`, { topic, message: text }, key.current);
+      setRemoved(r.redacted === true);
       setSent(true);
       setMsg("");
       key.current = newKey("help");
@@ -142,7 +100,7 @@ function Sheet({ examId, mock, onClose }: { examId: string; mock: boolean; onClo
               Ask examiner
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Help with how the test works. The examiner can't help with the questions. The clock keeps running.
+              Help with how the test works. The examiner can't help with the questions. The clock keeps running, and we cannot change it during your test.
             </p>
           </div>
           <button ref={close} onClick={onClose} aria-label="Close and go back to the test" className="grid min-h-11 min-w-11 place-items-center">
@@ -151,7 +109,7 @@ function Sheet({ examId, mock, onClose }: { examId: string; mock: boolean; onClo
         </div>
 
         <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
-          {FAQ.map((f, i) => (
+          {faq.map((f, i) => (
             <li key={f.q}>
               <button
                 onClick={() => setOpenFaq(openFaq === i ? null : i)}
@@ -161,7 +119,7 @@ function Sheet({ examId, mock, onClose }: { examId: string; mock: boolean; onClo
                 {f.q}
                 <span aria-hidden className="text-primary">{openFaq === i ? "–" : "+"}</span>
               </button>
-              {openFaq === i && <p className="px-3 pb-3 text-sm">{f.a(mock)}</p>}
+              {openFaq === i && <p className="px-3 pb-3 text-sm">{f.a}</p>}
             </li>
           ))}
         </ul>
@@ -171,10 +129,12 @@ function Sheet({ examId, mock, onClose }: { examId: string; mock: boolean; onClo
           {sent ? (
             <div role="status" className="flex flex-col gap-3 rounded-md border border-primary p-3">
               <p>
-                Sent. A person on the Examutor support team reads every message. If a problem on our side
-                cost you time, they can add minutes or let you start again.
+                Sent. A person on the Examutor support team reads every message after your test. We cannot
+                change your clock while you are taking it, so carry on and keep going.
               </p>
-              <p className="text-sm text-muted-foreground">The clock is still running, so carry on with your test.</p>
+              {removed && (
+                <p className="text-sm text-muted-foreground">We took out an email address, phone number or markup from your message.</p>
+              )}
               <div className="flex flex-wrap gap-2">
                 <Button onClick={onClose}>Back to the test</Button>
                 <Button variant="accent" onClick={() => setSent(false)}>Send another</Button>
@@ -209,7 +169,7 @@ function Sheet({ examId, mock, onClose }: { examId: string; mock: boolean; onClo
               {note && <p role="alert" className="text-sm text-danger">{note}</p>}
               <Button onClick={send} disabled={busy || !msg.trim()}>{busy ? "Sending…" : "Send to examiner"}</Button>
               <p className="text-xs text-muted-foreground">
-                Please don't include answers or personal details. Questions about the test content won't be answered.
+                Please don't include answers, email addresses, phone numbers or other personal details: we remove them. Questions about the test content won't be answered.
               </p>
             </>
           )}

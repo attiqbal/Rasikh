@@ -10,6 +10,8 @@ import { Bar } from "@/components/progress";
 import { skillName } from "@/lib/catalogue";
 import { useCurrentStudent } from "@/lib/current-student";
 import { PACE_LABEL, paceAdvice, span } from "@/lib/mock-pace";
+import { MIN_SKILL_QUESTIONS, rankSkills } from "@/lib/report-skills";
+import { ReviewAnswers } from "@/components/exam/review-answers";
 
 const NAMES = SECTION_NAMES;
 
@@ -29,9 +31,10 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
   if (!rep) return <p>Loading…</p>;
   const rows = rep.review.filter((r) => r.counted && (only === "all" || !r.correct));
   const area = student ? `/app/s/${student.id}` : null;
-  // Weakest skills first: the ones to study next.
-  const skills = Object.entries(rep.counts.skills).sort(([, a], [, b]) => a.correct / Math.max(a.scored, 1) - b.correct / Math.max(b.scored, 1));
-  const toWork = skills.filter(([, v]) => v.correct < v.scored).slice(0, 3);
+  // Skills with enough questions to tell, most marks lost first; the rest are listed unranked.
+  const { ranked, tooFew, toWork } = rankSkills(rep.counts.skills);
+  const unit = rep.unit ?? "Module";
+  const incomplete = rep.counts.incomplete ?? [];
   return (
     <div className="flex flex-col gap-5">
       <Crumbs trail={[{ label: "Mock", href: area ? `${area}/mock` : "/app/exam" }, { label: "Results" }]} />
@@ -44,10 +47,25 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
       ) : (
         <Card>
           <p>
-            Score estimates switch on once our questions have been fully reviewed. For now you
-            get exact counts, which are always right.
+            Examutor does not give a score estimate yet. You get exact counts of the questions you got right,
+            which are always correct. A question you left blank counts as wrong here.
           </p>
         </Card>
+      )}
+      {incomplete.length > 0 && (
+        <Card className="border-2 border-warning">
+          <p className="font-semibold">This mock is marked incomplete.</p>
+          <p className="mt-1 text-sm">
+            You did not answer any question in {incomplete.map((s) => NAMES[s] ?? s).join(" or ")}. The counts below are
+            correct, but this mock is left out of your trend and your skill map, so it does not look like a real result.
+          </p>
+        </Card>
+      )}
+      {(rep.repeated_questions ?? 0) > 0 && (
+        <p className="text-sm text-muted-foreground">
+          {rep.repeated_questions} of these questions you had met before. We only repeat questions when our bank is
+          too small for a new set, so this mock may read a little easier than a fresh one.
+        </p>
       )}
       {Object.entries(rep.counts.sections).map(([sec, v]) => (
         <Card key={sec}>
@@ -58,7 +76,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
                 <span>
                   {m.unreached !== undefined
                     ? `Questions not reached: ${m.unreached} (counted as wrong)`
-                    : `Module ${n}${m.route ? ` (${m.route} route)` : ""}`}
+                    : `${unit} ${n}${m.route ? ` (${m.route} route)` : ""}${m.band != null ? ` (reached band ${m.band} of 7)` : ""}`}
                 </span>
                 <span className="tabular-nums">{m.correct}/{m.scored}</span>
               </li>
@@ -116,13 +134,22 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
       <Card>
         <h2 className="mb-3 font-display text-2xl leading-[0.95]">By skill</h2>
         <ul className="flex flex-col gap-3 text-sm">
-          {skills.map(([k, v]) => (
+          {ranked.map(([k, v]) => (
             <li key={k} className="flex flex-col gap-1">
               <div className="flex justify-between gap-3"><span>{skillName(k)}</span><span className="tabular-nums">{v.correct}/{v.scored}</span></div>
               <Bar value={v.correct} max={Math.max(v.scored, 1)} label={`${skillName(k)} correct`} />
             </li>
           ))}
+          {tooFew.map(([k, v]) => (
+            <li key={k} className="flex justify-between gap-3 text-muted-foreground">
+              <span>{skillName(k)}</span>
+              <span className="tabular-nums">{v.correct}/{v.scored} · too few questions to tell</span>
+            </li>
+          ))}
         </ul>
+        <p className="mt-3 text-xs text-muted-foreground">
+          A skill is ranked once the mock asked at least {MIN_SKILL_QUESTIONS} questions on it. Your skill map learns from the questions you answered.
+        </p>
       </Card>
       <div className="flex items-center justify-between">
         <h2 className="font-display text-2xl leading-[0.95]">Review questions</h2>
@@ -133,18 +160,14 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
       {rows.length === 0 && <p>Nothing to show here.</p>}
       {rows.map((r) => (
         <Card key={`${r.section}-${r.module_no}-${r.position}`} className="flex flex-col gap-2">
-          <p className="text-sm text-muted-foreground">{NAMES[r.section] ?? r.section}{r.number || r.section.startsWith("session_") ? "" : `, Module ${r.module_no}`}, question {r.number ?? r.position}</p>
+          <p className="text-sm text-muted-foreground">{NAMES[r.section] ?? r.section}{r.number || r.section.startsWith("session_") ? "" : `, ${unit} ${r.module_no}`}, question {r.number ?? r.position}</p>
           {r.question.stimulus && (
             <RichText text={r.question.stimulus} math={r.question.section === "math"} className="rounded-sm bg-muted p-3 text-sm" />
           )}
           <RichText text={r.question.stem} math={r.question.section === "math"} />
-          {r.question.options && (
-            <ul className="text-sm">
-              {r.question.options.map((o) => <li key={o}><RichText text={o} math={r.question.section === "math"} inline /></li>)}
-            </ul>
-          )}
+          <ReviewAnswers question={r.question} yours={r.your_answer} correct={r.feedback.correct_answer} />
           <p className="font-semibold">
-            {r.correct ? "Correct" : "Incorrect"}. Your answer: {r.your_answer ?? "no answer"}. Correct answer: {r.feedback.correct_answer}.
+            {r.correct ? "Correct" : "Incorrect"}.
           </p>
           {r.seconds !== null && (
             <p className="text-sm text-muted-foreground">

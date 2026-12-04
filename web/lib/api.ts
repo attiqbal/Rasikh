@@ -165,6 +165,19 @@ export type ExamModule = {
   questions: ExamQuestion[];
   /** GMAT: one question at a time, then review and edit. The server decides what comes next. */
   adaptive?: { phase: "answering" | "review"; total: number; served: number; current: number | null; edits_left: number; policy: string };
+  /** Whether this exam gives an on-screen calculator in this section (decided by the server). */
+  calculator?: boolean;
+};
+/** What this course's mock says about itself (backend mock_rules.py): one table per exam. */
+export type ExamRules = {
+  exam: string;
+  /** What one timed stretch is called: Module (SAT), Part (GRE), Section (GMAT), Session (CFA). */
+  unit: string;
+  calculator_sections: string[];
+  finish_note: string | null;
+  faq: { topic: string; q: string; a: string }[];
+  /** During a break: the section that comes next. */
+  after_break?: string | null;
 };
 export type ExamState = {
   id: string;
@@ -182,6 +195,7 @@ export type ExamState = {
   answered?: number;
   /** What the server says this student may use. The built-in calculator is always free. */
   features?: { desmos?: boolean };
+  rules?: ExamRules;
   module?: ExamModule;
 };
 /** The home screen's view of a live exam: the clock, not the questions. */
@@ -196,6 +210,8 @@ export type CurrentExam = {
 export type Report = {
   id: string;
   mode: string;
+  /** What one timed stretch is called in this exam: Module, Part, Section or Session. */
+  unit?: string;
   label: string;
   estimate: null | { score: number; low: number; high: number };
   counts: {
@@ -204,9 +220,12 @@ export type Report = {
       {
         correct: number;
         scored: number;
-        modules: Record<string, { correct: number; scored: number; route: string | null; unreached?: number }>;
+        modules: Record<string, { correct: number; scored: number; route: string | null; unreached?: number; answered?: number; band?: number }>;
+        answered?: number;
       }
     >;
+    /** Sections nobody answered a question in: the mock is left out of the trend and the skill map. */
+    incomplete?: string[];
     domains: Record<string, { correct: number; scored: number }>;
     skills: Record<string, { correct: number; scored: number }>;
   };
@@ -225,6 +244,8 @@ export type Report = {
     question: Question;
     feedback: Feedback;
   }[];
+  /** Questions in this mock the student had already met in an earlier mock or in practice. */
+  repeated_questions?: number;
   /** Where the time went, by section (backend mock_pace.py). A study aid; never changes marks. */
   pacing: {
     pace_version: string;
@@ -254,6 +275,11 @@ export type MockTrendRow = {
   correct: number;
   scored: number;
   percent: number | null;
+  /** The route reached (SAT, GRE: "harder/easier") or the average band reached (GMAT). */
+  route?: string | null;
+  band?: number | null;
+  /** A section was left untouched: shown, but never compared with other mocks. */
+  incomplete?: boolean;
 };
 export type MockTrend = { trend_version: string; mocks: MockTrendRow[] };
 
@@ -446,6 +472,8 @@ export type PlanState =
       days: number;
       start_date: string;
       end_date: string;
+      /** The student's own test date, if they gave one. */
+      test_date?: string | null;
       status: "not_started" | "in_progress" | "finished";
       progress: { done: number; total: number; percent: number; overdue: number };
       today: PlanDay | null;

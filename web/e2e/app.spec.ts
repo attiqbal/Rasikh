@@ -266,7 +266,11 @@ test("ask the examiner during a mock", async ({ page }) => {
   const state = {
     id: "e2e-exam", mode: "mock", status: "in_progress", server_now: new Date(now).toISOString(),
     label: "Examutor simulation; not an official SAT score",
+    rules: { exam: "SAT", unit: "Module", calculator_sections: ["math"], finish_note: null, faq: [
+      { topic: "questions", q: "Can you help me with a question?", a: "No. Just like on test day, the examiner can't explain, hint at or check any question." },
+    ] },
     module: {
+      calculator: true,
       section: "math", module_no: 1, started_at: new Date(now).toISOString(),
       deadline_at: new Date(now + 35 * 60_000).toISOString(),
       questions: [{
@@ -280,7 +284,7 @@ test("ask the examiner during a mock", async ({ page }) => {
   await page.route("**/api/v1/exams/e2e-exam", (r) => r.fulfill({ json: state }));
   await page.route("**/api/v1/exams/e2e-exam/help", (r) => {
     sent = r.request().postDataJSON();
-    return r.fulfill({ status: 201, json: { id: "h1", status: "open" } });
+    return r.fulfill({ status: 201, json: { id: "h1", status: "open", redacted: false } });
   });
   await page.goto("/app/exam/e2e-exam");
   await page.getByRole("button", { name: "Ask examiner" }).click();
@@ -327,7 +331,11 @@ test("the built-in calculator works in a Math module", async ({ page }) => {
   const state = {
     id: "e2e-calc", mode: "mock", status: "in_progress", server_now: new Date(now).toISOString(),
     label: "Examutor simulation; not an official SAT score",
+    rules: { exam: "SAT", unit: "Module", calculator_sections: ["math"], finish_note: null, faq: [
+      { topic: "questions", q: "Can you help me with a question?", a: "No. Just like on test day, the examiner can't explain, hint at or check any question." },
+    ] },
     module: {
+      calculator: true,
       section: "math", module_no: 1, started_at: new Date(now).toISOString(),
       deadline_at: new Date(now + 35 * 60_000).toISOString(),
       questions: [{

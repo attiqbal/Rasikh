@@ -39,12 +39,35 @@ export function paceAdvice(p: SectionPace): string | null {
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-/** Change in percent correct from the mock before; null for the first mock or missing data. */
+/**
+ * Two mocks can be compared by their raw percent only when they were run the same way: both
+ * complete, and either the same route (SAT, GRE: a student who improves is served the harder
+ * second module, so the raw percent can fall while ability rises) or about the same band (GMAT).
+ */
+export function comparable(a: MockTrendRow, b: MockTrendRow): boolean {
+  if (a.incomplete || b.incomplete) return false;
+  if (a.route != null || b.route != null) return a.route === b.route;
+  if (a.band != null && b.band != null) return Math.abs(a.band - b.band) <= 0.5;
+  return true;
+}
+
+/** Change in percent correct from the mock before; null for the first mock, missing data, or a
+ * mock that cannot fairly be compared with it (see `comparable`). */
 export function trendDeltas(mocks: MockTrendRow[]): (number | null)[] {
   return mocks.map((m, i) => {
     const before = mocks[i - 1];
-    return i === 0 || m.percent === null || before.percent === null ? null : m.percent - before.percent;
+    if (i === 0 || m.percent === null || before.percent === null || !comparable(m, before)) return null;
+    return m.percent - before.percent;
   });
+}
+
+/** Why a mock has no arrow, when it has none: a short note for the trend list. */
+export function noArrowNote(m: MockTrendRow, before: MockTrendRow | undefined): string | null {
+  if (m.incomplete) return "Not counted: a whole section was left empty";
+  if (!before) return "Your starting point";
+  if (before.incomplete || m.percent === null || before.percent === null) return null;
+  if (!comparable(m, before)) return "A different route from the mock before, so not compared";
+  return null;
 }
 
 export function deltaText(delta: number | null): string {

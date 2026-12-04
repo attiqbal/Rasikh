@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Bookmark, CalculatorIcon } from "lucide-react";
 import { ApiError, get, post, put, type ExamQuestion, type ExamState } from "@/lib/api";
 import { enqueue, flush } from "@/lib/outbox";
-import { CALCULATOR_SECTIONS, sectionName } from "@/lib/sections";
+import { sectionName } from "@/lib/sections";
 import { AnswerEntry, QuestionBody } from "@/components/question-view";
 import { AskExaminer } from "@/components/exam/ask-examiner";
 import { Calculator } from "@/components/exam/calculator";
@@ -116,12 +116,10 @@ export function GmatModule({ id, state, left, clock, onState, header }: {
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       {header}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-1 text-sm">
-        <span>
-          {review ? `Review: ${ad.edits_left} of 3 answer changes left` : `Question ${ad.served} of ${ad.total}`}
-        </span>
+        <span>{review ? `Review: ${ad.edits_left} of 3 answer changes left` : ""}</span>
         <span className="flex items-center gap-1">
-          <AskExaminer examId={id} mock={state.mode === "mock"} compact />
-          {CALCULATOR_SECTIONS.includes(mod.section) && (
+          <AskExaminer examId={id} mock={state.mode === "mock"} rules={state.rules} compact />
+          {mod.calculator && (
             <button onClick={() => setCalc(!calc)} aria-label="Calculator" aria-pressed={calc} className="grid min-h-11 min-w-11 place-items-center">
               <CalculatorIcon aria-hidden />
             </button>

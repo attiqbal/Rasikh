@@ -12,15 +12,17 @@ results are never turned into score estimates.
 import json
 import math
 import random
+from collections import Counter
 from typing import Any
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.modules.assessment.models import ExamForm, FormItem, FormModule, FormRouting
 from app.modules.curriculum import exams
 from app.modules.question_bank import service as qb
-from app.modules.question_bank.models import QuestionVersion
+from app.modules.question_bank.models import Question, QuestionVersion
 from app.modules.scoring import gmat_flow, routing
 
 STRUCTURE = exams.content_dir("sat") / "blueprint/test_structure.json"
@@ -103,7 +105,7 @@ def assemble_form(db: Session, settings: Settings, key: str, rng: random.Random,
             for variant in (("standard",) if module_no == 1 else ("easier", "harder")):
                 wanted = _split(count, MIX[variant])
                 versions = qb.pick_for_form(db, settings, sec["section"], wanted, taken, rng,
-                                            exam=exam)
+                                            exam=exam, domain_shares=sec.get("domain_shares"))
                 if len(versions) < count:
                     raise NotEnoughQuestions(f"{sec['section']} module {module_no} {variant}")
                 plan.append((sec["section"], module_no, variant, versions, seconds))
@@ -111,6 +113,8 @@ def assemble_form(db: Session, settings: Settings, key: str, rng: random.Random,
                     fully_reviewed=all(not qb.is_unreviewed(v) for p in plan for v in p[3]))
     db.add(form)
     db.flush()
+    # "v0" marks a policy Examutor wrote itself where the exam body publishes no cut (GRE). It is a
+    # stored version label, so it is documented rather than renamed.
     policy = routing.ROUTING_POLICY_VERSION if exam == "sat" else f"{exam}-route-v0"
     for section, module_no, variant, versions, seconds in plan:
         module = FormModule(form_id=form.id, section=section, module_no=module_no,
@@ -131,6 +135,50 @@ def assemble_form(db: Session, settings: Settings, key: str, rng: random.Random,
                 inputs={"scored_items": scored, "fraction": routing.CUT_FRACTION}))
     db.flush()
     return form
+
+
+def mix_problems(db: Session, form: ExamForm, tolerance: int = 2) -> list[str]:
+    """Where a stored form's domain mix strays from the blueprint's shares (empty: it follows).
+
+    Only exams whose structure lists `domain_shares` are checked. A module may differ from its
+    exact quota by `tolerance` questions, because a thin band can move a question to a
+    neighbouring domain. Forms built before the blueprint mix existed fail this check, so they
+    are never handed out again.
+    """
+    spec = structure(form.exam_code)
+    shares = {s["section"]: s["domain_shares"] for s in spec.get("sections", [])
+              if s.get("domain_shares")}
+    if not shares:
+        return []
+    rows = db.execute(
+        select(FormModule.section, FormModule.id, Question.domain)
+        .join(FormItem, FormItem.form_module_id == FormModule.id)
+        .join(QuestionVersion, QuestionVersion.id == FormItem.question_version_id)
+        .join(Question, Question.id == QuestionVersion.question_id)
+        .where(FormModule.form_id == form.id)).all()
+    modules: dict[tuple[str, Any], Counter[str]] = {}
+    for section, module_id, domain in rows:
+        if section in shares:
+            modules.setdefault((section, module_id), Counter())[domain] += 1
+    problems: list[str] = []
+    for (section, _mid), have in modules.items():
+        total = sum(have.values())
+        weight = sum(shares[section].values())
+        for domain, share in shares[section].items():
+            want = total * share / weight
+            if abs(have[domain] - want) > tolerance + 0.5:
+                problems.append(f"{section}: {domain} has {have[domain]} of {total}, "
+                                f"blueprint is about {want:.0f}")
+    return problems
+
+
+def form_questions(db: Session, form: ExamForm) -> set[str]:
+    """Ids of every question a form holds."""
+    return set(db.scalars(
+        select(QuestionVersion.question_id)
+        .join(FormItem, FormItem.question_version_id == QuestionVersion.id)
+        .join(FormModule, FormModule.id == FormItem.form_module_id)
+        .where(FormModule.form_id == form.id)))
 
 
 def assemble_linear_form(db: Session, settings: Settings, key: str, rng: random.Random,
