@@ -334,16 +334,16 @@
   },
   {
    "question_id": "GRE-QR-02-S008",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "An online store lists a laptop at $450 and offers a 15% discount. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the laptop?",
+   "stem": "An online store lists a laptop at $450 and offers a 15% discount. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the laptop? Round to the nearest cent.",
    "correct_answer": "C",
-   "explanation": "Reduced price: $450 × 85/100 = $382.50. With tax: × 105/100 = $401.62.",
+   "explanation": "Reduced price: $450 × 85/100 = $382.50. With tax: × 105/100 = $401.63.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -355,29 +355,22 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-02:discount_tax:1 (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:1",
    "options": [
     "A) $382.50",
     "B) $387.50",
-    "C) $401.62",
+    "C) $401.63",
     "D) $405",
     "E) $440"
    ],
    "solution_steps": [
     "$450 × 0.85 = $382.50.",
-    "× 1.05 = $401.62."
+    "× 1.05 = $401.63."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S009",
@@ -428,14 +421,14 @@
   },
   {
    "question_id": "GRE-QR-02-S010",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A concert ticket has a face price of $425 and gives members 25% off. A sales tax of 6% is then added to the reduced price. What does a customer pay in total for the concert ticket?",
+   "stem": "A concert ticket has a face price of $425 and gives members 25% off. A sales tax of 6% is then added to the reduced price. What does a customer pay in total for the concert ticket? Round to the nearest cent.",
    "correct_answer": "E",
    "explanation": "Reduced price: $425 × 75/100 = $318.75. With tax: × 106/100 = $337.88.",
    "provenance": "original_ai_assisted",
@@ -449,19 +442,13 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-02:discount_tax:2 (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:2",
    "options": [
     "A) $318.75",
     "B) $324.75",
-    "C) $337.62",
+    "C) $337.63",
     "D) $337.75",
     "E) $337.88"
    ],
@@ -470,19 +457,18 @@
     "× 1.06 = $337.88."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S011",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A concert ticket has a face price of $825 and gives members 15% off. A sales tax of 6% is then added to the reduced price. What does a customer pay in total for the concert ticket?",
+   "stem": "A concert ticket has a face price of $825 and gives members 15% off. A sales tax of 6% is then added to the reduced price. What does a customer pay in total for the concert ticket? Round to the nearest cent.",
    "correct_answer": "E",
    "explanation": "Reduced price: $825 × 85/100 = $701.25. With tax: × 106/100 = $743.33.",
    "provenance": "original_ai_assisted",
@@ -496,13 +482,7 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-02:discount_tax:2 (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:2",
    "options": [
@@ -517,8 +497,7 @@
     "× 1.06 = $743.33."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S012",
@@ -663,14 +642,14 @@
   },
   {
    "question_id": "GRE-QR-02-S015",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A bike shop prices a bicycle at $775 and reduces the price by 10%. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the bicycle?",
+   "stem": "A bike shop prices a bicycle at $775 and reduces the price by 10%. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the bicycle? Round to the nearest cent.",
    "correct_answer": "B",
    "explanation": "Reduced price: $775 × 90/100 = $697.50. With tax: × 105/100 = $732.38.",
    "provenance": "original_ai_assisted",
@@ -684,13 +663,7 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-02:discount_tax:3 (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:3",
    "options": [
@@ -705,8 +678,7 @@
     "× 1.05 = $732.38."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S016",
@@ -804,16 +776,16 @@
   },
   {
    "question_id": "GRE-QR-02-S018",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A furniture store tags a sofa at $525 and cuts the tag price by 10%. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the sofa?",
+   "stem": "A furniture store tags a sofa at $525 and cuts the tag price by 10%. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the sofa? Round to the nearest cent.",
    "correct_answer": "C",
-   "explanation": "Reduced price: $525 × 90/100 = $472.50. With tax: × 105/100 = $496.12.",
+   "explanation": "Reduced price: $525 × 90/100 = $472.50. With tax: × 105/100 = $496.13.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -825,42 +797,35 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-02:discount_tax:4 (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:4",
    "options": [
     "A) $472.50",
     "B) $477.50",
-    "C) $496.12",
+    "C) $496.13",
     "D) $498.75",
     "E) $520"
    ],
    "solution_steps": [
     "$525 × 0.9 = $472.50.",
-    "× 1.05 = $496.12."
+    "× 1.05 = $496.13."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S019",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A furniture store tags a sofa at $975 and cuts the tag price by 30%. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the sofa?",
+   "stem": "A furniture store tags a sofa at $975 and cuts the tag price by 30%. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the sofa? Round to the nearest cent.",
    "correct_answer": "C",
-   "explanation": "Reduced price: $975 × 70/100 = $682.50. With tax: × 105/100 = $716.62.",
+   "explanation": "Reduced price: $975 × 70/100 = $682.50. With tax: × 105/100 = $716.63.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -872,29 +837,22 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-02:discount_tax:4 (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:4",
    "options": [
     "A) $682.50",
     "B) $687.50",
-    "C) $716.62",
+    "C) $716.63",
     "D) $731.25",
     "E) $950"
    ],
    "solution_steps": [
     "$975 × 0.7 = $682.50.",
-    "× 1.05 = $716.62."
+    "× 1.05 = $716.63."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S020",
@@ -4989,14 +4947,14 @@
   },
   {
    "question_id": "GRE-QR-02-S109",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "After a 15% pay rise, Dev earns $3,680 a year. What did Dev earn before the rise?",
+   "stem": "After a 15% pay rise, Dev earns $3,680 a month. What did Dev earn a month before the rise?",
    "correct_answer": "D",
    "explanation": "$3,680 is 115% of the original, so the original is $3,680 ÷ 1.15 = $3,200.",
    "provenance": "original_ai_assisted",
@@ -5008,13 +4966,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:reverse_percent_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-02:reverse_percent_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-02:reverse_percent_story:2",
    "options": [
@@ -5029,19 +4981,18 @@
     "Original = $3,200."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S110",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "After a 15% pay rise, Dev earns $1,955 a year. What did Dev earn before the rise?",
+   "stem": "After a 15% pay rise, Dev earns $1,955 a month. What did Dev earn a month before the rise?",
    "correct_answer": "E",
    "explanation": "$1,955 is 115% of the original, so the original is $1,955 ÷ 1.15 = $1,700.",
    "provenance": "original_ai_assisted",
@@ -5053,13 +5004,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:reverse_percent_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-02:reverse_percent_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-02:reverse_percent_story:2",
    "options": [
@@ -5074,19 +5019,18 @@
     "Original = $1,700."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S111",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "After a 50% pay rise, Dev earns $6,000 a year. What did Dev earn before the rise?",
+   "stem": "After a 50% pay rise, Dev earns $6,000 a month. What did Dev earn a month before the rise?",
    "correct_answer": "E",
    "explanation": "$6,000 is 150% of the original, so the original is $6,000 ÷ 1.5 = $4,000.",
    "provenance": "original_ai_assisted",
@@ -5098,13 +5042,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:reverse_percent_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-02:reverse_percent_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-02:reverse_percent_story:2",
    "options": [
@@ -5119,19 +5057,18 @@
     "Original = $4,000."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S112",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "After a 25% pay rise, Dev earns $4,750 a year. What did Dev earn before the rise?",
+   "stem": "After a 25% pay rise, Dev earns $4,750 a month. What did Dev earn a month before the rise?",
    "correct_answer": "C",
    "explanation": "$4,750 is 125% of the original, so the original is $4,750 ÷ 1.25 = $3,800.",
    "provenance": "original_ai_assisted",
@@ -5143,13 +5080,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:reverse_percent_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-02:reverse_percent_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-02:reverse_percent_story:2",
    "options": [
@@ -5164,8 +5095,7 @@
     "Original = $3,800."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S113",
@@ -5713,14 +5643,14 @@
   },
   {
    "question_id": "GRE-QR-02-S125",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A baker's cost for a wedding cake is $1,120, sets the price 20% above cost and gives a 25% discount to a regular customer. What is the profit? (A negative answer is a loss.)",
+   "stem": "A baker makes a wedding cake that costs $1,120 to produce, sets the price 20% above cost and gives a 25% discount to a regular customer. What is the profit? (A negative answer is a loss.)",
    "correct_answer": "A",
    "explanation": "Marked price: $1,344. Sale price: $1,008. Profit: $1,008 - $1,120 = $-112.",
    "provenance": "original_ai_assisted",
@@ -5732,13 +5662,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:markup_profit:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-02:markup_profit:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-02:markup_profit:1",
    "options": [
@@ -5754,19 +5678,18 @@
     "Profit = $-112."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S126",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A baker's cost for a wedding cake is $1,100, sets the price 40% above cost and gives a 10% discount to a regular customer. What is the profit? (A negative answer is a loss.)",
+   "stem": "A baker makes a wedding cake that costs $1,100 to produce, sets the price 40% above cost and gives a 10% discount to a regular customer. What is the profit? (A negative answer is a loss.)",
    "correct_answer": "E",
    "explanation": "Marked price: $1,540. Sale price: $1,386. Profit: $1,386 - $1,100 = $286.",
    "provenance": "original_ai_assisted",
@@ -5778,13 +5701,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:markup_profit:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-02:markup_profit:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-02:markup_profit:1",
    "options": [
@@ -5800,19 +5717,18 @@
     "Profit = $286."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S127",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A baker's cost for a wedding cake is $240, sets the price 40% above cost and gives a 25% discount to a regular customer. What is the profit? (A negative answer is a loss.)",
+   "stem": "A baker makes a wedding cake that costs $240 to produce, sets the price 40% above cost and gives a 25% discount to a regular customer. What is the profit? (A negative answer is a loss.)",
    "correct_answer": "D",
    "explanation": "Marked price: $336. Sale price: $252. Profit: $252 - $240 = $12.",
    "provenance": "original_ai_assisted",
@@ -5824,13 +5740,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:markup_profit:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-02:markup_profit:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-02:markup_profit:1",
    "options": [
@@ -5846,19 +5756,18 @@
     "Profit = $12."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S128",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A baker's cost for a wedding cake is $480, sets the price 25% above cost and gives a 25% discount to a regular customer. What is the profit? (A negative answer is a loss.)",
+   "stem": "A baker makes a wedding cake that costs $480 to produce, sets the price 25% above cost and gives a 25% discount to a regular customer. What is the profit? (A negative answer is a loss.)",
    "correct_answer": "B",
    "explanation": "Marked price: $600. Sale price: $450. Profit: $450 - $480 = $-30.",
    "provenance": "original_ai_assisted",
@@ -5870,13 +5779,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:markup_profit:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-02:markup_profit:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-02:markup_profit:1",
    "options": [
@@ -5892,8 +5795,7 @@
     "Profit = $-30."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S129",
@@ -7585,14 +7487,14 @@
   },
   {
    "question_id": "GRE-QR-08-S029",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "One harvester can harvest a field in 6 hours, and a faster harvester can do it in 18 hours. Both working together at those rates, how many hours does the job take?",
+   "stem": "One harvester can harvest a field in 6 hours, and a second harvester can do it in 18 hours. Both working together at those rates, how many hours does the job take?",
    "correct_answer": "E",
    "explanation": "Rates add: 1/6 + 1/18 = 2/9 of the job per hour, so the time is 9/2 hours.",
    "provenance": "original_ai_assisted",
@@ -7606,13 +7508,7 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-08:combined_work_story:3 (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:3",
    "options": [
@@ -7627,19 +7523,18 @@
     "Time = 9/2 hours."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S030",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "One harvester can harvest a field in 15 hours, and a faster harvester can do it in 18 hours. Both working together at those rates, how many hours does the job take?",
+   "stem": "One harvester can harvest a field in 15 hours, and a second harvester can do it in 18 hours. Both working together at those rates, how many hours does the job take?",
    "correct_answer": "A",
    "explanation": "Rates add: 1/15 + 1/18 = 11/90 of the job per hour, so the time is 90/11 hours.",
    "provenance": "original_ai_assisted",
@@ -7653,13 +7548,7 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-08:combined_work_story:3 (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:3",
    "options": [
@@ -7674,19 +7563,18 @@
     "Time = 90/11 hours."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S031",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "One harvester can harvest a field in 6 hours, and a faster harvester can do it in 8 hours. Both working together at those rates, how many hours does the job take?",
+   "stem": "One harvester can harvest a field in 6 hours, and a second harvester can do it in 8 hours. Both working together at those rates, how many hours does the job take?",
    "correct_answer": "B",
    "explanation": "Rates add: 1/6 + 1/8 = 7/24 of the job per hour, so the time is 24/7 hours.",
    "provenance": "original_ai_assisted",
@@ -7700,13 +7588,7 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-08:combined_work_story:3 (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:3",
    "options": [
@@ -7721,19 +7603,18 @@
     "Time = 24/7 hours."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S032",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "One harvester can harvest a field in 2 hours, and a faster harvester can do it in 18 hours. Both working together at those rates, how many hours does the job take?",
+   "stem": "One harvester can harvest a field in 2 hours, and a second harvester can do it in 18 hours. Both working together at those rates, how many hours does the job take?",
    "correct_answer": "D",
    "explanation": "Rates add: 1/2 + 1/18 = 5/9 of the job per hour, so the time is 9/5 hours.",
    "provenance": "original_ai_assisted",
@@ -7747,13 +7628,7 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-08:combined_work_story:3 (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:3",
    "options": [
@@ -7768,8 +7643,7 @@
     "Time = 9/5 hours."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S033",
@@ -9239,14 +9113,14 @@
   },
   {
    "question_id": "GRE-QR-08-S065",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A runner leaves the start line of an ultra-marathon travelling at 4 km/h. 1.5 hours later, a second runner leaves from the same point along the same route at 6 km/h. How many hours after the second one sets off does it catch up?",
+   "stem": "A fishing boat leaves the harbour travelling at 4 km/h. 1.5 hours later, a rescue boat leaves from the same point along the same route at 6 km/h. How many hours after the second one sets off does it catch up?",
    "correct_answer": "C",
    "explanation": "The head start is 4 × 1.5 = 6 km. The gap closes at 6 - 4 = 2 km/h, so it takes 6/2 = 3 hours.",
    "provenance": "original_ai_assisted",
@@ -9258,13 +9132,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:catch_up_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:catch_up_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:catch_up_story:3",
    "options": [
@@ -9280,19 +9148,18 @@
     "Time: 3 h."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S066",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "A runner leaves the start line of an ultra-marathon travelling at 21 km/h. 2.5 hours later, a second runner leaves from the same point along the same route at 51 km/h. How many hours after the second one sets off does it catch up?",
+   "stem": "A fishing boat leaves the harbour travelling at 21 km/h. 2.5 hours later, a rescue boat leaves from the same point along the same route at 51 km/h. How many hours after the second one sets off does it catch up?",
    "correct_answer": "A",
    "explanation": "The head start is 21 × 2.5 = 105/2 km. The gap closes at 51 - 21 = 30 km/h, so it takes 105/2/30 = 1.75 hours.",
    "provenance": "original_ai_assisted",
@@ -9304,13 +9171,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:catch_up_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:catch_up_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:catch_up_story:3",
    "options": [
@@ -9326,19 +9187,18 @@
     "Time: 1.75 h."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S067",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A runner leaves the start line of an ultra-marathon travelling at 36 km/h. 2 hours later, a second runner leaves from the same point along the same route at 54 km/h. How many hours after the second one sets off does it catch up?",
+   "stem": "A fishing boat leaves the harbour travelling at 36 km/h. 2 hours later, a rescue boat leaves from the same point along the same route at 54 km/h. How many hours after the second one sets off does it catch up?",
    "correct_answer": "C",
    "explanation": "The head start is 36 × 2 = 72 km. The gap closes at 54 - 36 = 18 km/h, so it takes 72/18 = 4 hours.",
    "provenance": "original_ai_assisted",
@@ -9350,13 +9210,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:catch_up_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:catch_up_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:catch_up_story:3",
    "options": [
@@ -9372,19 +9226,18 @@
     "Time: 4 h."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S068",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "A runner leaves the start line of an ultra-marathon travelling at 14 km/h. 3 hours later, a second runner leaves from the same point along the same route at 26 km/h. How many hours after the second one sets off does it catch up?",
+   "stem": "A fishing boat leaves the harbour travelling at 14 km/h. 3 hours later, a rescue boat leaves from the same point along the same route at 26 km/h. How many hours after the second one sets off does it catch up?",
    "correct_answer": "C",
    "explanation": "The head start is 14 × 3 = 42 km. The gap closes at 26 - 14 = 12 km/h, so it takes 42/12 = 3.5 hours.",
    "provenance": "original_ai_assisted",
@@ -9396,13 +9249,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:catch_up_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:catch_up_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:catch_up_story:3",
    "options": [
@@ -9418,8 +9265,7 @@
     "Time: 3.5 h."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S069",
@@ -9600,14 +9446,14 @@
   },
   {
    "question_id": "GRE-QR-08-S073",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "numeric_entry",
-   "stem": "A traveller cycles up a hill road to a village at an average of 12 km/h and cycles back down the same road at 36 km/h. What is the average speed for the whole round trip, in km/h?",
+   "stem": "A traveller takes a coach to a mountain village at an average of 12 km/h and takes the coach back along the same road at 36 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "18",
    "explanation": "For distance d each way, time = d/12 + d/36. Average speed = 2d / (d/12 + d/36) = 2 × 12 × 36 / (12 + 36) = 18 km/h.",
    "provenance": "original_ai_assisted",
@@ -9619,13 +9465,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:avg_speed_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:1",
    "accepted_answers": [
@@ -9637,19 +9477,18 @@
     "2 × 12 × 36 / 48 = 18."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S074",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A traveller cycles up a hill road to a village at an average of 6 km/h and cycles back down the same road at 18 km/h. What is the average speed for the whole round trip, in km/h?",
+   "stem": "A traveller takes a coach to a mountain village at an average of 6 km/h and takes the coach back along the same road at 18 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "D",
    "explanation": "For distance d each way, time = d/6 + d/18. Average speed = 2d / (d/6 + d/18) = 2 × 6 × 18 / (6 + 18) = 9 km/h.",
    "provenance": "original_ai_assisted",
@@ -9661,13 +9500,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:avg_speed_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:1",
    "options": [
@@ -9682,19 +9515,18 @@
     "2 × 6 × 18 / 24 = 9."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S075",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A traveller cycles up a hill road to a village at an average of 77 km/h and cycles back down the same road at 21 km/h. What is the average speed for the whole round trip, in km/h?",
+   "stem": "A traveller takes a coach to a mountain village at an average of 77 km/h and takes the coach back along the same road at 21 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "E",
    "explanation": "For distance d each way, time = d/77 + d/21. Average speed = 2d / (d/77 + d/21) = 2 × 77 × 21 / (77 + 21) = 33 km/h.",
    "provenance": "original_ai_assisted",
@@ -9706,13 +9538,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:avg_speed_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:1",
    "options": [
@@ -9727,19 +9553,18 @@
     "2 × 77 × 21 / 98 = 33."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S076",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A traveller cycles up a hill road to a village at an average of 66 km/h and cycles back down the same road at 55 km/h. What is the average speed for the whole round trip, in km/h?",
+   "stem": "A traveller takes a coach to a mountain village at an average of 66 km/h and takes the coach back along the same road at 55 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "C",
    "explanation": "For distance d each way, time = d/66 + d/55. Average speed = 2d / (d/66 + d/55) = 2 × 66 × 55 / (66 + 55) = 60 km/h.",
    "provenance": "original_ai_assisted",
@@ -9751,13 +9576,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:avg_speed_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:1",
    "options": [
@@ -9772,19 +9591,18 @@
     "2 × 66 × 55 / 121 = 60."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S077",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "numeric_entry",
-   "stem": "A traveller rows a boat upstream to a jetty at an average of 3 km/h and rows back downstream at 15 km/h. What is the average speed for the whole round trip, in km/h?",
+   "stem": "A traveller pilots a motorboat across a bay to a jetty at an average of 3 km/h and pilots it back along the same route at 15 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "5",
    "explanation": "For distance d each way, time = d/3 + d/15. Average speed = 2d / (d/3 + d/15) = 2 × 3 × 15 / (3 + 15) = 5 km/h.",
    "provenance": "original_ai_assisted",
@@ -9796,13 +9614,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:avg_speed_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:2",
    "accepted_answers": [
@@ -9814,19 +9626,18 @@
     "2 × 3 × 15 / 18 = 5."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S078",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A traveller rows a boat upstream to a jetty at an average of 12 km/h and rows back downstream at 20 km/h. What is the average speed for the whole round trip, in km/h?",
+   "stem": "A traveller pilots a motorboat across a bay to a jetty at an average of 12 km/h and pilots it back along the same route at 20 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "A",
    "explanation": "For distance d each way, time = d/12 + d/20. Average speed = 2d / (d/12 + d/20) = 2 × 12 × 20 / (12 + 20) = 15 km/h.",
    "provenance": "original_ai_assisted",
@@ -9838,13 +9649,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:avg_speed_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:2",
    "options": [
@@ -9859,19 +9664,18 @@
     "2 × 12 × 20 / 32 = 15."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S079",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A traveller rows a boat upstream to a jetty at an average of 55 km/h and rows back downstream at 66 km/h. What is the average speed for the whole round trip, in km/h?",
+   "stem": "A traveller pilots a motorboat across a bay to a jetty at an average of 55 km/h and pilots it back along the same route at 66 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "E",
    "explanation": "For distance d each way, time = d/55 + d/66. Average speed = 2d / (d/55 + d/66) = 2 × 55 × 66 / (55 + 66) = 60 km/h.",
    "provenance": "original_ai_assisted",
@@ -9883,13 +9687,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:avg_speed_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:2",
    "options": [
@@ -9904,19 +9702,18 @@
     "2 × 55 × 66 / 121 = 60."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S080",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A traveller rows a boat upstream to a jetty at an average of 12 km/h and rows back downstream at 24 km/h. What is the average speed for the whole round trip, in km/h?",
+   "stem": "A traveller pilots a motorboat across a bay to a jetty at an average of 12 km/h and pilots it back along the same route at 24 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "B",
    "explanation": "For distance d each way, time = d/12 + d/24. Average speed = 2d / (d/12 + d/24) = 2 × 12 × 24 / (12 + 24) = 16 km/h.",
    "provenance": "original_ai_assisted",
@@ -9928,13 +9725,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:avg_speed_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:2",
    "options": [
@@ -9949,19 +9740,18 @@
     "2 × 12 × 24 / 36 = 16."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S081",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "numeric_entry",
-   "stem": "A traveller walks to a lake at an average of 78 km/h and jogs back by the same path at 26 km/h. What is the average speed for the whole round trip, in km/h?",
+   "stem": "A traveller takes a regional train to a coastal town at an average of 78 km/h and returns by a different service along the same line at 26 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "39",
    "explanation": "For distance d each way, time = d/78 + d/26. Average speed = 2d / (d/78 + d/26) = 2 × 78 × 26 / (78 + 26) = 39 km/h.",
    "provenance": "original_ai_assisted",
@@ -9973,13 +9763,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:avg_speed_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:3",
    "accepted_answers": [
@@ -9991,19 +9775,18 @@
     "2 × 78 × 26 / 104 = 39."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S082",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A traveller walks to a lake at an average of 10 km/h and jogs back by the same path at 30 km/h. What is the average speed for the whole round trip, in km/h?",
+   "stem": "A traveller takes a regional train to a coastal town at an average of 10 km/h and returns by a different service along the same line at 30 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "A",
    "explanation": "For distance d each way, time = d/10 + d/30. Average speed = 2d / (d/10 + d/30) = 2 × 10 × 30 / (10 + 30) = 15 km/h.",
    "provenance": "original_ai_assisted",
@@ -10015,13 +9798,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:avg_speed_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:3",
    "options": [
@@ -10036,19 +9813,18 @@
     "2 × 10 × 30 / 40 = 15."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S083",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A traveller walks to a lake at an average of 36 km/h and jogs back by the same path at 60 km/h. What is the average speed for the whole round trip, in km/h?",
+   "stem": "A traveller takes a regional train to a coastal town at an average of 36 km/h and returns by a different service along the same line at 60 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "A",
    "explanation": "For distance d each way, time = d/36 + d/60. Average speed = 2d / (d/36 + d/60) = 2 × 36 × 60 / (36 + 60) = 45 km/h.",
    "provenance": "original_ai_assisted",
@@ -10060,13 +9836,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:avg_speed_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:3",
    "options": [
@@ -10081,19 +9851,18 @@
     "2 × 36 × 60 / 96 = 45."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S084",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A traveller walks to a lake at an average of 45 km/h and jogs back by the same path at 9 km/h. What is the average speed for the whole round trip, in km/h?",
+   "stem": "A traveller takes a regional train to a coastal town at an average of 45 km/h and returns by a different service along the same line at 9 km/h. What is the average speed for the whole round trip, in km/h?",
    "correct_answer": "C",
    "explanation": "For distance d each way, time = d/45 + d/9. Average speed = 2d / (d/45 + d/9) = 2 × 45 × 9 / (45 + 9) = 15 km/h.",
    "provenance": "original_ai_assisted",
@@ -10105,13 +9874,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:avg_speed_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:avg_speed_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:avg_speed_story:3",
    "options": [
@@ -10126,8 +9889,7 @@
     "2 × 45 × 9 / 54 = 15."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S085",
@@ -10312,14 +10074,14 @@
   },
   {
    "question_id": "GRE-QR-08-S089",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "numeric_entry",
-   "stem": "A teacher is six times as old as one of her pupils. In 24 years, the teacher will be twice as old as the pupil. How old is the pupil now, in years?",
+   "stem": "A bakery is six times as old as the café next door. In 24 years, the bakery will be twice as old as the café. How old is the café now, in years?",
    "correct_answer": "6",
    "explanation": "Let the younger age be x. Then 6x + 24 = 2(x + 24), so 4x = 24 and x = 6.",
    "provenance": "original_ai_assisted",
@@ -10331,13 +10093,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:ages_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:ages_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:ages_story:1",
    "accepted_answers": [
@@ -10350,19 +10106,18 @@
     "x = 6."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S090",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A teacher is five times as old as one of her pupils. In 24 years, the teacher will be twice as old as the pupil. How old is the pupil now, in years?",
+   "stem": "A bakery is five times as old as the café next door. In 24 years, the bakery will be twice as old as the café. How old is the café now, in years?",
    "correct_answer": "E",
    "explanation": "Let the younger age be x. Then 5x + 24 = 2(x + 24), so 3x = 24 and x = 8.",
    "provenance": "original_ai_assisted",
@@ -10374,13 +10129,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:ages_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:ages_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:ages_story:1",
    "options": [
@@ -10396,19 +10145,18 @@
     "x = 8."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S091",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A teacher is four times as old as one of her pupils. In 16 years, the teacher will be twice as old as the pupil. How old is the pupil now, in years?",
+   "stem": "A bakery is four times as old as the café next door. In 16 years, the bakery will be twice as old as the café. How old is the café now, in years?",
    "correct_answer": "E",
    "explanation": "Let the younger age be x. Then 4x + 16 = 2(x + 16), so 2x = 16 and x = 8.",
    "provenance": "original_ai_assisted",
@@ -10420,13 +10168,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:ages_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:ages_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:ages_story:1",
    "options": [
@@ -10442,19 +10184,18 @@
     "x = 8."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S092",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A teacher is six times as old as one of her pupils. In 2 years, the teacher will be four times as old as the pupil. How old is the pupil now, in years?",
+   "stem": "A bakery is six times as old as the café next door. In 2 years, the bakery will be four times as old as the café. How old is the café now, in years?",
    "correct_answer": "C",
    "explanation": "Let the younger age be x. Then 6x + 2 = 4(x + 2), so 2x = 6 and x = 3.",
    "provenance": "original_ai_assisted",
@@ -10466,13 +10207,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:ages_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:ages_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:ages_story:1",
    "options": [
@@ -10488,19 +10223,18 @@
     "x = 3."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S093",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "numeric_entry",
-   "stem": "A grandfather is six times as old as his granddaughter. In 2 years, the grandfather will be four times as old as his granddaughter. How old is his granddaughter now, in years?",
+   "stem": "A vintage clock is six times as old as a newer clock in the same shop. In 2 years, the vintage clock will be four times as old as the newer clock. How old is the newer clock now, in years?",
    "correct_answer": "3",
    "explanation": "Let the younger age be x. Then 6x + 2 = 4(x + 2), so 2x = 6 and x = 3.",
    "provenance": "original_ai_assisted",
@@ -10512,13 +10246,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:ages_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:ages_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:ages_story:2",
    "accepted_answers": [
@@ -10531,19 +10259,18 @@
     "x = 3."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S094",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A grandfather is four times as old as his granddaughter. In 8 years, the grandfather will be three times as old as his granddaughter. How old is his granddaughter now, in years?",
+   "stem": "A vintage clock is four times as old as a newer clock in the same shop. In 8 years, the vintage clock will be three times as old as the newer clock. How old is the newer clock now, in years?",
    "correct_answer": "C",
    "explanation": "Let the younger age be x. Then 4x + 8 = 3(x + 8), so x = 16.",
    "provenance": "original_ai_assisted",
@@ -10555,13 +10282,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:ages_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:ages_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:ages_story:2",
    "options": [
@@ -10577,19 +10298,18 @@
     "x = 16."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S095",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A grandfather is three times as old as his granddaughter. In 17 years, the grandfather will be twice as old as his granddaughter. How old is his granddaughter now, in years?",
+   "stem": "A vintage clock is three times as old as a newer clock in the same shop. In 17 years, the vintage clock will be twice as old as the newer clock. How old is the newer clock now, in years?",
    "correct_answer": "C",
    "explanation": "Let the younger age be x. Then 3x + 17 = 2(x + 17), so x = 17.",
    "provenance": "original_ai_assisted",
@@ -10601,13 +10321,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:ages_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:ages_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:ages_story:2",
    "options": [
@@ -10623,19 +10337,18 @@
     "x = 17."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S096",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A grandfather is five times as old as his granddaughter. In 21 years, the grandfather will be twice as old as his granddaughter. How old is his granddaughter now, in years?",
+   "stem": "A vintage clock is five times as old as a newer clock in the same shop. In 21 years, the vintage clock will be twice as old as the newer clock. How old is the newer clock now, in years?",
    "correct_answer": "D",
    "explanation": "Let the younger age be x. Then 5x + 21 = 2(x + 21), so 3x = 21 and x = 7.",
    "provenance": "original_ai_assisted",
@@ -10647,13 +10360,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:ages_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-08:ages_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-08:ages_story:2",
    "options": [
@@ -10669,8 +10376,7 @@
     "x = 7."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-08-S097",
@@ -12105,14 +11811,14 @@
   },
   {
    "question_id": "GRE-QR-02-S141",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "A small business borrows $43,000 at 4% annual interest for 2 years. How much more interest is earned if the interest is compounded annually than if it is simple interest?",
+   "stem": "A small business puts $43,000 into a savings account at 4% annual interest for 2 years. How much more interest is earned if the interest is compounded annually than if it is simple interest?",
    "correct_answer": "B",
    "explanation": "Simple: 2 × 4% of $43,000 = $3,440. Compound: $43,000 × 1.04^2 - $43,000 = $3,508.80. Difference: $68.80 (4% of the first year's interest).",
    "provenance": "original_ai_assisted",
@@ -12124,13 +11830,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:interest_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-02:interest_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-02:interest_story:1",
    "options": [
@@ -12146,19 +11846,18 @@
     "Difference: $68.80."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S142",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "A small business borrows $2,000 at 4% annual interest for 2 years. How much more interest is earned if the interest is compounded annually than if it is simple interest?",
+   "stem": "A small business puts $2,000 into a savings account at 4% annual interest for 2 years. How much more interest is earned if the interest is compounded annually than if it is simple interest?",
    "correct_answer": "C",
    "explanation": "Simple: 2 × 4% of $2,000 = $160. Compound: $2,000 × 1.04^2 - $2,000 = $163.20. Difference: $3.20 (4% of the first year's interest).",
    "provenance": "original_ai_assisted",
@@ -12170,13 +11869,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:interest_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-02:interest_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-02:interest_story:1",
    "options": [
@@ -12192,19 +11885,18 @@
     "Difference: $3.20."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S143",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A small business borrows $20,000 at 5% annual interest for 2 years. How much more interest is earned if the interest is compounded annually than if it is simple interest?",
+   "stem": "A small business puts $20,000 into a savings account at 5% annual interest for 2 years. How much more interest is earned if the interest is compounded annually than if it is simple interest?",
    "correct_answer": "B",
    "explanation": "Simple: 2 × 5% of $20,000 = $2,000. Compound: $20,000 × 1.05^2 - $20,000 = $2,050. Difference: $50 (5% of the first year's interest).",
    "provenance": "original_ai_assisted",
@@ -12216,13 +11908,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:interest_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-02:interest_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-02:interest_story:1",
    "options": [
@@ -12238,19 +11924,18 @@
     "Difference: $50."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S144",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "A small business borrows $24,000 at 2% annual interest for 2 years. How much more interest is earned if the interest is compounded annually than if it is simple interest?",
+   "stem": "A small business puts $24,000 into a savings account at 2% annual interest for 2 years. How much more interest is earned if the interest is compounded annually than if it is simple interest?",
    "correct_answer": "B",
    "explanation": "Simple: 2 × 2% of $24,000 = $960. Compound: $24,000 × 1.02^2 - $24,000 = $969.60. Difference: $9.60 (2% of the first year's interest).",
    "provenance": "original_ai_assisted",
@@ -12262,13 +11947,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:interest_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-02:interest_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-02:interest_story:1",
    "options": [
@@ -12284,8 +11963,7 @@
     "Difference: $9.60."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-S145",
@@ -20633,14 +20311,14 @@
   },
   {
    "question_id": "GRE-QR-03-S065",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A rectangular rug is 2 ft longer than it is wide, and its area is 323 square ft. How wide is it, in ft?",
+   "stem": "A rectangular rug is 2 feet longer than it is wide, and its area is 323 square feet. How wide is it, in feet?",
    "correct_answer": "A",
    "explanation": "w(w + 2) = 323, so w^2 + 2w - 323 = 0 = (w - 17)(w + 19). The positive root is 17.",
    "provenance": "original_ai_assisted",
@@ -20652,13 +20330,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:area_quadratic:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:area_quadratic:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:area_quadratic:1",
    "options": [
@@ -20674,19 +20346,18 @@
     "w = 17."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S066",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A rectangular rug is 8 ft longer than it is wide, and its area is 128 square ft. How wide is it, in ft?",
+   "stem": "A rectangular rug is 8 feet longer than it is wide, and its area is 128 square feet. How wide is it, in feet?",
    "correct_answer": "C",
    "explanation": "w(w + 8) = 128, so w^2 + 8w - 128 = 0 = (w - 8)(w + 16). The positive root is 8.",
    "provenance": "original_ai_assisted",
@@ -20698,13 +20369,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:area_quadratic:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:area_quadratic:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:area_quadratic:1",
    "options": [
@@ -20720,19 +20385,18 @@
     "w = 8."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S067",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A rectangular rug is 6 ft longer than it is wide, and its area is 216 square ft. How wide is it, in ft?",
+   "stem": "A rectangular rug is 6 feet longer than it is wide, and its area is 216 square feet. How wide is it, in feet?",
    "correct_answer": "E",
    "explanation": "w(w + 6) = 216, so w^2 + 6w - 216 = 0 = (w - 12)(w + 18). The positive root is 12.",
    "provenance": "original_ai_assisted",
@@ -20744,13 +20408,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:area_quadratic:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:area_quadratic:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:area_quadratic:1",
    "options": [
@@ -20766,19 +20424,18 @@
     "w = 12."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S068",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A rectangular rug is 14 ft longer than it is wide, and its area is 1320 square ft. How wide is it, in ft?",
+   "stem": "A rectangular rug is 14 feet longer than it is wide, and its area is 1320 square feet. How wide is it, in feet?",
    "correct_answer": "D",
    "explanation": "w(w + 14) = 1320, so w^2 + 14w - 1320 = 0 = (w - 30)(w + 44). The positive root is 30.",
    "provenance": "original_ai_assisted",
@@ -20790,13 +20447,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:area_quadratic:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:area_quadratic:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:area_quadratic:1",
    "options": [
@@ -20812,8 +20463,7 @@
     "w = 30."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S069",
@@ -21185,14 +20835,14 @@
   },
   {
    "question_id": "GRE-QR-03-S077",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A rectangular window is 10 in longer than it is wide, and its area is 119 square in. How wide is it, in in?",
+   "stem": "A rectangular window is 10 inches longer than it is wide, and its area is 119 square inches. How wide is it, in inches?",
    "correct_answer": "C",
    "explanation": "w(w + 10) = 119, so w^2 + 10w - 119 = 0 = (w - 7)(w + 17). The positive root is 7.",
    "provenance": "original_ai_assisted",
@@ -21204,13 +20854,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:area_quadratic:4 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:area_quadratic:4 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:area_quadratic:4",
    "options": [
@@ -21226,19 +20870,18 @@
     "w = 7."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S078",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A rectangular window is 13 in longer than it is wide, and its area is 770 square in. How wide is it, in in?",
+   "stem": "A rectangular window is 13 inches longer than it is wide, and its area is 770 square inches. How wide is it, in inches?",
    "correct_answer": "A",
    "explanation": "w(w + 13) = 770, so w^2 + 13w - 770 = 0 = (w - 22)(w + 35). The positive root is 22.",
    "provenance": "original_ai_assisted",
@@ -21250,13 +20893,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:area_quadratic:4 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:area_quadratic:4 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:area_quadratic:4",
    "options": [
@@ -21272,19 +20909,18 @@
     "w = 22."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S079",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A rectangular window is 15 in longer than it is wide, and its area is 286 square in. How wide is it, in in?",
+   "stem": "A rectangular window is 15 inches longer than it is wide, and its area is 286 square inches. How wide is it, in inches?",
    "correct_answer": "C",
    "explanation": "w(w + 15) = 286, so w^2 + 15w - 286 = 0 = (w - 11)(w + 26). The positive root is 11.",
    "provenance": "original_ai_assisted",
@@ -21296,13 +20932,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:area_quadratic:4 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:area_quadratic:4 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:area_quadratic:4",
    "options": [
@@ -21318,19 +20948,18 @@
     "w = 11."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S080",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A rectangular window is 5 in longer than it is wide, and its area is 500 square in. How wide is it, in in?",
+   "stem": "A rectangular window is 5 inches longer than it is wide, and its area is 500 square inches. How wide is it, in inches?",
    "correct_answer": "B",
    "explanation": "w(w + 5) = 500, so w^2 + 5w - 500 = 0 = (w - 20)(w + 25). The positive root is 20.",
    "provenance": "original_ai_assisted",
@@ -21342,13 +20971,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:area_quadratic:4 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:area_quadratic:4 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:area_quadratic:4",
    "options": [
@@ -21364,19 +20987,18 @@
     "w = 20."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S081",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A machine makes bolts with a target length of 192 mm. A bolt is accepted if its length differs from the target by at most 12 mm. How many whole-number values pass?",
+   "stem": "A machine makes bolts with a target length of 192 mm. A bolt is accepted if its length differs from the target by at most 12 mm. How many whole-number values meet the requirement?",
    "correct_answer": "B",
    "explanation": "The condition is |x - 192| ≤ 12, so x runs from 180 to 204: 25 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21388,13 +21010,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:0 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:0",
    "options": [
@@ -21410,19 +21026,18 @@
     "25 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S082",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A machine makes bolts with a target length of 227 mm. A bolt is accepted if its length differs from the target by at most 9 mm. How many whole-number values pass?",
+   "stem": "A machine makes bolts with a target length of 227 mm. A bolt is accepted if its length differs from the target by at most 9 mm. How many whole-number values meet the requirement?",
    "correct_answer": "C",
    "explanation": "The condition is |x - 227| ≤ 9, so x runs from 218 to 236: 19 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21434,13 +21049,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:0 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:0",
    "options": [
@@ -21456,19 +21065,18 @@
     "19 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S083",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A machine makes bolts with a target length of 206 mm. A bolt is accepted if its length differs from the target by at most 5 mm. How many whole-number values pass?",
+   "stem": "A machine makes bolts with a target length of 206 mm. A bolt is accepted if its length differs from the target by at most 5 mm. How many whole-number values meet the requirement?",
    "correct_answer": "A",
    "explanation": "The condition is |x - 206| ≤ 5, so x runs from 201 to 211: 11 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21480,13 +21088,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:0 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:0",
    "options": [
@@ -21502,19 +21104,18 @@
     "11 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S084",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A machine makes bolts with a target length of 99 mm. A bolt is accepted if its length differs from the target by at most 7 mm. How many whole-number values pass?",
+   "stem": "A machine makes bolts with a target length of 99 mm. A bolt is accepted if its length differs from the target by at most 7 mm. How many whole-number values meet the requirement?",
    "correct_answer": "B",
    "explanation": "The condition is |x - 99| ≤ 7, so x runs from 92 to 106: 15 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21526,13 +21127,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:0 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:0",
    "options": [
@@ -21548,19 +21143,18 @@
     "15 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S085",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A thermostat holds a room at 94 degrees, allowing the temperature to drift less than 11 degrees either way. How many whole-number values pass?",
+   "stem": "A thermostat holds a room at 94 degrees, allowing the temperature to drift less than 11 degrees either way. How many whole-number values meet the requirement?",
    "correct_answer": "D",
    "explanation": "The condition is |x - 94| < 11, so x runs from 84 to 104: 21 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21572,13 +21166,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:1",
    "options": [
@@ -21594,19 +21182,18 @@
     "21 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S086",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A thermostat holds a room at 470 degrees, allowing the temperature to drift less than 4 degrees either way. How many whole-number values pass?",
+   "stem": "A thermostat holds a room at 470 degrees, allowing the temperature to drift less than 4 degrees either way. How many whole-number values meet the requirement?",
    "correct_answer": "B",
    "explanation": "The condition is |x - 470| < 4, so x runs from 467 to 473: 7 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21618,13 +21205,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:1",
    "options": [
@@ -21640,19 +21221,18 @@
     "7 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S087",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A thermostat holds a room at 476 degrees, allowing the temperature to drift at most 2 degrees either way. How many whole-number values pass?",
+   "stem": "A thermostat holds a room at 476 degrees, allowing the temperature to drift at most 2 degrees either way. How many whole-number values meet the requirement?",
    "correct_answer": "A",
    "explanation": "The condition is |x - 476| ≤ 2, so x runs from 474 to 478: 5 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21664,13 +21244,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:1",
    "options": [
@@ -21686,19 +21260,18 @@
     "5 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S088",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A thermostat holds a room at 318 degrees, allowing the temperature to drift at most 3 degrees either way. How many whole-number values pass?",
+   "stem": "A thermostat holds a room at 318 degrees, allowing the temperature to drift at most 3 degrees either way. How many whole-number values meet the requirement?",
    "correct_answer": "A",
    "explanation": "The condition is |x - 318| ≤ 3, so x runs from 315 to 321: 7 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21710,13 +21283,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:1",
    "options": [
@@ -21732,19 +21299,18 @@
     "7 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S089",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A bakery's loaves should weigh 378 g; a loaf passes inspection if its weight differs from that by at most 3 g. How many whole-number values pass?",
+   "stem": "A bakery's loaves should weigh 378 g; a loaf passes inspection if its weight differs from that by at most 3 g. How many whole-number values meet the requirement?",
    "correct_answer": "A",
    "explanation": "The condition is |x - 378| ≤ 3, so x runs from 375 to 381: 7 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21756,13 +21322,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:2",
    "options": [
@@ -21778,19 +21338,18 @@
     "7 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S090",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A bakery's loaves should weigh 201 g; a loaf passes inspection if its weight differs from that by at most 3 g. How many whole-number values pass?",
+   "stem": "A bakery's loaves should weigh 201 g; a loaf passes inspection if its weight differs from that by at most 3 g. How many whole-number values meet the requirement?",
    "correct_answer": "E",
    "explanation": "The condition is |x - 201| ≤ 3, so x runs from 198 to 204: 7 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21802,13 +21361,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:2",
    "options": [
@@ -21824,19 +21377,18 @@
     "7 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S091",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A bakery's loaves should weigh 153 g; a loaf passes inspection if its weight differs from that by less than 11 g. How many whole-number values pass?",
+   "stem": "A bakery's loaves should weigh 153 g; a loaf passes inspection if its weight differs from that by less than 11 g. How many whole-number values meet the requirement?",
    "correct_answer": "A",
    "explanation": "The condition is |x - 153| < 11, so x runs from 143 to 163: 21 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21848,13 +21400,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:2",
    "options": [
@@ -21870,19 +21416,18 @@
     "21 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S092",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A bakery's loaves should weigh 34 g; a loaf passes inspection if its weight differs from that by less than 10 g. How many whole-number values pass?",
+   "stem": "A bakery's loaves should weigh 34 g; a loaf passes inspection if its weight differs from that by less than 10 g. How many whole-number values meet the requirement?",
    "correct_answer": "A",
    "explanation": "The condition is |x - 34| < 10, so x runs from 25 to 43: 19 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21894,13 +21439,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:2",
    "options": [
@@ -21916,19 +21455,18 @@
     "19 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S093",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A pharmacy's tablets should contain 294 mg of a drug, with an allowed error of 4 mg either way. How many whole-number values pass?",
+   "stem": "A pharmacy's tablets should contain 294 mg of a drug, with an allowed error of 4 mg either way. How many whole-number values meet the requirement?",
    "correct_answer": "B",
    "explanation": "The condition is |x - 294| ≤ 4, so x runs from 290 to 298: 9 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21940,13 +21478,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:3",
    "options": [
@@ -21962,19 +21494,18 @@
     "9 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S094",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A pharmacy's tablets should contain 239 mg of a drug, with an error of less than 10 mg either way. How many whole-number values pass?",
+   "stem": "A pharmacy's tablets should contain 239 mg of a drug, with an error of less than 10 mg either way. How many whole-number values meet the requirement?",
    "correct_answer": "E",
    "explanation": "The condition is |x - 239| < 10, so x runs from 230 to 248: 19 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -21986,13 +21517,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:3",
    "options": [
@@ -22008,19 +21533,18 @@
     "19 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S095",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A pharmacy's tablets should contain 152 mg of a drug, with an allowed error of 7 mg either way. How many whole-number values pass?",
+   "stem": "A pharmacy's tablets should contain 152 mg of a drug, with an allowed error of 7 mg either way. How many whole-number values meet the requirement?",
    "correct_answer": "B",
    "explanation": "The condition is |x - 152| ≤ 7, so x runs from 145 to 159: 15 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -22032,13 +21556,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:3",
    "options": [
@@ -22054,19 +21572,18 @@
     "15 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-03-S096",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A pharmacy's tablets should contain 294 mg of a drug, with an allowed error of 6 mg either way. How many whole-number values pass?",
+   "stem": "A pharmacy's tablets should contain 294 mg of a drug, with an allowed error of 6 mg either way. How many whole-number values meet the requirement?",
    "correct_answer": "D",
    "explanation": "The condition is |x - 294| ≤ 6, so x runs from 288 to 300: 13 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -22078,13 +21595,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-03:tolerance_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-03:tolerance_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-03:tolerance_story:3",
    "options": [
@@ -22100,8 +21611,7 @@
     "13 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-04-S001",
@@ -23193,14 +22703,14 @@
   },
   {
    "question_id": "GRE-QR-06-S009",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A laptop comes in 5 colours, with 6 screen sizes and 5 keyboard layouts. The 4 metallic colours are not available with the 3 special layouts. How many choices of a laptop choice of colour, size and layout are possible?",
+   "stem": "A laptop comes in 5 colours, with 6 screen sizes and 5 keyboard layouts. The 4 metallic colours are not available with the 3 special layouts. How many choices of a laptop configuration of one colour, one screen size and one layout are possible?",
    "correct_answer": "C",
    "explanation": "All choices: 5 × 6 × 5 = 150. Not allowed: 4 × 6 × 3 = 72. Allowed: 78.",
    "provenance": "original_ai_assisted",
@@ -23212,13 +22722,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:outfits_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:outfits_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:outfits_story:2",
    "options": [
@@ -23234,19 +22738,18 @@
     "78."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S010",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A laptop comes in 6 colours, with 2 screen sizes and 7 keyboard layouts. The 2 metallic colours are not available with the 2 special layouts. How many choices of a laptop choice of colour, size and layout are possible?",
+   "stem": "A laptop comes in 6 colours, with 2 screen sizes and 7 keyboard layouts. The 2 metallic colours are not available with the 2 special layouts. How many choices of a laptop configuration of one colour, one screen size and one layout are possible?",
    "correct_answer": "D",
    "explanation": "All choices: 6 × 2 × 7 = 84. Not allowed: 2 × 2 × 2 = 8. Allowed: 76.",
    "provenance": "original_ai_assisted",
@@ -23258,13 +22761,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:outfits_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:outfits_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:outfits_story:2",
    "options": [
@@ -23280,19 +22777,18 @@
     "76."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S011",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A laptop comes in 8 colours, with 5 screen sizes and 6 keyboard layouts. The 2 metallic colours are not available with the 4 special layouts. How many choices of a laptop choice of colour, size and layout are possible?",
+   "stem": "A laptop comes in 8 colours, with 5 screen sizes and 6 keyboard layouts. The 2 metallic colours are not available with the 4 special layouts. How many choices of a laptop configuration of one colour, one screen size and one layout are possible?",
    "correct_answer": "B",
    "explanation": "All choices: 8 × 5 × 6 = 240. Not allowed: 2 × 5 × 4 = 40. Allowed: 200.",
    "provenance": "original_ai_assisted",
@@ -23304,13 +22800,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:outfits_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:outfits_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:outfits_story:2",
    "options": [
@@ -23326,19 +22816,18 @@
     "200."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S012",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A laptop comes in 9 colours, with 5 screen sizes and 7 keyboard layouts. The 2 metallic colours are not available with the 3 special layouts. How many choices of a laptop choice of colour, size and layout are possible?",
+   "stem": "A laptop comes in 9 colours, with 5 screen sizes and 7 keyboard layouts. The 2 metallic colours are not available with the 3 special layouts. How many choices of a laptop configuration of one colour, one screen size and one layout are possible?",
    "correct_answer": "C",
    "explanation": "All choices: 9 × 5 × 7 = 315. Not allowed: 2 × 5 × 3 = 30. Allowed: 285.",
    "provenance": "original_ai_assisted",
@@ -23350,13 +22839,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:outfits_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:outfits_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:outfits_story:2",
    "options": [
@@ -23372,8 +22855,7 @@
     "285."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S013",
@@ -23739,14 +23221,14 @@
   },
   {
    "question_id": "GRE-QR-06-S021",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A coach picks 5 players for a relay squad from 11 runners. Two runners, Ali and Bea, cannot both be picked because they are injured on alternate days. How many different selections are possible?",
+   "stem": "A coach picks 5 players for a relay squad from 11 runners. Two runners, Ali and Bea, cannot both be picked because they run the same leg. How many different selections are possible?",
    "correct_answer": "D",
    "explanation": "All selections: C(11,5) = 462. Those containing both: C(9,3) = 84. Allowed: 378.",
    "provenance": "original_ai_assisted",
@@ -23758,13 +23240,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:committee_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:committee_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:committee_story:1",
    "options": [
@@ -23780,19 +23256,18 @@
     "378."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S022",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A coach picks 5 players for a relay squad from 8 runners. Two runners, Ali and Bea, cannot both be picked because they are injured on alternate days. How many different selections are possible?",
+   "stem": "A coach picks 5 players for a relay squad from 8 runners. Two runners, Ali and Bea, cannot both be picked because they run the same leg. How many different selections are possible?",
    "correct_answer": "D",
    "explanation": "All selections: C(8,5) = 56. Those containing both: C(6,3) = 20. Allowed: 36.",
    "provenance": "original_ai_assisted",
@@ -23804,13 +23279,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:committee_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:committee_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:committee_story:1",
    "options": [
@@ -23826,19 +23295,18 @@
     "36."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S023",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A coach picks 3 players for a relay squad from 10 runners. Two runners, Ali and Bea, cannot both be picked because they are injured on alternate days. How many different selections are possible?",
+   "stem": "A coach picks 3 players for a relay squad from 10 runners. Two runners, Ali and Bea, cannot both be picked because they run the same leg. How many different selections are possible?",
    "correct_answer": "B",
    "explanation": "All selections: C(10,3) = 120. Those containing both: C(8,1) = 8. Allowed: 112.",
    "provenance": "original_ai_assisted",
@@ -23850,13 +23318,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:committee_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:committee_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:committee_story:1",
    "options": [
@@ -23872,19 +23334,18 @@
     "112."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S024",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A coach picks 2 players for a relay squad from 6 runners. Two runners, Ali and Bea, cannot both be picked because they are injured on alternate days. How many different selections are possible?",
+   "stem": "A coach picks 2 players for a relay squad from 6 runners. Two runners, Ali and Bea, cannot both be picked because they run the same leg. How many different selections are possible?",
    "correct_answer": "B",
    "explanation": "All selections: C(6,2) = 15. Those containing both: C(4,0) = 1. Allowed: 14.",
    "provenance": "original_ai_assisted",
@@ -23896,13 +23357,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:committee_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:committee_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:committee_story:1",
    "options": [
@@ -23918,8 +23373,7 @@
     "14."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S025",
@@ -26683,14 +26137,14 @@
   },
   {
    "question_id": "GRE-QR-06-S069",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "The city branch has 13 people with a mean monthly salary in hundreds of dollars of 64. The suburban branch has 5 people with a mean of 46. What is the mean monthly salary in hundreds of dollars of all 18 people?",
+   "stem": "The city branch has 13 people with a mean monthly salary (in hundreds of dollars) of 64. The suburban branch has 5 people with a mean of 46. What is the mean monthly salary (in hundreds of dollars) of all 18 people?",
    "correct_answer": "A",
    "explanation": "Total: 13 × 64 + 5 × 46 = 1062. Divide by 18: 59.",
    "provenance": "original_ai_assisted",
@@ -26702,13 +26156,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:weighted_mean_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:1",
    "options": [
@@ -26723,19 +26171,18 @@
     "÷ 18 = 59."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S070",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "The city branch has 36 people with a mean monthly salary in hundreds of dollars of 84. The suburban branch has 24 people with a mean of 89. What is the mean monthly salary in hundreds of dollars of all 60 people?",
+   "stem": "The city branch has 36 people with a mean monthly salary (in hundreds of dollars) of 84. The suburban branch has 24 people with a mean of 89. What is the mean monthly salary (in hundreds of dollars) of all 60 people?",
    "correct_answer": "A",
    "explanation": "Total: 36 × 84 + 24 × 89 = 5160. Divide by 60: 86.",
    "provenance": "original_ai_assisted",
@@ -26747,13 +26194,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:weighted_mean_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:1",
    "options": [
@@ -26768,19 +26209,18 @@
     "÷ 60 = 86."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S071",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "The city branch has 14 people with a mean monthly salary in hundreds of dollars of 93. The suburban branch has 7 people with a mean of 69. What is the mean monthly salary in hundreds of dollars of all 21 people?",
+   "stem": "The city branch has 14 people with a mean monthly salary (in hundreds of dollars) of 93. The suburban branch has 7 people with a mean of 69. What is the mean monthly salary (in hundreds of dollars) of all 21 people?",
    "correct_answer": "E",
    "explanation": "Total: 14 × 93 + 7 × 69 = 1785. Divide by 21: 85.",
    "provenance": "original_ai_assisted",
@@ -26792,13 +26232,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:weighted_mean_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:1",
    "options": [
@@ -26813,19 +26247,18 @@
     "÷ 21 = 85."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S072",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "The city branch has 20 people with a mean monthly salary in hundreds of dollars of 95. The suburban branch has 20 people with a mean of 78. What is the mean monthly salary in hundreds of dollars of all 40 people?",
+   "stem": "The city branch has 20 people with a mean monthly salary (in hundreds of dollars) of 95. The suburban branch has 20 people with a mean of 78. What is the mean monthly salary (in hundreds of dollars) of all 40 people?",
    "correct_answer": "C",
    "explanation": "Total: 20 × 95 + 20 × 78 = 3460. Divide by 40: 86.5.",
    "provenance": "original_ai_assisted",
@@ -26837,13 +26270,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:weighted_mean_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:1",
    "options": [
@@ -26858,19 +26285,18 @@
     "÷ 40 = 86.5."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S073",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "The junior squad has 34 people with a mean number of training hours a week of 61. The senior squad has 6 people with a mean of 95. What is the mean number of training hours a week of all 40 people?",
+   "stem": "The junior squad has 34 people with a mean fitness test score of 61. The senior squad has 6 people with a mean of 95. What is the mean fitness test score of all 40 people?",
    "correct_answer": "A",
    "explanation": "Total: 34 × 61 + 6 × 95 = 2644. Divide by 40: 66.1.",
    "provenance": "original_ai_assisted",
@@ -26882,13 +26308,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:weighted_mean_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:2",
    "options": [
@@ -26903,19 +26323,18 @@
     "÷ 40 = 66.1."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S074",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "The junior squad has 30 people with a mean number of training hours a week of 57. The senior squad has 24 people with a mean of 93. What is the mean number of training hours a week of all 54 people?",
+   "stem": "The junior squad has 30 people with a mean fitness test score of 57. The senior squad has 24 people with a mean of 93. What is the mean fitness test score of all 54 people?",
    "correct_answer": "D",
    "explanation": "Total: 30 × 57 + 24 × 93 = 3942. Divide by 54: 73.",
    "provenance": "original_ai_assisted",
@@ -26927,13 +26346,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:weighted_mean_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:2",
    "options": [
@@ -26948,19 +26361,18 @@
     "÷ 54 = 73."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S075",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "The junior squad has 6 people with a mean number of training hours a week of 86. The senior squad has 6 people with a mean of 88. What is the mean number of training hours a week of all 12 people?",
+   "stem": "The junior squad has 6 people with a mean fitness test score of 86. The senior squad has 6 people with a mean of 88. What is the mean fitness test score of all 12 people?",
    "correct_answer": "A",
    "explanation": "Total: 6 × 86 + 6 × 88 = 1044. Divide by 12: 87.",
    "provenance": "original_ai_assisted",
@@ -26972,13 +26384,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:weighted_mean_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:2",
    "options": [
@@ -26993,19 +26399,18 @@
     "÷ 12 = 87."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S076",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "The junior squad has 6 people with a mean number of training hours a week of 78. The senior squad has 21 people with a mean of 51. What is the mean number of training hours a week of all 27 people?",
+   "stem": "The junior squad has 6 people with a mean fitness test score of 78. The senior squad has 21 people with a mean of 51. What is the mean fitness test score of all 27 people?",
    "correct_answer": "D",
    "explanation": "Total: 6 × 78 + 21 × 51 = 1539. Divide by 27: 57.",
    "provenance": "original_ai_assisted",
@@ -27017,13 +26422,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:weighted_mean_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:2",
    "options": [
@@ -27038,19 +26437,18 @@
     "÷ 27 = 57."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S077",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "The first batch of bulbs has 10 people with a mean lifetime in hundreds of hours of 65. The second batch has 15 people with a mean of 77. What is the mean lifetime in hundreds of hours of all 25 people?",
+   "stem": "The first batch of bulbs has 10 bulbs with a mean lifetime (in hundreds of hours) of 65. The second batch has 15 bulbs with a mean of 77. What is the mean lifetime (in hundreds of hours) of all 25 bulbs?",
    "correct_answer": "A",
    "explanation": "Total: 10 × 65 + 15 × 77 = 1805. Divide by 25: 72.2.",
    "provenance": "original_ai_assisted",
@@ -27062,13 +26460,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:weighted_mean_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:3",
    "options": [
@@ -27083,19 +26475,18 @@
     "÷ 25 = 72.2."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S078",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "The first batch of bulbs has 17 people with a mean lifetime in hundreds of hours of 54. The second batch has 13 people with a mean of 42. What is the mean lifetime in hundreds of hours of all 30 people?",
+   "stem": "The first batch of bulbs has 17 bulbs with a mean lifetime (in hundreds of hours) of 54. The second batch has 13 bulbs with a mean of 42. What is the mean lifetime (in hundreds of hours) of all 30 bulbs?",
    "correct_answer": "D",
    "explanation": "Total: 17 × 54 + 13 × 42 = 1464. Divide by 30: 48.8.",
    "provenance": "original_ai_assisted",
@@ -27107,13 +26498,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:weighted_mean_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:3",
    "options": [
@@ -27128,19 +26513,18 @@
     "÷ 30 = 48.8."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S079",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "The first batch of bulbs has 39 people with a mean lifetime in hundreds of hours of 71. The second batch has 13 people with a mean of 65. What is the mean lifetime in hundreds of hours of all 52 people?",
+   "stem": "The first batch of bulbs has 39 bulbs with a mean lifetime (in hundreds of hours) of 71. The second batch has 13 bulbs with a mean of 65. What is the mean lifetime (in hundreds of hours) of all 52 bulbs?",
    "correct_answer": "B",
    "explanation": "Total: 39 × 71 + 13 × 65 = 3614. Divide by 52: 69.5.",
    "provenance": "original_ai_assisted",
@@ -27152,13 +26536,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:weighted_mean_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:3",
    "options": [
@@ -27173,19 +26551,18 @@
     "÷ 52 = 69.5."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S080",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "The first batch of bulbs has 36 people with a mean lifetime in hundreds of hours of 94. The second batch has 8 people with a mean of 50. What is the mean lifetime in hundreds of hours of all 44 people?",
+   "stem": "The first batch of bulbs has 36 bulbs with a mean lifetime (in hundreds of hours) of 94. The second batch has 8 bulbs with a mean of 50. What is the mean lifetime (in hundreds of hours) of all 44 bulbs?",
    "correct_answer": "B",
    "explanation": "Total: 36 × 94 + 8 × 50 = 3784. Divide by 44: 86.",
    "provenance": "original_ai_assisted",
@@ -27197,13 +26574,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-06:weighted_mean_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-06:weighted_mean_story:3 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-06:weighted_mean_story:3",
    "options": [
@@ -27218,8 +26589,7 @@
     "÷ 44 = 86."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-06-S081",
@@ -31735,14 +31105,14 @@
   },
   {
    "question_id": "GRE-QR-05-S021",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A person 2.4 m tall casts a shadow 3.6 m long. At the same moment a building casts a shadow 28.8 m long. How tall is the building, in metres?",
+   "stem": "A garden gate 2.4 m high casts a shadow 3.6 m long. At the same moment a building casts a shadow 28.8 m long. How tall is the building, in metres?",
    "correct_answer": "E",
    "explanation": "Similar triangles: height/shadow is the same, so the building is 2.4 × 28.8/3.6 = 19.2 m.",
    "provenance": "original_ai_assisted",
@@ -31754,13 +31124,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:shadow_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-05:shadow_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-05:shadow_story:1",
    "options": [
@@ -31775,19 +31139,18 @@
     "× 2.4 = 19.2."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-05-S022",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A person 2.3 m tall casts a shadow 1.5 m long. At the same moment a building casts a shadow 7.5 m long. How tall is the building, in metres?",
+   "stem": "A garden gate 2.3 m high casts a shadow 1.5 m long. At the same moment a building casts a shadow 7.5 m long. How tall is the building, in metres?",
    "correct_answer": "D",
    "explanation": "Similar triangles: height/shadow is the same, so the building is 2.3 × 7.5/1.5 = 11.5 m.",
    "provenance": "original_ai_assisted",
@@ -31799,13 +31162,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:shadow_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-05:shadow_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-05:shadow_story:1",
    "options": [
@@ -31820,19 +31177,18 @@
     "× 2.3 = 11.5."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-05-S023",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A person 1.5 m tall casts a shadow 3 m long. At the same moment a building casts a shadow 12 m long. How tall is the building, in metres?",
+   "stem": "A garden gate 1.5 m high casts a shadow 3 m long. At the same moment a building casts a shadow 12 m long. How tall is the building, in metres?",
    "correct_answer": "B",
    "explanation": "Similar triangles: height/shadow is the same, so the building is 1.5 × 12/3 = 6 m.",
    "provenance": "original_ai_assisted",
@@ -31844,13 +31200,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:shadow_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-05:shadow_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-05:shadow_story:1",
    "options": [
@@ -31865,19 +31215,18 @@
     "× 1.5 = 6."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-05-S024",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A person 1.3 m tall casts a shadow 1.5 m long. At the same moment a building casts a shadow 6 m long. How tall is the building, in metres?",
+   "stem": "A garden gate 1.3 m high casts a shadow 1.5 m long. At the same moment a building casts a shadow 6 m long. How tall is the building, in metres?",
    "correct_answer": "C",
    "explanation": "Similar triangles: height/shadow is the same, so the building is 1.3 × 6/1.5 = 5.2 m.",
    "provenance": "original_ai_assisted",
@@ -31889,13 +31238,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:shadow_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-05:shadow_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-05:shadow_story:1",
    "options": [
@@ -31910,8 +31253,7 @@
     "× 1.3 = 5.2."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-05-S025",
@@ -32320,16 +31662,16 @@
   },
   {
    "question_id": "GRE-QR-05-S034",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A cylindrical water tank has radius 5 m and height 2 m. A hose fills it at 1π cubic metres per hour. How many hours does it take to fill it from empty?",
+   "stem": "A cylindrical water tank has radius 5 m and height 2 m. A hose fills it at π cubic metres per hour. How many hours does it take to fill it from empty?",
    "correct_answer": "D",
-   "explanation": "Volume = π × 5^2 × 2 = 50π. Time = 50π ÷ 1π = 50 hours.",
+   "explanation": "Volume = π × 5^2 × 2 = 50π. Time = 50π ÷ π = 50 hours.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -32339,13 +31681,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:tank_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-05:tank_story:0 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-05:tank_story:0",
    "options": [
@@ -32357,11 +31693,10 @@
    ],
    "solution_steps": [
     "V = 50π.",
-    "÷ 1π = 50."
+    "÷ π = 50."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-05-S035",
@@ -32410,16 +31745,16 @@
   },
   {
    "question_id": "GRE-QR-05-S036",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A cylindrical water tank has radius 4 m and height 9 m. A hose fills it at 1π cubic metres per hour. How many hours does it take to fill it from empty?",
+   "stem": "A cylindrical water tank has radius 4 m and height 9 m. A hose fills it at π cubic metres per hour. How many hours does it take to fill it from empty?",
    "correct_answer": "D",
-   "explanation": "Volume = π × 4^2 × 9 = 144π. Time = 144π ÷ 1π = 144 hours.",
+   "explanation": "Volume = π × 4^2 × 9 = 144π. Time = 144π ÷ π = 144 hours.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -32429,13 +31764,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:tank_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-05:tank_story:0 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-05:tank_story:0",
    "options": [
@@ -32447,11 +31776,10 @@
    ],
    "solution_steps": [
     "V = 144π.",
-    "÷ 1π = 144."
+    "÷ π = 144."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-05-S037",
@@ -32545,16 +31873,16 @@
   },
   {
    "question_id": "GRE-QR-05-S039",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A cylindrical grain silo has radius 4 m and height 7 m. Grain is loaded at 1π cubic metres per hour. How many hours does it take to fill it from empty?",
+   "stem": "A cylindrical grain silo has radius 4 m and height 7 m. Grain is loaded at π cubic metres per hour. How many hours does it take to fill it from empty?",
    "correct_answer": "A",
-   "explanation": "Volume = π × 4^2 × 7 = 112π. Time = 112π ÷ 1π = 112 hours.",
+   "explanation": "Volume = π × 4^2 × 7 = 112π. Time = 112π ÷ π = 112 hours.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -32564,13 +31892,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:tank_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-05:tank_story:1 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-05:tank_story:1",
    "options": [
@@ -32582,11 +31904,10 @@
    ],
    "solution_steps": [
     "V = 112π.",
-    "÷ 1π = 112."
+    "÷ π = 112."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-05-S040",
@@ -32635,16 +31956,16 @@
   },
   {
    "question_id": "GRE-QR-05-S041",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A round paddling pool with vertical sides has radius 2 m and height 7 m. It is filled at 1π cubic metres per hour. How many hours does it take to fill it from empty?",
+   "stem": "A circular storage reservoir with vertical sides has radius 2 m and height 7 m. It is filled at π cubic metres per hour. How many hours does it take to fill it from empty?",
    "correct_answer": "B",
-   "explanation": "Volume = π × 2^2 × 7 = 28π. Time = 28π ÷ 1π = 28 hours.",
+   "explanation": "Volume = π × 2^2 × 7 = 28π. Time = 28π ÷ π = 28 hours.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -32654,13 +31975,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:tank_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-05:tank_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-05:tank_story:2",
    "options": [
@@ -32672,22 +31987,21 @@
    ],
    "solution_steps": [
     "V = 28π.",
-    "÷ 1π = 28."
+    "÷ π = 28."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-05-S042",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A round paddling pool with vertical sides has radius 4 m and height 6 m. It is filled at 3π cubic metres per hour. How many hours does it take to fill it from empty?",
+   "stem": "A circular storage reservoir with vertical sides has radius 4 m and height 6 m. It is filled at 3π cubic metres per hour. How many hours does it take to fill it from empty?",
    "correct_answer": "C",
    "explanation": "Volume = π × 4^2 × 6 = 96π. Time = 96π ÷ 3π = 32 hours.",
    "provenance": "original_ai_assisted",
@@ -32699,13 +32013,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:tank_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-05:tank_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-05:tank_story:2",
    "options": [
@@ -32720,19 +32028,18 @@
     "÷ 3π = 32."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-05-S043",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A round paddling pool with vertical sides has radius 6 m and height 8 m. It is filled at 6π cubic metres per hour. How many hours does it take to fill it from empty?",
+   "stem": "A circular storage reservoir with vertical sides has radius 6 m and height 8 m. It is filled at 6π cubic metres per hour. How many hours does it take to fill it from empty?",
    "correct_answer": "D",
    "explanation": "Volume = π × 6^2 × 8 = 288π. Time = 288π ÷ 6π = 48 hours.",
    "provenance": "original_ai_assisted",
@@ -32744,13 +32051,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:tank_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-05:tank_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-05:tank_story:2",
    "options": [
@@ -32765,19 +32066,18 @@
     "÷ 6π = 48."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-05-S044",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A round paddling pool with vertical sides has radius 5 m and height 5 m. It is filled at 5π cubic metres per hour. How many hours does it take to fill it from empty?",
+   "stem": "A circular storage reservoir with vertical sides has radius 5 m and height 5 m. It is filled at 5π cubic metres per hour. How many hours does it take to fill it from empty?",
    "correct_answer": "E",
    "explanation": "Volume = π × 5^2 × 5 = 125π. Time = 125π ÷ 5π = 25 hours.",
    "provenance": "original_ai_assisted",
@@ -32789,13 +32089,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-05:tank_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-05:tank_story:2 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-05:tank_story:2",
    "options": [
@@ -32810,8 +32104,7 @@
     "÷ 5π = 25."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-10-S017",
@@ -33551,14 +32844,14 @@
   },
   {
    "question_id": "GRE-QR-11-S001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-11",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A candle's height falls at a steady rate. It is 15 cm tall after 3 hours and 5 cm tall after 4 hours. How tall was it when lit, in cm?",
+   "stem": "The water level in a draining tank falls at a steady rate. It stands 15 cm high after 3 hours and 5 cm high after 4 hours. How high was the level at the start, in cm?",
    "correct_answer": "E",
    "explanation": "Slope: (5 - 15)/(4 - 3) = -10 per unit time. Start: 15 + 10 × 3 = 45.",
    "provenance": "original_ai_assisted",
@@ -33570,13 +32863,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-11:line_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-11:line_story:0 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-11:line_story:0",
    "options": [
@@ -33591,19 +32878,18 @@
     "Start = 15 + 10 × 3 = 45."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-11-S002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-11",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A candle's height falls at a steady rate. It is 9 cm tall after 5 hours and 2 cm tall after 6 hours. How tall was it when lit, in cm?",
+   "stem": "The water level in a draining tank falls at a steady rate. It stands 9 cm high after 5 hours and 2 cm high after 6 hours. How high was the level at the start, in cm?",
    "correct_answer": "D",
    "explanation": "Slope: (2 - 9)/(6 - 5) = -7 per unit time. Start: 9 + 7 × 5 = 44.",
    "provenance": "original_ai_assisted",
@@ -33615,13 +32901,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-11:line_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-11:line_story:0 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-11:line_story:0",
    "options": [
@@ -33636,19 +32916,18 @@
     "Start = 9 + 7 × 5 = 44."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-11-S003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-11",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A candle's height falls at a steady rate. It is 50 cm tall after 3 hours and 40 cm tall after 5 hours. How tall was it when lit, in cm?",
+   "stem": "The water level in a draining tank falls at a steady rate. It stands 50 cm high after 3 hours and 40 cm high after 5 hours. How high was the level at the start, in cm?",
    "correct_answer": "B",
    "explanation": "Slope: (40 - 50)/(5 - 3) = -5 per unit time. Start: 50 + 5 × 3 = 65.",
    "provenance": "original_ai_assisted",
@@ -33660,13 +32939,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-11:line_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-11:line_story:0 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-11:line_story:0",
    "options": [
@@ -33681,19 +32954,18 @@
     "Start = 50 + 5 × 3 = 65."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-11-S004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-11",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A candle's height falls at a steady rate. It is 37 cm tall after 2 hours and 17 cm tall after 6 hours. How tall was it when lit, in cm?",
+   "stem": "The water level in a draining tank falls at a steady rate. It stands 37 cm high after 2 hours and 17 cm high after 6 hours. How high was the level at the start, in cm?",
    "correct_answer": "C",
    "explanation": "Slope: (17 - 37)/(6 - 2) = -5 per unit time. Start: 37 + 5 × 2 = 47.",
    "provenance": "original_ai_assisted",
@@ -33705,13 +32977,7 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-11:line_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-11:line_story:0 (exact arithmetic)"
    },
    "clone_group": "GRE-QR-11:line_story:0",
    "options": [
@@ -33726,8 +32992,7 @@
     "Start = 37 + 5 × 2 = 47."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-11-S005",
