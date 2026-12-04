@@ -9,7 +9,7 @@
   "GM-VR-01",
   "GM-DI-01"
  ],
- "version": 1,
+ "version": 2,
  "status": "approved",
  "source": "original",
  "review": {
@@ -20,9 +20,9 @@
  "cards": [
   {
    "id": "GM-PACE-001",
-   "v": 1,
+   "v": 2,
    "level": "easy",
-   "skill": "GM-QR-06",
+   "skill": "GM-DI-01",
    "front": "Section lengths",
    "back": "Each of the three sections lasts 45 minutes: Quantitative Reasoning, Verbal Reasoning and Data Insights."
   },
@@ -44,17 +44,17 @@
   },
   {
    "id": "GM-PACE-004",
-   "v": 1,
+   "v": 2,
    "level": "easy",
-   "skill": "GM-VR-01",
+   "skill": "GM-DI-01",
    "front": "Choosing the section order",
    "back": "You choose the order. Many people start with their strongest section to build confidence, or their weakest while they are fresh; practise both in mock tests and keep the one that scores better."
   },
   {
    "id": "GM-PACE-005",
-   "v": 1,
+   "v": 2,
    "level": "easy",
-   "skill": "GM-VR-01",
+   "skill": "GM-DI-01",
    "front": "The optional break",
    "back": "There is an optional 10-minute break, which you can take after the first or the second section. Decide in advance where you will take it."
   },
@@ -132,11 +132,12 @@
   },
   {
    "id": "GM-PACE-015",
-   "v": 1,
+   "v": 2,
    "level": "easy",
-   "skill": "GM-QR-06",
+   "skill": "GM-DI-01",
    "front": "Practise pacing in mock tests",
    "back": "Take full timed mocks in the order you plan to use, with the break where you plan it, and log time per question afterwards."
   }
- ]
+ ],
+ "revision_note": "Version 2 (2026-12-04): general test-day cards (section lengths, order, break, mock practice) moved off unrelated skills; they now sit under Data Insights sufficiency, the section where time management matters most. Wording unchanged."
 }

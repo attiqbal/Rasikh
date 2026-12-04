@@ -1,6 +1,6 @@
 {
   "lesson_id": "LESSON-GM-VR-04",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "GM-VR-04",
   "title": "Strengthen and weaken: move the conclusion",
@@ -39,13 +39,14 @@
     {
       "type": "worked_example",
       "title": "Worked example: strengthen",
-      "problem": "After Ostra Hospital required surgeons to complete a safety checklist before every operation, the rate of infections after surgery fell by 30 percent within a year. The hospital's director concludes that the checklist caused the fall.\n\nWhich, if true, most strengthens the conclusion?",
+      "problem": "After Ostra Hospital required surgeons to complete a safety checklist before every operation, the rate of infections after surgery fell by 30 percent within a year. The hospital's director concludes that the checklist caused the fall.\n\nWhich, if true, most strengthens the conclusion? (A) Surgeons at Ostra report that the checklist takes only two minutes. (B) In the same year, Ostra replaced the air filters in all its operating theatres with a type known to reduce infections. (C) Wards at Ostra that did not use the checklist saw no fall in infections over the same year. (D) Other hospitals spend more on infection control than Ostra. (E) Ostra performs more operations each year than the average hospital in its region.",
       "steps": [
         "Look for a fact that rules out a rival cause or shows the effect follows the cause.",
-        "Strong choice: 'Wards at Ostra that did not use the checklist saw no fall in infections over the same year.' It acts like a control group.",
-        "Also strong: 'No other change to Ostra's surgical procedures or equipment was made that year.' It removes alternatives."
+        "(C) acts like a control group: where there was no checklist there was no fall. It strengthens.",
+        "(B) is a rival cause, so it weakens. (A) is about effort, not infections, and (D) and (E) compare Ostra with other hospitals, which does not touch the claimed cause.",
+        "Also strong, if it had been offered: 'No other change to Ostra's surgical procedures or equipment was made that year.' It removes alternatives."
       ],
-      "answer": "A fact showing the fall happened only where the checklist was used."
+      "answer": "(C)"
     },
     {
       "type": "text",
@@ -71,5 +72,6 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed.",
+  "revision": "Version 2 (2026-12-04): revised by AI after the 2026-12-03 owner release of version 1; the release approval does not cover this revision and it awaits re-confirmation."
 }

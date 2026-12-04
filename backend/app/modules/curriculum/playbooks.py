@@ -1,6 +1,7 @@
 """Skill playbooks: the built-in tutor's per-skill teaching notes.
 
-One entry per skill in `content/sat/tutor/skill_playbooks.json`: a three-step hint ladder, the
+One entry per skill in `content/<exam>/tutor/skill_playbooks.json` (SAT and GMAT today; an exam
+without the file simply has none): a three-step hint ladder, the
 method, a speed tip and a self-check question. They are written for the skill, never for one
 question, so they cannot contain an item's answer. The tutor uses them when a question has no
 written hints or steps of its own (most Reading and Writing items), and to coach after an answer.
@@ -17,7 +18,7 @@ from pathlib import Path
 
 from app.config import Settings
 
-FILE = Path(__file__).resolve().parents[4] / "content/sat/tutor/skill_playbooks.json"
+CONTENT = Path(__file__).resolve().parents[4] / "content"
 SERVABLE = ("approved",)
 
 
@@ -52,15 +53,32 @@ def _validate(raw: dict[str, object]) -> Playbook:
                     texts[0], (hints[0], hints[1], hints[2]), method, texts[1], texts[2])
 
 
-@lru_cache
-def load_all() -> dict[str, Playbook]:
-    rows = json.loads(FILE.read_text())["playbooks"]
-    out = {}
-    for raw in rows:
+def _load_file(path: Path) -> dict[str, Playbook]:
+    out: dict[str, Playbook] = {}
+    for raw in json.loads(path.read_text())["playbooks"]:
         pb = _validate(raw)
         if pb.skill_id in out:
             raise PlaybookError(f"duplicate playbook {pb.skill_id}")
         out[pb.skill_id] = pb
+    return out
+
+
+@lru_cache
+def load_exam(exam: str) -> dict[str, Playbook]:
+    """The playbooks of one exam's content folder (empty when it has none)."""
+    path = CONTENT / exam / "tutor" / "skill_playbooks.json"
+    return _load_file(path) if path.exists() else {}
+
+
+@lru_cache
+def load_all() -> dict[str, Playbook]:
+    """Every exam's playbooks by skill id (ids carry the exam prefix, so they never collide)."""
+    out: dict[str, Playbook] = {}
+    for path in sorted(CONTENT.glob("*/tutor/skill_playbooks.json")):
+        for skill_id, pb in _load_file(path).items():
+            if skill_id in out:
+                raise PlaybookError(f"duplicate playbook {skill_id}")
+            out[skill_id] = pb
     return out
 
 

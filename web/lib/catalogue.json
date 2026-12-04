@@ -389,7 +389,7 @@
    }
   },
   "gmat": {
-   "version": "gmat-learning-path-v1",
+   "version": "gmat-learning-path-v2",
    "subjects": [
     {
      "id": "quantitative_reasoning",
@@ -438,12 +438,14 @@
       {
        "id": "GM-V2",
        "title": "Critical reasoning",
-       "summary": "Find the assumption, then strengthen, weaken and evaluate the argument built on it.",
+       "summary": "Find the assumption, then strengthen, weaken and evaluate the argument built on it, then handle inference, discrepancy, conclusion and role questions.",
        "basics": [],
        "skills": [
         "GM-VR-03",
         "GM-VR-04",
-        "GM-VR-05"
+        "GM-VR-05",
+        "GM-VR-06",
+        "GM-VR-07"
        ]
       }
      ]
@@ -839,9 +841,9 @@
          "name": "Percents, ratios and rates",
          "description": "Successive percent changes, ratios, combined rates and work problems.",
          "lesson": {
-          "title": "Combined rates and work",
-          "summary": "Add rates, never times, and use them for pipes, machines and people working together.",
-          "minutes": 8
+          "title": "Percents, ratios and rates",
+          "summary": "Find the base for every percent, split a ratio into parts of a total, and add rates for combined work.",
+          "minutes": 12
          },
          "videos": 2
         },
@@ -966,6 +968,28 @@
           "minutes": 10
          },
          "videos": 1
+        },
+        {
+         "id": "GM-VR-06",
+         "name": "Inference and resolving a discrepancy",
+         "description": "Decide what must be true given the statements, or which fact explains an apparent conflict.",
+         "lesson": {
+          "title": "Inference and resolving a discrepancy",
+          "summary": "Stay inside the statements for must-be-true questions, and find the fact that makes two puzzling statements fit together.",
+          "minutes": 10
+         },
+         "videos": 0
+        },
+        {
+         "id": "GM-VR-07",
+         "name": "Main conclusion and role of a statement",
+         "description": "Find the main conclusion of an argument and say what a sentence or boldfaced part does in it.",
+         "lesson": {
+          "title": "Main conclusion and role of a statement",
+          "summary": "Separate what the author wants you to accept from the reasons given, then say what a sentence or a boldfaced part does.",
+          "minutes": 10
+         },
+         "videos": 0
         }
        ]
       }
@@ -1061,8 +1085,8 @@
     }
    ],
    "totals": {
-    "skills": 16,
-    "lessons": 16,
+    "skills": 18,
+    "lessons": 18,
     "videos": 25
    }
   }

@@ -3818,8 +3818,8 @@
   },
   {
    "question_id": "GM-VR-02-P007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -3827,21 +3827,20 @@
    "answer_type": "multiple_choice",
    "stem": "According to the passage, the leaf-dropping tree survives droughts because it",
    "correct_answer": "E",
-   "explanation": "The passage states that it 'uses almost no water while it is bare'.",
+   "explanation": "The passage says the leaf-dropping tree 'uses almost no water while it is bare', which lets it survive droughts that kill the evergreen, so E. A, C and D are not stated, and B reverses the passage: the tree grows new leaves when the rains return.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -3853,8 +3852,7 @@
    ],
    "stimulus": "In the Marend uplands, two kinds of tree grow side by side. One keeps its leaves all year; the other drops them at the start of the long dry season and grows new ones when the rains return. Botanists once thought that the leaf-dropping tree was simply less suited to the region. Recent measurements suggest otherwise. During the dry months, the evergreen tree must keep drawing water through its roots to supply its leaves, and in very dry years many of these trees die. The leaf-dropping tree, by contrast, uses almost no water while it is bare. It loses several months of growth each year, but it survives droughts that kill its neighbour. Which tree does better, then, depends on the weather. In a run of wet years, the evergreen pulls ahead; after a severe drought, the leaf-dropping tree often fills the gaps.",
    "passage_id": "GM-P73",
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GM-VR-02-P008",
@@ -4058,8 +4056,8 @@
   },
   {
    "question_id": "GM-VR-02-P011",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -4067,21 +4065,20 @@
    "answer_type": "multiple_choice",
    "stem": "According to the passage, Corrand's skies painted before 1840 were",
    "correct_answer": "C",
-   "explanation": "The passage says that before 1840 'her skies are pale and grey'.",
+   "explanation": "The passage says that before 1840 'her skies are pale and grey', so C. A and B are not stated; D describes the strong colour of religious works, which the passage does not link to her earlier skies; E is the costly pigment the study says she did not use.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -4093,8 +4090,7 @@
    ],
    "stimulus": "The painter Lisbet Corrand is admired for the deep blue skies of her harbour scenes. For years, critics described her blue as a bold artistic choice, since most painters of her day reserved such strong colour for religious works. A chemical study of her canvases suggests a more practical story. The pigment she used was not the costly blue ground from a rare stone, but a cheaper blue made in a factory that opened near her studio in 1840. Before that date, her skies are pale and grey; after it, they are vivid. The study's authors do not claim that cost alone explains her style. Corrand could have used the cheap blue sparingly, as many of her neighbours did. But they argue that the new pigment made her choice possible, and that critics should not discuss her skies without mentioning it.",
    "passage_id": "GM-P75",
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GM-VR-02-P012",
@@ -4298,8 +4294,8 @@
   },
   {
    "question_id": "GM-VR-02-P015",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -4307,21 +4303,20 @@
    "answer_type": "multiple_choice",
    "stem": "According to the passage, water at the base of a glacier helps it slide by",
    "correct_answer": "D",
-   "explanation": "The passage says the water 'lifts the ice slightly and reduces friction'.",
+   "explanation": "The passage says water at the base 'lifts the ice slightly and reduces friction', which is D. A describes what meltwater later does to the ice, and it slows the glacier; B, C and E are never stated, since deformation under the ice's own weight is a separate cause of movement, not an effect of water.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -4333,8 +4328,7 @@
    ],
    "stimulus": "Glaciers move partly because ice deforms under its own weight and partly because they slide over the rock beneath them. Sliding is helped by water at the base of the glacier, which lifts the ice slightly and reduces friction. For this reason, scientists once expected that more summer melting would always speed glaciers up, as more meltwater drained down through cracks to the base. Measurements on the Valtind Glacier show a more complicated pattern. Early in the summer, the glacier does speed up as meltwater arrives. But as the season goes on, the water carves wide channels in the ice at the base, through which it drains away quickly. The base then dries out in the areas between the channels, and the glacier slows, sometimes to below its winter speed. More melting, it seems, can lead to less sliding by the end of the season.",
    "passage_id": "GM-P77",
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GM-VR-02-P016",

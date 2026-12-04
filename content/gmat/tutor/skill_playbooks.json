@@ -1,0 +1,368 @@
+{
+  "note": "Skill playbooks for the built-in tutor, GMAT: a three-step hint ladder, the method, a speed tip and a self-check per skill. Skill-level only, so they never contain an item's answer. Draft until reviewed; a change after approval bumps the entry's version.",
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC material or any other publisher's text.",
+  "playbooks": [
+    {
+      "skill_id": "GM-QR-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Number-property questions are decided by the factors, multiples and remainders of the numbers, not by long arithmetic.",
+      "hints": [
+        "Write down what kind of number the question is about: a multiple, a factor, a remainder or a count.",
+        "Break each number into prime factors, or list the first few multiples, and compare.",
+        "Check the edge cases: does the condition include the end values, and does it need both conditions at once?"
+      ],
+      "method": [
+        "Name the property the question tests.",
+        "Factor the numbers or list the first few multiples.",
+        "Combine conditions with lowest common multiples (both) or inclusion and exclusion (either).",
+        "For counting, use (last - first) / step + 1 and check the ends.",
+        "Test your result on one small number."
+      ],
+      "fast_tip": "To count multiples of k up to n, divide n by k and drop the remainder.",
+      "self_check": "Did I include or exclude the end values correctly, and did I need 'and' or 'or'?"
+    },
+    {
+      "skill_id": "GM-QR-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Percents, ratios and rates are all about the base: always ask 'percent of what?' and 'per what?'.",
+      "hints": [
+        "Find the base each percent or ratio refers to.",
+        "Turn the words into one equation: percent change is change over the original; a ratio part is part over total.",
+        "For rates, work in rates (jobs per hour), never in times, when you combine them."
+      ],
+      "method": [
+        "Underline the base for every percent.",
+        "Write successive percent changes as multipliers (up 20% then down 10% is 1.2 times 0.9).",
+        "Turn a ratio into parts of a total (3:5 gives 3/8 and 5/8).",
+        "Add rates for combined work, then invert to get the time.",
+        "Estimate the size of the result before computing."
+      ],
+      "fast_tip": "Percent change is always measured against the starting value, so a 50% rise followed by a 50% fall does not return you to the start.",
+      "self_check": "Did I use the right base, and are my units the same all the way through?"
+    },
+    {
+      "skill_id": "GM-QR-03",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Algebra questions ask you to isolate or compare, not to solve everything: decide what the question wants first.",
+      "hints": [
+        "Say what the question wants: a value, a range, or a comparison.",
+        "Do the same thing to both sides, and flip an inequality only when you multiply or divide by a negative.",
+        "If a quadratic or a system appears, look for a factoring or an elimination shortcut before expanding."
+      ],
+      "method": [
+        "Write what you are asked for.",
+        "Simplify each side and collect like terms.",
+        "Factor quadratics; list both roots.",
+        "For inequalities, keep track of the direction and test a value.",
+        "Substitute your result back into the original statement."
+      ],
+      "fast_tip": "A quadratic has two roots until a condition in the stem removes one, so check each root against the conditions.",
+      "self_check": "Did I check every root, and did I flip the sign when I should have?"
+    },
+    {
+      "skill_id": "GM-QR-04",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "A word problem is a story that turns into one or two equations: define the unknowns, then translate sentence by sentence.",
+      "hints": [
+        "Name the unknown quantities with letters and write what each stands for.",
+        "Turn each sentence into one equation: distance = rate x time, total = part + part, new value = old value x (1 + rate).",
+        "Count equations and unknowns; solve by substitution or elimination."
+      ],
+      "method": [
+        "Draw a small table with rows for each person, mixture or time period.",
+        "Fill in what is given and use letters for the rest.",
+        "Write one equation per fact.",
+        "Solve, and check that the result is sensible (a speed should not be negative).",
+        "Answer the exact quantity asked for, in the right unit."
+      ],
+      "fast_tip": "Average speed over a whole trip is total distance over total time, not the mean of the speeds.",
+      "self_check": "Does my result answer the question asked, in the units asked for?"
+    },
+    {
+      "skill_id": "GM-QR-05",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Counting and probability questions are won by choosing the right model first: arrangement, selection or event.",
+      "hints": [
+        "Ask whether order matters.",
+        "Count the ways to do each step and multiply for 'and', add for 'or'.",
+        "For probability, favourable over total; for 'at least one', use 1 minus the chance of none."
+      ],
+      "method": [
+        "State whether order matters and whether items can repeat.",
+        "Choose arrangements, selections or a probability tree.",
+        "Count the favourable and total outcomes separately.",
+        "For mean, median and range, sort the data first.",
+        "Check that your probability is between 0 and 1."
+      ],
+      "fast_tip": "'At least one' is nearly always easier as 1 minus 'none'.",
+      "self_check": "Did I decide about order and repeats before counting, and does my probability fall between 0 and 1?"
+    },
+    {
+      "skill_id": "GM-QR-06",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "With no calculator, the winning move is to simplify, round sensibly and let the answer options do the work.",
+      "hints": [
+        "Look at how far apart the answer options are before you calculate.",
+        "Round to friendly numbers, or break a number into easy parts (47 x 6 is 40 x 6 plus 7 x 6).",
+        "Use benchmarks such as 1/8 = 12.5% and check your estimate against the options."
+      ],
+      "method": [
+        "Scan the answer options and decide how exact you need to be.",
+        "Round to numbers that are easy to multiply.",
+        "Break large numbers into parts.",
+        "Check the order of magnitude, especially decimal places.",
+        "Pick the option closest to your estimate."
+      ],
+      "fast_tip": "If the options are far apart, an estimate is enough, so do not calculate exactly.",
+      "self_check": "Did I round in a direction that could change which option is nearest?"
+    },
+    {
+      "skill_id": "GM-VR-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "The main idea covers the whole passage; a detail is just one part of it. Passage structure shows where the author's view sits.",
+      "hints": [
+        "Before the options, sum the passage up in about ten words of your own.",
+        "Ask what each paragraph is for: setting up a problem, giving a view, giving a limit, or giving an example.",
+        "Cross out options that are too narrow, too broad or reversed."
+      ],
+      "method": [
+        "Read the first and last sentences of each paragraph first.",
+        "Note the author's attitude: describing, defending or criticising.",
+        "Write your own summary before looking at the options.",
+        "Pick the option closest to your summary, then check it covers the whole passage.",
+        "For function questions, say what the sentence does in the argument, not what it says."
+      ],
+      "fast_tip": "Watch the strength words and the contrast words (however, yet): the author's view usually follows them.",
+      "self_check": "Does my answer cover the whole passage, or only one paragraph?"
+    },
+    {
+      "skill_id": "GM-VR-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "An inference question wants what the passage supports, no more: stay inside the text and use only what is stated or follows from it.",
+      "hints": [
+        "Find the exact sentence that bears on the question.",
+        "Reject options that go further than the text (too strong, too general, new facts).",
+        "Prefer the option you could defend by pointing to words in the passage."
+      ],
+      "method": [
+        "Read the question first so you know what to look for.",
+        "Find the relevant lines and paraphrase them.",
+        "Test each option against those lines.",
+        "Reject options that add facts, use extreme words or reverse the text.",
+        "Choose the option with direct support."
+      ],
+      "fast_tip": "Words such as always, never, only and all usually go beyond what a passage supports.",
+      "self_check": "Can I point to the words in the passage that support my choice?"
+    },
+    {
+      "skill_id": "GM-VR-03",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "An assumption is an unstated link the argument needs to get from its evidence to its conclusion.",
+      "hints": [
+        "Find the conclusion and the evidence, and say in your own words what gap lies between them.",
+        "Ask: what must be true for the evidence to lead to this conclusion?",
+        "Use the negation test: if the opposite of an option would wreck the argument, that option is an assumption."
+      ],
+      "method": [
+        "Mark the conclusion (often after 'so', 'therefore', 'should').",
+        "List the evidence.",
+        "Name the gap: a new term, a cause claimed from a link, a sample used for a group.",
+        "Apply the negation test to the best options.",
+        "Reject options that merely repeat the argument or add side issues."
+      ],
+      "fast_tip": "The correct assumption usually mentions something that appears in the conclusion but not in the evidence, or the other way round.",
+      "self_check": "If I turn my choice into its opposite, does the argument fail?"
+    },
+    {
+      "skill_id": "GM-VR-04",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "To strengthen or weaken, ask what could make the conclusion more or less likely given the evidence, usually by attacking the gap between them.",
+      "hints": [
+        "Say whether the question wants a stronger or weaker conclusion, and mark it.",
+        "Find the argument's gap: another cause, a biased sample, or a link that is missing.",
+        "Look for the option that fills the gap (strengthen) or opens it wider (weaken)."
+      ],
+      "method": [
+        "Mark the conclusion and the evidence.",
+        "Name the gap.",
+        "Test each option: does it make the conclusion more or less likely?",
+        "Watch for options that do the opposite of what is asked.",
+        "Choose the most direct effect; ignore side details."
+      ],
+      "fast_tip": "A good weakener often offers another cause for the same evidence; a good strengthener rules one out.",
+      "self_check": "Did I check that my option moves the conclusion in the direction asked for?"
+    },
+    {
+      "skill_id": "GM-VR-05",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "A flaw question asks what the argument gets wrong; an evaluate question asks what you would need to know to judge it.",
+      "hints": [
+        "Find the conclusion and the evidence, then ask what the author takes for granted.",
+        "Match the gap to a common flaw: cause from correlation, sample too small or biased, overlooked alternative, shift in meaning.",
+        "For 'evaluate', ask which fact, if learned, would settle whether the conclusion holds."
+      ],
+      "method": [
+        "Mark the conclusion and the evidence.",
+        "Say in your own words what is wrong or missing.",
+        "Read the options and match your wording.",
+        "Reject options that describe flaws the argument does not commit.",
+        "For 'evaluate', prefer the option whose two possible answers would point in opposite directions."
+      ],
+      "fast_tip": "A flaw option must describe something the argument actually does, not something it might do.",
+      "self_check": "Does the flaw I chose really occur in this argument?"
+    },
+    {
+      "skill_id": "GM-VR-06",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Inference and resolve-the-discrepancy questions both ask what the statements allow: stick to them, and look for the missing piece that makes the puzzle consistent.",
+      "hints": [
+        "For a must-be-true question, list what the statements say as facts and combine them.",
+        "For a discrepancy, state both puzzling facts in your own words.",
+        "Look for the option that explains both facts at once, not just one."
+      ],
+      "method": [
+        "Identify the question type: must be true, most strongly supported, or explain.",
+        "Paraphrase the facts and watch for words such as most, some and all.",
+        "For a must-be-true question, choose only what follows with no extra assumptions.",
+        "For a discrepancy, test each option against both sides of the puzzle.",
+        "Reject options that merely restate the puzzle or help only one side."
+      ],
+      "fast_tip": "'Some' only means at least one, and 'most' means more than half; do not read them as 'all'.",
+      "self_check": "Does my option follow from the statements alone, or did I add an assumption?"
+    },
+    {
+      "skill_id": "GM-VR-07",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "To find the main conclusion or the role of a statement, separate what the author wants you to accept from the reasons given for it.",
+      "hints": [
+        "Ask: what is the author trying to persuade me of? That is the conclusion.",
+        "Test each sentence with 'because': if A is a reason for B, then B is nearer to the conclusion.",
+        "A counter-claim the author goes on to reject is not the conclusion."
+      ],
+      "method": [
+        "Read the whole argument and mark the claim everything else supports.",
+        "Look for indicator words (therefore, because, but, however).",
+        "Label each sentence: conclusion, premise, background or opposing view.",
+        "For boldface, say what each portion does before reading the options.",
+        "Choose the option that matches your labels."
+      ],
+      "fast_tip": "Words such as 'but' and 'however' often mark a turn to the author's own view.",
+      "self_check": "Can I say what each portion does in one short phrase before I look at the options?"
+    },
+    {
+      "skill_id": "GM-DI-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Data sufficiency asks whether the statements are enough to answer, not for the value itself. Decide that for each statement alone, then together.",
+      "hints": [
+        "Restate the question in the simplest form: is it asking for a value or for yes or no?",
+        "Test statement (1) alone, then statement (2) alone, as if the other did not exist.",
+        "Only if neither is enough alone, try them together."
+      ],
+      "method": [
+        "Simplify the question.",
+        "Take statement (1) alone and ask whether it gives one answer.",
+        "Take statement (2) alone and do the same.",
+        "If neither is enough alone, combine them.",
+        "Choose the letter that matches your findings."
+      ],
+      "fast_tip": "For yes or no questions, a definite 'no' is also sufficient; insufficient means 'sometimes yes, sometimes no'.",
+      "self_check": "Did I decide about each statement alone before I combined them?"
+    },
+    {
+      "skill_id": "GM-DI-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Table analysis rewards sorting and careful reading: sort by the column that matters, then check each statement against the numbers.",
+      "hints": [
+        "Read the question to see which columns and units matter.",
+        "Sort or scan by the key column so highest and lowest are easy to see.",
+        "Check each statement with a quick calculation, not a guess."
+      ],
+      "method": [
+        "Read the column headings and units.",
+        "Decide what each statement compares.",
+        "Sort or scan the relevant column.",
+        "Compute only what you need (percent, difference, average).",
+        "Answer each statement on its own."
+      ],
+      "fast_tip": "Percent and count are different: a larger count can have a smaller percent.",
+      "self_check": "Did I use the right column and unit for each statement?"
+    },
+    {
+      "skill_id": "GM-DI-03",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Graphics questions test careful chart reading: axes, units and the exact series asked about.",
+      "hints": [
+        "Read the title, axes and units first.",
+        "Find the series or bar the question names.",
+        "Read values to the accuracy the options need, and fill each blank with a calculation from those values."
+      ],
+      "method": [
+        "Note the title, axes and units.",
+        "Identify the series asked about.",
+        "Read the exact values or estimate them from gridlines.",
+        "Calculate ratio, change or total as asked.",
+        "Choose the menu option that fits and check that the sentence reads correctly."
+      ],
+      "fast_tip": "Check whether an axis starts at zero, because that changes how big a difference looks.",
+      "self_check": "Did I read the right series and the right units?"
+    },
+    {
+      "skill_id": "GM-DI-04",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Two-part questions link two choices: a pair is right only if it satisfies every condition at once.",
+      "hints": [
+        "Write the conditions that link the two parts as equations or inequalities.",
+        "Use one condition to narrow the choices for the first part.",
+        "Test the remaining pairs against all the other conditions."
+      ],
+      "method": [
+        "Name the two unknowns.",
+        "Write each condition in symbols.",
+        "Solve for one part, or narrow the options.",
+        "Test the pair against every condition.",
+        "Check that you made one selection in each column."
+      ],
+      "fast_tip": "If one part is right but the other breaks a condition, the pair is wrong.",
+      "self_check": "Does my pair satisfy every condition, not just most of them?"
+    },
+    {
+      "skill_id": "GM-DI-05",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Multi-source questions combine information from several tabs: find which tab holds each fact before you work.",
+      "hints": [
+        "Read the question and note which tabs it could need.",
+        "Skim every tab for its main message and any rules or definitions.",
+        "Combine the facts and then calculate."
+      ],
+      "method": [
+        "Skim each tab and note its type (text, table or chart).",
+        "Read the question and list what you need.",
+        "Find each fact in the right tab.",
+        "Check for rules or exceptions stated in a different tab.",
+        "Calculate and choose."
+      ],
+      "fast_tip": "A rule or definition in one tab often changes how to read the data in another.",
+      "self_check": "Did I use every tab the question needs, including rules in a different tab?"
+    }
+  ]
+}

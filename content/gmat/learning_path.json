@@ -1,5 +1,5 @@
 {
- "path_version": "gmat-learning-path-v1",
+ "path_version": "gmat-learning-path-v2",
  "note": "The GMAT Focus Edition in teaching order: per section, units from foundations to the question types built on them, each followed by a unit check (a mixed practice set over the unit's skills). Every skill appears in exactly one unit. Checked by backend/tests/test_learning_path.py.",
  "subjects": [
   {
@@ -49,12 +49,14 @@
     {
      "id": "GM-V2",
      "title": "Critical reasoning",
-     "summary": "Find the assumption, then strengthen, weaken and evaluate the argument built on it.",
+     "summary": "Find the assumption, then strengthen, weaken and evaluate the argument built on it, then handle inference, discrepancy, conclusion and role questions.",
      "basics": [],
      "skills": [
       "GM-VR-03",
       "GM-VR-04",
-      "GM-VR-05"
+      "GM-VR-05",
+      "GM-VR-06",
+      "GM-VR-07"
      ]
     }
    ]

@@ -9,9 +9,9 @@ Same labels as `GRE_KNOWLEDGE.md`: **[GMAC]** = read on a GMAC mba.com page on 2
 - Tools: Quantitative has **no calculator** [GMAC]; Data Insights has an on-screen calculator [GMAC]; Verbal has none stated. A note board is provided at test centres [general].
 
 ## 2. Adaptivity and scoring
-- Question-level adaptive inside each section: the next question's difficulty depends on earlier answers [general; the pages read did not state it]. Consequence: early questions carry more weight in finding your level; a wrong answer early is costly, and abandoning questions at the end of a section hurts because unanswered questions are scored as wrong [general].
-- Score scale [general, check mba.com]: each section 60 to 90 in 1-point steps; total 205 to 805 in 10-point steps, built from the three sections with equal weight; scores usable for 5 years; percentile ranks come from GMAC's recent reference group and change over time. Typical competitive-MBA ranges are published by schools as class profiles [general].
-- Examutor's estimate follows `docs/assessment/GRE_GMAT_SCORING.md`: a labelled range, never an official-score claim.
+- Question-level adaptive inside each section: the next question's difficulty depends on earlier answers [GMAC: support.mba.com "What does computer-adaptive mean on the GMAT", read 2026-12-04: the test "adjusts the difficulty of questions based on your performance"]. Consequence: early questions carry more weight in finding your level; a wrong answer early is costly, and abandoning questions at the end of a section hurts because unanswered questions are scored as wrong [general].
+- Score scale [GMAC: mba.com/exams/gmat-exam/scores, read 2026-12-04: "Section scores range from 60 to 90", "Score range: 205-805"]: each section 60 to 90 in 1-point steps; total 205 to 805 in 10-point steps [general], built from the three sections with equal weight; scores usable for 5 years; percentile ranks come from GMAC's recent reference group and change over time. Typical competitive-MBA ranges are published by schools as class profiles [general].
+- Examutor's GMAT mocks currently return raw results by section, not a 205 to 805 estimate. The scoring design in `docs/assessment/GRE_GMAT_SCORING.md` is a draft; any estimate must be a labelled range, never an official-score claim.
 
 ## 3. Sections and what they test
 
@@ -43,12 +43,12 @@ Questions may need math, data analysis, verbal reasoning or a mix [GMAC].
 
 ## 5. Gaps this research shows in the stage 1 seed
 1. Add skills: **GM-QR-04** word problems and rates (own skill), **GM-QR-05** counting, probability and statistics, **GM-QR-06** mental maths and estimation (no-calculator toolkit).
-2. Split Critical Reasoning into explain-a-paradox, evaluate and boldface families when volume allows.
+2. Split Critical Reasoning into explain-a-paradox, evaluate and boldface families when volume allows. Done 2026-12-04 in part: GM-VR-06 (inference and resolve) and GM-VR-07 (structure and role of a statement).
 3. Graphics Interpretation items need figures.
 4. Engine: question-level routing, free section order, bookmarks and three edits, per-section calculator flag (stage 3).
 
 ## 6. Could not confirm
-GMAC scoring page and the Quantitative, Verbal and Data Insights detail pages returned "page moved"; the score scales, increments, percentile data and question-level adaptivity wording are therefore [general]. Next step: open the current mba.com Official Guide FAQ / score pages in a browser session, or ask Atif to paste the "Understanding your GMAT score" text.
+Update 2026-12-04: the score range (sections 60 to 90, total 205 to 805) and question-level adaptivity are now confirmed on GMAC pages (see section 2). Still [general]: the 1-point and 10-point step sizes, equal section weights, the 5-year validity and percentile data; confirm them on mba.com before showing them to students as fact. Videos and copy may now state the score ranges and that the test adapts to your answers.
 
 ## Sources read (2026-11-09)
 GMAC mba.com exam structure page; GMAC exam content summary page (section question types and calculator rules). Third-party pages were only listed by search, not relied on.
