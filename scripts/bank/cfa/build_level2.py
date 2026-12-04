@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -36,7 +37,9 @@ def dropped_sets() -> set[str]:
     return set(json.loads(REVIEW.read_text()).get("dropped_sets", [])) if REVIEW.exists() else set()
 
 
-def fmt(kind: str, x: float) -> str:
+def _fmt(kind: str, x: float) -> str:
+    if kind.startswith("ccy:"):  # signed amount in the vignette's own currency (not always USD)
+        return f"{'-' if x < 0 else ''}{kind[4:]} {abs(x):,.2f}"
     sign = "+" if x > 0 and kind.endswith("signed") else ""
     neg = "-" if x < 0 else ""
     a = abs(x)
@@ -67,6 +70,14 @@ def fmt(kind: str, x: float) -> str:
     if kind == "num1":
         return f"{x:.1f}"
     raise ValueError(kind)
+
+
+_NEG_ZERO = re.compile(r"(?<![\d.,])[-+](?=\$?0(?:\.0+)?(?![\d.,]))")
+
+
+def fmt(kind: str, x: float) -> str:
+    """Format an option; a value that rounds to zero prints as plain zero (never "-0.00" or "+0.0%")."""
+    return _NEG_ZERO.sub("", _fmt(kind, x))
 
 
 def build_set(family, rnd: random.Random):
@@ -136,7 +147,7 @@ def main() -> None:
             made += 1
     drop = dropped_sets()
     items = [i for i in items if i["set_id"] not in drop]
-    items = approvals.stamp(items, "cfa-l2")
+    items = approvals.stamp(approvals.apply_bumps(items, "cfa-l2"), "cfa-l2")
     text = json.dumps({"exam": "cfa-l2", "batch": 1, "items": items}, indent=1, ensure_ascii=False) + "\n"
     if args.check:
         assert OUT.read_text() == text, "batch-001.json is out of date: rerun build_level2.py"

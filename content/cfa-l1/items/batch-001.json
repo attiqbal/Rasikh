@@ -9243,184 +9243,9 @@
    }
   },
   {
-   "question_id": "CFA1-FI-G0a3b1083",
-   "version": 1,
-   "status": "approved",
-   "section": "FI",
-   "domain": "Fixed Income",
-   "skill_id": "CFA1-FI-09",
-   "difficulty_initial": 3,
-   "answer_type": "multiple_choice",
-   "stem": "The one-year spot rate is 2.0% and the two-year spot rate is 4.0%, both annual. What is the implied one-year forward rate one year from now?",
-   "options": [
-    "A) 2.00%",
-    "B) 6.04%",
-    "C) 6.00%"
-   ],
-   "correct_answer": "B",
-   "explanation": "(1 + s2)^2 = (1 + s1)(1 + f), so f = (1 + s2)^2 / (1 + s1) - 1.",
-   "distractors": {
-    "A": "difference of spot rates",
-    "C": "linear extrapolation"
-   },
-   "generator": "level1_families.forward_rate",
-   "provenance": "Examutor template; numbers drawn at random; key computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
-  },
-  {
-   "question_id": "CFA1-FI-G67c2c69f",
-   "version": 1,
-   "status": "approved",
-   "section": "FI",
-   "domain": "Fixed Income",
-   "skill_id": "CFA1-FI-09",
-   "difficulty_initial": 3,
-   "answer_type": "multiple_choice",
-   "stem": "The one-year spot rate is 2.0% and the two-year spot rate is 3.6%, both annual. What is the implied one-year forward rate one year from now?",
-   "options": [
-    "A) 5.20%",
-    "B) 1.60%",
-    "C) 5.23%"
-   ],
-   "correct_answer": "C",
-   "explanation": "(1 + s2)^2 = (1 + s1)(1 + f), so f = (1 + s2)^2 / (1 + s1) - 1.",
-   "distractors": {
-    "A": "linear extrapolation",
-    "B": "difference of spot rates"
-   },
-   "generator": "level1_families.forward_rate",
-   "provenance": "Examutor template; numbers drawn at random; key computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
-  },
-  {
-   "question_id": "CFA1-FI-G24b89348",
-   "version": 1,
-   "status": "approved",
-   "section": "FI",
-   "domain": "Fixed Income",
-   "skill_id": "CFA1-FI-09",
-   "difficulty_initial": 3,
-   "answer_type": "multiple_choice",
-   "stem": "The one-year spot rate is 2.0% and the two-year spot rate is 3.2%, both annual. What is the implied one-year forward rate one year from now?",
-   "options": [
-    "A) 4.41%",
-    "B) 4.40%",
-    "C) 1.20%"
-   ],
-   "correct_answer": "A",
-   "explanation": "(1 + s2)^2 = (1 + s1)(1 + f), so f = (1 + s2)^2 / (1 + s1) - 1.",
-   "distractors": {
-    "B": "linear extrapolation",
-    "C": "difference of spot rates"
-   },
-   "generator": "level1_families.forward_rate",
-   "provenance": "Examutor template; numbers drawn at random; key computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
-  },
-  {
-   "question_id": "CFA1-FI-G3f8ccaec",
-   "version": 1,
-   "status": "approved",
-   "section": "FI",
-   "domain": "Fixed Income",
-   "skill_id": "CFA1-FI-09",
-   "difficulty_initial": 3,
-   "answer_type": "multiple_choice",
-   "stem": "The one-year spot rate is 2.5% and the two-year spot rate is 4.0%, both annual. What is the implied one-year forward rate one year from now?",
-   "options": [
-    "A) 1.50%",
-    "B) 5.52%",
-    "C) 5.50%"
-   ],
-   "correct_answer": "B",
-   "explanation": "(1 + s2)^2 = (1 + s1)(1 + f), so f = (1 + s2)^2 / (1 + s1) - 1.",
-   "distractors": {
-    "A": "difference of spot rates",
-    "C": "linear extrapolation"
-   },
-   "generator": "level1_families.forward_rate",
-   "provenance": "Examutor template; numbers drawn at random; key computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
-  },
-  {
-   "question_id": "CFA1-FI-G19a7eabd",
-   "version": 1,
-   "status": "approved",
-   "section": "FI",
-   "domain": "Fixed Income",
-   "skill_id": "CFA1-FI-09",
-   "difficulty_initial": 3,
-   "answer_type": "multiple_choice",
-   "stem": "The one-year spot rate is 2.5% and the two-year spot rate is 3.6%, both annual. What is the implied one-year forward rate one year from now?",
-   "options": [
-    "A) 1.10%",
-    "B) 4.71%",
-    "C) 4.70%"
-   ],
-   "correct_answer": "B",
-   "explanation": "(1 + s2)^2 = (1 + s1)(1 + f), so f = (1 + s2)^2 / (1 + s1) - 1.",
-   "distractors": {
-    "A": "difference of spot rates",
-    "C": "linear extrapolation"
-   },
-   "generator": "level1_families.forward_rate",
-   "provenance": "Examutor template; numbers drawn at random; key computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
-  },
-  {
    "question_id": "CFA1-FI-Gba73a978",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FI",
    "domain": "Fixed Income",
    "skill_id": "CFA1-FI-09",
@@ -9428,139 +9253,129 @@
    "answer_type": "multiple_choice",
    "stem": "The one-year spot rate is 3.0% and the two-year spot rate is 4.0%, both annual. What is the implied one-year forward rate one year from now?",
    "options": [
-    "A) 1.00%",
-    "B) 5.01%",
-    "C) 5.00%"
+    "A) 5.01%",
+    "B) 1.00%",
+    "C) 5.16%"
    ],
-   "correct_answer": "B",
+   "correct_answer": "A",
    "explanation": "(1 + s2)^2 = (1 + s1)(1 + f), so f = (1 + s2)^2 / (1 + s1) - 1.",
    "distractors": {
-    "A": "difference of spot rates",
-    "C": "linear extrapolation"
+    "B": "difference of spot rates",
+    "C": "forgot to divide by one plus the one-year rate"
    },
    "generator": "level1_families.forward_rate",
    "provenance": "Examutor template; numbers drawn at random; key computed in code",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "author": "examutor-generator"
   },
   {
-   "question_id": "CFA1-DER-G5cd29747",
+   "question_id": "CFA1-DER-Gd6ef552a",
    "version": 1,
-   "status": "approved",
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA1-DER-05",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A stock pays no dividends and trades at $145. The risk-free rate is 3% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 2 years?",
+   "stem": "A stock pays no dividends and trades at $60. The risk-free rate is 2% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 1 years?",
    "options": [
-    "A) $145.00",
-    "B) $153.83",
-    "C) $153.70"
+    "A) $60.00",
+    "B) $61.20",
+    "C) $62.42"
    ],
    "correct_answer": "B",
    "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
    "distractors": {
     "A": "spot price",
-    "C": "simple interest"
+    "C": "compounded one period too many"
    },
    "generator": "level1_families.forward_price",
    "provenance": "Examutor template; numbers drawn at random; key computed in code",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "author": "examutor-generator"
   },
   {
-   "question_id": "CFA1-DER-G4206d0f1",
+   "question_id": "CFA1-DER-Gb65cf8b1",
    "version": 1,
-   "status": "approved",
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA1-DER-05",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A stock pays no dividends and trades at $125. The risk-free rate is 2% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 0.5 years?",
+   "stem": "A stock pays no dividends and trades at $125. The risk-free rate is 3% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 2 years?",
    "options": [
-    "A) $126.25",
-    "B) $126.24",
-    "C) $125.00"
+    "A) $125.00",
+    "B) $132.61",
+    "C) $136.59"
    ],
    "correct_answer": "B",
    "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
    "distractors": {
-    "A": "simple interest",
+    "A": "spot price",
+    "C": "compounded one period too many"
+   },
+   "generator": "level1_families.forward_price",
+   "provenance": "Examutor template; numbers drawn at random; key computed in code",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "examutor-generator"
+  },
+  {
+   "question_id": "CFA1-DER-G2ccf113f",
+   "version": 1,
+   "status": "draft",
+   "section": "DER",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA1-DER-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A stock pays no dividends and trades at $55. The risk-free rate is 4% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 0.5 years?",
+   "options": [
+    "A) $56.09",
+    "B) $58.33",
+    "C) $55.00"
+   ],
+   "correct_answer": "A",
+   "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
+   "distractors": {
+    "B": "compounded one period too many",
     "C": "spot price"
    },
    "generator": "level1_families.forward_price",
    "provenance": "Examutor template; numbers drawn at random; key computed in code",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "author": "examutor-generator"
   },
   {
-   "question_id": "CFA1-DER-G8579e0b3",
+   "question_id": "CFA1-DER-G983470a1",
    "version": 1,
-   "status": "approved",
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA1-DER-05",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A stock pays no dividends and trades at $130. The risk-free rate is 3% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 0.5 years?",
+   "stem": "A stock pays no dividends and trades at $85. The risk-free rate is 3% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 0.5 years?",
    "options": [
-    "A) $131.95",
-    "B) $130.00",
-    "C) $131.94"
+    "A) $88.85",
+    "B) $85.00",
+    "C) $86.27"
    ],
    "correct_answer": "C",
    "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
    "distractors": {
-    "A": "simple interest",
+    "A": "compounded one period too many",
     "B": "spot price"
    },
    "generator": "level1_families.forward_price",
    "provenance": "Examutor template; numbers drawn at random; key computed in code",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "author": "examutor-generator"
   },
   {
    "question_id": "CFA1-DER-G5f428735",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA1-DER-05",
@@ -9570,307 +9385,200 @@
    "options": [
     "A) $47.74",
     "B) $45.00",
-    "C) $47.70"
+    "C) $49.17"
    ],
    "correct_answer": "A",
    "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
    "distractors": {
     "B": "spot price",
-    "C": "simple interest"
+    "C": "compounded one period too many"
    },
    "generator": "level1_families.forward_price",
    "provenance": "Examutor template; numbers drawn at random; key computed in code",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "author": "examutor-generator"
   },
   {
-   "question_id": "CFA1-DER-Gc6d9fa52",
+   "question_id": "CFA1-DER-Gc4ea9988",
    "version": 1,
-   "status": "approved",
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA1-DER-05",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A stock pays no dividends and trades at $125. The risk-free rate is 2% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 2 years?",
+   "stem": "A stock pays no dividends and trades at $125. The risk-free rate is 3% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 1 years?",
    "options": [
     "A) $125.00",
-    "B) $130.00",
-    "C) $130.05"
+    "B) $132.61",
+    "C) $128.75"
    ],
    "correct_answer": "C",
    "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
    "distractors": {
     "A": "spot price",
-    "B": "simple interest"
+    "B": "compounded one period too many"
    },
    "generator": "level1_families.forward_price",
    "provenance": "Examutor template; numbers drawn at random; key computed in code",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "author": "examutor-generator"
   },
   {
-   "question_id": "CFA1-DER-G4f8d1bff",
+   "question_id": "CFA1-DER-G1d7a8df0",
    "version": 1,
-   "status": "approved",
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA1-DER-05",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A stock pays no dividends and trades at $100. The risk-free rate is 3% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 0.5 years?",
+   "stem": "A stock pays no dividends and trades at $50. The risk-free rate is 2% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 2 years?",
    "options": [
-    "A) $101.49",
-    "B) $101.50",
-    "C) $100.00"
+    "A) $50.00",
+    "B) $53.06",
+    "C) $52.02"
    ],
-   "correct_answer": "A",
+   "correct_answer": "C",
    "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
    "distractors": {
-    "B": "simple interest",
+    "A": "spot price",
+    "B": "compounded one period too many"
+   },
+   "generator": "level1_families.forward_price",
+   "provenance": "Examutor template; numbers drawn at random; key computed in code",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "examutor-generator"
+  },
+  {
+   "question_id": "CFA1-DER-Gfe299b79",
+   "version": 1,
+   "status": "draft",
+   "section": "DER",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA1-DER-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A stock pays no dividends and trades at $75. The risk-free rate is 4% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 1 years?",
+   "options": [
+    "A) $81.12",
+    "B) $78.00",
+    "C) $75.00"
+   ],
+   "correct_answer": "B",
+   "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
+   "distractors": {
+    "A": "compounded one period too many",
     "C": "spot price"
    },
    "generator": "level1_families.forward_price",
    "provenance": "Examutor template; numbers drawn at random; key computed in code",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "author": "examutor-generator"
   },
   {
-   "question_id": "CFA1-DER-G5aaddb84",
+   "question_id": "CFA1-DER-Gfb1d3cf2",
    "version": 1,
-   "status": "approved",
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA1-DER-05",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A stock pays no dividends and trades at $150. The risk-free rate is 2% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 0.5 years?",
+   "stem": "A stock pays no dividends and trades at $50. The risk-free rate is 5% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 2 years?",
    "options": [
-    "A) $151.50",
-    "B) $150.00",
-    "C) $151.49"
-   ],
-   "correct_answer": "C",
-   "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
-   "distractors": {
-    "A": "simple interest",
-    "B": "spot price"
-   },
-   "generator": "level1_families.forward_price",
-   "provenance": "Examutor template; numbers drawn at random; key computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
-  },
-  {
-   "question_id": "CFA1-DER-G5edbe5f5",
-   "version": 1,
-   "status": "approved",
-   "section": "DER",
-   "domain": "Derivatives and Risk Management",
-   "skill_id": "CFA1-DER-05",
-   "difficulty_initial": 3,
-   "answer_type": "multiple_choice",
-   "stem": "A stock pays no dividends and trades at $120. The risk-free rate is 4% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 0.5 years?",
-   "options": [
-    "A) $122.40",
-    "B) $120.00",
-    "C) $122.38"
-   ],
-   "correct_answer": "C",
-   "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
-   "distractors": {
-    "A": "simple interest",
-    "B": "spot price"
-   },
-   "generator": "level1_families.forward_price",
-   "provenance": "Examutor template; numbers drawn at random; key computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
-  },
-  {
-   "question_id": "CFA1-DER-G8a4a3ca2",
-   "version": 1,
-   "status": "approved",
-   "section": "DER",
-   "domain": "Derivatives and Risk Management",
-   "skill_id": "CFA1-DER-05",
-   "difficulty_initial": 3,
-   "answer_type": "multiple_choice",
-   "stem": "A stock pays no dividends and trades at $100. The risk-free rate is 3% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 2 years?",
-   "options": [
-    "A) $100.00",
-    "B) $106.09",
-    "C) $106.00"
-   ],
-   "correct_answer": "B",
-   "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
-   "distractors": {
-    "A": "spot price",
-    "C": "simple interest"
-   },
-   "generator": "level1_families.forward_price",
-   "provenance": "Examutor template; numbers drawn at random; key computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
-  },
-  {
-   "question_id": "CFA1-DER-G4a3095ed",
-   "version": 1,
-   "status": "approved",
-   "section": "DER",
-   "domain": "Derivatives and Risk Management",
-   "skill_id": "CFA1-DER-05",
-   "difficulty_initial": 3,
-   "answer_type": "multiple_choice",
-   "stem": "A stock pays no dividends and trades at $150. The risk-free rate is 5% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 2 years?",
-   "options": [
-    "A) $165.00",
-    "B) $150.00",
-    "C) $165.38"
-   ],
-   "correct_answer": "C",
-   "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
-   "distractors": {
-    "A": "simple interest",
-    "B": "spot price"
-   },
-   "generator": "level1_families.forward_price",
-   "provenance": "Examutor template; numbers drawn at random; key computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
-  },
-  {
-   "question_id": "CFA1-DER-G36d42997",
-   "version": 1,
-   "status": "approved",
-   "section": "DER",
-   "domain": "Derivatives and Risk Management",
-   "skill_id": "CFA1-DER-05",
-   "difficulty_initial": 3,
-   "answer_type": "multiple_choice",
-   "stem": "A stock pays no dividends and trades at $90. The risk-free rate is 5% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 0.5 years?",
-   "options": [
-    "A) $90.00",
-    "B) $92.25",
-    "C) $92.22"
-   ],
-   "correct_answer": "C",
-   "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
-   "distractors": {
-    "A": "spot price",
-    "B": "simple interest"
-   },
-   "generator": "level1_families.forward_price",
-   "provenance": "Examutor template; numbers drawn at random; key computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
-  },
-  {
-   "question_id": "CFA1-DER-G115aac2d",
-   "version": 1,
-   "status": "approved",
-   "section": "DER",
-   "domain": "Derivatives and Risk Management",
-   "skill_id": "CFA1-DER-05",
-   "difficulty_initial": 3,
-   "answer_type": "multiple_choice",
-   "stem": "A stock pays no dividends and trades at $90. The risk-free rate is 3% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 0.5 years?",
-   "options": [
-    "A) $91.34",
-    "B) $90.00",
-    "C) $91.35"
+    "A) $55.12",
+    "B) $50.00",
+    "C) $57.88"
    ],
    "correct_answer": "A",
    "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
    "distractors": {
     "B": "spot price",
-    "C": "simple interest"
+    "C": "compounded one period too many"
    },
    "generator": "level1_families.forward_price",
    "provenance": "Examutor template; numbers drawn at random; key computed in code",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "author": "examutor-generator"
+  },
+  {
+   "question_id": "CFA1-DER-Ge4f2cf93",
+   "version": 1,
+   "status": "draft",
+   "section": "DER",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA1-DER-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A stock pays no dividends and trades at $85. The risk-free rate is 5% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 1 years?",
+   "options": [
+    "A) $85.00",
+    "B) $93.71",
+    "C) $89.25"
+   ],
+   "correct_answer": "C",
+   "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
+   "distractors": {
+    "A": "spot price",
+    "B": "compounded one period too many"
+   },
+   "generator": "level1_families.forward_price",
+   "provenance": "Examutor template; numbers drawn at random; key computed in code",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "examutor-generator"
+  },
+  {
+   "question_id": "CFA1-DER-G1aa6bf7d",
+   "version": 1,
+   "status": "draft",
+   "section": "DER",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA1-DER-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A stock pays no dividends and trades at $75. The risk-free rate is 3% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 1 years?",
+   "options": [
+    "A) $79.57",
+    "B) $75.00",
+    "C) $77.25"
+   ],
+   "correct_answer": "C",
+   "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
+   "distractors": {
+    "A": "compounded one period too many",
+    "B": "spot price"
+   },
+   "generator": "level1_families.forward_price",
+   "provenance": "Examutor template; numbers drawn at random; key computed in code",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "examutor-generator"
+  },
+  {
+   "question_id": "CFA1-DER-G1793f659",
+   "version": 1,
+   "status": "draft",
+   "section": "DER",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA1-DER-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A stock pays no dividends and trades at $100. The risk-free rate is 5% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 0.5 years?",
+   "options": [
+    "A) $100.00",
+    "B) $102.47",
+    "C) $107.59"
+   ],
+   "correct_answer": "B",
+   "explanation": "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
+   "distractors": {
+    "A": "spot price",
+    "C": "compounded one period too many"
+   },
+   "generator": "level1_families.forward_price",
+   "provenance": "Examutor template; numbers drawn at random; key computed in code",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "examutor-generator"
   },
   {
    "question_id": "CFA1-DER-Gf7ee5424",
