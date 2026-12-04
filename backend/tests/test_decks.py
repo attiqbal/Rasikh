@@ -155,7 +155,7 @@ def test_study_review_and_progress(client: TestClient, mail: FakeEmailSender) ->
     assert card["id"] not in {c["id"] for c in nxt["cards"]}
     cram = client.get(f"/api/v1/students/{sid}/study",
                       params={"deck": "sat-words", "mode": "all", "limit": 60}).json()
-    assert len(cram["cards"]) == deck["count"]
+    assert len(cram["cards"]) == min(deck["count"], 60)
 
 
 @pytest.mark.usefixtures("session", "drafts_on")
