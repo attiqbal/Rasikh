@@ -2696,8 +2696,8 @@
   },
   {
    "question_id": "CFA2-FSA-Sa69c56a8-Q1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FSA",
    "domain": "Financial Statement Analysis",
    "skill_id": "CFA2-FSA-01",
@@ -2706,8 +2706,8 @@
    "set_id": "CFA2-FSA-Sa69c56a8",
    "set_position": 1,
    "set_size": 4,
-   "stimulus": "Halvorsen Industrial (IFRS reporter) bought 30% of the ordinary shares of Brightwater Components for EUR 48 million on 1 January 2026 and obtained significant influence. At that date Brightwater's net assets had a book value of EUR 120 million. An appraisal showed that Brightwater's plant had a fair value EUR 20 million above book value (remaining useful life 10 years, straight-line) and that Brightwater held an internally generated customer list, not recognised on its own balance sheet, with a fair value of EUR 10 million (useful life 5 years, straight-line). All other assets and liabilities were at fair value.\n\nFor 2026 Brightwater reported net income of EUR 18 million and paid dividends of EUR 6 million. During 2026 Halvorsen sold goods to Brightwater for EUR 10 million at a gross profit of EUR 2 million; 40% of these goods were still in Brightwater's inventory at 31 December 2026. Ignore taxes.\n\nHalvorsen's analyst, Mirela Dunst, is also reviewing a separate 12% stake that Halvorsen's treasury unit holds in Kestrel Polymers. Halvorsen has no influence over Kestrel and irrevocably elected at purchase to measure the stake at fair value through other comprehensive income (FVOCI). In 2026 the Kestrel stake rose in fair value by EUR 5 million and paid Halvorsen a dividend of EUR 0.4 million.",
-   "stem": "Halvorsen's 2026 share of profit from its investment in Brightwater under the equity method is closest to:",
+   "stimulus": "Halvorsen Industrial (IFRS reporter) bought 30% of the ordinary shares of Brightmere Components for EUR 48 million on 1 January 2026 and obtained significant influence. At that date Brightmere's net assets had a book value of EUR 120 million. An appraisal showed that Brightmere's plant had a fair value EUR 20 million above book value (remaining useful life 10 years, straight-line) and that Brightmere held an internally generated customer list, not recognised on its own balance sheet, with a fair value of EUR 10 million (useful life 5 years, straight-line). All other assets and liabilities were at fair value.\n\nFor 2026 Brightmere reported net income of EUR 18 million and paid dividends of EUR 6 million. During 2026 Halvorsen sold goods to Brightmere for EUR 10 million at a gross profit of EUR 2 million; 40% of these goods were still in Brightmere's inventory at 31 December 2026. Ignore taxes.\n\nHalvorsen's analyst, Mirela Dunst, is also reviewing a separate 12% stake that Halvorsen's treasury unit holds in Kessock Polymers. Halvorsen has no influence over Kessock and irrevocably elected at purchase to measure the stake at fair value through other comprehensive income (FVOCI). In 2026 the Kessock stake rose in fair value by EUR 5 million and paid Halvorsen a dividend of EUR 0.4 million.",
+   "stem": "Halvorsen's 2026 share of profit from its investment in Brightmere under the equity method is closest to:",
    "options": [
     "A) EUR 3.96 million",
     "B) EUR 4.56 million",
@@ -2723,20 +2723,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-FSA-Sa69c56a8-Q2",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FSA",
    "domain": "Financial Statement Analysis",
    "skill_id": "CFA2-FSA-01",
@@ -2745,32 +2737,24 @@
    "set_id": "CFA2-FSA-Sa69c56a8",
    "set_position": 2,
    "set_size": 4,
-   "stimulus": "Halvorsen Industrial (IFRS reporter) bought 30% of the ordinary shares of Brightwater Components for EUR 48 million on 1 January 2026 and obtained significant influence. At that date Brightwater's net assets had a book value of EUR 120 million. An appraisal showed that Brightwater's plant had a fair value EUR 20 million above book value (remaining useful life 10 years, straight-line) and that Brightwater held an internally generated customer list, not recognised on its own balance sheet, with a fair value of EUR 10 million (useful life 5 years, straight-line). All other assets and liabilities were at fair value.\n\nFor 2026 Brightwater reported net income of EUR 18 million and paid dividends of EUR 6 million. During 2026 Halvorsen sold goods to Brightwater for EUR 10 million at a gross profit of EUR 2 million; 40% of these goods were still in Brightwater's inventory at 31 December 2026. Ignore taxes.\n\nHalvorsen's analyst, Mirela Dunst, is also reviewing a separate 12% stake that Halvorsen's treasury unit holds in Kestrel Polymers. Halvorsen has no influence over Kestrel and irrevocably elected at purchase to measure the stake at fair value through other comprehensive income (FVOCI). In 2026 the Kestrel stake rose in fair value by EUR 5 million and paid Halvorsen a dividend of EUR 0.4 million.",
-   "stem": "The goodwill embedded in Halvorsen's investment in Brightwater at acquisition is closest to:",
+   "stimulus": "Halvorsen Industrial (IFRS reporter) bought 30% of the ordinary shares of Brightmere Components for EUR 48 million on 1 January 2026 and obtained significant influence. At that date Brightmere's net assets had a book value of EUR 120 million. An appraisal showed that Brightmere's plant had a fair value EUR 20 million above book value (remaining useful life 10 years, straight-line) and that Brightmere held an internally generated customer list, not recognised on its own balance sheet, with a fair value of EUR 10 million (useful life 5 years, straight-line). All other assets and liabilities were at fair value.\n\nFor 2026 Brightmere reported net income of EUR 18 million and paid dividends of EUR 6 million. During 2026 Halvorsen sold goods to Brightmere for EUR 10 million at a gross profit of EUR 2 million; 40% of these goods were still in Brightmere's inventory at 31 December 2026. Ignore taxes.\n\nHalvorsen's analyst, Mirela Dunst, is also reviewing a separate 12% stake that Halvorsen's treasury unit holds in Kessock Polymers. Halvorsen has no influence over Kessock and irrevocably elected at purchase to measure the stake at fair value through other comprehensive income (FVOCI). In 2026 the Kessock stake rose in fair value by EUR 5 million and paid Halvorsen a dividend of EUR 0.4 million.",
+   "stem": "The goodwill embedded in Halvorsen's investment in Brightmere at acquisition is closest to:",
    "options": [
     "A) EUR 12.0 million",
     "B) EUR 3.0 million",
     "C) EUR 6.0 million"
    ],
    "correct_answer": "B",
-   "explanation": "Goodwill = cost minus the investor's share of identifiable net assets at fair value: 48 - 0.30 x (120 + 20 + 10) = 48 - 45 = 3. The customer list is identifiable even though Brightwater never recognised it, so it is part of fair value, not goodwill.",
+   "explanation": "Goodwill = cost minus the investor's share of identifiable net assets at fair value: 48 - 0.30 x (120 + 20 + 10) = 48 - 45 = 3. The customer list is identifiable even though Brightmere never recognised it, so it is part of fair value, not goodwill.",
    "distractors": {
     "A": "Uses book value of net assets and ignores all fair value step-ups.",
-    "C": "Includes the plant step-up but omits the identifiable customer list because Brightwater had not recognised it."
+    "C": "Includes the plant step-up but omits the identifiable customer list because Brightmere had not recognised it."
    },
    "generator": "claude-authored-sets-v1",
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-FSA-Sa69c56a8-Q3",
@@ -2784,8 +2768,8 @@
    "set_id": "CFA2-FSA-Sa69c56a8",
    "set_position": 3,
    "set_size": 4,
-   "stimulus": "Halvorsen Industrial (IFRS reporter) bought 30% of the ordinary shares of Brightwater Components for EUR 48 million on 1 January 2026 and obtained significant influence. At that date Brightwater's net assets had a book value of EUR 120 million. An appraisal showed that Brightwater's plant had a fair value EUR 20 million above book value (remaining useful life 10 years, straight-line) and that Brightwater held an internally generated customer list, not recognised on its own balance sheet, with a fair value of EUR 10 million (useful life 5 years, straight-line). All other assets and liabilities were at fair value.\n\nFor 2026 Brightwater reported net income of EUR 18 million and paid dividends of EUR 6 million. During 2026 Halvorsen sold goods to Brightwater for EUR 10 million at a gross profit of EUR 2 million; 40% of these goods were still in Brightwater's inventory at 31 December 2026. Ignore taxes.\n\nHalvorsen's analyst, Mirela Dunst, is also reviewing a separate 12% stake that Halvorsen's treasury unit holds in Kestrel Polymers. Halvorsen has no influence over Kestrel and irrevocably elected at purchase to measure the stake at fair value through other comprehensive income (FVOCI). In 2026 the Kestrel stake rose in fair value by EUR 5 million and paid Halvorsen a dividend of EUR 0.4 million.",
-   "stem": "Compared with the equity method, consolidating the same Brightwater interest (assume the same economic ownership and define ROA as profit attributable to the parent shareholders divided by total assets) would most likely show Halvorsen's statements with:",
+   "stimulus": "Halvorsen Industrial (IFRS reporter) bought 30% of the ordinary shares of Brightmere Components for EUR 48 million on 1 January 2026 and obtained significant influence. At that date Brightmere's net assets had a book value of EUR 120 million. An appraisal showed that Brightmere's plant had a fair value EUR 20 million above book value (remaining useful life 10 years, straight-line) and that Brightmere held an internally generated customer list, not recognised on its own balance sheet, with a fair value of EUR 10 million (useful life 5 years, straight-line). All other assets and liabilities were at fair value.\n\nFor 2026 Brightmere reported net income of EUR 18 million and paid dividends of EUR 6 million. During 2026 Halvorsen sold goods to Brightmere for EUR 10 million at a gross profit of EUR 2 million; 40% of these goods were still in Brightmere's inventory at 31 December 2026. Ignore taxes.\n\nHalvorsen's analyst, Mirela Dunst, is also reviewing a separate 12% stake that Halvorsen's treasury unit holds in Kessock Polymers. Halvorsen has no influence over Kessock and irrevocably elected at purchase to measure the stake at fair value through other comprehensive income (FVOCI). In 2026 the Kessock stake rose in fair value by EUR 5 million and paid Halvorsen a dividend of EUR 0.4 million.",
+   "stem": "Compared with the equity method, consolidating the same Brightmere interest (assume the same economic ownership and define ROA as profit attributable to the parent shareholders divided by total assets) would most likely show Halvorsen's statements with:",
    "options": [
     "A) higher profit attributable to parent shareholders and the same ROA",
     "B) lower profit attributable to parent shareholders and a higher margin",
@@ -2805,8 +2789,8 @@
   },
   {
    "question_id": "CFA2-FSA-Sa69c56a8-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FSA",
    "domain": "Financial Statement Analysis",
    "skill_id": "CFA2-FSA-01",
@@ -2815,8 +2799,8 @@
    "set_id": "CFA2-FSA-Sa69c56a8",
    "set_position": 4,
    "set_size": 4,
-   "stimulus": "Halvorsen Industrial (IFRS reporter) bought 30% of the ordinary shares of Brightwater Components for EUR 48 million on 1 January 2026 and obtained significant influence. At that date Brightwater's net assets had a book value of EUR 120 million. An appraisal showed that Brightwater's plant had a fair value EUR 20 million above book value (remaining useful life 10 years, straight-line) and that Brightwater held an internally generated customer list, not recognised on its own balance sheet, with a fair value of EUR 10 million (useful life 5 years, straight-line). All other assets and liabilities were at fair value.\n\nFor 2026 Brightwater reported net income of EUR 18 million and paid dividends of EUR 6 million. During 2026 Halvorsen sold goods to Brightwater for EUR 10 million at a gross profit of EUR 2 million; 40% of these goods were still in Brightwater's inventory at 31 December 2026. Ignore taxes.\n\nHalvorsen's analyst, Mirela Dunst, is also reviewing a separate 12% stake that Halvorsen's treasury unit holds in Kestrel Polymers. Halvorsen has no influence over Kestrel and irrevocably elected at purchase to measure the stake at fair value through other comprehensive income (FVOCI). In 2026 the Kestrel stake rose in fair value by EUR 5 million and paid Halvorsen a dividend of EUR 0.4 million.",
-   "stem": "Under Halvorsen's FVOCI election, the 2026 results of the Kestrel stake are reported as:",
+   "stimulus": "Halvorsen Industrial (IFRS reporter) bought 30% of the ordinary shares of Brightmere Components for EUR 48 million on 1 January 2026 and obtained significant influence. At that date Brightmere's net assets had a book value of EUR 120 million. An appraisal showed that Brightmere's plant had a fair value EUR 20 million above book value (remaining useful life 10 years, straight-line) and that Brightmere held an internally generated customer list, not recognised on its own balance sheet, with a fair value of EUR 10 million (useful life 5 years, straight-line). All other assets and liabilities were at fair value.\n\nFor 2026 Brightmere reported net income of EUR 18 million and paid dividends of EUR 6 million. During 2026 Halvorsen sold goods to Brightmere for EUR 10 million at a gross profit of EUR 2 million; 40% of these goods were still in Brightmere's inventory at 31 December 2026. Ignore taxes.\n\nHalvorsen's analyst, Mirela Dunst, is also reviewing a separate 12% stake that Halvorsen's treasury unit holds in Kessock Polymers. Halvorsen has no influence over Kessock and irrevocably elected at purchase to measure the stake at fair value through other comprehensive income (FVOCI). In 2026 the Kessock stake rose in fair value by EUR 5 million and paid Halvorsen a dividend of EUR 0.4 million.",
+   "stem": "Under Halvorsen's FVOCI election, the 2026 results of the Kessock stake are reported as:",
    "options": [
     "A) dividend and fair value gain both reported in profit or loss",
     "B) dividend in profit or loss; fair value gain in OCI, never recycled",
@@ -2832,15 +2816,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-FSA-S9c78270d-Q1",
@@ -3412,8 +3388,8 @@
   },
   {
    "question_id": "CFA2-QM-S34e3a307-Q1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "QM",
    "domain": "Quantitative Methods",
    "skill_id": "CFA2-QM-02",
@@ -3422,7 +3398,7 @@
    "set_id": "CFA2-QM-S34e3a307",
    "set_position": 1,
    "set_size": 4,
-   "stimulus": "Anika Sorensen, an analyst at Ostrander Capital, models the monthly excess return (%) of Carrow Property Trust, a listed real estate company. Using 60 monthly observations, she regresses the excess return on four variables: MKT, the market excess return (%); DY, the monthly change in the 10-year government yield (percentage points); DCS, the monthly change in the corporate credit spread (percentage points); and HIKE, a dummy equal to 1 in months when the central bank raised its policy rate and 0 otherwise.\n\n| Variable | Coefficient | Standard error |\n|---|---|---|\n| Intercept | 0.12 | 0.20 |\n| MKT | 0.85 | 0.11 |\n| DY | -2.40 | 1.05 |\n| DCS | -1.10 | 0.62 |\n| HIKE | -0.65 | 0.31 |\n\nANOVA: regression sum of squares 412.6; residual sum of squares 288.4.\n\nTo check for heteroskedasticity, Sorensen regresses the squared residuals on the four independent variables; this auxiliary regression has an R-squared of 0.148. Use these critical values where needed: t (55 df, two-tailed) 2.004 at 5%, 2.668 at 1%, 1.673 at 10%; chi-square at 5%: 7.815 for 3 df, 9.488 for 4 df.",
+   "stimulus": "Anika Sorensen, an analyst at Osterley Capital, models the monthly excess return (%) of Carrow Property Trust, a listed real estate company. Using 60 monthly observations, she regresses the excess return on four variables: MKT, the market excess return (%); DY, the monthly change in the 10-year government yield (percentage points); DCS, the monthly change in the corporate credit spread (percentage points); and HIKE, a dummy equal to 1 in months when the central bank raised its policy rate and 0 otherwise.\n\n| Variable | Coefficient | Standard error |\n|---|---|---|\n| Intercept | 0.12 | 0.20 |\n| MKT | 0.85 | 0.11 |\n| DY | -2.40 | 1.05 |\n| DCS | -1.10 | 0.62 |\n| HIKE | -0.65 | 0.31 |\n\nANOVA: regression sum of squares 412.6; residual sum of squares 288.4.\n\nTo check for heteroskedasticity, Sorensen regresses the squared residuals on the four independent variables; this auxiliary regression has an R-squared of 0.148. Use these critical values where needed: t (55 df, two-tailed) 2.004 at 5%, 2.668 at 1%, 1.673 at 10%; chi-square at 5%: 7.815 for 3 df, 9.488 for 4 df.",
    "stem": "At the 5% significance level using two-tailed tests, which slope coefficients are statistically different from zero?",
    "options": [
     "A) MKT only",
@@ -3439,15 +3415,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-QM-S34e3a307-Q2",
@@ -3461,7 +3429,7 @@
    "set_id": "CFA2-QM-S34e3a307",
    "set_position": 2,
    "set_size": 4,
-   "stimulus": "Anika Sorensen, an analyst at Ostrander Capital, models the monthly excess return (%) of Carrow Property Trust, a listed real estate company. Using 60 monthly observations, she regresses the excess return on four variables: MKT, the market excess return (%); DY, the monthly change in the 10-year government yield (percentage points); DCS, the monthly change in the corporate credit spread (percentage points); and HIKE, a dummy equal to 1 in months when the central bank raised its policy rate and 0 otherwise.\n\n| Variable | Coefficient | Standard error |\n|---|---|---|\n| Intercept | 0.12 | 0.20 |\n| MKT | 0.85 | 0.11 |\n| DY | -2.40 | 1.05 |\n| DCS | -1.10 | 0.62 |\n| HIKE | -0.65 | 0.31 |\n\nANOVA: regression sum of squares 412.6; residual sum of squares 288.4.\n\nTo check for heteroskedasticity, Sorensen regresses the squared residuals on the four independent variables; this auxiliary regression has an R-squared of 0.148. Use these critical values where needed: t (55 df, two-tailed) 2.004 at 5%, 2.668 at 1%, 1.673 at 10%; chi-square at 5%: 7.815 for 3 df, 9.488 for 4 df.",
+   "stimulus": "Anika Sorensen, an analyst at Osterley Capital, models the monthly excess return (%) of Carrow Property Trust, a listed real estate company. Using 60 monthly observations, she regresses the excess return on four variables: MKT, the market excess return (%); DY, the monthly change in the 10-year government yield (percentage points); DCS, the monthly change in the corporate credit spread (percentage points); and HIKE, a dummy equal to 1 in months when the central bank raised its policy rate and 0 otherwise.\n\n| Variable | Coefficient | Standard error |\n|---|---|---|\n| Intercept | 0.12 | 0.20 |\n| MKT | 0.85 | 0.11 |\n| DY | -2.40 | 1.05 |\n| DCS | -1.10 | 0.62 |\n| HIKE | -0.65 | 0.31 |\n\nANOVA: regression sum of squares 412.6; residual sum of squares 288.4.\n\nTo check for heteroskedasticity, Sorensen regresses the squared residuals on the four independent variables; this auxiliary regression has an R-squared of 0.148. Use these critical values where needed: t (55 df, two-tailed) 2.004 at 5%, 2.668 at 1%, 1.673 at 10%; chi-square at 5%: 7.815 for 3 df, 9.488 for 4 df.",
    "stem": "The F-statistic for the test that all four slope coefficients equal zero is closest to:",
    "options": [
     "A) 19.67",
@@ -3492,7 +3460,7 @@
    "set_id": "CFA2-QM-S34e3a307",
    "set_position": 3,
    "set_size": 4,
-   "stimulus": "Anika Sorensen, an analyst at Ostrander Capital, models the monthly excess return (%) of Carrow Property Trust, a listed real estate company. Using 60 monthly observations, she regresses the excess return on four variables: MKT, the market excess return (%); DY, the monthly change in the 10-year government yield (percentage points); DCS, the monthly change in the corporate credit spread (percentage points); and HIKE, a dummy equal to 1 in months when the central bank raised its policy rate and 0 otherwise.\n\n| Variable | Coefficient | Standard error |\n|---|---|---|\n| Intercept | 0.12 | 0.20 |\n| MKT | 0.85 | 0.11 |\n| DY | -2.40 | 1.05 |\n| DCS | -1.10 | 0.62 |\n| HIKE | -0.65 | 0.31 |\n\nANOVA: regression sum of squares 412.6; residual sum of squares 288.4.\n\nTo check for heteroskedasticity, Sorensen regresses the squared residuals on the four independent variables; this auxiliary regression has an R-squared of 0.148. Use these critical values where needed: t (55 df, two-tailed) 2.004 at 5%, 2.668 at 1%, 1.673 at 10%; chi-square at 5%: 7.815 for 3 df, 9.488 for 4 df.",
+   "stimulus": "Anika Sorensen, an analyst at Osterley Capital, models the monthly excess return (%) of Carrow Property Trust, a listed real estate company. Using 60 monthly observations, she regresses the excess return on four variables: MKT, the market excess return (%); DY, the monthly change in the 10-year government yield (percentage points); DCS, the monthly change in the corporate credit spread (percentage points); and HIKE, a dummy equal to 1 in months when the central bank raised its policy rate and 0 otherwise.\n\n| Variable | Coefficient | Standard error |\n|---|---|---|\n| Intercept | 0.12 | 0.20 |\n| MKT | 0.85 | 0.11 |\n| DY | -2.40 | 1.05 |\n| DCS | -1.10 | 0.62 |\n| HIKE | -0.65 | 0.31 |\n\nANOVA: regression sum of squares 412.6; residual sum of squares 288.4.\n\nTo check for heteroskedasticity, Sorensen regresses the squared residuals on the four independent variables; this auxiliary regression has an R-squared of 0.148. Use these critical values where needed: t (55 df, two-tailed) 2.004 at 5%, 2.668 at 1%, 1.673 at 10%; chi-square at 5%: 7.815 for 3 df, 9.488 for 4 df.",
    "stem": "Based on the auxiliary regression, the Breusch-Pagan statistic and the conclusion at the 5% level are:",
    "options": [
     "A) 10.42; reject no conditional heteroskedasticity.",
@@ -3513,8 +3481,8 @@
   },
   {
    "question_id": "CFA2-QM-S34e3a307-Q4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "QM",
    "domain": "Quantitative Methods",
    "skill_id": "CFA2-QM-04",
@@ -3523,7 +3491,7 @@
    "set_id": "CFA2-QM-S34e3a307",
    "set_position": 4,
    "set_size": 4,
-   "stimulus": "Anika Sorensen, an analyst at Ostrander Capital, models the monthly excess return (%) of Carrow Property Trust, a listed real estate company. Using 60 monthly observations, she regresses the excess return on four variables: MKT, the market excess return (%); DY, the monthly change in the 10-year government yield (percentage points); DCS, the monthly change in the corporate credit spread (percentage points); and HIKE, a dummy equal to 1 in months when the central bank raised its policy rate and 0 otherwise.\n\n| Variable | Coefficient | Standard error |\n|---|---|---|\n| Intercept | 0.12 | 0.20 |\n| MKT | 0.85 | 0.11 |\n| DY | -2.40 | 1.05 |\n| DCS | -1.10 | 0.62 |\n| HIKE | -0.65 | 0.31 |\n\nANOVA: regression sum of squares 412.6; residual sum of squares 288.4.\n\nTo check for heteroskedasticity, Sorensen regresses the squared residuals on the four independent variables; this auxiliary regression has an R-squared of 0.148. Use these critical values where needed: t (55 df, two-tailed) 2.004 at 5%, 2.668 at 1%, 1.673 at 10%; chi-square at 5%: 7.815 for 3 df, 9.488 for 4 df.",
+   "stimulus": "Anika Sorensen, an analyst at Osterley Capital, models the monthly excess return (%) of Carrow Property Trust, a listed real estate company. Using 60 monthly observations, she regresses the excess return on four variables: MKT, the market excess return (%); DY, the monthly change in the 10-year government yield (percentage points); DCS, the monthly change in the corporate credit spread (percentage points); and HIKE, a dummy equal to 1 in months when the central bank raised its policy rate and 0 otherwise.\n\n| Variable | Coefficient | Standard error |\n|---|---|---|\n| Intercept | 0.12 | 0.20 |\n| MKT | 0.85 | 0.11 |\n| DY | -2.40 | 1.05 |\n| DCS | -1.10 | 0.62 |\n| HIKE | -0.65 | 0.31 |\n\nANOVA: regression sum of squares 412.6; residual sum of squares 288.4.\n\nTo check for heteroskedasticity, Sorensen regresses the squared residuals on the four independent variables; this auxiliary regression has an R-squared of 0.148. Use these critical values where needed: t (55 df, two-tailed) 2.004 at 5%, 2.668 at 1%, 1.673 at 10%; chi-square at 5%: 7.815 for 3 df, 9.488 for 4 df.",
    "stem": "The coefficient on HIKE is best interpreted as follows: holding the other variables constant,",
    "options": [
     "A) the expected excess return is 0.65 percentage points lower in hike months.",
@@ -3540,15 +3508,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA2-QM-Sb3fd4f68-Q1",

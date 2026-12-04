@@ -25,12 +25,12 @@
   {
    "type": "worked_example",
    "title": "Worked example: forward rate",
-   "problem": "The one-year spot rate is 2.0% and the two-year spot rate is 3.6%, both annual. What is the implied one-year forward rate one year from now?",
+   "problem": "The one-year spot rate is 3.0% and the two-year spot rate is 4.0%, both annual. What is the implied one-year forward rate one year from now?",
    "steps": [
     "(1 + s2)^2 = (1 + s1)(1 + f), so f = (1 + s2)^2 / (1 + s1) - 1.",
-    "Computed in code and checked a second way: 5.23%."
+    "Computed in code and checked a second way: 5.01%."
    ],
-   "answer": "5.23%"
+   "answer": "5.01%"
   },
   {
    "type": "text",
