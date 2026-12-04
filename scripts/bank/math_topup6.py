@@ -11,6 +11,7 @@ from fractions import Fraction
 
 import sympy as sp
 from common import Maker, fmt
+from psd07_data import BEST_METHOD, SCOPE
 
 x, y = sp.symbols("x y")
 
@@ -66,7 +67,7 @@ def t6_remaining_estimate(m: Maker):
     thing = m.rng.choice([("crates of apples", "contained a bruised apple"), ("phone cases", "had a scratch"), ("library books", "had a torn page"),
                           ("light bulbs", "failed a brightness test")])
     m.spr(6, f"An inspector selected {n} of the {total} {thing[0]} in a warehouse at random and found that {d} of them {thing[1]}. "
-             f"Based on this sample, about how many of the {thing[0]} that were not inspected would be expected to be like this?",
+             f"Based on this sample, about how many of the {thing[0]} that were not inspected would be expected to be among those that {thing[1]}?",
           int(rest), f"The sample rate is {d}/{n}. {total - n} items were not inspected, so expect {total - n} * {d}/{n} = {int(rest)}.", verified="computed")
 
 
@@ -93,80 +94,20 @@ def t6_overlap(m: Maker):
 
 
 # ================================================================ PSD-07 evaluating statistical claims
-SCOPE = [
-    ("A researcher selected {n} members at random from the membership list of a city's running clubs and asked how many hours they sleep each night.",
-     "The results can be generalized to members of the city's running clubs",
-     ["The results can be generalized to all adults in the city", "The results show that running causes people to sleep longer",
-      "The results apply only to the {n} members who were asked"]),
-    ("{n} volunteers who answered an advertisement were randomly assigned to drink either green tea or water each morning for a month. The tea group reported fewer afternoon headaches.",
-     "Green tea likely reduces afternoon headaches for people like the volunteers",
-     ["Green tea likely reduces afternoon headaches for all adults", "The study cannot support any conclusion about cause",
-      "Water likely causes afternoon headaches for people like the volunteers"]),
-    ("A website asked visitors to rate a new film, and {n} visitors chose to respond. The average rating was 8.1 out of 10.",
-     "The average may not reflect the opinion of all viewers, because respondents chose to take part",
-     ["The average reflects the opinion of all viewers, because the sample is large", "The film is likely rated 8.1 by most critics",
-      "The average would be the same for any group of {n} viewers"]),
-    ("A school selected {n} of its students at random. Each was randomly assigned to study with music or in silence, and the silent group scored higher on a quiz.",
-     "Studying in silence likely causes higher quiz scores for students at this school",
-     ["Studying in silence likely causes higher quiz scores for all students in the country", "The study shows only an association, not a cause",
-      "Music likely improves quiz scores for students at this school"]),
-    ("A study followed {n} adults for ten years and found that those who gardened regularly had lower blood pressure. No one was assigned to garden.",
-     "There is an association between gardening and lower blood pressure in the adults studied",
-     ["Gardening causes lower blood pressure", "Lower blood pressure causes people to take up gardening",
-      "Gardening and blood pressure are unrelated"]),
-    ("A store manager surveyed the first {n} customers who entered on a Saturday morning about their favourite products.",
-     "The results may not represent all of the store's customers, because the sample was not random",
-     ["The results represent all of the store's customers, because every customer could have come on Saturday",
-      "The results show which products all shoppers in the region prefer", "The results show that Saturday shoppers buy the most"]),
-    ("A farmer split a field into {n} plots and randomly chose half of them to receive a new fertilizer. The fertilized plots produced more corn.",
-     "The fertilizer likely caused the higher yield in plots like these",
-     ["The fertilizer likely raises corn yields on every farm in the world", "The higher yield shows only an association with the fertilizer",
-      "The unfertilized plots likely had poorer soil to begin with"]),
-    ("A city mailed a survey to {n} randomly selected households, and about one in five households returned it. Most of the returned surveys favoured a new park.",
-     "The results may be biased, because the households that responded may differ from those that did not",
-     ["The results represent the whole city, because the households were selected at random",
-      "Most households in the city favour the park", "The low response rate shows that most households oppose the park"]),
-]
-
-
 def t7_scope(m: Maker):
-    text, key, wrongs = m.rng.choice(SCOPE)
+    text, key, wrongs, expl = m.rng.choice(SCOPE)
     n = R(m, 4, 60) * 10
     f = lambda s: s.format(n=n)  # noqa: E731
     m.mc(6, f"{f(text)}\n\nWhich conclusion is best supported by the design of the study?", f(key),
-         [(f(w), "overreaches what the design supports") for w in wrongs],
-         "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. "
-         "Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+         [(f(w), why) for w, why in wrongs], f(expl),
          vf=str, verified="logic-template")
 
 
-BEST_METHOD = [
-    ("the average number of hours that students at a large university work at paid jobs",
-     "Select students at random from a list of all students at the university",
-     ["Ask the students who visit the university's career office", "Post an online survey and use every response received",
-      "Ask the students in one large economics lecture"]),
-    ("the percent of a town's residents who support a new bus route",
-     "Select residents at random from a list of all addresses in the town",
-     ["Ask people waiting at the town's busiest bus stop", "Ask the members of the town's cycling club",
-      "Invite residents to call a phone line and give their opinion"]),
-    ("the average time that a library's visitors spend in the building",
-     "Select visitors at random at different times on different days",
-     ["Time every visitor who arrives in the first hour on Monday", "Ask the library staff to estimate how long visitors stay",
-      "Ask the visitors who attend the evening book club"]),
-    ("the percent of a company's employees who would use an on-site gym",
-     "Select employees at random from the company's full staff list",
-     ["Ask the employees who already exercise at lunchtime", "Ask the employees on one floor of the main office",
-      "Send an email and use the replies that come back"]),
-]
-
-
 def t7_method(m: Maker):
-    goal, key, wrongs = m.rng.choice(BEST_METHOD)
+    goal, key, wrongs, expl = m.rng.choice(BEST_METHOD)
     budget = R(m, 3, 30) * 10
     m.mc(6, f"A researcher wants to estimate {goal} and has time to collect data from {budget} people. Which method is most likely to give an unbiased estimate?",
-         key, [(w, "overreaches what the design supports") for w in wrongs],
-         "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself "
-         "or a group that is likely to differ from the population.", vf=str, verified="logic-template")
+         key, wrongs, expl, vf=str, verified="logic-template")
 
 
 # ================================================================ ALG-05 linear inequalities

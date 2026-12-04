@@ -38,6 +38,12 @@ def fmt(v: object) -> str:
     return str(v)
 
 
+def art(n: object) -> str:
+    """'a' or 'an' for a number read aloud: an 8, an 11, an 18, an 80, but a 6, a 12, a 30."""
+    t = str(n).lstrip("-")
+    return "an" if t[:1] == "8" or t[:2] in ("11", "18") and (len(t) == 2 or not t[2].isdigit() or t[2] == "0") else "a"
+
+
 def cf(c: int) -> str:
     """Coefficient string: 1 -> '', -1 -> '-'."""
     return "" if c == 1 else "-" if c == -1 else str(c)
@@ -112,10 +118,23 @@ class Maker:
         return True
 
     def _auto_wrongs(self, a: int) -> list[tuple[int, str]]:
-        """Plausible numeric distractors for an integer key (generic slips, not item-specific)."""
+        """Plausible numeric distractors for an integer key (generic slips, not item-specific).
+
+        No option sits within 2 of the key: a cluster of near values gives the answer away. The three
+        near-key slots are named error models instead (misplaced decimal, copied digits swapped, wrong
+        scale factor). The list keeps its length and order so the shuffle below draws the same random
+        numbers as before, which keeps every other item in the bank unchanged.
+        """
+        ten = (a * 10, "Ten times the correct value: misplaced the decimal point.") if a else (70, "Ten times the correct value: misplaced the decimal point.")
+        rev = int(str(abs(a))[::-1]) * (1 if a >= 0 else -1)
+        if abs(a) >= 10 and abs(rev - a) > 2:
+            swap = (rev, "Swapped the digits when copying the answer.")
+        else:
+            swap = (a * 5 if a else 50, "Five times the correct value: scaled by the wrong factor.")
+        triple = (a * 3 if a else 30, "Three times the correct value: scaled by the wrong factor.")
+        quad4 = (a * 4 if a else 40, "Four times the correct value: scaled by the wrong factor.")
         c: list[tuple[int, str]] = [
-            (a + 1, "Off by one: a small arithmetic slip."), (a - 1, "Off by one: a small arithmetic slip."),
-            (a + 2, "Off by two: an arithmetic slip."), (a - 2, "Off by two: an arithmetic slip."),
+            ten, swap, triple, quad4,
             (2 * a, "Double the correct value: skipped a division by 2."),
         ]
         if a != 0:

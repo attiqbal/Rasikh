@@ -20,7 +20,7 @@ from fractions import Fraction
 from math import gcd
 
 import sympy as sp
-from common import Maker, fmt
+from common import Maker, art, fmt
 from math_hints import HINTS
 from sympy.parsing.sympy_parser import (
     convert_xor,
@@ -412,7 +412,7 @@ def h5_sys_mixture(m: Maker):
     assert sol[0][y] == int(Y)
     wrongs = [(V - Y, "reversed x and y"), (Fraction(V * r, q), "ignored the condition"),
               (Fraction(V * (r - p), q), "algebra slip when isolating the variable")]
-    choice(m, 6, f"A lab technician mixes a {p}% saline solution with a {q}% saline solution to make {V} liters of a {r}% saline solution. "
+    choice(m, 6, f"A lab technician mixes {art(p)} {p}% saline solution with {art(q)} {q}% saline solution to make {V} liters of {art(r)} {r}% saline solution. "
                  f"How many liters of the {q}% solution does the technician use?", int(Y), wrongs,
            f"Let w and s be the liters of the {p}% and {q}% solutions: w + s = {V} and 0.{p:02d}w + 0.{q:02d}s = 0.{r:02d}({V}). "
            f"Substitute w = {V} - s: {p}({V}) + {q - p}s = {r}({V}), so {q - p}s = {V * (r - p)} and s = {int(Y)}.", vf=dval)

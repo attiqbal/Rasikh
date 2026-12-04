@@ -21,6 +21,7 @@ import math_hard5 as H5  # noqa: E402
 import math_psd as P  # noqa: E402
 import math_topup6 as T6  # noqa: E402
 import math_topup7 as T7  # noqa: E402
+import s6_text  # noqa: E402
 from common import ROOT, Maker, apply_approvals, apply_math_traps, apply_versions, write_batch  # noqa: E402
 
 PLAN = [
@@ -85,6 +86,8 @@ def build(strict: bool = True) -> dict[str, list[dict]]:
         for it in items:
             bands.apply_band(it)
         apply_math_traps(items)
+        for it in items:
+            s6_text.apply(it)
         apply_versions(items)
         apply_approvals(items)
     return out

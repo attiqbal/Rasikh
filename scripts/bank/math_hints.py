@@ -264,7 +264,7 @@ HINTS: dict[str, tuple[str, str, str]] = {
     # ---- Problem solving: ratios, rates, units
     "psd01_ratio": ("How many equal parts does the whole divide into?",
                     "Add the parts of the ratio to get the total number of parts, then take the share you need.",
-                    "Divide the total quantity by the number of parts, then multiply by the parts for the colour you want."),
+                    "Divide the total quantity by the number of parts, then multiply by the parts for the color you want."),
     "psd01_convert": ("Which units are you starting with, and which do you need?",
                       "Convert one unit at a time by multiplying by a ratio equal to one, such as minutes per hour.",
                       "Change the time into hours first, then multiply by the speed and convert the unit of length."),
@@ -327,8 +327,8 @@ HINTS: dict[str, tuple[str, str, str]] = {
                      "Divide the count in the matching cell by the total of that row."),
     # ---- Problem solving: probability
     "psd05_simple": ("How many outcomes are there in all, and how many match the event?",
-                     "Probability is the number of favourable outcomes divided by the total number of outcomes.",
-                     "Add up all the marbles for the total, then put the matching colour over it."),
+                     "Probability is the number of favorable outcomes divided by the total number of outcomes.",
+                     "Add up all the marbles for the total, then put the matching color over it."),
     "psd05_cond": ("Which group are you choosing from once the condition is given?",
                    "For a conditional probability, shrink the group to those who meet the condition.",
                    "Use the total of the column for the condition as the denominator."),

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import sympy as sp
-from common import NAMES, Maker, cf, fmt, par
+from common import NAMES, Maker, art, cf, fmt, par
 
 x, k, t = sp.symbols("x k t")
 
@@ -232,7 +232,7 @@ def adv03_interpret(m: Maker):
          f"The investment's value is multiplied by 1.{rate:02d} each year",
          [(f"The investment's value increases by $1.{rate:02d} each year", "treated the factor as a dollar amount"), (f"The investment loses {rate} percent of its value each year", "wrong direction"),
           (f"The investment grows by {rate + 100} percent each year", "misread the factor as a percent"), (f"The investment's initial value is $1.{rate:02d}", "confused the factor with the starting value")],
-         f"In an exponential model P0 * b^t, b is the yearly growth factor. 1.{rate:02d} means a {rate}% increase each year.", vf=str)
+         f"In an exponential model P0 * b^t, b is the yearly growth factor. 1.{rate:02d} means {art(rate)} {rate}% increase each year.", vf=str)
 
 
 def adv03_vertex(m: Maker):

@@ -125,7 +125,7 @@ def build() -> list[dict]:
     # ALG-03 linear functions (5)
     s.mc("MATH-ALG-03", 2, "The function f is defined by f(x) = 7x - 4. What is the value of f(3)?", "17",
          [("25", "added instead of subtracting"), ("13", "arithmetic slip"), ("-17", "Right size, wrong sign.")],
-         "f(3) = 7(3) - 4 = 21 - 4 = 17.",
+         "Substitute x = 3 into f(x) = 7x - 4: f(3) = 7(3) - 4 = 21 - 4 = 17.",
          ("Replace x with the given input.", "Multiply first, then subtract.", "Check your arithmetic."),
          7 * 3 - 4 == 17)
     s.mc("MATH-ALG-03", 3, "A tank contains 500 liters of water. Water drains from the tank at a constant rate of 20 liters per minute. Which function gives the "
@@ -198,7 +198,7 @@ def build() -> list[dict]:
     # ADV-01 equivalent expressions (7)
     s.mc("MATH-ADV-01", 2, "Which expression is equivalent to 3(x + 4) - 2(x - 1)?", "x + 14",
          [("x + 10", "sign error"), ("x + 2", "dropped the middle term"), ("5x + 14", "flipped one sign")],
-         "3x + 12 - 2x + 2 = x + 14.",
+         "Distribute the 3 and the -2: 3x + 12 - 2x + 2. Then combine like terms: 3x - 2x = x and 12 + 2 = 14, so the expression is x + 14.",
          ("Distribute each factor.", "Be careful: the negative multiplies both terms.", "Combine like terms."),
          sp.expand(3 * (x + 4) - 2 * (x - 1)) == x + 14)
     s.mc("MATH-ADV-01", 3, "Which expression is equivalent to (2x + 5)^2?", "4x^2 + 20x + 25",
@@ -234,7 +234,7 @@ def build() -> list[dict]:
     # ADV-02 nonlinear equations and systems (8)
     s.mc("MATH-ADV-02", 2, "What are the solutions to x^2 = 81?", "x = 9 and x = -9",
          [("x = 9 only", "assumed the two solutions are equal"), ("x = 40.5", "divided by two instead of taking the square root"), ("x = 6561", "took the square instead of the square root")],
-         "x = ±√81 = ±9.",
+         "Take the square root of both sides, remembering both the positive and the negative root: x = ±√81 = ±9.",
          ("Undo the square with a square root.", "A square has two roots, one positive and one negative.", "Check both values."),
          set(sp.solve(x**2 - 81)) == {9, -9})
     s.spr("MATH-ADV-02", 3, "x^2 - 5x - 24 = 0\n\nWhat is the positive solution to the given equation?", "8", ["8"],
@@ -273,7 +273,7 @@ def build() -> list[dict]:
     # ADV-03 nonlinear functions (8)
     s.mc("MATH-ADV-03", 2, "The function f is defined by f(x) = x^2 - 3x. What is the value of f(-2)?", "10",
          [("-2", "sign error"), ("2", "flipped one sign"), ("-10", "Right size, wrong sign.")],
-         "f(-2) = 4 + 6 = 10.",
+         "Substitute x = -2: f(-2) = (-2)^2 - 3(-2) = 4 + 6 = 10. Squaring -2 gives 4, and subtracting -6 adds 6.",
          ("Substitute the input everywhere x appears.", "A negative number squared is positive.", "Subtracting a negative adds."),
          (-2) ** 2 - 3 * (-2) == 10)
     s.mc("MATH-ADV-03", 3, "A population of bacteria doubles every 3 hours. There are 500 bacteria at the start. Which function gives the number of bacteria, P, after t hours?",
@@ -317,7 +317,7 @@ def build() -> list[dict]:
     # ============================================================ Problem-Solving and Data Analysis (10)
     s.mc("MATH-PSD-01", 2, "A recipe uses 3 cups of flour for every 2 cups of milk. How many cups of flour are needed for 8 cups of milk?", "12",
          [("5.33", "inverted the ratio"), ("9", "added the difference instead of scaling"), ("16", "doubled instead of scaling")],
-         "3/2 = f/8, so f = 12.",
+         "The flour-to-milk ratio is 3 to 2, so 3/2 = f/8 for 8 cups of milk. Multiplying both sides by 8 gives f = 12.",
          ("Set up a proportion.", "Keep flour over milk on both sides.", "Cross-multiply and solve."),
          F(3, 2) * 8 == 12)
     s.spr("MATH-PSD-01", 5, "A car travels 150 miles on 6 gallons of gasoline. At this rate, how many gallons are needed to travel 425 miles?", "17", ["17"],
@@ -349,11 +349,11 @@ def build() -> list[dict]:
     s.mc("MATH-PSD-04", 4, "A scatterplot of the number of hours studied, h, and test score, s, for 30 students has a line of best fit s = 4.2h + 61. "
          "Based on the line, what is the predicted score for a student who studied 5 hours?", "82",
          [("65.2", "added the slope to the intercept"), ("4.2", "read the slope as a value of y"), ("61", "described the intercept")],
-         "s = 4.2(5) + 61 = 21 + 61 = 82.",
+         "Substitute h = 5 into the line of best fit: s = 4.2(5) + 61 = 21 + 61 = 82.",
          ("Substitute the number of hours into the equation.", "Multiply, then add the intercept.", "The result is a prediction, not an exact score."),
          F(42, 10) * 5 + 61 == 82)
     s.mc("MATH-PSD-05", 4, "A bag contains 6 red, 4 blue and 10 green marbles. One marble is chosen at random. What is the probability that it is not green?", "1/2",
-         [("3/10", "counted only the red marbles"), ("1/5", "counted only the blue marbles"), ("1", "compared favourable to unfavourable")],
+         [("3/10", "counted only the red marbles"), ("1/5", "counted only the blue marbles"), ("1", "compared favorable to unfavorable")],
          "20 marbles in all; 10 are not green, so the probability is 10/20 = 1/2.",
          ("Count the total number of marbles.", "Count the marbles that are not green.", "Divide and simplify."),
          F(10, 20) == F(1, 2))
@@ -388,7 +388,7 @@ def build() -> list[dict]:
          (math.isqrt(150 // 6)) ** 3 == 125)
     s.mc("MATH-GEO-02", 3, "In a triangle, two angles measure 48° and 67°. What is the measure of the third angle?", "65°",
          [("115°", "added instead of subtracting"), ("245°", "added all the angles"), ("75°", "arithmetic slip")],
-         "180 - 48 - 67 = 65.",
+         "The angles of a triangle add to 180 degrees, so the third angle is 180 - 48 - 67 = 65 degrees.",
          ("What is the sum of the angles in a triangle?", "Add the two known angles.", "Subtract from the total."),
          180 - 48 - 67 == 65)
     s.spr("MATH-GEO-02", 6, "In triangle ABC, point D lies on AB and point E lies on AC so that DE is parallel to BC. AD = 6, DB = 4 and DE = 9. What is the length of BC?", "15", ["15"],
@@ -397,7 +397,7 @@ def build() -> list[dict]:
           F(9) * F(10, 6) == 15)
     s.mc("MATH-GEO-03", 3, "A right triangle has legs of lengths 9 and 12. What is the length of the hypotenuse?", "15",
          [("21", "added the legs"), ("√63", "subtracted the squares instead of adding"), ("225", "forgot to take the square root")],
-         "√(81 + 144) = √225 = 15.",
+         "By the Pythagorean theorem the hypotenuse is √(9^2 + 12^2) = √(81 + 144) = √225 = 15.",
          ("Use the Pythagorean theorem.", "Add the squares of the legs.", "Take the square root."),
          math.isqrt(9**2 + 12**2) ** 2 == 9**2 + 12**2 and math.isqrt(225) == 15)
     s.mc("MATH-GEO-03", 5, "In right triangle PQR, angle R is a right angle, PR = 8 and QR = 15. What is the value of sin P?", "15/17",
@@ -612,7 +612,7 @@ def set3(s: Set) -> None:
           sp.simplify((3 * x + 3 * y - 10) - (3 * x + 3 * y - 10)) == 0 and sp.solve([3 * x - 3 * y - 10, -3 * x + 3 * y - 10], [x, y]) == [])
     s.mc("MATH-ALG-03", 6, "For the linear function f, f(3) = k and f(k) = 3, where k is a constant and k ≠ 3. What is the slope of the graph of y = f(x)?", "-1",
          [("1", "Right size, wrong sign."), ("k - 3", "forgot to divide by the change in x"), ("3/k", "inverted the ratio")],
-         "Slope = (3 - k)/(k - 3) = -1.",
+         "The graph passes through (3, k) and (k, 3), so the slope is (3 - k)/(k - 3). The numerator is the opposite of the denominator, so the slope is -1.",
          ("You know two points on the graph.", "Write the slope with the change in output over the change in input.", "Simplify: the numerator is the negative of the denominator."),
          sp.simplify((3 - k) / (k - 3)) == -1)
     s.spr("MATH-ALG-02", 5, "A line in the xy-plane passes through the points (a, 2a) and (3a, 8a), where a ≠ 0. What is the slope of the line?", "3", ["3"],
@@ -653,7 +653,7 @@ def set3(s: Set) -> None:
           ("Write each change as a multiplying factor.", "Apply both factors to the original price.", "Divide the final cost by the combined factor."),
           F(70, 100) * F(108, 100) * 100 == F(7560, 100))
     s.spr("MATH-PSD-04", 4, "The number of visitors to a website is modeled by n(t) = 500(1.2)^t, where t is the number of weeks since launch. According to the model, how many visitors are there 3 weeks after launch?", "864", ["864"],
-          "n(3) = 500 × 1.728 = 864.",
+          "Substitute t = 3: n(3) = 500(1.2)^3 = 500 × 1.728 = 864.",
           ("Substitute the number of weeks.", "Raise the factor to that power first.", "Then multiply by the starting value."),
           500 * F(12, 10) ** 3 == 864)
     s.mc("MATH-GEO-01", 6, "A sphere has a volume of 36π cubic centimeters. What is its surface area, in square centimeters?", "36π",
