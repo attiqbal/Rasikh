@@ -82,7 +82,11 @@ def client_key(request: Request) -> str:
 def limit(request: Request, limiter: RateLimiter, name: str, who: str, max_hits: int,
           seconds: int) -> None:
     if not limiter.allow(f"{name}:{hashed(who)}", max_hits, seconds):
-        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many attempts. Try later.")
+        minutes = max(1, round(seconds / 60))
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            f"Too many attempts. Try again in {minutes} minute{'s' if minutes != 1 else ''}.",
+            headers={"Retry-After": str(seconds)})
 
 
 @dataclass

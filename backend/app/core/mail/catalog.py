@@ -113,13 +113,26 @@ def password_changed(ctx: MailContext, *, when: str) -> Spec:
         paragraphs=("The password for your Examutor account was changed. You have been signed "
                     "out on other devices.",),
         facts=(("When", when),),
-        button=Button("Reset my password", ctx.url("/sign-in")),
+        button=Button("Reset my password", ctx.url("/reset-password")),
         note=("Was this not you?", "Reset your password straight away using the button above, "
               f"then write to {ctx.brand.support_email} so we can check the account."),
     )
 
 
-def account_exists(ctx: MailContext) -> Spec:
+def account_exists(ctx: MailContext, *, closed: bool = False) -> Spec:
+    if closed:
+        return Spec(
+            kind="account_exists", subject="Your Examutor account is closed",
+            category="security", icon="lock", preheader="Someone tried to sign up with your email.",
+            heading="This account is closed", greeting="Hello,",
+            paragraphs=("Someone tried to create an Examutor account with this email address. "
+                        "An account with this email was closed. For 14 days after closing its "
+                        "data is still there, and we can reopen it.",),
+            note=("Want it back?", f"Write to {ctx.brand.support_email} from this email "
+                  "address within 14 days of closing and we reopen the account with everything "
+                  "in it. After that the data is deleted and you can sign up again."),
+            after=("If it was not you, you can ignore this message.",),
+        )
     return Spec(
         kind="account_exists", subject="You already have an Examutor account",
         category="security", icon="lock", preheader="Someone tried to sign up with your email.",
@@ -130,6 +143,32 @@ def account_exists(ctx: MailContext) -> Spec:
         button=Button("Sign in", ctx.url("/sign-in")),
         after=("If it was not you, you can ignore this message. Nothing has changed on your "
                "account.",),
+    )
+
+
+def email_change(ctx: MailContext, *, link: str, hours_valid: int = 24) -> Spec:
+    return Spec(
+        kind="email_change", subject="Confirm your new Examutor email",
+        category="security", icon="mail", preheader="One tap to make this your sign-in email.",
+        heading="Confirm your new email", greeting="Hello,",
+        paragraphs=("You asked to use this address to sign in to Examutor. Use the button "
+                    "below to confirm it. Until you do, your old email keeps working.",),
+        facts=(("Link valid for", f"{hours_valid} hours"),),
+        button=Button("Confirm this email", link),
+        note=("Did not ask for this?", "Ignore this email and nothing changes."),
+    )
+
+
+def email_changed(ctx: MailContext, *, when: str) -> Spec:
+    return Spec(
+        kind="email_changed", subject="The email on your Examutor account was changed",
+        category="security", icon="shield", preheader="If this was not you, act now.",
+        heading="Your sign-in email was changed", greeting="Hello,",
+        paragraphs=("The sign-in email of your Examutor account was changed. This address no "
+                    "longer signs in. You have been signed out on every device.",),
+        facts=(("When", when),),
+        note=("Was this not you?", f"Write to {ctx.brand.support_email} straight away so we "
+              "can check the account."),
     )
 
 
@@ -153,8 +192,8 @@ def guardian_consent(ctx: MailContext, *, student: str, link: str, days_valid: i
         facts=(("Student", s), ("Link valid for", _days(days_valid))),
         button=Button("Review and confirm", link),
         after=("You can see, export or delete the data, and withdraw consent, at any time from "
-               "your family page. The AI tutor and other optional choices stay off unless you "
-               "turn them on.",),
+               "your family page. Withdrawing consent deletes the student's profile. The AI "
+               "tutor and other optional choices stay off unless you turn them on.",),
         note=("Did not expect this?", "Do not click the link. Write to "
               f"{ctx.brand.privacy_email} and we will delete the pending account."),
     )
@@ -171,7 +210,25 @@ def guardian_consent_received(ctx: MailContext, *, student: str, when: str) -> S
         facts=(("Student", s), ("Recorded", when)),
         button=Button("Open the family page", ctx.url("/app")),
         after=("You can change optional choices or withdraw consent at any time from the family "
-               "page.",),
+               "page. Withdrawing consent deletes the student's profile.",),
+    )
+
+
+def guardian_consent_reminder(ctx: MailContext, *, student: str, link: str,
+                              days_valid: int = 7) -> Spec:
+    s = clean(student)
+    return Spec(
+        kind="guardian_consent_reminder", subject=f"{s} is still waiting for your consent",
+        category="account", icon="family",
+        preheader="Without it the profile is removed in a few days.",
+        heading="Please confirm consent", greeting="Hello,",
+        paragraphs=(f"You added {s} to Examutor, but we have not had your consent yet. Under 18s "
+                    "cannot save progress until a parent or guardian confirms. If nothing "
+                    f"happens, we delete {s}'s pending profile automatically.",),
+        facts=(("Student", s), ("New link valid for", _days(days_valid))),
+        button=Button("Review and confirm", link),
+        note=("Did not expect this?", "Do not click the link. Write to "
+              f"{ctx.brand.privacy_email} and we will delete the pending profile."),
     )
 
 
@@ -201,6 +258,24 @@ def child_joined(ctx: MailContext, *, student: str) -> Spec:
         paragraphs=(f"{s} has chosen how to sign in to Examutor. You can follow their progress, "
                     "study plan and mock results from your family page.",),
         button=Button("Open the family page", ctx.url("/app")),
+    )
+
+
+def account_handover(ctx: MailContext, *, student: str, is_guardian: bool) -> Spec:
+    s = clean(student)
+    if is_guardian:
+        paras = (f"{s} is now 18, so their Examutor account is theirs. You no longer manage "
+                 "their settings, and you can no longer see their progress.",)
+        head, sub, hi = f"{s} now has their own account", f"{s}'s account is now theirs", _hi("")
+    else:
+        paras = ("You are now 18, so your Examutor account is yours. Your parent or guardian "
+                 "no longer manages it or sees your progress, unless you chose to keep them "
+                 "linked. You can review your settings and privacy choices at any time.",)
+        head, sub, hi = "Your account is now yours", "Your Examutor account is now yours", _hi(s)
+    return Spec(
+        kind="account_handover", subject=sub, category="account", icon="family",
+        preheader="Guardian control has ended.", heading=head, greeting=hi, paragraphs=paras,
+        button=Button("Open Examutor", ctx.url("/app")),
     )
 
 
@@ -437,13 +512,19 @@ CATALOG: dict[str, Template] = {
     "verify_email": Template(verify_email, "live", "Right after sign-up"),
     "welcome": Template(welcome, "ready", "After the email is confirmed"),
     "reset_password": Template(reset_password, "live", "Forgot password"),
-    "password_changed": Template(password_changed, "ready", "After a password change"),
+    "password_changed": Template(password_changed, "live", "After a password change or reset"),
+    "email_change": Template(email_change, "live", "To the new address, when the email is changed"),
+    "email_changed": Template(email_changed, "live", "To the old address, once the email changed"),
     "account_exists": Template(account_exists, "live", "Sign-up with an email already in use"),
     "guardian_consent": Template(guardian_consent, "live", "Parent adds a student under 18"),
-    "guardian_consent_received": Template(guardian_consent_received, "ready",
+    "guardian_consent_reminder": Template(guardian_consent_reminder, "live",
+                                          "Parent has not confirmed consent after 5 days"),
+    "guardian_consent_received": Template(guardian_consent_received, "live",
                                           "Parent confirms consent"),
     "child_invite": Template(child_invite, "live", "After consent, to the child's own email"),
-    "child_joined": Template(child_joined, "ready", "Child finishes sign-in, to the parent"),
+    "child_joined": Template(child_joined, "live", "Child finishes sign-in, to the parent"),
+    "account_handover": Template(account_handover, "live",
+                                 "The month after a student turns 18, to both"),
     "turning_18": Template(turning_18, "live", "About 30 days before a student turns 18"),
     "access_granted": Template(access_granted, "ready", "Voucher or admin grant activates a plan"),
     "purchase_receipt": Template(purchase_receipt, "ready", "Payment confirmed (Stripe)"),

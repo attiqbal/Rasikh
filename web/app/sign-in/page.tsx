@@ -5,6 +5,7 @@ import { ApiError, csrf, get, post, type Me } from "@/lib/api";
 import { afterFreshSignIn, afterSignIn } from "@/lib/landing";
 import { Button, ErrorNote, Field, PasswordField, Shell } from "@/components/ui";
 import { GoogleButton } from "@/components/google-button";
+import { ResendConfirmation } from "@/components/resend-confirmation";
 
 export default function SignIn() {
   const [email, setEmail] = useState("");
@@ -12,6 +13,7 @@ export default function SignIn() {
   const [error, setError] = useState<string | null>(null);
   const [unconfirmed, setUnconfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [fails, setFails] = useState(0);
 
   // Already signed in (the sign-in lasts 30 days): skip the form and carry on. Only when this
   // browser still has its CSRF token, since without it the app could read but not save.
@@ -35,7 +37,10 @@ export default function SignIn() {
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not sign in. Check your connection and try again.");
       setUnconfirmed(err instanceof ApiError && err.status === 403);
+      setFails((n) => n + 1);
       setBusy(false);
+      // The button was disabled while busy, so focus fell to the page: bring it back.
+      requestAnimationFrame(() => document.querySelector<HTMLInputElement>("input[autocomplete=current-password]")?.focus());
     }
   }
 
@@ -47,10 +52,18 @@ export default function SignIn() {
         <PasswordField label="Password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         <ErrorNote message={error} />
         {unconfirmed && (
+          <div className="flex flex-col gap-3">
+            <p className="text-sm text-muted-foreground">
+              The confirmation email can take a minute and may be in your spam folder. If it never came or the link has expired,
+              we can send a new one.
+            </p>
+            <ResendConfirmation initialEmail={email} />
+          </div>
+        )}
+        {!unconfirmed && fails >= 2 && (
           <p className="text-sm text-muted-foreground">
-            The confirmation email can take a minute and may be in your spam folder. If the link has expired,{" "}
-            <a href="/reset-password" className="font-semibold text-primary underline">reset your password</a>: that email
-            confirms your address too.
+            Still stuck? <a href="/reset-password" className="font-semibold text-primary underline">Reset your password</a>. If you closed your
+            account in the last 14 days, write to support@examutor.com from that email and we can reopen it.
           </p>
         )}
         <Button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</Button>

@@ -72,6 +72,7 @@ export const get = <T,>(path: string) => api<T>("GET", path);
 export const post = <T,>(path: string, body?: unknown, key?: string) =>
   api<T>("POST", path, { body, key });
 export const put = <T,>(path: string, body?: unknown) => api<T>("PUT", path, { body });
+export const patch = <T,>(path: string, body?: unknown) => api<T>("PATCH", path, { body });
 
 // ---- shapes returned by the API ------------------------------------------------------------
 
@@ -91,6 +92,8 @@ export type Student = {
   is_self: boolean;
   /** Courses this student has open, by exam id from content/exams.json ("sat", ...). */
   exams: string[];
+  /** The day the student sits each real exam (ISO date), or null when not set. */
+  exam_dates?: Record<string, string | null>;
   /** This account is the student's guardian: it manages consents, sign-in, export and delete. */
   managed_by_me?: boolean;
   /** This account signs in to this profile (an adult's own, or a child's own login). */

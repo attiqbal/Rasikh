@@ -96,6 +96,8 @@ class StudentProfile(Base):
     # Turning 18 (docs/legal/guardian-consent.md): when the notice went out, and whether the
     # student asked to keep the guardian linked once they take over their own account.
     turning_18_notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # When the one reminder "your student is waiting for your consent" was sent.
+    consent_reminded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     keep_guardian_linked: Mapped[bool] = mapped_column(Boolean, default=False,
                                                        server_default="false")
 
@@ -150,7 +152,8 @@ class EmailToken(Base):
     __tablename__ = "identity_email_tokens"
     __table_args__ = (
         CheckConstraint(
-            "purpose in ('verify_email','reset_password','guardian_consent','child_invite')",
+            "purpose in ('verify_email','reset_password','guardian_consent','child_invite',"
+            "'change_email')",
             name="purpose",
         ),
     )

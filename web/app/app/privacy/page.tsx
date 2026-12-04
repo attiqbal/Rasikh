@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Download, ShieldCheck, Trash2, UserX } from "lucide-react";
 import { ApiError, api, csrf, get, post, put, type Student } from "@/lib/api";
 import { useMe } from "@/lib/session";
@@ -53,7 +53,7 @@ export default function PrivacyAndData() {
         <Card>There is no student on this account yet, so there is no study data to show.</Card>
       )}
 
-      <AccountData email={me.email} hasPassword={me.has_password ?? true} canClose={!childLogin && me.role !== "admin"} childLogin={childLogin} />
+      <AccountData email={me.email} hasPassword={me.has_password ?? true} childLogin={childLogin} staff={me.role !== "guardian" && me.role !== "student"} />
 
       <Card className="flex flex-col gap-3">
         <h2 className="flex items-center gap-2 text-xl font-semibold text-heading">
@@ -99,7 +99,7 @@ function StudentData({ student, onChange }: { student: Student; onChange: () => 
       setBusy(false);
     }
   }
-  const consent = (kind: "ai_tutor" | "research", granted: boolean) =>
+  const consent = (kind: "ai_tutor" | "research" | "marketing", granted: boolean) =>
     run(async () => {
       await put(`/students/${student.id}/consents/${kind}`, { granted });
       await onChange();
@@ -130,6 +130,12 @@ function StudentData({ student, onChange }: { student: Student; onChange: () => 
           <input type="checkbox" className="size-5 shrink-0" disabled={busy} checked={student.consents.research} onChange={(e) => consent("research", e.target.checked)} />
           <span>Allow answers to be used, without names, for long-term research into fairer questions. Off unless you turn it on.</span>
         </label>
+        {student.managed_by_me && (
+          <label className="flex min-h-11 items-center gap-3">
+            <input type="checkbox" className="size-5 shrink-0" disabled={busy} checked={student.consents.marketing} onChange={(e) => consent("marketing", e.target.checked)} />
+            <span>Send product news and offers to me by email. Off unless you turn it on. Account and security emails always come.</span>
+          </label>
+        )}
       </div>
 
       <div className="flex flex-col gap-2">
@@ -156,9 +162,9 @@ function StudentData({ student, onChange }: { student: Student; onChange: () => 
 
       {!student.is_self && (
         <div className="flex flex-col gap-2">
-          <h3 className="font-semibold text-heading">Delete {student.nickname}</h3>
+          <h3 className="font-semibold text-heading">Withdraw consent and delete {student.nickname}</h3>
           <p className="text-sm text-muted-foreground">
-            Deletes {student.nickname}&apos;s profile, answers, results, plan, packages and tutor conversations now. It cannot be undone, and a paid package is not moved to another student.
+            Withdrawing consent for the core service ends {student.nickname}&apos;s access, so this deletes {student.nickname}&apos;s profile, answers, results, plan, packages and tutor conversations now. It cannot be undone, and a paid package is not moved to another student. Consent records are kept as the retention policy says.
           </p>
           {deleting ? (
             <div className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-danger p-4">
@@ -172,7 +178,7 @@ function StudentData({ student, onChange }: { student: Student; onChange: () => 
             </div>
           ) : (
             <Button variant="danger" className="sm:w-fit" onClick={() => setDeleting(true)}>
-              <Trash2 aria-hidden className="size-4" /> Delete {student.nickname}
+              <Trash2 aria-hidden className="size-4" /> Withdraw consent and delete {student.nickname}
             </Button>
           )}
         </div>
@@ -217,7 +223,18 @@ function ManagedByParent({ student, onChange }: { student: Student; onChange: ()
 }
 
 /** The account itself: a copy of everything, and closing it. */
-function AccountData({ email, hasPassword, canClose, childLogin }: { email: string; hasPassword: boolean; canClose: boolean; childLogin: boolean }) {
+type CloseCheck = {
+  can_close: boolean;
+  has_paid: boolean;
+  active_packages: { name: string; source: string; paid: boolean; ends_at: string | null }[];
+};
+
+function AccountData({ email, hasPassword, childLogin, staff }: { email: string; hasPassword: boolean; childLogin: boolean; staff: boolean }) {
+  const [check, setCheck] = useState<CloseCheck | null>(null);
+  useEffect(() => {
+    get<CloseCheck>("/account/close-check").then(setCheck).catch(() => setCheck(null));
+  }, []);
+  const canClose = !staff && !childLogin && (check?.can_close ?? true);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -268,12 +285,17 @@ function AccountData({ email, hasPassword, canClose, childLogin }: { email: stri
       <p className="break-all text-sm text-muted-foreground">Signed in as {email}</p>
       <div className="flex flex-col gap-2">
         <p className="text-sm text-muted-foreground">
-          One file with your account record, your consent and payment history{childLogin ? "" : ", and every student on the account"}.
+          One file with your account record, your consent and payment history{childLogin ? "" : ", and every student on the account"}. It starts with a short summary in plain words, then the full records. Each student also has their own download above.
         </p>
         <Button variant="ghost" className="sm:w-fit" disabled={busy} onClick={copy}>
           <Download aria-hidden className="size-4" /> Download all my data
         </Button>
       </div>
+      {staff && (
+        <p className="text-sm text-muted-foreground">
+          This is a staff account, so there is no close button here. The owner closes staff accounts. To close it, write to privacy@examutor.com.
+        </p>
+      )}
       {childLogin && (
         <p className="text-sm text-muted-foreground">Your sign-in is part of your family&apos;s account. Your parent or guardian can close it.</p>
       )}
@@ -283,6 +305,29 @@ function AccountData({ email, hasPassword, canClose, childLogin }: { email: stri
           <p className="text-sm text-muted-foreground">
             Closing signs every device out at once, including a child&apos;s own sign-in. Everything on the account is deleted 14 days later: students, answers, results, plans, packages and tutor conversations. Until then you can ask us to reopen it. Payment records are kept as tax law requires.
           </p>
+          {check && check.active_packages.length > 0 && (
+            <div role="note" className="rounded-md border border-energy p-3 text-sm">
+              <p className="font-semibold text-heading">You still have access you may have paid for:</p>
+              <ul className="mt-1 list-disc pl-5 text-muted-foreground">
+                {check.active_packages.map((p, i) => (
+                  <li key={i}>
+                    {p.name}
+                    {p.ends_at ? `, until ${new Date(p.ends_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}` : ""}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-muted-foreground">
+                Closing ends it at once, and access is not moved to another account.
+                {check.has_paid && (
+                  <>
+                    {" "}Whether you can get a refund depends on how much you have used: see the{" "}
+                    <a href="/legal/terms" className="font-medium text-primary underline underline-offset-4">refund terms</a> first, or write to{" "}
+                    <a href="mailto:support@examutor.com" className="font-medium text-primary underline underline-offset-4">support@examutor.com</a>.
+                  </>
+                )}
+              </p>
+            </div>
+          )}
           {closing ? (
             <form onSubmit={close} className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-danger p-4">
               {hasPassword && (

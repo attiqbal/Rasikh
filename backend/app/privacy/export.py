@@ -134,9 +134,37 @@ def hide_open_work(data: dict[str, list[dict[str, Any]]]) -> None:
             t["menus"] = None
 
 
+def summary(data: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+    """A short, plain-English reading of one student's data, put at the top of the file so that
+    a person does not have to understand table names. The full tables follow it."""
+    profile = (data.get(STUDENTS) or [{}])[0]
+    consents: dict[str, dict[str, Any]] = {}
+    for c in sorted(data.get("identity_consent_records", []), key=lambda r: r["seq"]):
+        consents[c["kind"]] = {"on": c["granted"], "since": c["recorded_at"],
+                               "document_version": c["document_version"], "how": c["method"]}
+    mocks = data.get("assessment_exam_attempts", [])
+    return {
+        "who": {"nickname": profile.get("nickname"), "age_group": profile.get("age_band"),
+                "practice_timing": profile.get("timing_profile"),
+                "profile_created": profile.get("created_at")},
+        "courses": sorted(e["exam_code"] for e in data.get("identity_enrolments", [])),
+        "consents_now": consents,
+        "counts": {
+            "answers_given": len(data.get("assessment_responses", [])),
+            "mock_exams_started": len(mocks),
+            "mock_exams_finished": sum(1 for m in mocks if m.get("submitted_at")),
+            "tutor_conversations": len(data.get("ai_gateway_interactions", [])),
+            "packages": len(data.get("billing_grants", [])),
+        },
+        "note": "These are counts and the latest consent choices. Everything behind them is in "
+                "the tables below.",
+    }
+
+
 def student_export(db: Session, profile_id: UUID) -> dict[str, Any]:
+    data = student_data(db, profile_id)
     return {"format": FORMAT, "exported_at": datetime.now(UTC).isoformat(),
-            "about": ABOUT, "tables": student_data(db, profile_id)}
+            "about": ABOUT, "summary": summary(data), "tables": data}
 
 
 def account_export(db: Session, user_id: UUID, profile_ids: list[UUID]) -> dict[str, Any]:
@@ -151,9 +179,14 @@ def account_export(db: Session, user_id: UUID, profile_ids: list[UUID]) -> dict[
         if col is None:
             col = table.c["guardian_user_id"]
         account[name] = [_row(table, r) for r in db.execute(select(table).where(col == user_id))]
+    people = [student_data(db, pid) for pid in profile_ids]
+    mine = account.get(USERS, [{}])[0] if account.get(USERS) else {}
     return {"format": FORMAT, "exported_at": datetime.now(UTC).isoformat(), "about": ABOUT,
+            "summary": {"account": {"email": mine.get("email"), "role": mine.get("role"),
+                                    "created": mine.get("created_at")},
+                        "students": [summary(d) for d in people]},
             "account": account,
-            "students": [{"tables": student_data(db, pid)} for pid in profile_ids]}
+            "students": [{"tables": d} for d in people]}
 
 
 ABOUT = ("This file is a copy of the personal data Examutor holds. Each list is one kind of "
