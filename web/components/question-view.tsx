@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Question } from "@/lib/api";
 import { MathReference } from "./math-reference";
 import { RichText } from "./rich-text";
+import { correctParts } from "@/lib/answer-text";
 import { LineReader, highlightSelection, useHasSelection, useHighlights } from "./reading-tools";
 
 // Renders a question and its answer entry. Shared by practice and the exam (the exam passes
@@ -221,7 +222,7 @@ export function AnswerEntry({ q, value, onChange, eliminated, onEliminate, disab
   onEliminate?: (letter: string) => void;
   /** Locked after the answer is checked (practice). */
   disabled?: boolean;
-  /** Marks the right choice once checked; only single-choice types show it. */
+  /** Marks the right choice(s) once checked. */
   correct?: string;
 }) {
   const math = q.section === "math" || q.section === "quantitative_reasoning";
@@ -233,14 +234,15 @@ export function AnswerEntry({ q, value, onChange, eliminated, onEliminate, disab
   }
   // A disabled fieldset locks every button and box inside it.
   const wrap = (node: React.ReactNode) => (disabled ? <fieldset disabled className="contents">{node}</fieldset> : node);
-  if (q.answer_type === "multi_select") return wrap(<MultiSelect q={q} value={value} onChange={onChange} />);
+  if (q.answer_type === "multi_select") return wrap(<MultiSelect q={q} value={value} onChange={onChange} correct={correct} />);
   if (q.answer_type === "table_analysis" || q.blanks || q.columns) {
-    return wrap(<Parts q={q} value={value} onChange={onChange} />);
+    return wrap(<Parts q={q} value={value} onChange={onChange} correct={correct} />);
   }
   return <SprInput value={value ?? ""} disabled={disabled} onChange={(v) => onChange(v || null)} />;
 }
 
-function MultiSelect({ q, value, onChange }: { q: Question; value: string | null; onChange: (v: string | null) => void }) {
+function MultiSelect({ q, value, onChange, correct }: { q: Question; value: string | null; onChange: (v: string | null) => void; correct?: string }) {
+  const right = new Set(correct ? correctParts(q, correct) : []);
   const picked = new Set((value ?? "").split(",").filter(Boolean));
   const toggle = (l: string) => {
     const next = new Set(picked);
@@ -256,10 +258,11 @@ function MultiSelect({ q, value, onChange }: { q: Question; value: string | null
       {(q.options ?? []).map((text, i) => {
         const l = LETTERS[i];
         return (
-          <label key={l} className={`flex min-h-14 items-center gap-3 rounded-md border-2 px-4 py-3 ${picked.has(l) ? "border-primary bg-muted" : "border-border bg-card"}`}>
+          <label key={l} className={`flex min-h-14 items-center gap-3 rounded-md border-2 px-4 py-3 ${right.has(l) ? "border-success bg-muted" : picked.has(l) ? "border-primary bg-muted" : "border-border bg-card"}`}>
             <input type="checkbox" checked={picked.has(l)} onChange={() => toggle(l)} className="size-5" />
             <span className="font-semibold">{l}</span>
             <RichText text={text.replace(/^[A-F]\)\s*/, "")} inline className="flex-1" />
+            {right.has(l) && <span className="text-sm font-semibold">Correct answer</span>}
           </label>
         );
       })}
@@ -268,7 +271,8 @@ function MultiSelect({ q, value, onChange }: { q: Question; value: string | null
 }
 
 /** One pick per part: blanks, two-part columns, or Yes/No statements. */
-function Parts({ q, value, onChange }: { q: Question; value: string | null; onChange: (v: string | null) => void }) {
+function Parts({ q, value, onChange, correct }: { q: Question; value: string | null; onChange: (v: string | null) => void; correct?: string }) {
+  const rightCodes = correct ? correct.split("|") : [];
   const yesNo = q.answer_type === "table_analysis";
   const parts: { label: string; options: string[] }[] = yesNo
     ? (q.statements ?? []).map((st) => ({ label: st, options: q.statement_options ?? ["Yes", "No"] }))
@@ -294,10 +298,12 @@ function Parts({ q, value, onChange }: { q: Question; value: string | null; onCh
             {p.options.map((opt, oi) => {
               const code = codeOf(oi);
               const on = draft[pi] === code;
+              const isRight = rightCodes[pi] === code;
               return (
                 <button key={oi} role="radio" aria-checked={on} onClick={() => pick(pi, code)}
-                  className={`flex min-h-11 items-center gap-2 rounded-md border-2 px-3 py-2 text-left ${on ? "border-primary bg-muted" : "border-border bg-card"}`}>
+                  className={`flex min-h-11 items-center gap-2 rounded-md border-2 px-3 py-2 text-left ${isRight ? "border-success bg-muted" : on ? "border-primary bg-muted" : "border-border bg-card"}`}>
                   <RichText text={opt.replace(/^[A-F]\)\s*/, "")} inline />
+                  {isRight && <span className="ml-auto text-sm font-semibold">Correct answer</span>}
                 </button>
               );
             })}

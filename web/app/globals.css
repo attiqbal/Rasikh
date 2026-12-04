@@ -147,7 +147,11 @@
    action bar (Check answer, Continue) so it never covers the button a student needs next. */
 .tutor-dock { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 body:has([data-action-bar]) .tutor-dock { bottom: calc(9.5rem + env(safe-area-inset-bottom)); }
+/* A page's action bar leaves room at its right for the tutor button, so even when a short page puts
+   the bar mid-screen the button never sits on top of Continue or Check answer. */
+[data-action-bar] { padding-right: 4.75rem; }
 @media (min-width: 768px) {
+  [data-action-bar] { padding-right: 11rem; }
   .tutor-dock { bottom: 1.5rem; }
   body:has([data-action-bar]) .tutor-dock { bottom: 6.5rem; }
 }

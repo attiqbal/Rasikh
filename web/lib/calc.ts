@@ -521,7 +521,7 @@ export function calculate(src: string, angle: AngleMode = "rad"): number {
 /** Up to 10 significant figures, no trailing zeros, no "1e-16" noise. */
 export function formatNumber(v: number, sig = 10): string {
   if (Number.isNaN(v)) return "undefined";
-  if (!Number.isFinite(v)) return v > 0 ? "∞" : "−∞";
+  if (!Number.isFinite(v)) return "undefined"; // 1/0 and overflow: an SAT calculator says so, not "infinity"
   if (Math.abs(v) < 1e-12) return "0";
   const a = Math.abs(v);
   let s: string;

@@ -66,7 +66,8 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
     .slice(0, 3);
   const focus = skills?.skills.find((s) => s.skill_id === skills.focus) ?? null;
   // The builder's skill list follows the section chosen; a skill from another section is dropped.
-  const skillChoices = (skills?.skills ?? []).filter((s) => !section || s.section === section);
+  // An essay skill has no question sets (the essay page covers it), so it is not offered here.
+  const skillChoices = (skills?.skills ?? []).filter((s) => s.questions > 0 && (!section || s.section === section));
   const chosenSkill = skillChoices.some((s) => s.skill_id === skill) ? skill : "";
 
   return (

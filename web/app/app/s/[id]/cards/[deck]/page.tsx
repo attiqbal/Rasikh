@@ -32,7 +32,8 @@ export default function DeckPage({ params }: { params: Promise<{ id: string; dec
 
   const shown = useMemo(() => {
     const q = find.trim().toLowerCase();
-    return (deck?.cards ?? []).filter((c) => (level === "all" || c.level === level) &&
+    // Alphabetical by the front of the card, so a card is easy to find in the list.
+    return [...(deck?.cards ?? [])].sort((a, b) => a.front.localeCompare(b.front, "en", { sensitivity: "base" })).filter((c) => (level === "all" || c.level === level) &&
       (!q || `${c.front} ${c.back} ${c.example ?? ""}`.toLowerCase().includes(q)));
   }, [deck, level, find]);
 

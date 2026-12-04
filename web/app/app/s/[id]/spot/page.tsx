@@ -84,7 +84,7 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
   }
 
   if (error && !round) return <ErrorNote message={error} />;
-  if (!round) return <p>Loading…</p>;
+  if (!round) return <p role="status">Finding a question to spot the trap in…</p>;
   const q = round.question;
   const menus = round.menus ?? {};
   const allNamed = Object.keys(menus).every((l) => guesses[l]);
@@ -146,7 +146,7 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
                       className={`min-h-11 rounded-md border-2 px-3 py-2 text-left text-sm font-medium ${chosen ? "border-primary bg-muted" : "border-border bg-card"} ${round.named && isTrue ? "border-success" : ""}`}
                     >
                       {o.name}
-                      {round.named && isTrue && <span className="ml-1 font-semibold">(the trap)</span>}
+                      {round.named && isTrue && <span className="ml-1 font-semibold"> (the trap)</span>}
                     </button>
                   );
                 })}
