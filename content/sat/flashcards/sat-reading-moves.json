@@ -1,0 +1,384 @@
+{
+  "id": "sat-reading-moves",
+  "exam": "sat",
+  "kind": "strategy",
+  "title": "Reading and writing strategy moves",
+  "blurb": "Short, repeatable moves for structure, cross-text, notes, evidence and inference questions.",
+  "skills": [
+    "RW-CAS-02",
+    "RW-CAS-03",
+    "RW-EOI-02",
+    "RW-IAI-02",
+    "RW-IAI-04"
+  ],
+  "version": 1,
+  "status": "approved",
+  "source": "original",
+  "review": {
+    "reviewed_by": "Atif (owner release 2026-12-03 covers the SAT decks; this deck was added 2026-12-04 by AI-assisted writing and has not been read line by line by a person)",
+    "reviewed_at": "2026-12-04",
+    "method": "ai-assisted-extension-v1"
+  },
+  "cards": [
+    {
+      "id": "SAT-RDM-001",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-02",
+      "front": "Purpose questions ask for the job, not the content",
+      "back": "Ask what the sentence or text does (introduces, illustrates, qualifies, rebuts), not what it is about.",
+      "example": "A sentence giving the date and size of a survey is there to supply evidence, not to describe a date."
+    },
+    {
+      "id": "SAT-RDM-002",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-02",
+      "front": "Purpose verbs to know",
+      "back": "Claims, illustrates, qualifies, concedes, contrasts, proposes, rebuts, criticizes. Pick the verb that matches the move.",
+      "example": "\"Admits a point the author will then answer\" is a concession."
+    },
+    {
+      "id": "SAT-RDM-003",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-02",
+      "front": "Underlined sentence questions",
+      "back": "Read the sentence before and the sentence after. The underlined sentence's job is how it connects them.",
+      "example": "A sentence that follows a bold claim and gives a specific case is doing the job of an example."
+    },
+    {
+      "id": "SAT-RDM-004",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-02",
+      "front": "Describing the whole structure",
+      "back": "Name the moves in order: for example, a problem, then an example, then a proposed fix.",
+      "example": "A text opens with a puzzling observation, offers two explanations and then picks one: puzzle, options, choice."
+    },
+    {
+      "id": "SAT-RDM-005",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-02",
+      "front": "Signal words show the job",
+      "back": "For instance points to an example, but points to a turn, because points to a reason, so points to a result.",
+      "example": "\"Many assumed the lake was dead. But new samples showed otherwise.\" The second sentence is a turn."
+    },
+    {
+      "id": "SAT-RDM-006",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-02",
+      "front": "Same topic, wrong function",
+      "back": "A trap choice may talk about the right subject but name the wrong job. Check the verb first, then the content.",
+      "example": "A choice that says the sentence \"describes the history of the dam\" is wrong if the sentence is really arguing for its repair."
+    },
+    {
+      "id": "SAT-RDM-007",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-02",
+      "front": "Narratives and poems",
+      "back": "In stories and poems, the purpose is often to show a feeling, a change or a contrast, not to argue a claim.",
+      "example": "A description of an empty room after a family leaves can serve to show loss."
+    },
+    {
+      "id": "SAT-RDM-008",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-02",
+      "front": "Whole-text purpose versus one part",
+      "back": "A detail may serve the whole text indirectly. Choose the answer that fits the text's overall aim, not just the nearest sentence.",
+      "example": "A short anecdote might support the larger aim of showing why a reform is needed."
+    },
+    {
+      "id": "SAT-RDM-009",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-03",
+      "front": "Summarize each text in one line",
+      "back": "Before reading the choices, write each author's main point in a few words, including their attitude.",
+      "example": "Text 1: cities should add bike lanes. Text 2: bike lanes help, but only if the roads are safe."
+    },
+    {
+      "id": "SAT-RDM-010",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-03",
+      "front": "How texts relate",
+      "back": "Common relations: agree, disagree, add detail, qualify, or one gives an example of the other's point.",
+      "example": "Text 2 accepts Text 1's goal but questions its method: a partial disagreement."
+    },
+    {
+      "id": "SAT-RDM-011",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-03",
+      "front": "How would Author 2 respond to Author 1?",
+      "back": "Use what Text 2 actually says, not outside knowledge. Ask what Text 2's author would say to Text 1's main claim.",
+      "example": "If Text 2 praises lower fares and Text 1 proposes higher fares, Author 2 would likely object."
+    },
+    {
+      "id": "SAT-RDM-012",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-03",
+      "front": "Answer must hold for both texts",
+      "back": "A choice about the relationship must be true of both texts, not only one.",
+      "example": "A choice saying both texts criticize a policy is wrong if only one does."
+    },
+    {
+      "id": "SAT-RDM-013",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-03",
+      "front": "Degree words matter",
+      "back": "Mixed agreement is not full agreement. Notice words such as partly, mostly, only, unless.",
+      "example": "\"Agrees on the goal but not the method\" is partial agreement, not agreement."
+    },
+    {
+      "id": "SAT-RDM-014",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-03",
+      "front": "Find what is shared and what differs",
+      "back": "Name the claim both share, then the difference: a reason, a scope, a piece of evidence or a tone.",
+      "example": "Both want cleaner rivers; one blames farms, the other blames factories."
+    },
+    {
+      "id": "SAT-RDM-015",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-03",
+      "front": "Read the texts in order",
+      "back": "Read Text 1, hold its point, then read Text 2 asking how it responds. This avoids mixing up who said what.",
+      "example": "Marking each text's key claim with a letter helps you keep them straight."
+    },
+    {
+      "id": "SAT-RDM-016",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-03",
+      "front": "Beware borrowed ideas",
+      "back": "A trap choice gives Text 2's claim to Text 1, or the reverse. Check who says what.",
+      "example": "If only Text 1 mentions cost, a choice that credits Text 2 with cost concerns is wrong."
+    },
+    {
+      "id": "SAT-RDM-017",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-EOI-02",
+      "front": "Read the goal first",
+      "back": "The goal sentence tells you which notes matter. Choose the sentence that does what the goal asks.",
+      "example": "Goal: explain the benefit to a new reader. Choose the note that states the benefit simply."
+    },
+    {
+      "id": "SAT-RDM-018",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-EOI-02",
+      "front": "Think about the audience",
+      "back": "If the audience is unfamiliar with the topic, choose a choice that explains or defines. If they know it, skip the basics.",
+      "example": "For readers who have never heard of a tide pool, a definition belongs in the answer."
+    },
+    {
+      "id": "SAT-RDM-019",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-EOI-02",
+      "front": "Use only what the notes say",
+      "back": "The right answer is supported by the notes. Do not add facts of your own.",
+      "example": "If the notes do not give a date, an answer that includes one is a trap."
+    },
+    {
+      "id": "SAT-RDM-020",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-EOI-02",
+      "front": "Compare and contrast goals",
+      "back": "Choose the answer that includes both items and the difference the goal names.",
+      "example": "Goal: contrast two bridges. The right answer mentions both and states how they differ."
+    },
+    {
+      "id": "SAT-RDM-021",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-EOI-02",
+      "front": "Emphasize a specific feature",
+      "back": "If the goal names a feature (cost, speed, history), the right answer must contain it.",
+      "example": "Goal: emphasize the speed. An answer about the color of the train misses the goal."
+    },
+    {
+      "id": "SAT-RDM-022",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-EOI-02",
+      "front": "Do not use every note",
+      "back": "The best answer uses the one or two notes the goal needs. Choices that cram in extra notes often miss the goal.",
+      "example": "A long answer packed with five facts can be worse than a short one that does the job."
+    },
+    {
+      "id": "SAT-RDM-023",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-EOI-02",
+      "front": "Check the details",
+      "back": "A near-correct choice may misstate a number, a name or a relation from the notes.",
+      "example": "The notes say 12 miles; the choice says 21 miles. Reject it."
+    },
+    {
+      "id": "SAT-RDM-024",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-EOI-02",
+      "front": "Ways wrong choices fail",
+      "back": "Common failures: not what the goal asked, misstates a note, or does only half the job.",
+      "example": "An answer that describes the rule but not its effect does half the job."
+    },
+    {
+      "id": "SAT-RDM-025",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-IAI-02",
+      "front": "Restate the claim first",
+      "back": "Put the claim in your own words before you look at the choices. Then look for the choice that proves that exact claim.",
+      "example": "Claim: the fish population recovered after the dam was removed. Look for counts before and after."
+    },
+    {
+      "id": "SAT-RDM-026",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-IAI-02",
+      "front": "Match the specific detail",
+      "back": "The best evidence contains the specific fact or detail that the claim needs, not just the same topic.",
+      "example": "A claim about falling prices needs a price drop, not a mention of the store."
+    },
+    {
+      "id": "SAT-RDM-027",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-IAI-02",
+      "front": "Supports versus only relates",
+      "back": "A choice can be on topic without proving the claim. Ask: does this show it, or merely mention it?",
+      "example": "A choice saying the author visited the lake mentions the lake but does not show it was cleaner."
+    },
+    {
+      "id": "SAT-RDM-028",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-IAI-02",
+      "front": "Strengthen and weaken",
+      "back": "To strengthen, pick the choice that makes the claim more likely. To weaken, pick the one that makes it less likely.",
+      "example": "If the claim is that a fertilizer boosts growth, a result with no growth weakens it."
+    },
+    {
+      "id": "SAT-RDM-029",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-IAI-02",
+      "front": "Quotation questions",
+      "back": "The quote must directly show the quality or idea in the claim, not just mention a related thing.",
+      "example": "To show a character is generous, pick the quote where she gives something away."
+    },
+    {
+      "id": "SAT-RDM-030",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-IAI-02",
+      "front": "Extreme claims need broad evidence",
+      "back": "Words like always, all or never need evidence that covers every case, not one example.",
+      "example": "One experiment cannot show that a method works for all students."
+    },
+    {
+      "id": "SAT-RDM-031",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-IAI-02",
+      "front": "Hypothesis and findings",
+      "back": "Choose the finding that matches what the hypothesis predicts. A finding that predicts the opposite weakens it.",
+      "example": "Hypothesis: practice helps. Finding: practiced group improved, unpracticed did not."
+    },
+    {
+      "id": "SAT-RDM-032",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-IAI-02",
+      "front": "Check the whole choice",
+      "back": "Read to the end of each choice. A long choice may start well and then add something that does not fit.",
+      "example": "A quotation that begins with strong evidence but ends by contradicting the claim is wrong."
+    },
+    {
+      "id": "SAT-RDM-033",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-IAI-04",
+      "front": "An inference stays one step from the text",
+      "back": "A valid inference follows from the stated details with one small logical step. It is not a new idea.",
+      "example": "Text: the ground was wet and the sky was dark. A fair inference: it had probably rained."
+    },
+    {
+      "id": "SAT-RDM-034",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-IAI-04",
+      "front": "Logic of a fill-in sentence",
+      "back": "Read the whole sentence and ask whether it continues or contrasts. Clues such as although, because and yet show the direction.",
+      "example": "\"Although the plan seemed risky, it was ____.\" The blank continues against risky: successful."
+    },
+    {
+      "id": "SAT-RDM-035",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-IAI-04",
+      "front": "Stay inside the text",
+      "back": "Do not use outside knowledge to decide. The answer must be supported by what is written.",
+      "example": "If the passage never says who won, an answer naming the winner is unsupported."
+    },
+    {
+      "id": "SAT-RDM-036",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-IAI-04",
+      "front": "Trap: too strong",
+      "back": "An absolute answer (always, never, all) is often too strong. Prefer the modest answer that the text supports.",
+      "example": "\"Most trials showed gains\" supports \"likely helps\", not \"always helps\"."
+    },
+    {
+      "id": "SAT-RDM-037",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-IAI-04",
+      "front": "Trap: reversed",
+      "back": "A choice may reverse a cause and effect, or who did what. Check direction.",
+      "example": "Text: stress caused poor sleep. Trap: poor sleep caused stress."
+    },
+    {
+      "id": "SAT-RDM-038",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-IAI-04",
+      "front": "Trap: true but unsupported",
+      "back": "A choice may be true in the real world and still not follow from the passage. Ask which sentence supports it.",
+      "example": "A true fact about the sun does not help if the passage is about the moon."
+    },
+    {
+      "id": "SAT-RDM-039",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-IAI-04",
+      "front": "Use the clue words",
+      "back": "Words like because, but, so and unless show how the ideas connect. Build the inference from them.",
+      "example": "\"Because the bridge was closed, many drivers ____.\" They took a longer route."
+    },
+    {
+      "id": "SAT-RDM-040",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-IAI-04",
+      "front": "The author-must-agree test",
+      "back": "Ask whether the author would have to agree. If the answer is only maybe, it is probably too strong or not supported.",
+      "example": "If the passage says only that some trials worked, \"all trials worked\" fails the test."
+    }
+  ]
+}

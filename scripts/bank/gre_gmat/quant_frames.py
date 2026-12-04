@@ -49,7 +49,8 @@ def discount_tax(rng: R, fr: Frame) -> Q:
     where = fr["where"].format(p=money(p))
     act = fr["act"].format(d=d)
     return Q(4, f"{where} and {act}. A sales tax of {t}% is then added to the reduced price. "
-             f"What does a customer pay in total for the {fr['item']}?",
+             f"What does a customer pay in total for the {fr['item']}?"
+             + ("" if (ans * 100).denominator == 1 else " Round to the nearest cent."),
              f"Reduced price: {money(p)} × {100 - d}/100 = {money(F(p) * (100 - d) / 100)}. "
              f"With tax: × {100 + t}/100 = {money(ans)}.",
              answer=ans, show=money,
@@ -159,7 +160,7 @@ def nested_percent(rng: R, fr: Frame) -> Q:
 REVERSE = [
     dict(lead="After a rise of {p}%, the monthly rent of a flat is {V}.", ask="What was the rent before the rise?", up=True),
     dict(lead="In a sale, a camera costs {V}, which is {p}% less than its usual price.", ask="What is the usual price?", up=False),
-    dict(lead="After a {p}% pay rise, Dev earns {V} a year.", ask="What did Dev earn before the rise?", up=True),
+    dict(lead="After a {p}% pay rise, Dev earns {V} a month.", ask="What did Dev earn a month before the rise?", up=True),
     dict(lead="A club cut its membership fee by {p}% to {V}.", ask="What was the fee before the cut?", up=False),
     dict(lead="A used car sold for {V}, which was {p}% less than its owner paid for it.", ask="What did the owner pay?", up=False),
 ]
@@ -182,7 +183,7 @@ def reverse_percent_story(rng: R, fr: Frame) -> Q:
 
 MARKUP = [
     dict(who="A shop buys a lamp for {C}", how="marks it up by {m}%", then="later sells it at {d}% off the marked price"),
-    dict(who="A baker's cost for a wedding cake is {C}", how="sets the price {m}% above cost", then="gives a {d}% discount to a regular customer"),
+    dict(who="A baker makes a wedding cake that costs {C} to produce", how="sets the price {m}% above cost", then="gives a {d}% discount to a regular customer"),
     dict(who="A dealer pays {C} for a painting", how="lists it at {m}% above that", then="accepts an offer {d}% below the list price"),
     dict(who="A printer spends {C} producing a batch of posters", how="prices the batch {m}% above cost", then="sells it for {d}% less than that price"),
 ]
@@ -235,7 +236,7 @@ WORK = [
     dict(a="One painter", b="a second painter", job="paint a hall", verb="painting"),
     dict(a="An old printer", b="a new printer", job="print a report run", verb="printing"),
     dict(a="Pump A", b="pump B", job="empty a flooded basement", verb="pumping"),
-    dict(a="One harvester", b="a faster harvester", job="harvest a field", verb="working"),
+    dict(a="One harvester", b="a second harvester", job="harvest a field", verb="working"),
     dict(a="One server", b="a second server", job="process a batch of files", verb="running"),
 ]
 
@@ -291,7 +292,7 @@ CATCH = [
     dict(a="A delivery van", b="a courier on a motorbike", place="the depot"),
     dict(a="Maya", b="her brother", place="home on the same road by bicycle"),
     dict(a="A cargo ship", b="a patrol boat", place="the same port on the same course"),
-    dict(a="A runner", b="a second runner", place="the start line of an ultra-marathon"),
+    dict(a="A fishing boat", b="a rescue boat", place="the harbour"),
 ]
 
 
@@ -314,9 +315,9 @@ def catch_up_story(rng: R, fr: Frame) -> Q:
 
 AVG_SPEED = [
     dict(trip="drives to a city", back="drives back along the same road"),
-    dict(trip="cycles up a hill road to a village", back="cycles back down the same road"),
-    dict(trip="rows a boat upstream to a jetty", back="rows back downstream"),
-    dict(trip="walks to a lake", back="jogs back by the same path"),
+    dict(trip="takes a coach to a mountain village", back="takes the coach back along the same road"),
+    dict(trip="pilots a motorboat across a bay to a jetty", back="pilots it back along the same route"),
+    dict(trip="takes a regional train to a coastal town", back="returns by a different service along the same line"),
 ]
 
 
@@ -335,8 +336,8 @@ def avg_speed_story(rng: R, fr: Frame) -> Q:
 
 AGES = [
     dict(a="A mother", a2="the mother", b="her son"),
-    dict(a="A teacher", a2="the teacher", b="one of her pupils", b2="the pupil"),
-    dict(a="A grandfather", a2="the grandfather", b="his granddaughter"),
+    dict(a="A bakery", a2="the bakery", b="the café next door", b2="the café"),
+    dict(a="A vintage clock", a2="the vintage clock", b="a newer clock in the same shop", b2="the newer clock"),
     dict(a="Leo", a2="Leo", b="his younger cousin Kim", b2="Kim"),
     dict(a="An oak tree in a park", a2="the older oak", b="a younger oak beside it", b2="the younger oak"),
 ]
@@ -382,7 +383,7 @@ def two_kinds_story(rng: R, fr: Frame) -> Q:
 
 INTEREST = [
     dict(lead="Sara deposits {P} in a savings account"),
-    dict(lead="A small business borrows {P}"),
+    dict(lead="A small business puts {P} into a savings account"),
     dict(lead="A family invests {P} in a bond fund"),
     dict(lead="A student places {P} in a fixed deposit"),
 ]
@@ -638,8 +639,8 @@ def break_even_story(rng: R, fr: Frame) -> Q:
 
 
 AREA_Q = [
-    dict(thing="garden", unit="m"), dict(thing="rug", unit="ft"), dict(thing="poster", unit="cm"),
-    dict(thing="car park", unit="m"), dict(thing="window", unit="in"),
+    dict(thing="garden", unit="m"), dict(thing="rug", unit="feet"), dict(thing="poster", unit="cm"),
+    dict(thing="car park", unit="m"), dict(thing="window", unit="inches"),
 ]
 
 
@@ -672,7 +673,7 @@ def tolerance_story(rng: R, fr: Frame) -> Q:
         lead = lead.replace("at most", "less than").replace("within", "less than").replace("allowed error of", "error of less than")
     cnt = sum(1 for x in range(T - 50, T + 50) if (abs(x - T) < e if strict else abs(x - T) <= e))
     assert cnt == ans
-    return Q(4, lead + " How many whole-number values pass?",
+    return Q(4, lead + " How many whole-number values meet the requirement?",
              f"The condition is |x - {T}| {'<' if strict else '≤'} {e}, so x runs from {T - e + strict} to {T + e - strict}: {ans} whole numbers.",
              answer=ans, wrong=[2 * e, e, ans + 2, ans - 2 if ans > 2 else ans + 4],
              steps=[f"|x - {T}| {'<' if strict else '≤'} {e}.", f"{T - e + strict} to {T + e - strict}.", f"{ans} values."])
@@ -703,7 +704,7 @@ OUTFITS = [
          ban="The {x} patterned shirts are never worn with the {y} patterned ties."),
     dict(lead="A menu offers {a} starters, {b} main courses and {c} desserts.", one="a meal of one starter, one main and one dessert",
          ban="The {x} spicy starters are not served with the {y} rich desserts."),
-    dict(lead="A laptop comes in {a} colours, with {b} screen sizes and {c} keyboard layouts.", one="a laptop choice of colour, size and layout",
+    dict(lead="A laptop comes in {a} colours, with {b} screen sizes and {c} keyboard layouts.", one="a laptop configuration of one colour, one screen size and one layout",
          ban="The {x} metallic colours are not available with the {y} special layouts."),
     dict(lead="A travel package has {a} hotels, {b} flights and {c} car options.", one="a package of one hotel, one flight and one car",
          ban="The {x} budget hotels cannot be combined with the {y} luxury cars."),
@@ -724,7 +725,7 @@ def outfits_story(rng: R, fr: Frame) -> Q:
 
 COMMITTEE = [
     dict(lead="A committee of {k} is chosen from {n} club members.", pair="Two of the members, Ruth and Sam, refuse to serve together."),
-    dict(lead="A coach picks {k} players for a relay squad from {n} runners.", pair="Two runners, Ali and Bea, cannot both be picked because they are injured on alternate days."),
+    dict(lead="A coach picks {k} players for a relay squad from {n} runners.", pair="Two runners, Ali and Bea, cannot both be picked because they run the same leg."),
     dict(lead="An editor picks {k} essays to publish from {n} entries.", pair="Two of the entries are by the same author, and only one of them may be picked."),
     dict(lead="A panel of {k} judges is drawn from {n} volunteers.", pair="Two volunteers are related and may not sit on the panel together."),
 ]
@@ -813,9 +814,9 @@ def freq_median_story(rng: R, fr: Frame) -> Q:
 
 GROUPS = [
     dict(a="morning class", b="evening class", what="exam score"),
-    dict(a="city branch", b="suburban branch", what="monthly salary in hundreds of dollars"),
-    dict(a="junior squad", b="senior squad", what="number of training hours a week"),
-    dict(a="first batch of bulbs", b="second batch", what="lifetime in hundreds of hours"),
+    dict(a="city branch", b="suburban branch", what="monthly salary (in hundreds of dollars)"),
+    dict(a="junior squad", b="senior squad", what="fitness test score"),
+    dict(a="first batch of bulbs", b="second batch", what="lifetime (in hundreds of hours)", n="bulbs"),
 ]
 
 
@@ -826,8 +827,8 @@ def weighted_mean_story(rng: R, fr: Frame) -> Q:
         w = F(n1 * m1 + n2 * m2, n1 + n2)
         if terminates(w, 1) and m1 != m2:
             break
-    return Q(4, f"The {fr['a']} has {n1} people with a mean {fr['what']} of {m1}. The {fr['b']} has {n2} people with a mean of {m2}. "
-             f"What is the mean {fr['what']} of all {n1 + n2} people?",
+    return Q(4, f"The {fr['a']} has {n1} {fr.get('n', 'people')} with a mean {fr['what']} of {m1}. The {fr['b']} has {n2} {fr.get('n', 'people')} with a mean of {m2}. "
+             f"What is the mean {fr['what']} of all {n1 + n2} {fr.get('n', 'people')}?",
              f"Total: {n1} × {m1} + {n2} × {m2} = {n1 * m1 + n2 * m2}. Divide by {n1 + n2}: {dec(w, 1)}.",
              answer=w, show=lambda v: dec(v, 1) if terminates(v, 1) else num(v), wrong=[F(m1 + m2, 2), w + 1, w - 1, F(m1 * n2 + m2 * n1, n1 + n2)],
              steps=[f"Sum {n1 * m1 + n2 * m2}.", f"÷ {n1 + n2} = {dec(w, 1)}."])
@@ -975,7 +976,7 @@ def fence_story(rng: R, fr: Frame) -> Q:
 
 
 SHADOW = [
-    dict(a="A 2-metre pole", b="a tree"), dict(a="A person {h} m tall", b="a building"),
+    dict(a="A 2-metre pole", b="a tree"), dict(a="A garden gate {h} m high", b="a building"),
     dict(a="A road sign {h} m high", b="a radio tower"), dict(a="A fence post {h} m high", b="a flagpole"),
 ]
 
@@ -995,7 +996,7 @@ def shadow_story(rng: R, fr: Frame) -> Q:
 TANK = [
     dict(thing="A cylindrical water tank", fill="A hose fills it at {q}π cubic metres per hour."),
     dict(thing="A cylindrical grain silo", fill="Grain is loaded at {q}π cubic metres per hour."),
-    dict(thing="A round paddling pool with vertical sides", fill="It is filled at {q}π cubic metres per hour."),
+    dict(thing="A circular storage reservoir with vertical sides", fill="It is filled at {q}π cubic metres per hour."),
 ]
 
 
@@ -1006,10 +1007,10 @@ def tank_story(rng: R, fr: Frame) -> Q:
         t = F(r * r * h, q)
         if t.denominator in (1, 2, 4):
             break
-    return Q(5, f"{fr['thing']} has radius {r} m and height {h} m. {fr['fill'].format(q=q)} How many hours does it take to fill it from empty?",
-             f"Volume = π × {r}^2 × {h} = {r * r * h}π. Time = {r * r * h}π ÷ {q}π = {hours(t)} hours.",
+    return Q(5, f"{fr['thing']} has radius {r} m and height {h} m. {fr['fill'].format(q='' if q == 1 else q)} How many hours does it take to fill it from empty?",
+             f"Volume = π × {r}^2 × {h} = {r * r * h}π. Time = {r * r * h}π ÷ {'' if q == 1 else q}π = {hours(t)} hours.",
              answer=t, show=hours, wrong=[F(2 * r * h, q), F(r * h, q), F(4 * r * r * h, q), t * 2],
-             steps=[f"V = {r * r * h}π.", f"÷ {q}π = {hours(t)}."])
+             steps=[f"V = {r * r * h}π.", f"÷ {'' if q == 1 else q}π = {hours(t)}."])
 
 
 TRENDS = [
@@ -1044,7 +1045,7 @@ def trend_table(rng: R, fr: Frame) -> Q:
 
 
 LINE_STORY = [
-    dict(lead="A candle's height falls at a steady rate. It is {y1} cm tall after {x1} hours and {y2} cm tall after {x2} hours.", ask="How tall was it when lit, in cm?"),
+    dict(lead="The water level in a draining tank falls at a steady rate. It stands {y1} cm high after {x1} hours and {y2} cm high after {x2} hours.", ask="How high was the level at the start, in cm?"),
     dict(lead="A water tank drains at a steady rate. It holds {y1} litres after {x1} minutes and {y2} litres after {x2} minutes.", ask="How many litres did it hold at the start?"),
     dict(lead="A phone's battery drains steadily. It shows {y1}% after {x1} hours of use and {y2}% after {x2} hours.", ask="What did it show at the start of use, in percent?"),
 ]

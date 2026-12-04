@@ -497,8 +497,8 @@
   },
   {
    "question_id": "GM-DI-01-D013",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -506,22 +506,21 @@
    "answer_type": "data_sufficiency",
    "stem": "By what percent did a company's revenue change from Year 1 to Year 2?\n\n(1) In Year 1, a company's revenue was 340 thousand dollars.\n(2) In Year 2, a company's revenue was 250 thousand dollars.",
    "correct_answer": "C",
-   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here -26.4706%); a difference alone does not fix it, but a difference with either year does. Neither statement alone settles the question, but together they do.",
+   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here about -26.5%); a difference alone does not fix it, but a difference with either year does. Neither statement alone settles the question, but together they do.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "wording only; key unchanged and re-checked by enumeration in revise_di",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_change:0 (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation no longer quotes a raw ground-truth decimal"
     }
    },
    "clone_group": "GM-DI-01:ds_change:0",
@@ -533,13 +532,12 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D014",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -547,22 +545,21 @@
    "answer_type": "data_sufficiency",
    "stem": "By what percent did a company's revenue change from Year 1 to Year 2?\n\n(1) In Year 1 a rival had 300 thousand dollars, which was more than this one.\n(2) In Year 2, a company's revenue was 210 thousand dollars.",
    "correct_answer": "E",
-   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here -4.54545%); a difference alone does not fix it, but a difference with either year does. Even together the statements leave more than one possible answer.",
+   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here about -4.5%); a difference alone does not fix it, but a difference with either year does. Even together the statements leave more than one possible answer.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "wording only; key unchanged and re-checked by enumeration in revise_di",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_change:0 (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation no longer quotes a raw ground-truth decimal"
     }
    },
    "clone_group": "GM-DI-01:ds_change:0",
@@ -574,13 +571,12 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D015",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -594,16 +590,15 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "wording only; key unchanged and re-checked by enumeration in revise_di",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_change:0 (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation no longer quotes a raw ground-truth decimal"
     }
    },
    "clone_group": "GM-DI-01:ds_change:0",
@@ -615,13 +610,12 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D016",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -629,22 +623,21 @@
    "answer_type": "data_sufficiency",
    "stem": "By what percent did the population of a village change from Year 1 to Year 2?\n\n(1) From Year 1 to Year 2, the population of a village fell by 20 people.\n(2) The ratio of the Year 2 figure to the Year 1 figure was 19:21.",
    "correct_answer": "B",
-   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here -9.52381%); a difference alone does not fix it, but a difference with either year does. Statement (2) alone settles the question; statement (1) alone does not.",
+   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here about -9.5%); a difference alone does not fix it, but a difference with either year does. Statement (2) alone settles the question; statement (1) alone does not.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "wording only; key unchanged and re-checked by enumeration in revise_di",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_change:1 (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation no longer quotes a raw ground-truth decimal"
     }
    },
    "clone_group": "GM-DI-01:ds_change:1",
@@ -656,13 +649,12 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D017",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -670,22 +662,21 @@
    "answer_type": "data_sufficiency",
    "stem": "By what percent did the population of a village change from Year 1 to Year 2?\n\n(1) Year 1 and Year 2 together came to 510 people.\n(2) In Year 2, the population of a village was 250 people.",
    "correct_answer": "C",
-   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here -3.84615%); a difference alone does not fix it, but a difference with either year does. Neither statement alone settles the question, but together they do.",
+   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here about -3.8%); a difference alone does not fix it, but a difference with either year does. Neither statement alone settles the question, but together they do.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "wording only; key unchanged and re-checked by enumeration in revise_di",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_change:1 (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation no longer quotes a raw ground-truth decimal"
     }
    },
    "clone_group": "GM-DI-01:ds_change:1",
@@ -697,13 +688,12 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D018",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -717,16 +707,15 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "wording only; key unchanged and re-checked by enumeration in revise_di",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_change:1 (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation no longer quotes a raw ground-truth decimal"
     }
    },
    "clone_group": "GM-DI-01:ds_change:1",
@@ -738,13 +727,12 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D019",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -752,22 +740,21 @@
    "answer_type": "data_sufficiency",
    "stem": "By what percent did the membership of a sports club change from Year 1 to Year 2?\n\n(1) The ratio of the Year 2 figure to the Year 1 figure was 23:32.\n(2) From Year 1 to Year 2, the membership of a sports club fell by 90 members.",
    "correct_answer": "A",
-   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here -28.125%); a difference alone does not fix it, but a difference with either year does. Statement (1) alone settles the question; statement (2) alone does not.",
+   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here about -28.1%); a difference alone does not fix it, but a difference with either year does. Statement (1) alone settles the question; statement (2) alone does not.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "wording only; key unchanged and re-checked by enumeration in revise_di",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_change:2 (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation no longer quotes a raw ground-truth decimal"
     }
    },
    "clone_group": "GM-DI-01:ds_change:2",
@@ -779,13 +766,12 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D020",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -793,22 +779,21 @@
    "answer_type": "data_sufficiency",
    "stem": "By what percent did the membership of a sports club change from Year 1 to Year 2?\n\n(1) In Year 1 a rival had 280 members, which was more than this one.\n(2) From Year 1 to Year 2, the membership of a sports club rose by 30 members.",
    "correct_answer": "E",
-   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here 16.6667%); a difference alone does not fix it, but a difference with either year does. Even together the statements leave more than one possible answer.",
+   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here about 16.7%); a difference alone does not fix it, but a difference with either year does. Even together the statements leave more than one possible answer.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "wording only; key unchanged and re-checked by enumeration in revise_di",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_change:2 (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation no longer quotes a raw ground-truth decimal"
     }
    },
    "clone_group": "GM-DI-01:ds_change:2",
@@ -820,13 +805,12 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D021",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -834,22 +818,21 @@
    "answer_type": "data_sufficiency",
    "stem": "By what percent did the membership of a sports club change from Year 1 to Year 2?\n\n(1) In Year 1 a rival had 120 members, which was less than this one.\n(2) In Year 2, the membership of a sports club was 150 members.",
    "correct_answer": "E",
-   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here 15.3846%); a difference alone does not fix it, but a difference with either year does. Even together the statements leave more than one possible answer.",
+   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here about 15.4%); a difference alone does not fix it, but a difference with either year does. Even together the statements leave more than one possible answer.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "wording only; key unchanged and re-checked by enumeration in revise_di",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_change:2 (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation no longer quotes a raw ground-truth decimal"
     }
    },
    "clone_group": "GM-DI-01:ds_change:2",
@@ -861,13 +844,12 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D022",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -875,22 +857,21 @@
    "answer_type": "data_sufficiency",
    "stem": "By what percent did monthly visits to a website change from Year 1 to Year 2?\n\n(1) From Year 1 to Year 2, monthly visits to a website rose by 30 thousand visits.\n(2) The ratio of the Year 2 figure to the Year 1 figure was 43:40.",
    "correct_answer": "B",
-   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here 7.5%); a difference alone does not fix it, but a difference with either year does. Statement (2) alone settles the question; statement (1) alone does not.",
+   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here about 7.5%); a difference alone does not fix it, but a difference with either year does. Statement (2) alone settles the question; statement (1) alone does not.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "wording only; key unchanged and re-checked by enumeration in revise_di",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_change:3 (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation no longer quotes a raw ground-truth decimal"
     }
    },
    "clone_group": "GM-DI-01:ds_change:3",
@@ -902,13 +883,12 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D023",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -922,16 +902,15 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "wording only; key unchanged and re-checked by enumeration in revise_di",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_change:3 (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation no longer quotes a raw ground-truth decimal"
     }
    },
    "clone_group": "GM-DI-01:ds_change:3",
@@ -943,13 +922,12 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D024",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -957,22 +935,21 @@
    "answer_type": "data_sufficiency",
    "stem": "By what percent did monthly visits to a website change from Year 1 to Year 2?\n\n(1) In Year 1 a rival had 220 thousand visits, which was less than this one.\n(2) From Year 1 to Year 2, monthly visits to a website fell by 100 thousand visits.",
    "correct_answer": "E",
-   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here -37.037%); a difference alone does not fix it, but a difference with either year does. Even together the statements leave more than one possible answer.",
+   "explanation": "Percent change needs the ratio of Year 2 to Year 1 (here about -37.0%); a difference alone does not fix it, but a difference with either year does. Even together the statements leave more than one possible answer.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "wording only; key unchanged and re-checked by enumeration in revise_di",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_change:3 (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation no longer quotes a raw ground-truth decimal"
     }
    },
    "clone_group": "GM-DI-01:ds_change:3",
@@ -984,8 +961,7 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D025",
@@ -1505,14 +1481,14 @@
   },
   {
    "question_id": "GM-DI-01-D037",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 6,
    "answer_type": "data_sufficiency",
-   "stem": "A train travelled at a constant speed. How many hours did the journey take?\n\n(1) The journey took less than 4 hours.\n(2) At 10 km/h faster, the same distance would have taken 2 hours.",
+   "stem": "A train travelled at a constant speed. How many hours did the journey take?\n\n(1) The journey took more than 6 hours.\n(2) The journey took less than 8 hours.",
    "correct_answer": "E",
    "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Even together the statements leave more than one possible answer.",
    "provenance": "original_ai_assisted",
@@ -1520,18 +1496,17 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_trip:0",
@@ -1543,38 +1518,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D038",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "A train travelled at a constant speed. How many hours did the journey take?\n\n(1) The journey took less than 4 hours.\n(2) The journey covered 90 km.",
-   "correct_answer": "E",
-   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Even together the statements leave more than one possible answer.",
+   "stem": "A train travelled at a constant speed. How many hours did the journey take?\n\n(1) The journey took 180 minutes.\n(2) Twice the time taken, plus 1 hour, is 7 hours.",
+   "correct_answer": "D",
+   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Each statement alone settles the question.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_trip:0",
@@ -1586,38 +1559,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D039",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "A train travelled at a constant speed. How many hours did the journey take?\n\n(1) At 5 km/h faster, the same distance would have taken 7.6 hours.\n(2) The journey took less than 9 hours.",
-   "correct_answer": "E",
-   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Even together the statements leave more than one possible answer.",
+   "stem": "A train travelled at a constant speed. How many hours did the journey take?\n\n(1) Twice the time taken, plus 1 hour, is 13 hours.\n(2) The journey covered 690 km.",
+   "correct_answer": "A",
+   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Statement (1) alone settles the question; statement (2) alone does not.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_trip:0",
@@ -1629,38 +1600,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D040",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "A cyclist travelled at a constant speed. How many hours did the ride take?\n\n(1) The ride took less than 2 hours.\n(2) The average speed was 20 km/h.",
-   "correct_answer": "E",
-   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Even together the statements leave more than one possible answer.",
+   "stem": "A cyclist travelled at a constant speed. How many hours did the ride take?\n\n(1) The average speed was 20 km/h.\n(2) Twice the time taken, plus 1 hour, is 5 hours.",
+   "correct_answer": "B",
+   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Statement (2) alone settles the question; statement (1) alone does not.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_trip:1",
@@ -1672,38 +1641,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D041",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "A cyclist travelled at a constant speed. How many hours did the ride take?\n\n(1) The ride took less than 4 hours.\n(2) The average speed was 65 km/h.",
-   "correct_answer": "E",
-   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Even together the statements leave more than one possible answer.",
+   "stem": "A cyclist travelled at a constant speed. How many hours did the ride take?\n\n(1) Twice the time taken, plus 1 hour, is 17 hours.\n(2) The ride took 480 minutes.",
+   "correct_answer": "D",
+   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Each statement alone settles the question.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_trip:1",
@@ -1715,234 +1682,18 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D042",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 6,
    "answer_type": "data_sufficiency",
-   "stem": "A cyclist travelled at a constant speed. How many hours did the ride take?\n\n(1) The ride took less than 4 hours.\n(2) The average speed was 50 km/h.",
-   "correct_answer": "E",
-   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_trip:1 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_trip:1",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D043",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "A delivery drone travelled at a constant speed. How many hours did the flight take?\n\n(1) The flight covered 120 km.\n(2) The flight took less than 4 hours.",
-   "correct_answer": "E",
-   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_trip:2 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_trip:2",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D044",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "A delivery drone travelled at a constant speed. How many hours did the flight take?\n\n(1) At 10 km/h faster, the same distance would have taken 7.5 hours.\n(2) The flight took less than 9 hours.",
-   "correct_answer": "E",
-   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_trip:2 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_trip:2",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D045",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "A delivery drone travelled at a constant speed. How many hours did the flight take?\n\n(1) The flight took less than 5 hours.\n(2) The average speed was 70 km/h.",
-   "correct_answer": "E",
-   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_trip:2 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_trip:2",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D046",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "A ferry travelled at a constant speed. How many hours did the crossing take?\n\n(1) The crossing covered 150 km.\n(2) The crossing took less than 6 hours.",
-   "correct_answer": "E",
-   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_trip:3 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_trip:3",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D047",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "A ferry travelled at a constant speed. How many hours did the crossing take?\n\n(1) At 10 km/h faster, the same distance would have taken 1.6 hours.\n(2) The average speed was 40 km/h.",
+   "stem": "A cyclist travelled at a constant speed. How many hours did the ride take?\n\n(1) The distance covered was 840000 meters.\n(2) At 20 km/h faster, the same distance would have taken 6 hours.",
    "correct_answer": "C",
    "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Neither statement alone settles the question, but together they do.",
    "provenance": "original_ai_assisted",
@@ -1950,21 +1701,20 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_trip:3 (enumerated every case the statements allow)",
+    "check": "GM-DI-01:ds_trip:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
-   "clone_group": "GM-DI-01:ds_trip:3",
+   "clone_group": "GM-DI-01:ds_trip:1",
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
     "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
@@ -1973,19 +1723,59 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
-   "question_id": "GM-DI-01-D048",
-   "version": 1,
-   "status": "approved",
+   "question_id": "GM-DI-01-D043",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "A ferry travelled at a constant speed. How many hours did the crossing take?\n\n(1) The crossing took less than 8 hours.\n(2) At 10 km/h faster, the same distance would have taken 6.5 hours.",
+   "stem": "A delivery drone travelled at a constant speed. How many hours did the flight take?\n\n(1) The flight took 360 minutes.\n(2) At 10 km/h faster, the same distance would have taken 4.5 hours.",
+   "correct_answer": "A",
+   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Statement (1) alone settles the question; statement (2) alone does not.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_trip:2 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_trip:2",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D044",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "A delivery drone travelled at a constant speed. How many hours did the flight take?\n\n(1) The flight took more than 7 hours.\n(2) At 20 km/h faster, the same distance would have taken 6.4 hours.",
    "correct_answer": "E",
    "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Even together the statements leave more than one possible answer.",
    "provenance": "original_ai_assisted",
@@ -1993,18 +1783,99 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_trip:2 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_trip:2",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D045",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 5,
+   "answer_type": "data_sufficiency",
+   "stem": "A delivery drone travelled at a constant speed. How many hours did the flight take?\n\n(1) The average speed was 20 km/h.\n(2) Twice the time taken, plus 1 hour, is 11 hours.",
+   "correct_answer": "B",
+   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Statement (2) alone settles the question; statement (1) alone does not.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_trip:2 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_trip:2",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D046",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 5,
+   "answer_type": "data_sufficiency",
+   "stem": "A ferry travelled at a constant speed. How many hours did the crossing take?\n\n(1) The crossing took 180 minutes.\n(2) Twice the time taken, plus 1 hour, is 7 hours.",
+   "correct_answer": "D",
+   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Each statement alone settles the question.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_trip:3",
@@ -2016,38 +1887,118 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D047",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "A ferry travelled at a constant speed. How many hours did the crossing take?\n\n(1) At 10 km/h faster, the same distance would have taken 0.8 hours.\n(2) The crossing covered 40 km.",
+   "correct_answer": "C",
+   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Neither statement alone settles the question, but together they do.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_trip:3 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_trip:3",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D048",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "A ferry travelled at a constant speed. How many hours did the crossing take?\n\n(1) The average speed was more than 25 km/h.\n(2) The distance covered was 240000 meters.",
+   "correct_answer": "E",
+   "explanation": "Time = distance ÷ speed. One fact about speed or distance alone is not enough unless it fixes both. Even together the statements leave more than one possible answer.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_trip:3 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_trip:3",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D049",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
-   "stem": "How old is Ravi, in years?\n\n(1) Their ages add up to 110.\n(2) Ravi is 66 years older than his sister Mina.",
-   "correct_answer": "C",
-   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Neither statement alone settles the question, but together they do.",
+   "stem": "How old is Ravi, in years?\n\n(1) The square of Ravi's age is 256.\n(2) Ravi is 4 times as old as his sister Mina, and his sister Mina is 4.",
+   "correct_answer": "D",
+   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Each statement alone settles the question.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_ages:0",
@@ -2059,38 +2010,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D050",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
-   "stem": "How old is Ravi, in years?\n\n(1) In 14 years, Ravi will be 2 times as old as his sister Mina.\n(2) Ravi is 4 times as old as his sister Mina.",
-   "correct_answer": "C",
-   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Neither statement alone settles the question, but together they do.",
+   "stem": "How old is Ravi, in years?\n\n(1) The square of Ravi's age is 5184.\n(2) In 9 years, Ravi will be 3 times as old as his sister Mina.",
+   "correct_answer": "A",
+   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Statement (1) alone settles the question; statement (2) alone does not.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_ages:0",
@@ -2102,38 +2051,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D051",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "How old is Ravi, in years?\n\n(1) Their ages add up to 25.\n(2) Ravi is 4 times as old as his sister Mina.",
-   "correct_answer": "C",
-   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Neither statement alone settles the question, but together they do.",
+   "stem": "How old is Ravi, in years?\n\n(1) Ravi is more than 22 years older than his sister Mina.\n(2) Their ages add up to 110.",
+   "correct_answer": "E",
+   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Even together the statements leave more than one possible answer.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_ages:0",
@@ -2145,38 +2092,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D052",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
-   "stem": "How old is Ms Chen, in years?\n\n(1) Their ages add up to 20.\n(2) Ms Chen is 3 times as old as her daughter.",
-   "correct_answer": "C",
-   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Neither statement alone settles the question, but together they do.",
+   "stem": "How old is Ms Chen, in years?\n\n(1) Their ages add up to 36.\n(2) The square of Ms Chen's age is 729.",
+   "correct_answer": "B",
+   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Statement (2) alone settles the question; statement (1) alone does not.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_ages:1",
@@ -2188,19 +2133,18 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D053",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "How old is Ms Chen, in years?\n\n(1) Ms Chen is 4 times as old as her daughter.\n(2) In 6 years, Ms Chen will be 3 times as old as her daughter.",
+   "stem": "How old is Ms Chen, in years?\n\n(1) Their ages add up to 30.\n(2) Ms Chen is 4 times as old as her daughter.",
    "correct_answer": "C",
    "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Neither statement alone settles the question, but together they do.",
    "provenance": "original_ai_assisted",
@@ -2208,18 +2152,17 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_ages:1",
@@ -2231,38 +2174,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D054",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
-   "stem": "How old is Ms Chen, in years?\n\n(1) Ms Chen is 4 times as old as her daughter.\n(2) Ms Chen is 12 years older than her daughter.",
-   "correct_answer": "C",
-   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Neither statement alone settles the question, but together they do.",
+   "stem": "How old is Ms Chen, in years?\n\n(1) Ms Chen is 4 times as old as her daughter, and her daughter is 4.\n(2) The square of Ms Chen's age is 256.",
+   "correct_answer": "D",
+   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Each statement alone settles the question.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_ages:1",
@@ -2274,38 +2215,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D055",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "How old is the older of two oak trees, in years?\n\n(1) The older of two oak trees is 4 times as old as the younger one.\n(2) Their ages add up to 110.",
-   "correct_answer": "C",
-   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Neither statement alone settles the question, but together they do.",
+   "stem": "How old is the older of two oak trees, in years?\n\n(1) The older of two oak trees is 3 times as old as the younger one.\n(2) The older of two oak trees is more than 6 years older than the younger one.",
+   "correct_answer": "E",
+   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Even together the statements leave more than one possible answer.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_ages:2",
@@ -2317,38 +2256,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D056",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
-   "stem": "How old is the older of two oak trees, in years?\n\n(1) In 8 years, the older of two oak trees will be 2 times as old as the younger one.\n(2) Their ages add up to 32.",
-   "correct_answer": "C",
-   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Neither statement alone settles the question, but together they do.",
+   "stem": "How old is the older of two oak trees, in years?\n\n(1) The square of the older of two oak trees's age is 6400.\n(2) Their ages add up to 100.",
+   "correct_answer": "A",
+   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Statement (1) alone settles the question; statement (2) alone does not.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_ages:2",
@@ -2360,38 +2297,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D057",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
-   "stem": "How old is the older of two oak trees, in years?\n\n(1) The older of two oak trees is 21 years older than the younger one.\n(2) The older of two oak trees is 4 times as old as the younger one.",
-   "correct_answer": "C",
-   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Neither statement alone settles the question, but together they do.",
+   "stem": "How old is the older of two oak trees, in years?\n\n(1) In 14 years, the older of two oak trees will be 2 times as old as the younger one.\n(2) The older of two oak trees is 3 times as old as the younger one, and the younger one is 14.",
+   "correct_answer": "B",
+   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Statement (2) alone settles the question; statement (1) alone does not.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_ages:2",
@@ -2403,38 +2338,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D058",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
-   "stem": "How old is Carlos, in years?\n\n(1) Carlos is 4 times as old as his nephew.\n(2) Their ages add up to 30.",
-   "correct_answer": "C",
-   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Neither statement alone settles the question, but together they do.",
+   "stem": "How old is Carlos, in years?\n\n(1) The square of Carlos's age is 900.\n(2) Carlos is 3 times as old as his nephew, and his nephew is 10.",
+   "correct_answer": "D",
+   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Each statement alone settles the question.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_ages:3",
@@ -2446,19 +2379,18 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D059",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "How old is Carlos, in years?\n\n(1) In 4 years, Carlos will be 2 times as old as his nephew.\n(2) Carlos is 4 times as old as his nephew.",
+   "stem": "How old is Carlos, in years?\n\n(1) Carlos is 24 years older than his nephew.\n(2) Carlos is 3 times as old as his nephew.",
    "correct_answer": "C",
    "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Neither statement alone settles the question, but together they do.",
    "provenance": "original_ai_assisted",
@@ -2466,18 +2398,17 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_ages:3",
@@ -2489,38 +2420,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D060",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "How old is Carlos, in years?\n\n(1) Their ages add up to 16.\n(2) Carlos is 3 times as old as his nephew.",
-   "correct_answer": "C",
-   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Neither statement alone settles the question, but together they do.",
+   "stem": "How old is Carlos, in years?\n\n(1) His nephew is younger than 13.\n(2) Carlos is more than 8 years older than his nephew.",
+   "correct_answer": "E",
+   "explanation": "Each relation is one equation in two ages; two different relations fix both, one does not. Even together the statements leave more than one possible answer.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_ages:3",
@@ -2532,8 +2461,7 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D061",
@@ -3521,33 +3449,32 @@
   },
   {
    "question_id": "GM-DI-01-D085",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "Of the 40 members of a club, how many both play tennis and play golf?\n\n(1) 9 of them play tennis.\n(2) 29 is the sum of the number who play tennis and the number who play golf.",
-   "correct_answer": "E",
-   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 40. Even together the statements leave more than one possible answer.",
+   "stem": "Of the 40 members of a club, how many both play tennis and play golf?\n\n(1) The number who do both, increased by 4, is 15.\n(2) 10 of them do neither.",
+   "correct_answer": "A",
+   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 40. Statement (1) alone settles the question; statement (2) alone does not.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_overlap:0",
@@ -3559,19 +3486,387 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D086",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "Of the 80 members of a club, how many both play tennis and play golf?\n\n(1) 15 of them play tennis but do not play golf.\n(2) 30 of them play golf.",
+   "stem": "Of the 40 members of a club, how many both play tennis and play golf?\n\n(1) The number who do both, increased by 3, is 4.\n(2) Twice the number who do both is 2.",
+   "correct_answer": "D",
+   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 40. Each statement alone settles the question.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_overlap:0 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_overlap:0",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D087",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 5,
+   "answer_type": "data_sufficiency",
+   "stem": "Of the 50 members of a club, how many both play tennis and play golf?\n\n(1) 6 of them do neither.\n(2) The number who do both, increased by 2, is 4.",
+   "correct_answer": "B",
+   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 50. Statement (2) alone settles the question; statement (1) alone does not.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_overlap:0 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_overlap:0",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D088",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "Of the 70 students in a class, how many both speak French and speak Spanish?\n\n(1) No more than 11 of them do both.\n(2) At least 8 of them do both.",
+   "correct_answer": "E",
+   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 70. Even together the statements leave more than one possible answer.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_overlap:1 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_overlap:1",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D089",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "Of the 70 students in a class, how many both speak French and speak Spanish?\n\n(1) 35 of them do neither.\n(2) 43 is the sum of the number who speak French and the number who speak Spanish.",
+   "correct_answer": "C",
+   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 70. Neither statement alone settles the question, but together they do.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_overlap:1 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_overlap:1",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D090",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 5,
+   "answer_type": "data_sufficiency",
+   "stem": "Of the 60 students in a class, how many both speak French and speak Spanish?\n\n(1) The number who do both, increased by 4, is 25.\n(2) Twice the number who do both is 42.",
+   "correct_answer": "D",
+   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 60. Each statement alone settles the question.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_overlap:1 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_overlap:1",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D091",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 5,
+   "answer_type": "data_sufficiency",
+   "stem": "Of the 70 households on a street, how many both own a cat and own a dog?\n\n(1) Twice the number who do both is 56.\n(2) No more than 30 of them do both.",
+   "correct_answer": "A",
+   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 70. Statement (1) alone settles the question; statement (2) alone does not.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_overlap:2 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_overlap:2",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D092",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "Of the 30 households on a street, how many both own a cat and own a dog?\n\n(1) At least 8 of them do both.\n(2) No more than 11 of them do both.",
+   "correct_answer": "E",
+   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 30. Even together the statements leave more than one possible answer.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_overlap:2 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_overlap:2",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D093",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 5,
+   "answer_type": "data_sufficiency",
+   "stem": "Of the 40 households on a street, how many both own a cat and own a dog?\n\n(1) 18 of them own a cat but do not own a dog.\n(2) Twice the number who do both is 8.",
+   "correct_answer": "B",
+   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 40. Statement (2) alone settles the question; statement (1) alone does not.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_overlap:2 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_overlap:2",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D094",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 5,
+   "answer_type": "data_sufficiency",
+   "stem": "Of the 70 employees at a firm, how many both cycle to work and take the train some days?\n\n(1) The number who do both, increased by 6, is 54.\n(2) Twice the number who do both is 96.",
+   "correct_answer": "D",
+   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 70. Each statement alone settles the question.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-01:ds_overlap:3 (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
+    }
+   },
+   "clone_group": "GM-DI-01:ds_overlap:3",
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-01-D095",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "Of the 80 employees at a firm, how many both cycle to work and take the train some days?\n\n(1) No more than 22 of them do both.\n(2) 28 of them take the train some days.",
    "correct_answer": "E",
    "explanation": "Use total = (first) + (second) - (both) + (neither), with total 80. Even together the statements leave more than one possible answer.",
    "provenance": "original_ai_assisted",
@@ -3579,362 +3874,17 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_overlap:0 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_overlap:0",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D087",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "Of the 60 members of a club, how many both play tennis and play golf?\n\n(1) 39 of them play golf.\n(2) 17 of them play tennis but do not play golf.",
-   "correct_answer": "E",
-   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 60. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_overlap:0 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_overlap:0",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D088",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "Of the 30 students in a class, how many both speak French and speak Spanish?\n\n(1) 8 of them speak Spanish.\n(2) 9 of them do neither.",
-   "correct_answer": "E",
-   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 30. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_overlap:1 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_overlap:1",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D089",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "Of the 30 students in a class, how many both speak French and speak Spanish?\n\n(1) 39 is the sum of the number who speak French and the number who speak Spanish.\n(2) 0 of them speak French but do not speak Spanish.",
-   "correct_answer": "E",
-   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 30. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_overlap:1 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_overlap:1",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D090",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "Of the 60 students in a class, how many both speak French and speak Spanish?\n\n(1) 55 of them speak French.\n(2) 2 of them do neither.",
-   "correct_answer": "E",
-   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 60. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_overlap:1 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_overlap:1",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D091",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "Of the 70 households on a street, how many both own a cat and own a dog?\n\n(1) 26 of them own a dog.\n(2) 7 of them own a cat but do not own a dog.",
-   "correct_answer": "E",
-   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 70. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_overlap:2 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_overlap:2",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D092",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "Of the 50 households on a street, how many both own a cat and own a dog?\n\n(1) 37 of them own a cat.\n(2) 8 of them do neither.",
-   "correct_answer": "E",
-   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 50. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_overlap:2 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_overlap:2",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D093",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "Of the 70 households on a street, how many both own a cat and own a dog?\n\n(1) 25 of them do neither.\n(2) 11 of them own a cat.",
-   "correct_answer": "E",
-   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 70. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_overlap:2 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_overlap:2",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D094",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "Of the 70 employees at a firm, how many both cycle to work and take the train some days?\n\n(1) 110 is the sum of the number who cycle to work and the number who take the train some days.\n(2) 65 of them cycle to work.",
-   "correct_answer": "E",
-   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 70. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_overlap:3",
@@ -3946,81 +3896,36 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-01-D095",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Data Sufficiency",
-   "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
-   "answer_type": "data_sufficiency",
-   "stem": "Of the 70 employees at a firm, how many both cycle to work and take the train some days?\n\n(1) 11 of them take the train some days.\n(2) 13 of them do neither.",
-   "correct_answer": "E",
-   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 70. Even together the statements leave more than one possible answer.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_overlap:3 (enumerated every case the statements allow)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-01:ds_overlap:3",
-   "options": [
-    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
-    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
-    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
-    "D) EACH statement ALONE is sufficient.",
-    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D096",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 6,
    "answer_type": "data_sufficiency",
-   "stem": "Of the 30 employees at a firm, how many both cycle to work and take the train some days?\n\n(1) 5 of them do neither.\n(2) 25 of them take the train some days.",
-   "correct_answer": "E",
-   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 30. Even together the statements leave more than one possible answer.",
+   "stem": "Of the 60 employees at a firm, how many both cycle to work and take the train some days?\n\n(1) 25 of them cycle to work.\n(2) 23 of them cycle to work but do not take the train some days.",
+   "correct_answer": "C",
+   "explanation": "Use total = (first) + (second) - (both) + (neither), with total 60. Neither statement alone settles the question, but together they do.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "statements re-drawn so the answer key is spread over A to E in this family"
     }
    },
    "clone_group": "GM-DI-01:ds_overlap:3",
@@ -4032,8 +3937,7 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D097",
@@ -4160,31 +4064,30 @@
   },
   {
    "question_id": "GM-DI-01-D100",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 3,
    "answer_type": "data_sufficiency",
-   "stem": "Is x > y?\n\n(1) x = 6 + y\n(2) x - y = 6",
-   "correct_answer": "D",
-   "explanation": "Test whether each statement fixes the order of x and y. Each statement alone settles the question.",
+   "stem": "Is x > y?\n\n(1) x - y = 4\n(2) x + y = 10",
+   "correct_answer": "A",
+   "explanation": "Statement (1) fixes x - y, so it fixes the order; statement (2) is a sum, which does not. Statement (1) alone settles the question; statement (2) alone does not.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_compare (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "the two statements said the same thing; replaced with two different statements"
     }
    },
    "clone_group": "GM-DI-01:ds_compare",
@@ -4196,36 +4099,34 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D101",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
-   "stem": "Is x > y?\n\n(1) 2x > 2y + 7\n(2) x = 7 + y",
-   "correct_answer": "D",
-   "explanation": "Test whether each statement fixes the order of x and y. Each statement alone settles the question.",
+   "stem": "Is x > y?\n\n(1) x + y = 10\n(2) x = 3y",
+   "correct_answer": "C",
+   "explanation": "Each statement alone allows both orders. Together they pin x and y down to one side of each other. Neither statement alone settles the question, but together they do.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_compare (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "the two statements said the same thing; replaced with two different statements"
     }
    },
    "clone_group": "GM-DI-01:ds_compare",
@@ -4237,36 +4138,34 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D102",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
-   "stem": "Is x > y?\n\n(1) x = 1 + y\n(2) x - y = 1",
-   "correct_answer": "D",
-   "explanation": "Test whether each statement fixes the order of x and y. Each statement alone settles the question.",
+   "stem": "Is x > y?\n\n(1) x + y > 0\n(2) y > -3",
+   "correct_answer": "E",
+   "explanation": "Both statements allow x = 5, y = 1 (Yes) and x = -1, y = 2 (No), so even together the order is not fixed. Even together the statements leave more than one possible answer.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_compare (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "the two statements said the same thing; replaced with two different statements"
     }
    },
    "clone_group": "GM-DI-01:ds_compare",
@@ -4278,8 +4177,7 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-D103",
@@ -6510,8 +6408,8 @@
   },
   {
    "question_id": "GM-DI-02-D012",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6525,16 +6423,15 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-DI-02:ta_products (statements evaluated in code)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "two products tied on units sold; the grill now sold 79 units (every statement keeps its answer)"
     }
    },
    "clone_group": "GM-DI-02:ta_products",
@@ -6567,7 +6464,7 @@
     [
      "Grill",
      "93",
-     "73"
+     "79"
     ]
    ],
    "statements": [
@@ -6580,8 +6477,7 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-02-D013",
@@ -10522,31 +10418,30 @@
   },
   {
    "question_id": "GM-DI-04-D016",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 6,
    "answer_type": "two_part_analysis",
-   "stem": "Working alone, printer P takes 4 hours less than printer Q to print a report. Working together, they take 15/4 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
-   "correct_answer": "B|D",
-   "explanation": "1/6 + 1/10 = 4/15, and 10 - 6 = 4.",
+   "stem": "Working alone, printer P takes 2 hours less than printer Q to print a report. Working together, they take 4/3 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
+   "correct_answer": "C|D",
+   "explanation": "1/2 + 1/4 = 3/4, and 4 - 2 = 2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
     "difficulty_basis": "author",
     "check": "GM-DI-04:tp_rates (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
     }
    },
    "clone_group": "GM-DI-04:tp_rates",
@@ -10555,44 +10450,42 @@
     "Q alone"
    ],
    "options": [
-    "A) 15/4",
-    "B) 6",
-    "C) 7",
-    "D) 10",
-    "E) 11",
-    "F) 16"
+    "A) 1",
+    "B) 4/3",
+    "C) 2",
+    "D) 4",
+    "E) 5",
+    "F) 8"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-04-D017",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 6,
    "answer_type": "two_part_analysis",
-   "stem": "Working alone, printer P takes 6 hours less than printer Q to print a report. Working together, they take 9/4 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
-   "correct_answer": "B|D",
-   "explanation": "1/3 + 1/9 = 4/9, and 9 - 3 = 6.",
+   "stem": "Working alone, printer P takes 8 hours less than printer Q to print a report. Working together, they take 3 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
+   "correct_answer": "A|E",
+   "explanation": "1/4 + 1/12 = 1/3, and 12 - 4 = 8.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
     "difficulty_basis": "author",
     "check": "GM-DI-04:tp_rates (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
     }
    },
    "clone_group": "GM-DI-04:tp_rates",
@@ -10601,182 +10494,174 @@
     "Q alone"
    ],
    "options": [
-    "A) 9/4",
+    "A) 4",
+    "B) 5",
+    "C) 8",
+    "D) 11",
+    "E) 12",
+    "F) 48"
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-04-D018",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "Working alone, printer P takes 10 hours less than printer Q to print a report. Working together, they take 15/4 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
+   "correct_answer": "B|E",
+   "explanation": "1/5 + 1/15 = 4/15, and 15 - 5 = 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-04:tp_rates (tried every pair of options)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
+    }
+   },
+   "clone_group": "GM-DI-04:tp_rates",
+   "columns": [
+    "P alone",
+    "Q alone"
+   ],
+   "options": [
+    "A) 4",
+    "B) 5",
+    "C) 6",
+    "D) 10",
+    "E) 15",
+    "F) 20"
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-04-D019",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "Working alone, printer P takes 12 hours less than printer Q to print a report. Working together, they take 5/2 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
+   "correct_answer": "B|E",
+   "explanation": "1/3 + 1/15 = 2/5, and 15 - 3 = 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-04:tp_rates (tried every pair of options)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
+    }
+   },
+   "clone_group": "GM-DI-04:tp_rates",
+   "columns": [
+    "P alone",
+    "Q alone"
+   ],
+   "options": [
+    "A) 5/2",
     "B) 3",
-    "C) 4",
+    "C) 6",
     "D) 9",
+    "E) 15",
+    "F) 16"
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-04-D020",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "Working alone, printer P takes 5 hours less than printer Q to print a report. Working together, they take 10/3 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
+   "correct_answer": "A|E",
+   "explanation": "1/5 + 1/10 = 3/10, and 10 - 5 = 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-04:tp_rates (tried every pair of options)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
+    }
+   },
+   "clone_group": "GM-DI-04:tp_rates",
+   "columns": [
+    "P alone",
+    "Q alone"
+   ],
+   "options": [
+    "A) 5",
+    "B) 6",
+    "C) 7",
+    "D) 15/2",
     "E) 10",
     "F) 12"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-04-D018",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Two-Part Analysis",
-   "skill_id": "GM-DI-04",
-   "difficulty_initial": 6,
-   "answer_type": "two_part_analysis",
-   "stem": "Working alone, printer P takes 3 hours less than printer Q to print a report. Working together, they take 20/3 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
-   "correct_answer": "B|D",
-   "explanation": "1/12 + 1/15 = 3/20, and 15 - 12 = 3.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_rates (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-04:tp_rates",
-   "columns": [
-    "P alone",
-    "Q alone"
-   ],
-   "options": [
-    "A) 20/3",
-    "B) 12",
-    "C) 13",
-    "D) 15",
-    "E) 16",
-    "F) 27"
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-04-D019",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Two-Part Analysis",
-   "skill_id": "GM-DI-04",
-   "difficulty_initial": 6,
-   "answer_type": "two_part_analysis",
-   "stem": "Working alone, printer P takes 8 hours less than printer Q to print a report. Working together, they take 5/3 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
-   "correct_answer": "B|D",
-   "explanation": "1/2 + 1/10 = 3/5, and 10 - 2 = 8.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_rates (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-04:tp_rates",
-   "columns": [
-    "P alone",
-    "Q alone"
-   ],
-   "options": [
-    "A) 5/3",
-    "B) 2",
-    "C) 3",
-    "D) 10",
-    "E) 11",
-    "F) 12"
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-04-D020",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Two-Part Analysis",
-   "skill_id": "GM-DI-04",
-   "difficulty_initial": 6,
-   "answer_type": "two_part_analysis",
-   "stem": "Working alone, printer P takes 7 hours less than printer Q to print a report. Working together, they take 14/3 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
-   "correct_answer": "B|D",
-   "explanation": "1/7 + 1/14 = 3/14, and 14 - 7 = 7.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_rates (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-04:tp_rates",
-   "columns": [
-    "P alone",
-    "Q alone"
-   ],
-   "options": [
-    "A) 14/3",
-    "B) 7",
-    "C) 8",
-    "D) 14",
-    "E) 15",
-    "F) 21"
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-04-D021",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 3,
    "answer_type": "two_part_analysis",
-   "stem": "A retailer sells a jacket for 20% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $72.",
+   "stem": "A retailer sells a jacket for 25% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $125.",
    "correct_answer": "D|A",
-   "explanation": "Cost × 1.2 = 72, so the cost is 60 and the profit is 12.",
+   "explanation": "Cost × 1.25 = 125, so the cost is 100 and the profit is 25.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
     "difficulty_basis": "author",
     "check": "GM-DI-04:tp_profit (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
     }
    },
    "clone_group": "GM-DI-04:tp_profit",
@@ -10785,182 +10670,42 @@
     "Profit ($)"
    ],
    "options": [
-    "A) 12",
-    "B) 24",
-    "C) 50",
-    "D) 60",
-    "E) 72",
-    "F) 84"
+    "A) 25",
+    "B) 50",
+    "C) 80",
+    "D) 100",
+    "E) 125",
+    "F) 145"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-04-D022",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 3,
    "answer_type": "two_part_analysis",
-   "stem": "A retailer sells a jacket for 20% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $84.",
+   "stem": "A retailer sells a jacket for 25% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $200.",
    "correct_answer": "D|A",
-   "explanation": "Cost × 1.2 = 84, so the cost is 70 and the profit is 14.",
+   "explanation": "Cost × 1.25 = 200, so the cost is 160 and the profit is 40.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
     "difficulty_basis": "author",
     "check": "GM-DI-04:tp_profit (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-04:tp_profit",
-   "columns": [
-    "Amount paid ($)",
-    "Profit ($)"
-   ],
-   "options": [
-    "A) 14",
-    "B) 28",
-    "C) 60",
-    "D) 70",
-    "E) 84",
-    "F) 98"
-   ],
-   "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-04-D023",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Two-Part Analysis",
-   "skill_id": "GM-DI-04",
-   "difficulty_initial": 3,
-   "answer_type": "two_part_analysis",
-   "stem": "A retailer sells a jacket for 20% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $120.",
-   "correct_answer": "D|A",
-   "explanation": "Cost × 1.2 = 120, so the cost is 100 and the profit is 20.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_profit (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-04:tp_profit",
-   "columns": [
-    "Amount paid ($)",
-    "Profit ($)"
-   ],
-   "options": [
-    "A) 20",
-    "B) 40",
-    "C) 90",
-    "D) 100",
-    "E) 120",
-    "F) 140"
-   ],
-   "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-04-D024",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Two-Part Analysis",
-   "skill_id": "GM-DI-04",
-   "difficulty_initial": 3,
-   "answer_type": "two_part_analysis",
-   "stem": "A retailer sells a jacket for 20% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $192.",
-   "correct_answer": "D|A",
-   "explanation": "Cost × 1.2 = 192, so the cost is 160 and the profit is 32.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_profit (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-04:tp_profit",
-   "columns": [
-    "Amount paid ($)",
-    "Profit ($)"
-   ],
-   "options": [
-    "A) 32",
-    "B) 64",
-    "C) 150",
-    "D) 160",
-    "E) 192",
-    "F) 224"
-   ],
-   "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-04-D025",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Two-Part Analysis",
-   "skill_id": "GM-DI-04",
-   "difficulty_initial": 3,
-   "answer_type": "two_part_analysis",
-   "stem": "A retailer sells a jacket for 40% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $140.",
-   "correct_answer": "D|A",
-   "explanation": "Cost × 1.4 = 140, so the cost is 100 and the profit is 40.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_profit (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
     }
    },
    "clone_group": "GM-DI-04:tp_profit",
@@ -10970,15 +10715,146 @@
    ],
    "options": [
     "A) 40",
-    "B) 80",
-    "C) 90",
-    "D) 100",
-    "E) 140",
-    "F) 180"
+    "B) 50",
+    "C) 140",
+    "D) 160",
+    "E) 170",
+    "F) 200"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-04-D023",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 3,
+   "answer_type": "two_part_analysis",
+   "stem": "A retailer sells a jacket for 50% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $195.",
+   "correct_answer": "C|A",
+   "explanation": "Cost × 1.5 = 195, so the cost is 130 and the profit is 65.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-04:tp_profit (tried every pair of options)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
+    }
+   },
+   "clone_group": "GM-DI-04:tp_profit",
+   "columns": [
+    "Amount paid ($)",
+    "Profit ($)"
+   ],
+   "options": [
+    "A) 65",
+    "B) 70",
+    "C) 130",
+    "D) 185",
+    "E) 215",
+    "F) 260"
+   ],
+   "estimated_time_seconds": 105,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-04-D024",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 3,
+   "answer_type": "two_part_analysis",
+   "stem": "A retailer sells a jacket for 20% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $36.",
+   "correct_answer": "C|A",
+   "explanation": "Cost × 1.2 = 36, so the cost is 30 and the profit is 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-04:tp_profit (tried every pair of options)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
+    }
+   },
+   "clone_group": "GM-DI-04:tp_profit",
+   "columns": [
+    "Amount paid ($)",
+    "Profit ($)"
+   ],
+   "options": [
+    "A) 6",
+    "B) 16",
+    "C) 30",
+    "D) 36",
+    "E) 42",
+    "F) 56"
+   ],
+   "estimated_time_seconds": 105,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-04-D025",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 3,
+   "answer_type": "two_part_analysis",
+   "stem": "A retailer sells a jacket for 25% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $50.",
+   "correct_answer": "E|A",
+   "explanation": "Cost × 1.25 = 50, so the cost is 40 and the profit is 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-04:tp_profit (tried every pair of options)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
+    }
+   },
+   "clone_group": "GM-DI-04:tp_profit",
+   "columns": [
+    "Amount paid ($)",
+    "Profit ($)"
+   ],
+   "options": [
+    "A) 10",
+    "B) 15",
+    "C) 20",
+    "D) 30",
+    "E) 40",
+    "F) 60"
+   ],
+   "estimated_time_seconds": 105,
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-04-D026",

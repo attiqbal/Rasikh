@@ -1,13 +1,13 @@
 {
  "plan_id": "mastery",
  "exam": "gmat",
- "version": 1,
+ "version": 2,
  "template_method": "course-plan-template-v1",
- "status": "approved",
+ "status": "draft",
  "title": "Mastery: 6-month course",
  "days": 182,
  "target_minutes_per_day": 35,
- "summary": "Twenty-six weeks, five days a week, about 35 minutes a day. Every skill over three days (learn, apply, sharpen) with spaced flashcards, a unit check after every unit, then a long second pass on your weakest skills. Seven full mocks.",
+ "summary": "Twenty-six weeks, five days a week, about 35 minutes a day. Every skill over three days (learn, apply, sharpen) with spaced flashcards, a unit check after every unit, then a long second pass on your weakest skills. Seven full mocks. Day 1 is a full 145-minute mock to set your baseline, so keep the first day free; the daily target applies from day 2.",
  "best_for": "Your test is 5 to 7 months away, or you want to build the foundations properly.",
  "mocks": 7,
  "weeks": [
@@ -269,7 +269,7 @@
    "week": 3,
    "skills": [
     "GM-DI-01",
-    "GM-QR-01"
+    "GM-VR-02"
    ],
    "days": [
     {
@@ -321,22 +321,22 @@
      "tasks": [
       {
        "type": "reading",
-       "skill_id": "GM-QR-01",
-       "title": "Lesson: Number properties and counting",
+       "skill_id": "GM-VR-02",
+       "title": "Lesson: Inference and detail",
        "minutes": 12,
        "key": "d017-1"
       },
       {
        "type": "practice",
-       "skill_id": "GM-QR-01",
+       "skill_id": "GM-VR-02",
        "questions": 10,
        "timed": false,
-       "title": "Practice: Number properties and counting (10 questions)",
-       "minutes": 21,
+       "title": "Practice: Inference and detail (10 questions)",
+       "minutes": 20,
        "key": "d017-2"
       }
      ],
-     "minutes": 33
+     "minutes": 32
     },
     {
      "day": 18,
@@ -344,11 +344,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-QR-01",
+       "skill_id": "GM-VR-02",
        "questions": 15,
        "timed": false,
-       "title": "Practice: Number properties and counting (15 questions)",
-       "minutes": 32,
+       "title": "Practice: Inference and detail (15 questions)",
+       "minutes": 29,
        "key": "d018-1"
       },
       {
@@ -358,7 +358,7 @@
        "key": "d018-2"
       }
      ],
-     "minutes": 40
+     "minutes": 37
     },
     {
      "day": 19,
@@ -366,11 +366,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-QR-01",
+       "skill_id": "GM-VR-02",
        "questions": 12,
        "timed": true,
-       "title": "Timed: Number properties and counting (12 questions)",
-       "minutes": 26,
+       "title": "Timed: Inference and detail (12 questions)",
+       "minutes": 23,
        "key": "d019-1"
       },
       {
@@ -380,7 +380,7 @@
        "key": "d019-2"
       }
      ],
-     "minutes": 34
+     "minutes": 31
     },
     {
      "day": 20,
@@ -399,7 +399,7 @@
   {
    "week": 4,
    "skills": [
-    "GM-VR-02",
+    "GM-QR-01",
     "GM-DI-02"
    ],
    "days": [
@@ -408,45 +408,44 @@
      "kind": "learn",
      "tasks": [
       {
-       "type": "reading",
-       "skill_id": "GM-VR-02",
-       "title": "Lesson: Inference and detail",
-       "minutes": 12,
+       "type": "unit_check",
+       "unit_id": "GM-V1",
+       "questions": 10,
+       "title": "Unit check: Reading comprehension (10 mixed questions)",
+       "minutes": 20,
        "key": "d022-1"
       },
       {
-       "type": "practice",
-       "skill_id": "GM-VR-02",
-       "questions": 10,
-       "timed": false,
-       "title": "Practice: Inference and detail (10 questions)",
-       "minutes": 20,
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
        "key": "d022-2"
       }
      ],
-     "minutes": 32
+     "minutes": 28
     },
     {
      "day": 23,
      "kind": "learn",
      "tasks": [
       {
-       "type": "practice",
-       "skill_id": "GM-VR-02",
-       "questions": 15,
-       "timed": false,
-       "title": "Practice: Inference and detail (15 questions)",
-       "minutes": 29,
+       "type": "reading",
+       "skill_id": "GM-QR-01",
+       "title": "Lesson: Number properties and counting",
+       "minutes": 12,
        "key": "d023-1"
       },
       {
-       "type": "flashcards",
-       "title": "Flashcards due today",
-       "minutes": 8,
+       "type": "practice",
+       "skill_id": "GM-QR-01",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Number properties and counting (10 questions)",
+       "minutes": 21,
        "key": "d023-2"
       }
      ],
-     "minutes": 37
+     "minutes": 33
     },
     {
      "day": 24,
@@ -454,11 +453,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-VR-02",
-       "questions": 12,
-       "timed": true,
-       "title": "Timed: Inference and detail (12 questions)",
-       "minutes": 23,
+       "skill_id": "GM-QR-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Number properties and counting (15 questions)",
+       "minutes": 32,
        "key": "d024-1"
       },
       {
@@ -468,18 +467,19 @@
        "key": "d024-2"
       }
      ],
-     "minutes": 31
+     "minutes": 40
     },
     {
      "day": 25,
      "kind": "learn",
      "tasks": [
       {
-       "type": "unit_check",
-       "unit_id": "GM-V1",
-       "questions": 10,
-       "title": "Unit check: Reading comprehension (10 mixed questions)",
-       "minutes": 20,
+       "type": "practice",
+       "skill_id": "GM-QR-01",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Number properties and counting (12 questions)",
+       "minutes": 26,
        "key": "d025-1"
       },
       {
@@ -489,7 +489,7 @@
        "key": "d025-2"
       }
      ],
-     "minutes": 28
+     "minutes": 34
     },
     {
      "day": 26,
@@ -532,7 +532,7 @@
    "week": 5,
    "skills": [
     "GM-DI-02",
-    "GM-QR-02"
+    "GM-VR-03"
    ],
    "days": [
     {
@@ -585,22 +585,22 @@
      "tasks": [
       {
        "type": "reading",
-       "skill_id": "GM-QR-02",
-       "title": "Lesson: Percents, ratios and rates",
+       "skill_id": "GM-VR-03",
+       "title": "Lesson: Assumption",
        "minutes": 12,
        "key": "d031-1"
       },
       {
        "type": "practice",
-       "skill_id": "GM-QR-02",
+       "skill_id": "GM-VR-03",
        "questions": 10,
        "timed": false,
-       "title": "Practice: Percents, ratios and rates (10 questions)",
-       "minutes": 21,
+       "title": "Practice: Assumption (10 questions)",
+       "minutes": 20,
        "key": "d031-2"
       }
      ],
-     "minutes": 33
+     "minutes": 32
     },
     {
      "day": 32,
@@ -608,11 +608,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-QR-02",
+       "skill_id": "GM-VR-03",
        "questions": 15,
        "timed": false,
-       "title": "Practice: Percents, ratios and rates (15 questions)",
-       "minutes": 32,
+       "title": "Practice: Assumption (15 questions)",
+       "minutes": 29,
        "key": "d032-1"
       },
       {
@@ -622,7 +622,7 @@
        "key": "d032-2"
       }
      ],
-     "minutes": 40
+     "minutes": 37
     },
     {
      "day": 33,
@@ -630,11 +630,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-QR-02",
+       "skill_id": "GM-VR-03",
        "questions": 12,
        "timed": true,
-       "title": "Timed: Percents, ratios and rates (12 questions)",
-       "minutes": 26,
+       "title": "Timed: Assumption (12 questions)",
+       "minutes": 23,
        "key": "d033-1"
       },
       {
@@ -644,7 +644,7 @@
        "key": "d033-2"
       }
      ],
-     "minutes": 34
+     "minutes": 31
     },
     {
      "day": 34,
@@ -663,7 +663,7 @@
   {
    "week": 6,
    "skills": [
-    "GM-VR-03"
+    "GM-QR-02"
    ],
    "days": [
     {
@@ -705,44 +705,45 @@
      "kind": "learn",
      "tasks": [
       {
-       "type": "unit_check",
-       "unit_id": "GM-Q1",
-       "questions": 12,
-       "title": "Unit check: Number sense (12 mixed questions)",
-       "minutes": 26,
+       "type": "reading",
+       "skill_id": "GM-QR-02",
+       "title": "Lesson: Percents, ratios and rates",
+       "minutes": 12,
        "key": "d038-1"
       },
       {
-       "type": "flashcards",
-       "title": "Flashcards due today",
-       "minutes": 8,
+       "type": "practice",
+       "skill_id": "GM-QR-02",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Percents, ratios and rates (10 questions)",
+       "minutes": 21,
        "key": "d038-2"
       }
      ],
-     "minutes": 34
+     "minutes": 33
     },
     {
      "day": 39,
      "kind": "learn",
      "tasks": [
       {
-       "type": "reading",
-       "skill_id": "GM-VR-03",
-       "title": "Lesson: Assumption",
-       "minutes": 12,
+       "type": "practice",
+       "skill_id": "GM-QR-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Percents, ratios and rates (15 questions)",
+       "minutes": 32,
        "key": "d039-1"
       },
       {
-       "type": "practice",
-       "skill_id": "GM-VR-03",
-       "questions": 10,
-       "timed": false,
-       "title": "Practice: Assumption (10 questions)",
-       "minutes": 20,
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
        "key": "d039-2"
       }
      ],
-     "minutes": 32
+     "minutes": 40
     },
     {
      "day": 40,
@@ -750,11 +751,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-VR-03",
-       "questions": 15,
-       "timed": false,
-       "title": "Practice: Assumption (15 questions)",
-       "minutes": 29,
+       "skill_id": "GM-QR-02",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Percents, ratios and rates (12 questions)",
+       "minutes": 26,
        "key": "d040-1"
       },
       {
@@ -764,7 +765,7 @@
        "key": "d040-2"
       }
      ],
-     "minutes": 37
+     "minutes": 34
     },
     {
      "day": 41,
@@ -783,7 +784,6 @@
   {
    "week": 7,
    "skills": [
-    "GM-VR-03",
     "GM-DI-03"
    ],
    "days": [
@@ -792,12 +792,11 @@
      "kind": "learn",
      "tasks": [
       {
-       "type": "practice",
-       "skill_id": "GM-VR-03",
+       "type": "unit_check",
+       "unit_id": "GM-Q1",
        "questions": 12,
-       "timed": true,
-       "title": "Timed: Assumption (12 questions)",
-       "minutes": 23,
+       "title": "Unit check: Number sense (12 mixed questions)",
+       "minutes": 26,
        "key": "d043-1"
       },
       {
@@ -807,7 +806,7 @@
        "key": "d043-2"
       }
      ],
-     "minutes": 31
+     "minutes": 34
     },
     {
      "day": 44,
@@ -914,8 +913,8 @@
   {
    "week": 8,
    "skills": [
-    "GM-QR-03",
-    "GM-VR-04"
+    "GM-VR-04",
+    "GM-QR-03"
    ],
    "days": [
     {
@@ -924,77 +923,10 @@
      "tasks": [
       {
        "type": "reading",
-       "skill_id": "GM-QR-03",
-       "title": "Lesson: Equations and inequalities",
-       "minutes": 12,
-       "key": "d050-1"
-      },
-      {
-       "type": "practice",
-       "skill_id": "GM-QR-03",
-       "questions": 10,
-       "timed": false,
-       "title": "Practice: Equations and inequalities (10 questions)",
-       "minutes": 21,
-       "key": "d050-2"
-      }
-     ],
-     "minutes": 33
-    },
-    {
-     "day": 51,
-     "kind": "learn",
-     "tasks": [
-      {
-       "type": "practice",
-       "skill_id": "GM-QR-03",
-       "questions": 15,
-       "timed": false,
-       "title": "Practice: Equations and inequalities (15 questions)",
-       "minutes": 32,
-       "key": "d051-1"
-      },
-      {
-       "type": "flashcards",
-       "title": "Flashcards due today",
-       "minutes": 8,
-       "key": "d051-2"
-      }
-     ],
-     "minutes": 40
-    },
-    {
-     "day": 52,
-     "kind": "learn",
-     "tasks": [
-      {
-       "type": "practice",
-       "skill_id": "GM-QR-03",
-       "questions": 12,
-       "timed": true,
-       "title": "Timed: Equations and inequalities (12 questions)",
-       "minutes": 26,
-       "key": "d052-1"
-      },
-      {
-       "type": "flashcards",
-       "title": "Flashcards due today",
-       "minutes": 8,
-       "key": "d052-2"
-      }
-     ],
-     "minutes": 34
-    },
-    {
-     "day": 53,
-     "kind": "learn",
-     "tasks": [
-      {
-       "type": "reading",
        "skill_id": "GM-VR-04",
        "title": "Lesson: Strengthen and weaken",
        "minutes": 12,
-       "key": "d053-1"
+       "key": "d050-1"
       },
       {
        "type": "practice",
@@ -1003,13 +935,13 @@
        "timed": false,
        "title": "Practice: Strengthen and weaken (10 questions)",
        "minutes": 20,
-       "key": "d053-2"
+       "key": "d050-2"
       }
      ],
      "minutes": 32
     },
     {
-     "day": 54,
+     "day": 51,
      "kind": "learn",
      "tasks": [
       {
@@ -1019,6 +951,73 @@
        "timed": false,
        "title": "Practice: Strengthen and weaken (15 questions)",
        "minutes": 29,
+       "key": "d051-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d051-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 52,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-04",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Strengthen and weaken (12 questions)",
+       "minutes": 23,
+       "key": "d052-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d052-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 53,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-QR-03",
+       "title": "Lesson: Equations and inequalities",
+       "minutes": 12,
+       "key": "d053-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-03",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Equations and inequalities (10 questions)",
+       "minutes": 21,
+       "key": "d053-2"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 54,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-03",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Equations and inequalities (15 questions)",
+       "minutes": 32,
        "key": "d054-1"
       },
       {
@@ -1028,7 +1027,7 @@
        "key": "d054-2"
       }
      ],
-     "minutes": 37
+     "minutes": 40
     },
     {
      "day": 55,
@@ -1047,9 +1046,9 @@
   {
    "week": 9,
    "skills": [
-    "GM-VR-04",
-    "GM-DI-04",
-    "GM-QR-04"
+    "GM-QR-03",
+    "GM-VR-05",
+    "GM-DI-04"
    ],
    "days": [
     {
@@ -1058,11 +1057,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-VR-04",
+       "skill_id": "GM-QR-03",
        "questions": 12,
        "timed": true,
-       "title": "Timed: Strengthen and weaken (12 questions)",
-       "minutes": 23,
+       "title": "Timed: Equations and inequalities (12 questions)",
+       "minutes": 26,
        "key": "d057-1"
       },
       {
@@ -1072,7 +1071,7 @@
        "key": "d057-2"
       }
      ],
-     "minutes": 31
+     "minutes": 34
     },
     {
      "day": 58,
@@ -1080,22 +1079,22 @@
      "tasks": [
       {
        "type": "reading",
-       "skill_id": "GM-DI-04",
-       "title": "Lesson: Two-part analysis",
+       "skill_id": "GM-VR-05",
+       "title": "Lesson: Flaws and evaluation",
        "minutes": 12,
        "key": "d058-1"
       },
       {
        "type": "practice",
-       "skill_id": "GM-DI-04",
+       "skill_id": "GM-VR-05",
        "questions": 10,
        "timed": false,
-       "title": "Practice: Two-part analysis (10 questions)",
-       "minutes": 22,
+       "title": "Practice: Flaws and evaluation (10 questions)",
+       "minutes": 20,
        "key": "d058-2"
       }
      ],
-     "minutes": 34
+     "minutes": 32
     },
     {
      "day": 59,
@@ -1103,11 +1102,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-DI-04",
+       "skill_id": "GM-VR-05",
        "questions": 15,
        "timed": false,
-       "title": "Practice: Two-part analysis (15 questions)",
-       "minutes": 34,
+       "title": "Practice: Flaws and evaluation (15 questions)",
+       "minutes": 29,
        "key": "d059-1"
       },
       {
@@ -1117,7 +1116,7 @@
        "key": "d059-2"
       }
      ],
-     "minutes": 42
+     "minutes": 37
     },
     {
      "day": 60,
@@ -1125,11 +1124,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-DI-04",
+       "skill_id": "GM-VR-05",
        "questions": 12,
        "timed": true,
-       "title": "Timed: Two-part analysis (12 questions)",
-       "minutes": 27,
+       "title": "Timed: Flaws and evaluation (12 questions)",
+       "minutes": 23,
        "key": "d060-1"
       },
       {
@@ -1139,7 +1138,7 @@
        "key": "d060-2"
       }
      ],
-     "minutes": 35
+     "minutes": 31
     },
     {
      "day": 61,
@@ -1147,22 +1146,22 @@
      "tasks": [
       {
        "type": "reading",
-       "skill_id": "GM-QR-04",
-       "title": "Lesson: Word problems and rates",
+       "skill_id": "GM-DI-04",
+       "title": "Lesson: Two-part analysis",
        "minutes": 12,
        "key": "d061-1"
       },
       {
        "type": "practice",
-       "skill_id": "GM-QR-04",
+       "skill_id": "GM-DI-04",
        "questions": 10,
        "timed": false,
-       "title": "Practice: Word problems and rates (10 questions)",
-       "minutes": 21,
+       "title": "Practice: Two-part analysis (10 questions)",
+       "minutes": 22,
        "key": "d061-2"
       }
      ],
-     "minutes": 33
+     "minutes": 34
     },
     {
      "day": 62,
@@ -1181,8 +1180,8 @@
   {
    "week": 10,
    "skills": [
-    "GM-QR-04",
-    "GM-VR-05"
+    "GM-DI-04",
+    "GM-QR-04"
    ],
    "days": [
     {
@@ -1225,11 +1224,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-QR-04",
+       "skill_id": "GM-DI-04",
        "questions": 15,
        "timed": false,
-       "title": "Practice: Word problems and rates (15 questions)",
-       "minutes": 32,
+       "title": "Practice: Two-part analysis (15 questions)",
+       "minutes": 34,
        "key": "d066-1"
       },
       {
@@ -1239,7 +1238,7 @@
        "key": "d066-2"
       }
      ],
-     "minutes": 40
+     "minutes": 42
     },
     {
      "day": 67,
@@ -1247,11 +1246,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-QR-04",
+       "skill_id": "GM-DI-04",
        "questions": 12,
        "timed": true,
-       "title": "Timed: Word problems and rates (12 questions)",
-       "minutes": 26,
+       "title": "Timed: Two-part analysis (12 questions)",
+       "minutes": 27,
        "key": "d067-1"
       },
       {
@@ -1261,7 +1260,7 @@
        "key": "d067-2"
       }
      ],
-     "minutes": 34
+     "minutes": 35
     },
     {
      "day": 68,
@@ -1269,22 +1268,22 @@
      "tasks": [
       {
        "type": "reading",
-       "skill_id": "GM-VR-05",
-       "title": "Lesson: Flaws and evaluation",
+       "skill_id": "GM-QR-04",
+       "title": "Lesson: Word problems and rates",
        "minutes": 12,
        "key": "d068-1"
       },
       {
        "type": "practice",
-       "skill_id": "GM-VR-05",
+       "skill_id": "GM-QR-04",
        "questions": 10,
        "timed": false,
-       "title": "Practice: Flaws and evaluation (10 questions)",
-       "minutes": 20,
+       "title": "Practice: Word problems and rates (10 questions)",
+       "minutes": 21,
        "key": "d068-2"
       }
      ],
-     "minutes": 32
+     "minutes": 33
     },
     {
      "day": 69,
@@ -1303,8 +1302,8 @@
   {
    "week": 11,
    "skills": [
-    "GM-VR-05",
-    "GM-DI-05"
+    "GM-QR-04",
+    "GM-VR-06"
    ],
    "days": [
     {
@@ -1313,11 +1312,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-VR-05",
+       "skill_id": "GM-QR-04",
        "questions": 15,
        "timed": false,
-       "title": "Practice: Flaws and evaluation (15 questions)",
-       "minutes": 29,
+       "title": "Practice: Word problems and rates (15 questions)",
+       "minutes": 32,
        "key": "d071-1"
       },
       {
@@ -1327,7 +1326,7 @@
        "key": "d071-2"
       }
      ],
-     "minutes": 37
+     "minutes": 40
     },
     {
      "day": 72,
@@ -1335,11 +1334,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-VR-05",
+       "skill_id": "GM-QR-04",
        "questions": 12,
        "timed": true,
-       "title": "Timed: Flaws and evaluation (12 questions)",
-       "minutes": 23,
+       "title": "Timed: Word problems and rates (12 questions)",
+       "minutes": 26,
        "key": "d072-1"
       },
       {
@@ -1349,51 +1348,52 @@
        "key": "d072-2"
       }
      ],
-     "minutes": 31
+     "minutes": 34
     },
     {
      "day": 73,
      "kind": "learn",
      "tasks": [
       {
-       "type": "unit_check",
-       "unit_id": "GM-V2",
-       "questions": 12,
-       "title": "Unit check: Critical reasoning (12 mixed questions)",
-       "minutes": 23,
+       "type": "reading",
+       "skill_id": "GM-VR-06",
+       "title": "Lesson: Inference and resolving a discrepancy",
+       "minutes": 12,
        "key": "d073-1"
       },
       {
-       "type": "flashcards",
-       "title": "Flashcards due today",
-       "minutes": 8,
+       "type": "practice",
+       "skill_id": "GM-VR-06",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Inference and resolving a discrepancy (10 questions)",
+       "minutes": 20,
        "key": "d073-2"
       }
      ],
-     "minutes": 31
+     "minutes": 32
     },
     {
      "day": 74,
      "kind": "learn",
      "tasks": [
       {
-       "type": "reading",
-       "skill_id": "GM-DI-05",
-       "title": "Lesson: Multi-source reasoning",
-       "minutes": 12,
+       "type": "practice",
+       "skill_id": "GM-VR-06",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Inference and resolving a discrepancy (15 questions)",
+       "minutes": 29,
        "key": "d074-1"
       },
       {
-       "type": "practice",
-       "skill_id": "GM-DI-05",
-       "questions": 10,
-       "timed": false,
-       "title": "Practice: Multi-source reasoning (10 questions)",
-       "minutes": 22,
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
        "key": "d074-2"
       }
      ],
-     "minutes": 34
+     "minutes": 37
     },
     {
      "day": 75,
@@ -1401,11 +1401,11 @@
      "tasks": [
       {
        "type": "practice",
-       "skill_id": "GM-DI-05",
-       "questions": 15,
-       "timed": false,
-       "title": "Practice: Multi-source reasoning (15 questions)",
-       "minutes": 34,
+       "skill_id": "GM-VR-06",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Inference and resolving a discrepancy (12 questions)",
+       "minutes": 23,
        "key": "d075-1"
       },
       {
@@ -1415,7 +1415,7 @@
        "key": "d075-2"
       }
      ],
-     "minutes": 42
+     "minutes": 31
     },
     {
      "day": 76,
@@ -1443,33 +1443,35 @@
      "kind": "learn",
      "tasks": [
       {
-       "type": "practice",
+       "type": "reading",
        "skill_id": "GM-DI-05",
-       "questions": 12,
-       "timed": true,
-       "title": "Timed: Multi-source reasoning (12 questions)",
-       "minutes": 27,
+       "title": "Lesson: Multi-source reasoning",
+       "minutes": 12,
        "key": "d078-1"
       },
       {
-       "type": "flashcards",
-       "title": "Flashcards due today",
-       "minutes": 8,
+       "type": "practice",
+       "skill_id": "GM-DI-05",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Multi-source reasoning (10 questions)",
+       "minutes": 22,
        "key": "d078-2"
       }
      ],
-     "minutes": 35
+     "minutes": 34
     },
     {
      "day": 79,
      "kind": "learn",
      "tasks": [
       {
-       "type": "unit_check",
-       "unit_id": "GM-D3",
-       "questions": 10,
-       "title": "Unit check: Multi-step data (10 mixed questions)",
-       "minutes": 22,
+       "type": "practice",
+       "skill_id": "GM-DI-05",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Multi-source reasoning (15 questions)",
+       "minutes": 34,
        "key": "d079-1"
       },
       {
@@ -1479,42 +1481,40 @@
        "key": "d079-2"
       }
      ],
-     "minutes": 30
+     "minutes": 42
     },
     {
      "day": 80,
      "kind": "learn",
      "tasks": [
       {
-       "type": "reading",
-       "skill_id": "GM-QR-05",
-       "title": "Lesson: Counting, probability and statistics",
-       "minutes": 12,
+       "type": "practice",
+       "skill_id": "GM-DI-05",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Multi-source reasoning (12 questions)",
+       "minutes": 27,
        "key": "d080-1"
       },
       {
-       "type": "practice",
-       "skill_id": "GM-QR-05",
-       "questions": 10,
-       "timed": false,
-       "title": "Practice: Counting, probability and statistics (10 questions)",
-       "minutes": 21,
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
        "key": "d080-2"
       }
      ],
-     "minutes": 33
+     "minutes": 35
     },
     {
      "day": 81,
      "kind": "learn",
      "tasks": [
       {
-       "type": "practice",
-       "skill_id": "GM-QR-05",
-       "questions": 15,
-       "timed": false,
-       "title": "Practice: Counting, probability and statistics (15 questions)",
-       "minutes": 32,
+       "type": "unit_check",
+       "unit_id": "GM-D3",
+       "questions": 10,
+       "title": "Unit check: Multi-step data (10 mixed questions)",
+       "minutes": 22,
        "key": "d081-1"
       },
       {
@@ -1524,29 +1524,30 @@
        "key": "d081-2"
       }
      ],
-     "minutes": 40
+     "minutes": 30
     },
     {
      "day": 82,
      "kind": "learn",
      "tasks": [
       {
-       "type": "practice",
+       "type": "reading",
        "skill_id": "GM-QR-05",
-       "questions": 12,
-       "timed": true,
-       "title": "Timed: Counting, probability and statistics (12 questions)",
-       "minutes": 26,
+       "title": "Lesson: Counting, probability and statistics",
+       "minutes": 12,
        "key": "d082-1"
       },
       {
-       "type": "flashcards",
-       "title": "Flashcards due today",
-       "minutes": 8,
+       "type": "practice",
+       "skill_id": "GM-QR-05",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Counting, probability and statistics (10 questions)",
+       "minutes": 21,
        "key": "d082-2"
       }
      ],
-     "minutes": 34
+     "minutes": 33
     },
     {
      "day": 83,
@@ -1564,18 +1565,22 @@
   },
   {
    "week": 13,
-   "skills": [],
+   "skills": [
+    "GM-QR-05",
+    "GM-VR-07"
+   ],
    "days": [
     {
      "day": 85,
      "kind": "learn",
      "tasks": [
       {
-       "type": "unit_check",
-       "unit_id": "GM-Q2",
-       "questions": 12,
-       "title": "Unit check: Algebra and counting (12 mixed questions)",
-       "minutes": 26,
+       "type": "practice",
+       "skill_id": "GM-QR-05",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Counting, probability and statistics (15 questions)",
+       "minutes": 32,
        "key": "d085-1"
       },
       {
@@ -1585,19 +1590,19 @@
        "key": "d085-2"
       }
      ],
-     "minutes": 34
+     "minutes": 40
     },
     {
      "day": 86,
-     "kind": "focus",
+     "kind": "learn",
      "tasks": [
       {
-       "type": "focus",
-       "choose": "weakest_skills",
-       "count": 3,
-       "questions": 8,
-       "title": "Focus: your 3 weakest skills (8 questions each)",
-       "minutes": 51,
+       "type": "practice",
+       "skill_id": "GM-QR-05",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Counting, probability and statistics (12 questions)",
+       "minutes": 26,
        "key": "d086-1"
       },
       {
@@ -1607,19 +1612,18 @@
        "key": "d086-2"
       }
      ],
-     "minutes": 59
+     "minutes": 34
     },
     {
      "day": 87,
-     "kind": "focus",
+     "kind": "learn",
      "tasks": [
       {
-       "type": "practice",
-       "section": "quantitative_reasoning",
-       "questions": 15,
-       "timed": true,
-       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
-       "minutes": 32,
+       "type": "unit_check",
+       "unit_id": "GM-Q2",
+       "questions": 12,
+       "title": "Unit check: Algebra and counting (12 mixed questions)",
+       "minutes": 26,
        "key": "d087-1"
       },
       {
@@ -1629,40 +1633,41 @@
        "key": "d087-2"
       }
      ],
-     "minutes": 40
+     "minutes": 34
     },
     {
      "day": 88,
-     "kind": "focus",
+     "kind": "learn",
      "tasks": [
       {
-       "type": "focus",
-       "choose": "weakest_skills",
-       "count": 3,
-       "questions": 8,
-       "title": "Focus: your 3 weakest skills (8 questions each)",
-       "minutes": 51,
+       "type": "reading",
+       "skill_id": "GM-VR-07",
+       "title": "Lesson: Main conclusion and role of a statement",
+       "minutes": 12,
        "key": "d088-1"
       },
       {
-       "type": "flashcards",
-       "title": "Flashcards due today",
-       "minutes": 8,
+       "type": "practice",
+       "skill_id": "GM-VR-07",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Main conclusion and role of a statement (10 questions)",
+       "minutes": 20,
        "key": "d088-2"
       }
      ],
-     "minutes": 59
+     "minutes": 32
     },
     {
      "day": 89,
-     "kind": "focus",
+     "kind": "learn",
      "tasks": [
       {
        "type": "practice",
-       "section": "verbal_reasoning",
+       "skill_id": "GM-VR-07",
        "questions": 15,
-       "timed": true,
-       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "timed": false,
+       "title": "Practice: Main conclusion and role of a statement (15 questions)",
        "minutes": 29,
        "key": "d089-1"
       },
@@ -1691,7 +1696,9 @@
   },
   {
    "week": 14,
-   "skills": [],
+   "skills": [
+    "GM-VR-07"
+   ],
    "days": [
     {
      "day": 92,
@@ -1729,15 +1736,15 @@
     },
     {
      "day": 94,
-     "kind": "focus",
+     "kind": "learn",
      "tasks": [
       {
-       "type": "focus",
-       "choose": "weakest_skills",
-       "count": 3,
-       "questions": 8,
-       "title": "Focus: your 3 weakest skills (8 questions each)",
-       "minutes": 51,
+       "type": "practice",
+       "skill_id": "GM-VR-07",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Main conclusion and role of a statement (12 questions)",
+       "minutes": 23,
        "key": "d094-1"
       },
       {
@@ -1747,19 +1754,18 @@
        "key": "d094-2"
       }
      ],
-     "minutes": 59
+     "minutes": 31
     },
     {
      "day": 95,
-     "kind": "focus",
+     "kind": "learn",
      "tasks": [
       {
-       "type": "practice",
-       "section": "data_insights",
-       "questions": 15,
-       "timed": true,
-       "title": "Timed mixed set: Data Insights (15 questions)",
-       "minutes": 34,
+       "type": "unit_check",
+       "unit_id": "GM-V2",
+       "questions": 10,
+       "title": "Unit check: Critical reasoning (10 mixed questions)",
+       "minutes": 20,
        "key": "d095-1"
       },
       {
@@ -1769,7 +1775,7 @@
        "key": "d095-2"
       }
      ],
-     "minutes": 42
+     "minutes": 28
     },
     {
      "day": 96,
@@ -3320,8 +3326,5 @@
     }
    ]
   }
- ],
- "reviewer": "Atif (owner release approval 2026-12-03)",
- "review_date": "2026-12-03",
- "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+ ]
 }

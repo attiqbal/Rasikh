@@ -1,27 +1,33 @@
 pattern,options,proposed_code,why,example,reviewed_code,reviewer_note
-Off by one: a small arithmetic slip.,638,m-slip,arithmetic or algebra slip,EX-M-ADV02-0007: Off by one: a small arithmetic slip.,m-slip,
-Off by two: an arithmetic slip.,632,m-slip,arithmetic or algebra slip,EX-M-ADV02-0005: Off by two: an arithmetic slip.,m-slip,
-Double the correct value: skipped a division by #.,330,m-factor,answer off by a factor of 2,EX-M-ADV02-0005: Double the correct value: skipped a division by 2.,m-factor,
-Squared the answer instead of stopping.,309,m-extra,did one step too many,EX-M-ADV02-0007: Squared the answer instead of stopping.,m-extra,
-"Right size, wrong sign.",301,m-sign,sign error,"EX-M-ADV02-0005: Right size, wrong sign.",m-sign,
-overreaches what the design supports,236,m-read,"misread the graph, table, model or study",EX-M-PSD07-0001: overreaches what the design supports,m-asked,"No code fits ""overreaching from a study design"" exactly; closest is answering a bigger question than the design supports. Consider a future stats-reasoning trap page."
-Half the correct value: divided one time too many.,192,m-factor,answer off by a factor of 2,EX-M-ADV02-0013: Half the correct value: divided one time too many.,m-factor,
+Double the correct value: skipped a division by #.,335,m-factor,answer off by a factor of 2,EX-M-ADV02-0005: Double the correct value: skipped a division by 2.,m-factor,
+Three times the correct value: scaled by the wrong factor.,313,m-setup,set up the wrong equation from the words,EX-M-ADV02-0005: Three times the correct value: scaled by the wrong factor.,m-factor,S6-04 (2026-12-04): replaces the off-by-one and off-by-two fillers
+Four times the correct value: scaled by the wrong factor.,310,m-setup,set up the wrong equation from the words,EX-M-ADV02-0009: Four times the correct value: scaled by the wrong factor.,m-factor,S6-04 (2026-12-04): replaces the off-by-one and off-by-two fillers
+"Right size, wrong sign.",304,m-sign,sign error,"EX-M-ADV02-0005: Right size, wrong sign.",m-sign,
+Ten times the correct value: misplaced the decimal point.,303,m-setup,set up the wrong equation from the words,EX-M-ADV02-0008: Ten times the correct value: misplaced the decimal point.,m-factor,S6-04 (2026-12-04): replaces the off-by-one and off-by-two fillers
+Squared the answer instead of stopping.,301,m-extra,did one step too many,EX-M-ADV02-0007: Squared the answer instead of stopping.,m-extra,
+Swapped the digits when copying the answer.,213,m-setup,set up the wrong equation from the words,EX-M-ADV02-0009: Swapped the digits when copying the answer.,m-slip,S6-04 (2026-12-04): replaces the off-by-one and off-by-two fillers
+Half the correct value: divided one time too many.,199,m-factor,answer off by a factor of 2,EX-M-ADV02-0013: Half the correct value: divided one time too many.,m-factor,
+Five times the correct value: scaled by the wrong factor.,113,m-setup,set up the wrong equation from the words,EX-M-ADV02-0007: Five times the correct value: scaled by the wrong factor.,m-factor,S6-04 (2026-12-04): replaces the off-by-one and off-by-two fillers
 wrong discriminant reasoning,75,m-rule,misused an algebra rule,EX-M-ADV02-0004: wrong discriminant reasoning,m-rule,
 flipped one sign,69,m-sign,sign error,EX-M-ADV01-0002: flipped one sign,m-sign,
 sign error,53,m-sign,sign error,EX-M-ADV01H5-0001: sign error,m-sign,
 ignored the condition,47,m-asked,answered a different quantity than asked,EX-M-ALG04H5-0004: ignored the condition,m-asked,
+Generalizes to a larger group than the study can speak for.,46,m-setup,set up the wrong equation from the words,EX-M-PSD07-0001: Generalizes to a larger group than the study can speak for.,m-asked,"S6-03/S6-09 (2026-12-04): specific PSD-07 reasons replace ""overreaches what the design supports"""
 multiplied the exponents,39,m-rule,misused an algebra rule,EX-M-ADV01-0005: multiplied the exponents,m-rule,
 added the exponent of the denominator,38,m-rule,misused an algebra rule,EX-M-ADV01-0005: added the exponent of the denominator,m-rule,
 "gives #, which is not less than #",36,m-asked,answered a different quantity than asked,"EX-M-ALG05-0003: gives 27, which is not less than 27",m-rule,Accepted the boundary value for a strict inequality: misused the inequality rule.
 used the wrong side ratio,36,m-formula,wrong or misremembered formula,EX-M-GEO03-0004: used the wrong side ratio,m-formula,
+Uses a group that is likely to differ from the whole population.,35,m-setup,set up the wrong equation from the words,EX-M-PSD07H3-0002: Uses a group that is likely to differ from the whole population.,m-asked,"S6-03/S6-09 (2026-12-04): specific PSD-07 reasons replace ""overreaches what the design supports"""
 wrong direction,35,m-sign,sign error,EX-M-ADV03-0003: wrong direction,m-percent,Growth factor above 1 read as a decrease: percent/multiplier trap.
 algebra slip when isolating the variable,34,m-slip,arithmetic or algebra slip,EX-M-ADV01-0004: algebra slip when isolating the variable,m-slip,
 forgot to square the radius,34,m-formula,wrong or misremembered formula,EX-M-GEO01-0003: forgot to square the radius,m-formula,
 inverted the ratio,32,m-setup,set up the wrong equation from the words,EX-M-GEO03-0002: inverted the ratio,m-formula,Trig definition inverted (hypotenuse over leg).
 forgot to subtract the denominator's exponent,30,m-rule,misused an algebra rule,EX-M-ADV01-0005: forgot to subtract the denominator's exponent,m-rule,
+Claims a cause that the design cannot show.,29,m-setup,set up the wrong equation from the words,EX-M-PSD07-0001: Claims a cause that the design cannot show.,m-asked,"S6-03/S6-09 (2026-12-04): specific PSD-07 reasons replace ""overreaches what the design supports"""
 confused the coefficient with the variable,29,m-read,"misread the graph, table, model or study",EX-M-ALG02-0002: confused the coefficient with the variable,m-read,
 added the exponents,28,m-rule,misused an algebra rule,EX-M-ADV01-0003: added the exponents,m-rule,
 confused the slope with the intercept,28,m-read,"misread the graph, table, model or study",EX-M-ALG02-0002: confused the slope with the intercept,m-read,
+Denies a conclusion that the design does support.,27,m-setup,set up the wrong equation from the words,EX-M-PSD07-0002: Denies a conclusion that the design does support.,m-asked,"S6-03/S6-09 (2026-12-04): specific PSD-07 reasons replace ""overreaches what the design supports"""
 conversion factor inverted or wrong,27,m-unit,units or conversion,EX-M-ALG01H5-0004: conversion factor inverted or wrong,m-unit,
 dropped the middle term,27,m-rule,misused an algebra rule,EX-M-ADV01-0001: dropped the middle term,m-rule,
 flipped both signs,27,m-sign,sign error,EX-M-ADV01-0002: flipped both signs,m-sign,
@@ -35,9 +41,11 @@ used the ratio over n units as the ratio for one unit,25,m-unit,units or convers
 negative without taking the reciprocal,24,m-rule,perpendicular-slope rule (negative reciprocal),EX-M-ALG03-0003: negative without taking the reciprocal,m-rule,
 reciprocal without the sign change,24,m-rule,perpendicular-slope rule (negative reciprocal),EX-M-ALG03-0003: reciprocal without the sign change,m-rule,
 treated every ticket as the same price,24,m-setup,set up the wrong equation from the words,EX-M-ALG02-0003: treated every ticket as the same price,m-setup,
+Treats a self-selected or non-random sample as representative.,23,m-setup,set up the wrong equation from the words,EX-M-PSD07-0003: Treats a self-selected or non-random sample as representative.,m-asked,"S6-03/S6-09 (2026-12-04): specific PSD-07 reasons replace ""overreaches what the design supports"""
 flipped the ratio,23,m-setup,set up the wrong equation from the words,EX-M-ALG01H5-0001: flipped the ratio,m-formula,Trig ratio inverted; same as the other flipped-ratio rows.
 forgot to divide by the change in x,23,m-stop,stopped one step early,EX-M-ALG03-0001: forgot to divide by the change in x,m-stop,
 read the rate as a total,23,m-read,"misread the graph, table, model or study",EX-M-ALG02-0002: read the rate as a total,m-read,
+Claims more than the data can show.,22,m-setup,set up the wrong equation from the words,EX-M-PSD07-0003: Claims more than the data can show.,m-asked,"S6-03/S6-09 (2026-12-04): specific PSD-07 reasons replace ""overreaches what the design supports"""
 forgot to divide by a,21,m-stop,stopped one step early,EX-M-ALG01-0002: forgot to divide by a,m-stop,
 inverted run over rise,21,m-formula,wrong or misremembered formula,EX-M-ALG03-0001: inverted run over rise,m-formula,
 misread the factor as a percent,21,m-percent,percent change,EX-M-ADV03-0003: misread the factor as a percent,m-percent,Same item type as the other growth-factor rows; keeps them together.
@@ -58,12 +66,14 @@ divided only part of the equation by a,19,m-stop,stopped one step early,EX-M-ALG
 reversed x and y,19,m-read,"misread the graph, table, model or study",EX-M-ALG04H5-0005: reversed x and y,m-read,
 used a different trigonometric ratio of the same angle,19,m-formula,wrong or misremembered formula,EX-M-GEO03F-0003: used a different trigonometric ratio of the same angle,m-formula,
 used the whole group as the denominator,19,m-asked,answered a different quantity than asked,EX-M-PSD05-0002: used the whole group as the denominator,m-asked,
-compared favourable to unfavourable,18,m-setup,set up the wrong equation from the words,EX-M-PSD05-0001: compared favourable to unfavourable,m-formula,Odds (favourable to unfavourable) instead of probability (favourable over total).
+compared favorable to unfavorable,18,m-setup,set up the wrong equation from the words,EX-M-PSD05-0001: compared favorable to unfavorable,m-formula,Odds (favorable to unfavorable) instead of probability (favorable over total).
 gave the complement,18,m-asked,answered a different quantity than asked,EX-M-PSD05-0001: gave the complement,m-asked,
 just below the interval,18,m-asked,answered a different quantity than asked,EX-M-PSD06-0003: just below the interval,m-rule,Margin-of-error boundary. Low confidence; m-read is the alternative.
 multiplied the coefficient by the remaining factor,18,m-setup,set up the wrong equation from the words,EX-M-ADV01-0006: multiplied the coefficient by the remaining factor,m-rule,Simplifying a radical (sqrt(54)): radical rule.
 treated both measures as equally sensitive to an outlier,18,m-rule,misused a statistics rule,EX-M-PSD03-0004: treated both measures as equally sensitive to an outlier,m-rule,
-assumed each colour is equally likely,17,m-setup,set up the wrong equation from the words,EX-M-PSD05-0001: assumed each colour is equally likely,m-setup,
+Limits the conclusion to fewer people than the design covers.,17,m-setup,set up the wrong equation from the words,EX-M-PSD07-0001: Limits the conclusion to fewer people than the design covers.,m-asked,"S6-03/S6-09 (2026-12-04): specific PSD-07 reasons replace ""overreaches what the design supports"""
+assumed each color is equally likely,17,m-setup,set up the wrong equation from the words,EX-M-PSD05-0001: assumed each color is equally likely,m-setup,
+overreaches what the design supports,17,m-read,"misread the graph, table, model or study",EX-M-PSD06H3-0004: overreaches what the design supports,m-asked,"No code fits ""overreaching from a study design"" exactly; closest is answering a bigger question than the design supports. Consider a future stats-reasoning trap page."
 reversed the effect of a high outlier,17,m-rule,misused a statistics rule,EX-M-PSD03-0004: reversed the effect of a high outlier,m-rule,
 reversed which set is more spread out,17,m-rule,misused a statistics rule,EX-M-PSD03H2-0001: reversed which set is more spread out,m-rule,
 "right size, wrong sign",17,m-sign,sign error,"EX-M-ALG03F-0001: right size, wrong sign",m-sign,
@@ -102,6 +112,8 @@ multiplied the sum and the difference,11,m-rule,misused an algebra rule,EX-M-ADV
 swapped legs,11,m-formula,wrong or misremembered formula,EX-M-GEO03-0002: swapped legs,m-formula,
 swapped the slope and the y-intercept,11,m-read,"misread the graph, table, model or study",EX-M-ALG02F-0001: swapped the slope and the y-intercept,m-read,
 used the sphere's surface area instead of its volume,11,m-formula,wrong or misremembered formula,EX-M-GEO01H2-0001: used the sphere's surface area instead of its volume,m-formula,
+"Relies on respondents who chose themselves, so the sample is not random.",10,m-setup,set up the wrong equation from the words,"EX-M-PSD07H3-0002: Relies on respondents who chose themselves, so the sample is not random.",m-asked,"S6-03/S6-09 (2026-12-04): specific PSD-07 reasons replace ""overreaches what the design supports"""
+Reverses or ignores what the study found.,10,m-setup,set up the wrong equation from the words,EX-M-PSD07H3-0001: Reverses or ignores what the study found.,m-asked,"S6-03/S6-09 (2026-12-04): specific PSD-07 reasons replace ""overreaches what the design supports"""
 combined the percents by simple subtraction,10,m-percent,percent change,EX-M-PSD02-0014: combined the percents by simple subtraction,m-percent,
 forgot the factor of # in the circumference,10,m-formula,wrong or misremembered formula,EX-M-GEO04-0003: forgot the factor of 2 in the circumference,m-formula,
 ignored the discount,10,m-percent,percent change,EX-M-PSD02-0014: ignored the discount,m-percent,
@@ -113,6 +125,7 @@ used the diameter as the radius of the hole,9,m-formula,wrong or misremembered f
 added the lengths instead of using a proportion,8,m-setup,set up the wrong equation from the words,EX-M-GEO02F-0001: added the lengths instead of using a proportion,m-setup,
 used the constant instead of its root,8,m-rule,misused an algebra rule,EX-M-ADV01-0007: used the constant instead of its root,m-rule,
 used the radius as the circumference factor,8,m-formula,wrong or misremembered formula,EX-M-GEO01-0009: used the radius as the circumference factor,m-formula,
+Off by one: a small arithmetic slip.,7,m-slip,arithmetic or algebra slip,EX-M-ALG04H5-0001: Off by one: a small arithmetic slip.,m-slip,
 doubled the diameter,7,m-formula,wrong or misremembered formula,EX-M-GEO01-0015: doubled the diameter,m-factor,Radius vs diameter mix-up (diameter treated as radius).
 found the major sector instead,7,m-asked,found the other part of the circle,EX-M-GEO04-0004: found the major sector instead,m-asked,
 scaled by DB over AD instead of AB over AD,7,m-setup,set up the wrong equation from the words,EX-M-GEO02F-0001: scaled by DB over AD instead of AB over AD,m-setup,
@@ -127,6 +140,7 @@ doubled the area,5,m-formula,wrong or misremembered formula,EX-M-GEO01-0003: dou
 flipped the ratio and the sign,5,m-sign,sign error,EX-M-ALG03F-0001: flipped the ratio and the sign,m-formula,Inverted ratio (and sign) of a slope: formula error.
 flipped the ratio: run over rise,5,m-formula,wrong or misremembered formula,EX-M-ALG03F-0001: flipped the ratio: run over rise,m-formula,
 forgot to take a fraction of the circle,5,m-formula,wrong or misremembered formula,EX-M-GEO04-0007: forgot to take a fraction of the circle,m-formula,
+Off by two: an arithmetic slip.,4,m-slip,arithmetic or algebra slip,EX-M-ALG01H5-0017: Off by two: an arithmetic slip.,m-slip,
 doubled the volume,4,m-formula,wrong or misremembered formula,EX-M-GEO01-0023: doubled the volume,m-factor,Off by exactly a factor of 2.
 used the arc length formula,4,m-formula,wrong or misremembered formula,EX-M-GEO04-0004: used the arc length formula,m-formula,
 a strict inequality does not allow equality,3,m-setup,set up the wrong equation from the words,EX-MX-ALG05-0004: a strict inequality does not allow equality,,

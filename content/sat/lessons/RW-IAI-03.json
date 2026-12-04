@@ -1,10 +1,10 @@
 {
   "lesson_id": "LESSON-RW-IAI-03",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "RW-IAI-03",
   "title": "Command of evidence: quantitative",
-  "summary": "Read a table or graph closely enough to pick the choice that uses the data correctly to finish a claim.",
+  "summary": "Use a table or graph to support a claim: check accuracy, relevance, units, direction and size of the comparison.",
   "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
@@ -18,14 +18,14 @@
     {
       "type": "worked_example",
       "title": "Worked example: the right comparison",
-      "problem": "A student claims that recycling at her school increased between 2021 and 2024. A table shows the tonnes recycled: 2021, 12; 2022, 15; 2023, 14; 2024, 18. Which choice most effectively uses the data to support the claim?",
+      "problem": "A student claims that recycling at her school increased between 2021 and 2024. A table shows the tons recycled: 2021, 12; 2022, 15; 2023, 14; 2024, 18. Which choice most effectively uses the data to support the claim?",
       "steps": [
         "Check each choice for accuracy first. 'Recycling rose every year' is false: it fell from 15 in 2022 to 14 in 2023.",
         "'Recycling fell from 2022 to 2023' is accurate, but it does not support a claim about an increase.",
-        "'The school recycled 18 tonnes in 2024' is accurate but gives no comparison, so it cannot show an increase.",
-        "'Recycling rose from 12 tonnes in 2021 to 18 tonnes in 2024' is accurate and shows the increase the claim describes."
+        "'The school recycled 18 tons in 2024' is accurate but gives no comparison, so it cannot show an increase.",
+        "'Recycling rose from 12 tons in 2021 to 18 tons in 2024' is accurate and shows the increase the claim describes."
       ],
-      "answer": "Recycling rose from 12 tonnes in 2021 to 18 tonnes in 2024"
+      "answer": "Recycling rose from 12 tons in 2021 to 18 tons in 2024"
     },
     {
       "type": "checkpoint",
@@ -36,6 +36,49 @@
       "type": "text",
       "title": "Two checks for every choice",
       "body": "Every choice must pass two checks. Is it accurate? Every number and comparison must match the graphic. Is it relevant? It must help the claim in the text, not just describe the data.\n\nWatch for the wrong row or column, a comparison in the wrong direction, and words like 'all', 'every' or 'only' that the data does not back up."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a share of a total",
+      "problem": "A survey asked 200 students when they prefer to study. Table: morning, 80 students; afternoon, 120 students. A student claims that most students prefer the afternoon. Which choice supports the claim?",
+      "steps": [
+        "'Most' means more than half, so check 120 out of 200.",
+        "120 / 200 = 0.60, or 60%, which is more than half.",
+        "The choice 'More than half of the students (120 of 200) prefer the afternoon' uses the data accurately and supports the claim."
+      ],
+      "answer": "60% (120 of 200) prefer the afternoon"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a trend",
+      "problem": "A table shows the cost to make one unit as production grows: 100 units, $5.00 each; 200 units, $4.20 each; 400 units, $3.60 each. A student claims the cost per unit fell as production rose. Which choice best supports this?",
+      "steps": [
+        "The claim is about a trend over rising production.",
+        "The choice that gives the two ends of the trend, 100 units at $5.00 and 400 units at $3.60, shows the fall.",
+        "A choice that gives only the 200-unit cost shows no change."
+      ],
+      "answer": "As production rose from 100 to 400 units, the cost per unit fell from $5.00 to $3.60"
+    },
+    {
+      "type": "text",
+      "title": "Units and labels",
+      "body": "Check the units before comparing. A graph in thousands shows 5 as 5,000. A percent and a count are not the same: 30% of 200 is 60 people. Also read the title to see what group the data covers.\n\nWatch the direction of a comparison. 'Twice as many as' and 'half as many as' are not the same."
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Using a number from the wrong row or column.",
+        "Reading a percent as a count, or a count as a percent.",
+        "Choosing a choice that is accurate but does not help the claim.",
+        "Ignoring the units, such as thousands or percent.",
+        "Saying 'every' or 'always' when the data only shows a trend."
+      ]
     },
     {
       "type": "key_points",
@@ -55,5 +98,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

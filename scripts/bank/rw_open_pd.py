@@ -435,11 +435,20 @@ def build() -> list[dict]:
     return iai1() + iai2() + cas1() + cas2()
 
 
-if __name__ == "__main__":
+def build_final() -> list[dict]:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from common import apply_approvals  # noqa: E402
+    import rw_errata  # noqa: E402
+    import rw_errata_s6  # noqa: E402
+    import s6_text  # noqa: E402
+    from common import apply_approvals, apply_versions  # noqa: E402
 
-    items = apply_approvals(build())  # approved only through content/sat/review/approvals*.json
+    items = [s6_text.apply(rw_errata.apply(it, rw_errata_s6.TABLE)) for it in build()]
+    apply_versions(items)  # an edited item moves to a new version (bump_versions.py)
+    return apply_approvals(items)  # approved only through content/sat/review/approvals*.json
+
+
+if __name__ == "__main__":
+    items = build_final()
     OUT.write_text(json.dumps({
         "batch": "rw-open-public-domain",
         "note": ("Reading and Writing questions on public-domain literary excerpts. Drafts: keys are "

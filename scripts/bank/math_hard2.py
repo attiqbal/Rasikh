@@ -9,7 +9,7 @@ from fractions import Fraction
 from statistics import pstdev
 
 import sympy as sp
-from common import Maker, fmt, money, quad
+from common import Maker, art, fmt, money, quad
 
 x, y = sp.symbols("x y")
 
@@ -178,8 +178,8 @@ def h2_mixture(m: Maker):
     v, add = k * (hi - mid), k * (mid - lo)
     t = sp.Symbol("t")
     assert sp.solve(sp.Eq(v * lo + t * hi, mid * (v + t)), t) == [add]
-    m.spr(6, f"A lab has {v} liters of a {lo}% saline solution. How many liters of a {hi}% saline solution must be added to the {lo}% solution to make a solution that is {mid}% saline?", add,
-          f"The salt in the mixture is {v}({lo/100:g}) + t({hi/100:g}) = {mid/100:g}({v} + t). Collecting terms gives {hi - mid}/100 * t = {mid - lo}/100 * {v}, so t = {add}.")
+    m.spr(6, f"A lab has {v} liters of {art(lo)} {lo}% saline solution. How many liters of {art(hi)} {hi}% saline solution must be added to the {lo}% solution to make a solution that is {mid}% saline?", add,
+          f"The salt in the mixture is {v}({lo/100:g}) + t({hi/100:g}) = {mid/100:g}({v} + t). Collecting terms gives {(hi - mid) / 100:g}t = {(mid - lo) * v / 100:g}, so t = {add}.")
 
 
 def h2_reverse_successive(m: Maker):

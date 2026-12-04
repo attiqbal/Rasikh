@@ -54,7 +54,11 @@ def import_items(session: Session, items: list[dict[str, Any]],
                 id=qid, exam_code=exam, section=item["section"], domain=item["domain"],
                 skill_id=item["skill_id"]
             )
-            .on_conflict_do_nothing(index_elements=[Question.id])
+            .on_conflict_do_update(  # a new version may re-file the question under another skill
+                index_elements=[Question.id],
+                set_={"section": item["section"], "domain": item["domain"],
+                      "skill_id": item["skill_id"]},
+            )
         )
         content = content_of(item)
         digest = hash_of(content)

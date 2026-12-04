@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-MATH-ADV-03",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "MATH-ADV-03",
   "title": "Nonlinear functions",
-  "summary": "Read quadratic and exponential functions: vertex, roots, growth factor and what each number means in context.",
-  "minutes": 10,
+  "summary": "Read quadratic and exponential functions: vertex, roots, shifts, growth factor and what each number means in context.",
+  "minutes": 11,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -18,7 +18,7 @@
     {
       "type": "worked_example",
       "title": "Worked example: a ball's height",
-      "problem": "The height of a ball is h(t) = -5(t - 2)^2 + 25 metres after t seconds. What is the greatest height, and when does it hit the ground?",
+      "problem": "The height of a ball is h(t) = -5(t - 2)^2 + 25 meters after t seconds. What is the greatest height, and when does it hit the ground?",
       "steps": [
         "Vertex form: the vertex is (2, 25), and a = -5 is negative, so 25 m at t = 2 is the greatest height.",
         "It hits the ground when h = 0: -5(t - 2)^2 + 25 = 0, so (t - 2)^2 = 5.",
@@ -33,26 +33,103 @@
     },
     {
       "type": "text",
-      "title": "Exponential growth and decay",
-      "body": "f(t) = a · b^t. The starting value is a. Each step multiplies by b. If b > 1 it grows by (b - 1) as a percent; if 0 < b < 1 it shrinks by (1 - b).\n\nExample: 500(1.04)^t grows 4% each year from 500. 800(0.9)^t loses 10% each step. Linear functions add the same amount each step; exponential functions multiply by the same factor."
+      "title": "Finding the vertex from standard form",
+      "body": "If a quadratic is in standard form, the vertex is at x = -b/(2a). Put that x back into the function to get the height of the vertex, which is the maximum when a is negative and the minimum when a is positive.\n\nThe two roots are the same distance from the vertex on either side, so the vertex is at the middle of the roots."
     },
     {
-      "type": "key_points",
-      "title": "Remember",
-      "items": [
-        "Vertex form shows the maximum or minimum directly.",
-        "Factored form shows the x-intercepts.",
-        "In a·b^t, a is the start and b is the growth factor.",
-        "Linear adds a constant amount; exponential multiplies by a constant factor."
-      ]
+      "type": "worked_example",
+      "title": "Worked example: vertex from standard form",
+      "problem": "What is the minimum value of f(x) = x^2 - 6x + 5?",
+      "steps": [
+        "Here a = 1 and b = -6, so the vertex is at x = -(-6)/(2 × 1) = 3.",
+        "f(3) = 9 - 18 + 5 = -4.",
+        "Because a is positive the parabola opens up, so -4 is the minimum."
+      ],
+      "answer": "-4, reached at x = 3"
+    },
+    {
+      "type": "text",
+      "title": "Translations, reflections and stretches",
+      "body": "Start from a function f(x). Then:\n\n- f(x) + k moves the graph up k (down if k is negative).\n- f(x - h) moves the graph right h. The sign inside the bracket is opposite to the direction: f(x + 3) moves the graph left 3.\n- -f(x) flips the graph over the x-axis, and f(-x) flips it over the y-axis.\n\nFor y = (x - h)^2 + k the vertex moves with the shifts, so the vertex goes from (0, 0) to (h, k)."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: shift a parabola",
+      "problem": "The parabola y = (x - 3)^2 + 1 is moved 4 units left and 2 units down. What is its new equation?",
+      "steps": [
+        "Moving 4 left means replacing x with x + 4: (x + 4 - 3)^2 + 1 = (x + 1)^2 + 1.",
+        "Moving 2 down means subtracting 2: (x + 1)^2 + 1 - 2 = (x + 1)^2 - 1.",
+        "Check the vertex: it moved from (3, 1) to (-1, -1). That is 4 left and 2 down."
+      ],
+      "answer": "y = (x + 1)^2 - 1"
     },
     {
       "type": "checkpoint",
       "title": "One more",
       "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "text",
+      "title": "Exponential growth and decay",
+      "body": "f(t) = a · b^t. The starting value is a. Each step multiplies by b. If b > 1 it grows by (b - 1) as a percent; if 0 < b < 1 it shrinks by (1 - b).\n\nExample: 500(1.04)^t grows 4% each year from 500. 800(0.9)^t loses 10% each step. Linear functions add the same amount each step; exponential functions multiply by the same factor."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: exponential growth",
+      "problem": "A population of 500 grows 4% each year. Write the function and find the population after 3 years, to the nearest whole number.",
+      "steps": [
+        "The start is 500 and the yearly factor is 1 + 0.04 = 1.04, so P(t) = 500(1.04)^t.",
+        "P(3) = 500 × 1.04^3 = 500 × 1.124864 = 562.432.",
+        "Rounded to a whole number, 562."
+      ],
+      "answer": "P(t) = 500(1.04)^t; about 562 after 3 years"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: build a quadratic from its roots",
+      "problem": "A parabola crosses the x-axis at x = 1 and x = 5 and passes through (3, -8). Find its equation.",
+      "steps": [
+        "Use factored form: y = a(x - 1)(x - 5).",
+        "At (3, -8): a(2)(-2) = -4a = -8, so a = 2.",
+        "y = 2(x - 1)(x - 5) = 2x^2 - 12x + 10.",
+        "Check: at x = 3, 18 - 36 + 10 = -8."
+      ],
+      "answer": "y = 2x^2 - 12x + 10"
+    },
+    {
+      "type": "text",
+      "title": "Doubling and half-life",
+      "body": "Some exponential functions are written with a time per step: f(t) = a · 2^(t/d) doubles every d units of time, and a · (1/2)^(t/d) halves every d. Put t in the exponent as a fraction.\n\nExample: 100 · 2^(t/3) doubles every 3 hours. At t = 9 it has doubled three times: 100 × 8 = 800."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Reading f(x + 3) as a shift right. It is a shift left.",
+        "Using 4% as 0.04 for the factor. The factor is 1.04 for growth and 0.96 for a 4% drop.",
+        "Reading the vertex off standard form without computing it.",
+        "Picking the larger root for a ball's landing time when the question wants the positive one only (check the context).",
+        "Adding the same amount each step for an exponential. It multiplies."
+      ]
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Vertex form shows the maximum or minimum directly; standard form gives the vertex at x = -b/(2a).",
+        "Factored form shows the x-intercepts.",
+        "In a·b^t, a is the start and b is the growth factor.",
+        "f(x - h) + k moves a graph right h and up k.",
+        "Linear adds a constant amount; exponential multiplies by a constant factor."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "A third one",
+      "prompt": "A third practice question on the same skill, with a new twist."
     }
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

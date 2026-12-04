@@ -5,11 +5,11 @@
  "items": [
   {
    "question_id": "GM-VR-01-AC2001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Town planner: The village of Hollinford should convert the unused rail spur behind its library into a walking path. The spur has carried no trains for over a decade, and the regional rail authority has offered to transfer the land to the village at no cost. Moreover, a survey of residents found that the lack of safe walking routes is their most frequent complaint about the village center.\n\nWhich of the following most accurately expresses the main conclusion of the planner's argument?",
@@ -18,18 +18,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -39,16 +38,15 @@
     "D) Walking paths are the most effective way to make any village center safer.",
     "E) Residents of Hollinford complain most often about the lack of safe walking routes."
    ],
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GM-VR-01-AC2002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Biologist: Many gardeners assume that the brightly colored beetles found on marrow vines damage the plants. In fact, these beetles feed mainly on aphids, which are among the marrow vine's most destructive pests. So gardeners who remove the beetles may be making their aphid problems worse.\n\nThe claim that the beetles feed mainly on aphids plays which of the following roles in the biologist's argument?",
@@ -57,18 +55,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -78,16 +75,15 @@
     "D) It is the main conclusion that the biologist's argument is intended to establish.",
     "E) It is a consideration the biologist concedes counts against the conclusion."
    ],
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GM-VR-01-AC2003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Some analysts claim that Dunmore Ceramics' decision to move its kiln operations to a newer facility will raise the firm's costs, because the new facility's rent is higher. But this view overlooks the fact that the new kilns use roughly half as much fuel, and fuel, not rent, is the firm's largest operating expense. The move is therefore likely to lower Dunmore's overall operating costs.\n\nWhich of the following most accurately states the main conclusion of the argument?",
@@ -96,18 +92,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -117,16 +112,15 @@
     "D) The move will probably reduce Dunmore's overall operating costs.",
     "E) The new kilns use about half as much fuel as the kilns Dunmore now uses."
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-VR-01-AC2004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Kesterline, a mid-sized city, introduced free weekend parking downtown last year to attract shoppers. **Weekend sales at downtown shops have since risen by twelve percent.** Some council members credit the parking policy for this rise. However, sales at shops in the city's outlying districts, where parking was always free, rose by a similar amount over the same period. **The parking policy, therefore, is probably not the main reason for the downtown increase.**\n\nIn the argument, the two portions in boldface play which of the following roles?",
@@ -135,18 +129,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -156,16 +149,15 @@
     "D) The first is the argument's main conclusion; the second is an objection that the argument raises against it.",
     "E) The first is a development whose cause is in dispute; the second is the argument's conclusion about that cause."
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-VR-01-AC2005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Pellham: Our book club should switch its meetings from Tuesday to Thursday, since more members have said Thursday suits them.\nArnaud: By that reasoning we should meet on Saturday, since even more members said Saturday suits them. Yet you yourself have argued against Saturday meetings because the library is closed that day.\n\nArnaud responds to Pellham's argument by",
@@ -174,18 +166,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -195,16 +186,15 @@
     "D) questioning whether the preferences members state match how often they actually attend",
     "E) disputing Pellham's claim that more members prefer Thursday to Tuesday"
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-VR-01-AC2006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Fernvale's water utility plans to install meters that report usage hourly rather than monthly, expecting households to cut consumption once they can see it in detail. **Critics point out that in the neighboring town of Alcott, where similar meters were installed, household consumption barely changed.** But Alcott's meters were read only by the utility; households had no way to see the hourly data. **Fernvale's meters, by contrast, will display usage on a screen inside each home.** So the Alcott experience gives little reason to doubt the utility's expectation.\n\nIn the argument above, the two boldfaced portions play which of the following roles?",
@@ -213,18 +203,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -234,16 +223,15 @@
     "D) The first is evidence cited against the utility's expectation; the second helps justify discounting that evidence.",
     "E) The first is a prediction the argument defends; the second is a consideration that weighs against that prediction."
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-01-AC2007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Museum director: Our proposal to extend weekday opening hours to 8 p.m. would require hiring additional evening staff. The added wage costs would exceed any plausible gain in admission revenue, since our surveys show that evening visits would mostly replace daytime visits rather than add new ones. Extending the hours would therefore strain our budget. Since we cannot afford further strain this year, we should not adopt the proposal now.\n\nWhich of the following most accurately expresses the main conclusion of the director's argument?",
@@ -252,18 +240,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -273,16 +260,15 @@
     "D) Evening visits would mostly replace daytime visits rather than add new ones.",
     "E) The cost of evening staff would be greater than any likely gain in admission revenue."
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-01-AC2008",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Economist: Some argue that the new toll on the Brannock Bridge will push commuters onto the free Elm Street crossing and so worsen congestion there. It is true that some drivers will switch routes. However, the toll revenue is dedicated to expanding the ferry service, which planners expect to take more cars off both crossings than the toll diverts to Elm Street. On balance, then, the toll should ease congestion at Elm Street rather than worsen it.\n\nThe statement that some drivers will switch routes plays which of the following roles in the economist's argument?",
@@ -291,18 +277,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -312,16 +297,15 @@
     "D) It concedes a point that tends to favor the position the economist argues against.",
     "E) It is the main conclusion that the economist's argument seeks to establish."
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-01-AC2009",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Rowan: Quillon Software's new tablet app received far fewer downloads in its first month than Quillon's phone app did in its first month. So the tablet app is a commercial failure.\nImelda: There are far fewer tablet owners than phone owners. The tablet app's first-month downloads amount to a larger share of tablet owners than the phone app's downloads did of phone owners.\n\nImelda responds to Rowan by",
@@ -330,18 +314,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -351,16 +334,15 @@
     "D) arguing that download figures are irrelevant to whether an app succeeds commercially",
     "E) denying that the tablet app received fewer downloads than the phone app did"
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-01-AC2010",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Tarrow Mills, a textile maker, is considering replacing its older looms with automated models. **The automated looms would reduce labor costs by about a third.** Nonetheless, the switch may not improve the firm's profitability. Tarrow's customers value its fabrics largely for the slight irregularities in weave that the older looms produce, and **the automated looms produce perfectly uniform fabric.** If customers responded by turning to competitors, the savings on labor could easily be outweighed by lost sales.\n\nIn the argument, the two boldfaced portions play which of the following roles?",
@@ -369,18 +351,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -390,16 +371,15 @@
     "D) The first is the argument's main conclusion; the second is a consideration that weighs against that conclusion.",
     "E) The first and the second are both offered as evidence that switching looms would improve the firm's profitability."
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-02-AC2001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-02",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-06",
    "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "At Harlow Community College, every student enrolled in the advanced pottery course must already have completed the introductory ceramics course. The introductory ceramics course is offered only in the autumn term. Bettina is enrolled in the advanced pottery course this spring.\n\nIf the statements above are true, which of the following must also be true?",
@@ -408,18 +388,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -429,16 +408,15 @@
     "D) Bettina completed the introductory ceramics course during the most recent autumn term.",
     "E) Bettina completed the introductory ceramics course during an autumn term."
    ],
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GM-VR-02-AC2002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-02",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-06",
    "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "In the Pinecrest neighborhood, most households that own a dog also own a car, and every household that owns a car has a garage.\n\nIf the statements above are true, which of the following must also be true of Pinecrest?",
@@ -447,18 +425,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -468,16 +445,15 @@
     "D) Most households that have a garage own a dog.",
     "E) Most households that own a dog have a garage."
    ],
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GM-VR-02-AC2003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-02",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The Vellmar Regional Orchestra sold more season subscriptions this year than it did last year. However, its total revenue from season subscriptions was lower this year than last year.\n\nIf the statements above are true, which of the following must also be true?",
@@ -486,18 +462,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -507,16 +482,15 @@
     "D) The orchestra raised its single-ticket prices this year.",
     "E) Fewer people attended the orchestra's concerts this year than last year."
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-VR-02-AC2004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-02",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Each of the twelve vendors at the Brightwater farmers' market pays a weekly stall fee of either $20 or $35, depending on the size of the stall. Last Saturday the market collected exactly $300 in stall fees from those twelve vendors, and from no one else.\n\nIf the statements above are true, which of the following must be true?",
@@ -525,18 +499,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -546,16 +519,15 @@
     "D) Exactly four of the vendors paid the $35 fee last Saturday.",
     "E) More vendors paid the $35 fee than paid the $20 fee last Saturday."
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-VR-02-AC2005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-02",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Every film shown at the Larkspur Lane cinema's summer festival was either a comedy or a documentary. None of the documentaries shown ran longer than ninety minutes, and every film at the festival that ran longer than ninety minutes sold out.\n\nIf the statements above are true, which of the following must be true?",
@@ -564,18 +536,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -585,16 +556,15 @@
     "D) Every film at the festival that sold out was a comedy.",
     "E) None of the documentaries shown at the festival sold out."
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-VR-02-AC2006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-02",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "In Corvant County, the number of licensed home bakers rose by 40 percent between 2020 and 2024, while the county's population grew by only 5 percent. Over the same period, the total quantity of baked goods sold by licensed home bakers in the county stayed about the same.\n\nWhich of the following is most strongly supported by the information above?",
@@ -603,18 +573,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -624,16 +593,15 @@
     "D) Most of the licensed home bakers in 2024 had moved to the county after 2020.",
     "E) Demand for baked goods in Corvant County fell between 2020 and 2024."
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-02-AC2007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-02",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Brookhaven Logistics' next-day delivery guarantee covers a parcel if, and only if, the parcel weighs under 10 kilograms and is dropped off before 3 p.m. Last Monday, every parcel dropped off at Brookhaven's Ridley depot arrived the next day, but some of those parcels were not covered by the guarantee.\n\nIf the statements above are true, which of the following must be true of the parcels dropped off at the Ridley depot last Monday?",
@@ -642,18 +610,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -663,16 +630,15 @@
     "D) At least one weighed 10 kilograms or more, or was dropped off at 3 p.m. or later.",
     "E) At least one of them was dropped off at 3 p.m. or later."
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-02-AC2008",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-02",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "In the town of Ellsby, each of the three bus routes stops at the central station. Route 1 and Route 2 share no stops other than the central station. Every stop on Route 3 is also a stop on Route 1 or Route 2 or both. The Gable Street stop, which is not the central station, is on Route 3.\n\nIf the statements above are true, which of the following must be true?",
@@ -681,18 +647,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -702,16 +667,15 @@
     "D) Every stop on Route 1 is also a stop on Route 3.",
     "E) Route 3 has fewer stops than either Route 1 or Route 2 has."
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-02-AC2009",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-02",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A study of Dalbury's public libraries found that the branches that extended their weekend opening hours saw no increase in the total number of books borrowed per week. At those same branches, however, the number of books borrowed on weekends rose substantially after the change.\n\nWhich of the following is most strongly supported by the information above?",
@@ -720,18 +684,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -741,16 +704,15 @@
     "D) Extending weekend hours reduced the total number of visitors to those branches.",
     "E) Branches that did not extend their weekend hours saw weekend borrowing decline."
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-02-AC2010",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-02",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-06",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Of all the revenue that Faywood Outdoor earned last year, tents accounted for a larger share than they had the year before. Nonetheless, Faywood's revenue from tents was lower last year than the year before.\n\nIf the statements above are true, which of the following must be true?",
@@ -759,18 +721,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-cr-easy-medium.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
     }
    },
    "options": [
@@ -780,8 +741,7 @@
     "D) Faywood sold fewer tents last year than it did the year before.",
     "E) Faywood's revenue from products other than tents fell by a larger percentage than its tent revenue did."
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-03-AC2001",

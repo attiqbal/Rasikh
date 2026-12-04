@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -27,7 +28,7 @@ SKILLS = {s["name"]: s for s in json.loads(
 LETTERS = "ABC"
 
 
-def fmt(kind: str, x: float) -> str:
+def _fmt(kind: str, x: float) -> str:
     sign = "+" if x > 0 and kind.endswith("signed") else ""
     if kind in ("money", "money_signed"):
         neg = "-" if x < 0 else ""
@@ -43,6 +44,14 @@ def fmt(kind: str, x: float) -> str:
     if kind == "days":
         return f"{x:.0f} days"
     return f"{x:g}"
+
+
+_NEG_ZERO = re.compile(r"(?<![\d.,])[-+](?=\$?0(?:\.0+)?(?![\d.,]))")
+
+
+def fmt(kind: str, x: float) -> str:
+    """Format an option; a value that rounds to zero prints as plain zero (never "-0.00" or "+0.0%")."""
+    return _NEG_ZERO.sub("", _fmt(kind, x))
 
 
 def build_item(family, rnd: random.Random, serial: int):
@@ -107,7 +116,7 @@ def main() -> None:
             seen.add(it["stem"])
             items.append(it)
             made += 1
-    items = approvals.stamp(items, "cfa-l1")
+    items = approvals.stamp(approvals.apply_bumps(items, "cfa-l1"), "cfa-l1")
     text = json.dumps({"exam": "cfa-l1", "batch": 1, "items": items}, indent=1,
                       ensure_ascii=False) + "\n"
     if args.check:

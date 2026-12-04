@@ -24,6 +24,7 @@ import rw_cas1  # noqa: E402
 import rw_data  # noqa: E402
 import rw_eoi1  # noqa: E402
 import rw_errata  # noqa: E402
+import rw_errata_s6  # noqa: E402
 import rw_evidence  # noqa: E402
 import rw_iai3_fix  # noqa: E402
 import rw_long1  # noqa: E402
@@ -32,6 +33,7 @@ import rw_pass1  # noqa: E402
 import rw_pass2  # noqa: E402
 import rw_sec1  # noqa: E402
 import rw_sec2  # noqa: E402
+import rw_sec2_why  # noqa: E402
 import rw_synth  # noqa: E402
 import rw_topup_cas2  # noqa: E402
 import rw_topup_cas3  # noqa: E402
@@ -52,6 +54,7 @@ import rw_topup_b14  # noqa: E402
 import rw_topup_sec  # noqa: E402
 import rw_topup_speech  # noqa: E402
 import rw_transitions  # noqa: E402
+import s6_text  # noqa: E402
 from common import ROOT, apply_approvals, apply_versions, write_batch  # noqa: E402
 
 FILES = {
@@ -120,7 +123,10 @@ def build() -> dict[str, list[dict]]:
             it = rw_errata.apply(it, rw_balance_iai1.BALANCE)
             it = rw_errata.apply(it, rw_balance_iai2.BALANCE)
             it = rw_errata.apply(it, rw_balance_misc.BALANCE)
+            it = rw_errata.apply(it, rw_errata_s6.TABLE)
             it = rw_transitions.improve(it)
+            it = rw_sec2_why.apply(it)
+            it = s6_text.apply(it)
             out[it["domain"]].append(rw_evidence.annotate(rw_errata.apply_band(it)))
     for items in out.values():
         apply_versions(items)

@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-RW-CAS-01",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "RW-CAS-01",
   "title": "Words in context",
-  "summary": "Choose the word that fits both the meaning and the tone of the sentence it completes.",
-  "minutes": 7,
+  "summary": "Work out the meaning and tone of a word from context: predict, use clues, test each choice, and match strength.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -37,6 +37,60 @@
       "body": "Some questions ask what a familiar word means in this sentence. A word like 'sharp' can mean pointed, clever, sudden or harsh. Replace the word with each choice and read the sentence again; only one keeps the meaning.\n\nPrecision matters too. 'Big' and 'enormous' are close, but if the text says the change was slight, neither fits."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: a word with many meanings",
+      "problem": "In the sentence 'Prices showed a sharp drop in March', which meaning of 'sharp' fits best: pointed, clever, or sudden and steep?",
+      "steps": [
+        "Try each meaning in place of 'sharp': 'a pointed drop' and 'a clever drop' do not make sense.",
+        "'A sudden and steep drop' fits a fall in prices.",
+        "The context (prices, a drop) decides the meaning, not the word alone."
+      ],
+      "answer": "Sudden and steep"
+    },
+    {
+      "type": "text",
+      "title": "Tone and strength",
+      "body": "Words with similar meanings can carry different feelings. 'Thrifty' praises someone who saves money; 'stingy' criticizes the same habit. If the author's tone is warm, choose the warm word. If the text is neutral and scientific, choose the plain, exact one.\n\nAlso match strength: 'unusual' is weaker than 'bizarre', and 'rose' is weaker than 'soared'."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: tone",
+      "problem": "Unlike her outspoken predecessor, the new director is quite _______, rarely sharing her opinions in meetings. Which word fits best: reserved, boisterous, or reckless?",
+      "steps": [
+        "'Unlike her outspoken predecessor' sets up a contrast: the director is not outspoken.",
+        "'Rarely sharing her opinions' restates the missing idea.",
+        "'Reserved' means quiet and keeping thoughts to yourself. 'Boisterous' is the opposite and 'reckless' is unrelated."
+      ],
+      "answer": "reserved"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a cause clue",
+      "problem": "Because the ground was so _______ after months without rain, farmers could not plant seeds. Which word fits: parched, fertile, or soggy?",
+      "steps": [
+        "The cause given is 'months without rain'.",
+        "Ground after no rain is very dry: parched.",
+        "'Fertile' and 'soggy' do not follow from a lack of rain."
+      ],
+      "answer": "parched"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Choosing the most familiar meaning of a word without testing it in the sentence.",
+        "Choosing an impressive-sounding word that does not match the clue.",
+        "Ignoring tone: a negative word where the text is positive.",
+        "Skipping the contrast word (but, although, unlike) near the blank.",
+        "Not reading the whole sentence before choosing."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -54,5 +108,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

@@ -1,10 +1,10 @@
 {
   "lesson_id": "LESSON-RW-CAS-03",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "RW-CAS-03",
   "title": "Cross-text connections",
-  "summary": "Compare two short texts on the same topic and predict how one author would respond to the other.",
+  "summary": "Compare two short texts: find each author's point, name the relationship, and match how strongly one text pushes back on the other.",
   "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
@@ -38,10 +38,53 @@
       "body": "Disagreement comes in sizes. 'Completely wrong' is rare; 'incomplete' or 'overstated' is common. Choose the choice that matches how strongly the second text actually pushes back.\n\nAlso check direction: the question may ask how Text 1's author would respond to Text 2. Keep the names straight."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: one text supports the other",
+      "problem": "Text 1: A sleep researcher argues that a good night's sleep improves memory. Text 2: In a study, students who napped after studying recalled more words than students who stayed awake. How does Text 2 relate to Text 1?",
+      "steps": [
+        "Text 1 makes a claim: sleep improves memory.",
+        "Text 2 reports a study in which sleep (a nap) was linked to better recall.",
+        "So Text 2 gives evidence that supports Text 1's claim."
+      ],
+      "answer": "It offers evidence that supports the claim in Text 1"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a qualification",
+      "problem": "Text 1: Electric buses cut a city's air pollution. Text 2: A transport analyst agrees, but notes that the gain depends on how the electricity is made. How would Text 2's author respond to Text 1?",
+      "steps": [
+        "Text 2 agrees with the basic claim.",
+        "'But ... depends on' adds a condition.",
+        "So the response accepts the claim in part and qualifies it."
+      ],
+      "answer": "By agreeing in general but adding a condition"
+    },
+    {
+      "type": "text",
+      "title": "Beware of borrowed claims",
+      "body": "A trap choice gives Text 2's view to Text 1's author, or the reverse. Before you choose, check each half of the choice against the right text.\n\nAlso check scope: if Text 2 says 'some', a choice saying 'all' is too strong."
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Mixing up which author holds which view.",
+        "Choosing 'strongly disagrees' when the second text only adds a condition.",
+        "Using your own knowledge of the topic instead of the two texts.",
+        "Choosing a choice that is true of only one text.",
+        "Missing hedges such as 'some', 'often' and 'may'."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
-        "Summarise each text in a few words before reading the choices.",
+        "Summarize each text in a few words before reading the choices.",
         "Name the relationship: agree, disagree, qualify or add.",
         "Match the strength of the disagreement.",
         "Check which author is responding to which."
@@ -55,5 +98,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-RW-IAI-02",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "RW-IAI-02",
   "title": "Command of evidence: textual",
-  "summary": "Pick the quotation or finding that most directly supports, weakens or illustrates a claim.",
-  "minutes": 8,
+  "summary": "Choose the evidence that best supports, weakens or illustrates a claim, including quotations from stories and poems.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -38,6 +38,49 @@
       "body": "Read the question word carefully. Support means the evidence makes the claim more likely. Weaken means it makes the claim less likely. Illustrate means it is an example of what the claim describes.\n\nFor a poem or story, the claim is often about a character's feeling or a theme. Pick the line that shows that exact feeling, not a line that is merely about the same subject."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: weaken a claim",
+      "problem": "Claim: students who take notes by hand remember more than students who type. Which finding would most weaken the claim?",
+      "steps": [
+        "To weaken, find a result that makes the claim less likely.",
+        "A finding that handwriting students remembered more would support it.",
+        "A finding that the two groups remembered the same amount weakens it."
+      ],
+      "answer": "A study in which typists and hand-writers remembered the same amount"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a line that shows a feeling",
+      "problem": "Claim: the narrator of a poem feels homesick. Choices: (A) 'The harbor was busy with boats and gulls.' (B) 'I kept a jar of my mother's soil on the windowsill.' (C) 'The city lights glittered all night.' Which line best supports the claim?",
+      "steps": [
+        "Homesick means missing home.",
+        "A and C describe where the narrator is, not a feeling about home.",
+        "B shows the narrator holding on to a piece of home, so it best shows homesickness."
+      ],
+      "answer": "B"
+    },
+    {
+      "type": "text",
+      "title": "Evidence for a hypothesis",
+      "body": "A hypothesis predicts a result. The best support is a finding that matches the prediction, and the best weakening is one that goes against it.\n\nCheck how much the finding proves. A result from one small test supports a claim only a little; a result from many trials supports it more."
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Choosing evidence that is true but about something else.",
+        "Choosing evidence that supports only half of the claim.",
+        "Mixing up support and weaken.",
+        "Choosing a quotation that matches the topic but not the feeling.",
+        "Ignoring how much evidence there is: one small test proves little."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -55,5 +98,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

@@ -16,7 +16,7 @@ export const post: BlogPost = {
     "The examples below are written for this guide and are not taken from any test.",
   ],
   blocks: [
-    { t: "p", text: "Conventions questions look like they test your ear. They mostly test a short list of rules. If you learn to recognise the rule behind the question, the correct choice usually becomes obvious. Here are four common traps, each with a simple check." },
+    { t: "p", text: "Conventions questions look like they test your ear. They mostly test a short list of rules. If you learn to recognize the rule behind the question, the correct choice usually becomes obvious. Here are four common traps, each with a simple check." },
     { t: "h2", text: "1. The comma splice" },
     { t: "p", text: "**Example:** The lab opened early, the students were already waiting." },
     { t: "p", text: "Two complete sentences are joined by only a comma. That is a comma splice. **Check:** can each half stand alone as a sentence? If yes, a comma is not enough." },
@@ -41,5 +41,5 @@ export const post: BlogPost = {
   ],
   sources: [{ label: "College Board: SAT test structure", url: "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure" }],
   related: ["learn-from-your-mistakes", "digital-sat-format", "sat-math-mistakes"],
-  cta: { label: "Practise Standard English Conventions", href: "/courses/sat" },
+  cta: { label: "Practice Standard English Conventions", href: "/courses/sat" },
 };

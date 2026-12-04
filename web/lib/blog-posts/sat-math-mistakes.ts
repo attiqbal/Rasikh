@@ -26,7 +26,7 @@ export const post: BlogPost = {
     { t: "p", text: "**Example:** A car travels 150 miles in 2.5 hours. How many miles does it travel in 30 minutes at the same speed?" },
     { t: "p", text: "The speed is 150 ÷ 2.5 = 60 miles per hour. Thirty minutes is 0.5 hours, so the car covers 30 miles. Using 30 as the number of hours would give a wildly wrong answer. **Check:** write the unit next to every number and make them match before you calculate." },
     { t: "h2", text: "4. Entering a student-produced response badly" },
-    { t: "p", text: "Some questions have no answer choices. You type the answer. The test accepts only certain forms and shows a preview of what you entered. **Check:** read the preview, and follow the entry rules in the test directions. Practise typing answers during your preparation so it is not new on test day." },
+    { t: "p", text: "Some questions have no answer choices. You type the answer. The test accepts only certain forms and shows a preview of what you entered. **Check:** read the preview, and follow the entry rules in the test directions. Practice typing answers during your preparation so it is not new on test day." },
     { t: "h2", text: "5. Not checking" },
     { t: "p", text: "A calculator is allowed on all of Math, and the test app includes a graphing one. Use it to check, not only to compute. Substitute your answer back into the equation. Graph two lines to see where they cross. For multiple-choice questions, trying the answer choices can be faster than solving." },
     { t: "h2", text: "Build the habit" },
@@ -34,5 +34,5 @@ export const post: BlogPost = {
   ],
   sources: [{ label: "College Board: Math on the SAT", url: "https://satsuite.collegeboard.org/sat/whats-on-the-test/math/overview" }],
   related: ["learn-from-your-mistakes", "sat-time-per-question", "sat-reading-writing-mistakes"],
-  cta: { label: "Practise SAT Math skill by skill", href: "/courses/sat" },
+  cta: { label: "Practice SAT Math skill by skill", href: "/courses/sat" },
 };

@@ -249,8 +249,8 @@
     },
     {
       "question_id": "GRE-B001-007",
-      "version": 1,
-      "status": "approved",
+      "version": 2,
+      "status": "draft",
       "section": "verbal_reasoning",
       "domain": "Reading Comprehension",
       "skill_id": "GRE-VR-04",
@@ -264,29 +264,23 @@
       "author": "Claude (AI-assisted draft)",
       "estimated_time_seconds": 75,
       "created_at": "2026-11-09",
-      "updated_at": "2026-11-09",
+      "updated_at": "2026-12-04",
       "stimulus": "Urban beekeeping has grown quickly in cities such as London and New York. Supporters argue that rooftop hives help pollinate nearby gardens and give residents a link to nature. Some ecologists caution, however, that dense colonies of managed honeybees can compete for scarce flowers with wild pollinators, which are often better suited to local plants. The ecologists do not call for a ban; they suggest that cities pair new hives with plantings of native flowers.",
       "options": [
         "A) It reports a study showing that gardens near hives grow faster.",
         "B) It presents a popular practice, a concern about it, and a way to ease the concern.",
         "C) It explains why rooftop hives produce more honey than rural hives.",
         "D) It compares honeybees with wild pollinators in terms of lifespan.",
-        "E) It argues that urban beekeeping should be banned."
+        "E) It argues that rooftop hives do more harm to cities than good."
       ],
-      "reviewer": "Atif (delegated, AI-verified)",
       "validation_results": {
-        "approval": {
-          "approval_id": "approved-2026-11-11-ai",
-          "date": "2026-11-11",
-          "method": "ai-blind-solve-v3",
-          "provisional": true
-        }
+        "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve"
       }
     },
     {
       "question_id": "GRE-B001-008",
-      "version": 1,
-      "status": "approved",
+      "version": 2,
+      "status": "draft",
       "section": "verbal_reasoning",
       "domain": "Reading Comprehension",
       "skill_id": "GRE-VR-04",
@@ -300,29 +294,23 @@
       "author": "Claude (AI-assisted draft)",
       "estimated_time_seconds": 55,
       "created_at": "2026-11-09",
-      "updated_at": "2026-11-09",
+      "updated_at": "2026-12-04",
       "stimulus": "Urban beekeeping has grown quickly in cities such as London and New York. Supporters argue that rooftop hives help pollinate nearby gardens and give residents a link to nature. Some ecologists caution, however, that dense colonies of managed honeybees can compete for scarce flowers with wild pollinators, which are often better suited to local plants. The ecologists do not call for a ban; they suggest that cities pair new hives with plantings of native flowers.",
       "options": [
         "A) spread disease to native plants",
         "B) make residents less connected to nature",
         "C) lose their way between rooftop hives",
-        "D) compete with wild pollinators for limited flowers",
+        "D) draw on the same limited supply of flowers as wild pollinators",
         "E) pollinate gardens less effectively than wild insects"
       ],
-      "reviewer": "Atif (delegated, AI-verified)",
       "validation_results": {
-        "approval": {
-          "approval_id": "approved-2026-11-11-ai",
-          "date": "2026-11-11",
-          "method": "ai-blind-solve-v3",
-          "provisional": true
-        }
+        "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve"
       }
     },
     {
       "question_id": "GRE-B001-009",
-      "version": 1,
-      "status": "approved",
+      "version": 2,
+      "status": "draft",
       "section": "verbal_reasoning",
       "domain": "Reading Comprehension",
       "skill_id": "GRE-VR-05",
@@ -330,35 +318,29 @@
       "answer_type": "multiple_choice",
       "stem": "Which of the following can most reasonably be inferred from the passage?",
       "correct_answer": "E",
-      "explanation": "Bag use rose where the fee was rarely mentioned, which suggests visibility matters. The passage does not say the fee fails everywhere, that it rose in every area, or that the fee should end.",
+      "explanation": "Bag use rose where the fee was rarely mentioned and kept falling where signs stayed up, which suggests visibility matters. The passage does not say the fee fails everywhere, that bag use rose in every area, or that signs cost shops customers.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
       "author": "Claude (AI-assisted draft)",
       "estimated_time_seconds": 70,
       "created_at": "2026-11-09",
-      "updated_at": "2026-11-09",
-      "stimulus": "When the city introduced a fee for plastic bags, shoppers' bag use fell sharply in the first year. In the second year the decline slowed, and bag use began to creep upward in neighbourhoods where the fee was rarely mentioned on shop signs.",
+      "updated_at": "2026-12-04",
+      "stimulus": "When the city introduced a fee for plastic bags, shoppers' bag use fell sharply in the first year. In the second year the decline slowed, and bag use began to creep upward in neighbourhoods where the fee was rarely mentioned on shop signs. In neighbourhoods where shops kept large signs beside the tills, bag use kept falling.",
       "options": [
         "A) Bag use rose in every neighbourhood in the second year.",
-        "B) Shoppers dislike shop signs about fees.",
-        "C) Bag fees stop working after one year everywhere.",
-        "D) The fee should be removed.",
+        "B) Neighbourhoods with signs had fewer shoppers overall.",
+        "C) Bag fees lose their effect once shoppers have paid them for a year.",
+        "D) Shops that mention the fee on signs lose customers.",
         "E) How visible a fee is may affect how well it works."
       ],
-      "reviewer": "Atif (delegated, AI-verified)",
       "validation_results": {
-        "approval": {
-          "approval_id": "approved-2026-11-11-ai",
-          "date": "2026-11-11",
-          "method": "ai-blind-solve-v3",
-          "provisional": true
-        }
+        "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve"
       }
     },
     {
       "question_id": "GRE-B001-010",
-      "version": 2,
-      "status": "approved",
+      "version": 3,
+      "status": "draft",
       "section": "verbal_reasoning",
       "domain": "Reading Comprehension",
       "skill_id": "GRE-VR-06",
@@ -372,25 +354,18 @@
       "author": "Claude (AI-assisted draft)",
       "estimated_time_seconds": 75,
       "created_at": "2026-11-09",
-      "updated_at": "2026-11-12",
+      "updated_at": "2026-12-04",
       "options": [
-        "A) In the same month, the library launched a popular children's reading programme.",
+        "A) In the same quarter, the library launched a popular children's reading programme.",
         "B) The extended hours were announced on the library's website and in two local papers.",
         "C) The library now employs more part-time staff than it did a decade ago.",
         "D) Neighbouring libraries that kept their hours unchanged saw loans fall slightly that quarter.",
         "E) Several long-standing members borrowed fewer books than in the previous quarter."
       ],
       "validation_results": {
-        "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
-        "difficulty_basis": "author",
-        "approval": {
-          "approval_id": "approved-2026-11-12-ai",
-          "date": "2026-11-12",
-          "method": "ai-blind-solve-v3",
-          "provisional": true
-        }
-      },
-      "reviewer": "Atif (delegated, AI-verified)"
+        "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+        "difficulty_basis": "author"
+      }
     },
     {
       "question_id": "GRE-B001-011",
@@ -847,7 +822,8 @@
           "date": "2026-11-11",
           "method": "ai-blind-solve-v3",
           "provisional": true
-        }
+        },
+        "retired": "retired as a near-duplicate of GRE-QR-06-AQ1012 (7 choose 3)"
       }
     }
   ]

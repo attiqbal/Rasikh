@@ -2,7 +2,7 @@
   "blueprint_version": "gmat-forms-v1",
   "status": "draft",
   "exam": "gmat",
-  "note": "Examutor's own targets for GMAT Focus-style practice forms built from original items. Not a GMAC specification. Question-level adaptivity is not built yet, so the engine refuses GMAT forms; this file states the pool each section must hold first.",
+  "note": "Examutor's own targets for GMAT Focus-style practice forms built from original items. Not a GMAC specification. The engine builds GMAT forms with question-level routing (gmat-route-v1); this file states the pool each section must hold.",
   "bands": {
     "easy": [
       1,

@@ -2577,9 +2577,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0012",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -2587,7 +2587,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "correct_answer": "A",
-   "explanation": "'Every one' is singular.",
+   "explanation": "'Every one' is singular, so the verb must be singular too: 'is'. The phrase 'of the paintings' describes the group but does not make the subject plural.",
    "options": [
     "A) is",
     "B) are",
@@ -2607,21 +2607,14 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Every one of the paintings in the exhibit _______ on loan from private collectors.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0013",
@@ -3010,9 +3003,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0021",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -3028,9 +3021,9 @@
     "D) theirs"
    ],
    "distractor_rationales": {
-    "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "B": "Wrong word choice for the meaning needed.",
-    "D": "Subject and verb (or pronoun and antecedent) do not agree."
+    "A": "'Their' is plural, but the noun it refers to is singular.",
+    "B": "'It's' means 'it is' or 'it has'; the sentence needs the possessive 'its'.",
+    "D": "'Theirs' stands in for a noun and cannot come before one."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -3040,21 +3033,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "The orchestra performed _______ final concert of the season on Saturday evening.",
-   "distractor_traps": {
-    "A": "agr",
-    "B": "word",
-    "D": "agr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The orchestra performed _______ final concert of the season on Saturday evening."
   },
   {
    "question_id": "EX-RW-SEC2-0022",
@@ -3154,9 +3135,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0024",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -3172,9 +3153,9 @@
     "D) its"
    ],
    "distractor_rationales": {
-    "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "B": "Wrong word choice for the meaning needed.",
-    "C": "Subject and verb (or pronoun and antecedent) do not agree."
+    "A": "'Their' is plural, but the noun it refers to is singular.",
+    "B": "'It's' means 'it is' or 'it has'; the sentence needs the possessive 'its'.",
+    "C": "'Theirs' stands in for a noun and cannot come before one."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -3184,27 +3165,15 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "The museum has changed _______ hours for the winter months and now closes at four.",
-   "distractor_traps": {
-    "A": "agr",
-    "B": "word",
-    "C": "agr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The museum has changed _______ hours for the winter months and now closes at four."
   },
   {
    "question_id": "EX-RW-SEC2-0025",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -3220,9 +3189,9 @@
     "D) players's"
    ],
    "distractor_rationales": {
-    "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "C": "Wrong word choice for the meaning needed.",
-    "D": "Wrong word choice for the meaning needed."
+    "A": "Singular possessive: the sentence refers to more than one, so the apostrophe belongs after the s.",
+    "C": "Has no apostrophe, so it does not show that the noun owns what follows.",
+    "D": "Adds a second 's' to a plural that already ends in -s; the plural possessive takes only the apostrophe."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -3232,21 +3201,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "All eleven _______ cheers could be heard from three blocks away.",
-   "distractor_traps": {
-    "A": "agr",
-    "C": "word",
-    "D": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "All eleven _______ cheers could be heard from three blocks away."
   },
   {
    "question_id": "EX-RW-SEC2-0026",
@@ -3298,9 +3255,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0027",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -3316,9 +3273,9 @@
     "D) students'"
    ],
    "distractor_rationales": {
-    "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "B": "Wrong word choice for the meaning needed.",
-    "C": "Wrong word choice for the meaning needed."
+    "A": "Singular possessive: the sentence refers to more than one, so the apostrophe belongs after the s.",
+    "B": "Has no apostrophe, so it does not show that the noun owns what follows.",
+    "C": "Adds a second 's' to a plural that already ends in -s; the plural possessive takes only the apostrophe."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -3330,27 +3287,15 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Of the sixty _______ projects entered in the state science fair, three won awards.",
-   "distractor_traps": {
-    "A": "agr",
-    "B": "word",
-    "C": "word"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "Of the sixty _______ projects entered in the state science fair, three won awards."
   },
   {
    "question_id": "EX-RW-SEC2-0028",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -3366,9 +3311,9 @@
     "D) its"
    ],
    "distractor_rationales": {
-    "A": "Wrong word choice for the meaning needed.",
-    "B": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "C": "Wrong word choice for the meaning needed."
+    "A": "'It's' means 'it is' or 'it has'; the sentence needs the possessive 'its'.",
+    "B": "'Their' is plural, but the noun it refers to is singular.",
+    "C": "'Its'' is not a word: the possessive 'its' never takes an apostrophe."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -3378,27 +3323,15 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "The old library lost _______ roof during the storm last winter.",
-   "distractor_traps": {
-    "A": "word",
-    "B": "agr",
-    "C": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The old library lost _______ roof during the storm last winter."
   },
   {
    "question_id": "EX-RW-SEC2-0029",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -3414,9 +3347,9 @@
     "D) sisters's"
    ],
    "distractor_rationales": {
-    "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "B": "Wrong word choice for the meaning needed.",
-    "D": "Wrong word choice for the meaning needed."
+    "A": "Singular possessive: the sentence refers to more than one, so the apostrophe belongs after the s.",
+    "B": "Has no apostrophe, so it does not show that the noun owns what follows.",
+    "D": "Adds a second 's' to a plural that already ends in -s; the plural possessive takes only the apostrophe."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -3428,21 +3361,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "My two _______ new apartment is closer to the harbor than either of our old ones.",
-   "distractor_traps": {
-    "A": "agr",
-    "B": "word",
-    "D": "word"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "My two _______ new apartment is closer to the harbor than either of our old ones."
   },
   {
    "question_id": "EX-RW-SEC2-0030",
@@ -5527,9 +5448,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0054",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -5545,9 +5466,9 @@
     "D) its"
    ],
    "distractor_rationales": {
-    "A": "Wrong word choice for the meaning needed.",
-    "C": "Wrong word choice for the meaning needed.",
-    "D": "Wrong word choice for the meaning needed."
+    "A": "'There' points to a place; it cannot show possession.",
+    "C": "'They're' means 'they are'; it cannot show possession.",
+    "D": "'Its' is singular, but the noun it refers to is plural."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5557,27 +5478,15 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "The researchers published _______ results in a peer-reviewed journal last spring.",
-   "distractor_traps": {
-    "A": "word",
-    "C": "word",
-    "D": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The researchers published _______ results in a peer-reviewed journal last spring."
   },
   {
    "question_id": "EX-RW-SEC2-0055",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -5593,9 +5502,9 @@
     "D) boots"
    ],
    "distractor_rationales": {
-    "A": "Wrong word choice for the meaning needed.",
-    "B": "Wrong word choice for the meaning needed.",
-    "C": "Wrong word choice for the meaning needed."
+    "A": "Adds an apostrophe, but the sentence needs the plain plural because nothing is owned.",
+    "B": "Adds an apostrophe, but the sentence needs the plain plural because nothing is owned.",
+    "C": "Wrong number: the sentence needs the plural form of the noun."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5605,21 +5514,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "The children's _______ were left in a pile by the door.",
-   "distractor_traps": {
-    "A": "word",
-    "B": "word",
-    "C": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The children's _______ were left in a pile by the door."
   },
   {
    "question_id": "EX-RW-SEC2-0056",
@@ -7107,9 +7004,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0069",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -7117,7 +7014,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "correct_answer": "B",
-   "explanation": "'Every student' is singular.",
+   "explanation": "The subject is 'Every student', which is singular, so the verb is 'is'. The words 'in the three advanced classes' do not change the subject.",
    "options": [
     "A) are",
     "B) is",
@@ -7137,21 +7034,14 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Every student in the three advanced classes _______ required to submit a final project.",
    "distractor_traps": {
     "A": "agr",
     "C": "agr",
     "D": "agr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0070",
@@ -7541,9 +7431,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0078",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -7551,7 +7441,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "correct_answer": "C",
-   "explanation": "A plain plural noun is needed.",
+   "explanation": "The sentence needs a plain plural noun: the library has several archives, and nothing belongs to them, so no apostrophe is needed.",
    "options": [
     "A) archive's",
     "B) archives'",
@@ -7559,9 +7449,9 @@
     "D) archive"
    ],
    "distractor_rationales": {
-    "A": "Wrong word choice for the meaning needed.",
-    "B": "Wrong word choice for the meaning needed.",
-    "D": "Wrong word choice for the meaning needed."
+    "A": "Adds an apostrophe, but the sentence needs the plain plural because nothing is owned.",
+    "B": "Adds an apostrophe, but the sentence needs the plain plural because nothing is owned.",
+    "D": "Wrong number: the sentence needs the plural form of the noun."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -7571,27 +7461,15 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "The library's _______ are open to anyone with a student ID.",
-   "distractor_traps": {
-    "A": "word",
-    "B": "word",
-    "D": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The library's _______ are open to anyone with a student ID."
   },
   {
    "question_id": "EX-RW-SEC2-0079",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -7607,9 +7485,9 @@
     "D) sisters'"
    ],
    "distractor_rationales": {
-    "A": "Wrong word choice for the meaning needed.",
-    "B": "Wrong word choice for the meaning needed.",
-    "C": "Wrong word choice for the meaning needed."
+    "A": "Singular possessive: the sentence refers to more than one, so the apostrophe belongs after the s.",
+    "B": "Has no apostrophe, so it does not show that the noun owns what follows.",
+    "C": "Has no apostrophe, so it does not show that the noun owns what follows."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -7619,21 +7497,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "The two _______ coats were left on the same hook.",
-   "distractor_traps": {
-    "A": "word",
-    "B": "word",
-    "C": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The two _______ coats were left on the same hook."
   },
   {
    "question_id": "EX-RW-SEC2-0080",
@@ -9147,9 +9013,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0203",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9157,7 +9023,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "correct_answer": "A",
-   "explanation": "'Each' is singular.",
+   "explanation": "'Each' is singular, so the verb takes the singular form 'charges'. The words 'of the three bridges' do not make the subject plural.",
    "options": [
     "A) charges",
     "B) charge",
@@ -9179,21 +9045,14 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "Each of the three bridges that cross the river _______ its own toll, which is collected by a different company.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0204",
@@ -9388,9 +9247,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0208",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9406,9 +9265,9 @@
     "D) their"
    ],
    "distractor_rationales": {
-    "A": "Subject and verb (or pronoun and antecedent) do not agree.",
+    "A": "'Its' is singular, but the noun it refers to is plural.",
     "B": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "C": "Wrong word choice for the meaning needed."
+    "C": "'They're' means 'they are'; it cannot show possession."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -9420,27 +9279,15 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "The museum's two founders donated _______ private collections to the city when the museum opened.",
-   "distractor_traps": {
-    "A": "agr",
-    "B": "agr",
-    "C": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The museum's two founders donated _______ private collections to the city when the museum opened."
   },
   {
    "question_id": "EX-RW-SEC2-0209",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9456,9 +9303,9 @@
     "D) bakers'"
    ],
    "distractor_rationales": {
-    "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "B": "Wrong word choice for the meaning needed.",
-    "C": "Wrong word choice for the meaning needed."
+    "A": "Singular possessive: the sentence refers to more than one, so the apostrophe belongs after the s.",
+    "B": "Has no apostrophe, so it does not show that the noun owns what follows.",
+    "C": "Adds a second 's' to a plural that already ends in -s; the plural possessive takes only the apostrophe."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -9470,21 +9317,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "The town's three best-known _______ recipes have been collected in a book sold to raise money for the school.",
-   "distractor_traps": {
-    "A": "agr",
-    "B": "word",
-    "C": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The town's three best-known _______ recipes have been collected in a book sold to raise money for the school."
   },
   {
    "question_id": "EX-RW-SEC2-0210",
@@ -9932,9 +9767,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0219",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9950,9 +9785,9 @@
     "D) wall"
    ],
    "distractor_rationales": {
-    "A": "Wrong word choice for the meaning needed.",
-    "B": "Wrong word choice for the meaning needed.",
-    "D": "Subject and verb (or pronoun and antecedent) do not agree."
+    "A": "Adds an apostrophe, but the sentence needs the plain plural because nothing is owned.",
+    "B": "Adds an apostrophe, but the sentence needs the plain plural because nothing is owned.",
+    "D": "Wrong number: the sentence needs the plural form of the noun."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -9964,21 +9799,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "The orchestra performs in a hall whose _______ were designed by a famous acoustical engineer.",
-   "distractor_traps": {
-    "A": "word",
-    "B": "word",
-    "D": "agr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The orchestra performs in a hall whose _______ were designed by a famous acoustical engineer."
   },
   {
    "question_id": "EX-RW-SEC2-0220",
@@ -11658,9 +11481,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0304",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11677,8 +11500,8 @@
    ],
    "distractor_rationales": {
     "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "C": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "D": "Wrong word choice for the meaning needed."
+    "C": "'Its' is singular, but the noun it refers to is plural.",
+    "D": "'They're' means 'they are'; it cannot show possession."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -11690,27 +11513,15 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "The scientist and her students published _______ findings in a journal last spring.",
-   "distractor_traps": {
-    "A": "agr",
-    "C": "agr",
-    "D": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The scientist and her students published _______ findings in a journal last spring."
   },
   {
    "question_id": "EX-RW-SEC2-0305",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11718,7 +11529,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "correct_answer": "D",
-   "explanation": "'Each' is singular.",
+   "explanation": "'Each' is singular, so it takes the singular verb 'has'. The words 'of the paintings' do not make the subject plural.",
    "options": [
     "A) have",
     "B) are having",
@@ -11740,21 +11551,14 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "Each of the paintings in the exhibit _______ a small card describing its history.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "agr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0306",
@@ -12006,9 +11810,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0311",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12024,9 +11828,9 @@
     "D) sisters'"
    ],
    "distractor_rationales": {
-    "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "B": "Wrong word choice for the meaning needed.",
-    "C": "Wrong word choice for the meaning needed."
+    "A": "Singular possessive: the sentence refers to more than one, so the apostrophe belongs after the s.",
+    "B": "Has no apostrophe, so it does not show that the noun owns what follows.",
+    "C": "Adds a second 's' to a plural that already ends in -s; the plural possessive takes only the apostrophe."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -12036,21 +11840,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "The two _______ notebooks were found in a trunk in the attic.",
-   "distractor_traps": {
-    "A": "agr",
-    "B": "word",
-    "C": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The two _______ notebooks were found in a trunk in the attic."
   },
   {
    "question_id": "EX-RW-SEC2-0312",
@@ -12104,9 +11896,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0313",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12122,9 +11914,9 @@
     "D) it's old one"
    ],
    "distractor_rationales": {
-    "B": "Wrong word choice for the meaning needed.",
-    "C": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "D": "Wrong word choice for the meaning needed."
+    "B": "Adds an apostrophe, but the sentence needs the plain plural because nothing is owned.",
+    "C": "Wrong number: the sentence needs the singular form of the noun.",
+    "D": "Adds an apostrophe, but the sentence needs the plain plural because nothing is owned."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -12136,21 +11928,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "The new phone is lighter than _______ and has a longer battery life.",
-   "distractor_traps": {
-    "B": "word",
-    "C": "agr",
-    "D": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The new phone is lighter than _______ and has a longer battery life."
   },
   {
    "question_id": "EX-RW-SEC2-0314",
@@ -12352,9 +12132,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0318",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12362,7 +12142,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "correct_answer": "D",
-   "explanation": "'Every student' is singular.",
+   "explanation": "'Every student' is singular, so the verb must be singular: 'needs'. The words 'in the two classes' do not change the subject.",
    "options": [
     "A) need",
     "B) are needing",
@@ -12384,27 +12164,20 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "Every student in the two classes _______ to bring a lab notebook.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "agr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0319",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12420,9 +12193,9 @@
     "D) too eggs."
    ],
    "distractor_rationales": {
-    "B": "Wrong word choice for the meaning needed.",
-    "C": "Wrong word choice for the meaning needed.",
-    "D": "Wrong word choice for the meaning needed."
+    "B": "Adds an apostrophe, but the sentence needs the plain plural because nothing is owned.",
+    "C": "Adds an apostrophe, but the sentence needs the plain plural because nothing is owned.",
+    "D": "Wrong number: the sentence needs the plural form of the noun."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -12434,21 +12207,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "The recipe calls for flour, sugar and _______",
-   "distractor_traps": {
-    "B": "word",
-    "C": "word",
-    "D": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The recipe calls for flour, sugar and _______"
   },
   {
    "question_id": "EX-RW-SEC2-0320",
@@ -12602,9 +12363,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0323",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12620,9 +12381,9 @@
     "D) its'"
    ],
    "distractor_rationales": {
-    "A": "Wrong word choice for the meaning needed.",
-    "B": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "D": "Wrong word choice for the meaning needed."
+    "A": "'It's' means 'it is' or 'it has'; the sentence needs the possessive 'its'.",
+    "B": "'Their' is plural, but the noun it refers to is singular.",
+    "D": "'Its'' is not a word: the possessive 'its' never takes an apostrophe."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -12634,21 +12395,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "The company's profits rose sharply this year, but _______ costs rose even faster.",
-   "distractor_traps": {
-    "A": "word",
-    "B": "agr",
-    "D": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The company's profits rose sharply this year, but _______ costs rose even faster."
   },
   {
    "question_id": "EX-RW-SEC2-0324",
@@ -13876,9 +13625,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0404",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13894,9 +13643,9 @@
     "D) they're"
    ],
    "distractor_rationales": {
-    "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "C": "Wrong word choice for the meaning needed.",
-    "D": "Wrong word choice for the meaning needed."
+    "A": "'Their' is plural, but the noun it refers to is singular.",
+    "C": "'It's' means 'it is' or 'it has'; the sentence needs the possessive 'its'.",
+    "D": "'They're' means 'they are'; it cannot show possession."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -13908,27 +13657,15 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "The committee announced _______ decision after a long meeting on Thursday.",
-   "distractor_traps": {
-    "A": "agr",
-    "C": "word",
-    "D": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The committee announced _______ decision after a long meeting on Thursday."
   },
   {
    "question_id": "EX-RW-SEC2-0405",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13936,7 +13673,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "correct_answer": "D",
-   "explanation": "'Each' is singular.",
+   "explanation": "'Each' is singular, so it takes the singular verb 'gives'. The words 'of the students' do not make the subject plural.",
    "options": [
     "A) give",
     "B) are giving",
@@ -13958,21 +13695,14 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "Each of the students in the class _______ a short speech about a local hero.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "agr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0406",
@@ -14324,9 +14054,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0413",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -14334,7 +14064,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "correct_answer": "A",
-   "explanation": "'Neither' is singular.",
+   "explanation": "'Neither' is singular, so it takes the singular verb 'is'. The words 'of the two bridges' do not make the subject plural.",
    "options": [
     "A) is",
     "B) are",
@@ -14354,21 +14084,14 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "Neither of the two bridges _______ wide enough for large trucks.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0414",
@@ -14422,9 +14145,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0415",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -14441,8 +14164,8 @@
    ],
    "distractor_rationales": {
     "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "C": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "D": "Wrong word choice for the meaning needed."
+    "C": "'Its' is singular, but the noun it refers to is plural.",
+    "D": "'They're' means 'they are'; it cannot show possession."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -14454,21 +14177,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "The tour guide told the visitors to keep _______ phones silent inside the cathedral.",
-   "distractor_traps": {
-    "A": "agr",
-    "C": "agr",
-    "D": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The tour guide told the visitors to keep _______ phones silent inside the cathedral."
   },
   {
    "question_id": "EX-RW-SEC2-0416",
@@ -15798,9 +15509,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0502",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -15816,9 +15527,9 @@
     "D) they're"
    ],
    "distractor_rationales": {
-    "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "B": "Wrong word choice for the meaning needed.",
-    "D": "Wrong word choice for the meaning needed."
+    "A": "'Their' is plural, but the noun it refers to is singular.",
+    "B": "'It's' means 'it is' or 'it has'; the sentence needs the possessive 'its'.",
+    "D": "'They're' means 'they are'; it cannot show possession."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -15828,21 +15539,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v2",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Each of the research teams submitted _______ findings to the journal within a week of the deadline.",
-   "distractor_traps": {
-    "A": "agr",
-    "B": "word",
-    "D": "word"
-   },
-   "reviewer": "Atif (approved 2026-11-11, AI-verified)"
+   "stimulus": "Each of the research teams submitted _______ findings to the journal within a week of the deadline."
   },
   {
    "question_id": "EX-RW-SEC2-0503",
@@ -15990,9 +15689,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0506",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -16008,9 +15707,9 @@
     "D) engineers's"
    ],
    "distractor_rationales": {
-    "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "B": "Wrong word choice for the meaning needed.",
-    "D": "Wrong word choice for the meaning needed."
+    "A": "Singular possessive: the sentence refers to more than one, so the apostrophe belongs after the s.",
+    "B": "Has no apostrophe, so it does not show that the noun owns what follows.",
+    "D": "Adds a second 's' to a plural that already ends in -s; the plural possessive takes only the apostrophe."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -16020,21 +15719,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v2",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "The two _______ joint report argued that the canal should be widened before the dam was raised.",
-   "distractor_traps": {
-    "A": "agr",
-    "B": "word",
-    "D": "word"
-   },
-   "reviewer": "Atif (approved 2026-11-11, AI-verified)"
+   "stimulus": "The two _______ joint report argued that the canal should be widened before the dam was raised."
   },
   {
    "question_id": "EX-RW-SEC2-0507",
@@ -17046,9 +16733,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0604",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -17064,9 +16751,9 @@
     "D) its'"
    ],
    "distractor_rationales": {
-    "B": "Wrong word choice for the meaning needed.",
-    "C": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "D": "Wrong word choice for the meaning needed."
+    "B": "'It's' means 'it is' or 'it has'; the sentence needs the possessive 'its'.",
+    "C": "'Their' is plural, but the noun it refers to is singular.",
+    "D": "'Its'' is not a word: the possessive 'its' never takes an apostrophe."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -17076,21 +16763,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "The cat stretched out in the sun and slowly licked _______ paws.",
-   "distractor_traps": {
-    "B": "word",
-    "C": "agr",
-    "D": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The cat stretched out in the sun and slowly licked _______ paws."
   },
   {
    "question_id": "EX-RW-SEC2-0605",
@@ -17142,9 +16817,9 @@
   },
   {
    "question_id": "EX-RW-SEC2-0606",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -17160,9 +16835,9 @@
     "D) sisters'"
    ],
    "distractor_rationales": {
-    "A": "Subject and verb (or pronoun and antecedent) do not agree.",
-    "B": "Wrong word choice for the meaning needed.",
-    "C": "Wrong word choice for the meaning needed."
+    "A": "Singular possessive: the sentence refers to more than one, so the apostrophe belongs after the s.",
+    "B": "Has no apostrophe, so it does not show that the noun owns what follows.",
+    "C": "Adds a second 's' to a plural that already ends in -s; the plural possessive takes only the apostrophe."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -17172,27 +16847,15 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "The two _______ bicycles were parked side by side outside the school gate.",
-   "distractor_traps": {
-    "A": "agr",
-    "B": "word",
-    "C": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The two _______ bicycles were parked side by side outside the school gate."
   },
   {
    "question_id": "EX-RW-SEC2-0607",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -17208,9 +16871,9 @@
     "D) a scarf was dropped there by Leo."
    ],
    "distractor_rationales": {
-    "B": "The modifier does not logically attach to the right noun.",
-    "C": "The modifier does not logically attach to the right noun.",
-    "D": "The modifier does not logically attach to the right noun."
+    "B": "Adds an apostrophe, but the sentence needs the plain plural because nothing is owned.",
+    "C": "Adds an apostrophe, but the sentence needs the plain plural because nothing is owned.",
+    "D": "Wrong number: the sentence needs the singular form of the noun."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -17220,21 +16883,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Running to catch the early bus, _______",
-   "distractor_traps": {
-    "B": "mod",
-    "C": "mod",
-    "D": "mod"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Running to catch the early bus, _______"
   },
   {
    "question_id": "EX-RW-SEC2-0608",

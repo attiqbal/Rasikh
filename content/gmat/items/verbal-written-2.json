@@ -45,8 +45,8 @@
   },
   {
    "question_id": "GM-VR-02-V001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -54,36 +54,34 @@
    "answer_type": "multiple_choice",
    "stem": "According to the passage, much of the increase in ridership after a fare cut comes from",
    "correct_answer": "B",
-   "explanation": "Stated directly in the third sentence.",
+   "explanation": "The passage says much of the increase comes from 'people who previously walked or cycled, or who make extra trips they would not otherwise have made'. A, C and D are never mentioned, and E is contradicted: drivers tend to weigh journey time and reliability more than price.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
     "A) people who have recently moved to the city from other areas",
-    "B) people who previously walked or cycled, or who make extra trips",
+    "B) people who used to walk or cycle, or who make extra trips",
     "C) commuters who change jobs and need to travel farther to work",
     "D) tourists and other visitors who use buses during their stay",
     "E) drivers who leave their cars at home and take the bus instead"
    ],
    "stimulus": "Many cities subsidise public transport fares on the grounds that cheaper fares draw people out of cars. Evidence from fare cuts, however, suggests that the effect on car use is modest. When fares fall, ridership often rises, but much of the increase comes from people who previously walked or cycled, or who make extra trips they would not otherwise have made. Drivers, by contrast, tend to weigh journey time and reliability more heavily than price. A bus that is cheap but slow rarely tempts someone with a car. For this reason, some transport economists argue that money spent on fare subsidies would reduce traffic more if it were spent on making services faster and more frequent.",
    "passage_id": "GM-P15",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-02-V002",
@@ -127,8 +125,8 @@
   },
   {
    "question_id": "GM-VR-01-V002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-01",
@@ -136,27 +134,26 @@
    "answer_type": "multiple_choice",
    "stem": "The passage is primarily concerned with",
    "correct_answer": "A",
-   "explanation": "The passage replaces a single-cause view with a picture of combined pressures.",
+   "explanation": "The passage replaces the single-cause view (the varroa mite alone) with a picture of combined pressures: mites, viruses, poor nutrition and pesticides. A states this. B and E describe a detail and a side topic; C is contradicted, since the authors say controlling the mite remains essential; D covers only part of the picture.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
-    "A) presenting evidence that colony losses result from several interacting causes",
+    "A) presenting evidence that colony losses come from several interacting causes",
     "B) comparing how strongly different pesticides affect bees' ability to navigate",
     "C) arguing that the varroa mite does little harm to colonies on its own",
     "D) explaining how poor nutrition and viruses spread between bee colonies",
@@ -164,13 +161,12 @@
    ],
    "stimulus": "For decades, beekeepers attributed most colony losses to a single parasite, the varroa mite. Recent field studies point to a more tangled picture. Colonies weakened by the mite appear more vulnerable to viruses it carries, to poor nutrition when flowering plants are scarce, and to certain pesticides that impair bees' ability to navigate. None of these factors alone explains the losses observed in some regions, but in combination they can push a colony past the point of recovery. The studies' authors caution that controlling the mite remains essential. Their point is rather that a strategy aimed only at the mite may leave colonies exposed to the other pressures that compound its harm.",
    "passage_id": "GM-P16",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-02-V003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -178,21 +174,20 @@
    "answer_type": "multiple_choice",
    "stem": "The authors of the studies would most likely agree with which of the following?",
    "correct_answer": "E",
-   "explanation": "They say controlling the mite remains essential but a mite-only strategy leaves colonies exposed.",
+   "explanation": "The authors say controlling the mite remains essential, but that a strategy aimed only at the mite leaves colonies exposed to other pressures, so E fits. A is too strong, since no single cause explains the losses; C contradicts their caution; B and D claim links the passage does not make.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -204,13 +199,12 @@
    ],
    "stimulus": "For decades, beekeepers attributed most colony losses to a single parasite, the varroa mite. Recent field studies point to a more tangled picture. Colonies weakened by the mite appear more vulnerable to viruses it carries, to poor nutrition when flowering plants are scarce, and to certain pesticides that impair bees' ability to navigate. None of these factors alone explains the losses observed in some regions, but in combination they can push a colony past the point of recovery. The studies' authors caution that controlling the mite remains essential. Their point is rather that a strategy aimed only at the mite may leave colonies exposed to the other pressures that compound its harm.",
    "passage_id": "GM-P16",
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-02-V004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -222,37 +216,35 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
     "A) Mite numbers in colonies have risen in recent years in most of the regions that were studied.",
-    "B) Colonies with mites lose far more bees in years when local flowers are scarce than in years when flowers are plentiful.",
+    "B) Colonies with mites lose many more bees when flowers are scarce than when they are plentiful.",
     "C) Most beekeepers in the regions with the highest losses use the same few kinds of pesticide.",
     "D) Colonies in areas of heavy pesticide use lose many bees whether or not they carry mites.",
     "E) Some colonies without any mites also die in years when flowers are plentiful in their area."
    ],
    "stimulus": "For decades, beekeepers attributed most colony losses to a single parasite, the varroa mite. Recent field studies point to a more tangled picture. Colonies weakened by the mite appear more vulnerable to viruses it carries, to poor nutrition when flowering plants are scarce, and to certain pesticides that impair bees' ability to navigate. None of these factors alone explains the losses observed in some regions, but in combination they can push a colony past the point of recovery. The studies' authors caution that controlling the mite remains essential. Their point is rather that a strategy aimed only at the mite may leave colonies exposed to the other pressures that compound its harm.",
    "passage_id": "GM-P16",
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-VR-01-V003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-01",
@@ -260,41 +252,39 @@
    "answer_type": "multiple_choice",
    "stem": "The passage is mainly concerned with",
    "correct_answer": "B",
-   "explanation": "Two causes, two remedies, and the cost of confusing them.",
+   "explanation": "The passage separates two causes of high prices (seller coordination and costly comparison for buyers), gives a different remedy for each and warns about mistaking one for the other, so B is correct. A, C, D and E describe a history, seller pricing, the authorities' effectiveness and buyer preferences, none of which the passage takes as its subject.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
     "A) describing how competition authorities have regulated prices over the years",
-    "B) distinguishing two causes of high prices and the different remedies each requires",
+    "B) distinguishing two causes of high prices and the remedies each needs",
     "C) explaining how sellers decide what to charge when buyers compare offers",
     "D) arguing that competition authorities are ineffective at lowering prices",
     "E) showing that buyers prefer prices that include all fees shown up front"
    ],
    "stimulus": "Economists distinguish between two reasons why prices in a market might stay high despite many sellers. In one, sellers coordinate, openly or tacitly, to avoid competing on price. In the other, buyers find it costly to compare offers, so each seller can charge more without losing many customers. The remedies differ. Coordination calls for enforcement by competition authorities, whereas search costs can be reduced by rules that make prices easier to compare, such as requiring that the full price, including fees, be shown up front. Regulators who mistake one cause for the other may spend years on investigations that leave prices unchanged.",
    "passage_id": "GM-P17",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-02-V005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -302,41 +292,39 @@
    "answer_type": "multiple_choice",
    "stem": "According to the passage, requiring that the full price be shown up front would be most useful when high prices are caused by",
    "correct_answer": "B",
-   "explanation": "It is offered as a remedy for search costs.",
+   "explanation": "Showing the full price up front is offered as a remedy for search costs, that is, the cost to buyers of comparing offers. D and C describe coordination or market structure, which calls for enforcement instead; A and E are not discussed.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
-    "A) rising costs of production",
-    "B) the cost to buyers of comparing offers",
-    "C) a small number of sellers",
-    "D) sellers agreeing not to compete",
-    "E) taxes on the product"
+    "A) rising costs of producing the goods",
+    "B) buyers' costs of comparing offers",
+    "C) a small number of sellers in the market",
+    "D) sellers quietly agreeing not to compete",
+    "E) new taxes charged on the product"
    ],
    "stimulus": "Economists distinguish between two reasons why prices in a market might stay high despite many sellers. In one, sellers coordinate, openly or tacitly, to avoid competing on price. In the other, buyers find it costly to compare offers, so each seller can charge more without losing many customers. The remedies differ. Coordination calls for enforcement by competition authorities, whereas search costs can be reduced by rules that make prices easier to compare, such as requiring that the full price, including fees, be shown up front. Regulators who mistake one cause for the other may spend years on investigations that leave prices unchanged.",
    "passage_id": "GM-P17",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-02-V006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -344,23 +332,22 @@
    "answer_type": "multiple_choice",
    "stem": "The final sentence of the passage serves mainly to",
    "correct_answer": "D",
-   "explanation": "It explains why the distinction matters: the wrong remedy wastes years.",
+   "explanation": "The last sentence warns that regulators who mistake one cause for the other may spend years on investigations that leave prices unchanged, so it points out the practical cost of misdiagnosis. A and E are wrong because it summarises no evidence and introduces no third cause; B and C misstate its tone and point.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -372,13 +359,12 @@
    ],
    "stimulus": "Economists distinguish between two reasons why prices in a market might stay high despite many sellers. In one, sellers coordinate, openly or tacitly, to avoid competing on price. In the other, buyers find it costly to compare offers, so each seller can charge more without losing many customers. The remedies differ. Coordination calls for enforcement by competition authorities, whereas search costs can be reduced by rules that make prices easier to compare, such as requiring that the full price, including fees, be shown up front. Regulators who mistake one cause for the other may spend years on investigations that leave prices unchanged.",
    "passage_id": "GM-P17",
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-VR-01-V004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-01",
@@ -386,21 +372,20 @@
    "answer_type": "multiple_choice",
    "stem": "The primary purpose of the passage is to",
    "correct_answer": "E",
-   "explanation": "It sets out skimming and low pricing with their conditions and risks.",
+   "explanation": "The passage sets out two launch-pricing strategies (skimming and low pricing), the conditions under which each works and their risks, so E is correct. A is too strong, since the passage does not say firms should always price low; B, C and D each describe one detail rather than the whole passage.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -412,13 +397,12 @@
    ],
    "stimulus": "When a firm launches a product, it must choose between pricing low to win customers quickly and pricing high to recover development costs from early buyers who value the product most. The second approach, sometimes called skimming, works best when early buyers are willing to pay a premium and when competitors cannot copy the product quickly. If imitation is easy, a high launch price mainly invites rivals into the market. Low launch pricing, by contrast, can deter entry, but it risks training customers to expect low prices, making later increases difficult. Firms that misjudge how fast rivals can respond often find that neither strategy delivers what they hoped.",
    "passage_id": "GM-P18",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-VR-02-V007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -426,39 +410,37 @@
    "answer_type": "multiple_choice",
    "stem": "It can be inferred from the passage that skimming would be least suitable for a product that",
    "correct_answer": "E",
-   "explanation": "If imitation is easy, a high launch price mainly invites rivals.",
+   "explanation": "The passage says that if imitation is easy, a high launch price mainly invites rivals, so a product that rivals could imitate within weeks is the poorest fit for skimming. A, B and C describe conditions that favour skimming (premium-paying buyers, no close copies, protection), and D is not linked to the choice.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
-    "A) early buyers value very highly",
-    "B) has few close substitutes",
-    "C) is protected by a strong patent",
-    "D) took years to develop",
+    "A) early buyers value very highly indeed",
+    "B) has few close substitutes on the market",
+    "C) is protected by a strong, long patent",
+    "D) took years of work and money to develop",
     "E) rivals could imitate within a few weeks"
    ],
    "stimulus": "When a firm launches a product, it must choose between pricing low to win customers quickly and pricing high to recover development costs from early buyers who value the product most. The second approach, sometimes called skimming, works best when early buyers are willing to pay a premium and when competitors cannot copy the product quickly. If imitation is easy, a high launch price mainly invites rivals into the market. Low launch pricing, by contrast, can deter entry, but it risks training customers to expect low prices, making later increases difficult. Firms that misjudge how fast rivals can respond often find that neither strategy delivers what they hoped.",
    "passage_id": "GM-P18",
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-02-V008",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -466,41 +448,39 @@
    "answer_type": "multiple_choice",
    "stem": "According to the passage, a risk of low launch pricing is that",
    "correct_answer": "C",
-   "explanation": "Stated in the fourth sentence.",
+   "explanation": "The fourth sentence says low launch pricing 'risks training customers to expect low prices, making later increases difficult'. A is a risk of high pricing, since high profits draw rivals in; B, D and E are not described.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
     "A) rivals will be drawn into the market by the chance of high profits",
     "B) development costs will rise faster than the firm's sales revenue",
-    "C) customers may come to expect low prices, making later increases hard",
+    "C) customers may come to expect low prices, making later rises hard",
     "D) the product will be copied before early buyers have bought it",
     "E) early buyers will pay more than the product is really worth to them"
    ],
    "stimulus": "When a firm launches a product, it must choose between pricing low to win customers quickly and pricing high to recover development costs from early buyers who value the product most. The second approach, sometimes called skimming, works best when early buyers are willing to pay a premium and when competitors cannot copy the product quickly. If imitation is easy, a high launch price mainly invites rivals into the market. Low launch pricing, by contrast, can deter entry, but it risks training customers to expect low prices, making later increases difficult. Firms that misjudge how fast rivals can respond often find that neither strategy delivers what they hoped.",
    "passage_id": "GM-P18",
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-01-V005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-01",
@@ -508,23 +488,22 @@
    "answer_type": "multiple_choice",
    "stem": "The passage is primarily concerned with",
    "correct_answer": "A",
-   "explanation": "The passage contrasts output measures with self-reports and draws a lesson for managers.",
+   "explanation": "The passage shows that studies of remote-work productivity use different measures (output counts and self-reports) that give different pictures, and advises managers to ask how productivity was measured, so A is correct. B, C, D and E each pick up one detail or add a claim (tracing a history, why people feel productive, arguing that remote work should be limited, comparing countries) that the passage does not make.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -536,13 +515,12 @@
    ],
    "stimulus": "Studies of remote work often report productivity gains, but the measures used vary widely. Some count output, such as calls handled or code committed; others rely on workers' own reports of how productive they feel. Output measures tend to show gains for routine tasks that can be done alone, while gains for collaborative work are smaller or absent. Self-reports, by contrast, are consistently positive across task types, which may say as much about workers' preference for flexibility as about their output. Managers weighing remote-work policies would therefore do well to ask not only whether productivity rose, but how it was measured and for what kind of work.",
    "passage_id": "GM-P19",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-02-V009",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -550,23 +528,22 @@
    "answer_type": "multiple_choice",
    "stem": "The passage suggests that self-reported productivity gains",
    "correct_answer": "A",
-   "explanation": "Self-reports 'may say as much about workers' preference for flexibility as about their output'.",
+   "explanation": "The passage says self-reports 'may say as much about workers' preference for flexibility as about their output', so A. B reverses the passage's caution; C, D and E state things it does not say: self-reports are positive across task types and are not described as smaller than the output gains.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -578,13 +555,12 @@
    ],
    "stimulus": "Studies of remote work often report productivity gains, but the measures used vary widely. Some count output, such as calls handled or code committed; others rely on workers' own reports of how productive they feel. Output measures tend to show gains for routine tasks that can be done alone, while gains for collaborative work are smaller or absent. Self-reports, by contrast, are consistently positive across task types, which may say as much about workers' preference for flexibility as about their output. Managers weighing remote-work policies would therefore do well to ask not only whether productivity rose, but how it was measured and for what kind of work.",
    "passage_id": "GM-P19",
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-02-V010",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -592,23 +568,22 @@
    "answer_type": "multiple_choice",
    "stem": "Which of the following findings would be most consistent with the passage?",
    "correct_answer": "E",
-   "explanation": "Output gains are smaller or absent for collaborative work.",
+   "explanation": "The passage says output gains are smaller or absent for collaborative work, so a team designing products together showing little change is consistent with it. A conflicts with self-reports being consistently positive while output gains vary; B and D conflict with the reported gains for routine solo tasks; C reverses the finding that collaborative gains are smaller.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -616,17 +591,16 @@
     "B) Workers doing routine tasks alone said they felt less productive after moving to remote work.",
     "C) Output rose more for teams working together than for staff doing routine tasks alone.",
     "D) Call-centre staff handled fewer calls each day after their employer moved them to remote work.",
-    "E) A team that designs products together measured little change in output after moving to remote work."
+    "E) A team that designs products together saw little change in output after going remote."
    ],
    "stimulus": "Studies of remote work often report productivity gains, but the measures used vary widely. Some count output, such as calls handled or code committed; others rely on workers' own reports of how productive they feel. Output measures tend to show gains for routine tasks that can be done alone, while gains for collaborative work are smaller or absent. Self-reports, by contrast, are consistently positive across task types, which may say as much about workers' preference for flexibility as about their output. Managers weighing remote-work policies would therefore do well to ask not only whether productivity rose, but how it was measured and for what kind of work.",
    "passage_id": "GM-P19",
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-VR-03-V001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -638,33 +612,31 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
     "A) Most drivers in Elmbridge dislike taking the bus.",
-    "B) Many drivers who now park in the centre could reach it by bus.",
+    "B) Many drivers who park in the centre could go there by bus.",
     "C) The centre has more parking spaces than it needs.",
     "D) Bus fares in Elmbridge are lower than parking fees.",
     "E) Parking fees in nearby towns are higher than in Elmbridge."
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-VR-03-V002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -676,33 +648,31 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
     "A) Stores without screens have fewer customers each day than stores that already have screens.",
     "B) Customers prefer ordering from a screen to ordering from staff behind the counter.",
-    "C) The stores that already have screens did not differ from the others in some other way that explains the higher sales.",
+    "C) The stores with screens did not differ in some other way that explains the sales.",
     "D) The screens will cost less than the extra pastry revenue they bring in during the first year.",
     "E) Pastries earn the chain more profit per sale than any other product its stores sell."
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-03-V003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -714,33 +684,31 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
-    "A) Most of Ashby's patients prefer email to text messages.",
-    "B) Ashby's missed appointments are of a kind that a reminder could prevent.",
-    "C) Ashby has more patients than Marlow.",
-    "D) Marlow's waiting times are now the lowest in the region.",
-    "E) Text reminders are cheaper than phone calls."
+    "A) Most of Ashby's patients would prefer email to text messages.",
+    "B) Ashby's missed visits are ones a reminder could prevent.",
+    "C) Ashby has more patients on its books than Marlow has.",
+    "D) Marlow's waiting times are now the lowest in the whole region.",
+    "E) Text reminders cost less than phone calls to patients."
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-03-V004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -752,33 +720,31 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
     "A) most of the new cyclists on Harbour Road ride to work rather than for leisure",
-    "B) the extra cyclists on Harbour Road are not mostly people who used to cycle on other routes",
+    "B) the extra cyclists are not mostly people who used to cycle on other routes",
     "C) most cyclists on Harbour Road travel to work there each weekday morning",
     "D) the cycle lane cost less to build than the city had originally expected",
     "E) cycling on Harbour Road is now safer than driving along the same road"
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-03-V005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -790,35 +756,33 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
     "A) Degree holders hired by Valtech are more likely than bootcamp hires to leave within a year.",
-    "B) First-year performance is a good indicator of how well engineers perform later in their careers.",
+    "B) first-year performance is a good guide to how engineers perform later",
     "C) Most of Valtech's competitors still require new engineers to hold computer science degrees.",
     "D) Bootcamp graduates hired by Valtech ask for lower starting salaries than degree holders do.",
     "E) Coding bootcamps teach the same subjects as university computer science degree courses."
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-VR-03-V006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -826,21 +790,20 @@
    "answer_type": "multiple_choice",
    "stem": "Residents of Kestrel County who use the county's new online tax portal file their returns, on average, nine days earlier than those who file on paper. The county therefore expects that moving all residents to the portal will speed up the collection of tax revenue.\n\nWhich of the following is an assumption the county relies on?",
    "correct_answer": "C",
-   "explanation": "Filing earlier speeds revenue collection only if payment comes with the earlier filing.",
+   "explanation": "The county expects faster revenue collection from earlier filing, which holds only if residents who file earlier also pay what they owe earlier. A, B, D and E (errors, running cost, computer ownership, other counties) do not bear on when revenue arrives.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -850,13 +813,12 @@
     "D) Most residents already own a computer.",
     "E) Other counties have adopted similar portals."
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-03-V007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -864,21 +826,20 @@
    "answer_type": "multiple_choice",
    "stem": "The owners of a hilltop café plan to attract more customers by adding a car park. They reason that many people who drive past do not stop because there is nowhere to park.\n\nThe owners' plan assumes that",
    "correct_answer": "E",
-   "explanation": "More stopping drivers help only if they become customers.",
+   "explanation": "More stopping drivers help only if they also buy something, so the owners assume that drivers who would stop if they could park would become customers. A, B, C and D concern prices, opening hours, current customers and construction time, which the plan's logic does not need.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -888,13 +849,12 @@
     "D) the car park can be built quickly enough to be ready before the summer season",
     "E) drivers who would stop if they could park would also buy something at the café"
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-VR-03-V008",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -906,35 +866,33 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
-    "A) the employees who chose home working were not already more satisfied for other reasons",
+    "A) the employees who chose home working were not already more satisfied anyway",
     "B) home working on two days a week will reduce the firm's office costs as well",
     "C) the survey was answered by most of the employees who work at Orrin Ltd",
     "D) employees who work from home are as productive there as they are in the office",
     "E) higher job satisfaction among employees will lead to higher productivity at Orrin"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-VR-03-V009",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -946,28 +904,26 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
     "A) plastic trays cannot be made from recycled plastic",
-    "B) Fennick's sales have not fallen since the change",
+    "B) Fennick's sales have not fallen since the change was made",
     "C) paper trays cost less than plastic trays",
-    "D) a meaningful share of the paper trays are in fact recycled",
-    "E) customers prefer paper packaging"
+    "D) a meaningful share of the paper trays are really recycled",
+    "E) customers prefer paper packaging to plastic packaging"
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-03-V010",
@@ -1009,8 +965,8 @@
   },
   {
    "question_id": "GM-VR-04-V001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -1018,32 +974,30 @@
    "answer_type": "multiple_choice",
    "stem": "Pine Valley's school board claims that its new reading programme improved pupils' reading, since average reading scores rose the year the programme began.\n\nWhich of the following, if true, most weakens the board's claim?",
    "correct_answer": "E",
-   "explanation": "An easier test would raise scores without any improvement in reading.",
+   "explanation": "If the reading test became easier, scores would rise without any improvement in reading, which weakens the board's claim. A and D do not bear on whether reading improved; B would support the claim; C concerns mathematics, not reading.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
-    "A) The programme was popular with teachers.",
-    "B) Some pupils read more books at home that year.",
-    "C) Reading scores also rose in mathematics classes.",
-    "D) The programme cost less than the one it replaced.",
-    "E) That year, the reading test was replaced with an easier version."
+    "A) The programme was very popular with the teachers who used it.",
+    "B) Some pupils read more books at home that year than before.",
+    "C) Mathematics scores rose by a similar amount that year.",
+    "D) The programme cost less than the one it replaced did.",
+    "E) That year the reading test was replaced by an easier one."
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-VR-04-V002",
@@ -1085,8 +1039,8 @@
   },
   {
    "question_id": "GM-VR-04-V003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -1094,21 +1048,20 @@
    "answer_type": "multiple_choice",
    "stem": "Researchers found that people who drink green tea daily have lower rates of heart disease than those who do not. They suggest that compounds in green tea protect the heart.\n\nWhich of the following, if true, most seriously weakens the suggestion?",
    "correct_answer": "A",
-   "explanation": "Other health habits could explain the lower rates.",
+   "explanation": "If daily green tea drinkers also exercised more and smoked less, those habits could explain their lower rates of heart disease, so compounds in tea may not be responsible. B describes the study's length, C is about caffeine in coffee, D shows a general trend that does not distinguish tea drinkers from others, and E mentions black tea without bearing on the claim.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -1118,13 +1071,12 @@
     "D) Rates of heart disease have fallen over the same period in many countries around the world.",
     "E) Some people in the study drank black tea every day instead of green tea."
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-04-V004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -1132,21 +1084,20 @@
    "answer_type": "multiple_choice",
    "stem": "Brightwell Airlines plans to reduce delays by charging passengers for each carry-on bag, reasoning that fewer bags in the cabin will make boarding faster.\n\nWhich of the following, if true, most supports the airline's reasoning?",
    "correct_answer": "B",
-   "explanation": "If storing bags is what slows boarding, fewer bags should speed it up.",
+   "explanation": "If most boarding time goes on storing bags in the overhead bins, fewer carry-on bags should speed boarding, which supports the airline. A, C, D and E concern other airlines' prices, bin size, passengers' dislike of fees and lost checked bags, none of which bears on how long boarding takes.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -1156,8 +1107,7 @@
     "D) Many passengers say they dislike paying extra fees on top of the price of their tickets.",
     "E) Checked bags on Brightwell flights are sometimes lost or arrive later than their owners."
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-04-V005",
@@ -1237,8 +1187,8 @@
   },
   {
    "question_id": "GM-VR-04-V007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -1246,37 +1196,35 @@
    "answer_type": "multiple_choice",
    "stem": "Gorse Park's managers believe that adding more litter bins will reduce litter on the park's paths.\n\nWhich of the following, if true, most supports the managers' belief?",
    "correct_answer": "A",
-   "explanation": "If litter is dropped where bins are far away, more bins should help.",
+   "explanation": "If litter is mostly dropped where bins are far away, more bins should reduce it. B, C, D and E (emptying, visitors who take litter home, visitor numbers, staff collection) do not show that more bins would change how much is dropped.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
-    "A) Most of the litter on the paths is found more than 200 metres from the nearest bin.",
+    "A) Most litter on the paths lies more than 200 metres from the nearest bin.",
     "B) Bins in the park are emptied once a week by volunteers from the town.",
     "C) Some visitors to the park bring their own bags to carry their litter home.",
-    "D) The number of visitors to the park has increased sharply over this year.",
+    "D) The number of visitors to the park has risen sharply over the past year.",
     "E) Litter is collected from the park's paths by staff twice a week."
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-VR-04-V008",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -1288,19 +1236,18 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
@@ -1308,15 +1255,14 @@
     "B) Cancellation rates have fallen across the streaming industry over the past two years.",
     "C) The service's recommendations are based on each subscriber's own viewing history.",
     "D) The service plans to add many more films and series to its catalogue next year.",
-    "E) Subscribers who use recommendations tend to be those who already watch the most, and heavy watchers rarely cancel."
+    "E) Subscribers who use recommendations are mostly heavy watchers, who rarely cancel."
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-VR-04-V009",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -1328,33 +1274,31 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
-    "A) The main delay for these commuters is the crowded junction on the far side, which both bridges lead to.",
+    "A) The main delay for these commuters is a crowded junction that both bridges lead to.",
     "B) The second bridge will take four years to build, and the work will close one lane of the old bridge.",
     "C) Some commuters already cycle across the river rather than drive over the existing bridge.",
     "D) Residents who live near the site of the new bridge oppose it because of the noise it will bring.",
     "E) The existing bridge was repaired last year and can now carry heavier traffic than before."
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-04-V010",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -1362,37 +1306,35 @@
    "answer_type": "multiple_choice",
    "stem": "A publisher found that its books with blue covers sold better than those with other colours. The marketing team proposes using blue covers for all new titles.\n\nWhich of the following, if true, most weakens the proposal?",
    "correct_answer": "B",
-   "explanation": "Genre, not colour, may explain the higher sales.",
+   "explanation": "If blue covers went mostly on thrillers, the publisher's best-selling genre, genre rather than colour may explain the higher sales, which weakens the proposal. A, C, D and E (author preferences, ink cost, standing out in shops, readers' habits) do not give a rival explanation for the sales difference.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
     "A) Some of the publisher's authors prefer to choose the colours of their own covers.",
-    "B) The publisher's blue covers were used mostly for its thrillers, its best-selling genre.",
+    "B) Blue covers were used mostly on the publisher's best-selling genre, thrillers.",
     "C) Blue ink costs the publisher slightly more per copy than inks of other colours.",
     "D) Other publishers rarely use blue covers, so blue books stand out in shops.",
     "E) Readers say they choose books mainly by author rather than by their covers."
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-05-V001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -1400,37 +1342,35 @@
    "answer_type": "multiple_choice",
    "stem": "Every member of the Harlow Chess Club who entered the regional tournament won at least one game. Therefore, every member of the club is a strong player.\n\nThe reasoning is flawed because it",
    "correct_answer": "D",
-   "explanation": "Members who did not enter are not covered by the evidence.",
+   "explanation": "The evidence covers only members who entered the tournament, so it cannot show that every member of the club is strong. A, B, C and E raise other points (outside games, opinions, cause and effect, tournament difficulty) that are not the flaw in generalising from entrants to all members.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
-    "A) ignores the games that members of the club played outside the tournament",
+    "A) ignores the games that members of the club played outside the regional tournament",
     "B) relies only on the club members' own opinion of how strong they are",
     "C) confuses the cause of winning games with the effect of winning them",
-    "D) draws a conclusion about all members from evidence about only those who entered the tournament",
+    "D) draws a conclusion about all members from evidence about only those who entered",
     "E) takes for granted that the tournament was harder than the club's own games"
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-05-V002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -1438,32 +1378,30 @@
    "answer_type": "multiple_choice",
    "stem": "A study found that towns with more coffee shops have higher average incomes. A columnist concludes that opening more coffee shops would make a town's residents richer.\n\nThe columnist's reasoning is most vulnerable to which criticism?",
    "correct_answer": "B",
-   "explanation": "Reverse causation: richer towns support more coffee shops.",
+   "explanation": "Reverse causation: richer towns can support more coffee shops, so the correlation does not show that opening shops makes residents richer. A, C, D and E raise points (coffee drinking, cost, sample size, definitions) that are not the main flaw.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
     "A) It assumes that all residents of towns with coffee shops drink coffee often.",
-    "B) It treats a correlation as causation, when higher incomes may instead attract coffee shops.",
+    "B) It treats a correlation as cause, when richer towns may attract shops.",
     "C) It ignores how much it would cost to open new coffee shops in a town.",
     "D) It relies on a study that included too few towns to show any pattern.",
     "E) It fails to say what counts as a coffee shop as opposed to a café."
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-05-V003",
@@ -1505,8 +1443,8 @@
   },
   {
    "question_id": "GM-VR-05-V004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -1514,23 +1452,22 @@
    "answer_type": "multiple_choice",
    "stem": "Our new fertiliser increased tomato yields by 30 percent in our greenhouse trial. Farmers who use it in their fields will therefore see yields rise by 30 percent.\n\nWhich of the following most accurately describes a flaw in the reasoning?",
    "correct_answer": "E",
-   "explanation": "Greenhouse results may not transfer to fields with different weather and soil.",
+   "explanation": "Greenhouse results may not carry over to fields with different weather and soil, so the claim of a 30 percent rise in the fields is unsupported. A, B, C and D raise points about units, crops, farmers' wishes and cost that are not the flaw.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
     }
    },
    "options": [
@@ -1538,15 +1475,14 @@
     "B) It relies on a trial of only one crop to make a claim about every kind of crop.",
     "C) It takes for granted that farmers who grow tomatoes want higher yields from them.",
     "D) It does not say how much the fertiliser costs compared with the farmers' gain.",
-    "E) It assumes that results under greenhouse conditions will carry over to open fields."
+    "E) It assumes that greenhouse results will carry over to open fields."
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-VR-05-V005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -1558,28 +1494,26 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
     "A) How many drivers over 60 live in the city",
     "B) How many accidents happened at night",
     "C) Whether the city's roads were repaired last year",
-    "D) What percent of the city's driving is done by drivers under 30",
+    "D) What share of the city's driving is done by drivers under 30",
     "E) How the city's accident rate compares with the national rate"
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-05-V006",
@@ -1621,8 +1555,8 @@
   },
   {
    "question_id": "GM-VR-05-V007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -1634,35 +1568,33 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
     "A) assumes that the line will be finished on time and within its planned budget",
     "B) confuses the cost of building the line with the value of the journeys it offers",
-    "C) considers only current train users, ignoring travellers who now drive or fly and might switch",
+    "C) considers only current train users, not drivers or flyers who might switch",
     "D) relies on a survey that asked too few questions about journey times",
     "E) ignores the views of the railway staff who would run trains on the new line"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-VR-05-V008",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -1674,33 +1606,31 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
     "A) confuses the quality of the volunteers' sleep with the number of hours they slept",
     "B) relies on a study that was too small to show any effect of walking on sleep",
     "C) ignores the possibility that other kinds of exercise would improve sleep as well",
-    "D) rejects a finding because of who funded it, without showing any problem with the study itself",
+    "D) rejects a finding because of its funder, not because of a problem in the study",
     "E) takes for granted that a daily walk is good for the health of most volunteers"
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-VR-05-V009",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -1712,33 +1642,31 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
     "A) whether other roads in the area already have speed limits of 40 km/h",
-    "B) how much it would cost to put up new speed limit signs on Fenwick Road",
+    "B) how much it would cost to put up new speed limit signs along Fenwick Road",
     "C) how long Fenwick Road is and how many junctions there are along it",
     "D) how many drivers who use Fenwick Road say they support the change",
-    "E) how fast vehicles involved in recent serious accidents on Fenwick Road were travelling"
+    "E) how fast vehicles in recent serious accidents there were travelling"
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-VR-05-V010",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -1750,30 +1678,28 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
     }
    },
    "options": [
     "A) Some lottery winners spend their prizes quickly, and a few end up with less money than before they won.",
     "B) Happiness is hard to measure, and people may report it differently from one year to the next.",
-    "C) Lottery winners are an unusual group, and a sudden large prize may affect happiness differently from income in general.",
+    "C) Lottery winners are unusual, and a sudden large prize may affect happiness differently from income.",
     "D) Most people never win a large prize in a lottery, however many tickets they buy over the years.",
     "E) Lotteries are banned in some countries, so the winners studied may all come from a few places."
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   }
  ]
 }

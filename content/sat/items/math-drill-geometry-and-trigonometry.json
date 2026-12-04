@@ -5,8 +5,8 @@
  "items": [
   {
    "question_id": "EX-M-GEO01-0001",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -26,24 +26,18 @@
    "options": [
     "A) 73984",
     "B) 136",
-    "C) 274",
+    "C) 816",
     "D) 272"
    ],
    "distractor_rationales": {
     "A": "Squared the answer instead of stopping.",
     "B": "Half the correct value: divided one time too many.",
-    "C": "Off by two: an arithmetic slip."
+    "C": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_rect",
    "hints": [
@@ -57,14 +51,13 @@
    "distractor_traps": {
     "A": "m-extra",
     "B": "m-factor",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0002",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -82,26 +75,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 286",
+    "A) 1152",
     "B) 576",
     "C) 288",
     "D) 144"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Four times the correct value: scaled by the wrong factor.",
     "B": "Double the correct value: skipped a division by 2.",
     "D": "Half the correct value: divided one time too many."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_triangle",
    "hints": [
@@ -113,11 +100,10 @@
     "Area = (1/2)(base)(height) = (1/2)(36)(16) = 288."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "B": "m-factor",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0003",
@@ -487,8 +473,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0010",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -509,23 +495,17 @@
     "A) 864",
     "B) 746496",
     "C) 432",
-    "D) 863"
+    "D) 468"
    ],
    "distractor_rationales": {
     "B": "Squared the answer instead of stopping.",
     "C": "Half the correct value: divided one time too many.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Swapped the digits when copying the answer."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_volume",
    "hints": [
@@ -540,8 +520,7 @@
     "B": "m-extra",
     "C": "m-factor",
     "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0011",
@@ -661,8 +640,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0013",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -680,26 +659,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 301",
+    "A) 3000",
     "B) 300",
     "C) 90000",
     "D) 150"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Ten times the correct value: misplaced the decimal point.",
     "C": "Squared the answer instead of stopping.",
     "D": "Half the correct value: divided one time too many."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-01:geo01_rect",
    "hints": [
@@ -711,11 +684,10 @@
     "Area = length * width = 15 * 20 = 300."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "C": "m-extra",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0014",
@@ -1028,8 +1000,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0020",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -1048,25 +1020,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 77",
-    "B) 75",
+    "B) 308",
     "C) -77",
-    "D) 76"
+    "D) 385"
    ],
    "distractor_rationales": {
-    "B": "Off by two: an arithmetic slip.",
+    "B": "Four times the correct value: scaled by the wrong factor.",
     "C": "Right size, wrong sign.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Five times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_triangle",
    "hints": [
@@ -1078,11 +1044,10 @@
     "Area = (1/2)(base)(height) = (1/2)(22)(7) = 77."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-sign",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0021",
@@ -1143,8 +1108,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0022",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -1162,26 +1127,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 131",
+    "A) 231",
     "B) 132",
     "C) 264",
-    "D) 134"
+    "D) 396"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
     "C": "Double the correct value: skipped a division by 2.",
-    "D": "Off by two: an arithmetic slip."
+    "D": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_volume",
    "hints": [
@@ -1195,9 +1154,8 @@
    "distractor_traps": {
     "A": "m-slip",
     "C": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0023",
@@ -1258,8 +1216,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0024",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -1277,26 +1235,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 31",
-    "B) 28",
+    "A) 87",
+    "B) 92",
     "C) 29",
-    "D) 27"
+    "D) 116"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
-    "B": "Off by one: a small arithmetic slip.",
-    "D": "Off by two: an arithmetic slip."
+    "A": "Three times the correct value: scaled by the wrong factor.",
+    "B": "Swapped the digits when copying the answer.",
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_rect",
    "hints": [
@@ -1309,11 +1261,10 @@
     "l + 5 = 34 and l = 29."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "B": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0025",
@@ -1419,8 +1370,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0027",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -1438,26 +1389,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 322",
+    "A) 1296",
     "B) 324",
     "C) 162",
-    "D) 325"
+    "D) 3240"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Four times the correct value: scaled by the wrong factor.",
     "C": "Half the correct value: divided one time too many.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_volume",
    "hints": [
@@ -1469,11 +1414,10 @@
     "Volume = 3 * 12 * 9 = 324."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "C": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0028",
@@ -1592,8 +1536,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0030",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -1611,26 +1555,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 218",
+    "A) 648",
     "B) 216",
     "C) 46656",
     "D) 432"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Three times the correct value: scaled by the wrong factor.",
     "C": "Squared the answer instead of stopping.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_rect",
    "hints": [
@@ -1642,16 +1580,15 @@
     "Area = length * width = 12 * 18 = 216."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "C": "m-extra",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0031",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -1672,23 +1609,17 @@
     "A) 99",
     "B) 9801",
     "C) 198",
-    "D) 98"
+    "D) 495"
    ],
    "distractor_rationales": {
     "B": "Squared the answer instead of stopping.",
     "C": "Double the correct value: skipped a division by 2.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Five times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_triangle",
    "hints": [
@@ -1702,9 +1633,8 @@
    "distractor_traps": {
     "B": "m-extra",
     "C": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0032",
@@ -1765,8 +1695,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0033",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -1784,13 +1714,13 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 98",
+    "A) 288",
     "B) -96",
     "C) 48",
     "D) 96"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Three times the correct value: scaled by the wrong factor.",
     "B": "Right size, wrong sign.",
     "C": "Half the correct value: divided one time too many."
    },
@@ -1798,13 +1728,7 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_author": 2,
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-01:geo01_volume",
    "hints": [
@@ -1816,11 +1740,10 @@
     "Volume = 4 * 3 * 8 = 96."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "B": "m-sign",
     "C": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0034",
@@ -1939,8 +1862,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0036",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -1958,26 +1881,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 21",
+    "A) 57",
     "B) 19",
-    "C) 18",
+    "C) 91",
     "D) 38"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
-    "C": "Off by one: a small arithmetic slip.",
+    "A": "Three times the correct value: scaled by the wrong factor.",
+    "C": "Swapped the digits when copying the answer.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_rect",
    "hints": [
@@ -1990,11 +1907,10 @@
     "l + 17 = 36 and l = 19."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "C": "m-slip",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0037",
@@ -2613,8 +2529,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0049",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -2633,25 +2549,19 @@
    "calculator_allowed": true,
    "options": [
     "A) -144",
-    "B) 145",
+    "B) 1440",
     "C) 144",
-    "D) 142"
+    "D) 576"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "B": "Off by one: a small arithmetic slip.",
-    "D": "Off by two: an arithmetic slip."
+    "B": "Ten times the correct value: misplaced the decimal point.",
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_volume",
    "hints": [
@@ -2664,10 +2574,9 @@
    ],
    "distractor_traps": {
     "A": "m-sign",
-    "B": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "B": "m-factor",
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0050",
@@ -2787,8 +2696,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0052",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -2806,26 +2715,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 9",
+    "A) 44",
     "B) 22",
     "C) 11",
-    "D) 10"
+    "D) 55"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Four times the correct value: scaled by the wrong factor.",
     "B": "Double the correct value: skipped a division by 2.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Five times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_rect",
    "hints": [
@@ -2838,11 +2741,10 @@
     "l + 5 = 16 and l = 11."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "B": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0053",
@@ -2891,8 +2793,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0054",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -2911,25 +2813,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 480",
-    "B) 482",
+    "B) 1440",
     "C) 230400",
-    "D) 481"
+    "D) 4800"
    ],
    "distractor_rationales": {
-    "B": "Off by two: an arithmetic slip.",
+    "B": "Three times the correct value: scaled by the wrong factor.",
     "C": "Squared the answer instead of stopping.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_volume",
    "hints": [
@@ -2941,11 +2837,10 @@
     "Volume = 10 * 6 * 8 = 480."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-extra",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0055",
@@ -3110,8 +3005,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0058",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -3130,25 +3025,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 247",
-    "B) 248",
-    "C) 245",
+    "B) 2470",
+    "C) 988",
     "D) 61009"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Off by two: an arithmetic slip.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
+    "C": "Four times the correct value: scaled by the wrong factor.",
     "D": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_triangle",
    "hints": [
@@ -3160,11 +3049,10 @@
     "Area = (1/2)(base)(height) = (1/2)(26)(19) = 247."
    ],
    "distractor_traps": {
-    "B": "m-slip",
-    "C": "m-slip",
+    "B": "m-factor",
+    "C": "m-factor",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0059",
@@ -3385,8 +3273,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0063",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -3406,24 +3294,18 @@
    "options": [
     "A) 29",
     "B) 58",
-    "C) 27",
+    "C) 116",
     "D) 841"
    ],
    "distractor_rationales": {
     "B": "Double the correct value: skipped a division by 2.",
-    "C": "Off by two: an arithmetic slip.",
+    "C": "Four times the correct value: scaled by the wrong factor.",
     "D": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_rect",
    "hints": [
@@ -3437,15 +3319,14 @@
    ],
    "distractor_traps": {
     "B": "m-factor",
-    "C": "m-slip",
+    "C": "m-factor",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0064",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -3464,25 +3345,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 116964",
-    "B) 343",
+    "B) 3420",
     "C) 342",
     "D) -342"
    ],
    "distractor_rationales": {
     "A": "Squared the answer instead of stopping.",
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
     "D": "Right size, wrong sign."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_triangle",
    "hints": [
@@ -3495,10 +3370,9 @@
    ],
    "distractor_traps": {
     "A": "m-extra",
-    "B": "m-slip",
+    "B": "m-factor",
     "D": "m-sign"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0065",
@@ -3559,8 +3433,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0066",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -3580,24 +3454,18 @@
    "options": [
     "A) -144",
     "B) 288",
-    "C) 142",
+    "C) 576",
     "D) 144"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
     "B": "Double the correct value: skipped a division by 2.",
-    "C": "Off by two: an arithmetic slip."
+    "C": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_volume",
    "hints": [
@@ -3611,9 +3479,8 @@
    "distractor_traps": {
     "A": "m-sign",
     "B": "m-factor",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0067",
@@ -3732,8 +3599,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0069",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -3752,25 +3619,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 240",
-    "B) 238",
-    "C) 242",
+    "B) 960",
+    "C) 720",
     "D) -240"
    ],
    "distractor_rationales": {
-    "B": "Off by two: an arithmetic slip.",
-    "C": "Off by two: an arithmetic slip.",
+    "B": "Four times the correct value: scaled by the wrong factor.",
+    "C": "Three times the correct value: scaled by the wrong factor.",
     "D": "Right size, wrong sign."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-01:geo01_rect",
    "hints": [
@@ -3782,16 +3643,15 @@
     "Area = length * width = 12 * 20 = 240."
    ],
    "distractor_traps": {
-    "B": "m-slip",
-    "C": "m-slip",
+    "B": "m-factor",
+    "C": "m-factor",
     "D": "m-sign"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0070",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -3811,24 +3671,18 @@
    "options": [
     "A) 120",
     "B) 14400",
-    "C) 122",
-    "D) 119"
+    "C) 360",
+    "D) 21"
    ],
    "distractor_rationales": {
     "B": "Squared the answer instead of stopping.",
-    "C": "Off by two: an arithmetic slip.",
-    "D": "Off by one: a small arithmetic slip."
+    "C": "Three times the correct value: scaled by the wrong factor.",
+    "D": "Swapped the digits when copying the answer."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-01:geo01_triangle",
    "hints": [
@@ -3841,15 +3695,14 @@
    ],
    "distractor_traps": {
     "B": "m-extra",
-    "C": "m-slip",
+    "C": "m-factor",
     "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0071",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -3868,25 +3721,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 90",
-    "B) 182",
+    "B) 540",
     "C) 32400",
     "D) 180"
    ],
    "distractor_rationales": {
     "A": "Half the correct value: divided one time too many.",
-    "B": "Off by two: an arithmetic slip.",
+    "B": "Three times the correct value: scaled by the wrong factor.",
     "C": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_volume",
    "hints": [
@@ -3899,10 +3746,9 @@
    ],
    "distractor_traps": {
     "A": "m-factor",
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0072",
@@ -4068,8 +3914,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0075",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -4088,25 +3934,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 36",
-    "B) 37",
+    "B) 360",
     "C) -36",
     "D) 1296"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
     "C": "Right size, wrong sign.",
     "D": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_triangle",
    "hints": [
@@ -4118,11 +3958,10 @@
     "Area = (1/2)(base)(height) = (1/2)(12)(6) = 36."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-sign",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0076",
@@ -4183,8 +4022,8 @@
   },
   {
    "question_id": "EX-M-GEO01-0077",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -4203,25 +4042,19 @@
    "calculator_allowed": true,
    "options": [
     "A) -360",
-    "B) 359",
-    "C) 358",
+    "B) 63",
+    "C) 1440",
     "D) 360"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Off by two: an arithmetic slip."
+    "B": "Swapped the digits when copying the answer.",
+    "C": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-01:geo01_volume",
    "hints": [
@@ -4235,9 +4068,8 @@
    "distractor_traps": {
     "A": "m-sign",
     "B": "m-slip",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO01-0078",
@@ -4540,8 +4372,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0004",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -4559,26 +4391,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 56",
-    "B) 59",
-    "C) 55",
+    "A) 75",
+    "B) 171",
+    "C) 228",
     "D) 57"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "B": "Off by two: an arithmetic slip.",
-    "C": "Off by two: an arithmetic slip."
+    "A": "Swapped the digits when copying the answer.",
+    "B": "Three times the correct value: scaled by the wrong factor.",
+    "C": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_isosceles",
    "hints": [
@@ -4592,15 +4418,14 @@
    ],
    "distractor_traps": {
     "A": "m-slip",
-    "B": "m-slip",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "B": "m-factor",
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0005",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -4619,25 +4444,19 @@
    "calculator_allowed": true,
    "options": [
     "A) -112",
-    "B) 113",
+    "B) 1120",
     "C) 112",
     "D) 12544"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
     "D": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_scale_area",
    "hints": [
@@ -4651,15 +4470,14 @@
    ],
    "distractor_traps": {
     "A": "m-sign",
-    "B": "m-slip",
+    "B": "m-factor",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0006",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -4679,24 +4497,18 @@
    "options": [
     "A) -88",
     "B) 88",
-    "C) 87",
+    "C) 440",
     "D) 44"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "C": "Off by one: a small arithmetic slip.",
+    "C": "Five times the correct value: scaled by the wrong factor.",
     "D": "Half the correct value: divided one time too many."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_exterior",
    "hints": [
@@ -4710,15 +4522,14 @@
    ],
    "distractor_traps": {
     "A": "m-sign",
-    "C": "m-slip",
+    "C": "m-factor",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0007",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -4738,24 +4549,18 @@
    "options": [
     "A) 441",
     "B) -21",
-    "C) 19",
+    "C) 84",
     "D) 21"
    ],
    "distractor_rationales": {
     "A": "Squared the answer instead of stopping.",
     "B": "Right size, wrong sign.",
-    "C": "Off by two: an arithmetic slip."
+    "C": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_tri_angles",
    "hints": [
@@ -4770,14 +4575,13 @@
    "distractor_traps": {
     "A": "m-extra",
     "B": "m-sign",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0008",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -4795,26 +4599,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 61",
+    "A) 177",
     "B) 118",
     "C) 59",
-    "D) 60"
+    "D) 590"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Three times the correct value: scaled by the wrong factor.",
     "B": "Double the correct value: skipped a division by 2.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_parallel",
    "hints": [
@@ -4827,16 +4625,15 @@
     "180 - 121 = 59."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "B": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0009",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -4854,26 +4651,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 26",
+    "A) 72",
     "B) 54",
     "C) 27",
-    "D) 28"
+    "D) 270"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
     "B": "Double the correct value: skipped a division by 2.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_similar",
    "hints": [
@@ -4888,14 +4679,13 @@
    "distractor_traps": {
     "A": "m-slip",
     "B": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0010",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -4916,23 +4706,17 @@
     "A) 78",
     "B) -39",
     "C) 39",
-    "D) 40"
+    "D) 390"
    ],
    "distractor_rationales": {
     "A": "Double the correct value: skipped a division by 2.",
     "B": "Right size, wrong sign.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_isosceles",
    "hints": [
@@ -4947,14 +4731,13 @@
    "distractor_traps": {
     "A": "m-factor",
     "B": "m-sign",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0011",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -4974,24 +4757,18 @@
    "options": [
     "A) 200",
     "B) 400",
-    "C) 199",
+    "C) 2",
     "D) 100"
    ],
    "distractor_rationales": {
     "B": "Double the correct value: skipped a division by 2.",
-    "C": "Off by one: a small arithmetic slip.",
+    "C": "Swapped the digits when copying the answer.",
     "D": "Half the correct value: divided one time too many."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_scale_area",
    "hints": [
@@ -5007,13 +4784,12 @@
     "B": "m-factor",
     "C": "m-slip",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0012",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -5033,24 +4809,18 @@
    "options": [
     "A) 182",
     "B) 8281",
-    "C) 92",
+    "C) 910",
     "D) 91"
    ],
    "distractor_rationales": {
     "A": "Double the correct value: skipped a division by 2.",
     "B": "Squared the answer instead of stopping.",
-    "C": "Off by one: a small arithmetic slip."
+    "C": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_exterior",
    "hints": [
@@ -5065,9 +4835,8 @@
    "distractor_traps": {
     "A": "m-factor",
     "B": "m-extra",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0013",
@@ -5163,8 +4932,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0015",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -5182,26 +4951,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 46",
-    "B) 47",
+    "A) 450",
+    "B) 135",
     "C) 45",
     "D) 2025"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "B": "Off by two: an arithmetic slip.",
+    "A": "Ten times the correct value: misplaced the decimal point.",
+    "B": "Three times the correct value: scaled by the wrong factor.",
     "D": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-02:geo02_similar",
    "hints": [
@@ -5214,11 +4977,10 @@
     "EF = 5 * 9 = 45."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "B": "m-slip",
+    "A": "m-factor",
+    "B": "m-factor",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0016",
@@ -5268,8 +5030,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0017",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -5287,26 +5049,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 94",
+    "A) 384",
     "B) 9216",
     "C) 96",
-    "D) 97"
+    "D) 960"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Four times the correct value: scaled by the wrong factor.",
     "B": "Squared the answer instead of stopping.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_scale_area",
    "hints": [
@@ -5319,16 +5075,15 @@
     "6 * 4^2 = 96."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "B": "m-extra",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0018",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -5347,25 +5102,19 @@
    "calculator_allowed": true,
    "options": [
     "A) -103",
-    "B) 101",
+    "B) 412",
     "C) 10609",
     "D) 103"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "B": "Off by two: an arithmetic slip.",
+    "B": "Four times the correct value: scaled by the wrong factor.",
     "C": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-02:geo02_exterior",
    "hints": [
@@ -5379,15 +5128,14 @@
    ],
    "distractor_traps": {
     "A": "m-sign",
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0019",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -5405,26 +5153,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 85",
+    "A) 348",
     "B) 174",
     "C) -87",
     "D) 87"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Four times the correct value: scaled by the wrong factor.",
     "B": "Double the correct value: skipped a division by 2.",
     "C": "Right size, wrong sign."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_tri_angles",
    "hints": [
@@ -5437,16 +5179,15 @@
     "180 - 55 - 38 = 87."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "B": "m-factor",
     "C": "m-sign"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0020",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -5464,13 +5205,13 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 139",
+    "A) 41",
     "B) -140",
     "C) 70",
     "D) 140"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
     "B": "Right size, wrong sign.",
     "C": "Half the correct value: divided one time too many."
    },
@@ -5478,13 +5219,7 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_author": 3,
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-02:geo02_parallel",
    "hints": [
@@ -5500,13 +5235,12 @@
     "A": "m-slip",
     "B": "m-sign",
     "C": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0021",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -5527,23 +5261,17 @@
     "A) -12",
     "B) 144",
     "C) 12",
-    "D) 11"
+    "D) 21"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
     "B": "Squared the answer instead of stopping.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Swapped the digits when copying the answer."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_similar",
    "hints": [
@@ -5559,8 +5287,7 @@
     "A": "m-sign",
     "B": "m-extra",
     "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0022",
@@ -5623,8 +5350,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0023",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -5642,26 +5369,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 17",
+    "A) 160",
     "B) 16",
     "C) 256",
     "D) 32"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Ten times the correct value: misplaced the decimal point.",
     "C": "Squared the answer instead of stopping.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_scale_area",
    "hints": [
@@ -5674,16 +5395,15 @@
     "4 * 2^2 = 16."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "C": "m-extra",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0024",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -5703,24 +5423,18 @@
    "options": [
     "A) 97",
     "B) 9409",
-    "C) 96",
-    "D) 95"
+    "C) 79",
+    "D) 388"
    ],
    "distractor_rationales": {
     "B": "Squared the answer instead of stopping.",
-    "C": "Off by one: a small arithmetic slip.",
-    "D": "Off by two: an arithmetic slip."
+    "C": "Swapped the digits when copying the answer.",
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_exterior",
    "hints": [
@@ -5735,9 +5449,8 @@
    "distractor_traps": {
     "B": "m-extra",
     "C": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0025",
@@ -5971,8 +5684,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0030",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -5990,26 +5703,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 80",
+    "A) 18",
     "B) 162",
     "C) -81",
     "D) 81"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
     "B": "Double the correct value: skipped a division by 2.",
     "C": "Right size, wrong sign."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_tri_angles",
    "hints": [
@@ -6025,13 +5732,12 @@
     "A": "m-slip",
     "B": "m-factor",
     "C": "m-sign"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0031",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -6051,24 +5757,18 @@
    "options": [
     "A) -92",
     "B) 92",
-    "C) 91",
+    "C) 29",
     "D) 8464"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "C": "Off by one: a small arithmetic slip.",
+    "C": "Swapped the digits when copying the answer.",
     "D": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_parallel",
    "hints": [
@@ -6084,13 +5784,12 @@
     "A": "m-sign",
     "C": "m-slip",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0032",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -6108,26 +5807,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 33",
+    "A) 140",
     "B) 35",
-    "C) 36",
+    "C) 350",
     "D) -35"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
-    "C": "Off by one: a small arithmetic slip.",
+    "A": "Four times the correct value: scaled by the wrong factor.",
+    "C": "Ten times the correct value: misplaced the decimal point.",
     "D": "Right size, wrong sign."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_similar",
    "hints": [
@@ -6140,16 +5833,15 @@
     "EF = 5 * 7 = 35."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "C": "m-slip",
+    "A": "m-factor",
+    "C": "m-factor",
     "D": "m-sign"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0033",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -6169,24 +5861,18 @@
    "options": [
     "A) 225",
     "B) 15",
-    "C) 13",
+    "C) 60",
     "D) 30"
    ],
    "distractor_rationales": {
     "A": "Squared the answer instead of stopping.",
-    "C": "Off by two: an arithmetic slip.",
+    "C": "Four times the correct value: scaled by the wrong factor.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_isosceles",
    "hints": [
@@ -6200,15 +5886,14 @@
    ],
    "distractor_traps": {
     "A": "m-extra",
-    "C": "m-slip",
+    "C": "m-factor",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0034",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -6228,24 +5913,18 @@
    "options": [
     "A) -24",
     "B) 576",
-    "C) 25",
+    "C) 240",
     "D) 24"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
     "B": "Squared the answer instead of stopping.",
-    "C": "Off by one: a small arithmetic slip."
+    "C": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_scale_area",
    "hints": [
@@ -6260,14 +5939,13 @@
    "distractor_traps": {
     "A": "m-sign",
     "B": "m-extra",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0035",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -6286,25 +5964,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 10609",
-    "B) 105",
+    "B) 309",
     "C) 103",
-    "D) 101"
+    "D) 412"
    ],
    "distractor_rationales": {
     "A": "Squared the answer instead of stopping.",
-    "B": "Off by two: an arithmetic slip.",
-    "D": "Off by two: an arithmetic slip."
+    "B": "Three times the correct value: scaled by the wrong factor.",
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_exterior",
    "hints": [
@@ -6318,10 +5990,9 @@
    ],
    "distractor_traps": {
     "A": "m-extra",
-    "B": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "B": "m-factor",
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0036",
@@ -6510,8 +6181,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0040",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -6530,25 +6201,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 72",
-    "B) 73",
+    "B) 720",
     "C) 144",
     "D) -72"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
     "C": "Double the correct value: skipped a division by 2.",
     "D": "Right size, wrong sign."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-02:geo02_scale_area",
    "hints": [
@@ -6561,11 +6226,10 @@
     "8 * 3^2 = 72."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-factor",
     "D": "m-sign"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0041",
@@ -6661,8 +6325,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0043",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -6680,26 +6344,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 45",
+    "A) 64",
     "B) 46",
     "C) 23",
-    "D) 47"
+    "D) 460"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
     "C": "Half the correct value: divided one time too many.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_parallel",
    "hints": [
@@ -6714,14 +6372,13 @@
    "distractor_traps": {
     "A": "m-slip",
     "C": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0044",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -6739,26 +6396,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 23",
-    "B) 26",
+    "A) 100",
+    "B) 250",
     "C) 25",
     "D) 50"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
-    "B": "Off by one: a small arithmetic slip.",
+    "A": "Four times the correct value: scaled by the wrong factor.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_similar",
    "hints": [
@@ -6771,11 +6422,10 @@
     "EF = 5 * 5 = 25."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "B": "m-slip",
+    "A": "m-factor",
+    "B": "m-factor",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0045",
@@ -6871,8 +6521,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0047",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -6891,25 +6541,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 66",
-    "B) 68",
+    "B) 198",
     "C) 4356",
     "D) 33"
    ],
    "distractor_rationales": {
-    "B": "Off by two: an arithmetic slip.",
+    "B": "Three times the correct value: scaled by the wrong factor.",
     "C": "Squared the answer instead of stopping.",
     "D": "Half the correct value: divided one time too many."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-02:geo02_exterior",
    "hints": [
@@ -6922,11 +6566,10 @@
     "38 + 28 = 66."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-extra",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0048",
@@ -6976,8 +6619,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0049",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -6995,26 +6638,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 58",
+    "A) 570",
     "B) 114",
     "C) 57",
-    "D) 56"
+    "D) 75"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Ten times the correct value: misplaced the decimal point.",
     "B": "Double the correct value: skipped a division by 2.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Swapped the digits when copying the answer."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_parallel",
    "hints": [
@@ -7027,16 +6664,15 @@
     "180 - 123 = 57."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "B": "m-factor",
     "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0050",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7054,26 +6690,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 47",
-    "B) 46",
+    "A) 84",
+    "B) 192",
     "C) 2304",
     "D) 48"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "B": "Off by two: an arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
+    "B": "Four times the correct value: scaled by the wrong factor.",
     "C": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_similar",
    "hints": [
@@ -7087,15 +6717,14 @@
    ],
    "distractor_traps": {
     "A": "m-slip",
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0051",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7116,23 +6745,17 @@
     "A) 43",
     "B) -43",
     "C) 1849",
-    "D) 41"
+    "D) 172"
    ],
    "distractor_rationales": {
     "B": "Right size, wrong sign.",
     "C": "Squared the answer instead of stopping.",
-    "D": "Off by two: an arithmetic slip."
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-02:geo02_isosceles",
    "hints": [
@@ -7147,14 +6770,13 @@
    "distractor_traps": {
     "B": "m-sign",
     "C": "m-extra",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0052",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7175,23 +6797,17 @@
     "A) 192",
     "B) -192",
     "C) 96",
-    "D) 191"
+    "D) 291"
    ],
    "distractor_rationales": {
     "B": "Right size, wrong sign.",
     "C": "Half the correct value: divided one time too many.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Swapped the digits when copying the answer."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_scale_area",
    "hints": [
@@ -7207,8 +6823,7 @@
     "B": "m-sign",
     "C": "m-factor",
     "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0053",
@@ -7304,8 +6919,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0055",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7324,25 +6939,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 126",
-    "B) 61",
+    "B) 252",
     "C) -63",
     "D) 63"
    ],
    "distractor_rationales": {
     "A": "Double the correct value: skipped a division by 2.",
-    "B": "Off by two: an arithmetic slip.",
+    "B": "Four times the correct value: scaled by the wrong factor.",
     "C": "Right size, wrong sign."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_parallel",
    "hints": [
@@ -7356,15 +6965,14 @@
    ],
    "distractor_traps": {
     "A": "m-factor",
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-sign"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0056",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7382,26 +6990,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 42",
-    "B) 38",
+    "A) 120",
+    "B) 160",
     "C) 40",
     "D) 80"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
-    "B": "Off by two: an arithmetic slip.",
+    "A": "Three times the correct value: scaled by the wrong factor.",
+    "B": "Four times the correct value: scaled by the wrong factor.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_similar",
    "hints": [
@@ -7414,11 +7016,10 @@
     "EF = 5 * 8 = 40."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "B": "m-slip",
+    "A": "m-factor",
+    "B": "m-factor",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0057",
@@ -7468,8 +7069,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0058",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7490,23 +7091,17 @@
     "A) -88",
     "B) 88",
     "C) 176",
-    "D) 87"
+    "D) 440"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
     "C": "Double the correct value: skipped a division by 2.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Five times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_exterior",
    "hints": [
@@ -7521,14 +7116,13 @@
    "distractor_traps": {
     "A": "m-sign",
     "C": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0059",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7546,26 +7140,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 54",
+    "A) 156",
     "B) 52",
     "C) 2704",
     "D) -52"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Three times the correct value: scaled by the wrong factor.",
     "C": "Squared the answer instead of stopping.",
     "D": "Right size, wrong sign."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_tri_angles",
    "hints": [
@@ -7578,16 +7166,15 @@
     "180 - 80 - 48 = 52."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "C": "m-extra",
     "D": "m-sign"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0060",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7607,25 +7194,19 @@
    "options": [
     "A) -53",
     "B) 53",
-    "C) 51",
-    "D) 55"
+    "C) 212",
+    "D) 159"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "C": "Off by two: an arithmetic slip.",
-    "D": "Off by two: an arithmetic slip."
+    "C": "Four times the correct value: scaled by the wrong factor.",
+    "D": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_author": 3,
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-02:geo02_parallel",
    "hints": [
@@ -7639,10 +7220,9 @@
    ],
    "distractor_traps": {
     "A": "m-sign",
-    "C": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor",
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0061",
@@ -7692,8 +7272,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0062",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7712,25 +7292,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 16",
-    "B) 15",
+    "B) 61",
     "C) 32",
-    "D) 18"
+    "D) 48"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Swapped the digits when copying the answer.",
     "C": "Double the correct value: skipped a division by 2.",
-    "D": "Off by two: an arithmetic slip."
+    "D": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_isosceles",
    "hints": [
@@ -7745,9 +7319,8 @@
    "distractor_traps": {
     "B": "m-slip",
     "C": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0063",
@@ -7797,8 +7370,8 @@
   },
   {
    "question_id": "EX-M-GEO02-0064",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7816,26 +7389,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 76",
+    "A) 385",
     "B) 77",
-    "C) 78",
+    "C) 770",
     "D) 154"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "C": "Off by one: a small arithmetic slip.",
+    "A": "Five times the correct value: scaled by the wrong factor.",
+    "C": "Ten times the correct value: misplaced the decimal point.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-02:geo02_exterior",
    "hints": [
@@ -7848,16 +7415,15 @@
     "39 + 38 = 77."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "C": "m-slip",
+    "A": "m-factor",
+    "C": "m-factor",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0065",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7876,25 +7442,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 65",
-    "B) 66",
+    "B) 650",
     "C) 130",
-    "D) 67"
+    "D) 195"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
     "C": "Double the correct value: skipped a division by 2.",
-    "D": "Off by two: an arithmetic slip."
+    "D": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-02:geo02_tri_angles",
    "hints": [
@@ -7907,16 +7467,15 @@
     "180 - 53 - 62 = 65."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0066",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7935,25 +7494,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 12",
-    "B) 13",
-    "C) 11",
-    "D) 14"
+    "B) 120",
+    "C) 21",
+    "D) 36"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Off by one: a small arithmetic slip.",
-    "D": "Off by two: an arithmetic slip."
+    "B": "Ten times the correct value: misplaced the decimal point.",
+    "C": "Swapped the digits when copying the answer.",
+    "D": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_similar",
    "hints": [
@@ -7966,16 +7519,15 @@
     "EF = 2 * 6 = 12."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0067",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -7995,24 +7547,18 @@
    "options": [
     "A) -36",
     "B) 36",
-    "C) 37",
-    "D) 34"
+    "C) 360",
+    "D) 144"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "C": "Off by one: a small arithmetic slip.",
-    "D": "Off by two: an arithmetic slip."
+    "C": "Ten times the correct value: misplaced the decimal point.",
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_scale_area",
    "hints": [
@@ -8026,15 +7572,14 @@
    ],
    "distractor_traps": {
     "A": "m-sign",
-    "C": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor",
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0068",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -8052,26 +7597,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 125",
+    "A) 1240",
     "B) 124",
     "C) 15376",
-    "D) 123"
+    "D) 421"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Ten times the correct value: misplaced the decimal point.",
     "C": "Squared the answer instead of stopping.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Swapped the digits when copying the answer."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-02:geo02_exterior",
    "hints": [
@@ -8084,11 +7623,10 @@
     "66 + 58 = 124."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "C": "m-extra",
     "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO02-0069",
@@ -8557,8 +8095,8 @@
   },
   {
    "question_id": "EX-M-GEO03-0008",
-   "version": 4,
-   "status": "approved",
+   "version": 5,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -8576,28 +8114,22 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 63",
+    "A) 260",
     "B) 130",
-    "C) 67",
+    "C) 195",
     "D) 65"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Four times the correct value: scaled by the wrong factor.",
     "B": "Double the correct value: skipped a division by 2.",
-    "C": "Off by two: an arithmetic slip."
+    "C": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-GEO-03:geo03_complement",
    "hints": [
@@ -8610,11 +8142,10 @@
     "x = 90 - 25 = 65."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "B": "m-factor",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0009",
@@ -8678,8 +8209,8 @@
   },
   {
    "question_id": "EX-M-GEO03-0010",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -8700,23 +8231,17 @@
     "A) 5184",
     "B) 144",
     "C) 72",
-    "D) 70"
+    "D) 288"
    ],
    "distractor_rationales": {
     "A": "Squared the answer instead of stopping.",
     "B": "Double the correct value: skipped a division by 2.",
-    "D": "Off by two: an arithmetic slip."
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:geo03_pyth",
    "hints": [
@@ -8730,9 +8255,8 @@
    "distractor_traps": {
     "A": "m-extra",
     "B": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0011",
@@ -9334,8 +8858,8 @@
   },
   {
    "question_id": "EX-M-GEO03-0022",
-   "version": 4,
-   "status": "approved",
+   "version": 5,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -9354,13 +8878,13 @@
    "calculator_allowed": true,
    "options": [
     "A) 66",
-    "B) 65",
-    "C) 67",
+    "B) 330",
+    "C) 660",
     "D) 33"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Off by one: a small arithmetic slip.",
+    "B": "Five times the correct value: scaled by the wrong factor.",
+    "C": "Ten times the correct value: misplaced the decimal point.",
     "D": "Half the correct value: divided one time too many."
    },
    "validation_results": {
@@ -9368,13 +8892,7 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-GEO-03:geo03_complement",
    "hints": [
@@ -9387,11 +8905,10 @@
     "x = 90 - 24 = 66."
    ],
    "distractor_traps": {
-    "B": "m-slip",
-    "C": "m-slip",
+    "B": "m-factor",
+    "C": "m-factor",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0023",
@@ -9515,8 +9032,8 @@
   },
   {
    "question_id": "EX-M-GEO03-0025",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -9537,23 +9054,17 @@
     "A) 58",
     "B) 232",
     "C) 116",
-    "D) 114"
+    "D) 464"
    ],
    "distractor_rationales": {
     "A": "Half the correct value: divided one time too many.",
     "B": "Double the correct value: skipped a division by 2.",
-    "D": "Off by two: an arithmetic slip."
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:geo03_pyth",
    "hints": [
@@ -9567,9 +9078,8 @@
    "distractor_traps": {
     "A": "m-factor",
     "B": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0026",
@@ -9630,8 +9140,8 @@
   },
   {
    "question_id": "EX-M-GEO03-0027",
-   "version": 4,
-   "status": "approved",
+   "version": 5,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -9651,26 +9161,20 @@
    "options": [
     "A) -31",
     "B) 961",
-    "C) 30",
+    "C) 13",
     "D) 31"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
     "B": "Squared the answer instead of stopping.",
-    "C": "Off by one: a small arithmetic slip."
+    "C": "Swapped the digits when copying the answer."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-GEO-03:geo03_complement",
    "hints": [
@@ -9686,13 +9190,12 @@
     "A": "m-sign",
     "B": "m-extra",
     "C": "m-slip"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0028",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -9710,26 +9213,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 37",
+    "A) 156",
     "B) 39",
     "C) 1521",
-    "D) 41"
+    "D) 117"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Four times the correct value: scaled by the wrong factor.",
     "C": "Squared the answer instead of stopping.",
-    "D": "Off by two: an arithmetic slip."
+    "D": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:geo03_pyth",
    "hints": [
@@ -9741,11 +9238,10 @@
     "c = sqrt(15^2 + 36^2) = sqrt(1521) = 39."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "C": "m-extra",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0029",
@@ -9806,8 +9302,8 @@
   },
   {
    "question_id": "EX-M-GEO03-0030",
-   "version": 4,
-   "status": "approved",
+   "version": 5,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -9825,14 +9321,14 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 22",
-    "B) 21",
+    "A) 32",
+    "B) 92",
     "C) 46",
     "D) 23"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "B": "Off by two: an arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
+    "B": "Four times the correct value: scaled by the wrong factor.",
     "C": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
@@ -9840,13 +9336,7 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-GEO-03:geo03_complement",
    "hints": [
@@ -9860,10 +9350,9 @@
    ],
    "distractor_traps": {
     "A": "m-slip",
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-factor"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0031",
@@ -10138,8 +9627,8 @@
   },
   {
    "question_id": "EX-M-GEO03-0036",
-   "version": 4,
-   "status": "approved",
+   "version": 5,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -10158,13 +9647,13 @@
    "calculator_allowed": true,
    "options": [
     "A) 58",
-    "B) 57",
-    "C) 60",
+    "B) 85",
+    "C) 174",
     "D) 29"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Off by two: an arithmetic slip.",
+    "B": "Swapped the digits when copying the answer.",
+    "C": "Three times the correct value: scaled by the wrong factor.",
     "D": "Half the correct value: divided one time too many."
    },
    "validation_results": {
@@ -10172,13 +9661,7 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-GEO-03:geo03_complement",
    "hints": [
@@ -10192,10 +9675,9 @@
    ],
    "distractor_traps": {
     "B": "m-slip",
-    "C": "m-slip",
+    "C": "m-factor",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0037",
@@ -10260,8 +9742,8 @@
   },
   {
    "question_id": "EX-M-GEO03-0038",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -10282,23 +9764,17 @@
     "A) -120",
     "B) 120",
     "C) 14400",
-    "D) 119"
+    "D) 21"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
     "C": "Squared the answer instead of stopping.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Swapped the digits when copying the answer."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:geo03_pyth",
    "hints": [
@@ -10313,13 +9789,12 @@
     "A": "m-sign",
     "C": "m-extra",
     "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0039",
-   "version": 4,
-   "status": "approved",
+   "version": 5,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -10338,12 +9813,12 @@
    "calculator_allowed": true,
    "options": [
     "A) 34",
-    "B) 33",
+    "B) 43",
     "C) 17",
     "D) 1156"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Swapped the digits when copying the answer.",
     "C": "Half the correct value: divided one time too many.",
     "D": "Squared the answer instead of stopping."
    },
@@ -10352,13 +9827,7 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-GEO-03:geo03_complement",
    "hints": [
@@ -10374,8 +9843,7 @@
     "B": "m-slip",
     "C": "m-factor",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0040",
@@ -10662,8 +10130,8 @@
   },
   {
    "question_id": "EX-M-GEO03-0045",
-   "version": 4,
-   "status": "approved",
+   "version": 5,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -10682,27 +10150,21 @@
    "calculator_allowed": true,
    "options": [
     "A) 1089",
-    "B) 34",
-    "C) 32",
+    "B) 330",
+    "C) 165",
     "D) 33"
    ],
    "distractor_rationales": {
     "A": "Squared the answer instead of stopping.",
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Off by one: a small arithmetic slip."
+    "B": "Ten times the correct value: misplaced the decimal point.",
+    "C": "Five times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-GEO-03:geo03_complement",
    "hints": [
@@ -10716,10 +10178,9 @@
    ],
    "distractor_traps": {
     "A": "m-extra",
-    "B": "m-slip",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+    "B": "m-factor",
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0046",
@@ -11103,8 +10564,8 @@
   },
   {
    "question_id": "EX-M-GEO03-0053",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -11122,26 +10583,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 41",
+    "A) 24",
     "B) 1764",
     "C) 42",
-    "D) 43"
+    "D) 420"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
     "B": "Squared the answer instead of stopping.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:geo03_pyth",
    "hints": [
@@ -11155,9 +10610,8 @@
    "distractor_traps": {
     "A": "m-slip",
     "B": "m-extra",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0054",
@@ -11270,8 +10724,8 @@
   },
   {
    "question_id": "EX-M-GEO03-0056",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -11291,24 +10745,18 @@
    "options": [
     "A) 102",
     "B) 51",
-    "C) 53",
-    "D) 49"
+    "C) 153",
+    "D) 204"
    ],
    "distractor_rationales": {
     "A": "Double the correct value: skipped a division by 2.",
-    "C": "Off by two: an arithmetic slip.",
-    "D": "Off by two: an arithmetic slip."
+    "C": "Three times the correct value: scaled by the wrong factor.",
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:geo03_pyth",
    "hints": [
@@ -11321,10 +10769,9 @@
    ],
    "distractor_traps": {
     "A": "m-factor",
-    "C": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor",
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO03-0057",
@@ -11493,8 +10940,8 @@
   },
   {
    "question_id": "EX-M-GEO03-0060",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -11512,26 +10959,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 64",
-    "B) 65",
+    "A) 630",
+    "B) 189",
     "C) 126",
     "D) 63"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "B": "Off by two: an arithmetic slip.",
+    "A": "Ten times the correct value: misplaced the decimal point.",
+    "B": "Three times the correct value: scaled by the wrong factor.",
     "C": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:geo03_pyth",
    "hints": [
@@ -11543,16 +10984,15 @@
     "sqrt(87^2 - 60^2) = sqrt(3969) = 63."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "B": "m-slip",
+    "A": "m-factor",
+    "B": "m-factor",
     "C": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0001",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -11571,25 +11011,19 @@
    "calculator_allowed": true,
    "options": [
     "A) -12",
-    "B) 13",
+    "B) 120",
     "C) 24",
     "D) 12"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
     "C": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_equation",
    "hints": [
@@ -11603,15 +11037,14 @@
    ],
    "distractor_traps": {
     "A": "m-sign",
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0002",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -11629,26 +11062,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 6",
+    "A) 12",
     "B) 4",
-    "C) 3",
+    "C) 20",
     "D) 16"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
-    "C": "Off by one: a small arithmetic slip.",
+    "A": "Three times the correct value: scaled by the wrong factor.",
+    "C": "Five times the correct value: scaled by the wrong factor.",
     "D": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_complete",
    "hints": [
@@ -11662,11 +11089,10 @@
     "The radius is 4."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "C": "m-slip",
+    "A": "m-factor",
+    "C": "m-factor",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0003",
@@ -11848,8 +11274,8 @@
   },
   {
    "question_id": "EX-M-GEO04-0006",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -11868,25 +11294,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 2",
-    "B) 1",
-    "C) -2",
-    "D) 3"
+    "B) 10",
+    "C) 1",
+    "D) -2"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Right size, wrong sign.",
-    "D": "Off by one: a small arithmetic slip."
+    "B": "Five times the correct value: scaled by the wrong factor.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Right size, wrong sign."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_complete",
    "hints": [
@@ -11900,11 +11320,10 @@
     "The radius is 2."
    ],
    "distractor_traps": {
-    "B": "m-slip",
-    "C": "m-sign",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "B": "m-factor",
+    "C": "m-factor",
+    "D": "m-sign"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0007",
@@ -12027,8 +11446,8 @@
   },
   {
    "question_id": "EX-M-GEO04-0009",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -12048,24 +11467,18 @@
    "options": [
     "A) -1",
     "B) 1",
-    "C) 3",
-    "D) 2"
+    "C) 4",
+    "D) 3"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "C": "Off by two: an arithmetic slip.",
-    "D": "Off by one: a small arithmetic slip."
+    "C": "Four times the correct value: scaled by the wrong factor.",
+    "D": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_equation",
    "hints": [
@@ -12078,15 +11491,14 @@
    ],
    "distractor_traps": {
     "A": "m-sign",
-    "C": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor",
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0010",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -12105,25 +11517,19 @@
    "calculator_allowed": true,
    "options": [
     "A) -4",
-    "B) 2",
-    "C) 5",
+    "B) 16",
+    "C) 40",
     "D) 4"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "B": "Off by two: an arithmetic slip.",
-    "C": "Off by one: a small arithmetic slip."
+    "B": "Four times the correct value: scaled by the wrong factor.",
+    "C": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "clone_group": "MATH-GEO-04:geo04_complete",
    "hints": [
@@ -12138,10 +11544,9 @@
    ],
    "distractor_traps": {
     "A": "m-sign",
-    "B": "m-slip",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "B": "m-factor",
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0011",
@@ -12263,8 +11668,8 @@
   },
   {
    "question_id": "EX-M-GEO04-0013",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -12282,26 +11687,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 8",
+    "A) 18",
     "B) 6",
     "C) 36",
-    "D) 4"
+    "D) 24"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Three times the correct value: scaled by the wrong factor.",
     "C": "Squared the answer instead of stopping.",
-    "D": "Off by two: an arithmetic slip."
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_equation",
    "hints": [
@@ -12314,16 +11713,15 @@
     "So the answer is 6."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "C": "m-extra",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0014",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -12343,24 +11741,18 @@
    "options": [
     "A) -4",
     "B) 4",
-    "C) 2",
+    "C) 16",
     "D) 8"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "C": "Off by two: an arithmetic slip.",
+    "C": "Four times the correct value: scaled by the wrong factor.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_complete",
    "hints": [
@@ -12375,10 +11767,9 @@
    ],
    "distractor_traps": {
     "A": "m-sign",
-    "C": "m-slip",
+    "C": "m-factor",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0015",
@@ -12443,8 +11834,8 @@
   },
   {
    "question_id": "EX-M-GEO04-0016",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -12463,25 +11854,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 2",
-    "B) 1",
-    "C) 3",
+    "B) 10",
+    "C) 20",
     "D) 4"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Off by one: a small arithmetic slip.",
+    "B": "Five times the correct value: scaled by the wrong factor.",
+    "C": "Ten times the correct value: misplaced the decimal point.",
     "D": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_equation",
    "hints": [
@@ -12493,11 +11878,10 @@
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (2, -9) and r = sqrt(49) = 7."
    ],
    "distractor_traps": {
-    "B": "m-slip",
-    "C": "m-slip",
+    "B": "m-factor",
+    "C": "m-factor",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0017",
@@ -12667,8 +12051,8 @@
   },
   {
    "question_id": "EX-M-GEO04-0020",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -12686,26 +12070,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) -6",
-    "B) -3",
+    "A) -25",
+    "B) -15",
     "C) -5",
-    "D) -4"
+    "D) -50"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "B": "Off by two: an arithmetic slip.",
-    "D": "Off by one: a small arithmetic slip."
+    "A": "Five times the correct value: scaled by the wrong factor.",
+    "B": "Three times the correct value: scaled by the wrong factor.",
+    "D": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_equation",
    "hints": [
@@ -12717,16 +12095,15 @@
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (3, -5) and r = sqrt(9) = 3."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "B": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "A": "m-factor",
+    "B": "m-factor",
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0021",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -12745,25 +12122,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 6",
-    "B) 5",
-    "C) 9",
+    "B) 9",
+    "C) 15",
     "D) 3"
    ],
    "distractor_rationales": {
     "A": "Double the correct value: skipped a division by 2.",
-    "B": "Off by two: an arithmetic slip.",
-    "C": "Squared the answer instead of stopping."
+    "B": "Three times the correct value: scaled by the wrong factor.",
+    "C": "Five times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_complete",
    "hints": [
@@ -12778,10 +12149,9 @@
    ],
    "distractor_traps": {
     "A": "m-factor",
-    "B": "m-slip",
-    "C": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "B": "m-factor",
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0022",
@@ -12903,8 +12273,8 @@
   },
   {
    "question_id": "EX-M-GEO04-0024",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -12922,26 +12292,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 11",
+    "A) 21",
     "B) 12",
-    "C) 10",
+    "C) 48",
     "D) 24"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "C": "Off by two: an arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
+    "C": "Four times the correct value: scaled by the wrong factor.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_equation",
    "hints": [
@@ -12955,15 +12319,14 @@
    ],
    "distractor_traps": {
     "A": "m-slip",
-    "C": "m-slip",
+    "C": "m-factor",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0025",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -12982,25 +12345,19 @@
    "calculator_allowed": true,
    "options": [
     "A) -6",
-    "B) 7",
+    "B) 60",
     "C) 6",
-    "D) 8"
+    "D) 18"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
-    "B": "Off by one: a small arithmetic slip.",
-    "D": "Off by two: an arithmetic slip."
+    "B": "Ten times the correct value: misplaced the decimal point.",
+    "D": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_complete",
    "hints": [
@@ -13015,10 +12372,9 @@
    ],
    "distractor_traps": {
     "A": "m-sign",
-    "B": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "B": "m-factor",
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0026",
@@ -13140,8 +12496,8 @@
   },
   {
    "question_id": "EX-M-GEO04-0028",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -13159,26 +12515,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 11",
+    "A) 21",
     "B) 12",
     "C) 144",
     "D) 24"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
     "C": "Squared the answer instead of stopping.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_equation",
    "hints": [
@@ -13193,8 +12543,7 @@
     "A": "m-slip",
     "C": "m-extra",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0029",
@@ -13363,8 +12712,8 @@
   },
   {
    "question_id": "EX-M-GEO04-0032",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -13384,24 +12733,18 @@
    "options": [
     "A) -10",
     "B) -5",
-    "C) -3",
-    "D) -6"
+    "C) -15",
+    "D) -25"
    ],
    "distractor_rationales": {
     "A": "Double the correct value: skipped a division by 2.",
-    "C": "Off by two: an arithmetic slip.",
-    "D": "Off by one: a small arithmetic slip."
+    "C": "Three times the correct value: scaled by the wrong factor.",
+    "D": "Five times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_equation",
    "hints": [
@@ -13414,15 +12757,14 @@
    ],
    "distractor_traps": {
     "A": "m-factor",
-    "C": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor",
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0033",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -13440,26 +12782,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 4",
+    "A) 24",
     "B) 6",
     "C) -6",
     "D) 36"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Four times the correct value: scaled by the wrong factor.",
     "C": "Right size, wrong sign.",
     "D": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_complete",
    "hints": [
@@ -13473,11 +12809,10 @@
     "The radius is 6."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "C": "m-sign",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0034",
@@ -13599,8 +12934,8 @@
   },
   {
    "question_id": "EX-M-GEO04-0036",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -13618,26 +12953,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 9",
+    "A) 1",
     "B) 5",
     "C) 10",
     "D) 20"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
     "B": "Half the correct value: divided one time too many.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_equation",
    "hints": [
@@ -13653,13 +12982,12 @@
     "A": "m-slip",
     "B": "m-factor",
     "D": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0037",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -13677,26 +13005,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 2",
-    "B) 1",
+    "A) 15",
+    "B) 12",
     "C) 3",
-    "D) 5"
+    "D) 9"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "B": "Off by two: an arithmetic slip.",
-    "D": "Off by two: an arithmetic slip."
+    "A": "Five times the correct value: scaled by the wrong factor.",
+    "B": "Four times the correct value: scaled by the wrong factor.",
+    "D": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_complete",
    "hints": [
@@ -13710,11 +13032,10 @@
     "The radius is 3."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "B": "m-slip",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "A": "m-factor",
+    "B": "m-factor",
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0038",
@@ -13778,8 +13099,8 @@
   },
   {
    "question_id": "EX-M-GEO04-0039",
-   "version": 3,
-   "status": "approved",
+   "version": 4,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -13797,26 +13118,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 4",
-    "B) 7",
+    "A) 25",
+    "B) 15",
     "C) 10",
     "D) 5"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "B": "Off by two: an arithmetic slip.",
+    "A": "Five times the correct value: scaled by the wrong factor.",
+    "B": "Three times the correct value: scaled by the wrong factor.",
     "C": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_equation",
    "hints": [
@@ -13828,11 +13143,10 @@
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-6, 5) and r = sqrt(121) = 11."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "B": "m-slip",
+    "A": "m-factor",
+    "B": "m-factor",
     "C": "m-factor"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO04-0040",
@@ -17858,8 +17172,8 @@
   },
   {
    "question_id": "EX-M-GEO04H3-0001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -17878,25 +17192,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 9",
-    "B) 4",
-    "C) 5",
+    "B) 30",
+    "C) 12",
     "D) 3"
    ],
    "distractor_rationales": {
     "A": "Squared the answer instead of stopping.",
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Off by two: an arithmetic slip."
+    "B": "Ten times the correct value: misplaced the decimal point.",
+    "C": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:g4_complete_square",
    "hints": [
@@ -17910,10 +17218,9 @@
    ],
    "distractor_traps": {
     "A": "m-extra",
-    "B": "m-slip",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "B": "m-factor",
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO04H3-0002",
@@ -17963,8 +17270,8 @@
   },
   {
    "question_id": "EX-M-GEO04H3-0003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -17983,25 +17290,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 11",
-    "B) 10",
+    "B) 55",
     "C) 22",
-    "D) 9"
+    "D) 44"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Five times the correct value: scaled by the wrong factor.",
     "C": "Double the correct value: skipped a division by 2.",
-    "D": "Off by two: an arithmetic slip."
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:g4_complete_square",
    "hints": [
@@ -18014,11 +17315,10 @@
     "The radius is sqrt(121) = 11."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO04H3-0004",
@@ -18114,8 +17414,8 @@
   },
   {
    "question_id": "EX-M-GEO04H3-0006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -18134,25 +17434,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 4",
-    "B) 6",
+    "B) 12",
     "C) -4",
     "D) 16"
    ],
    "distractor_rationales": {
-    "B": "Off by two: an arithmetic slip.",
+    "B": "Three times the correct value: scaled by the wrong factor.",
     "C": "Right size, wrong sign.",
     "D": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:g4_inscribed_arc",
    "hints": [
@@ -18165,16 +17459,15 @@
     "The arc is (90/360)(2*pi*8) = 4*pi, so k = 4."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-sign",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO04H3-0007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -18193,25 +17486,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 16",
-    "B) 9",
+    "B) 80",
     "C) 8",
     "D) -8"
    ],
    "distractor_rationales": {
     "A": "Double the correct value: skipped a division by 2.",
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
     "D": "Right size, wrong sign."
    },
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:g4_complete_square",
    "hints": [
@@ -18225,10 +17512,9 @@
    ],
    "distractor_traps": {
     "A": "m-factor",
-    "B": "m-slip",
+    "B": "m-factor",
     "D": "m-sign"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO04H3-0008",
@@ -18428,8 +17714,8 @@
   },
   {
    "question_id": "EX-M-GEO03H4-0002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18449,24 +17735,18 @@
    "options": [
     "A) 48",
     "B) -48",
-    "C) 47",
+    "C) 84",
     "D) 2304"
    ],
    "distractor_rationales": {
     "B": "Right size, wrong sign.",
-    "C": "Off by one: a small arithmetic slip.",
+    "C": "Swapped the digits when copying the answer.",
     "D": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:h4_altitude",
    "hints": [
@@ -18482,13 +17762,12 @@
     "B": "m-sign",
     "C": "m-slip",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO03H4-0003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18506,26 +17785,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 146",
-    "B) 143",
-    "C) 142",
+    "A) 432",
+    "B) 441",
+    "C) 576",
     "D) 144"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Off by two: an arithmetic slip."
+    "A": "Three times the correct value: scaled by the wrong factor.",
+    "B": "Swapped the digits when copying the answer.",
+    "C": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -18538,11 +17811,10 @@
     "Each side is 12 and the area is 144."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "B": "m-slip",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO03H4-0004",
@@ -18650,8 +17922,8 @@
   },
   {
    "question_id": "EX-M-GEO03H4-0006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18671,24 +17943,18 @@
    "options": [
     "A) 25",
     "B) -25",
-    "C) 23",
+    "C) 100",
     "D) 625"
    ],
    "distractor_rationales": {
     "B": "Right size, wrong sign.",
-    "C": "Off by two: an arithmetic slip.",
+    "C": "Four times the correct value: scaled by the wrong factor.",
     "D": "Squared the answer instead of stopping."
    },
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -18702,10 +17968,9 @@
    ],
    "distractor_traps": {
     "B": "m-sign",
-    "C": "m-slip",
+    "C": "m-factor",
     "D": "m-extra"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO03H4-0007",
@@ -18963,8 +18228,8 @@
   },
   {
    "question_id": "EX-M-GEO03H4-0012",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18982,26 +18247,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 23",
+    "A) 42",
     "B) -24",
-    "C) 22",
+    "C) 96",
     "D) 24"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
     "B": "Right size, wrong sign.",
-    "C": "Off by two: an arithmetic slip."
+    "C": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -19016,9 +18275,8 @@
    "distractor_traps": {
     "A": "m-slip",
     "B": "m-sign",
-    "C": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "C": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO03H4-0013",
@@ -19080,8 +18338,8 @@
   },
   {
    "question_id": "EX-M-GEO03H4-0014",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -19100,25 +18358,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 168",
-    "B) 85",
-    "C) 83",
+    "B) 840",
+    "C) 48",
     "D) 84"
    ],
    "distractor_rationales": {
     "A": "Double the correct value: skipped a division by 2.",
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Off by one: a small arithmetic slip."
+    "B": "Ten times the correct value: misplaced the decimal point.",
+    "C": "Swapped the digits when copying the answer."
    },
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -19132,10 +18384,9 @@
    ],
    "distractor_traps": {
     "A": "m-factor",
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO03H4-0015",
@@ -19197,8 +18448,8 @@
   },
   {
    "question_id": "EX-M-GEO03H4-0016",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -19217,25 +18468,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 72",
-    "B) 71",
-    "C) 73",
+    "B) 27",
+    "C) 720",
     "D) -72"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Off by one: a small arithmetic slip.",
+    "B": "Swapped the digits when copying the answer.",
+    "C": "Ten times the correct value: misplaced the decimal point.",
     "D": "Right size, wrong sign."
    },
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -19249,10 +18494,9 @@
    ],
    "distractor_traps": {
     "B": "m-slip",
-    "C": "m-slip",
+    "C": "m-factor",
     "D": "m-sign"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-M-GEO03H4-0017",
@@ -19360,8 +18604,8 @@
   },
   {
    "question_id": "EX-M-GEO03H4-0019",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -19379,26 +18623,20 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 63",
+    "A) 46",
     "B) 64",
     "C) 128",
-    "D) 62"
+    "D) 256"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
     "C": "Double the correct value: skipped a division by 2.",
-    "D": "Off by two: an arithmetic slip."
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -19413,9 +18651,8 @@
    "distractor_traps": {
     "A": "m-slip",
     "C": "m-factor",
-    "D": "m-slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "m-factor"
+   }
   },
   {
    "question_id": "EX-M-GEO03H4-0020",
@@ -19516,7 +18753,7 @@
   },
   {
    "question_id": "EX-M-GEO01M7-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -19535,15 +18772,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 3",
-    "B) 1",
-    "C) 4",
+    "A) 20",
+    "B) 10",
+    "C) 1",
     "D) 2"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Double the correct value: skipped a division by 2."
+    "A": "Ten times the correct value: misplaced the decimal point.",
+    "B": "Five times the correct value: scaled by the wrong factor.",
+    "C": "Half the correct value: divided one time too many."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -19563,8 +18800,8 @@
     "The volume is multiplied by 4/2 = 2."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "B": "m-slip",
+    "A": "m-factor",
+    "B": "m-factor",
     "C": "m-factor"
    }
   },
@@ -19648,7 +18885,7 @@
   },
   {
    "question_id": "EX-M-GEO01M7-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -19668,14 +18905,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 4",
-    "B) 3",
+    "B) 20",
     "C) -4",
-    "D) 6"
+    "D) 12"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Five times the correct value: scaled by the wrong factor.",
     "C": "Right size, wrong sign.",
-    "D": "Off by two: an arithmetic slip."
+    "D": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -19695,14 +18932,14 @@
     "The volume is multiplied by 4/1 = 4."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-sign",
-    "D": "m-slip"
+    "D": "m-factor"
    }
   },
   {
    "question_id": "EX-M-GEO01M7-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -19723,12 +18960,12 @@
    "options": [
     "A) 324",
     "B) 648",
-    "C) 325",
+    "C) 3240",
     "D) -324"
    ],
    "distractor_rationales": {
     "B": "Double the correct value: skipped a division by 2.",
-    "C": "Off by one: a small arithmetic slip.",
+    "C": "Ten times the correct value: misplaced the decimal point.",
     "D": "Right size, wrong sign."
    },
    "validation_results": {
@@ -19748,7 +18985,7 @@
    ],
    "distractor_traps": {
     "B": "m-factor",
-    "C": "m-slip",
+    "C": "m-factor",
     "D": "m-sign"
    }
   },
@@ -19833,7 +19070,7 @@
   },
   {
    "question_id": "EX-M-GEO01M7-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -19853,13 +19090,13 @@
    "calculator_allowed": true,
    "options": [
     "A) 512",
-    "B) 513",
-    "C) 510",
+    "B) 5120",
+    "C) 2048",
     "D) 256"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
-    "C": "Off by two: an arithmetic slip.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
+    "C": "Four times the correct value: scaled by the wrong factor.",
     "D": "Half the correct value: divided one time too many."
    },
    "validation_results": {
@@ -19878,14 +19115,14 @@
     "Its edge is 8, so the volume is 8^3 = 512."
    ],
    "distractor_traps": {
-    "B": "m-slip",
-    "C": "m-slip",
+    "B": "m-factor",
+    "C": "m-factor",
     "D": "m-factor"
    }
   },
   {
    "question_id": "EX-M-GEO01M7-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -19905,12 +19142,12 @@
    "calculator_allowed": true,
    "options": [
     "A) 9",
-    "B) 10",
+    "B) 90",
     "C) 18",
     "D) -9"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
     "C": "Double the correct value: skipped a division by 2.",
     "D": "Right size, wrong sign."
    },
@@ -19932,7 +19169,7 @@
     "The volume is multiplied by 9/1 = 9."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-factor",
     "D": "m-sign"
    }
@@ -20017,7 +19254,7 @@
   },
   {
    "question_id": "EX-M-GEO01M7-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -20037,12 +19274,12 @@
    "calculator_allowed": true,
    "options": [
     "A) 8",
-    "B) 6",
+    "B) 32",
     "C) 4",
     "D) 16"
    ],
    "distractor_rationales": {
-    "B": "Off by two: an arithmetic slip.",
+    "B": "Four times the correct value: scaled by the wrong factor.",
     "C": "Half the correct value: divided one time too many.",
     "D": "Double the correct value: skipped a division by 2."
    },
@@ -20064,7 +19301,7 @@
     "The volume is multiplied by 16/2 = 8."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-factor",
     "D": "m-factor"
    }
@@ -20110,7 +19347,7 @@
   },
   {
    "question_id": "EX-M-GEO01M7-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -20130,12 +19367,12 @@
    "calculator_allowed": true,
    "options": [
     "A) 8",
-    "B) 6",
+    "B) 32",
     "C) -8",
     "D) 64"
    ],
    "distractor_rationales": {
-    "B": "Off by two: an arithmetic slip.",
+    "B": "Four times the correct value: scaled by the wrong factor.",
     "C": "Right size, wrong sign.",
     "D": "Squared the answer instead of stopping."
    },
@@ -20157,14 +19394,14 @@
     "The volume is multiplied by 16/2 = 8."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-sign",
     "D": "m-extra"
    }
   },
   {
    "question_id": "EX-M-GEO01M7-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -20184,14 +19421,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 64",
-    "B) 6",
+    "B) 32",
     "C) 8",
-    "D) 7"
+    "D) 40"
    ],
    "distractor_rationales": {
     "A": "Squared the answer instead of stopping.",
-    "B": "Off by two: an arithmetic slip.",
-    "D": "Off by one: a small arithmetic slip."
+    "B": "Four times the correct value: scaled by the wrong factor.",
+    "D": "Five times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -20212,8 +19449,8 @@
    ],
    "distractor_traps": {
     "A": "m-extra",
-    "B": "m-slip",
-    "D": "m-slip"
+    "B": "m-factor",
+    "D": "m-factor"
    }
   },
   {
@@ -20259,7 +19496,7 @@
   },
   {
    "question_id": "EX-M-GEO01M7-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -20278,13 +19515,13 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 95",
+    "A) 69",
     "B) 192",
     "C) -96",
     "D) 96"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Swapped the digits when copying the answer.",
     "B": "Double the correct value: skipped a division by 2.",
     "C": "Right size, wrong sign."
    },
@@ -20390,7 +19627,7 @@
   },
   {
    "question_id": "EX-M-GEO01M7-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -20409,15 +19646,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 10",
+    "A) 90",
     "B) -9",
-    "C) 7",
+    "C) 36",
     "D) 9"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Ten times the correct value: misplaced the decimal point.",
     "B": "Right size, wrong sign.",
-    "C": "Off by two: an arithmetic slip."
+    "C": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -20437,14 +19674,14 @@
     "The volume is multiplied by 9/1 = 9."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "B": "m-sign",
-    "C": "m-slip"
+    "C": "m-factor"
    }
   },
   {
    "question_id": "EX-M-GEO01M7-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -20466,12 +19703,12 @@
     "A) 200",
     "B) -100",
     "C) 100",
-    "D) 101"
+    "D) 1000"
    ],
    "distractor_rationales": {
     "A": "Double the correct value: skipped a division by 2.",
     "B": "Right size, wrong sign.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -20491,7 +19728,7 @@
    "distractor_traps": {
     "A": "m-factor",
     "B": "m-sign",
-    "D": "m-slip"
+    "D": "m-factor"
    }
   },
   {
@@ -20535,7 +19772,7 @@
   },
   {
    "question_id": "EX-M-GEO01M7-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -20554,14 +19791,14 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 6",
+    "A) 50",
     "B) 5",
-    "C) 3",
+    "C) 20",
     "D) 10"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "C": "Off by two: an arithmetic slip.",
+    "A": "Ten times the correct value: misplaced the decimal point.",
+    "C": "Four times the correct value: scaled by the wrong factor.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
@@ -20582,14 +19819,14 @@
     "The volume is multiplied by 25/5 = 5."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "C": "m-slip",
+    "A": "m-factor",
+    "C": "m-factor",
     "D": "m-factor"
    }
   },
   {
    "question_id": "EX-M-GEO02M7-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -20608,14 +19845,14 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 100",
-    "B) 102",
+    "A) 505",
+    "B) 1010",
     "C) -101",
     "D) 101"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "B": "Off by one: a small arithmetic slip.",
+    "A": "Five times the correct value: scaled by the wrong factor.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
     "C": "Right size, wrong sign."
    },
    "validation_results": {
@@ -20634,14 +19871,14 @@
     "The angle is 4(24) + 5 = 101 degrees."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "B": "m-slip",
+    "A": "m-factor",
+    "B": "m-factor",
     "C": "m-sign"
    }
   },
   {
    "question_id": "EX-M-GEO02M7-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -20662,13 +19899,13 @@
    "options": [
     "A) 27",
     "B) 54",
-    "C) 28",
-    "D) 26"
+    "C) 270",
+    "D) 72"
    ],
    "distractor_rationales": {
     "B": "Double the correct value: skipped a division by 2.",
-    "C": "Off by one: a small arithmetic slip.",
-    "D": "Off by one: a small arithmetic slip."
+    "C": "Ten times the correct value: misplaced the decimal point.",
+    "D": "Swapped the digits when copying the answer."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -20687,13 +19924,13 @@
    ],
    "distractor_traps": {
     "B": "m-factor",
-    "C": "m-slip",
+    "C": "m-factor",
     "D": "m-slip"
    }
   },
   {
    "question_id": "EX-M-GEO02M7-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -20715,12 +19952,12 @@
     "A) -20",
     "B) 10",
     "C) 20",
-    "D) 21"
+    "D) 200"
    ],
    "distractor_rationales": {
     "A": "Right size, wrong sign.",
     "B": "Half the correct value: divided one time too many.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Ten times the correct value: misplaced the decimal point."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -20742,7 +19979,7 @@
    "distractor_traps": {
     "A": "m-sign",
     "B": "m-factor",
-    "D": "m-slip"
+    "D": "m-factor"
    }
   },
   {
@@ -20799,7 +20036,7 @@
   },
   {
    "question_id": "EX-M-GEO02M7-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -20819,14 +20056,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 15",
-    "B) 16",
+    "B) 150",
     "C) 30",
-    "D) 13"
+    "D) 60"
    ],
    "distractor_rationales": {
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Ten times the correct value: misplaced the decimal point.",
     "C": "Double the correct value: skipped a division by 2.",
-    "D": "Off by two: an arithmetic slip."
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -20844,14 +20081,14 @@
     "The integers from 8 to 22 give 15 possible lengths."
    ],
    "distractor_traps": {
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-factor",
-    "D": "m-slip"
+    "D": "m-factor"
    }
   },
   {
    "question_id": "EX-M-GEO02M7-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -20872,13 +20109,13 @@
    "options": [
     "A) 6",
     "B) -12",
-    "C) 14",
+    "C) 36",
     "D) 12"
    ],
    "distractor_rationales": {
     "A": "Half the correct value: divided one time too many.",
     "B": "Right size, wrong sign.",
-    "C": "Off by two: an arithmetic slip."
+    "C": "Three times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -20900,7 +20137,7 @@
    "distractor_traps": {
     "A": "m-factor",
     "B": "m-sign",
-    "C": "m-slip"
+    "C": "m-factor"
    }
   },
   {
@@ -20983,7 +20220,7 @@
   },
   {
    "question_id": "EX-M-GEO02M7-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -21004,13 +20241,13 @@
    "options": [
     "A) 225",
     "B) 30",
-    "C) 13",
+    "C) 60",
     "D) 15"
    ],
    "distractor_rationales": {
     "A": "Squared the answer instead of stopping.",
     "B": "Double the correct value: skipped a division by 2.",
-    "C": "Off by two: an arithmetic slip."
+    "C": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -21032,7 +20269,7 @@
    "distractor_traps": {
     "A": "m-extra",
     "B": "m-factor",
-    "C": "m-slip"
+    "C": "m-factor"
    }
   },
   {
@@ -21076,7 +20313,7 @@
   },
   {
    "question_id": "EX-M-GEO02M7-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -21095,14 +20332,14 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 3",
-    "B) 4",
+    "A) 20",
+    "B) 25",
     "C) 5",
     "D) 10"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
-    "B": "Off by one: a small arithmetic slip.",
+    "A": "Four times the correct value: scaled by the wrong factor.",
+    "B": "Five times the correct value: scaled by the wrong factor.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
@@ -21121,8 +20358,8 @@
     "The integers from 3 to 7 give 5 possible lengths."
    ],
    "distractor_traps": {
-    "A": "m-slip",
-    "B": "m-slip",
+    "A": "m-factor",
+    "B": "m-factor",
     "D": "m-factor"
    }
   },
@@ -21260,7 +20497,7 @@
   },
   {
    "question_id": "EX-M-GEO02M7-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -21282,12 +20519,12 @@
     "A) 30",
     "B) 60",
     "C) 900",
-    "D) 29"
+    "D) 3"
    ],
    "distractor_rationales": {
     "B": "Double the correct value: skipped a division by 2.",
     "C": "Squared the answer instead of stopping.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Swapped the digits when copying the answer."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -21314,7 +20551,7 @@
   },
   {
    "question_id": "EX-M-GEO02M7-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -21333,14 +20570,14 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 82",
-    "B) 79",
+    "A) 240",
+    "B) 8",
     "C) 80",
     "D) 40"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
-    "B": "Off by one: a small arithmetic slip.",
+    "A": "Three times the correct value: scaled by the wrong factor.",
+    "B": "Swapped the digits when copying the answer.",
     "D": "Half the correct value: divided one time too many."
    },
    "validation_results": {
@@ -21359,7 +20596,7 @@
     "The first angle is 4(16) + 16 = 80 degrees."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "B": "m-slip",
     "D": "m-factor"
    }
@@ -21405,7 +20642,7 @@
   },
   {
    "question_id": "EX-M-GEO02M7-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -21424,15 +20661,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 52",
+    "A) 150",
     "B) 50",
     "C) 25",
-    "D) 49"
+    "D) 5"
    ],
    "distractor_rationales": {
-    "A": "Off by two: an arithmetic slip.",
+    "A": "Three times the correct value: scaled by the wrong factor.",
     "C": "Half the correct value: divided one time too many.",
-    "D": "Off by one: a small arithmetic slip."
+    "D": "Swapped the digits when copying the answer."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -21450,14 +20687,14 @@
     "The first angle is 4(8) + 18 = 50 degrees."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "C": "m-factor",
     "D": "m-slip"
    }
   },
   {
    "question_id": "EX-M-GEO02M7-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -21478,12 +20715,12 @@
    "options": [
     "A) 11",
     "B) 22",
-    "C) 13",
+    "C) 33",
     "D) -11"
    ],
    "distractor_rationales": {
     "B": "Double the correct value: skipped a division by 2.",
-    "C": "Off by two: an arithmetic slip.",
+    "C": "Three times the correct value: scaled by the wrong factor.",
     "D": "Right size, wrong sign."
    },
    "validation_results": {
@@ -21503,13 +20740,13 @@
    ],
    "distractor_traps": {
     "B": "m-factor",
-    "C": "m-slip",
+    "C": "m-factor",
     "D": "m-sign"
    }
   },
   {
    "question_id": "EX-M-GEO02M7-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -21529,13 +20766,13 @@
    "calculator_allowed": true,
    "options": [
     "A) 280",
-    "B) 142",
+    "B) 420",
     "C) 70",
     "D) 140"
    ],
    "distractor_rationales": {
     "A": "Double the correct value: skipped a division by 2.",
-    "B": "Off by two: an arithmetic slip.",
+    "B": "Three times the correct value: scaled by the wrong factor.",
     "C": "Half the correct value: divided one time too many."
    },
    "validation_results": {
@@ -21557,7 +20794,7 @@
    ],
    "distractor_traps": {
     "A": "m-factor",
-    "B": "m-slip",
+    "B": "m-factor",
     "C": "m-factor"
    }
   },
@@ -21602,7 +20839,7 @@
   },
   {
    "question_id": "EX-M-GEO02M7-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -21622,13 +20859,13 @@
    "calculator_allowed": true,
    "options": [
     "A) 529",
-    "B) 22",
+    "B) 32",
     "C) 23",
     "D) 46"
    ],
    "distractor_rationales": {
     "A": "Squared the answer instead of stopping.",
-    "B": "Off by one: a small arithmetic slip.",
+    "B": "Swapped the digits when copying the answer.",
     "D": "Double the correct value: skipped a division by 2."
    },
    "validation_results": {
@@ -21654,7 +20891,7 @@
   },
   {
    "question_id": "EX-M-GEO02M7-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -21673,13 +20910,13 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 34",
+    "A) 330",
     "B) 33",
     "C) 66",
     "D) 1089"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
+    "A": "Ten times the correct value: misplaced the decimal point.",
     "C": "Double the correct value: skipped a division by 2.",
     "D": "Squared the answer instead of stopping."
    },
@@ -21699,14 +20936,14 @@
     "The first angle is 2(7) + 19 = 33 degrees."
    ],
    "distractor_traps": {
-    "A": "m-slip",
+    "A": "m-factor",
     "C": "m-factor",
     "D": "m-extra"
    }
   },
   {
    "question_id": "EX-M-GEO02M7-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -21727,13 +20964,13 @@
    "options": [
     "A) 17",
     "B) -17",
-    "C) 16",
-    "D) 15"
+    "C) 71",
+    "D) 68"
    ],
    "distractor_rationales": {
     "B": "Right size, wrong sign.",
-    "C": "Off by one: a small arithmetic slip.",
-    "D": "Off by two: an arithmetic slip."
+    "C": "Swapped the digits when copying the answer.",
+    "D": "Four times the correct value: scaled by the wrong factor."
    },
    "validation_results": {
     "key_verified_by": "computed",
@@ -21753,7 +20990,7 @@
    "distractor_traps": {
     "B": "m-sign",
     "C": "m-slip",
-    "D": "m-slip"
+    "D": "m-factor"
    }
   }
  ]

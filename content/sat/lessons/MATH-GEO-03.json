@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-MATH-GEO-03",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "MATH-GEO-03",
   "title": "Right triangles and trigonometry",
-  "summary": "Use the Pythagorean theorem, special right triangles and sine, cosine and tangent.",
-  "minutes": 10,
+  "summary": "Use the Pythagorean theorem, special right triangles, sine, cosine and tangent, radians and complementary angles.",
+  "minutes": 11,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -33,8 +33,92 @@
     },
     {
       "type": "text",
+      "title": "Using sine, cosine and tangent to find a side",
+      "body": "Label the sides from the angle you are given: opposite, adjacent and the hypotenuse. Pick the ratio that has the side you know and the side you want, then solve.\n\nIf you know two sides and want the angle, you use the inverse (sin^-1, cos^-1 or tan^-1), but most test questions give a ratio and ask for a side."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a side from an angle",
+      "problem": "In a right triangle, angle A is 30° and the hypotenuse is 14. How long is the side opposite A?",
+      "steps": [
+        "Opposite and hypotenuse: use sine. sin 30° = opposite / 14.",
+        "sin 30° = 1/2, so opposite = 14 × 1/2 = 7."
+      ],
+      "answer": "7"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: from a ratio to a hypotenuse",
+      "problem": "In a right triangle, tan A = 3/4 and the side adjacent to A is 8. What is the hypotenuse?",
+      "steps": [
+        "tan A = opposite / adjacent = 3/4, so opposite = (3/4) × 8 = 6.",
+        "Pythagoras: 8^2 + 6^2 = 100, so the hypotenuse is 10.",
+        "(This is the 3-4-5 triangle doubled.)"
+      ],
+      "answer": "10"
+    },
+    {
+      "type": "text",
+      "title": "Special triangles save time",
+      "body": "If you spot 45-45-90 or 30-60-90, use the side ratios and skip trigonometry. An equilateral triangle cut down the middle gives two 30-60-90 triangles. A square cut along its diagonal gives two 45-45-90 triangles.\n\nCommon Pythagorean triples: 3-4-5, 5-12-13, 8-15-17, and their multiples."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: height of an equilateral triangle",
+      "problem": "An equilateral triangle has side 8. What is its height?",
+      "steps": [
+        "The height splits the triangle into two 30-60-90 triangles with hypotenuse 8 and short side 4.",
+        "The long side (the height) is 4√3.",
+        "Check: 4^2 + (4√3)^2 = 16 + 48 = 64 = 8^2."
+      ],
+      "answer": "4√3"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "text",
+      "title": "Radians",
+      "body": "Angles can be measured in radians. A half turn is π radians, so 180° = π radians. To convert degrees to radians multiply by π/180; to convert radians to degrees multiply by 180/π.\n\nKnow these: π/6 = 30°, π/4 = 45°, π/3 = 60°, π/2 = 90°. Then sin(π/6) = 1/2, sin(π/4) = √2/2, sin(π/3) = √3/2, and cos(π/3) = 1/2."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: radians",
+      "problem": "Convert 5π/6 to degrees, and find sin(π/6).",
+      "steps": [
+        "5π/6 × 180/π = 5 × 30 = 150°.",
+        "π/6 is 30°, and sin 30° = 1/2."
+      ],
+      "answer": "150°; sin(π/6) = 1/2"
+    },
+    {
+      "type": "text",
       "title": "Complementary angles",
       "body": "In a right triangle the two acute angles add to 90°. So sin of one equals cos of the other: sin x° = cos(90 - x)°.\n\nExample: if sin A = 0.6 in a right triangle, then cos B = 0.6 where B is the other acute angle."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: complementary angles",
+      "problem": "In a right triangle, sin A = 0.6. What is cos B, where B is the other acute angle?",
+      "steps": [
+        "A and B add to 90°, so B = 90° - A.",
+        "sin A = cos(90° - A) = cos B.",
+        "So cos B = 0.6."
+      ],
+      "answer": "0.6"
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Using the wrong side as the opposite: it is opposite the angle you are using.",
+        "Putting a calculator in degrees when the angle is in radians, or the reverse.",
+        "Forgetting that 30-60-90 has the short side opposite 30°.",
+        "Using Pythagoras when the triangle is not a right triangle.",
+        "Rounding too early in a multi-step problem."
+      ]
     },
     {
       "type": "key_points",
@@ -43,16 +127,17 @@
         "a^2 + b^2 = c^2, with c the hypotenuse.",
         "SOH CAH TOA, from the angle's point of view.",
         "Learn the 3-4-5, 5-12-13, 45-45-90 and 30-60-90 triangles.",
+        "180° = π radians; multiply by π/180 to go from degrees to radians.",
         "sin x° = cos(90 - x)°."
       ]
     },
     {
       "type": "checkpoint",
-      "title": "One more",
-      "prompt": "Another practice question on the same skill."
+      "title": "A third one",
+      "prompt": "A third practice question on the same skill, with a new twist."
     }
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

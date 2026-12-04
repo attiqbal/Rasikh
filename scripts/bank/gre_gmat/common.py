@@ -80,7 +80,8 @@ def money(v: Any) -> str:
     v = F(v)
     if v.denominator == 1:
         return f"${v.numerator:,}"
-    return f"${float(v):,.2f}"
+    cents = (v * 100 + F(1, 2)) // 1  # half a cent rounds up, exactly (float formatting rounded 496.125 down)
+    return f"${float(F(cents, 100)):,.2f}"
 
 
 def is_prime(n: int) -> bool:

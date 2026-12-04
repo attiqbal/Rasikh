@@ -246,9 +246,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0006",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -258,15 +258,15 @@
    "correct_answer": "C",
    "explanation": "The passage contrasts Jacobs's view with the prevailing view and notes its eventual acceptance.",
    "options": [
-    "A) Zoning laws have been abolished in most cities because of Jacobs's influence.",
-    "B) Jacobs designed the first mixed-use neighborhood in the United States in the 1960s.",
-    "C) Jacobs argued against separating city functions into zones, and her view eventually won broad support.",
-    "D) Jacobs believed that streets are safest when few people are using them at any hour."
+    "A) Zoning laws have been abolished in most cities because of Jacobs's influence on planners.",
+    "B) Jacobs designed the first mixed-use neighborhood in the United States during the 1960s.",
+    "C) Jacobs argued against separating city functions into zones, and her view later won wide support.",
+    "D) Jacobs believed that streets are safest when few people are using them at any hour of the day."
    ],
    "distractor_rationales": {
-    "A": "Overstates what the text supports.",
-    "B": "Not supported by anything stated in the text.",
-    "D": "Reverses a relationship stated in the text."
+    "A": "It overstates the text, which says only that her ideas gained acceptance, not that zoning ended.",
+    "B": "The text says she argued for mixed use; it does not say she designed any neighborhood.",
+    "D": "It reverses her argument that busy streets are safer."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -278,27 +278,15 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "In the 1960s, urban planner Jane Jacobs challenged the prevailing view that cities should be reorganized into separate zones for housing, commerce, and industry. She argued that mixed-use neighborhoods, with shops, homes, and offices side by side, keep streets busy and therefore safer. Her ideas initially met resistance but later became widely accepted.",
-   "distractor_traps": {
-    "A": "ovr",
-    "B": "unsup",
-    "D": "rev"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "In the 1960s, urban planner Jane Jacobs challenged the prevailing view that cities should be reorganized into separate zones for housing, commerce, and industry. She argued that mixed-use neighborhoods, with shops, homes, and offices side by side, keep streets busy and therefore safer. Her ideas initially met resistance but later became widely accepted."
   },
   {
    "question_id": "EX-RW-IAI1-0007",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -308,15 +296,15 @@
    "correct_answer": "D",
    "explanation": "The passage presents the pulsar planets as evidence that planet formation is flexible.",
    "options": [
-    "A) The 1992 discovery proved that life exists on planets elsewhere in the universe.",
-    "B) Pulsars are created when orbiting planets collide with the stars they circle.",
-    "C) Astronomers have since found planets only around unusual stars like pulsars.",
-    "D) Planets around a pulsar showed that planet formation is more varied than astronomers once assumed."
+    "A) The 1992 discovery proved that life exists on planets elsewhere in the universe, around pulsars.",
+    "B) Pulsars are created when orbiting planets collide with the stars they circle in space.",
+    "C) Astronomers have since found planets only around unusual stars like pulsars, and not around others.",
+    "D) Planets around a pulsar showed that planet formation is more varied than astronomers had assumed."
    ],
    "distractor_rationales": {
-    "A": "Overstates what the text supports.",
-    "B": "Not supported by anything stated in the text.",
-    "C": "Overstates what the text supports."
+    "A": "It overstates the text, which reports planets, not life.",
+    "B": "The text says a pulsar is the remnant of an exploded star, not the result of a planetary collision.",
+    "C": "It overstates the text, which says only that new searches began around unusual stars."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -328,21 +316,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Astronomers once assumed that planets form only around stars like the Sun. But in 1992, researchers detected planets orbiting a pulsar, the dense remnant of an exploded star. The discovery suggested that planet formation is more flexible than previously thought and prompted new searches around unusual stars.",
-   "distractor_traps": {
-    "A": "ovr",
-    "B": "unsup",
-    "C": "ovr"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "Astronomers once assumed that planets form only around stars like the Sun. But in 1992, researchers detected planets orbiting a pulsar, the dense remnant of an exploded star. The discovery suggested that planet formation is more flexible than previously thought and prompted new searches around unusual stars."
   },
   {
    "question_id": "EX-RW-IAI1-0008",
@@ -446,9 +422,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0010",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -458,15 +434,15 @@
    "correct_answer": "D",
    "explanation": "The passage corrects the view of the late work as purely private by pointing to indirect political references.",
    "options": [
-    "A) The poet stopped writing about politics after her public career ended.",
-    "B) Earlier critics deliberately ignored the political content of the later poems.",
-    "C) The late poems are mostly direct statements about labor disputes.",
+    "A) The poet stopped writing about politics altogether after her public career came to an end.",
+    "B) Earlier critics deliberately ignored the political content of the later poems to protect her image.",
+    "C) The late poems are mostly direct statements about labor disputes and treaties of the period.",
     "D) The poet's later work, though seemingly private, engages with public events in indirect ways."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Not supported by anything stated in the text.",
-    "C": "A true detail from the text, but not what the question asks for."
+    "A": "It reverses the text, which says the late poems are full of political references.",
+    "B": "The text suggests critics missed the references because they are oblique, not that they ignored them on purpose.",
+    "C": "The text says the references are oblique, appearing as metaphors rather than direct statements."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -478,27 +454,15 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Critics have long read the poet's later work as a retreat into private feeling after a public career. Yet the late poems are densely populated with references to contemporary politics, from labor disputes to treaties. These references are often oblique, appearing as metaphors rather than direct statements, which may explain why earlier readers missed them.",
-   "distractor_traps": {
-    "A": "rev",
-    "B": "unsup",
-    "C": "det"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "Critics have long read the poet's later work as a retreat into private feeling after a public career. Yet the late poems are densely populated with references to contemporary politics, from labor disputes to treaties. These references are often oblique, appearing as metaphors rather than direct statements, which may explain why earlier readers missed them."
   },
   {
    "question_id": "EX-RW-IAI1-0011",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -508,15 +472,15 @@
    "correct_answer": "D",
    "explanation": "The passage links grazing fish to coral recovery and to conservation practice.",
    "options": [
-    "A) Bleaching events are caused by a decline in grazing fish.",
-    "B) Coral reefs can survive only where algae are completely absent.",
-    "C) Conservation programs have shifted their focus away from reefs.",
-    "D) Protecting algae-grazing fish can help coral reefs recover from damage."
+    "A) Bleaching events are caused by a sharp decline in the number of fish that graze on algae.",
+    "B) Coral reefs can survive only in places where algae are completely absent from the water.",
+    "C) Conservation programs have shifted their focus away from reefs and onto fish populations.",
+    "D) Protecting algae-grazing fish can help coral reefs recover from bleaching damage."
    ],
    "distractor_rationales": {
-    "A": "Not supported by anything stated in the text.",
-    "B": "Overstates what the text supports.",
-    "C": "Reverses a relationship stated in the text."
+    "A": "The text says grazing fish help recovery after bleaching, not that their decline causes it.",
+    "B": "It overstates the text, which says grazing fish keep algae from smothering young coral.",
+    "C": "The text says programs protect grazing fish alongside the reefs, not instead of them."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -528,21 +492,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Marine biologists have observed that coral reefs recover more quickly from bleaching events when fish that graze on algae are abundant. The fish keep algae from smothering young coral, giving the coral room to regrow. Consequently, some conservation programs now protect grazing fish populations alongside the reefs themselves.",
-   "distractor_traps": {
-    "A": "unsup",
-    "B": "ovr",
-    "C": "rev"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "Marine biologists have observed that coral reefs recover more quickly from bleaching events when fish that graze on algae are abundant. The fish keep algae from smothering young coral, giving the coral room to regrow. Consequently, some conservation programs now protect grazing fish populations alongside the reefs themselves."
   },
   {
    "question_id": "EX-RW-IAI1-0012",
@@ -814,9 +766,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0017",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -826,15 +778,15 @@
    "correct_answer": "A",
    "explanation": "The text states extraction required thousands of snails, making cloth expensive.",
    "options": [
-    "A) The dye's scarcity and cost limited who could wear purple cloth.",
-    "B) The sea snails of Tyre were bred to produce dye faster.",
-    "C) Purple cloth became widely affordable after 1500 BCE.",
-    "D) The dye industry began in the modern era."
+    "A) The dye's scarcity and high cost limited who could afford to wear purple cloth.",
+    "B) The sea snails of Tire were bred over many generations to produce the dye faster.",
+    "C) Purple cloth became widely affordable soon after it was first made around 1500 BCE.",
+    "D) The dye industry began in the modern era, long after the town of Tire was founded."
    ],
    "distractor_rationales": {
-    "B": "Not supported by anything stated in the text.",
-    "C": "Reverses a relationship stated in the text.",
-    "D": "Reverses a relationship stated in the text."
+    "B": "The text says thousands of snails were needed per gram, not that they were bred.",
+    "C": "The text says purple cloth stayed so costly that only royalty could afford it.",
+    "D": "The text says Tire made purple pigment as early as 1500 BCE."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -846,27 +798,15 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Though the dye industry is often seen as modern, the town of Tyre was producing a purple pigment as early as 1500 BCE. Extracting a single gram of dye required thousands of sea snails, which made purple cloth so expensive that, in time, only royalty could afford it.",
+   "stimulus": "Though the dye industry is often seen as modern, the town of Tire was producing a purple pigment as early as 1500 BCE. Extracting a single gram of dye required thousands of sea snails, which made purple cloth so expensive that, in time, only royalty could afford it.",
    "evidence_span": [
     {
      "start": 119,
      "end": 265
     }
-   ],
-   "distractor_traps": {
-    "B": "unsup",
-    "C": "rev",
-    "D": "rev"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI2-0001",
@@ -1070,9 +1010,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0005",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -1082,15 +1022,15 @@
    "correct_answer": "A",
    "explanation": "Growth that followed the railroad, not the coal, supports the historian's claim.",
    "options": [
-    "A) Census records show the population doubled soon after the railroad opened but grew slowly after coal was mined.",
-    "B) Coal mining employed more residents in 1890 than farming did, according to census records.",
-    "C) The railroad was built with funds from distant investors who never visited the town.",
-    "D) Census records show the population doubled in the year that coal was first discovered."
+    "A) Census records show the population doubled soon after the railroad opened but not after coal was mined.",
+    "B) Coal mining employed more residents in 1890 than farming did, according to the census records for that year.",
+    "C) The railroad was built with funds from distant investors who never once visited the town itself.",
+    "D) Census records show the population doubled in the very year that coal was first discovered nearby."
    ],
    "distractor_rationales": {
-    "B": "A true detail from the text, but not what the question asks for.",
-    "C": "A true detail from the text, but not what the question asks for.",
-    "D": "Reverses a relationship stated in the text."
+    "B": "It shows that coal employed many people, but not that coal rather than the railroad drove the town's growth.",
+    "C": "It says who paid for the railroad, which does not show what caused the town's growth.",
+    "D": "It credits coal with the growth, so it would weaken the historian's argument rather than support it."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -1102,27 +1042,15 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "A historian argues that the town's growth in the 1880s was driven mainly by the arrival of the railroad rather than by the discovery of coal.",
-   "distractor_traps": {
-    "B": "det",
-    "C": "det",
-    "D": "rev"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "A historian argues that the town's growth in the 1880s was driven mainly by the arrival of the railroad rather than by the discovery of coal."
   },
   {
    "question_id": "EX-RW-IAI2-0006",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -1132,15 +1060,15 @@
    "correct_answer": "B",
    "explanation": "The result contrasts reading and pattern matching exactly as hypothesized.",
    "options": [
-    "A) Participants made fewer errors on the reading task while music played in the room.",
-    "B) Participants made more errors on a reading task with music playing, but not on a pattern-matching task.",
+    "A) Participants made fewer errors on the reading task while music played in the room than without it.",
+    "B) Music playing raised errors on the reading task but not on the pattern-matching task.",
     "C) Participants reported preferring tasks with music to tasks without it, on both kinds of task.",
-    "D) Participants made more errors on both tasks while music played in the background."
+    "D) Participants made more errors on both tasks while music played in the background of the room."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
+    "A": "It says music helped accuracy on the reading task, the reverse of the hypothesis.",
     "C": "True according to the data, but does not address the claim.",
-    "D": "Too broad or too narrow for the text."
+    "D": "Music hurt both tasks, but the hypothesis says pattern matching should not be affected."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -1152,21 +1080,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "A psychologist hypothesizes that background music reduces accuracy on tasks that require reading but not on tasks that require only pattern matching.",
-   "distractor_traps": {
-    "A": "rev",
-    "C": "data",
-    "D": "scope"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "A psychologist hypothesizes that background music reduces accuracy on tasks that require reading but not on tasks that require only pattern matching."
   },
   {
    "question_id": "EX-RW-IAI3-0001",
@@ -1316,9 +1232,9 @@
   },
   {
    "question_id": "EX-RW-IAI3-0004",
-   "version": 4,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 5,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -1326,7 +1242,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice most effectively uses data from the table to complete the statement?",
    "correct_answer": "D",
-   "explanation": "8,400 minus 6,100 equals 2,300.",
+   "explanation": "App users averaged 8,400 steps and non-users averaged 6,100, so app users took 8,400 minus 6,100, or 2,300, more steps per day. The other choices misread or misuse the table.",
    "options": [
     "A) on average, participants who did not use the app took more steps per day than app users did.",
     "B) on average, app users took about 14,500 steps a day, the sum of the two group averages.",
@@ -1348,21 +1264,14 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "A study compared the number of daily steps taken by participants who used a walking app and those who did not.\n\n| Group | Average daily steps |\n| App users | 8,400 |\n| Non-users | 6,100 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI3-0005",
@@ -1898,9 +1807,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0007",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1910,15 +1819,15 @@
    "correct_answer": "D",
    "explanation": "Her expressiveness in modern music suggests her restraint depends on repertoire.",
    "options": [
-    "A) an inability to perform modern works.",
-    "B) the quality of her recording equipment.",
-    "C) a lack of technical skill.",
-    "D) the style of the music she usually performs."
+    "A) an inability to perform modern works with the same skill as older ones.",
+    "B) the quality of the equipment used to make her recording.",
+    "C) a lack of the technical skill that her critics praise.",
+    "D) the style of the music that she usually performs in concert."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Not connected to the text or the question.",
-    "C": "Means the opposite of what the context requires."
+    "A": "It reverses the text, which says the modern recording sounded more expressive.",
+    "B": "Equipment is never mentioned; the contrast is between her usual and modern repertoire.",
+    "C": "The critics call her playing technically flawless."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -1930,13 +1839,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "Pianist Clara Voss performs mostly nineteenth-century works, and critics describe her playing as technically flawless but emotionally restrained. When she recorded a modern piece full of dissonance and abrupt shifts, reviewers were surprised that the recording sounded far more expressive. This suggests that Voss's restraint may be less a trait of her playing than a response to _______",
    "evidence_span": [
@@ -1948,13 +1851,7 @@
      "start": 247,
      "end": 288
     }
-   ],
-   "distractor_traps": {
-    "A": "rev",
-    "B": "irr",
-    "C": "opp"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI4-0008",
@@ -2130,9 +2027,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0011",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -2142,15 +2039,15 @@
    "correct_answer": "C",
    "explanation": "Equal benefit regardless of inflammation points to an additional mechanism.",
    "options": [
-    "A) works only in patients with high inflammation.",
-    "B) should be given only to patients with low inflammation.",
+    "A) works only in patients who have high inflammation at the start.",
+    "B) should be given only to patients with low inflammation at the start.",
     "C) may help through a mechanism other than reducing inflammation.",
-    "D) has no effect on any patient."
+    "D) has no effect on any patient who takes it, whatever the inflammation."
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "B": "Not supported by anything stated in the text.",
-    "D": "Means the opposite of what the context requires."
+    "A": "The trial shows patients with the lowest inflammation improved as much as those with the highest.",
+    "B": "Equal improvement across levels gives no reason to restrict it to low-inflammation patients.",
+    "D": "Patients improved in the trial, so the medication is not shown to have no effect."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -2162,13 +2059,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "The theory predicts that if a medication works by reducing inflammation, patients with higher baseline inflammation should benefit more. In a trial, however, patients with the lowest inflammation levels improved as much as those with the highest. This result suggests that the medication _______",
    "evidence_span": [
@@ -2176,19 +2067,13 @@
      "start": 158,
      "end": 245
     }
-   ],
-   "distractor_traps": {
-    "A": "opp",
-    "B": "unsup",
-    "D": "opp"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI4-0012",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -2198,15 +2083,15 @@
    "correct_answer": "A",
    "explanation": "Matching clay with no local production indicates trade.",
    "options": [
-    "A) obtained the pottery through trade with the inland village.",
-    "B) invented the pottery independently.",
-    "C) had never been in contact with other communities.",
-    "D) produced the pottery locally from inland clay."
+    "A) obtained the pottery through trade with the village that lies inland.",
+    "B) invented the pottery independently, in the same style as the village.",
+    "C) had never been in contact with any other communities of the region.",
+    "D) produced the pottery locally from clay that was carried from inland."
    ],
    "distractor_rationales": {
-    "B": "Means the opposite of what the context requires.",
-    "C": "Means the opposite of what the context requires.",
-    "D": "Not supported by anything stated in the text."
+    "B": "Matching clay composition points to a shared source, not an independent invention.",
+    "C": "The pottery's inland clay shows contact, not isolation.",
+    "D": "The text says no pottery of that type was made locally."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -2218,13 +2103,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "Archaeologists found that the pottery at a coastal site matched, in clay composition, the pottery produced at a village 200 miles inland, though no pottery of that type was made locally. The simplest explanation for this finding is that the coastal community _______",
    "evidence_span": [
@@ -2232,19 +2111,13 @@
      "start": 56,
      "end": 185
     }
-   ],
-   "distractor_traps": {
-    "B": "opp",
-    "C": "opp",
-    "D": "unsup"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI1-0018",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -2254,15 +2127,15 @@
    "correct_answer": "B",
    "explanation": "The passage lists differences between spiders and insects.",
    "options": [
-    "A) Spiders are more dangerous than insects.",
-    "B) Spiders differ from insects in several physical ways.",
-    "C) Insects have more legs than spiders.",
-    "D) Spiders and insects are physically identical."
+    "A) Spiders are more dangerous to people than insects are, according to the text.",
+    "B) Spiders differ from insects in several physical ways, including legs and body parts.",
+    "C) Insects have more legs than spiders do, but fewer body parts than spiders.",
+    "D) Spiders and insects are physically identical, apart from the number of wings."
    ],
    "distractor_rationales": {
-    "A": "Not supported by anything stated in the text.",
-    "C": "Reverses a relationship stated in the text.",
-    "D": "Reverses a relationship stated in the text."
+    "A": "The text compares body parts and says nothing about danger.",
+    "C": "It reverses the text: insects have six legs and spiders have eight.",
+    "D": "The text lists several physical differences, so it says they are not identical."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -2272,21 +2145,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "Spiders are not insects. Insects have six legs and three body parts, while spiders have eight legs and two body parts. Spiders also lack wings and antennae.",
-   "distractor_traps": {
-    "A": "unsup",
-    "C": "rev",
-    "D": "rev"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Spiders are not insects. Insects have six legs and three body parts, while spiders have eight legs and two body parts. Spiders also lack wings and antennae."
   },
   {
    "question_id": "EX-RW-IAI1-0019",
@@ -2338,9 +2199,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0020",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -2350,15 +2211,15 @@
    "correct_answer": "D",
    "explanation": "The passage explains how chinampas supported the island city.",
    "options": [
-    "A) Chinampas produce only a single harvest each year, limiting the city's growth.",
-    "B) Tenochtitlan was abandoned because the farmland around the lake failed.",
-    "C) The Aztecs avoided farming by trading with other regions for their food.",
+    "A) Chinampas produce only a single harvest each year, which limited the city's growth.",
+    "B) Tenochtitlan was abandoned because the farmland around the lake failed to feed people.",
+    "C) The Aztecs avoided farming by trading with other regions for most of their food.",
     "D) The Aztecs developed an inventive farming method that fed a large city built on water."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Not supported by anything stated in the text.",
-    "C": "Reverses a relationship stated in the text."
+    "A": "It reverses the text, which says chinampas produced several harvests a year.",
+    "B": "The text says the city had fresh food, not that it was abandoned.",
+    "C": "The text says they built floating gardens, so they did farm."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -2370,27 +2231,15 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Although the Aztec capital of Tenochtitlan was built on an island in a lake, its residents had fresh food. They constructed floating gardens called chinampas, layering mud and vegetation to create fertile plots. Chinampas could produce several harvests a year, supporting a dense population.",
-   "distractor_traps": {
-    "A": "rev",
-    "B": "unsup",
-    "C": "rev"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "Although the Aztec capital of Tenochtitlan was built on an island in a lake, its residents had fresh food. They constructed floating gardens called chinampas, layering mud and vegetation to create fertile plots. Chinampas could produce several harvests a year, supporting a dense population."
   },
   {
    "question_id": "EX-RW-IAI1-0021",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -2400,15 +2249,15 @@
    "correct_answer": "B",
    "explanation": "The passage links Snow's data-tracing approach to both the outbreak and epidemiology.",
    "options": [
-    "A) Cholera outbreaks in London ended permanently after the pump was disabled in 1854.",
-    "B) Snow's mapping of cases traced a cholera outbreak to its source and helped found a new field.",
-    "C) Snow invented the first public water pump in London to prevent outbreaks.",
-    "D) Removing a pump handle is the best way to stop the spread of any disease."
+    "A) Cholera outbreaks in London ended permanently after one pump was disabled in the year 1854.",
+    "B) Snow's mapping of cases traced a cholera outbreak to its source and helped found a field.",
+    "C) Snow invented the first public water pump in London to prevent future outbreaks of disease.",
+    "D) Removing a pump handle is the best way to stop the spread of any disease in a city."
    ],
    "distractor_rationales": {
-    "A": "Overstates what the text supports.",
-    "C": "Not supported by anything stated in the text.",
-    "D": "Overstates what the text supports."
+    "A": "It overstates the text, which says only that new cases declined at that pump.",
+    "C": "The text says Snow traced the outbreak to a pump, not that he invented pumps.",
+    "D": "It overgeneralizes: the text describes one outbreak, not a rule for every disease."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -2420,21 +2269,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Physician John Snow is credited with stopping a cholera outbreak in London in 1854. By mapping where victims lived, he found that most drew water from a single pump. When authorities removed the pump's handle, new cases declined. His method, tracing a disease through data, helped found modern epidemiology.",
-   "distractor_traps": {
-    "A": "ovr",
-    "C": "unsup",
-    "D": "ovr"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "Physician John Snow is credited with stopping a cholera outbreak in London in 1854. By mapping where victims lived, he found that most drew water from a single pump. When authorities removed the pump's handle, new cases declined. His method, tracing a disease through data, helped found modern epidemiology."
   },
   {
    "question_id": "EX-RW-IAI1-0022",
@@ -2538,9 +2375,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0024",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -2551,14 +2388,14 @@
    "explanation": "The passage presents Ostrom's finding as a qualification of the commons argument.",
    "options": [
     "A) Ostrom showed that communities can avoid depleting shared resources by creating workable rules.",
-    "B) Shared resources are always depleted when individuals act in their own interest.",
-    "C) Ostrom argued that governments should own all shared resources to protect them.",
-    "D) Economists have never studied how shared resources are used by communities."
+    "B) Shared resources are always depleted when individuals act in their own self-interest alone.",
+    "C) Ostrom argued that governments should own all shared resources in order to protect them.",
+    "D) Economists have never studied how shared resources are used and managed by communities."
    ],
    "distractor_rationales": {
-    "B": "Reverses a relationship stated in the text.",
-    "C": "Not supported by anything stated in the text.",
-    "D": "Overstates what the text supports."
+    "B": "It reverses the text, which says Ostrom found communities that managed them sustainably.",
+    "C": "The text credits local rules and monitoring by communities, not government ownership.",
+    "D": "It overstates the text, which says economists speak of a tragedy of the commons."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -2570,13 +2407,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "Economists often speak of a 'tragedy of the commons': individuals acting in their own interest deplete a shared resource. But political scientist Elinor Ostrom documented communities that managed shared pastures, forests, and fisheries sustainably for centuries, using locally devised rules and monitoring. Her work suggested that the tragedy is not inevitable but depends on whether communities can build effective institutions.",
    "evidence_span": [
@@ -2584,13 +2415,7 @@
      "start": 307,
      "end": 428
     }
-   ],
-   "distractor_traps": {
-    "B": "rev",
-    "C": "unsup",
-    "D": "ovr"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI2-0007",
@@ -2642,9 +2467,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0008",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -2656,13 +2481,13 @@
    "options": [
     "A) The house had stood on the hill since before his father was born, and its steps were worn smooth.",
     "B) 'I could sell the house and be rich,' he said, 'but who would I be without the harbor to watch each morning?'",
-    "C) He ate breakfast at the same hour every day, as he had for decades, with the radio on.",
-    "D) Rain fell on the harbor for most of that October, and the fishing boats stayed at the dock."
+    "C) He ate breakfast at the same hour every day, as he had for decades, with the radio on low.",
+    "D) Rain fell on the harbor for most of that October, and the fishing boats stayed at the dock all month."
    ],
    "distractor_rationales": {
     "A": "A true detail from the text, but not what the question asks for.",
-    "C": "A true detail from the text, but not what the question asks for.",
-    "D": "A true detail from the text, but not what the question asks for."
+    "C": "It shows a daily routine, and the critic's claim is that the attachment goes beyond routine.",
+    "D": "It describes weather and idle boats and says nothing about the narrator's feelings for the town."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -2672,21 +2497,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "In Hyun-woo Lee's novel, the narrator, a retired sailor, resists leaving the coastal town where he has lived all his life. A critic claims the narrator's attachment to the town is more than habit.",
-   "distractor_traps": {
-    "A": "det",
-    "C": "det",
-    "D": "det"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "In Hyun-woo Lee's novel, the narrator, a retired sailor, resists leaving the coastal town where he has lived all his life. A critic claims the narrator's attachment to the town is more than habit."
   },
   {
    "question_id": "EX-RW-IAI2-0009",
@@ -2840,9 +2653,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0012",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -2852,15 +2665,15 @@
    "correct_answer": "D",
    "explanation": "Sentences spilling across line breaks echo the tide's motion.",
    "options": [
-    "A) 'I counted the boats at noon, and again at dusk, and found them all still there.'",
-    "B) 'The sea is vast and gray and cold, and no one on the shore remembers its name.'",
-    "C) 'Gulls wheel over the empty harbor, crying out above the fishing boats at anchor.'",
+    "A) 'I counted the boats at noon, and again at dusk, and found them all still there at anchor.'",
+    "B) 'The sea is vast and gray and cold, and no one on the shore remembers its name or its age.'",
+    "C) 'Gulls wheel over the empty harbor, crying out above the fishing boats at anchor in the bay.'",
     "D) 'The tide goes out and out, then / turns, as if undecided, / and spills back across the sand'"
    ],
    "distractor_rationales": {
-    "A": "A true detail from the text, but not what the question asks for.",
-    "B": "A true detail from the text, but not what the question asks for.",
-    "C": "A true detail from the text, but not what the question asks for."
+    "A": "It counts boats at rest; no sentence runs across a line break to echo the sea's motion.",
+    "B": "It describes the sea in complete, still statements, with no enjambment that mimics movement.",
+    "C": "It has vivid motion in the gulls, but the sentence is not carried across line breaks as the critic's claim requires."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -2872,21 +2685,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "A critic argues that the poet's use of enjambment, running a sentence across line breaks, is meant to mimic the restless motion of the sea described in the poem.",
-   "distractor_traps": {
-    "A": "det",
-    "B": "det",
-    "C": "det"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "A critic argues that the poet's use of enjambment, running a sentence across line breaks, is meant to mimic the restless motion of the sea described in the poem."
   },
   {
    "question_id": "EX-RW-IAI3-0009",
@@ -3750,9 +3551,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0020",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -3763,7 +3564,7 @@
    "explanation": "Her back-and-forth with the box shows the conflict.",
    "options": [
     "A) \"She lifted the lid of the third box and found only receipts, hundreds of them, each folded into a neat square.\"",
-    "B) \"She set the box on the pile to be discarded, then drew it back onto her lap, then set it down again, her hand resting on the lid.\"",
+    "B) \"She set the box on the pile to be discarded, then drew it back onto her lap, then set it down again.\"",
     "C) \"Marguerite has spent the morning sorting her late father's papers in his study, one box at a time.\"",
     "D) \"Her father had kept receipts for every purchase he made, whether large or small, for more than fifty years.\""
    ],
@@ -3780,13 +3581,7 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "The following text is adapted from a short story. Marguerite has spent the morning sorting her late father's papers in his study. A student claims that Marguerite is torn between the wish to keep everything and the need to let some of it go.\n\n\"She lifted the lid of the third box and found only receipts, hundreds of them, each folded into a neat square. She set the box on the pile to be discarded, then drew it back onto her lap, then set it down again, her hand resting on the lid as though it were warm.\"",
    "evidence_span": [
@@ -3799,12 +3594,11 @@
     "A": "det",
     "C": "det",
     "D": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI2-0021",
-   "version": 2,
+   "version": 3,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -3816,15 +3610,15 @@
    "correct_answer": "A",
    "explanation": "Refusing the handshake while smiling shows contempt behind courtesy.",
    "options": [
-    "A) \"Not once, however, did he remove his gloves, and when old Hargreave extended a rough hand in greeting, Mr. Pell regarded it for a moment with a bright, courteous smile.\"",
+    "A) \"Not once, however, did he remove his gloves, and when old Hargreave extended a rough hand in greeting\"",
     "B) \"Mr. Pell bowed to each of them in turn, inquired after their children by name, and praised the neatness of their fences.\"",
-    "C) \"Mr. Pell, a wealthy landowner, is meeting his tenants on a bright morning in late spring.\"",
-    "D) \"Old Hargreave, who had farmed the land for forty years, was the oldest of the tenants who had gathered.\""
+    "C) \"Mr. Pell, a wealthy landowner, is meeting his tenants on a bright morning in late spring, at the edge of the village.\"",
+    "D) \"Old Hargreave, who had farmed the land for forty years, was the oldest of the tenants who had gathered there that morning.\""
    ],
    "distractor_rationales": {
     "B": "A true detail from the text, but not what the question asks for.",
-    "C": "A true detail from the text, but not what the question asks for.",
-    "D": "Not supported by anything stated in the text."
+    "C": "It sets the scene but shows nothing of Mr. Pell's attitude toward the tenants.",
+    "D": "It gives background on a tenant, not evidence of contempt beneath Mr. Pell's politeness."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -3844,12 +3638,7 @@
      "start": 295,
      "end": 462
     }
-   ],
-   "distractor_traps": {
-    "B": "det",
-    "C": "det",
-    "D": "unsup"
-   }
+   ]
   },
   {
    "question_id": "EX-RW-IAI2-0022",
@@ -3909,9 +3698,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0023",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -3922,14 +3711,14 @@
    "explanation": "Relocation before the railroad supports the fire as the cause.",
    "options": [
     "A) Business records show that most hilltop merchants had opened shops there only after the railroad reached the town in 1903.",
-    "B) Business records show that the riverfront was the town's busiest district in the years before the fire.",
-    "C) Business records show that the fire destroyed about a third of the buildings in the town's riverfront district.",
-    "D) Business records show that most riverfront merchants had reopened on the hilltop by 1895, years before the railroad reached the town in 1903."
+    "B) Business records show that the riverfront was the town's busiest district in the years before the fire, by a wide margin.",
+    "C) Business records show that the fire destroyed about a third of the buildings in the town's riverfront district that year.",
+    "D) Business records show that most riverfront merchants had moved to the hilltop by 1895, before the railroad came in 1903."
    ],
    "distractor_rationales": {
     "A": "Reverses a relationship stated in the text.",
-    "B": "Not connected to the text or the question.",
-    "C": "A true detail from the text, but not what the question asks for."
+    "B": "It describes the period before the fire, so it says nothing about what moved commerce uphill.",
+    "C": "It describes the fire's damage but not that merchants moved because of it; they could have rebuilt on the riverfront."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -3939,13 +3728,7 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "A historian claims that the town's 1892 fire, rather than the later arrival of the railroad, was the turning point that moved the town's commerce from the riverfront to the hilltop.",
    "evidence_span": [
@@ -3953,13 +3736,7 @@
      "start": 24,
      "end": 114
     }
-   ],
-   "distractor_traps": {
-    "A": "rev",
-    "B": "irr",
-    "C": "det"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI2-0024",
@@ -4013,9 +3790,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0025",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -4027,13 +3804,13 @@
    "options": [
     "A) After one month, participants recalled most details of the clip but rated it as much less frightening than they had at first.",
     "B) After one month, participants recalled fewer details of the clip than they had at first and also rated it as less frightening.",
-    "C) After one month, participants could recall few details of the clip but still rated it as frightening at about the same level as they had at first.",
-    "D) After one month, participants recalled the same details as before and described the clip as mildly interesting."
+    "C) After one month, participants could recall few details of the clip but still rated it as frightening as they had at first.",
+    "D) After one month, participants recalled the same details as before and described the clip as only mildly interesting to watch."
    ],
    "distractor_rationales": {
     "A": "Reverses a relationship stated in the text.",
-    "B": "Reverses a relationship stated in the text.",
-    "D": "Not connected to the text or the question."
+    "B": "Both details and tone fade here, so the result does not show tone outlasting details.",
+    "D": "The details are fully kept and the tone is lost, the opposite of the claim that tone outlasts details."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -4045,13 +3822,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "A psychologist argues that people tend to remember the emotional tone of an event longer than its details. In an experiment, participants watched a film clip of a frightening scene and were tested immediately and after one month.",
    "evidence_span": [
@@ -4059,13 +3830,7 @@
      "start": 27,
      "end": 105
     }
-   ],
-   "distractor_traps": {
-    "A": "rev",
-    "B": "rev",
-    "D": "irr"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI1-0034",
@@ -4351,9 +4116,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0039",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -4363,15 +4128,15 @@
    "correct_answer": "D",
    "explanation": "The text says it redirected buses instead of restoring the schedule.",
    "options": [
-    "A) It stopped all service on routes through office districts for the year.",
-    "B) It restored the original schedule on all routes once riders returned.",
-    "C) It reduced the schedule by half again on routes through residential areas.",
-    "D) It shifted buses from routes with weaker ridership to routes with stronger ridership."
+    "A) It stopped all service on routes through office districts for the rest of the year.",
+    "B) It restored the original schedule on all routes once riders returned in larger numbers.",
+    "C) It reduced the schedule by half again on routes through residential neighborhoods.",
+    "D) It moved buses from routes with weaker ridership to routes with stronger ridership."
    ],
    "distractor_rationales": {
-    "A": "Overstates what the text supports.",
-    "B": "Reverses a relationship stated in the text.",
-    "C": "Reverses a relationship stated in the text."
+    "A": "It overstates the text, which says those routes had weaker ridership, not that service stopped.",
+    "B": "The text says the agency chose not to restore the original schedule.",
+    "C": "It reverses the text: residential routes had stronger ridership than before."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -4383,13 +4148,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "Early in the pandemic, a municipal bus service reduced its schedule by half, citing a drop in riders. Ridership later recovered, but unevenly: routes serving office districts remained well below earlier levels, while routes through residential neighborhoods exceeded them. Rather than restore the original schedule, the agency redirected buses from the weaker routes to the stronger ones, a decision it said would improve service for the riders it still had, though some commuters objected.",
    "evidence_span": [
@@ -4397,13 +4156,7 @@
      "start": 316,
      "end": 387
     }
-   ],
-   "distractor_traps": {
-    "A": "ovr",
-    "B": "rev",
-    "C": "rev"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI4-0035",
@@ -4577,9 +4330,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0038",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4589,15 +4342,15 @@
    "correct_answer": "C",
    "explanation": "Many decrees ignored means decrees overstate real authority.",
    "options": [
-    "A) a precise count of the orders the king's governors obeyed.",
-    "B) a sign that the governors rarely wrote to the court.",
+    "A) a precise count of the orders that the king's governors obeyed.",
+    "B) a sign that the governors rarely wrote letters to the royal court.",
     "C) a poor guide to how far the king's orders were actually carried out.",
-    "D) evidence that the king issued few orders."
+    "D) evidence that the king issued very few orders to his governors."
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "B": "Not supported by anything stated in the text.",
-    "D": "Means the opposite of what the context requires."
+    "A": "If many decrees were ignored, the count of decrees does not measure obedience.",
+    "B": "The governors' letters are the evidence; the text does not suggest they were rare.",
+    "D": "Decrees survive in great number, so many were issued."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -4607,13 +4360,7 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "The historian argues that the royal court's records overstate the king's authority. Decrees survive in great number, but letters from provincial governors show many of them being quietly ignored, delayed, or reinterpreted. If the historian is right, then the number of surviving decrees is probably _______",
    "evidence_span": [
@@ -4621,13 +4368,7 @@
      "start": 121,
      "end": 221
     }
-   ],
-   "distractor_traps": {
-    "A": "opp",
-    "B": "unsup",
-    "D": "opp"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI4-0039",
@@ -4691,9 +4432,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0040",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4703,15 +4444,15 @@
    "correct_answer": "D",
    "explanation": "Traffic fell while sales held steady, with shoppers switching modes.",
    "options": [
-    "A) greatly increased sales for retailers inside the zone as traffic fell.",
-    "B) reduced sales because fewer shoppers were able to reach the zone.",
+    "A) greatly increased sales for the retailers inside the zone as traffic fell.",
+    "B) reduced sales because fewer shoppers were able to reach the zone by car.",
     "C) had no effect on either traffic or bus travel times in the zone.",
     "D) reduced traffic without sharply cutting the number of customers reaching the zone."
    ],
    "distractor_rationales": {
-    "A": "Overstates what the text supports.",
-    "B": "Means the opposite of what the context requires.",
-    "C": "Means the opposite of what the context requires."
+    "A": "Retailers reported little change in sales.",
+    "B": "Retailers reported little change, so sales did not fall.",
+    "C": "Traffic fell and bus times improved."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -4723,13 +4464,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "A city introduced congestion pricing, a fee charged to cars entering its center at peak hours. In the first year, traffic in the zone fell by 15 percent, and bus travel times improved. Yet retailers inside the zone reported little change in sales, and some surveys suggested that shoppers had shifted from cars to buses and trains. These findings suggest that the fee _______",
    "evidence_span": [
@@ -4741,13 +4476,7 @@
      "start": 189,
      "end": 246
     }
-   ],
-   "distractor_traps": {
-    "A": "ovr",
-    "B": "opp",
-    "C": "opp"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI4-0022",
@@ -4921,9 +4650,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0025",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4933,15 +4662,15 @@
    "correct_answer": "A",
    "explanation": "Denser water sinks.",
    "options": [
-    "A) sinks below the lighter water around it.",
-    "B) floats on top of the lighter water.",
-    "C) evaporates immediately.",
-    "D) stays at the surface forever."
+    "A) sinks below the lighter water that lies around it.",
+    "B) floats on top of the lighter water that lies around it.",
+    "C) evaporates immediately once it has been left behind.",
+    "D) stays at the surface of the sea for ever and ever."
    ],
    "distractor_rationales": {
-    "B": "Means the opposite of what the context requires.",
-    "C": "Not supported by anything stated in the text.",
-    "D": "Means the opposite of what the context requires."
+    "B": "Dense water sinks rather than floats.",
+    "C": "The text does not mention evaporation.",
+    "D": "Dense water does not stay at the surface."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -4951,13 +4680,7 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "Ocean water becomes denser as it gets colder and saltier. Near the poles, surface water cools and some freezes, leaving salt behind in the unfrozen water. That water is therefore very dense, and so it most likely _______",
    "evidence_span": [
@@ -4969,13 +4692,7 @@
      "start": 112,
      "end": 153
     }
-   ],
-   "distractor_traps": {
-    "B": "opp",
-    "C": "unsup",
-    "D": "opp"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI4-0026",
@@ -5153,9 +4870,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0029",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -5165,15 +4882,15 @@
    "correct_answer": "B",
    "explanation": "Continuity across generations requires durable records.",
    "options": [
-    "A) changed by every new generation of builders.",
-    "B) recorded in a form that later builders could follow.",
-    "C) kept secret from the workers.",
-    "D) abandoned after the first stone was laid."
+    "A) changed by every new generation of builders who took over.",
+    "B) recorded in a form that later builders could follow after the first died.",
+    "C) kept secret from the workers who carried out the building.",
+    "D) abandoned after the first stone had been laid by the master mason."
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "C": "Not supported by anything stated in the text.",
-    "D": "Means the opposite of what the context requires."
+    "A": "A single plan was followed throughout, so it was not changed with each generation.",
+    "C": "A secret plan could not have guided the workers over generations.",
+    "D": "The builders followed the plan for decades, so it was not abandoned."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5185,13 +4902,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "Medieval cathedrals took generations to build; a master mason who laid the first stone often died long before the roof was finished. Yet the builders followed a single plan across all those decades, which implies that the plans must have been _______",
    "evidence_span": [
@@ -5199,19 +4910,13 @@
      "start": 137,
      "end": 197
     }
-   ],
-   "distractor_traps": {
-    "A": "opp",
-    "C": "unsup",
-    "D": "opp"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI4-0030",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -5221,15 +4926,15 @@
    "correct_answer": "A",
    "explanation": "Businesses with no factory ties still declined, indicating a general drop in local spending.",
    "options": [
-    "A) a reduction in overall spending in the local economy.",
-    "B) the small businesses' own pricing mistakes.",
-    "C) the factory's direct purchases from them.",
-    "D) an increase in spending at local stores."
+    "A) a reduction in overall spending throughout the local economy.",
+    "B) the small businesses' own mistakes in setting their prices.",
+    "C) the factory's direct purchases from the businesses that lost revenue.",
+    "D) an increase in spending at local stores after the factory closed."
    ],
    "distractor_rationales": {
-    "B": "Not supported by anything stated in the text.",
-    "C": "Reverses a relationship stated in the text.",
-    "D": "Means the opposite of what the context requires."
+    "B": "Nothing suggests pricing mistakes; the decline followed the factory closing.",
+    "C": "The businesses never sold to the factory or its workers.",
+    "D": "An increase would raise revenue, not lower it."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5239,13 +4944,7 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "Economist Rosa Delgado found that, in towns where a large factory closed, local small-business revenue fell by 12 percent within a year, even among businesses that never sold anything to the factory or its workers. This result suggests that the decline in small-business revenue was driven mainly by _______",
    "evidence_span": [
@@ -5253,13 +4952,7 @@
      "start": 137,
      "end": 213
     }
-   ],
-   "distractor_traps": {
-    "B": "unsup",
-    "C": "rev",
-    "D": "opp"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI4-0031",
@@ -5317,9 +5010,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0032",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -5329,15 +5022,15 @@
    "correct_answer": "C",
    "explanation": "Gains for restaurants and losses for shops make the effect mixed.",
    "options": [
-    "A) uniformly negative for restaurants and shops alike.",
-    "B) uniformly positive for restaurants and shops alike.",
+    "A) uniformly negative for the restaurants and shops alike in the area.",
+    "B) uniformly positive for the restaurants and shops alike in the area.",
     "C) mixed, benefiting some businesses at the expense of others.",
-    "D) impossible to measure without a longer pilot program."
+    "D) impossible to measure without a much longer pilot program."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Reverses a relationship stated in the text.",
-    "D": "Overstates what the text supports."
+    "A": "Restaurant revenue rose, so the effect was not negative for all.",
+    "B": "Nearby shops reported a decline, so it was not positive for all.",
+    "D": "The officials' conclusion is based on revenue changes that were already measured."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5349,13 +5042,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "In a pilot program, a city replaced a portion of its parking spaces with outdoor dining areas. Restaurant revenue rose in the pilot area, but nearby shops that depended on drive-up customers reported a decline. City officials concluded that the pilot's effect on the local economy was _______",
    "evidence_span": [
@@ -5363,13 +5050,7 @@
      "start": 95,
      "end": 209
     }
-   ],
-   "distractor_traps": {
-    "A": "rev",
-    "B": "rev",
-    "D": "ovr"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI4-0033",
@@ -5429,9 +5110,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0034",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -5441,15 +5122,15 @@
    "correct_answer": "D",
    "explanation": "Concealment contradicts the principle of revealing construction.",
    "options": [
-    "A) an improvement on the exposed approach.",
-    "B) more structurally sound.",
-    "C) equal in honesty to the exposed approach.",
-    "D) less honest in expressing how the building works."
+    "A) an improvement on the exposed approach that the architect favors.",
+    "B) more structurally sound than a design with exposed beams.",
+    "C) equal in honesty to the exposed approach that he prefers.",
+    "D) less honest in expressing how the building is made and works."
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "B": "Not supported by anything stated in the text.",
-    "C": "Means the opposite of what the context requires."
+    "A": "The architect argues for exposing the structure.",
+    "B": "The argument concerns honesty about construction, not soundness.",
+    "C": "By his reasoning, hiding the supports is less honest than showing them."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5461,13 +5142,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "The architect argues that a building should reveal how it was made: exposed beams and visible joints, rather than concealed structure. By this reasoning, a design that hides its supports behind smooth walls would be, in the architect's view, _______",
    "evidence_span": [
@@ -5475,13 +5150,7 @@
      "start": 26,
      "end": 133
     }
-   ],
-   "distractor_traps": {
-    "A": "opp",
-    "B": "unsup",
-    "C": "opp"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI1-0025",
@@ -5533,9 +5202,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0026",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -5545,15 +5214,15 @@
    "correct_answer": "D",
    "explanation": "The passage names two uses of the skin change: hiding from predators and approaching prey.",
    "options": [
-    "A) Octopuses are able to change their skin only when they are asleep.",
-    "B) Octopuses live exclusively among coral.",
-    "C) Predators are rarely a danger to octopuses.",
+    "A) Octopuses are able to change their skin only when they are asleep or resting.",
+    "B) Octopuses live exclusively among coral, where they hide from predators and prey.",
+    "C) Predators are rarely a danger to octopuses, which are protected by their size.",
     "D) An octopus's ability to change its skin helps it both defend itself and hunt."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Overstates what the text supports.",
-    "C": "Reverses a relationship stated in the text."
+    "A": "It reverses the text, which says they change skin in a fraction of a second to hide and hunt.",
+    "B": "It overstates the text, which says they blend into rocks, coral or sand.",
+    "C": "It reverses the text, which says octopuses blend in to avoid predators."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5563,27 +5232,15 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Octopuses can change both the color and the texture of their skin in a fraction of a second. This lets them blend into rocks, coral, or sand to avoid predators, and it also allows them to creep up on prey unnoticed.",
-   "distractor_traps": {
-    "A": "rev",
-    "B": "ovr",
-    "C": "rev"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Octopuses can change both the color and the texture of their skin in a fraction of a second. This lets them blend into rocks, coral, or sand to avoid predators, and it also allows them to creep up on prey unnoticed."
   },
   {
    "question_id": "EX-RW-IAI1-0027",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -5593,15 +5250,15 @@
    "correct_answer": "B",
    "explanation": "The passage contrasts growth with her continued daily baking.",
    "options": [
-    "A) Brooks has stopped baking since her business expanded to several states.",
-    "B) Although her business has grown, Brooks maintains a hands-on connection to baking.",
-    "C) Brooks plans to sell her bakery now that it employs twelve people.",
-    "D) Brooks's bakery ships bread to all fifty states from its single location."
+    "A) Brooks has stopped baking now that her business has expanded to several states.",
+    "B) Although her business has grown, Brooks keeps a hands-on connection to baking.",
+    "C) Brooks plans to sell her bakery now that it employs twelve people and ships bread.",
+    "D) Brooks's bakery ships bread to all fifty states from its single location in town."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "C": "Not supported by anything stated in the text.",
-    "D": "Overstates what the text supports."
+    "A": "It reverses the text: she still bakes the first batch each morning.",
+    "C": "The text gives no sign that she plans to sell the bakery.",
+    "D": "It overstates the text, which says the bakery ships bread to three states."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5611,27 +5268,15 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "When Aaliyah Brooks started her bakery, she baked every loaf herself before dawn. Today the bakery employs twelve people and ships bread to three states, but Brooks still bakes the first batch each morning, saying that the ritual keeps her connected to the craft.",
-   "distractor_traps": {
-    "A": "rev",
-    "C": "unsup",
-    "D": "ovr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "When Aaliyah Brooks started her bakery, she baked every loaf herself before dawn. Today the bakery employs twelve people and ships bread to three states, but Brooks still bakes the first batch each morning, saying that the ritual keeps her connected to the craft."
   },
   {
    "question_id": "EX-RW-IAI1-0028",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -5641,15 +5286,15 @@
    "correct_answer": "B",
    "explanation": "Disrupted perception causing disorientation supports the magnetic hypothesis.",
    "options": [
-    "A) Birds are unable to navigate without visible landmarks.",
-    "B) Evidence suggests that migratory birds may navigate by sensing Earth's magnetic field.",
-    "C) Scientists have shown conclusively that birds have no sense of direction.",
-    "D) Specialized proteins are found only in the eyes of birds."
+    "A) Birds are unable to navigate across long distances unless they can see visible landmarks.",
+    "B) Evidence suggests migratory birds may navigate by sensing Earth's magnetic field.",
+    "C) Scientists have shown conclusively that birds have no real sense of direction at all.",
+    "D) Specialized proteins are found only in the eyes of birds and in no other animals."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "C": "Means the opposite of what the context requires.",
-    "D": "Overstates what the text supports."
+    "A": "It reverses the text, which says migratory birds navigate without visible landmarks.",
+    "C": "It reverses the text, which says disrupted perception left birds disoriented.",
+    "D": "It overstates the text, which mentions the proteins in birds' eyes without saying they are found nowhere else."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5661,13 +5306,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "Researchers have long wondered why some migratory birds navigate thousands of miles without visible landmarks. A leading hypothesis is that they sense Earth's magnetic field using specialized proteins in their eyes. Experiments in which birds' magnetic perception was disrupted showed that the birds became disoriented, providing support for this hypothesis.",
    "evidence_span": [
@@ -5675,19 +5314,13 @@
      "start": 111,
      "end": 214
     }
-   ],
-   "distractor_traps": {
-    "A": "rev",
-    "C": "opp",
-    "D": "ovr"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI1-0029",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -5697,15 +5330,15 @@
    "correct_answer": "C",
    "explanation": "The passage challenges the assumption and explains a reason for the finding.",
    "options": [
-    "A) Managers should avoid listening to their teams when making decisions.",
-    "B) Extroverted managers are never effective at leading the people on their teams.",
+    "A) Managers should avoid listening to their teams when they are making important decisions.",
+    "B) Extroverted managers are never effective at leading the people who work on their teams.",
     "C) Introverted managers can lead as effectively as extroverted ones, partly because they listen well.",
     "D) A study found that no company managers described themselves as introverted at all."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Overstates what the text supports.",
-    "D": "Reverses a relationship stated in the text."
+    "A": "It reverses the text, which credits careful listening for the introverts' results.",
+    "B": "It overstates the text, which says introverts often outperformed extroverts, not that extroverts fail.",
+    "D": "It reverses the text, which says some managers described themselves as introverted."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5717,27 +5350,15 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Many people think that a good leader must be outgoing and talkative. Yet a study of company managers found that those who described themselves as introverted often outperformed their extroverted peers, in part because they listened carefully and gave their teams more room to contribute.",
-   "distractor_traps": {
-    "A": "rev",
-    "B": "ovr",
-    "D": "rev"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "Many people think that a good leader must be outgoing and talkative. Yet a study of company managers found that those who described themselves as introverted often outperformed their extroverted peers, in part because they listened carefully and gave their teams more room to contribute."
   },
   {
    "question_id": "EX-RW-IAI1-0030",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -5747,15 +5368,15 @@
    "correct_answer": "C",
    "explanation": "The passage revises the prevailing view by adding drought evidence.",
    "options": [
-    "A) The Maya built their great cities in regions that had no lakes or rivers nearby.",
-    "B) Warfare and overpopulation played no part at all in the abandonment of the Maya cities.",
-    "C) New evidence suggests drought played a larger role in the Maya cities' abandonment than once thought.",
-    "D) Sediment cores from lakes have been used only to study Maya history and climate."
+    "A) The Maya built their great cities in regions that had no lakes or rivers nearby at all.",
+    "B) Warfare and overpopulation played no part at all in the Maya cities' abandonment.",
+    "C) New evidence suggests drought played a larger role in the cities' abandonment than once thought.",
+    "D) Sediment cores from lakes have been used only to study Maya history and climate change."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Overstates what the text supports.",
-    "D": "Not supported by anything stated in the text."
+    "A": "The text uses sediment cores from nearby lakes, so lakes did exist near the cities.",
+    "B": "It overstates the text, which says war and population pressure may have contributed.",
+    "D": "The text does not limit what the cores can be used to study."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5765,13 +5386,7 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "For years, the prevailing view held that the Maya abandoned their great cities because of overpopulation and warfare. But sediment cores from nearby lakes reveal a series of severe droughts coinciding with the abandonment of the cities. While war and population pressure may have contributed, the evidence suggests that prolonged drought was a major factor that earlier accounts underestimated.",
    "evidence_span": [
@@ -5779,19 +5394,13 @@
      "start": 293,
      "end": 393
     }
-   ],
-   "distractor_traps": {
-    "A": "rev",
-    "B": "ovr",
-    "D": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI1-0031",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -5801,15 +5410,15 @@
    "correct_answer": "C",
    "explanation": "The passage sets her reputation against the quality of her short stories.",
    "options": [
-    "A) The novelist's historical epics are unknown to most of her readers today.",
-    "B) The novelist wrote only for small magazines throughout her long career.",
+    "A) The novelist's historical epics are unknown to most of her readers today because they are long.",
+    "B) The novelist wrote only for small magazines throughout the whole of her long career.",
     "C) The novelist's lesser-known short stories show finer craft than her celebrated epics.",
-    "D) The novelist prefers writing dialogue to describing her characters directly."
+    "D) The novelist prefers writing dialogue to describing her characters directly in her prose."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Overstates what the text supports.",
-    "D": "A true detail from the text, but not what the question asks for."
+    "A": "It reverses the text, which says her reputation rests largely on the epics.",
+    "B": "It overstates the text: many stories appeared in small magazines, but she also wrote epics.",
+    "D": "The text mentions dialogue as one device in the stories, not a general preference."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5819,27 +5428,15 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "The novelist's reputation rests largely on her sweeping historical epics, yet it is her short stories, many written for small magazines, that show her most precise craft. In a few pages she can build a character through a single gesture or a line of overheard dialogue, an economy her longer works rarely match.",
-   "distractor_traps": {
-    "A": "rev",
-    "B": "ovr",
-    "D": "det"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The novelist's reputation rests largely on her sweeping historical epics, yet it is her short stories, many written for small magazines, that show her most precise craft. In a few pages she can build a character through a single gesture or a line of overheard dialogue, an economy her longer works rarely match."
   },
   {
    "question_id": "EX-RW-IAI1-0032",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -5849,15 +5446,15 @@
    "correct_answer": "C",
    "explanation": "The passage's conclusion reframes the Silk Road as a web.",
    "options": [
-    "A) The historian argues that every trader along a route earned the same profit.",
-    "B) The historian claims that silk was never traded over long distances at all.",
+    "A) The historian argues that every trader along a route earned exactly the same share of profit.",
+    "B) The historian claims that silk was never traded over long distances at all along any route.",
     "C) The historian contends that trade worked as a shifting network rather than a fixed route.",
-    "D) The historian maintains that trade routes were fixed by governments in advance."
+    "D) The historian maintains that trade routes were fixed by governments well in advance of trade."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Overstates what the text supports.",
-    "D": "Reverses a relationship stated in the text."
+    "A": "It reverses the text, which says each trader took a share shaped by local demand and politics.",
+    "B": "It overstates the text, which describes silk passing through many hands over long routes.",
+    "D": "It reverses the text, which says routes shifted with local demand and politics."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5869,13 +5466,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "In his analysis of trade routes, the historian argues that goods rarely moved along a single path from origin to destination. Instead, a bolt of silk might pass through dozens of hands, each taking a share of profit and shaping the route according to local demand and politics. The 'Silk Road,' he concludes, is therefore better understood as a changing web of exchanges than as a road.",
    "evidence_span": [
@@ -5883,13 +5474,7 @@
      "start": 309,
      "end": 385
     }
-   ],
-   "distractor_traps": {
-    "A": "rev",
-    "B": "ovr",
-    "D": "rev"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-RW-IAI1-0033",
@@ -5991,9 +5576,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0014",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -6003,15 +5588,15 @@
    "correct_answer": "C",
    "explanation": "More flowers after a wet year directly supports the hypothesis.",
    "options": [
-    "A) Plants counted after a dry year had more flowers than plants after a wet year.",
-    "B) Plants counted after a wet year were taller than plants counted after a dry year.",
+    "A) Plants counted after a dry year had more flowers than plants counted after a wet year in the same area.",
+    "B) Plants counted after a wet year were taller than plants counted after a dry year, on average.",
     "C) Plants counted after a wet year had roughly twice as many flowers as plants counted after a dry year.",
-    "D) Plants in the desert are generally smaller than plants in forests."
+    "D) Plants in the desert are generally smaller than plants in forests, according to many field surveys."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "A true detail from the text, but not what the question asks for.",
-    "D": "Not connected to the text or the question."
+    "A": "It reverses the relationship: the hypothesis predicts more flowers after wet years.",
+    "B": "Height is not flower count, so this does not test the hypothesis about flowers.",
+    "D": "It compares desert and forest plants and says nothing about wet and dry years."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -6023,21 +5608,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "A botanist hypothesizes that a particular desert shrub grows more flowers after years of heavy rainfall than after dry years.",
-   "distractor_traps": {
-    "A": "rev",
-    "B": "det",
-    "D": "irr"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "A botanist hypothesizes that a particular desert shrub grows more flowers after years of heavy rainfall than after dry years."
   },
   {
    "question_id": "EX-RW-IAI2-0015",
@@ -6141,9 +5714,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0017",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -6153,15 +5726,15 @@
    "correct_answer": "B",
    "explanation": "Evidence of staged departure suggests gradual abandonment.",
    "options": [
-    "A) Excavated houses were found with meals still on the tables, as if left in a hurry.",
-    "B) Excavated houses show valuables removed over time, the oldest layers more emptied than the newest.",
-    "C) Excavated houses were all built in the same decade, from the same local stone.",
-    "D) Excavated houses were located near a river that flooded in the spring most years."
+    "A) Excavated houses were found with meals still on the tables, as if their owners left in a hurry.",
+    "B) Excavated houses show valuables removed over time, the oldest layers emptier than the newest.",
+    "C) Excavated houses were all built in the same decade, from the same local stone, by the same builders.",
+    "D) Excavated houses were located near a river that flooded in the spring most years, damaging low ground."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "C": "A true detail from the text, but not what the question asks for.",
-    "D": "A true detail from the text, but not what the question asks for."
+    "A": "It points to a sudden departure, which supports abandonment all at once, not gradually.",
+    "C": "It says when and how the houses were built, not how or when they were left.",
+    "D": "It mentions flooding but gives no evidence about how or when people left."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -6171,21 +5744,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "An archaeologist suggests that a settlement was abandoned gradually rather than suddenly.",
-   "distractor_traps": {
-    "A": "rev",
-    "C": "det",
-    "D": "det"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "An archaeologist suggests that a settlement was abandoned gradually rather than suddenly."
   },
   {
    "question_id": "EX-RW-IAI2-0018",
@@ -6337,9 +5898,9 @@
   },
   {
    "question_id": "EX-RW-IAI3-0017",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -6347,7 +5908,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice most effectively uses data from the table to complete the statement?",
    "correct_answer": "B",
-   "explanation": "The values increase with grade.",
+   "explanation": "The text says that water near the poles becomes very dense, and denser water sinks below lighter water. The other choices contradict this or add claims the text does not make.",
    "options": [
     "A) average nightly homework time fell with grade level, from 110 minutes in 7th grade to 45 in 11th.",
     "B) average nightly homework time grew with grade level, from 45 minutes in 7th grade to 110 in 11th.",
@@ -6367,21 +5928,14 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "A school compared how long students spent on homework each night, by grade.\n\n| Grade | Average homework time (minutes) |\n| 7th | 45 |\n| 9th | 75 |\n| 11th | 110 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI3-0018",
@@ -6627,9 +6181,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0102",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -6639,15 +6193,15 @@
    "correct_answer": "C",
    "explanation": "Mixed symbols in every room point to pooling; one symbol per room points to separate stores.",
    "options": [
-    "A) the settlement was abandoned shortly after the earliest layer was built.",
-    "B) the six symbols stopped being used on storage jars.",
+    "A) the settlement was abandoned shortly after the earliest layer was built in the main building.",
+    "B) the six symbols stopped being used on the storage jars as the layers built up over time.",
     "C) households that once pooled their grain in a common store began keeping it separately.",
-    "D) every household began contributing grain to every room in the building."
+    "D) every household began contributing grain to every room in the main building of the settlement."
    ],
    "distractor_rationales": {
-    "A": "Not supported by anything stated in the text.",
-    "B": "Reverses a relationship stated in the text.",
-    "D": "Reverses a relationship stated in the text."
+    "A": "Later layers show continued use of the building, so it was not abandoned.",
+    "B": "Each later room still held jars with one symbol, so symbols were still used.",
+    "D": "In later layers each room held only one symbol, so contributions were no longer mixed."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -6657,21 +6211,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Excavators at the Terrel site found clay storage jars, each stamped with a seal bearing one of six symbols. In the earliest layer, jars with all six symbols were found in every room of the settlement's main building. In the later layers, each room held jars bearing only one symbol, and no symbol appeared in more than one room. The excavators think the seals identified the households that contributed grain to a shared store. If that reading is right, the change between the layers suggests that _______",
-   "distractor_traps": {
-    "A": "unsup",
-    "B": "rev",
-    "D": "rev"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Excavators at the Terrel site found clay storage jars, each stamped with a seal bearing one of six symbols. In the earliest layer, jars with all six symbols were found in every room of the settlement's main building. In the later layers, each room held jars bearing only one symbol, and no symbol appeared in more than one room. The excavators think the seals identified the households that contributed grain to a shared store. If that reading is right, the change between the layers suggests that _______"
   },
   {
    "question_id": "EX-RW-IAI4-0103",
@@ -8437,9 +7979,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0202",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -8447,7 +7989,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which quotation from the novel most effectively illustrates the claim?",
    "correct_answer": "D",
-   "explanation": "The claim has two parts, hard circumstances and a lively spirit. The key shows her cheerful beyond Anne's expectation; the 'cheerless situation' quotation shows only the hardship.",
+   "explanation": "The claim has two parts, hard circumstances and a lively spirit. The correct choice shows her cheerful beyond Anne's expectation; the 'cheerless situation' quotation shows only the hardship.",
    "options": [
     "A) She could scarcely imagine a more cheerless situation in itself than Mrs Smith's.",
     "B) Miss Hamilton, now Mrs Smith, had shewn her kindness in one of those periods of her life when it had been most valuable.",
@@ -8467,13 +8009,7 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "In Jane Austen's 1817 novel Persuasion, Anne Elliot visits Mrs Smith, an old school friend who is now poor and ill. A student claims that Mrs Smith keeps a lively spirit even though her circumstances are hard.",
    "license_source": "public-domain-literature",
@@ -8490,14 +8026,13 @@
     "A": "part",
     "B": "det",
     "C": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI2-0203",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -8505,7 +8040,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which quotation from the novel most effectively illustrates the claim?",
    "correct_answer": "C",
-   "explanation": "Only the key shows him opposing a social plan, and it names health as the reason.",
+   "explanation": "Only the correct choice shows him opposing a social plan, and it names health as the reason.",
    "options": [
     "A) Sixteen years had Miss Taylor been in Mr. Woodhouse's family, less as a governess than a friend, very fond of both daughters, but particularly of Emma.",
     "B) With this treatment, Mr. Woodhouse was soon composed enough for talking as usual.",
@@ -8525,13 +8060,7 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "In Jane Austen's 1815 novel Emma, Mr. Woodhouse is the heroine's elderly father. A student claims that Mr. Woodhouse's worries about health shape how he responds to social plans.",
    "license_source": "public-domain-literature",
@@ -8548,8 +8077,7 @@
     "A": "irr",
     "B": "unsup",
     "D": "det"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI2-0204",
@@ -8611,9 +8139,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0205",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -8621,7 +8149,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which quotation from the novel most effectively illustrates the claim?",
    "correct_answer": "B",
-   "explanation": "The claim is about Mrs. Jennings's real sympathy. The key's 'look of real concern' shows it; the 'heart was hardened' quotation shows only Marianne's disbelief.",
+   "explanation": "The claim is about Mrs. Jennings's real sympathy. The correct choice's 'look of real concern' shows it; the 'heart was hardened' quotation shows only Marianne's disbelief.",
    "options": [
     "A) Her heart was hardened against the belief of Mrs. Jennings's entering into her sorrows with any compassion.",
     "B) Mrs. Jennings came immediately to their room on her return, and without waiting to have her request of admittance answered, opened the door and walked in with a look of real concern.",
@@ -8643,13 +8171,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "In Jane Austen's 1811 novel Sense and Sensibility, Marianne Dashwood suffers a painful disappointment while staying in Mrs. Jennings's house. A student claims that Mrs. Jennings feels real sympathy for Marianne, even though Marianne does not believe it.",
    "license_source": "public-domain-literature",
@@ -8666,8 +8188,7 @@
     "A": "part",
     "C": "irr",
     "D": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI2-0206",
@@ -8789,9 +8310,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0208",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -8799,7 +8320,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which quotation from the novel most effectively illustrates the claim?",
    "correct_answer": "A",
-   "explanation": "Only the key shows both halves of the claim: secret thoughts left unspoken, and orders carried out. The 'obedience' quotation shows duty but no hidden doubt.",
+   "explanation": "Only the correct choice shows both halves of the claim: secret thoughts left unspoken, and orders carried out. The 'obedience' quotation shows duty but no hidden doubt.",
    "options": [
     "A) Meanwhile, whatever were his own secret thoughts, Starbuck said nothing, but quietly he issued all requisite orders.",
     "B) In obedience to a sign from Ahab, Starbuck was now pulling obliquely across Stubb's bow.",
@@ -8821,13 +8342,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "In Herman Melville's 1851 novel Moby-Dick, Starbuck is the first mate of a whaling ship commanded by Captain Ahab. A student claims that Starbuck keeps his private doubts to himself and carries out his duties anyway.",
    "license_source": "public-domain-literature",
@@ -8844,14 +8359,13 @@
     "B": "part",
     "C": "irr",
     "D": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI2-0209",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -8859,7 +8373,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which quotation from the collection most effectively illustrates the claim?",
    "correct_answer": "B",
-   "explanation": "The key sets his 'prosaic appearance' against 'a certain streak of romance', which is the contrast the claim describes.",
+   "explanation": "The correct choice sets his 'prosaic appearance' against 'a certain streak of romance', which is the contrast the claim describes.",
    "options": [
     "A) He liked Father Brown in a slightly patronizing way; and Father Brown liked him, though he heartily disliked his theories.",
     "B) Despite his prosaic appearance and generally practical walk of life, Father Brown was not without a certain streak of romance in his composition.",
@@ -8879,13 +8393,7 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "In G. K. Chesterton's 1914 short story collection The Wisdom of Father Brown, the detective is a plain, quiet priest. A student claims that there is more to Father Brown's inner life than his plain manner suggests.",
    "license_source": "public-domain-literature",
@@ -8902,8 +8410,7 @@
     "A": "irr",
     "C": "det",
     "D": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI2-0210",
@@ -9161,9 +8668,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0225",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -9171,7 +8678,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which finding, if true, would most directly support Mehta's argument?",
    "correct_answer": "D",
-   "explanation": "The argument is about who the new riders are. Only the key says they used to walk; a general rise in riders is only part of the claim.",
+   "explanation": "The argument is about who the new riders are. Only the correct choice says they used to walk; a general rise in riders is only part of the claim.",
    "options": [
     "A) After fares were cut in three cities, total bus ridership rose by about 15 percent within a year.",
     "B) After fares were cut in three cities, traffic on major roads fell sharply during the morning rush hour each weekday.",
@@ -9191,21 +8698,14 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "Economist Priya Mehta argues that when a city lowers bus fares, the number of riders rises mainly among people who previously walked, not among people who previously drove.",
    "distractor_traps": {
     "A": "part",
     "B": "opp",
     "C": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI2-0226",
@@ -9699,9 +9199,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0236",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -9713,13 +9213,13 @@
    "options": [
     "A) The Night Waltz was first performed in public in a large concert hall in Vienna in 1861.",
     "B) The waltz avoids the lowest and highest notes that only concert pianos of Marten's time could play.",
-    "C) Marten wrote more than forty waltzes over her career, most of them for students.",
-    "D) The Night Waltz takes about four minutes to perform and is in the key of A minor."
+    "C) Marten wrote more than forty waltzes over her long career, most of them intended for students.",
+    "D) The Night Waltz takes about four minutes to perform and is written in the correct choice of A minor."
    ],
    "distractor_rationales": {
     "A": "Means the opposite of what the context requires.",
-    "C": "Not connected to the text or the question.",
-    "D": "Not connected to the text or the question."
+    "C": "Her many waltzes for students say nothing about what instrument this piece was written for.",
+    "D": "Length and key do not show what size of piano the piece was written for."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -9729,21 +9229,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Musicologist Rosa Delgado claims that the composer Ilse Marten wrote her famous Night Waltz for a small home piano, not for a concert hall instrument.",
-   "distractor_traps": {
-    "A": "opp",
-    "C": "irr",
-    "D": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Musicologist Rosa Delgado claims that the composer Ilse Marten wrote her famous Night Waltz for a small home piano, not for a concert hall instrument."
   },
   {
    "question_id": "EX-RW-IAI2-0237",
@@ -9893,9 +9381,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0240",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -9905,15 +9393,15 @@
    "correct_answer": "A",
    "explanation": "Swapping old-fashioned words for everyday ones in the same poems is revision toward a modern sound.",
    "options": [
-    "A) Halsey's 1965 collection swaps old words such as 'thee' in her 1922 poems for everyday ones, keeping their subjects.",
+    "A) Halsey's 1965 collection swaps old words like 'thee' in her 1922 poems for everyday ones.",
     "B) Halsey's 1965 collection includes twelve new poems that do not appear in any of her earlier books.",
-    "C) Critics in 1922 praised Halsey's early poems for their fresh and unusual images.",
-    "D) Halsey's 1965 collection was published by a different company than her first book."
+    "C) Critics in 1922 praised Halsey's early poems for their fresh and unusual images and bold rhythms.",
+    "D) Halsey's 1965 collection was published by a different company than the one that issued her first book."
    ],
    "distractor_rationales": {
     "B": "Not connected to the text or the question.",
-    "C": "Not connected to the text or the question.",
-    "D": "Not connected to the text or the question."
+    "C": "Praise in 1922 does not show that she revised the poems later in life.",
+    "D": "A change of publisher says nothing about whether the poems were revised."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -9925,21 +9413,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Literary scholar Aiko Tanaka argues that the poet Wren Halsey revised her early poems late in life to make them sound more modern.",
-   "distractor_traps": {
-    "B": "irr",
-    "C": "irr",
-    "D": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Literary scholar Aiko Tanaka argues that the poet Wren Halsey revised her early poems late in life to make them sound more modern."
   },
   {
    "question_id": "EX-RW-IAI2-0241",
@@ -10041,9 +9517,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0243",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -10054,14 +9530,14 @@
    "explanation": "If birds far from traffic sing just as high, traffic noise does not explain the higher pitch. The other two noise choices support the claim.",
    "options": [
     "A) City songbirds in quiet parks far from roads sing at the same high pitch as those beside busy streets.",
-    "B) City songbirds raise their pitch further on weekday mornings, when traffic is heaviest.",
-    "C) Traffic noise is concentrated at low pitches, below most birdsong.",
-    "D) City songbirds of the species are slightly larger, on average, than country songbirds."
+    "B) City songbirds raise their pitch further on weekday mornings, when traffic is at its heaviest.",
+    "C) Traffic noise is concentrated at low pitches, which lie below the range of most birdsong.",
+    "D) City songbirds of the species are slightly larger, on average, than country songbirds of the species."
    ],
    "distractor_rationales": {
-    "B": "Means the opposite of what the context requires.",
-    "C": "Means the opposite of what the context requires.",
-    "D": "Not connected to the text or the question."
+    "B": "A higher pitch at rush hour fits the claim that birds sing higher to be heard over traffic, so it supports Castillo.",
+    "C": "Noise below the birdsong range is what makes a higher pitch useful, so it supports the claim.",
+    "D": "Body size does not address whether traffic noise explains the higher pitch."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -10071,21 +9547,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Ornithologist Wren Castillo claims that city songbirds sing at a higher pitch than country songbirds of the same species so they can be heard over low traffic noise.",
-   "distractor_traps": {
-    "B": "opp",
-    "C": "opp",
-    "D": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Ornithologist Wren Castillo claims that city songbirds sing at a higher pitch than country songbirds of the same species so they can be heard over low traffic noise."
   },
   {
    "question_id": "EX-RW-IAI2-0244",
@@ -10285,9 +9749,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0248",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -10297,15 +9761,15 @@
    "correct_answer": "D",
    "explanation": "No farming tools, and grains of a variety grown only far away, point to trade. Good soil supports Mendes, and shells or hearth grains do not settle the question.",
    "options": [
-    "A) Barley grains were found in many of the settlement's cooking hearths and rubbish heaps.",
+    "A) Barley grains were found in many of the settlement's cooking hearths and rubbish heaps, alongside wheat and oats.",
     "B) The soils around Tor Vell are well suited to barley, and the climate there was milder then than it is today.",
-    "C) The settlement held many shells from the far coast, which people may have traded for or collected.",
-    "D) The settlement held no sickles, grinding stones or storage pits, and its barley is a variety grown only on the far coast."
+    "C) The settlement held many shells from the far coast, which people may have traded for or collected themselves.",
+    "D) The settlement had no sickles, grinding stones or storage pits, and its barley is a variety grown only far away."
    ],
    "distractor_rationales": {
-    "A": "Understates or hedges more than the text does.",
+    "A": "Barley in the hearths shows it was eaten there, not whether it was grown or traded for.",
     "B": "Means the opposite of what the context requires.",
-    "C": "Understates or hedges more than the text does."
+    "C": "Shells may have been traded or collected, which says nothing about where the barley came from."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -10317,21 +9781,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Anthropologist Zara Mendes argues that the people of the ancient settlement at Tor Vell grew barley themselves rather than trading for it.",
-   "distractor_traps": {
-    "A": "und",
-    "B": "opp",
-    "C": "und"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Anthropologist Zara Mendes argues that the people of the ancient settlement at Tor Vell grew barley themselves rather than trading for it."
   },
   {
    "question_id": "EX-RW-IAI2-0249",
@@ -11295,9 +10747,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0223",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -11307,15 +10759,15 @@
    "correct_answer": "D",
    "explanation": "The finding is that diverse meadows recover faster; the last sentence gives the possible reason.",
    "options": [
-    "A) Meadows dominated by drought-tolerant species recover from drought faster than meadows with a mix of species.",
-    "B) Plants with deep roots are the only plants that survive a drought in most meadows that Anand studied.",
-    "C) Anand found that droughts are becoming more frequent in meadows around the world, harming most plants.",
+    "A) Meadows dominated by drought-tolerant species recover from drought faster than mixed meadows do, even in severe droughts.",
+    "B) Plants with deep roots are the only plants that survive a drought in most of the meadows that Anand studied for her research.",
+    "C) Anand found that droughts are becoming more frequent in meadows around the world, harming most of the plants that grow there.",
     "D) Meadows with many plant species tend to recover from drought faster, possibly because their variety covers more conditions."
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "B": "Overstates what the text supports.",
-    "C": "Not supported by anything stated in the text."
+    "A": "It reverses the finding: the mixed-species meadows recovered faster, even against drought-tolerant ones.",
+    "B": "The text says nothing about root depth.",
+    "C": "The text does not discuss how often droughts occur."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -11327,21 +10779,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Ecologist Priya Anand studied why some meadows recover quickly after a drought while others do not. Meadows with many plant species recovered faster than meadows dominated by one or two species, even when the dominant species were themselves drought-tolerant. Anand suggests that a mix of species with different root depths and growth seasons lets some plants thrive whatever conditions follow a drought.",
-   "distractor_traps": {
-    "A": "opp",
-    "B": "ovr",
-    "C": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Ecologist Priya Anand studied why some meadows recover quickly after a drought while others do not. Meadows with many plant species recovered faster than meadows dominated by one or two species, even when the dominant species were themselves drought-tolerant. Anand suggests that a mix of species with different root depths and growth seasons lets some plants thrive whatever conditions follow a drought."
   },
   {
    "question_id": "EX-RW-IAI1-0224",
@@ -13881,9 +13321,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0228",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -13891,7 +13331,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice most logically completes the text?",
    "correct_answer": "D",
-   "explanation": "Stopping doubled with lights.",
+   "explanation": "Drivers stopped about 40 percent of the time at painted stripes alone and about 80 percent of the time with flashing lights, so the share who stop doubled with lights. Adding lights should therefore raise it.",
    "options": [
     "A) make drivers less likely to notice the painted stripes on the road.",
     "B) cause fewer pedestrians to use the city's crosswalks.",
@@ -13913,21 +13353,14 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "A city tested two designs for crosswalks. At intersections with painted stripes only, about 40 percent of drivers stopped for waiting pedestrians. At intersections that also had flashing lights activated by a button, about 80 percent stopped. Based on these results, adding flashing lights to more crosswalks would likely _______",
    "distractor_traps": {
     "A": "unsup",
     "B": "unsup",
     "C": "opp"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI4-0229",
@@ -16561,9 +15994,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0301",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -16574,14 +16007,14 @@
    "explanation": "The text praises the founders for setting aside a confederacy 'too weak' for the republic and creating a Union 'founded directly upon the will of the people'.",
    "options": [
     "A) The founders replaced a weak union of states with a stronger one based on the will of the people.",
-    "B) The founders kept the original union of states because it served the republic well.",
-    "C) The founders tried self-government briefly before choosing a different system.",
-    "D) The love of liberty mattered more to the founders than common sense did."
+    "B) The founders kept the original union of states because it had served the young republic well.",
+    "C) The founders tried self-government briefly and then chose a different system of rule altogether.",
+    "D) The love of liberty mattered more to the founders than common sense did when they made laws."
    ],
    "distractor_rationales": {
-    "B": "Reverses a relationship stated in the text.",
-    "C": "Overstates what the text supports.",
-    "D": "Not supported by anything stated in the text."
+    "B": "It reverses the text, which says the confederacy proved too weak and was replaced.",
+    "C": "It overstates the text: they kept self-government but changed the form of union.",
+    "D": "The text praises liberty, courage and common sense together and does not rank them."
    },
    "provenance": "licensed_open",
    "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
@@ -16593,13 +16026,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nWe can not overestimate the fervent love of liberty, the intelligent courage, and the sum of common sense with which our fathers made the great experiment of self-government. When they found, after a short trial, that the confederacy of States, was too weak to meet the necessities of a vigorous and expanding republic, they boldly set it aside, and in its stead established a National Union, founded directly upon the will of the people, endowed with full power of self-preservation and ample authority for the accomplishment of its great object.",
    "license_source": "public-domain-us-addresses",
@@ -16611,19 +16038,13 @@
     "edition": "NLTK inaugural corpus",
     "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
     "excerpt": "verbatim"
-   },
-   "distractor_traps": {
-    "B": "rev",
-    "C": "ovr",
-    "D": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI1-0302",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -16634,14 +16055,14 @@
    "explanation": "Supreme authority passes only to 'the coming generation of voters'; if they are ignorant or corrupt, 'the fall of the Republic will be certain'.",
    "options": [
     "A) The republic's survival depends on whether the next generation of voters is wise and honest.",
-    "B) Voters have less power than the constitutions they create and change.",
-    "C) The current generation of voters has been corrupted by vice and ignorance.",
-    "D) Constitutions should be changed only by the next generation of voters."
+    "B) Voters have less power than the constitutions they create and change over the years.",
+    "C) The current generation of voters has already been corrupted by vice and by ignorance.",
+    "D) Constitutions should be changed only by the next generation of voters, not by the present one."
    ],
    "distractor_rationales": {
-    "B": "Reverses a relationship stated in the text.",
-    "C": "Not supported by anything stated in the text.",
-    "D": "Not supported by anything stated in the text."
+    "B": "It reverses the text, which says voters make and unmake constitutions.",
+    "C": "The text warns about the coming generation, not the current one.",
+    "D": "The text says authority passes to the coming generation, not that only they may change constitutions."
    },
    "provenance": "licensed_open",
    "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
@@ -16653,13 +16074,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nThe voters of the Union, who make and unmake constitutions, and upon whose will hang the destinies of our governments, can transmit their supreme authority to no successors save the coming generation of voters, who are the sole heirs of sovereign power. If that generation comes to its inheritance blinded by ignorance and corrupted by vice, the fall of the Republic will be certain and remediless.",
    "license_source": "public-domain-us-addresses",
@@ -16671,13 +16086,7 @@
     "edition": "NLTK inaugural corpus",
     "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
     "excerpt": "verbatim"
-   },
-   "distractor_traps": {
-    "B": "rev",
-    "C": "unsup",
-    "D": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI1-0303",
@@ -16741,9 +16150,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0304",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -16754,14 +16163,14 @@
    "explanation": "The speaker says the nation will 'square every process of our national life again with the standards' set 'at the beginning': 'a work of restoration'.",
    "options": [
     "A) The nation has decided to bring its life back in line with its founding ideals.",
-    "B) The nation should set new standards to replace those of its founders.",
-    "C) The nation has never lived up to any of its original standards.",
-    "D) The nation must act quickly before it has time for second thoughts."
+    "B) The nation should set new standards to replace the old ones set by its founders.",
+    "C) The nation has never lived up to any of its original standards in its history.",
+    "D) The nation must act quickly, before it has time for any second thoughts to arise."
    ],
    "distractor_rationales": {
-    "B": "Reverses a relationship stated in the text.",
-    "C": "Overstates what the text supports.",
-    "D": "Means the opposite of what the context requires."
+    "B": "It reverses the text, which calls the work one of restoration of the original standards.",
+    "C": "It overstates the text, which says the standards were always carried at the nation's heart.",
+    "D": "The text welcomes the sober second thought rather than trying to avoid it."
    },
    "provenance": "licensed_open",
    "copyright_declaration": "Quoted text: Woodrow Wilson, First Inaugural Address (1913), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
@@ -16773,13 +16182,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "The following text is from Woodrow Wilson's first inaugural address as president of the United States, given in 1913.\n\nWe have come now to the sober second thought. The scales of heedlessness have fallen from our eyes. We have made up our minds to square every process of our national life again with the standards we so proudly set up at the beginning and have always carried at our hearts. Our work is a work of restoration.",
    "license_source": "public-domain-us-addresses",
@@ -16791,13 +16194,7 @@
     "edition": "NLTK inaugural corpus",
     "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
     "excerpt": "verbatim"
-   },
-   "distractor_traps": {
-    "B": "rev",
-    "C": "ovr",
-    "D": "opp"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI1-0305",
@@ -17031,9 +16428,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0302",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -17043,15 +16440,15 @@
    "correct_answer": "D",
    "explanation": "A decline that began before the highway existed cannot be explained mainly by the highway.",
    "options": [
-    "A) Several shops in Ferris closed within two years after the highway opened.",
-    "B) The highway was built mainly to carry goods from mines in the hills.",
-    "C) Ferris was founded about fifty years before the highway was built.",
+    "A) Several shops in Ferris closed within two years after the highway opened, town records show.",
+    "B) The highway was built mainly to carry goods from the mines in the hills to the coastal ports.",
+    "C) Ferris was founded about fifty years before the highway was built, on a bend in the river.",
     "D) Ferris's population had already fallen by a third before the highway was planned."
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "B": "Not connected to the text or the question.",
-    "C": "Not connected to the text or the question."
+    "A": "Closures after the highway fit Wade's claim, so they would support it rather than weaken it.",
+    "B": "It explains why the highway was built, not why Ferris declined.",
+    "C": "It gives the town's age, which says nothing about the cause of its decline."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -17063,21 +16460,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Historian Juno Wade argues that the town of Ferris declined in the 1890s mainly because a new highway bypassed it.",
-   "distractor_traps": {
-    "A": "opp",
-    "B": "irr",
-    "C": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Historian Juno Wade argues that the town of Ferris declined in the 1890s mainly because a new highway bypassed it."
   },
   {
    "question_id": "EX-RW-IAI2-0303",
@@ -17231,9 +16616,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0306",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -17243,10 +16628,10 @@
    "correct_answer": "B",
    "explanation": "Other birds reacting to the call by hiding shows it works as a warning.",
    "options": [
-    "A) Grey jays make their shrill calls far more often in spring, when they nest, than they do in autumn.",
+    "A) Gray jays make their shrill calls far more often in spring, when they nest, than they do in autumn.",
     "B) When recordings of the calls were played, small birds nearby stopped feeding and hid in bushes.",
-    "C) Grey jays often make the same shrill calls when there are no hawks or other predators anywhere nearby.",
-    "D) Hawks in the area hunt grey jays less often than they hunt smaller birds such as finches and sparrows."
+    "C) Gray jays often make the same shrill calls when there are no hawks or other predators anywhere nearby.",
+    "D) Hawks in the area hunt gray jays less often than they hunt smaller birds such as finches and sparrows."
    ],
    "distractor_rationales": {
     "A": "Not connected to the text or the question.",
@@ -17263,21 +16648,14 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Zoologist Kai Moro claims that the shrill calls of grey jays warn other birds of nearby hawks.",
+   "stimulus": "Zoologist Kai Moro claims that the shrill calls of gray jays warn other birds of nearby hawks.",
    "distractor_traps": {
     "A": "irr",
     "C": "opp",
     "D": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI2-0307",
@@ -17724,9 +17102,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0316",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -17736,14 +17114,14 @@
    "correct_answer": "C",
    "explanation": "Less soreness after the routine supports the claim.",
    "options": [
-    "A) The routine takes about ten minutes to complete.",
-    "B) Runners preferred doing the routine in the morning.",
+    "A) The routine takes about ten minutes to complete and requires no equipment other than a mat.",
+    "B) Runners preferred doing the routine in the morning rather than in the evening after running.",
     "C) Runners who did the routine were less sore the next day than runners who did not stretch.",
     "D) Runners who did the routine were just as sore the next day as those who did not."
    ],
    "distractor_rationales": {
-    "A": "A true detail from the text, but not what the question asks for.",
-    "B": "Not connected to the text or the question.",
+    "A": "It describes how long the routine takes, not whether it reduces soreness.",
+    "B": "It reports when runners preferred the routine, not any effect on soreness.",
     "D": "Means the opposite of what the context requires."
    },
    "provenance": "original_ai_assisted",
@@ -17756,21 +17134,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Physiologist Ora Keen claims that her new stretching routine reduces muscle soreness after running.",
-   "distractor_traps": {
-    "A": "det",
-    "B": "irr",
-    "D": "opp"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Physiologist Ora Keen claims that her new stretching routine reduces muscle soreness after running."
   },
   {
    "question_id": "EX-RW-IAI2-0317",
@@ -18413,9 +17779,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0310",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -18425,15 +17791,15 @@
    "correct_answer": "D",
    "explanation": "Once customers could tell, they avoided day-old bread, so they could not tell before.",
    "options": [
-    "A) most customers preferred day-old bread to fresh bread.",
-    "B) the bakery charged more for day-old bread than for fresh.",
-    "C) the bakery baked bread only once every two days.",
+    "A) most customers preferred day-old bread to fresh bread at the same price.",
+    "B) the bakery charged more for its day-old bread than for its fresh bread.",
+    "C) the bakery baked its bread only once every two days, not every day.",
     "D) many customers could not tell which loaves had been baked that day."
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "B": "Means the opposite of what the context requires.",
-    "C": "Not supported by anything stated in the text."
+    "A": "Sales of day-old bread dropped once the labels appeared, so they did not prefer it.",
+    "B": "The text says the breads were sold at the same price.",
+    "C": "The text does not suggest any change in baking; it points to what customers could tell."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -18445,21 +17811,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "A bakery started labeling its bread with the day it was baked. Sales of day-old bread, which had been sold beside fresh bread at the same price, dropped sharply, while sales of fresh bread rose. This suggests that before the labels, _______",
-   "distractor_traps": {
-    "A": "opp",
-    "B": "opp",
-    "C": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "A bakery started labeling its bread with the day it was baked. Sales of day-old bread, which had been sold beside fresh bread at the same price, dropped sharply, while sales of fresh bread rose. This suggests that before the labels, _______"
   },
   {
    "question_id": "EX-RW-IAI4-0311",
@@ -18563,9 +17917,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0313",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -18576,14 +17930,14 @@
    "explanation": "Ash matching Vel records its eruptions in the layered ice.",
    "options": [
     "A) predict exactly when Mount Vel will erupt again in the future.",
-    "B) measure how fast the Holm Glacier is moving today.",
+    "B) measure how fast the Holm Glacier is moving each year today.",
     "C) identify past eruptions of Mount Vel and estimate when they happened.",
-    "D) show that the glacier formed after Mount Vel stopped erupting."
+    "D) show that the glacier formed after Mount Vel had stopped erupting."
    ],
    "distractor_rationales": {
-    "A": "Overstates what the text supports.",
-    "B": "Not connected to the text or the question.",
-    "D": "Means the opposite of what the context requires."
+    "A": "The ash layers record past eruptions; they cannot predict future ones.",
+    "B": "The text gives no link between ash layers and glacier speed.",
+    "D": "The ash layers inside the ice show the volcano erupted while the glacier was forming."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -18595,21 +17949,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Ice cores drilled in the Holm Glacier contain thin layers of ash. Each layer matches the chemical makeup of ash from Mount Vel, a volcano 200 kilometers away. Scientists can therefore use the ash layers to _______",
-   "distractor_traps": {
-    "A": "ovr",
-    "B": "irr",
-    "D": "opp"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Ice cores drilled in the Holm Glacier contain thin layers of ash. Each layer matches the chemical makeup of ash from Mount Vel, a volcano 200 kilometers away. Scientists can therefore use the ash layers to _______"
   },
   {
    "question_id": "EX-RW-IAI4-0314",
@@ -18663,9 +18005,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0315",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -18676,14 +18018,14 @@
    "explanation": "Night activity near busy towns fits avoiding people during the day.",
    "options": [
     "A) avoid people by staying hidden during the busy daytime hours.",
-    "B) find much more food during the day than at night.",
-    "C) are fed by park workers during the day.",
-    "D) live much longer than otters in the wildlife park."
+    "B) find much more food during the day than they do at night.",
+    "C) are fed by park workers during the day, as the park otters are.",
+    "D) live much longer than the otters in the wildlife park do."
    ],
    "distractor_rationales": {
-    "B": "Means the opposite of what the context requires.",
-    "C": "Not connected to the text or the question.",
-    "D": "Not supported by anything stated in the text."
+    "B": "Finding more food by day would not explain why they are active at night.",
+    "C": "Wild otters are not fed by park workers.",
+    "D": "The text says nothing about lifespan."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -18693,21 +18035,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "The river otters at the Brenn Wildlife Park are active during the day. In the wild, however, otters of the same species living near busy towns are mostly active at night. One likely reason is that wild otters near towns _______",
-   "distractor_traps": {
-    "B": "opp",
-    "C": "irr",
-    "D": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The river otters at the Brenn Wildlife Park are active during the day. In the wild, however, otters of the same species living near busy towns are mostly active at night. One likely reason is that wild otters near towns _______"
   },
   {
    "question_id": "EX-RW-IAI2-0401",
@@ -19661,15 +18991,15 @@
   },
   {
    "question_id": "EX-RW-IAI2-0420",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "Which finding, if true, would most directly support Grey's argument?",
+   "stem": "Which finding, if true, would most directly support Gray's argument?",
    "correct_answer": "B",
    "explanation": "Lower scores plus more anxiety under the intelligence label fit both parts of the argument.",
    "options": [
@@ -19693,21 +19023,14 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Psychologist Owen Grey argues that people perform worse on puzzles when they are told the puzzles measure intelligence, because the label makes them anxious.",
+   "stimulus": "Psychologist Owen Gray argues that people perform worse on puzzles when they are told the puzzles measure intelligence, because the label makes them anxious.",
    "distractor_traps": {
     "A": "irr",
     "C": "opp",
     "D": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI3-0301",
@@ -20675,9 +19998,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0406",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -20687,15 +20010,15 @@
    "correct_answer": "C",
    "explanation": "Local vegetables now make up 40 percent, and prices fell.",
    "options": [
-    "A) Tora now grows all of the food that its people eat.",
-    "B) Food prices on Tora rose sharply after 2016.",
-    "C) Paying local farmers has made Tora rely less on imported food.",
-    "D) Most farmers on Tora stopped growing vegetables in 2016."
+    "A) Tora now grows all of the food that its people eat, so it no longer imports any.",
+    "B) Food prices on Tora rose sharply after 2016, when the government changed its policy.",
+    "C) Paying local farmers has made Tora rely less on imported food, and prices have fallen.",
+    "D) Most farmers on Tora stopped growing vegetables in 2016 once the new payments began."
    ],
    "distractor_rationales": {
-    "A": "Overstates what the text supports.",
-    "B": "Means the opposite of what the context requires.",
-    "D": "Means the opposite of what the context requires."
+    "A": "It overstates the text, which says about 40 percent of vegetables are grown there.",
+    "B": "It reverses the text, which says food prices have fallen.",
+    "D": "It reverses the text: the government paid farmers to start growing vegetables."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -20707,21 +20030,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "For years, the island of Tora imported almost all its food. In 2016, the government began paying farmers to grow vegetables on unused land. Today, about 40 percent of the vegetables eaten on Tora are grown there, and food prices on the island have fallen.",
-   "distractor_traps": {
-    "A": "ovr",
-    "B": "opp",
-    "D": "opp"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "For years, the island of Tora imported almost all its food. In 2016, the government began paying farmers to grow vegetables on unused land. Today, about 40 percent of the vegetables eaten on Tora are grown there, and food prices on the island have fallen."
   },
   {
    "question_id": "EX-RW-IAI1-0407",
@@ -21473,9 +20784,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0502",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -21485,15 +20796,15 @@
    "correct_answer": "C",
    "explanation": "After the diagnosis he returns to the bench, checks the wheel and begins 'slowly, to work'.",
    "options": [
-    "A) Lucan decides to give up clockmaking now that he cannot see clearly.",
-    "B) Lucan cannot finish the Ferrand clock because a small wheel is missing.",
+    "A) Lucan decides to give up clockmaking altogether now that he cannot see clearly.",
+    "B) Lucan cannot finish the Ferrand clock because one small wheel is missing from the set.",
     "C) Despite troubling news, Lucan chooses to carry on with his work, at least for now.",
-    "D) Lucan regrets the forty years he has spent working alone at his bench."
+    "D) Lucan regrets the forty years he has spent working alone at his workshop bench."
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "B": "Not supported by anything stated in the text.",
-    "D": "Not supported by anything stated in the text."
+    "A": "It reverses the text: he returns to the bench and begins to work.",
+    "B": "The text says the wheels are laid out in order, with no sign that any is missing.",
+    "D": "The text shows no regret about his years of work."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -21503,21 +20814,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v2",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "The following text is from a short story. Lucan, a clockmaker, has just been told by a doctor that his eyesight is failing.\n\nHe went back to the workshop and sat at the bench as he had every morning for forty years. The loupe lay where he had left it, and beside it the half-assembled movement of the Ferrand clock, its wheels laid out in the order he would need them. He picked up the smallest wheel and held it to the window, turning it until the light caught each tooth in turn. Then he set it in its place and began, slowly, to work.",
-   "distractor_traps": {
-    "A": "opp",
-    "B": "unsup",
-    "D": "unsup"
-   },
-   "reviewer": "Atif (approved 2026-11-11, AI-verified)"
+   "stimulus": "The following text is from a short story. Lucan, a clockmaker, has just been told by a doctor that his eyesight is failing.\n\nHe went back to the workshop and sat at the bench as he had every morning for forty years. The loupe lay where he had left it, and beside it the half-assembled movement of the Ferrand clock, its wheels laid out in the order he would need them. He picked up the smallest wheel and held it to the window, turning it until the light caught each tooth in turn. Then he set it in its place and began, slowly, to work."
   },
   {
    "question_id": "EX-RW-IAI1-0503",
@@ -21569,9 +20868,9 @@
   },
   {
    "question_id": "EX-RW-IAI1-0504",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -21581,15 +20880,15 @@
    "correct_answer": "C",
    "explanation": "Abara's finding has two halves: more recycling and more contamination. Overstatement is background, not the main idea.",
    "options": [
-    "A) Households that recycle keenly contaminate fewer loads than others.",
-    "B) Surveys measure recycling habits better than examining bins does.",
+    "A) Households that recycle keenly contaminate fewer of their loads than other households.",
+    "B) Surveys measure recycling habits better than examining the contents of bins does.",
     "C) Self-described keen recyclers recycle more but also make more sorting errors.",
-    "D) Most households recycle far less than they tell researchers they do."
+    "D) Most households recycle far less than they tell the researchers that they do."
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "B": "Means the opposite of what the context requires.",
-    "D": "A true detail from the text, but not what the question asks for."
+    "A": "It reverses the finding: the keen recyclers made more sorting errors.",
+    "B": "It reverses the text, which says people tend to overstate their habits when asked.",
+    "D": "It is background in the text, not what the passage as a whole reports."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -21599,21 +20898,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v2",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Researchers who study household recycling often simply ask people how much they recycle, though people tend to overstate their good habits. Sociologist Fen Abara instead examined the contents of recycling bins at 600 homes. Households that called themselves diligent recyclers did put out more recyclable material than others, but they also put more items that cannot be recycled in their bins, contaminating the loads. Enthusiasm and accuracy in recycling, Abara suggests, are quite different things.",
-   "distractor_traps": {
-    "A": "opp",
-    "B": "opp",
-    "D": "det"
-   },
-   "reviewer": "Atif (approved 2026-11-11, AI-verified)"
+   "stimulus": "Researchers who study household recycling often simply ask people how much they recycle, though people tend to overstate their good habits. Sociologist Fen Abara instead examined the contents of recycling bins at 600 homes. Households that called themselves diligent recyclers did put out more recyclable material than others, but they also put more items that cannot be recycled in their bins, contaminating the loads. Enthusiasm and accuracy in recycling, Abara suggests, are quite different things."
   },
   {
    "question_id": "EX-RW-IAI1-0505",
@@ -21905,9 +21192,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0501",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -21918,14 +21205,14 @@
    "explanation": "Rejection even where the crab is clearly visible points to taste, not camouflage. Lower attack rates on matching reef fit camouflage instead.",
    "options": [
     "A) Sponge-covered crabs were attacked less often on sponge-covered reef than on bare open sand.",
-    "B) Fish that bit sponge-covered crabs usually spat them out, even when the crabs sat on bare sand in plain view.",
-    "C) Sponge-covered crabs spent more of each day searching for food than crabs without sponges.",
-    "D) Sponges attached to crab shells grew faster than the same sponges growing on reef rocks."
+    "B) Fish that bit sponge-covered crabs usually spat them out, even when the crabs sat in plain view on sand.",
+    "C) Sponge-covered crabs spent more of each day searching for food than crabs without sponges did.",
+    "D) Sponges attached to crab shells grew faster than the same sponges growing on nearby reef rocks."
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "C": "Not connected to the text or the question.",
-    "D": "Not connected to the text or the question."
+    "A": "Fewer attacks on matching reef fit camouflage, the explanation Reyes rejects.",
+    "C": "Time spent feeding says nothing about why the crabs wear sponges.",
+    "D": "Sponge growth rates do not show whether predators find the crabs distasteful."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -21935,27 +21222,15 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v2",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Marine ecologist Moana Reyes hypothesizes that the Teller's crab covers its shell with living sponges mainly to make itself distasteful to predators, not to hide from them by blending in with the sponge-covered reef.",
-   "distractor_traps": {
-    "A": "opp",
-    "C": "irr",
-    "D": "irr"
-   },
-   "reviewer": "Atif (approved 2026-11-11, AI-verified)"
+   "stimulus": "Marine ecologist Moana Reyes hypothesizes that the Teller's crab covers its shell with living sponges mainly to make itself distasteful to predators, not to hide from them by blending in with the sponge-covered reef."
   },
   {
    "question_id": "EX-RW-IAI2-0502",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -21965,15 +21240,15 @@
    "correct_answer": "A",
    "explanation": "Empty land means no crowding needed the space, and repeated sieges point to defense. A larger enclosure is what either motive would produce.",
    "options": [
-    "A) The land inside the new wall stayed mostly empty for a century, while its towers were rebuilt twice after sieges.",
-    "B) The second ring of walls enclosed nearly twice as much land as the first ring had enclosed.",
+    "A) The land inside the new wall stayed mostly empty for a century, and its towers were rebuilt after sieges.",
+    "B) The second ring of walls enclosed nearly twice as much land as the first ring had enclosed before it.",
     "C) Tax rolls show that Ebbro's population roughly doubled in the decades before the wall was begun.",
-    "D) The stone for the second ring of walls came from quarries owned by the town's ruling council."
+    "D) The stone for the second ring of walls came from quarries owned by the town's ruling council at that time."
    ],
    "distractor_rationales": {
-    "B": "A true detail from the text, but not what the question asks for.",
+    "B": "A larger enclosure is what either motive would produce, so it does not separate them.",
     "C": "Means the opposite of what the context requires.",
-    "D": "Not connected to the text or the question."
+    "D": "Who owned the quarries says nothing about why the walls were built."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -21983,27 +21258,15 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v2",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Historian Corin Valdes claims that the 14th-century town of Ebbro built its second ring of walls because its population had outgrown the first, not because the town faced a new military threat.",
-   "distractor_traps": {
-    "B": "det",
-    "C": "opp",
-    "D": "irr"
-   },
-   "reviewer": "Atif (approved 2026-11-11, AI-verified)"
+   "stimulus": "Historian Corin Valdes claims that the 14th-century town of Ebbro built its second ring of walls because its population had outgrown the first, not because the town faced a new military threat."
   },
   {
    "question_id": "EX-RW-IAI2-0503",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -22011,7 +21274,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which finding, if true, would most directly support Albright's argument?",
    "correct_answer": "C",
-   "explanation": "Only the key holds the content fixed and shows readability changing judgments of truth.",
+   "explanation": "Only the correct choice holds the content fixed and shows readability changing judgments of truth.",
    "options": [
     "A) Participants rated true trivia statements as truer than false ones, whatever font was used.",
     "B) Participants read the statements printed in a crisp font faster than those printed in a faint font.",
@@ -22031,21 +21294,14 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v2",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "Psychologist Kenji Albright argues that people judge a statement to be truer when it is easy to read, regardless of what the statement says.",
    "distractor_traps": {
     "A": "irr",
     "B": "part",
     "D": "irr"
-   },
-   "reviewer": "Atif (approved 2026-11-11, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI2-0504",
@@ -22145,9 +21401,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0506",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -22157,15 +21413,15 @@
    "correct_answer": "C",
    "explanation": "If shoppers were diverted, sales should dip on market days; unchanged sales cut against the argument.",
    "options": [
-    "A) The farmers' market drew more shoppers on its opening day than the supermarket did.",
+    "A) The farmers' market drew more shoppers on its opening day than the supermarket did that day.",
     "B) Most market shoppers said they had once bought all their vegetables at the supermarket.",
-    "C) The supermarket's sales on market days were no lower than its sales on the other days of the week.",
-    "D) Prices at the farmers' market were higher than supermarket prices for most items."
+    "C) The supermarket's sales on market days were no lower than on the other days of the week.",
+    "D) Prices at the farmers' market were higher than supermarket prices for most items on sale there."
    ],
    "distractor_rationales": {
-    "A": "Not connected to the text or the question.",
+    "A": "One busy opening day does not show that shoppers left the supermarket.",
     "B": "Means the opposite of what the context requires.",
-    "D": "Not connected to the text or the question."
+    "D": "Price differences do not show whether the supermarket's sales actually fell."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -22175,21 +21431,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v2",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Economist Sahar Linde argues that the town of Corbel's new weekly farmers' market has drawn shoppers away from the town's only supermarket.",
-   "distractor_traps": {
-    "A": "irr",
-    "B": "opp",
-    "D": "irr"
-   },
-   "reviewer": "Atif (approved 2026-11-11, AI-verified)"
+   "stimulus": "Economist Sahar Linde argues that the town of Corbel's new weekly farmers' market has drawn shoppers away from the town's only supermarket."
   },
   {
    "question_id": "EX-RW-IAI2-0507",
@@ -23290,9 +22534,9 @@
   },
   {
    "question_id": "EX-RW-IAI4-0508",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -23302,15 +22546,15 @@
    "correct_answer": "C",
    "explanation": "The canvas sets the earliest date (1888) and the unbroken diary the latest (1890). Her signature and exhibition rule out another painter.",
    "options": [
-    "A) made after 1890 by Lindemann, who forgot to record them.",
-    "B) made well before 1888, at the very start of her career.",
+    "A) made after 1890 by Lindemann, who forgot to record them in the diary.",
+    "B) made well before 1888, at the very start of her long career.",
     "C) made between 1888 and 1890, before she began keeping the diary.",
-    "D) made by another painter who copied Lindemann's style."
+    "D) made by another painter who had copied Lindemann's signature and style."
    ],
    "distractor_rationales": {
-    "A": "Not supported by anything stated in the text.",
-    "B": "Means the opposite of what the context requires.",
-    "D": "Means the opposite of what the context requires."
+    "A": "She kept the diary without a break from 1890, so she would have recorded them.",
+    "B": "The diary's start and the 'early' label point to 1888-1890, not earlier.",
+    "D": "The paintings bear her signature and are assumed to be hers."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -23320,27 +22564,15 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v2",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "The diary of the painter Rosa Lindemann records the date on which she began each of her canvases. Several paintings long assumed to belong to her early career do not appear in the diary, which she kept without a break from 1890 until her death. Each of these paintings bears her signature and was exhibited by Lindemann herself, and each is on a type of canvas first manufactured in 1888. The paintings were therefore most likely _______",
-   "distractor_traps": {
-    "A": "unsup",
-    "B": "opp",
-    "D": "opp"
-   },
-   "reviewer": "Atif (approved 2026-11-11, AI-verified)"
+   "stimulus": "The diary of the painter Rosa Lindemann records the date on which she began each of her canvases. Several paintings long assumed to belong to her early career do not appear in the diary, which she kept without a break from 1890 until her death. Each of these paintings bears her signature and was exhibited by Lindemann herself, and each is on a type of canvas first manufactured in 1888. The paintings were therefore most likely _______"
   },
   {
    "question_id": "EX-RW-IAI4-0509",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -23350,15 +22582,15 @@
    "correct_answer": "C",
    "explanation": "Quizzing lost slightly at once but won clearly after a week.",
    "options": [
-    "A) help most when a test comes immediately after studying.",
-    "B) are less useful than rereading for most kinds of learning.",
+    "A) help most when a test comes immediately after the participants studied.",
+    "B) are less useful than rereading is for most kinds of learning tasks.",
     "C) may be most valuable for remembering material over the long term.",
-    "D) work only for lists of words, not for other material."
+    "D) work only for lists of words, and not for any other kind of material."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Overstates what the text supports.",
-    "D": "Not supported by anything stated in the text."
+    "A": "The delayed test is where the practice quiz did better.",
+    "B": "It overstates the text, which says only that quizzes did better on the delayed test.",
+    "D": "The experiment used word lists but does not say practice quizzes work only for them."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -23368,21 +22600,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v2",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "In a memory experiment, participants studied a list of words and were tested either right away or a week later. Before the test, some participants reread the list once, while others took a practice quiz on it instead. On the immediate test, rereaders did slightly better; on the delayed test, the quizzed participants did far better. These results suggest that practice quizzes _______",
-   "distractor_traps": {
-    "A": "rev",
-    "B": "ovr",
-    "D": "unsup"
-   },
-   "reviewer": "Atif (approved 2026-11-11, AI-verified)"
+   "stimulus": "In a memory experiment, participants studied a list of words and were tested either right away or a week later. Before the test, some participants reread the list once, while others took a practice quiz on it instead. On the immediate test, rereaders did slightly better; on the delayed test, the quizzed participants did far better. These results suggest that practice quizzes _______"
   },
   {
    "question_id": "EX-RW-IAI4-0510",
@@ -24490,9 +23710,9 @@
   },
   {
    "question_id": "EX-RW-IAI2-0607",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -24500,7 +23720,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which finding, if true, would most directly support Chen's hypothesis?",
    "correct_answer": "C",
-   "explanation": "More light and taller plants go together in the key. The reversed result would weaken the hypothesis.",
+   "explanation": "More light and taller plants go together in the correct choice. The reversed result would weaken the hypothesis.",
    "options": [
     "A) Bean plants given 8 hours of light a day grew taller than bean plants given 14 hours.",
     "B) Bean plants given 14 hours of light a day needed more water than the other plants.",
@@ -24520,21 +23740,14 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "Student researcher Lou Chen hypothesizes that bean plants grow taller when they receive more hours of light each day.",
    "distractor_traps": {
     "A": "opp",
     "B": "irr",
     "D": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-IAI2-0608",

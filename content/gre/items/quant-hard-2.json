@@ -161,8 +161,8 @@
   },
   {
    "question_id": "GRE-QR-01-H005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "retired",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-01",
@@ -174,18 +174,13 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard2.py; needs subject review",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "retired": "retired as a near-duplicate of GRE-QR-01-AQ1004 (360n is a cube)"
    },
    "options": [
     "A) 10",
@@ -195,8 +190,7 @@
     "E) 90"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GRE-QR-02-H001",
@@ -2046,40 +2040,35 @@
   },
   {
    "question_id": "GRE-QR-10-H004",
-   "version": 2,
-   "status": "approved",
+   "version": 3,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-10",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "numeric_entry",
-   "stimulus": "The table shows the annual budget of the town of Larkford for two years and the percent of each year's budget spent in each category.\n\nCategory | 2024 | 2025\nTotal budget | $40 million | $45 million\nHealth | 20% | 22%\nTransport | 15% | 16%\nEducation | 35% | 34%\nHousing | 18% | 17%\nOther | 12% | 11%",
+   "stimulus": "The table shows the annual budget of the town of Larkford for two years and the percent of each year's budget spent in each category.\n\nCategory | 2024 | 2025\nTotal budget | $40 million | $45 million\nHealth | 20% | 22%\nTransport | 15% | 16%\nEducation | 35% | 32%\nSafety | 18% | 18%\nOther | 12% | 12%",
    "stem": "Larkford's 2025 spending on Transport was what percent of its 2024 spending on Health?",
    "correct_answer": "90",
    "explanation": "Transport in 2025: 16% of $45 million = 0.16 × 45 = $7.2 million. Health in 2024: 20% of $40 million = 0.20 × 40 = $8 million. Then 7.2/8 = 0.9, so the answer is 90 percent.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-12",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "accepted_answers": [
     "90",
     "90.0"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GRE-QR-11-H005",

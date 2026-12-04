@@ -1,0 +1,373 @@
+{
+  "note": "Skill playbooks for the built-in tutor (GRE): a three-step hint ladder, the method, a speed tip and a self-check per skill. Skill-level only, so they never contain an item's answer. Draft until reviewed. The playbook loader reads only content/sat/tutor today; serving these needs the loader to be exam-aware (engine change, not done).",
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or any other publisher's text.",
+  "playbooks": [
+    {
+      "skill_id": "GRE-VR-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Predict the missing idea from the clue words before you look at the options.",
+      "hints": [
+        "Cover the options and say in your own words what the blank must mean.",
+        "Find the clue: a contrast word (although, yet), a cause word (so, because) or a definition after a colon.",
+        "Try each option in the sentence; cross out those that go against the clue, then compare what is left."
+      ],
+      "method": [
+        "Read the whole sentence and mark the clue words.",
+        "Decide whether the blank continues or reverses the idea.",
+        "Write your own word for the blank.",
+        "Match it to the closest option.",
+        "Reread the sentence with your choice to check it."
+      ],
+      "fast_tip": "Spend about 45 seconds; if two options remain, ask which one the clue words support more directly.",
+      "self_check": "Does the sentence still make sense, with the same logic, when I read it with my word in the blank?"
+    },
+    {
+      "skill_id": "GRE-VR-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Each blank is a separate decision, but the answers must make one consistent passage.",
+      "hints": [
+        "Start with the blank that has the clearest clue and solve that one first.",
+        "Use your answer to the first blank to decide the direction of the next.",
+        "Read the finished sentence from start to end; check every blank agrees with the others."
+      ],
+      "method": [
+        "Mark the clue words for each blank.",
+        "Solve the easiest blank first.",
+        "Decide the direction (same or opposite) of the other blanks.",
+        "Pick one option per blank.",
+        "Read the whole passage with all your choices."
+      ],
+      "fast_tip": "There is no partial credit, so do not guess one blank in isolation; make sure all blanks fit together.",
+      "self_check": "If I changed any one of my choices, would the passage become less consistent?"
+    },
+    {
+      "skill_id": "GRE-VR-03",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Find two answers that give the same meaning and both fit the sentence.",
+      "hints": [
+        "Predict a word for the blank first, as in a one-blank question.",
+        "Look for two options that are close in meaning to each other, then test each in the sentence.",
+        "Beware of a pair of synonyms where one does not fit the sentence."
+      ],
+      "method": [
+        "Predict the meaning of the blank.",
+        "Group the six options into pairs of similar meaning.",
+        "Test both words of the best pair in the sentence.",
+        "Choose the pair only if both make the whole sentence mean the same."
+      ],
+      "fast_tip": "Pairs of opposites are usually a trap: you need two words that mean the same, not two that contrast.",
+      "self_check": "Do my two words give the sentence the same meaning, and does each fit the clue?"
+    },
+    {
+      "skill_id": "GRE-VR-04",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "The main idea covers the whole passage; a detail is one stated fact.",
+      "hints": [
+        "Before the options, sum up the passage in a sentence of your own.",
+        "For a detail question, find the sentence in the passage that answers it.",
+        "Cross out options that are too narrow, too broad or never stated."
+      ],
+      "method": [
+        "Read the question first to see whether it asks for the main idea or a detail.",
+        "Read the passage once, noting how each paragraph moves the argument.",
+        "Write a one-line summary.",
+        "Cross out wrong options and pick the closest to your summary."
+      ],
+      "fast_tip": "Do not lean on options that repeat a phrase from the passage; check what the sentence actually says.",
+      "self_check": "Is my choice supported by the passage, and does it cover the whole text rather than one part?"
+    },
+    {
+      "skill_id": "GRE-VR-05",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "An inference must follow from what is written; do not add your own ideas.",
+      "hints": [
+        "Find the lines that bear on the question.",
+        "Ask what must be true if those lines are true, not what could be true.",
+        "For purpose questions, ask what job the sentence does for the argument."
+      ],
+      "method": [
+        "Locate the relevant sentences.",
+        "Restate them in simpler words.",
+        "Predict what follows or what job the sentence does.",
+        "Eliminate options that go beyond the text or reverse it."
+      ],
+      "fast_tip": "Extreme words (always, never, only) are rarely safe in an inference.",
+      "self_check": "Can I point to the words that make my choice follow?"
+    },
+    {
+      "skill_id": "GRE-VR-06",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Find the gap between the evidence and the conclusion, then judge how the choice affects it.",
+      "hints": [
+        "Name the conclusion and the evidence in your own words.",
+        "Say what the argument takes for granted to get from one to the other.",
+        "A strengthener supports that gap; a weakener attacks it."
+      ],
+      "method": [
+        "Mark the conclusion.",
+        "Mark the evidence.",
+        "State the assumption linking them.",
+        "Test each option: does it help or hurt that link?",
+        "Check the question word (strengthen, weaken, assumption)."
+      ],
+      "fast_tip": "Ignore options that are interesting but do not touch the link between evidence and conclusion.",
+      "self_check": "If this option were true, would the conclusion be more or less likely?"
+    },
+    {
+      "skill_id": "GRE-QR-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Break numbers into primes and use remainders and cycles instead of brute force.",
+      "hints": [
+        "Write the numbers as products of primes.",
+        "Express the remainder condition as n = dq + r.",
+        "For large powers, look for the units-digit or remainder cycle."
+      ],
+      "method": [
+        "Identify what the question asks (factors, multiples, remainder, digit).",
+        "Factor the numbers.",
+        "Apply the rule that matches.",
+        "Check with a small number."
+      ],
+      "fast_tip": "Test small numbers (2, 3, 6) to see a pattern before general work.",
+      "self_check": "Does my answer work for a simple example I can check by hand?"
+    },
+    {
+      "skill_id": "GRE-QR-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Turn percents and ratios into multipliers and keep track of what each is a percent of.",
+      "hints": [
+        "Write each percent change as a multiplier (+20% is x1.2).",
+        "Decide what the base is for each percent.",
+        "For ratios, use a common unit or a total number of parts."
+      ],
+      "method": [
+        "Underline the quantity each percent applies to.",
+        "Write multipliers and chain them.",
+        "For ratios, set up parts and total.",
+        "Estimate to check the size of the answer."
+      ],
+      "fast_tip": "A percent of a percent needs the new base; do not add percents that have different bases.",
+      "self_check": "Is my answer a sensible size compared with the starting number?"
+    },
+    {
+      "skill_id": "GRE-QR-03",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Do the same thing to both sides, and flip an inequality when you multiply by a negative.",
+      "hints": [
+        "Collect the unknowns on one side.",
+        "For absolute value, split into two cases.",
+        "For inequalities, flip the sign when multiplying or dividing by a negative."
+      ],
+      "method": [
+        "Isolate the variable step by step.",
+        "For |x| problems write both cases.",
+        "Check each solution in the original.",
+        "Check which direction the inequality points."
+      ],
+      "fast_tip": "Plug an answer back in; it takes ten seconds and catches sign slips.",
+      "self_check": "Does my solution satisfy the original equation or inequality?"
+    },
+    {
+      "skill_id": "GRE-QR-04",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Use the laws of exponents on a common base, and read a function as an input-output rule.",
+      "hints": [
+        "Write both sides with the same base.",
+        "Add exponents when multiplying, subtract when dividing, multiply for power of a power.",
+        "To evaluate a function, replace the variable with the given input."
+      ],
+      "method": [
+        "Rewrite with a common base.",
+        "Apply the exponent law.",
+        "Simplify.",
+        "Substitute carefully, with parentheses around negatives."
+      ],
+      "fast_tip": "Remember x^0 = 1 and a negative exponent means a reciprocal.",
+      "self_check": "Did I apply the law to a common base, and handle negatives in brackets?"
+    },
+    {
+      "skill_id": "GRE-QR-05",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Draw and label the figure, then pick the formula that uses the given measurements.",
+      "hints": [
+        "Sketch the figure and label everything given.",
+        "Look for right triangles and use the Pythagorean theorem.",
+        "Check whether you need radius or diameter."
+      ],
+      "method": [
+        "Draw the figure.",
+        "Write the relevant formula.",
+        "Substitute the labelled values.",
+        "Check the units and whether the answer is area or length."
+      ],
+      "fast_tip": "Do not trust drawings to scale unless told to; use the numbers.",
+      "self_check": "Did I use the radius where the formula needs it, and the right units?"
+    },
+    {
+      "skill_id": "GRE-QR-06",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Choose the counting method first: order matters or it does not.",
+      "hints": [
+        "Decide whether order matters (arrangement) or not (selection).",
+        "Use the multiplication principle for independent choices.",
+        "For probability, favourable outcomes over all outcomes."
+      ],
+      "method": [
+        "List what is being chosen.",
+        "Decide on permutation or combination.",
+        "Count total and favourable cases.",
+        "Simplify and sanity-check that the probability is between 0 and 1."
+      ],
+      "fast_tip": "For 'at least one', it is often quicker to count the opposite case.",
+      "self_check": "Would listing a small version of the problem give the same method?"
+    },
+    {
+      "skill_id": "GRE-AW-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "State a clear position, support it with specific examples, and answer the instruction given.",
+      "hints": [
+        "Reread the instruction and underline what it demands.",
+        "Choose a position and one or two reasons you can support with examples.",
+        "Plan the counterpoint you will address."
+      ],
+      "method": [
+        "Spend about four minutes planning.",
+        "Write a short introduction ending in your thesis.",
+        "Give each body paragraph a claim, an example and an explanation.",
+        "Address the strongest objection.",
+        "Leave about four minutes to proofread."
+      ],
+      "fast_tip": "Do the planning first; an essay with a clear plan writes faster.",
+      "self_check": "Does every paragraph link back to my thesis and follow the instruction?"
+    },
+    {
+      "skill_id": "GRE-QR-07",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Simplify with a common denominator or by converting, and estimate to check.",
+      "hints": [
+        "Find a common denominator before adding or comparing fractions.",
+        "Convert to decimals only when it is easy.",
+        "Estimate the answer first so you can reject wrong options."
+      ],
+      "method": [
+        "Simplify each fraction.",
+        "Combine using common denominators.",
+        "Compare with an estimate.",
+        "Choose the exact option."
+      ],
+      "fast_tip": "Round to friendly numbers to estimate, then pick the nearest option.",
+      "self_check": "Is my exact answer close to my estimate?"
+    },
+    {
+      "skill_id": "GRE-QR-08",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Turn the story into an equation using distance = rate x time or work = rate x time.",
+      "hints": [
+        "List the quantities you know and the one you want.",
+        "For work, add rates (jobs per hour).",
+        "For mixtures and interest, track amount x concentration or rate."
+      ],
+      "method": [
+        "Define a variable.",
+        "Write the relation from the story.",
+        "Solve.",
+        "Check units and that the answer is plausible."
+      ],
+      "fast_tip": "For work problems add rates, not times.",
+      "self_check": "Do my units match, and is the answer realistic for the story?"
+    },
+    {
+      "skill_id": "GRE-QR-09",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Compare without computing everything: simplify, test values, and watch for 'cannot be determined'.",
+      "hints": [
+        "Simplify both quantities, or subtract the shared part.",
+        "Test a few values, including 0, negatives and fractions if allowed.",
+        "If different values give different answers, choose D."
+      ],
+      "method": [
+        "Read the information given about the variables.",
+        "Simplify both quantities.",
+        "Test several values.",
+        "Choose A, B, C or D."
+      ],
+      "fast_tip": "If the quantities involve variables with few restrictions, D is common.",
+      "self_check": "Did I test values that could make the comparison flip?"
+    },
+    {
+      "skill_id": "GRE-QR-10",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Read titles, labels and units first; then compute only what the question asks.",
+      "hints": [
+        "Read the title, axes and units.",
+        "Find the exact row or bar the question uses.",
+        "Compute the percent, ratio or change."
+      ],
+      "method": [
+        "Identify the data needed.",
+        "Pull the numbers.",
+        "Calculate.",
+        "Check units (thousands, percent)."
+      ],
+      "fast_tip": "Estimate with round numbers to eliminate options quickly.",
+      "self_check": "Did I use the right units and the right row or year?"
+    },
+    {
+      "skill_id": "GRE-QR-11",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Use slope and intercept, and read points off the graph carefully.",
+      "hints": [
+        "Find two points on the line.",
+        "Compute slope as rise over run.",
+        "Use y = mx + b or the distance formula."
+      ],
+      "method": [
+        "Identify what is given (points, equation, graph).",
+        "Compute slope or intercept.",
+        "Write the equation.",
+        "Check by substituting a point."
+      ],
+      "fast_tip": "Parallel lines share a slope; perpendicular slopes are negative reciprocals.",
+      "self_check": "Does the point I chose satisfy my equation?"
+    },
+    {
+      "skill_id": "GRE-VR-07",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Learn each word with its charge (positive, negative, neutral), its roots and a sentence.",
+      "hints": [
+        "Note whether the word is positive, negative or neutral.",
+        "Look for a root or prefix you know.",
+        "Say a sentence using it."
+      ],
+      "method": [
+        "Read the word in its sentence.",
+        "Guess its charge from context.",
+        "Check the meaning.",
+        "Add a synonym and an opposite to your notes."
+      ],
+      "fast_tip": "Learn words in pairs of synonyms; this is how sentence equivalence is built.",
+      "self_check": "Can I use the word correctly in my own sentence?"
+    }
+  ]
+}

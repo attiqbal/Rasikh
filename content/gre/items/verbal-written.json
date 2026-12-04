@@ -701,8 +701,8 @@
   },
   {
    "question_id": "GRE-VR-01-W019",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-01",
@@ -714,28 +714,21 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
-    "A) talkative",
+    "A) ambitious",
     "B) impulsive",
     "C) extroverted",
     "D) introverted",
-    "E) sociable"
+    "E) scholarly"
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-01-W020",
@@ -929,8 +922,8 @@
   },
   {
    "question_id": "GRE-VR-01-W025",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "retired",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-01",
@@ -942,7 +935,7 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
@@ -950,12 +943,7 @@
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "retired": "retired as a near-duplicate of GRE-VR-01-B024"
    },
    "options": [
     "A) consistent",
@@ -964,8 +952,7 @@
     "D) vivid",
     "E) meticulous"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GRE-VR-01-W026",
@@ -5255,8 +5242,8 @@
   },
   {
    "question_id": "GRE-VR-04-W003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -5268,30 +5255,23 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
-    "A) Traveling peddlers who sold almanacs and ballads were the main cause of the invention of the press.",
+    "A) Cheap almanacs and ballads reached readers mainly through traveling peddlers rather than bookshops.",
     "B) Literacy rose fastest among scholars, clergy and merchants.",
     "C) Expensive books read by scholars and merchants were more influential than almanacs and ballads.",
     "D) The printing press contributed to mass literacy only once a market for cheap print developed.",
-    "E) The printing press had little or no effect on literacy anywhere in early modern Europe."
+    "E) The printing press spread literacy at once in every region where presses became common."
    ],
    "stimulus": "Historians of the printing press have often credited it with spreading literacy across early modern Europe. Yet literacy rates in several regions rose sharply only a century or more after presses became common there. One explanation is that printed books were initially expensive and aimed at readers who could already read: scholars, clergy and wealthy merchants. Cheap printed matter, such as almanacs, ballads and religious tracts, arrived later, and it was this material, sold by traveling peddlers, that gave ordinary families both a reason to read and something to read. On this account the press was a necessary condition for mass literacy but not, by itself, a sufficient one; what mattered was the slower development of a market for inexpensive print.",
    "passage_id": "GRE-P02",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-05-W002",
@@ -5377,8 +5357,8 @@
   },
   {
    "question_id": "GRE-VR-04-W004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -5390,58 +5370,47 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) breeding larvae that resist disease",
     "B) producing more honey than other colonies in the same apiary",
     "C) keeping infected larvae apart from healthy ones until they recover",
-    "D) removing larvae that are infected before disease spreads",
+    "D) clearing out sick larvae early enough to stop disease spreading",
     "E) foraging farther from the hive"
    ],
    "stimulus": "Some honeybee colonies show a behaviour that beekeepers call hygienic: worker bees detect and remove larvae infected with disease before the infection spreads. Breeding programmes have tried to increase this trait, with mixed results. Colonies bred for strong hygienic behaviour resist several diseases well, but in some trials they also produced less honey. Researchers disagree about why. One group argues that workers spend time on inspection that they would otherwise spend foraging. Another suggests that hygienic colonies sometimes remove healthy larvae by mistake, slowing the colony's growth. If the second explanation is right, selecting for more accurate detection, rather than for more vigorous removal, could preserve disease resistance without the cost in honey.",
    "passage_id": "GRE-P03",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-05-W004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-05",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "The author suggests that selecting for more accurate detection would be useful only if",
+   "stem": "The author suggests that selecting for more accurate detection would be a promising remedy if",
    "correct_answer": "D",
    "explanation": "The last sentence makes accurate detection the remedy 'if the second explanation is right', namely mistaken removal of healthy larvae.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "options": [
     "A) breeding programmes for hygienic behaviour have already failed",
@@ -5452,8 +5421,7 @@
    ],
    "stimulus": "Some honeybee colonies show a behaviour that beekeepers call hygienic: worker bees detect and remove larvae infected with disease before the infection spreads. Breeding programmes have tried to increase this trait, with mixed results. Colonies bred for strong hygienic behaviour resist several diseases well, but in some trials they also produced less honey. Researchers disagree about why. One group argues that workers spend time on inspection that they would otherwise spend foraging. Another suggests that hygienic colonies sometimes remove healthy larvae by mistake, slowing the colony's growth. If the second explanation is right, selecting for more accurate detection, rather than for more vigorous removal, could preserve disease resistance without the cost in honey.",
    "passage_id": "GRE-P03",
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GRE-VR-05-W005",
@@ -5741,8 +5709,8 @@
   },
   {
    "question_id": "GRE-VR-04-W007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -5754,30 +5722,23 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) show that medieval maps were in fact more accurate than is usually thought",
     "B) argue that medieval world maps should be judged by their intended purpose",
-    "C) explain how medieval travellers found their way",
-    "D) describe the history of Jerusalem",
+    "C) argue that medieval mapmakers lacked the skill to draw accurate maps",
+    "D) describe how sacred and classical history was illustrated in medieval manuscripts",
     "E) compare medieval maps with modern road maps in detail"
    ],
    "stimulus": "Medieval maps of the world are often described as inaccurate, but the label assumes that their makers were trying to do what modern maps do. Many of these maps placed Jerusalem at the centre and arranged other places according to their religious or historical importance rather than their distance from one another. A traveller could not have used such a map to find a road, but that was never its purpose. The maps were closer to illustrated histories: they showed where events in sacred and classical history had happened and how the known world related to them. Judging them by the standards of navigation is a little like judging a family tree by how well it shows where relatives live.",
    "passage_id": "GRE-P06",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-05-W010",
@@ -6023,12 +5984,12 @@
   },
   {
    "question_id": "GRE-VR-05-W013",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-05",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "The phrase 'not disorderly but intricately organised' most likely reflects the critics' belief that",
    "correct_answer": "C",
@@ -6036,30 +5997,25 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "options": [
     "A) planners deliberately hid information about the clearances from the residents affected",
-    "B) cities should be designed by shopkeepers",
+    "B) shopkeepers and residents have no real influence on how safe a street feels",
     "C) the order of a neighbourhood can lie in how people use it rather than in how it looks on a plan",
     "D) older buildings were more attractive to look at than the new housing blocks that replaced them",
-    "E) highways improved the flow of traffic in neighbourhoods with mixed uses"
+    "E) every older neighbourhood should be left exactly as it was"
    ],
    "stimulus": "In the decades after the Second World War, many cities cleared older neighbourhoods to build highways and large housing blocks, a policy its supporters called urban renewal. Critics at the time, most famously a group of community activists and writers, argued that the planners misunderstood how cities work. Streets lined with small shops and mixed uses, they said, were not disorderly but intricately organised: residents and shopkeepers watched the street, short blocks encouraged walking, and old buildings offered cheap space for new businesses. The planners' maps showed only crowded, aging buildings; the critics saw a working system. Their arguments eventually changed planning practice, though only after many neighbourhoods had already been demolished.",
    "passage_id": "GRE-P08",
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GRE-VR-05-W014",
@@ -6225,12 +6181,12 @@
   },
   {
    "question_id": "GRE-VR-04-W013",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The passage is primarily concerned with",
    "correct_answer": "C",
@@ -6238,30 +6194,25 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "options": [
     "A) why rhyme is less important than imagery",
-    "B) the difficulty of learning a foreign language",
+    "B) how readers can learn to appreciate a poem in a language they do not know",
     "C) the trade-offs involved in translating poetry",
     "D) a criticism of prose translations",
-    "E) the history of translating instruction manuals"
+    "E) a comparison of poetry translators with translators of instruction manuals"
    ],
    "stimulus": "Translators of poetry face a choice that translators of instruction manuals rarely do: whether to keep a poem's meaning or its music. A literal version may preserve every image while losing the rhythm and rhyme that made the original memorable; a version that rhymes may have to invent images the poet never used. Some translators resolve the dilemma by publishing the original alongside a plain prose rendering, trusting readers to sense the music for themselves. This approach has the virtue of honesty, but it assumes a reader willing to work at a language they may not know. The most admired translations, many critics think, are those that sacrifice some of both meaning and music, producing a new poem that is faithful to neither in detail but to the original's effect as a whole.",
    "passage_id": "GRE-P10",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GRE-VR-05-W016",
@@ -6347,8 +6298,8 @@
   },
   {
    "question_id": "GRE-VR-04-W014",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -6360,21 +6311,15 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
-    "A) corals expel the algae that live in their tissues",
+    "A) corals eject the algae they host",
     "B) reefs are damaged by storms",
     "C) water temperatures fall suddenly",
     "D) corals die from a lack of sunlight in deeper water",
@@ -6382,8 +6327,7 @@
    ],
    "stimulus": "Although coral reefs cover a tiny fraction of the ocean floor, they support an outsized share of marine species. Reef-building corals depend on algae living inside their tissues, which supply most of their food through photosynthesis. When water grows too warm, the partnership breaks down: the corals expel the algae and turn white, a process called bleaching. Bleached corals are not dead, and many recover if temperatures fall quickly. Repeated bleaching, however, leaves too little time for recovery between events. Some reefs appear to have tolerated recent heat better than expected, and researchers are investigating whether their corals host heat-resistant algae, an adaptation that, if it could be encouraged elsewhere, might buy reefs time.",
    "passage_id": "GRE-P11",
-   "estimated_time_seconds": 75,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 75
   },
   {
    "question_id": "GRE-VR-05-W018",
@@ -6587,12 +6531,12 @@
   },
   {
    "question_id": "GRE-VR-04-W017",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The passage is mainly concerned with",
    "correct_answer": "C",
@@ -6600,30 +6544,25 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "options": [
     "A) the reasons people with higher incomes move to popular neighbourhoods",
-    "B) the history of a single city's rents",
+    "B) a case study of one city that restricted new construction",
     "C) the debate over how new housing construction affects rents nearby",
     "D) a proposal to ban expensive new buildings in popular neighbourhoods",
-    "E) how economists measure income"
+    "E) why new buildings are usually more expensive than older ones"
    ],
    "stimulus": "Rising rents in a popular neighbourhood are often blamed on newcomers with higher incomes. Economists who study housing markets usually add a second factor: the supply of homes. If a city allows few new buildings, any increase in demand pushes up prices for existing homes; if construction keeps pace, prices rise more slowly. Some residents respond that new buildings, usually expensive, only attract more wealthy newcomers. Research on this question is mixed. Several studies find that new market-rate housing modestly lowers rents in nearby older buildings, as some higher-income households move into the new units instead of competing for the old ones. Other studies find that in the short run, new buildings can signal that a neighbourhood is 'up and coming', drawing in demand that would otherwise have gone elsewhere.",
    "passage_id": "GRE-P13",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GRE-VR-05-W021",
@@ -7155,12 +7094,12 @@
   },
   {
    "question_id": "GRE-VR-05-W029",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The phrase 'announced, by their very permanence' implies that the roads",
    "correct_answer": "B",
@@ -7168,35 +7107,30 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "options": [
     "A) carried announcements posted along them",
     "B) communicated Roman authority simply by existing",
     "C) needed constant repair",
-    "D) were used mainly for official festivals",
+    "D) were designed mainly to impress foreign visitors",
     "E) were built only in provinces where Rome was unpopular"
    ],
    "stimulus": "The Roman roads that still cross parts of Europe are often admired as feats of engineering, and they were. Their builders dug deep foundations, layered stone and gravel for drainage, and kept routes as straight as terrain allowed. But the roads' importance was as much political as practical. They allowed troops to move quickly to troubled provinces, carried official messengers, and announced, by their very permanence, that the territory they crossed belonged to Rome. Ordinary traffic used them too, but many local traders continued to rely on older, winding tracks that connected villages the Roman roads bypassed.",
    "passage_id": "GRE-P17",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GRE-VR-04-W023",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -7208,30 +7142,23 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) proves that dreams consolidate memories of the day's experiences",
     "B) argues that dreams have no purpose",
     "C) outlines competing accounts of the purpose of dreaming",
-    "D) explains how to remember dreams",
+    "D) reviews evidence that dreams of flying reveal hidden fears",
     "E) describes how sleep research began with the study of dreams"
    ],
    "stimulus": "Sleep researchers once regarded dreaming as mental noise produced by a resting brain. Today few would put it so simply, but there is no agreement on what dreams are for. One proposal holds that dreams help consolidate memories, replaying the day's experiences so that useful patterns are kept. Another holds that dreams rehearse responses to threats, which would explain why so many dreams involve being chased or failing a test. A third view treats dreaming as a by-product of processes that are useful for other reasons, so that dreams themselves need serve no function. Each proposal fits some evidence and struggles with other evidence; dreams of flying, for instance, are hard to explain as threat rehearsal.",
    "passage_id": "GRE-P18",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-05-W030",
@@ -7317,12 +7244,12 @@
   },
   {
    "question_id": "GRE-VR-04-W024",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The passage is primarily concerned with",
    "correct_answer": "C",
@@ -7330,30 +7257,25 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "options": [
     "A) arguing that all statues of flawed figures should be removed",
-    "B) describing how statues are made",
+    "B) tracing how cities have paid for public statues over time",
     "C) presenting arguments on the question of removing public statues",
     "D) explaining why books and archives record history better than statues",
-    "E) criticising cities that add explanatory plaques to statues"
+    "E) defending explanatory plaques as the only acceptable solution"
    ],
    "stimulus": "Public statues are sometimes defended as neutral records of the past. Critics answer that a statue is never just a record: someone chose whom to honour, paid for the honour and placed it where passers-by would see it every day. On this view, removing a statue does not erase history, which survives in books and archives, but withdraws a public endorsement. Defenders reply that the line between endorsement and memory is not so clear, and that a city stripped of every monument to a flawed figure may have few monuments left. Some cities have tried a middle course, keeping contested statues but adding plaques that explain who erected them and why.",
    "passage_id": "GRE-P19",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GRE-VR-05-W032",
@@ -7397,12 +7319,12 @@
   },
   {
    "question_id": "GRE-VR-05-W033",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-05",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "The plaques described in the last sentence are most likely intended to",
    "correct_answer": "D",
@@ -7410,37 +7332,30 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "options": [
-    "A) hide from passers-by who paid for the statue and why",
+    "A) persuade the city to remove the statue",
     "B) increase the honour paid to the statue's subject by explaining his achievements",
     "C) replace the statue entirely with a written account of its subject",
     "D) turn a statue from an endorsement into an object of historical explanation",
-    "E) raise money for new statues"
+    "E) balance the statue's honour with a list of its subject's faults"
    ],
    "stimulus": "Public statues are sometimes defended as neutral records of the past. Critics answer that a statue is never just a record: someone chose whom to honour, paid for the honour and placed it where passers-by would see it every day. On this view, removing a statue does not erase history, which survives in books and archives, but withdraws a public endorsement. Defenders reply that the line between endorsement and memory is not so clear, and that a city stripped of every monument to a flawed figure may have few monuments left. Some cities have tried a middle course, keeping contested statues but adding plaques that explain who erected them and why.",
    "passage_id": "GRE-P19",
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GRE-VR-04-W025",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -7452,30 +7367,23 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) how astronomers detect small rocky planets orbiting close to other stars",
     "B) why giant planets usually form far from their stars on circular orbits",
-    "C) the history of observing Mercury",
+    "C) why planets close to their stars are easier to detect",
     "D) a theory that the solar system is unique among all known planetary systems",
     "E) how discoveries of other planetary systems changed an earlier assumption"
    ],
    "stimulus": "Because the planets of our solar system orbit the sun in roughly the same plane, astronomers long assumed that planetary systems everywhere would look similar: small rocky planets close to the star, giant planets farther out, all on nearly circular orbits. Discoveries of planets around other stars upset this expectation. Many systems contain giant planets orbiting closer to their star than Mercury is to the sun, and others have planets on stretched, highly elliptical orbits. These findings partly reflect the methods used: the easiest planets to detect are large ones close to their stars. But even allowing for this bias, our solar system now looks less like a template than like one arrangement among many.",
    "passage_id": "GRE-P20",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-05-W034",
@@ -7639,12 +7547,12 @@
   },
   {
    "question_id": "GRE-VR-06-W003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-06",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following identifies a flaw in the editor's reasoning?",
    "correct_answer": "E",
@@ -7652,29 +7560,24 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "options": [
-    "A) It assumes that a park is worth its cost.",
+    "A) It assumes that readers who support a park would also pay higher taxes for it.",
     "B) It confuses readers' support for a new park with their willingness to visit it.",
-    "C) It relies on a survey that asked readers too many questions about parks.",
+    "C) It reports a percentage rather than the number of readers surveyed.",
     "D) It ignores the views of people who already visit the country's existing national parks.",
     "E) It treats the views of a magazine's readers as representative of the whole country."
    ],
    "stimulus": "A survey of a magazine's readers found that 70 percent support a new national park. The magazine's editor concluded that most of the country supports the park.",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GRE-VR-06-W004",
@@ -8078,12 +7981,12 @@
   },
   {
    "question_id": "GRE-VR-06-W014",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-06",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The argument overlooks the possibility that",
    "correct_answer": "A",
@@ -8091,29 +7994,24 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "options": [
     "A) cars also cause air pollution through dust from tyres and brakes",
     "B) electric cars are more expensive to buy than comparable petrol cars",
-    "C) some people prefer petrol cars",
+    "C) electric cars may be quieter than petrol cars",
     "D) the city may have too few charging stations for all its electric cars",
     "E) petrol cars are becoming cleaner with each new model year"
    ],
    "stimulus": "Because electric cars produce no exhaust, a city that replaces all its petrol cars with electric cars will eliminate the air pollution caused by cars.",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GRE-VR-06-W015",
@@ -8398,8 +8296,8 @@
   },
   {
    "question_id": "GRE-VR-06-W022",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-06",
@@ -8411,29 +8309,22 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) ignores people who began the advanced course but failed to complete it",
     "B) assumes that everyone who takes the course also takes the exam",
     "C) treats a condition that guarantees passing as if it were the only way to pass",
     "D) relies on Lena's own report of which courses she has completed",
-    "E) assumes that the exam is difficult"
+    "E) treats passing the exam as evidence of Lena's skill in the subject"
    ],
    "stimulus": "Everyone who has completed the advanced course has passed the certification exam. Lena has passed the certification exam. So Lena must have completed the advanced course.",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   }
  ]
 }

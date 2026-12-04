@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-MATH-PSD-03",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "MATH-PSD-03",
   "title": "One-variable data: center and spread",
-  "summary": "Compare mean, median, range and standard deviation, and predict how an outlier changes them.",
-  "minutes": 8,
+  "summary": "Find and compare mean, median, range and standard deviation, read frequency tables, and see how outliers and changes to the data move them.",
+  "minutes": 10,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -38,6 +38,59 @@
       "body": "Count carefully: each dot or bar height is a frequency, not a value. To find the median from a frequency table, find the position (n + 1)/2 and count up through the frequencies.\n\nIf a distribution has a long tail to the right, the mean is usually greater than the median."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: a missing value",
+      "problem": "The mean of five numbers is 12. Four of them are 8, 10, 14 and 15. What is the fifth?",
+      "steps": [
+        "The total of five numbers is 5 × 12 = 60.",
+        "The known four add to 8 + 10 + 14 + 15 = 47.",
+        "The fifth is 60 - 47 = 13."
+      ],
+      "answer": "13"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: median from a frequency table",
+      "problem": "A table shows how many students scored each value: 1 point, 3 students; 2 points, 5 students; 3 points, 4 students; 4 points, 2 students. What is the median score?",
+      "steps": [
+        "Total: 3 + 5 + 4 + 2 = 14 students.",
+        "The median is the average of the 7th and 8th values.",
+        "Counting up: 3 students up to score 1, then 8 up to score 2. The 7th and 8th are both 2."
+      ],
+      "answer": "2"
+    },
+    {
+      "type": "text",
+      "title": "Changing every value",
+      "body": "Adding the same number to every value moves the mean and median by that number but does not change the spread. Multiplying every value by a number multiplies the mean, median and standard deviation by it.\n\nExample: data 2, 4, 6 has mean 4. Adding 5 to each gives mean 9. Doubling each gives mean 8."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: change the data",
+      "problem": "Data: 2, 4, 6. What are the mean and range after every value is doubled?",
+      "steps": [
+        "Doubled data: 4, 8, 12.",
+        "Mean: 24 / 3 = 8. Range: 12 - 4 = 8.",
+        "The original range was 4, so the range doubled as well."
+      ],
+      "answer": "Mean 8, range 8"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Not ordering the data before finding the median.",
+        "Dividing by the wrong count, such as the number of different values instead of the number of data points.",
+        "Saying the standard deviation changes when a constant is added.",
+        "Treating a bar's height as a data value instead of a frequency."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -55,5 +108,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

@@ -33,7 +33,7 @@ export const post: BlogPost = {
     ] },
     { t: "h2", text: "Why not rush the first module?" },
     { t: "p", text: "Your result on the first module of each section decides how hard the second one is. A careless first module can quietly limit the questions you see next. Treat module one as the one to protect, and use your checkpoints to stay calm rather than to sprint." },
-    { t: "h2", text: "How to practise pacing" },
+    { t: "h2", text: "How to practice pacing" },
     { t: "ol", items: [
       "Do 10-question sets with a timer set to your per-question average.",
       "Write down, for every miss, whether it was a knowledge gap, a careless slip or a time problem. [An error log](/blog/learn-from-your-mistakes) shows how.",

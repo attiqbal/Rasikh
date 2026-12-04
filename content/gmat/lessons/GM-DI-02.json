@@ -1,6 +1,6 @@
 {
   "lesson_id": "LESSON-GM-DI-02",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "GM-DI-02",
   "title": "Table analysis: sort, compute, judge",
@@ -13,7 +13,7 @@
     {
       "type": "text",
       "title": "Statement first, table second",
-      "body": "A table analysis question gives a table you can sort by any column and several statements, each judged yes or no (or true or false). All statements must be judged correctly to get the question right.\n\nRead a statement before you look hard at the table. It tells you which columns matter and what measure it needs: a count, a percent change, a ratio, a median. Then sort by that column and ignore the rest. The on-screen calculator is available in Data Insights, but sorting usually does more of the work."
+      "body": "A table analysis question gives a table (on the real test you can sort it by any column) and several statements, each judged yes or no (or true or false). All statements must be judged correctly to get the question right.\n\nRead a statement before you look hard at the table. It tells you which columns matter and what measure it needs: a count, a percent change, a ratio, a median. Then sort by that column and ignore the rest. In Examutor's practice tables the columns do not sort yet, so run your eye down the column and jot the order on paper. The on-screen calculator is available in Data Insights, but sorting usually does more of the work."
     },
     {
       "type": "text",
@@ -71,5 +71,6 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed.",
+  "revision": "Version 2 (2026-12-04): revised by AI after the 2026-12-03 owner release of version 1; the release approval does not cover this revision and it awaits re-confirmation."
 }

@@ -1,0 +1,66 @@
+{
+  "lesson_id": "LESSON-GM-VR-07",
+  "skill_id": "GM-VR-07",
+  "title": "Main conclusion and role of a statement",
+  "summary": "Separate what the author wants you to accept from the reasons given, then say what a sentence or a boldfaced part does.",
+  "minutes": 10,
+  "version": 1,
+  "status": "draft",
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Find what the argument is for",
+      "body": "The main conclusion is the claim that the rest of the argument is there to support. Test a sentence with 'because': if the other sentences are reasons for it, it is the conclusion.\n\nWords such as 'therefore', 'so' and 'thus' often mark a conclusion; 'because' and 'since' mark reasons. A claim that the author reports and then rejects (after 'but' or 'however') is a view the author opposes, not the conclusion."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: main conclusion",
+      "problem": "The council should not sell the old library. It stands in the centre of the town, and a survey showed that most residents use its meeting rooms. Selling it would raise money once, but the building could never be replaced.\n\nWhich of the following most accurately expresses the main conclusion? (A) The old library stands in the centre of the town. (B) Most residents use the library's meeting rooms. (C) The council should not sell the old library. (D) Selling the library would raise money once. (E) The library building could never be replaced.",
+      "steps": [
+        "Ask what the author wants us to accept: that the council should not sell.",
+        "Every other sentence is a reason for that, so it passes the 'because' test.",
+        "(A), (B), (D) and (E) are reasons or background."
+      ],
+      "answer": "(C)"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question. Say in your own words what the author wants you to accept before you read the options."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: role of a statement",
+      "problem": "Critics say the new tax will hurt local shops. But shops inside the old tax zone grew faster than shops elsewhere, so the tax is unlikely to hurt local shops.\n\nThe statement that critics say the tax will hurt local shops plays which of the following roles? (A) It is the main conclusion of the argument. (B) It is evidence offered in support of the conclusion. (C) It is a claim the argument opposes. (D) It is a background fact that nobody disputes. (E) It is an example of a shop that the tax helped.",
+      "steps": [
+        "The argument's own conclusion comes after 'so': the tax is unlikely to hurt shops.",
+        "The critics' claim is reported and then answered with 'But' and evidence against it.",
+        "So it is a position the argument sets out to reject: (C)."
+      ],
+      "answer": "(C)"
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Naming a premise as the conclusion: the most striking sentence is not always the conclusion. Use the 'because' test.\n\nMistaking the opposing view for the author's: look for a turn word that comes after it.\n\nRight role, wrong statement: for boldface questions, label each bold part (evidence, conclusion, opposing view, background) before you read the options."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "The conclusion is the claim the rest supports.",
+        "Use the 'because' test and the indicator words.",
+        "A view the author reports and then rejects is not the conclusion.",
+        "Label each boldfaced part before you read the options."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}
