@@ -17,7 +17,8 @@ def test_adv02_absolute_radical_rational_and_line_parabola() -> None:
     assert sp.solve(x + 3 - 6, x) == [3]
     s = sp.Poly(2 * x**2 - 12 * x + 5, x).all_coeffs()
     assert -R(s[1], s[0]) == 6
-    assert sum(sp.solve(x**2 - 7 * x + 10, x)) == 7 and sp.prod(sp.solve(x**2 - 7 * x + 10, x)) == 10
+    roots = sp.solve(x**2 - 7 * x + 10, x)
+    assert sum(roots) == 7 and sp.prod(roots) == 10
     pts = sp.solve([y - (x**2 - 4 * x + 3), y - (x - 1)], [x, y], dict=True)
     assert {(p[x], p[y]) for p in pts} == {(1, 0), (4, 3)}
 
@@ -77,7 +78,8 @@ def test_algebra_lessons_v2() -> None:
     assert sp.solve(4 - 2 * (x - 3) - 12, x) == [-1] and 4 - 2 * (-1 - 3) == 12
     assert 3 * 6 - 7 == 11 and 6 * 6 - 14 == 22 == 2 * 11
     # ALG-02
-    assert sp.solve(3 * x + 5 * y - 60, y) == [-R(3, 5) * x + 12] and -3 + 12 == 9 and 3 * 5 + 5 * 9 == 60
+    assert sp.solve(3 * x + 5 * y - 60, y) == [-R(3, 5) * x + 12]
+    assert -3 + 12 == 9 and 3 * 5 + 5 * 9 == 60
     assert R(11 - 3, 6 - 2) == 2 and 2 * 6 - 1 == 11 and 3 - 2 * 2 == -1
     assert 7 - 3 * 1 == 4 and 0 + R(1, 2) * 4 == 2 and 2 * -R(1, 2) == -1
     # ALG-03
@@ -102,11 +104,13 @@ def test_geometry_and_data_lessons_v2() -> None:
     assert 20 * R(3, 2) ** 2 == 45
     # GEO-04
     assert R(60, 360) * 36 * sp.pi == 6 * sp.pi
-    assert 5 * R(3, 5) * sp.pi == 3 * sp.pi and R(3, 5) * 180 == 108 and R(108, 360) * 10 * sp.pi == 3 * sp.pi
+    assert 5 * R(3, 5) * sp.pi == 3 * sp.pi and R(3, 5) * 180 == 108
+    assert R(108, 360) * 10 * sp.pi == 3 * sp.pi
     assert R(-3, 4) == -1 / R(4, 3) and 3 * 3 + 4 * 4 == 25 and 4 - R(-3, 4) * (0 - 3) == R(7, 4)
     assert sp.simplify(3 * x + 4 * y - 25).subs({x: 3, y: 4}) == 0
     # PSD-01
-    assert R(90 * 1000, 3600) == 25 and R(840, 12 * 100) == R(7, 10) and R(1300, 20 * 100) == R(13, 20)
+    assert R(90 * 1000, 3600) == 25
+    assert R(840, 12 * 100) == R(7, 10) and R(1300, 20 * 100) == R(13, 20)
     assert R(150, 5) * 60 == 1800 and R(3, 8) * 40 == 15
     # PSD-02
     assert R(46 - 40, 40) == R(15, 100) and R(2, 8) == R(1, 4)
@@ -128,3 +132,12 @@ def test_geometry_and_data_lessons_v2() -> None:
     # PSD-06
     assert R(330, 600) == R(55, 100) and 55 - 4 == 51 > 50 and R(55, 100) * 40000 == 22000
     assert R(51, 100) * 40000 == 20400 and R(59, 100) * 40000 == 23600
+
+
+def test_reading_lessons_numbers() -> None:
+    recycled = [12, 15, 14, 18]
+    assert 18 - 12 == 6 and recycled[2] < recycled[1]  # 2023 fell: 'rose every year' is false
+    assert R(120, 200) == R(3, 5) and 80 + 120 == 200 and 120 > 200 / 2
+    assert 5.00 > 4.20 > 3.60 and round(5.00 - 3.60, 2) == 1.40
+    assert R(30, 100) * 200 == 60 and 5 <= 7  # five days late is not more than seven
+    assert 40 / 12 > 3  # Lake A is more than three times as deep as Lake B

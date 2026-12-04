@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-RW-EOI-01",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "RW-EOI-01",
   "title": "Transitions",
-  "summary": "Pick the linking word or phrase that shows the real relationship between two ideas.",
-  "minutes": 7,
+  "summary": "Choose the transition that matches how two ideas relate: contrast, result, example, addition, restatement, sequence.",
+  "minutes": 8,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -38,6 +38,58 @@
       "body": "Two contrast words are not always interchangeable. 'However' shows a simple contrast. 'Nevertheless' means 'in spite of that'. 'Instead' means one thing replaced another.\n\nSimilarly, 'therefore' is a logical conclusion, while 'then' is just time order. Read the two ideas aloud with your choice between them and listen for whether it makes sense."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: concession",
+      "problem": "The experiment was small. _______, its result was clear. Which transition fits: Nevertheless, For example, or Therefore?",
+      "steps": [
+        "The first sentence is a weakness: the experiment was small.",
+        "The second sentence goes against what you might expect: the result was clear.",
+        "That is a contrast of the 'in spite of that' kind: Nevertheless."
+      ],
+      "answer": "Nevertheless"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: example",
+      "problem": "Many mammals hibernate. _______, the arctic ground squirrel's body temperature falls below freezing. Which transition fits?",
+      "steps": [
+        "The second sentence names one specific animal that hibernates.",
+        "A specific case of a general statement calls for an example word: For instance."
+      ],
+      "answer": "For instance"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: restatement",
+      "problem": "The soil was saline. _______, it held too much salt for most crops to grow. Which transition fits?",
+      "steps": [
+        "The second sentence explains what 'saline' means.",
+        "Restating more clearly calls for 'In other words'."
+      ],
+      "answer": "In other words"
+    },
+    {
+      "type": "text",
+      "title": "Where punctuation goes",
+      "body": "A transition at the start of a sentence is followed by a comma: However, the plan failed. In the middle of a sentence after a semicolon, put a comma after it too: The plan failed; however, the team tried again.\n\nA transition inside a sentence can also be set off by commas on both sides: The plan, however, failed."
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Choosing the word before naming the relationship.",
+        "Using 'however' when the second sentence continues the first.",
+        "Choosing 'therefore' when the second sentence is only later in time.",
+        "Confusing 'for example' (a case of the first) with 'in addition' (a new point).",
+        "Forgetting that a transition may also need a comma after it."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -55,5 +107,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

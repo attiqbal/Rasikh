@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-RW-IAI-01",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "RW-IAI-01",
   "title": "Central ideas and details",
-  "summary": "Find what a short text is mostly about, and tell the main point apart from the details that support it.",
-  "minutes": 8,
+  "summary": "Find the main idea and key details of a short text, including texts that turn partway through.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -38,6 +38,48 @@
       "body": "Wrong choices on main-idea questions usually fall into three shapes.\n\nToo narrow: true, but only one detail. Too broad: sounds important but goes beyond what the text covers. Off target: uses words from the text but says something it never says.\n\nWhen two choices both look right, prefer the one that a reader of the whole text would agree with, not one that needs an extra step of guessing."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: a turn in the text",
+      "problem": "A text says: Many assumed the old mill was useless once the river dried up. But a recent survey found the building's stone walls kept grain cool, and the town now uses it to store food. Which choice best states the main idea?",
+      "steps": [
+        "The first sentence sets up a common belief: the mill was useless.",
+        "'But' turns it: the building turned out to be useful.",
+        "The main point is at the turn, not the first sentence: the old mill found a new use."
+      ],
+      "answer": "The old mill, thought useless, has a new use as food storage"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a detail question",
+      "problem": "A text about a lighthouse says it was moved inland in 1998 because the cliff beneath it was eroding. According to the text, why was it moved?",
+      "steps": [
+        "A detail question asks for one fact. Find the sentence that gives the reason.",
+        "'Because the cliff beneath it was eroding' is the reason."
+      ],
+      "answer": "The cliff beneath it was eroding"
+    },
+    {
+      "type": "text",
+      "title": "Where the main idea hides",
+      "body": "The main idea is not always in the first or last sentence. Watch for words that turn the text (but, however, yet), because the point often comes after them. Also notice what the author spends the most words on.\n\nFor a detail question, the answer is stated or nearly stated in one place. Find that place, and do not guess from memory."
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Choosing a true detail instead of the main idea.",
+        "Choosing the first sentence's idea when the text turns later.",
+        "Choosing an answer that is bigger than the text.",
+        "Adding a cause or result the text never states.",
+        "Answering a detail question without finding the sentence."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -55,5 +97,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }
