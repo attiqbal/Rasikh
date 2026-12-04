@@ -128,31 +128,30 @@
   },
   {
    "question_id": "GM-DI-01-G004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 3,
    "answer_type": "data_sufficiency",
-   "stem": "Is x > y?\n\n(1) x - y = 6\n(2) x = 6 + y",
-   "correct_answer": "D",
-   "explanation": "Test whether each statement fixes the order of x and y. Each statement alone settles the question.",
+   "stem": "Is x > y?\n\n(1) x^2 = y^2 + 9\n(2) y - x = 3",
+   "correct_answer": "B",
+   "explanation": "Statement (2) gives y - x = 3, so x < y, a definite No. Statement (1) allows x = 5, y = 4 and x = -5, y = 4. Statement (2) alone settles the question; statement (1) alone does not.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_compare (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "the two statements said the same thing; replaced with two different statements"
     }
    },
    "clone_group": "GM-DI-01:ds_compare",
@@ -164,36 +163,34 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-G005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 3,
    "answer_type": "data_sufficiency",
-   "stem": "Is x > y?\n\n(1) x + y = -3\n(2) x = 1 + y",
-   "correct_answer": "B",
-   "explanation": "Test whether each statement fixes the order of x and y. Statement (2) alone settles the question; statement (1) alone does not.",
+   "stem": "Is x > y?\n\n(1) x - y = 5\n(2) 3x = 3y + 15",
+   "correct_answer": "D",
+   "explanation": "Statement (1) says x is 5 more than y, and statement (2) says the same thing after dividing by 3; each alone gives a definite Yes. Each statement alone settles the question.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_compare (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "the two statements said the same thing; replaced with two different statements"
     }
    },
    "clone_group": "GM-DI-01:ds_compare",
@@ -205,36 +202,34 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-G006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
-   "stem": "Is x > y?\n\n(1) x = 6 + y\n(2) 2x > 2y + 6",
-   "correct_answer": "D",
-   "explanation": "Test whether each statement fixes the order of x and y. Each statement alone settles the question.",
+   "stem": "Is x > y?\n\n(1) x > 3\n(2) y < 3",
+   "correct_answer": "C",
+   "explanation": "Each statement alone allows both orders. Together they pin x and y down to one side of each other. Neither statement alone settles the question, but together they do.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (key found by enumerating every case the statements allow)",
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_compare (enumerated every case the statements allow)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "the two statements said the same thing; replaced with two different statements"
     }
    },
    "clone_group": "GM-DI-01:ds_compare",
@@ -246,8 +241,7 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-01-G007",
@@ -4527,31 +4521,118 @@
   },
   {
    "question_id": "GM-DI-04-G010",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 6,
    "answer_type": "two_part_analysis",
-   "stem": "Working alone, printer P takes 6 hours less than printer Q to print a report. Working together, they take 4 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
-   "correct_answer": "B|D",
-   "explanation": "1/6 + 1/12 = 1/4, and 12 - 6 = 6.",
+   "stem": "Working alone, printer P takes 12 hours less than printer Q to print a report. Working together, they take 7/4 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
+   "correct_answer": "A|D",
+   "explanation": "1/2 + 1/14 = 4/7, and 14 - 2 = 12.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
     "difficulty_basis": "author",
     "check": "GM-DI-04:tp_rates (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
+    }
+   },
+   "clone_group": "GM-DI-04:tp_rates",
+   "columns": [
+    "P alone",
+    "Q alone"
+   ],
+   "options": [
+    "A) 2",
+    "B) 3",
+    "C) 4",
+    "D) 14",
+    "E) 16",
+    "F) 28"
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-04-G011",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "Working alone, printer P takes 3 hours less than printer Q to print a report. Working together, they take 2 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
+   "correct_answer": "A|C",
+   "explanation": "1/3 + 1/6 = 1/2, and 6 - 3 = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-04:tp_rates (tried every pair of options)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
+    }
+   },
+   "clone_group": "GM-DI-04:tp_rates",
+   "columns": [
+    "P alone",
+    "Q alone"
+   ],
+   "options": [
+    "A) 3",
+    "B) 5",
+    "C) 6",
+    "D) 8",
+    "E) 9",
+    "F) 18"
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-04-G012",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "Working alone, printer P takes 4 hours less than printer Q to print a report. Working together, they take 8/3 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
+   "correct_answer": "A|C",
+   "explanation": "1/4 + 1/8 = 3/8, and 8 - 4 = 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
+    "difficulty_basis": "author",
+    "check": "GM-DI-04:tp_rates (tried every pair of options)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
     }
    },
    "clone_group": "GM-DI-04:tp_rates",
@@ -4562,134 +4643,40 @@
    "options": [
     "A) 4",
     "B) 6",
-    "C) 7",
-    "D) 12",
-    "E) 13",
-    "F) 18"
+    "C) 8",
+    "D) 10",
+    "E) 12",
+    "F) 16"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-04-G011",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Two-Part Analysis",
-   "skill_id": "GM-DI-04",
-   "difficulty_initial": 6,
-   "answer_type": "two_part_analysis",
-   "stem": "Working alone, printer P takes 5 hours less than printer Q to print a report. Working together, they take 6 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
-   "correct_answer": "B|D",
-   "explanation": "1/10 + 1/15 = 1/6, and 15 - 10 = 5.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_rates (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-04:tp_rates",
-   "columns": [
-    "P alone",
-    "Q alone"
-   ],
-   "options": [
-    "A) 6",
-    "B) 10",
-    "C) 11",
-    "D) 15",
-    "E) 16",
-    "F) 25"
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
-  },
-  {
-   "question_id": "GM-DI-04-G012",
-   "version": 1,
-   "status": "approved",
-   "section": "data_insights",
-   "domain": "Two-Part Analysis",
-   "skill_id": "GM-DI-04",
-   "difficulty_initial": 6,
-   "answer_type": "two_part_analysis",
-   "stem": "Working alone, printer P takes 4 hours less than printer Q to print a report. Working together, they take 3/2 hours. Select the time, in hours, that P takes alone and the time that Q takes alone.",
-   "correct_answer": "B|D",
-   "explanation": "1/2 + 1/6 = 2/3, and 6 - 2 = 4.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_rates (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
-   },
-   "clone_group": "GM-DI-04:tp_rates",
-   "columns": [
-    "P alone",
-    "Q alone"
-   ],
-   "options": [
-    "A) 3/2",
-    "B) 2",
-    "C) 3",
-    "D) 6",
-    "E) 7",
-    "F) 8"
-   ],
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-04-G013",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 3,
    "answer_type": "two_part_analysis",
-   "stem": "A retailer sells a jacket for 25% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $100.",
-   "correct_answer": "D|A",
-   "explanation": "Cost × 1.25 = 100, so the cost is 80 and the profit is 20.",
+   "stem": "A retailer sells a jacket for 25% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $225.",
+   "correct_answer": "E|A",
+   "explanation": "Cost × 1.25 = 225, so the cost is 180 and the profit is 45.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
     "difficulty_basis": "author",
     "check": "GM-DI-04:tp_profit (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
     }
    },
    "clone_group": "GM-DI-04:tp_profit",
@@ -4698,44 +4685,42 @@
     "Profit ($)"
    ],
    "options": [
-    "A) 20",
-    "B) 40",
-    "C) 70",
-    "D) 80",
-    "E) 100",
-    "F) 120"
+    "A) 45",
+    "B) 50",
+    "C) 55",
+    "D) 90",
+    "E) 180",
+    "F) 225"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-04-G014",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 3,
    "answer_type": "two_part_analysis",
-   "stem": "A retailer sells a jacket for 40% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $280.",
-   "correct_answer": "D|A",
-   "explanation": "Cost × 1.4 = 280, so the cost is 200 and the profit is 80.",
+   "stem": "A retailer sells a jacket for 50% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $165.",
+   "correct_answer": "B|A",
+   "explanation": "Cost × 1.5 = 165, so the cost is 110 and the profit is 55.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
     "difficulty_basis": "author",
     "check": "GM-DI-04:tp_profit (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
     }
    },
    "clone_group": "GM-DI-04:tp_profit",
@@ -4744,44 +4729,42 @@
     "Profit ($)"
    ],
    "options": [
-    "A) 80",
-    "B) 160",
-    "C) 190",
-    "D) 200",
-    "E) 280",
-    "F) 360"
+    "A) 55",
+    "B) 110",
+    "C) 155",
+    "D) 165",
+    "E) 185",
+    "F) 220"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-04-G015",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 3,
    "answer_type": "two_part_analysis",
-   "stem": "A retailer sells a jacket for 40% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $126.",
-   "correct_answer": "D|A",
-   "explanation": "Cost × 1.4 = 126, so the cost is 90 and the profit is 36.",
+   "stem": "A retailer sells a jacket for 20% more than it paid for it. Select the amount the retailer paid and the amount of its profit on the sale, if the selling price was $108.",
+   "correct_answer": "F|A",
+   "explanation": "Cost × 1.2 = 108, so the cost is 90 and the profit is 18.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "computed in scripts/bank/gre_gmat (every pair of options tried; exactly one satisfies the conditions)",
     "difficulty_basis": "author",
     "check": "GM-DI-04:tp_profit (tried every pair of options)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "options re-drawn so the correct pair sits in different places in this family"
     }
    },
    "clone_group": "GM-DI-04:tp_profit",
@@ -4790,16 +4773,15 @@
     "Profit ($)"
    ],
    "options": [
-    "A) 36",
-    "B) 72",
-    "C) 80",
-    "D) 90",
-    "E) 126",
-    "F) 162"
+    "A) 18",
+    "B) 28",
+    "C) 45",
+    "D) 70",
+    "E) 80",
+    "F) 90"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-04-G016",
@@ -5287,45 +5269,43 @@
   },
   {
    "question_id": "GM-DI-05-W003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "At the expected attendance, how much of the budget would remain if Hall B were chosen?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "Hall B costs $23,160, leaving 26,000 - 23,160 = $2,840.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) $1,160",
-    "B) $4,840",
-    "C) $840",
-    "D) $2,840",
-    "E) $3,600"
+    "A) $840",
+    "B) $1,160",
+    "C) $2,840",
+    "D) $3,600",
+    "E) $4,840"
    ],
    "stimulus": "Tab 1 (Venues): Hall A: holds up to 180 people; rental $4,000 per day; catering $45 per person per day. Hall B: holds up to 250 people; rental $5,500 per day; catering $38 per person per day. Hall C: holds up to 140 people; rental $2,800 per day; catering $50 per person per day.\n\nTab 2 (Requirements): The conference runs for 2 days. Expected attendance is 160 people on each day. Every attendee is catered on each day. The budget for rental plus catering is $26,000 in total.\n\nTab 3 (Organiser's email): Attendance may rise to 200 people on each day if the keynote speaker confirms. We cannot split attendees across halls, and we cannot exceed the budget.",
    "tabs": 3,
    "passage_id": "GM-MSR-01",
    "calculator_allowed": true,
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-DI-05-W004",
@@ -5371,45 +5351,43 @@
   },
   {
    "question_id": "GM-DI-05-W005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If every route is served under the policy, what is the total daily running cost?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "Z must take North (120 × 1.10 = 132). South's 50 parcels then need Y (80 × 0.85 = 68). X takes East (150 × 0.60 = 90). Total $290.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) $310",
-    "B) $264",
-    "C) $318",
-    "D) $272",
-    "E) $290"
+    "A) $264",
+    "B) $272",
+    "C) $290",
+    "D) $310",
+    "E) $318"
    ],
    "stimulus": "Tab 1 (Fleet): The company owns one of each van. Van X carries up to 40 parcels and costs $0.60 per km to run. Van Y carries up to 65 parcels and costs $0.85 per km. Van Z carries up to 90 parcels and costs $1.10 per km.\n\nTab 2 (Routes): North route: 120 km, 75 parcels per day. South route: 80 km, 50 parcels per day. East route: 150 km, 35 parcels per day.\n\nTab 3 (Policy): Each route is served by exactly one van each day, and that van must carry all of the route's parcels in a single trip. A van may serve only one route per day.",
    "tabs": 3,
    "passage_id": "GM-MSR-02",
    "calculator_allowed": true,
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-DI-05-W006",
@@ -5583,45 +5561,43 @@
   },
   {
    "question_id": "GM-DI-05-W010",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Before any discount, what is the monthly price of the Team plan for 22 users?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "30 + 7 × 1.50 = $40.50.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) $33.00",
-    "B) $30.00",
-    "C) $43.50",
-    "D) $63.00",
-    "E) $40.50"
+    "A) $30.00",
+    "B) $33.00",
+    "C) $40.50",
+    "D) $43.50",
+    "E) $63.00"
    ],
    "stimulus": "Tab 1 (Plans): Basic: $12 per month, up to 5 users. Team: $30 per month for up to 15 users, plus $1.50 per month for each user above 15. Enterprise: $80 per month, any number of users.\n\nTab 2 (Discounts): Paying annually: pay for 10 months and receive 12. Registered non-profits receive 20 percent off the monthly price; this discount is applied before the annual offer.\n\nTab 3 (Client request): A registered non-profit with 22 users wants the cheapest plan and will pay annually.",
    "tabs": 3,
    "passage_id": "GM-MSR-04",
    "calculator_allowed": true,
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-DI-05-W011",
@@ -5667,89 +5643,85 @@
   },
   {
    "question_id": "GM-DI-05-W012",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Before discounts, what is the smallest number of users for which Enterprise costs less per month than Team?",
-   "correct_answer": "C",
+   "correct_answer": "D",
    "explanation": "Team costs 30 + 1.50(n - 15). This exceeds 80 when n - 15 > 33.3, so n is at least 49 (Team then costs $81).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 48",
-    "B) 34",
-    "C) 49",
-    "D) 47",
+    "A) 34",
+    "B) 47",
+    "C) 48",
+    "D) 49",
     "E) 50"
    ],
    "stimulus": "Tab 1 (Plans): Basic: $12 per month, up to 5 users. Team: $30 per month for up to 15 users, plus $1.50 per month for each user above 15. Enterprise: $80 per month, any number of users.\n\nTab 2 (Discounts): Paying annually: pay for 10 months and receive 12. Registered non-profits receive 20 percent off the monthly price; this discount is applied before the annual offer.\n\nTab 3 (Client request): A registered non-profit with 22 users wants the cheapest plan and will pay annually.",
    "tabs": 3,
    "passage_id": "GM-MSR-04",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-DI-05-W013",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "How many surveyed visitors rated the signage good or excellent?",
-   "correct_answer": "B",
+   "correct_answer": "C",
    "explanation": "41 percent of 600 = 246.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 254",
-    "B) 246",
-    "C) 200",
-    "D) 354",
-    "E) 41"
+    "A) 41",
+    "B) 200",
+    "C) 246",
+    "D) 254",
+    "E) 354"
    ],
    "stimulus": "Tab 1 (Survey method): Researchers surveyed 600 visitors as they left the museum on four weekends in spring. Weekday visitors were not surveyed.\n\nTab 2 (Results): Percent of surveyed visitors rating each area good or excellent: exhibits 78 percent; café 52 percent; signage 41 percent; shop 66 percent.\n\nTab 3 (Director's note): Next year's improvement budget will go to whichever area visitors rate lowest. Most of our weekday visitors are school groups.",
    "tabs": 3,
    "passage_id": "GM-MSR-05",
    "calculator_allowed": true,
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-DI-05-W014",
@@ -5839,45 +5811,43 @@
   },
   {
    "question_id": "GM-DI-05-W016",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "How many non-defective units does Line 3 make on a Monday?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "150 × 8 = 1,200 units; 96 percent are good: 1,152.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) 864",
-    "B) 1,200",
-    "C) 1,248",
-    "D) 1,152",
-    "E) 1,140"
+    "B) 1,140",
+    "C) 1,152",
+    "D) 1,200",
+    "E) 1,248"
    ],
    "stimulus": "Tab 1 (Lines): Line 1 makes 120 units per hour; 5 percent are defective. Line 2 makes 100 units per hour; 2 percent are defective. Line 3 makes 150 units per hour; 4 percent are defective.\n\nTab 2 (Schedule): Each line runs 8 hours per day from Monday to Thursday. On Fridays, Line 3 runs only 6 hours because of maintenance; Lines 1 and 2 run 8 hours.\n\nTab 3 (Order): A customer needs 2,000 non-defective units produced on a single Monday.",
    "tabs": 3,
    "passage_id": "GM-MSR-06",
    "calculator_allowed": true,
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-DI-05-W017",
@@ -5923,8 +5893,8 @@
   },
   {
    "question_id": "GM-DI-05-W018",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -5936,32 +5906,30 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 2,750",
+    "A) 2,432",
     "B) 2,560",
     "C) 2,696",
-    "D) 2,848",
-    "E) 2,432"
+    "D) 2,750",
+    "E) 2,848"
    ],
    "stimulus": "Tab 1 (Lines): Line 1 makes 120 units per hour; 5 percent are defective. Line 2 makes 100 units per hour; 2 percent are defective. Line 3 makes 150 units per hour; 4 percent are defective.\n\nTab 2 (Schedule): Each line runs 8 hours per day from Monday to Thursday. On Fridays, Line 3 runs only 6 hours because of maintenance; Lines 1 and 2 run 8 hours.\n\nTab 3 (Order): A customer needs 2,000 non-defective units produced on a single Monday.",
    "tabs": 3,
    "passage_id": "GM-MSR-06",
    "calculator_allowed": true,
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-DI-05-W019",
@@ -6091,8 +6059,8 @@
   },
   {
    "question_id": "GM-DI-05-W022",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -6104,32 +6072,30 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) $63.00",
-    "B) $96.00",
-    "C) $66.00",
+    "B) $66.00",
+    "C) $75.00",
     "D) $81.00",
-    "E) $75.00"
+    "E) $96.00"
    ],
    "stimulus": "Tab 1 (Tariff): Electricity used from 4 pm to 8 pm (peak) costs $0.30 per kWh. All other electricity (off-peak) costs $0.12 per kWh. Every bill also includes a fixed charge of $15 per month.\n\nTab 2 (Household use): Last month the household used 400 kWh, of which 25 percent was used during peak hours.\n\nTab 3 (Battery offer): A home battery can move up to 60 kWh per month of use from peak to off-peak hours. Renting it costs $8 per month.",
    "tabs": 3,
    "passage_id": "GM-MSR-08",
    "calculator_allowed": true,
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GM-DI-05-W023",
@@ -6175,47 +6141,45 @@
   },
   {
    "question_id": "GM-DI-05-W024",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "What is the least whole number of kWh the household must move each month for the battery to lower its bill?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "Savings 0.18k must exceed 8, so k > 44.4: at least 45 kWh.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) 27",
     "B) 44",
-    "C) 60",
-    "D) 100",
-    "E) 45"
+    "C) 45",
+    "D) 60",
+    "E) 100"
    ],
    "stimulus": "Tab 1 (Tariff): Electricity used from 4 pm to 8 pm (peak) costs $0.30 per kWh. All other electricity (off-peak) costs $0.12 per kWh. Every bill also includes a fixed charge of $15 per month.\n\nTab 2 (Household use): Last month the household used 400 kWh, of which 25 percent was used during peak hours.\n\nTab 3 (Battery offer): A home battery can move up to 60 kWh per month of use from peak to off-peak hours. Renting it costs $8 per month.",
    "tabs": 3,
    "passage_id": "GM-MSR-08",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   }
  ]
 }

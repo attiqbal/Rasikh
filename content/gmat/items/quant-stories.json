@@ -45824,98 +45824,94 @@
   },
   {
    "question_id": "GM-QR-06-S049",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A stadium has 959 sections with 122 seats each. Which of the following is closest to the total number of seats?",
-   "correct_answer": "A",
+   "correct_answer": "B",
    "explanation": "Round: the exact value is about 116,998, closest to 100,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:0",
    "options": [
-    "A) 100,000",
-    "B) 10,000,000",
-    "C) 10,000",
-    "D) 400,000",
-    "E) 1,000,000"
+    "A) 10,000",
+    "B) 100,000",
+    "C) 400,000",
+    "D) 1,000,000",
+    "E) 10,000,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 100,000."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S050",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A stadium has 637 sections with 143 seats each. Which of the following is closest to the total number of seats?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 91,091, closest to 90,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:0",
    "options": [
     "A) 9,000",
     "B) 60,000",
-    "C) 900,000",
-    "D) 90,000",
-    "E) 120,000"
+    "C) 90,000",
+    "D) 120,000",
+    "E) 900,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 90,000."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S051",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -45929,263 +45925,251 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:0",
    "options": [
-    "A) 100,000",
-    "B) 700,000",
+    "A) 7,000",
+    "B) 40,000",
     "C) 70,000",
-    "D) 40,000",
-    "E) 7,000"
+    "D) 100,000",
+    "E) 700,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 70,000."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S052",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A stadium has 578 sections with 753 seats each. Which of the following is closest to the total number of seats?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 435,234, closest to 400,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:0",
    "options": [
-    "A) 700,000",
+    "A) 40,000",
     "B) 100,000",
-    "C) 40,000",
-    "D) 4,000,000",
-    "E) 400,000"
+    "C) 400,000",
+    "D) 700,000",
+    "E) 4,000,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 400,000."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S053",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A stadium has 879 sections with 622 seats each. Which of the following is closest to the total number of seats?",
-   "correct_answer": "A",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 546,738, closest to 500,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:0",
    "options": [
-    "A) 500,000",
-    "B) 800,000",
-    "C) 50,000",
-    "D) 5,000,000",
-    "E) 200,000"
+    "A) 50,000",
+    "B) 200,000",
+    "C) 500,000",
+    "D) 800,000",
+    "E) 5,000,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 500,000."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S054",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A stadium has 527 sections with 341 seats each. Which of the following is closest to the total number of seats?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 179,707, closest to 200,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:0 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:0",
    "options": [
     "A) 20,000",
-    "B) 500,000",
-    "C) 2,000,000",
-    "D) 200,000",
-    "E) 100,000"
+    "B) 100,000",
+    "C) 200,000",
+    "D) 500,000",
+    "E) 2,000,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 200,000."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S055",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A warehouse ships 109 crates, each holding 382 items. Which is closest to the number of items shipped?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 41,638, closest to 40,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:1",
    "options": [
-    "A) 70,000",
-    "B) 4,000",
-    "C) 400,000",
-    "D) 40,000",
-    "E) 10,000"
+    "A) 4,000",
+    "B) 10,000",
+    "C) 40,000",
+    "D) 70,000",
+    "E) 400,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 40,000."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S056",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A warehouse ships 518 crates, each holding 451 items. Which is closest to the number of items shipped?",
-   "correct_answer": "B",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 233,618, closest to 200,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:1",
    "options": [
-    "A) 100,000",
-    "B) 200,000",
-    "C) 2,000,000",
+    "A) 20,000",
+    "B) 100,000",
+    "C) 200,000",
     "D) 500,000",
-    "E) 20,000"
+    "E) 2,000,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 200,000."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S057",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -46199,213 +46183,203 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:1",
    "options": [
-    "A) 900,000",
+    "A) 60,000",
     "B) 300,000",
     "C) 600,000",
-    "D) 6,000,000",
-    "E) 60,000"
+    "D) 900,000",
+    "E) 6,000,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 600,000."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S058",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A warehouse ships 119 crates, each holding 782 items. Which is closest to the number of items shipped?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 93,058, closest to 90,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:1",
    "options": [
     "A) 9,000",
-    "B) 900,000",
-    "C) 60,000",
+    "B) 60,000",
+    "C) 90,000",
     "D) 120,000",
-    "E) 90,000"
+    "E) 900,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 90,000."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S059",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A warehouse ships 867 crates, each holding 892 items. Which is closest to the number of items shipped?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 773,364, closest to 800,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:1",
    "options": [
     "A) 80,000",
-    "B) 8,000,000",
-    "C) 500,000",
+    "B) 500,000",
+    "C) 800,000",
     "D) 1,100,000",
-    "E) 800,000"
+    "E) 8,000,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 800,000."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S060",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A warehouse ships 958 crates, each holding 311 items. Which is closest to the number of items shipped?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 297,938, closest to 300,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:1 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:1",
    "options": [
-    "A) 100,000",
-    "B) 30,000",
-    "C) 3,000,000",
-    "D) 300,000",
-    "E) 600,000"
+    "A) 30,000",
+    "B) 100,000",
+    "C) 300,000",
+    "D) 600,000",
+    "E) 3,000,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 300,000."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S061",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A charity raised $5,764 from 62 donors. Which is closest to the average donation, in dollars?",
-   "correct_answer": "A",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 93, closest to 90.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:2",
    "options": [
-    "A) 90",
-    "B) 9",
-    "C) 120",
-    "D) 900",
-    "E) 60"
+    "A) 9",
+    "B) 60",
+    "C) 90",
+    "D) 120",
+    "E) 900"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 90."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S062",
@@ -46454,143 +46428,137 @@
   },
   {
    "question_id": "GM-QR-06-S063",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A charity raised $5,268 from 81 donors. Which is closest to the average donation, in dollars?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 65, closest to 70.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:2",
    "options": [
-    "A) 700",
-    "B) 100",
-    "C) 7",
-    "D) 70",
-    "E) 40"
+    "A) 7",
+    "B) 40",
+    "C) 70",
+    "D) 100",
+    "E) 700"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 70."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S064",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A charity raised $4,917 from 54 donors. Which is closest to the average donation, in dollars?",
-   "correct_answer": "B",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 91, closest to 90.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:2",
    "options": [
-    "A) 900",
-    "B) 90",
-    "C) 120",
-    "D) 9",
-    "E) 60"
+    "A) 9",
+    "B) 60",
+    "C) 90",
+    "D) 120",
+    "E) 900"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 90."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S065",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A charity raised $1,320 from 14 donors. Which is closest to the average donation, in dollars?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 94, closest to 90.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:2",
    "options": [
-    "A) 900",
-    "B) 9",
-    "C) 60",
+    "A) 9",
+    "B) 60",
+    "C) 90",
     "D) 120",
-    "E) 90"
+    "E) 900"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 90."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S066",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -46604,303 +46572,289 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:2",
    "options": [
-    "A) 200",
-    "B) 2",
+    "A) 2",
+    "B) 10",
     "C) 20",
-    "D) 10",
-    "E) 50"
+    "D) 50",
+    "E) 200"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 20."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S067",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A car used 23 litres of fuel to travel 2,135 km. Which is closest to its distance per litre, in km?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 93, closest to 90.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:3",
    "options": [
-    "A) 60",
-    "B) 900",
-    "C) 120",
-    "D) 90",
-    "E) 9"
+    "A) 9",
+    "B) 60",
+    "C) 90",
+    "D) 120",
+    "E) 900"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 90."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S068",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A car used 69 litres of fuel to travel 1,652 km. Which is closest to its distance per litre, in km?",
-   "correct_answer": "A",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 24, closest to 20.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:3",
    "options": [
-    "A) 20",
-    "B) 2",
-    "C) 50",
-    "D) 200",
-    "E) 10"
+    "A) 2",
+    "B) 10",
+    "C) 20",
+    "D) 50",
+    "E) 200"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 20."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S069",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A car used 68 litres of fuel to travel 5,574 km. Which is closest to its distance per litre, in km?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 82, closest to 80.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:3",
    "options": [
     "A) 8",
     "B) 50",
-    "C) 800",
-    "D) 80",
-    "E) 110"
+    "C) 80",
+    "D) 110",
+    "E) 800"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 80."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S070",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A car used 67 litres of fuel to travel 2,007 km. Which is closest to its distance per litre, in km?",
-   "correct_answer": "B",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 30, closest to 30.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:3",
    "options": [
     "A) 3",
-    "B) 30",
-    "C) 10",
-    "D) 300",
-    "E) 60"
+    "B) 10",
+    "C) 30",
+    "D) 60",
+    "E) 300"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 30."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S071",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A car used 64 litres of fuel to travel 4,098 km. Which is closest to its distance per litre, in km?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 64, closest to 60.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:3",
    "options": [
-    "A) 90",
-    "B) 600",
-    "C) 6",
-    "D) 30",
-    "E) 60"
+    "A) 6",
+    "B) 30",
+    "C) 60",
+    "D) 90",
+    "E) 600"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 60."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-06-S072",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A car used 62 litres of fuel to travel 5,949 km. Which is closest to its distance per litre, in km?",
-   "correct_answer": "A",
+   "correct_answer": "C",
    "explanation": "Round: the exact value is about 96, closest to 100.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-06:closest_story:3 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "clone_group": "GM-QR-06:closest_story:3",
    "options": [
-    "A) 100",
-    "B) 130",
-    "C) 1,000",
-    "D) 10",
-    "E) 70"
+    "A) 10",
+    "B) 70",
+    "C) 100",
+    "D) 130",
+    "E) 1,000"
    ],
    "solution_steps": [
     "Round each number to one or two significant figures.",
     "Estimate ≈ 100."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-03-S139",

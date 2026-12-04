@@ -2668,8 +2668,8 @@
   },
   {
    "question_id": "GM-DI-05-Y001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -2681,33 +2681,31 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) $12,400",
+    "A) $9,145",
     "B) $10,540",
-    "C) $9,145",
+    "C) $11,160",
     "D) $11,780",
-    "E) $11,160"
+    "E) $12,400"
    ],
    "stimulus": "Tab 1 (Demand): A walk-in clinic is open 10 hours a day, Monday to Saturday. Patients arrive at an average of 9 per hour on weekdays (Monday to Friday) and 14 per hour on Saturdays.\n\nTab 2 (Staffing): Each nurse practitioner sees 4 patients per hour. In every hour the clinic must schedule enough practitioners to see all of that hour's expected arrivals, and a practitioner cannot be scheduled for part of an hour. Practitioners are paid $62 per hour.\n\nTab 3 (Manager's proposal): Open for 12 hours on Saturdays instead of 10. Because Saturday patients would spread out over the longer day, Saturday arrivals are expected to fall to 12 per hour. Weekday hours and demand would not change.",
    "tabs": 3,
    "passage_id": "GM-MSR-H01",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-DI-05-Y002",
@@ -2754,8 +2752,8 @@
   },
   {
    "question_id": "GM-DI-05-Y003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -2767,33 +2765,31 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 16",
+    "A) 10",
     "B) 12",
     "C) 13",
-    "D) 17",
-    "E) 10"
+    "D) 16",
+    "E) 17"
    ],
    "stimulus": "Tab 1 (Demand): A walk-in clinic is open 10 hours a day, Monday to Saturday. Patients arrive at an average of 9 per hour on weekdays (Monday to Friday) and 14 per hour on Saturdays.\n\nTab 2 (Staffing): Each nurse practitioner sees 4 patients per hour. In every hour the clinic must schedule enough practitioners to see all of that hour's expected arrivals, and a practitioner cannot be scheduled for part of an hour. Practitioners are paid $62 per hour.\n\nTab 3 (Manager's proposal): Open for 12 hours on Saturdays instead of 10. Because Saturday patients would spread out over the longer day, Saturday arrivals are expected to fall to 12 per hour. Weekday hours and demand would not change.",
    "tabs": 3,
    "passage_id": "GM-MSR-H01",
    "calculator_allowed": true,
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-DI-05-Y004",
@@ -2840,89 +2836,85 @@
   },
   {
    "question_id": "GM-DI-05-Y005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Suppose the South site could be enlarged to exactly 35,000 square feet at the same rent per square foot. By how much would South's annual total be lower than North's?",
-   "correct_answer": "B",
+   "correct_answer": "C",
    "explanation": "South's rent would be 35,000 × 11 = $385,000 and its running costs 30 × 8 × 250 × 1.80 = $108,000, a total of $493,000. 704,000 - 493,000 = $211,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) $216,000",
-    "B) $211,000",
-    "C) $244,000",
-    "D) $5,000",
-    "E) $187,000"
+    "A) $5,000",
+    "B) $187,000",
+    "C) $211,000",
+    "D) $216,000",
+    "E) $244,000"
    ],
    "stimulus": "Tab 1 (Sites): North: 40,000 square feet, rent $9.50 per square foot per year, 12 km from the firm's customer hub. South: 32,000 square feet, rent $11.00 per square foot per year, 4 km from the hub. West: 48,000 square feet, rent $8.25 per square foot per year, 20 km from the hub.\n\nTab 2 (Transport): The firm's trucks make 30 round trips between the warehouse and the hub each working day; a round trip covers twice the site's distance from the hub. Trucks cost $1.80 per km to run. There are 250 working days a year.\n\nTab 3 (Decision rule): The firm needs at least 35,000 square feet. Finance will choose the eligible site with the lowest annual total of rent plus truck running costs.",
    "tabs": 3,
    "passage_id": "GM-MSR-H02",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-DI-05-Y006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "If the trucks made only 10 round trips each working day, by how much would West's annual total exceed North's?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "Rents differ by 396,000 - 380,000 = $16,000. Running costs at 10 trips: North 10 × 24 × 250 × 1.80 = $108,000 and West 10 × 40 × 250 × 1.80 = $180,000, a gap of $72,000. In all, $88,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) $72,000",
-    "B) $104,000",
-    "C) $16,000",
-    "D) $88,000",
+    "A) $16,000",
+    "B) $72,000",
+    "C) $88,000",
+    "D) $104,000",
     "E) $232,000"
    ],
    "stimulus": "Tab 1 (Sites): North: 40,000 square feet, rent $9.50 per square foot per year, 12 km from the firm's customer hub. South: 32,000 square feet, rent $11.00 per square foot per year, 4 km from the hub. West: 48,000 square feet, rent $8.25 per square foot per year, 20 km from the hub.\n\nTab 2 (Transport): The firm's trucks make 30 round trips between the warehouse and the hub each working day; a round trip covers twice the site's distance from the hub. Trucks cost $1.80 per km to run. There are 250 working days a year.\n\nTab 3 (Decision rule): The firm needs at least 35,000 square feet. Finance will choose the eligible site with the lowest annual total of rent plus truck running costs.",
    "tabs": 3,
    "passage_id": "GM-MSR-H02",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-DI-05-Y007",
@@ -2969,89 +2961,85 @@
   },
   {
    "question_id": "GM-DI-05-Y008",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "What was the email campaign's first-year subscription revenue minus its cost?",
-   "correct_answer": "D",
+   "correct_answer": "B",
    "explanation": "72 subscriptions × $96 = $6,912, minus $1,800 = $5,112. Using the 360 clicks instead of the 72 subscriptions gives the trap $32,760.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) $3,312",
-    "B) $32,760",
-    "C) $6,912",
-    "D) $5,112",
-    "E) $5,400"
+    "B) $5,112",
+    "C) $5,400",
+    "D) $6,912",
+    "E) $32,760"
    ],
    "stimulus": "Tab 1 (Campaign results): Email: 40,000 emails sent; 6% were opened; 15% of opened emails led to a click; 20% of clicks led to a new subscription. Social: 25,000 ad views; 3.2% of views led to a click; 25% of clicks led to a new subscription.\n\nTab 2 (Costs and revenue): The email campaign cost $1,800 in total. The social campaign cost $0.08 per ad view. Each new subscription brings in $96 of revenue in its first year.\n\nTab 3 (Analyst's note): Next quarter's budget is $4,000, to be spent on one campaign only. Results are expected to scale in proportion to spending, with every rate unchanged.",
    "tabs": 3,
    "passage_id": "GM-MSR-H03",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-DI-05-Y009",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "If the analyst's note is followed and the budget goes to the campaign that yields more subscriptions, how many more new subscriptions would it produce than the other campaign would have produced with the same budget?",
-   "correct_answer": "C",
+   "correct_answer": "D",
    "explanation": "At $10 each, $4,000 buys 400 social subscriptions; at $25 each, it buys 160 email subscriptions. The difference is 240.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 160",
-    "B) 128",
-    "C) 240",
-    "D) 200",
+    "A) 128",
+    "B) 160",
+    "C) 200",
+    "D) 240",
     "E) 400"
    ],
    "stimulus": "Tab 1 (Campaign results): Email: 40,000 emails sent; 6% were opened; 15% of opened emails led to a click; 20% of clicks led to a new subscription. Social: 25,000 ad views; 3.2% of views led to a click; 25% of clicks led to a new subscription.\n\nTab 2 (Costs and revenue): The email campaign cost $1,800 in total. The social campaign cost $0.08 per ad view. Each new subscription brings in $96 of revenue in its first year.\n\nTab 3 (Analyst's note): Next quarter's budget is $4,000, to be spent on one campaign only. Results are expected to scale in proportion to spending, with every rate unchanged.",
    "tabs": 3,
    "passage_id": "GM-MSR-H03",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   }
  ]
 }

@@ -3972,46 +3972,44 @@
   },
   {
    "question_id": "GM-DI-05-U001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "If the school covers all of its suitable roof with panels, what will the system cost the school after the grant?",
-   "correct_answer": "C",
+   "correct_answer": "D",
    "explanation": "300 panels × 0.4 kW = 120 kW. Installation is 120 × 1,500 = $180,000, plus $6,000. The grant is capped at 30% of 100 × 1,500 = $45,000, so the cost is 186,000 - 45,000 = $141,000. Ignoring the cap gives $132,000.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard2: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) $186,000",
+    "A) $126,000",
     "B) $132,000",
-    "C) $141,000",
-    "D) $126,000",
-    "E) $135,000"
+    "C) $135,000",
+    "D) $141,000",
+    "E) $186,000"
    ],
    "stimulus": "Tab 1 (Roof and panels): A school has 600 square metres of roof suitable for solar panels. Each panel takes up 2 square metres and is rated at 0.4 kW. On average, each kW of rating produces 1,100 kWh of electricity a year.\n\nTab 2 (Costs and prices): Installation costs $1,500 per kW of rating, plus a fixed connection fee of $6,000. The school uses 120,000 kWh of electricity a year and pays $0.25 per kWh for electricity from the grid. Any electricity the panels produce beyond the school's own use is sold to the grid at $0.05 per kWh.\n\nTab 3 (Grant): A state grant pays 30 percent of the installation cost, not including the connection fee, for systems of up to 100 kW. For a larger system the grant is the same amount as for a 100 kW system.",
    "tabs": 3,
    "passage_id": "GM-MSR-H04",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-DI-05-U002",
@@ -4058,46 +4056,44 @@
   },
   {
    "question_id": "GM-DI-05-U003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 7,
    "answer_type": "multiple_choice",
    "stem": "Counting both the electricity it no longer has to buy and any electricity it sells to the grid, how much more would the school gain each year with the full-roof system than with a 100 kW system?",
-   "correct_answer": "A",
+   "correct_answer": "B",
    "explanation": "The full roof produces 132,000 kWh: 120,000 used ($30,000) and 12,000 sold ($600), $30,600 in all. The 100 kW system saves $27,500 and sells nothing. The gap is $3,100; valuing every kWh at $0.25 gives the trap $5,500, and $30,600 is the full-roof gain itself.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard2: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) $3,100",
-    "B) $5,500",
+    "A) $2,500",
+    "B) $3,100",
     "C) $4,400",
-    "D) $2,500",
+    "D) $5,500",
     "E) $30,600"
    ],
    "stimulus": "Tab 1 (Roof and panels): A school has 600 square metres of roof suitable for solar panels. Each panel takes up 2 square metres and is rated at 0.4 kW. On average, each kW of rating produces 1,100 kWh of electricity a year.\n\nTab 2 (Costs and prices): Installation costs $1,500 per kW of rating, plus a fixed connection fee of $6,000. The school uses 120,000 kWh of electricity a year and pays $0.25 per kWh for electricity from the grid. Any electricity the panels produce beyond the school's own use is sold to the grid at $0.05 per kWh.\n\nTab 3 (Grant): A state grant pays 30 percent of the installation cost, not including the connection fee, for systems of up to 100 kW. For a larger system the grant is the same amount as for a 100 kW system.",
    "tabs": 3,
    "passage_id": "GM-MSR-H04",
    "calculator_allowed": true,
-   "estimated_time_seconds": 150,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 150
   },
   {
    "question_id": "GM-DI-05-U004",
@@ -4144,46 +4140,44 @@
   },
   {
    "question_id": "GM-DI-05-U005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Under the proposal, what would the expected cost per hire be for a single posting, to the nearest dollar?",
-   "correct_answer": "A",
+   "correct_answer": "D",
    "explanation": "100 applicants: 40 phone interviews, 24 on-site interviews and 24 × 0.5 × 0.8 = 9.6 hires. Cost: 2,000 + 1,500 + 2,400 + 9,600 = $15,500, or about $1,615 per hire. Without the agency it is 13,400/8 = $1,675.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard2: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) $1,615",
-    "B) $1,550",
-    "C) $1,396",
-    "D) $1,292",
+    "A) $1,292",
+    "B) $1,396",
+    "C) $1,550",
+    "D) $1,615",
     "E) $1,675"
    ],
    "stimulus": "Tab 1 (Hiring funnel): Of the people who apply for an engineering job at a firm, 40 percent pass the CV screen. Of those, 50 percent pass a phone interview. Of those, 50 percent receive an offer after an on-site interview, and 80 percent of offers are accepted.\n\nTab 2 (Costs): Each job posting costs $2,000 and brings in 100 applicants. Screening a CV costs $10 per applicant, a phone interview costs $60 per candidate and an on-site interview costs $400 per candidate. A posting must be bought whole.\n\nTab 3 (Proposal): An agency would screen CVs for $15 per applicant instead of $10. Because its screening is more careful, 60 percent of candidates who pass its screen would pass the phone interview. The CV pass rate and every other rate and cost would not change. The firm wants at least 12 expected hires this quarter.",
    "tabs": 3,
    "passage_id": "GM-MSR-H05",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-DI-05-U006",
@@ -4229,132 +4223,126 @@
   },
   {
    "question_id": "GM-DI-05-U007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "What is the total charge for sending boxes P, Q and R to an address that is not remote?",
-   "correct_answer": "C",
+   "correct_answer": "D",
    "explanation": "Volume weights: P 4.8 kg, Q 12 kg, R 5.4 kg. Billed weights: P 4.8 ($14), Q 12 ($35), R 9 ($22). 71 × 1.12 = $79.52. Using actual weights gives 50 × 1.12 = $56.00.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard2: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) $56.00",
-    "B) $80.64",
-    "C) $79.52",
-    "D) $71.00",
-    "E) $73.92"
+    "B) $71.00",
+    "C) $73.92",
+    "D) $79.52",
+    "E) $80.64"
    ],
    "stimulus": "Tab 1 (Rate card): A courier charges a base rate by billed weight: up to 2 kg, $8; over 2 kg up to 5 kg, $14; over 5 kg up to 10 kg, $22; over 10 kg up to 20 kg, $35. The billed weight of a parcel is the greater of its actual weight and its volume weight, which is its length × width × height in centimetres divided by 5,000.\n\nTab 2 (Surcharges): A fuel surcharge of 12 percent is added to the base rate of every parcel. Delivery to a remote address adds a flat $6 per parcel, which is not subject to the fuel surcharge.\n\nTab 3 (Order): A customer is sending three boxes. Box P weighs 4 kg and measures 40 × 30 × 20 cm. Box Q weighs 3 kg and measures 50 × 40 × 30 cm. Box R weighs 9 kg and measures 30 × 30 × 30 cm.",
    "tabs": 3,
    "passage_id": "GM-MSR-H06",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-DI-05-U008",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "If box Q were repacked into a box measuring 40 × 30 × 25 cm, with its weight unchanged, by how much would the charge for sending box Q fall?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "The new volume weight is 30,000/5,000 = 6 kg, so the base rate falls from $35 to $22. With the fuel surcharge, the fall is 13 × 1.12 = $14.56. Billing on the 3 kg actual weight gives the trap 21 × 1.12.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard2: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) $23.52",
+    "A) $6.72",
     "B) $13.00",
-    "C) $21.28",
-    "D) $6.72",
-    "E) $14.56"
+    "C) $14.56",
+    "D) $21.28",
+    "E) $23.52"
    ],
    "stimulus": "Tab 1 (Rate card): A courier charges a base rate by billed weight: up to 2 kg, $8; over 2 kg up to 5 kg, $14; over 5 kg up to 10 kg, $22; over 10 kg up to 20 kg, $35. The billed weight of a parcel is the greater of its actual weight and its volume weight, which is its length × width × height in centimetres divided by 5,000.\n\nTab 2 (Surcharges): A fuel surcharge of 12 percent is added to the base rate of every parcel. Delivery to a remote address adds a flat $6 per parcel, which is not subject to the fuel surcharge.\n\nTab 3 (Order): A customer is sending three boxes. Box P weighs 4 kg and measures 40 × 30 × 20 cm. Box Q weighs 3 kg and measures 50 × 40 × 30 cm. Box R weighs 9 kg and measures 30 × 30 × 30 cm.",
    "tabs": 3,
    "passage_id": "GM-MSR-H06",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-DI-05-U009",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "What is the charge for sending box R alone to a remote address?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "R is billed on its actual 9 kg: $22. 22 × 1.12 = $24.64, plus the $6 remote fee, which is not surcharged: $30.64. Surcharging the remote fee too gives $31.36.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard2: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) $46.48",
-    "B) $24.64",
-    "C) $31.36",
-    "D) $30.64",
-    "E) $28.00"
+    "A) $24.64",
+    "B) $28.00",
+    "C) $30.64",
+    "D) $31.36",
+    "E) $46.48"
    ],
    "stimulus": "Tab 1 (Rate card): A courier charges a base rate by billed weight: up to 2 kg, $8; over 2 kg up to 5 kg, $14; over 5 kg up to 10 kg, $22; over 10 kg up to 20 kg, $35. The billed weight of a parcel is the greater of its actual weight and its volume weight, which is its length × width × height in centimetres divided by 5,000.\n\nTab 2 (Surcharges): A fuel surcharge of 12 percent is added to the base rate of every parcel. Delivery to a remote address adds a flat $6 per parcel, which is not subject to the fuel surcharge.\n\nTab 3 (Order): A customer is sending three boxes. Box P weighs 4 kg and measures 40 × 30 × 20 cm. Box Q weighs 3 kg and measures 50 × 40 × 30 cm. Box R weighs 9 kg and measures 30 × 30 × 30 cm.",
    "tabs": 3,
    "passage_id": "GM-MSR-H06",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-DI-05-U010",
@@ -4401,46 +4389,44 @@
   },
   {
    "question_id": "GM-DI-05-U011",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 7,
    "answer_type": "multiple_choice",
    "stem": "Without the rebate, what is the least whole number of kilometres a year that each van must be driven for the electric van's 5-year total cost to be lower than the diesel van's?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "The electric van costs 34,500 - 22,400 = $12,100 more before running costs and saves 0.18 - 0.07 = $0.11 per km, so it needs more than 110,000 km over 5 years: more than 22,000 km a year, so 22,001.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard2: numeric answer recomputed from the tab data",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 24,201",
-    "B) 20,001",
-    "C) 22,000",
-    "D) 110,001",
-    "E) 22,001"
+    "A) 20,001",
+    "B) 22,000",
+    "C) 22,001",
+    "D) 24,201",
+    "E) 110,001"
    ],
    "stimulus": "Tab 1 (Vans): A diesel van costs $32,000 and can be resold after 5 years for 30 percent of its price. An electric van costs $46,000 and can be resold after 5 years for 25 percent of its price.\n\nTab 2 (Running costs): The diesel van uses 8 litres of fuel per 100 km, at $1.50 per litre, and maintenance costs $0.06 per km. The electric van uses 20 kWh per 100 km, at $0.20 per kWh, and maintenance costs $0.03 per km.\n\nTab 3 (Fleet policy): Each van is driven 25,000 km a year. The fleet manager compares the 5-year total cost of each type: purchase price, minus resale value, plus 5 years of running costs. A government rebate of $5,000 off the purchase price of each electric van has been proposed; resale value would still be 25 percent of the $46,000 price.",
    "tabs": 3,
    "passage_id": "GM-MSR-H07",
    "calculator_allowed": true,
-   "estimated_time_seconds": 150,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 150
   },
   {
    "question_id": "GM-DI-05-U012",

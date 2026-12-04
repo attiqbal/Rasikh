@@ -430,6 +430,58 @@
         "https://www.mba.com/exams/gmat-exam/about/exam-structure"
       ],
       "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-VR-06",
+      "section": "verbal_reasoning",
+      "domain": "Critical Reasoning",
+      "name": "Inference and resolving a discrepancy",
+      "description": "Decide what must be true given the statements, or which fact explains an apparent conflict.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A short argument or set of facts with a must-be-true or explain-the-conflict question and five options.",
+        "common_distractor_patterns": [
+          "could be true but need not be",
+          "goes beyond what the statements say",
+          "explains only half of the conflict"
+        ],
+        "difficulty_levers": [
+          "number of statements to combine",
+          "strength words such as most, all, only"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-VR-07",
+      "section": "verbal_reasoning",
+      "domain": "Critical Reasoning",
+      "name": "Main conclusion and role of a statement",
+      "description": "Find the main conclusion of an argument and say what a sentence or boldfaced part does in it.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A short argument with a main-conclusion, role-of-a-statement or boldface question and five options.",
+        "common_distractor_patterns": [
+          "names a premise as the conclusion",
+          "confuses a counter-claim with the conclusion",
+          "right role, wrong statement"
+        ],
+        "difficulty_levers": [
+          "number of claims and counter-claims",
+          "indicator words that are missing or misleading"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
     }
   ]
 }

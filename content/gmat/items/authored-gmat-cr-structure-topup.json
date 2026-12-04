@@ -5,11 +5,11 @@
  "items": [
   {
    "question_id": "GM-VR-01-AV3001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "A regional bus operator plans to cut its least-used routes to save money. **The operator's analysts note that these routes carry fewer than ten passengers per trip, and conclude that ending them will have little effect on ridership.** However, many riders on the least-used routes transfer to busier routes; **if they lose their local service, they will stop using the busier routes as well.** Therefore, ending the least-used routes will probably reduce ridership overall.\n\nIn the argument above, the two boldfaced portions play which of the following roles?",
@@ -20,11 +20,16 @@
    "author": "Claude (AI-assisted draft)",
    "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
-    "check": "author key (authored/gmat-cr-structure-topup.json); blind solve decides approval"
+    "check": "author key (authored/gmat-cr-structure-topup.json); blind solve decides approval",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
+    }
    },
    "options": [
     "A) The first is a premise supporting the argument's main conclusion; the second is a position the argument opposes.",
@@ -37,11 +42,11 @@
   },
   {
    "question_id": "GM-VR-01-AV3002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Historians have long attributed the abandonment of the hilltop settlement at Kerrow to a prolonged drought. **Pollen records from a nearby lake, however, show no sign of drought during the decades in which Kerrow was abandoned.** Some scholars respond that the lake's records may reflect local conditions rather than the hilltop's. **But the lake is only two kilometers from the settlement, and the plant species in the pollen are ones that are highly sensitive to rainfall.** Thus the drought explanation is doubtful.\n\nIn the argument above, the two boldfaced portions play which of the following roles?",
@@ -52,11 +57,16 @@
    "author": "Claude (AI-assisted draft)",
    "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
-    "check": "author key (authored/gmat-cr-structure-topup.json); blind solve decides approval"
+    "check": "author key (authored/gmat-cr-structure-topup.json); blind solve decides approval",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
+    }
    },
    "options": [
     "A) The first is evidence for the view the argument rejects; the second is an objection to that view.",
@@ -69,11 +79,11 @@
   },
   {
    "question_id": "GM-VR-01-AV3003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "The city council argues that adding bike lanes will reduce downtown car traffic. **Traffic counts from the pilot district showed car volume fell 12 percent after lanes were added.** But the pilot coincided with a month-long closure of a major road nearby, **which alone could account for much of the drop.** Hence the pilot data do not show that bike lanes reduce traffic.\n\nIn the argument above, the two boldfaced portions play which of the following roles?",
@@ -84,11 +94,16 @@
    "author": "Claude (AI-assisted draft)",
    "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
-    "check": "author key (authored/gmat-cr-structure-topup.json); blind solve decides approval"
+    "check": "author key (authored/gmat-cr-structure-topup.json); blind solve decides approval",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
+    }
    },
    "options": [
     "A) The first is the argument's main conclusion; the second is a premise supporting it.",
@@ -101,11 +116,11 @@
   },
   {
    "question_id": "GM-VR-01-AV3004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "The firm's controller recommends buying the new accounting software. Although **the software is expensive**, she argues, **it would cut month-end closing from eight days to three, freeing analysts for higher-value work.** She therefore concludes that the purchase is justified.\n\nIn the argument above, the two boldfaced portions play which of the following roles?",
@@ -116,11 +131,16 @@
    "author": "Claude (AI-assisted draft)",
    "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
-    "check": "author key (authored/gmat-cr-structure-topup.json); blind solve decides approval"
+    "check": "author key (authored/gmat-cr-structure-topup.json); blind solve decides approval",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
+    }
    },
    "options": [
     "A) The first is a consideration that counts against the controller's conclusion; the second is the reason offered to outweigh it.",
@@ -133,11 +153,11 @@
   },
   {
    "question_id": "GM-VR-01-AV3005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "verbal_reasoning",
-   "domain": "Reading Comprehension",
-   "skill_id": "GM-VR-01",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-07",
    "difficulty_initial": 7,
    "answer_type": "multiple_choice",
    "stem": "Most commentators expect the proposed merger of the two shipping firms to raise freight prices, since fewer competitors usually mean less pressure on prices. **The merging firms' chief executive replies that the merger will lower costs enough to hold prices steady.** However, **the executive's own filings show that most of the projected savings come from cutting routes, not from lowering the cost of carrying each shipment.** Reduced routes would leave many shippers with fewer choices. So the merger is more likely to raise prices than to hold them.\n\nIn the argument above, the two boldfaced portions play which of the following roles?",
@@ -148,11 +168,16 @@
    "author": "Claude (AI-assisted draft)",
    "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key and wording unchanged; skill and domain re-tagged",
     "difficulty_basis": "author",
-    "check": "author key (authored/gmat-cr-structure-topup.json); blind solve decides approval"
+    "check": "author key (authored/gmat-cr-structure-topup.json); blind solve decides approval",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "critical reasoning item filed as reading comprehension; moved to its own skill"
+    }
    },
    "options": [
     "A) The first is evidence for the argument's conclusion; the second is a counterexample to that evidence.",
