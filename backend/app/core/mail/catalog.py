@@ -305,7 +305,7 @@ def mock_report_ready(ctx: MailContext, *, name: str, exam: ExamInfo, mock_name:
                       link: str) -> Spec:
     return Spec(
         kind="mock_report_ready", subject=f"Your {exam.short} mock report is ready",
-        category="learning", icon="chart", exam=exam,
+        category="learning", icon="chart", exam=exam, estimate_notice=True,
         preheader="See where you gained and what to practise next.",
         heading="Your mock report is ready", greeting=_hi(name),
         paragraphs=(f"You finished {mock_name}. The report shows how many questions you got "
