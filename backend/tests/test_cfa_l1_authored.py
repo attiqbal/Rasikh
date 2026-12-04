@@ -29,7 +29,7 @@ def test_every_kept_item_was_unanimous_and_unflagged() -> None:
 
 @pytest.mark.parametrize("item", BANK, ids=lambda i: i["question_id"])
 def test_item_is_well_formed(item: dict) -> None:
-    assert item["status"] in ("draft", "approved") and item["version"] == 1
+    assert item["status"] in ("draft", "approved") and item["version"] >= 1
     assert item["skill_id"] in SKILLS and SKILLS[item["skill_id"]]["section"] == item["section"]
     assert [o[:2] for o in item["options"]] == ["A)", "B)", "C)"]
     assert len({o[3:].strip().lower() for o in item["options"]}) == 3

@@ -32,7 +32,7 @@ def test_bank_size_and_unique_ids() -> None:
 
 @pytest.mark.parametrize("item", ITEMS, ids=lambda i: i["question_id"])
 def test_item_is_well_formed(item: dict) -> None:
-    assert item["status"] in ("draft", "approved") and item["version"] == 1
+    assert item["status"] in ("draft", "approved") and item["version"] >= 1
     assert item["skill_id"] in SKILLS and SKILLS[item["skill_id"]]["section"] == item["section"]
     opts = item["options"]
     assert [o[:2] for o in opts] == ["A)", "B)", "C)"]  # CFA Level I has three options

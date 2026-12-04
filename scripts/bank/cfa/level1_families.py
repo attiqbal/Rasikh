@@ -22,6 +22,12 @@ def pick(rnd: random.Random, *choices):
     return rnd.choice(choices)
 
 
+def well_spaced(correct: float, wrongs, min_gap: float) -> bool:
+    """True when every option is at least min_gap from every other (so display rounding cannot decide the key)."""
+    vals = [correct, *[w[0] if isinstance(w, tuple) else w for w in wrongs]]
+    return all(abs(a - b) >= min_gap for i, a in enumerate(vals) for b in vals[i + 1:])
+
+
 # ------------------------------------------------------------------ Quantitative Methods
 
 def fv_lump(rnd):
@@ -360,13 +366,17 @@ def modified_duration_change(rnd):
 def forward_rate(rnd):
     s1, s2 = rnd.choice([2.0, 2.5, 3.0]), rnd.choice([3.2, 3.6, 4.0])
     correct = ((1 + s2 / 100) ** 2 / (1 + s1 / 100) - 1) * 100
+    wrong = [(s2 - s1, "difference of spot rates"),
+             (((1 + s2 / 100) ** 2 - (1 + s1 / 100)) * 100, "forgot to divide by one plus the one-year rate"),
+             ((s1 + s2) / 2, "average of the spot rates")]
+    if not well_spaced(correct, wrong, 0.15):
+        return None
     return dict(
         stem=f"The one-year spot rate is {s1}% and the two-year spot rate is {s2}%, both annual. What is the "
              f"implied one-year forward rate one year from now?",
         correct=correct, alt=math.exp(2 * math.log(1 + s2 / 100) - math.log(1 + s1 / 100)) * 100 - 100,
         fmt="pct", skill="Spot, par and forward curves",
-        wrong=[(s2 - s1, "difference of spot rates"), (2 * s2 - s1, "linear extrapolation"),
-               ((s1 + s2) / 2, "average of the spot rates")],
+        wrong=wrong,
         explanation="(1 + s2)^2 = (1 + s1)(1 + f), so f = (1 + s2)^2 / (1 + s1) - 1.")
 
 
@@ -375,11 +385,14 @@ def forward_rate(rnd):
 def forward_price(rnd):
     s, r, t = rnd.randrange(40, 160, 5), rnd.choice([2, 3, 4, 5]), rnd.choice([0.5, 1, 2])
     correct = s * (1 + r / 100) ** t
+    wrong = [(s, "spot price"), (s * (1 + r / 100) ** (t + 1), "compounded one period too many"), (s / (1 + r / 100) ** t, "discounted, not compounded")]
+    if not well_spaced(correct, wrong, 0.01 * s):
+        return None
     return dict(
         stem=f"A stock pays no dividends and trades at ${s}. The risk-free rate is {r}% a year, compounded "
              f"annually. What is the no-arbitrage price of a forward contract on the stock expiring in {t:g} years?",
         correct=correct, alt=s * math.exp(t * math.log(1 + r / 100)), fmt="money", skill="Forward pricing and valuation",
-        wrong=[(s, "spot price"), (s * (1 + r / 100 * t), "simple interest"), (s / (1 + r / 100) ** t, "discounted, not compounded")],
+        wrong=wrong,
         explanation="Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.")
 
 
