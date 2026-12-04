@@ -1,5 +1,5 @@
 {
-  "note": "Skill playbooks for the built-in tutor: a three-step hint ladder, the method, a speed tip and a self-check per skill. Skill-level only, so they never contain an item's answer. Draft until reviewed; a change after approval bumps the entry's version.",
+  "note": "Skill playbooks for the built-in tutor: a three-step hint ladder, the method, a speed tip and a self-check per skill. Skill-level only, so they never contain an item's answer. Every entry is approved (owner release 2026-12-03); a change after approval bumps the entry's version.",
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -21,7 +21,7 @@
         "Cross out choices that are too narrow, too broad or not in the text.",
         "Pick the choice closest to your own summary."
       ],
-      "fast_tip": "The first and last sentences usually carry the main point. Read them twice, the middle once.",
+      "fast_tip": "Passages often build toward a finding or a turn (\"however\", \"but\"), so do not trust the first and last sentences alone. Read the whole text once, then ask what it is mostly about.",
       "self_check": "Could the author agree that your choice sums up the whole text, not just one part?",
       "reviewer": "Atif (owner release approval 2026-12-03)",
       "review_date": "2026-12-03",
@@ -44,7 +44,7 @@
         "Keep only a choice that matches every part, in the right direction."
       ],
       "fast_tip": "Read the claim, then scan the choices for the one that repeats its key idea in different words.",
-      "self_check": "If the claim were false, would your choice still make sense? If yes, it is not strong evidence.",
+      "self_check": "Does your choice contain the specific fact the claim needs? If you could swap in a different claim and the choice would still fit, it is not strong evidence.",
       "reviewer": "Atif (owner release approval 2026-12-03)",
       "review_date": "2026-12-03",
       "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
@@ -197,7 +197,7 @@
         "Skim the notes only for what the goal needs.",
         "Pick the choice that meets every part of the goal."
       ],
-      "fast_tip": "You do not need to read all the notes. Read the goal, then check the choices against it.",
+      "fast_tip": "Read the goal first, then read the notes with that goal in mind. A wrong choice can misuse a real note, so check each choice against the goal.",
       "self_check": "Does your choice do every part of the goal, not just repeat true facts from the notes?",
       "reviewer": "Atif (owner release approval 2026-12-03)",
       "review_date": "2026-12-03",
@@ -516,16 +516,16 @@
       "skill_id": "MATH-PSD-05",
       "version": 1,
       "status": "approved",
-      "big_idea": "Probability = favourable over total. 'Given that' changes the total to that group.",
+      "big_idea": "Probability = favorable over total. 'Given that' changes the total to that group.",
       "hints": [
         "Which group is the question about? Look for 'given that' or 'of those'.",
         "Name the denominator in words: out of all people, or out of only one group?",
-        "Find the count for the favourable outcome inside that group, then divide by the group's total."
+        "Find the count for the favorable outcome inside that group, then divide by the group's total."
       ],
       "method": [
         "Read for 'given that' or 'of those who'.",
         "Name the denominator in words.",
-        "Find the favourable count in that group.",
+        "Find the favorable count in that group.",
         "Divide, and simplify if needed."
       ],
       "fast_tip": "Say the denominator out loud: 'out of the ___'. That one habit fixes most of these.",

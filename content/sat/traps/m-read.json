@@ -15,14 +15,17 @@
   "quick_check": "What does one gridline count for on this axis?",
   "examples": [
     {
-      "text": "A graph's y-axis has gridlines labelled 0, 10, 20, 30. A point sits three small gaps above 20, and each gap is 2.",
+      "text": "A graph's y-axis has gridlines labeled 0, 10, 20, 30. A point sits three small gaps above 20, and each gap is 2.",
       "question": "What is the point's y-value?",
       "trap_choice": "23",
       "better_choice": "26",
       "why": "Each small gap counts for 2, not 1, so three gaps add 6."
     }
   ],
-  "skills": [],
+  "skills": [
+    "MATH-ALG-02",
+    "MATH-PSD-04"
+  ],
   "status": "approved",
   "version": 1,
   "provenance": "original_ai_assisted",
