@@ -1,281 +1,675 @@
 {
- "id": "sat-math-facts",
- "exam": "sat",
- "kind": "formula",
- "title": "Math formulas and facts",
- "blurb": "The formulas and facts worth knowing by heart, so the reference sheet is a backup, not a crutch.",
- "skills": [
-  "MATH-ALG-02"
- ],
- "version": 1,
- "status": "approved",
- "source": "original",
- "review": {
-  "reviewed_by": "Atif (owner release approval 2026-12-03)",
-  "reviewed_at": "2026-12-03",
-  "method": "owner-release-v1"
- },
- "cards": [
-  {
-   "id": "SAT-MTH-001",
-   "v": 1,
-   "level": "easy",
-   "skill": "MATH-ALG-02",
-   "front": "Slope from two points (x1, y1) and (x2, y2)",
-   "back": "m = (y2 - y1) / (x2 - x1): rise over run.",
-   "example": "(1, 2) and (3, 8): m = 6/2 = 3."
+  "id": "sat-math-facts",
+  "exam": "sat",
+  "kind": "formula",
+  "title": "Math formulas and facts",
+  "blurb": "The formulas and facts worth knowing by heart, so the reference sheet is a backup, not a crutch.",
+  "skills": [
+    "MATH-ADV-01",
+    "MATH-ADV-02",
+    "MATH-ADV-03",
+    "MATH-ALG-02",
+    "MATH-ALG-03",
+    "MATH-ALG-04",
+    "MATH-ALG-05",
+    "MATH-GEO-01",
+    "MATH-GEO-02",
+    "MATH-GEO-03",
+    "MATH-GEO-04",
+    "MATH-PSD-02",
+    "MATH-PSD-03",
+    "MATH-PSD-04",
+    "MATH-PSD-05",
+    "MATH-PSD-06",
+    "MATH-PSD-07"
+  ],
+  "version": 3,
+  "status": "approved",
+  "source": "original",
+  "review": {
+    "reviewed_by": "Atif (owner release approval 2026-12-03)",
+    "reviewed_at": "2026-12-03",
+    "method": "owner-release-v1"
   },
-  {
-   "id": "SAT-MTH-002",
-   "v": 1,
-   "level": "easy",
-   "skill": "MATH-ALG-02",
-   "front": "Slope-intercept form",
-   "back": "y = mx + b, where m is the slope and b is the y-intercept.",
-   "example": "y = -2x + 5 crosses the y-axis at 5 and falls 2 for each step right."
-  },
-  {
-   "id": "SAT-MTH-003",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-ALG-02",
-   "front": "Parallel and perpendicular slopes",
-   "back": "Parallel lines have equal slopes. Perpendicular slopes multiply to -1 (negative reciprocals).",
-   "example": "Perpendicular to slope 2/3 is slope -3/2."
-  },
-  {
-   "id": "SAT-MTH-004",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-ALG-04",
-   "front": "When does a system of two linear equations have no solution?",
-   "back": "When the lines are parallel: same slope, different intercepts.",
-   "example": "y = 2x + 1 and y = 2x - 4 never meet."
-  },
-  {
-   "id": "SAT-MTH-005",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-ALG-04",
-   "front": "When does a system have infinitely many solutions?",
-   "back": "When both equations describe the same line: one is a multiple of the other.",
-   "example": "2x + 4y = 6 and x + 2y = 3."
-  },
-  {
-   "id": "SAT-MTH-006",
-   "v": 1,
-   "level": "easy",
-   "skill": "MATH-ADV-02",
-   "front": "Quadratic formula for ax² + bx + c = 0",
-   "back": "x = (-b ± √(b² - 4ac)) / (2a)."
-  },
-  {
-   "id": "SAT-MTH-007",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-ADV-02",
-   "front": "The discriminant and what it tells you",
-   "back": "D = b² - 4ac. D > 0: two real roots. D = 0: one repeated root. D < 0: no real roots."
-  },
-  {
-   "id": "SAT-MTH-008",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-ADV-02",
-   "front": "Sum and product of the roots of ax² + bx + c = 0",
-   "back": "Sum = -b/a. Product = c/a.",
-   "example": "x² - 5x + 6 = 0: roots add to 5 and multiply to 6 (they are 2 and 3)."
-  },
-  {
-   "id": "SAT-MTH-009",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-ADV-03",
-   "front": "Vertex of y = ax² + bx + c",
-   "back": "x = -b/(2a); put that x back in to get y.",
-   "example": "y = x² - 6x + 1: vertex at x = 3, y = -8."
-  },
-  {
-   "id": "SAT-MTH-010",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-ADV-03",
-   "front": "Vertex form of a parabola",
-   "back": "y = a(x - h)² + k has its vertex at (h, k). a > 0 opens up, a < 0 opens down."
-  },
-  {
-   "id": "SAT-MTH-011",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-ADV-03",
-   "front": "Exponential growth model",
-   "back": "y = a(1 + r)^t: a is the start value, r the growth rate per period, t the number of periods.",
-   "example": "500 growing 4% a year: 500(1.04)^t."
-  },
-  {
-   "id": "SAT-MTH-012",
-   "v": 1,
-   "level": "hard",
-   "skill": "MATH-ADV-03",
-   "front": "Linear versus exponential change",
-   "back": "Linear adds the same amount each step. Exponential multiplies by the same factor each step."
-  },
-  {
-   "id": "SAT-MTH-013",
-   "v": 1,
-   "level": "easy",
-   "skill": "MATH-ADV-01",
-   "front": "Difference of squares",
-   "back": "a² - b² = (a + b)(a - b).",
-   "example": "x² - 49 = (x + 7)(x - 7)."
-  },
-  {
-   "id": "SAT-MTH-014",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-ADV-01",
-   "front": "Exponent rules for x^a · x^b and (x^a)^b",
-   "back": "Multiply same base: add exponents (x^(a+b)). Power of a power: multiply exponents (x^(ab))."
-  },
-  {
-   "id": "SAT-MTH-015",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-ADV-01",
-   "front": "Negative and fractional exponents",
-   "back": "x^(-n) = 1/x^n, and x^(1/n) is the nth root of x.",
-   "example": "8^(1/3) = 2 and 2^(-3) = 1/8."
-  },
-  {
-   "id": "SAT-MTH-016",
-   "v": 1,
-   "level": "easy",
-   "skill": "MATH-PSD-02",
-   "front": "Percent change",
-   "back": "(new - old) / old × 100%. Always divide by the original value.",
-   "example": "40 to 50 is a 25% increase; 50 to 40 is a 20% decrease."
-  },
-  {
-   "id": "SAT-MTH-017",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-PSD-02",
-   "front": "Two percent changes in a row",
-   "back": "Multiply the factors; do not add the percents. Up 10% then down 10% is 1.1 × 0.9 = 0.99, a 1% drop."
-  },
-  {
-   "id": "SAT-MTH-018",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-PSD-03",
-   "front": "Mean versus median when there is an outlier",
-   "back": "An outlier pulls the mean toward it; the median barely moves.",
-   "example": "Put 100 into the set {2, 3, 4}: the mean jumps from 3 to 27.25, the median moves only from 3 to 3.5."
-  },
-  {
-   "id": "SAT-MTH-019",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-PSD-03",
-   "front": "What standard deviation measures",
-   "back": "How spread out the values are around the mean. More bunched values give a smaller standard deviation."
-  },
-  {
-   "id": "SAT-MTH-020",
-   "v": 1,
-   "level": "easy",
-   "skill": "MATH-PSD-05",
-   "front": "Probability of an event",
-   "back": "Favorable outcomes ÷ total equally likely outcomes."
-  },
-  {
-   "id": "SAT-MTH-021",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-PSD-05",
-   "front": "Conditional probability from a two-way table",
-   "back": "Use only the row or column you are told about as the total. \"Given it is a cat\" means divide by the number of cats."
-  },
-  {
-   "id": "SAT-MTH-022",
-   "v": 1,
-   "level": "easy",
-   "skill": "MATH-GEO-03",
-   "front": "Pythagorean theorem",
-   "back": "In a right triangle, a² + b² = c², where c is the side opposite the right angle (the hypotenuse)."
-  },
-  {
-   "id": "SAT-MTH-023",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-GEO-03",
-   "front": "Special right triangles",
-   "back": "45-45-90 sides: x, x, x√2. 30-60-90 sides: x, x√3, 2x (short side opposite 30°)."
-  },
-  {
-   "id": "SAT-MTH-024",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-GEO-03",
-   "front": "SOH CAH TOA",
-   "back": "sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent."
-  },
-  {
-   "id": "SAT-MTH-025",
-   "v": 1,
-   "level": "hard",
-   "skill": "MATH-GEO-03",
-   "front": "sin and cos of complementary angles",
-   "back": "sin(x°) = cos(90° - x°).",
-   "example": "If sin A = 0.6 in a right triangle, the cosine of the other acute angle is also 0.6."
-  },
-  {
-   "id": "SAT-MTH-026",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-GEO-04",
-   "front": "Equation of a circle",
-   "back": "(x - h)² + (y - k)² = r², with center (h, k) and radius r."
-  },
-  {
-   "id": "SAT-MTH-027",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-GEO-04",
-   "front": "Arc length and sector area",
-   "back": "Arc = (angle/360) × 2πr. Sector = (angle/360) × πr². With radians: arc = rθ."
-  },
-  {
-   "id": "SAT-MTH-028",
-   "v": 1,
-   "level": "easy",
-   "skill": "MATH-GEO-04",
-   "front": "Degrees to radians",
-   "back": "Multiply by π/180. 180° = π radians, 90° = π/2."
-  },
-  {
-   "id": "SAT-MTH-029",
-   "v": 1,
-   "level": "easy",
-   "skill": "MATH-GEO-02",
-   "front": "Angles in a triangle; angles on a straight line",
-   "back": "Triangle angles add to 180°. Angles on a straight line add to 180°."
-  },
-  {
-   "id": "SAT-MTH-030",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-GEO-02",
-   "front": "Similar triangles",
-   "back": "Matching angles are equal and matching sides are in the same ratio. Areas scale by the ratio squared."
-  },
-  {
-   "id": "SAT-MTH-031",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-GEO-01",
-   "front": "Volume of a cylinder, cone and sphere",
-   "back": "Cylinder πr²h. Cone (1/3)πr²h. Sphere (4/3)πr³."
-  }
- ]
+  "cards": [
+    {
+      "id": "SAT-MTH-001",
+      "v": 1,
+      "level": "easy",
+      "skill": "MATH-ALG-02",
+      "front": "Slope from two points (x1, y1) and (x2, y2)",
+      "back": "m = (y2 - y1) / (x2 - x1): rise over run.",
+      "example": "(1, 2) and (3, 8): m = 6/2 = 3."
+    },
+    {
+      "id": "SAT-MTH-002",
+      "v": 1,
+      "level": "easy",
+      "skill": "MATH-ALG-02",
+      "front": "Slope-intercept form",
+      "back": "y = mx + b, where m is the slope and b is the y-intercept.",
+      "example": "y = -2x + 5 crosses the y-axis at 5 and falls 2 for each step right."
+    },
+    {
+      "id": "SAT-MTH-003",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ALG-02",
+      "front": "Parallel and perpendicular slopes",
+      "back": "Parallel lines have equal slopes. Perpendicular slopes multiply to -1 (negative reciprocals).",
+      "example": "Perpendicular to slope 2/3 is slope -3/2."
+    },
+    {
+      "id": "SAT-MTH-004",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ALG-04",
+      "front": "When does a system of two linear equations have no solution?",
+      "back": "When the lines are parallel: same slope, different intercepts.",
+      "example": "y = 2x + 1 and y = 2x - 4 never meet."
+    },
+    {
+      "id": "SAT-MTH-005",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ALG-04",
+      "front": "When does a system have infinitely many solutions?",
+      "back": "When both equations describe the same line: one is a multiple of the other.",
+      "example": "2x + 4y = 6 and x + 2y = 3."
+    },
+    {
+      "id": "SAT-MTH-006",
+      "v": 2,
+      "level": "easy",
+      "skill": "MATH-ADV-02",
+      "front": "Quadratic formula for ax² + bx + c = 0",
+      "back": "x = (-b ± √(b² - 4ac)) / (2a).",
+      "example": "x² - 5x + 6 = 0: x = (5 ± √(25 - 24)) / 2 = (5 ± 1) / 2, so x = 3 or x = 2."
+    },
+    {
+      "id": "SAT-MTH-007",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-ADV-02",
+      "front": "The discriminant and what it tells you",
+      "back": "D = b² - 4ac. D > 0: two real roots. D = 0: one repeated root. D < 0: no real roots.",
+      "example": "x² + 4x + 4: D = 16 - 16 = 0, one root. x² + x + 1: D = 1 - 4 = -3, no real roots."
+    },
+    {
+      "id": "SAT-MTH-008",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ADV-02",
+      "front": "Sum and product of the roots of ax² + bx + c = 0",
+      "back": "Sum = -b/a. Product = c/a.",
+      "example": "x² - 5x + 6 = 0: roots add to 5 and multiply to 6 (they are 2 and 3)."
+    },
+    {
+      "id": "SAT-MTH-009",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ADV-03",
+      "front": "Vertex of y = ax² + bx + c",
+      "back": "x = -b/(2a); put that x back in to get y.",
+      "example": "y = x² - 6x + 1: vertex at x = 3, y = -8."
+    },
+    {
+      "id": "SAT-MTH-010",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-ADV-03",
+      "front": "Vertex form of a parabola",
+      "back": "y = a(x - h)² + k has its vertex at (h, k). a > 0 opens up, a < 0 opens down.",
+      "example": "y = -2(x - 3)² + 5 has its vertex at (3, 5) and opens down because a = -2."
+    },
+    {
+      "id": "SAT-MTH-011",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ADV-03",
+      "front": "Exponential growth model",
+      "back": "y = a(1 + r)^t: a is the start value, r the growth rate per period, t the number of periods.",
+      "example": "500 growing 4% a year: 500(1.04)^t."
+    },
+    {
+      "id": "SAT-MTH-012",
+      "v": 2,
+      "level": "hard",
+      "skill": "MATH-ADV-03",
+      "front": "Linear versus exponential change",
+      "back": "Linear adds the same amount each step. Exponential multiplies by the same factor each step.",
+      "example": "4, 7, 10, 13 adds 3 each time (linear). 4, 8, 16, 32 doubles each time (exponential)."
+    },
+    {
+      "id": "SAT-MTH-013",
+      "v": 1,
+      "level": "easy",
+      "skill": "MATH-ADV-01",
+      "front": "Difference of squares",
+      "back": "a² - b² = (a + b)(a - b).",
+      "example": "x² - 49 = (x + 7)(x - 7)."
+    },
+    {
+      "id": "SAT-MTH-014",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-ADV-01",
+      "front": "Exponent rules for x^a · x^b and (x^a)^b",
+      "back": "Multiply same base: add exponents (x^(a+b)). Power of a power: multiply exponents (x^(ab)).",
+      "example": "x³ · x⁴ = x⁷, and (x²)⁵ = x¹⁰."
+    },
+    {
+      "id": "SAT-MTH-015",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ADV-01",
+      "front": "Negative and fractional exponents",
+      "back": "x^(-n) = 1/x^n, and x^(1/n) is the nth root of x.",
+      "example": "8^(1/3) = 2 and 2^(-3) = 1/8."
+    },
+    {
+      "id": "SAT-MTH-016",
+      "v": 1,
+      "level": "easy",
+      "skill": "MATH-PSD-02",
+      "front": "Percent change",
+      "back": "(new - old) / old × 100%. Always divide by the original value.",
+      "example": "40 to 50 is a 25% increase; 50 to 40 is a 20% decrease."
+    },
+    {
+      "id": "SAT-MTH-017",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-PSD-02",
+      "front": "Two percent changes in a row",
+      "back": "Multiply the factors; do not add the percents. Up 10% then down 10% is 1.1 × 0.9 = 0.99, a 1% drop.",
+      "example": "A $200 price rises 20%, then falls 20%: 200 × 1.2 × 0.8 = $192, not $200."
+    },
+    {
+      "id": "SAT-MTH-018",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-03",
+      "front": "Mean versus median when there is an outlier",
+      "back": "An outlier pulls the mean toward it; the median barely moves.",
+      "example": "Put 100 into the set {2, 3, 4}: the mean jumps from 3 to 27.25, the median moves only from 3 to 3.5."
+    },
+    {
+      "id": "SAT-MTH-019",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-PSD-03",
+      "front": "What standard deviation measures",
+      "back": "How spread out the values are around the mean. More bunched values give a smaller standard deviation.",
+      "example": "The values 10, 10, 10 have standard deviation 0. The values 4, 10, 16 have the same mean but a larger standard deviation."
+    },
+    {
+      "id": "SAT-MTH-020",
+      "v": 2,
+      "level": "easy",
+      "skill": "MATH-PSD-05",
+      "front": "Probability of an event",
+      "back": "Favorable outcomes ÷ total equally likely outcomes.",
+      "example": "A bag has 3 red and 5 blue marbles. P(red) = 3/8."
+    },
+    {
+      "id": "SAT-MTH-021",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-PSD-05",
+      "front": "Conditional probability from a two-way table",
+      "back": "Use only the row or column you are told about as the total. \"Given it is a cat\" means divide by the number of cats.",
+      "example": "Of 40 cats, 30 are black. Given it is a cat, P(black) = 30/40 = 3/4."
+    },
+    {
+      "id": "SAT-MTH-022",
+      "v": 2,
+      "level": "easy",
+      "skill": "MATH-GEO-03",
+      "front": "Pythagorean theorem",
+      "back": "In a right triangle, a² + b² = c², where c is the side opposite the right angle (the hypotenuse).",
+      "example": "Legs 6 and 8: c² = 36 + 64 = 100, so the hypotenuse is 10."
+    },
+    {
+      "id": "SAT-MTH-023",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-GEO-03",
+      "front": "Special right triangles",
+      "back": "45-45-90 sides: x, x, x√2. 30-60-90 sides: x, x√3, 2x (short side opposite 30°).",
+      "example": "A 45-45-90 triangle with legs 5 has hypotenuse 5√2. A 30-60-90 triangle with short side 4 has long leg 4√3 and hypotenuse 8."
+    },
+    {
+      "id": "SAT-MTH-024",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-GEO-03",
+      "front": "SOH CAH TOA",
+      "back": "sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.",
+      "example": "Opposite 3, adjacent 4, hypotenuse 5: sin = 3/5, cos = 4/5, tan = 3/4."
+    },
+    {
+      "id": "SAT-MTH-025",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-GEO-03",
+      "front": "sin and cos of complementary angles",
+      "back": "sin(x°) = cos(90° - x°).",
+      "example": "If sin A = 0.6 in a right triangle, the cosine of the other acute angle is also 0.6."
+    },
+    {
+      "id": "SAT-MTH-026",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-GEO-04",
+      "front": "Equation of a circle",
+      "back": "(x - h)² + (y - k)² = r², with center (h, k) and radius r.",
+      "example": "Center (2, -1) and radius 3: (x - 2)² + (y + 1)² = 9."
+    },
+    {
+      "id": "SAT-MTH-027",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-GEO-04",
+      "front": "Arc length and sector area",
+      "back": "Arc = (angle/360) × 2πr. Sector = (angle/360) × πr². With radians: arc = rθ.",
+      "example": "Radius 6, angle 60°: arc = (60/360) × 12π = 2π; sector = (60/360) × 36π = 6π."
+    },
+    {
+      "id": "SAT-MTH-028",
+      "v": 2,
+      "level": "easy",
+      "skill": "MATH-GEO-04",
+      "front": "Degrees to radians",
+      "back": "Multiply by π/180. 180° = π radians, 90° = π/2.",
+      "example": "60° × π/180 = π/3. 225° × π/180 = 5π/4."
+    },
+    {
+      "id": "SAT-MTH-029",
+      "v": 2,
+      "level": "easy",
+      "skill": "MATH-GEO-02",
+      "front": "Angles in a triangle; angles on a straight line",
+      "back": "Triangle angles add to 180°. Angles on a straight line add to 180°.",
+      "example": "Two angles of a triangle are 50° and 60°, so the third is 180 - 110 = 70°. On a straight line, 130° pairs with 50°."
+    },
+    {
+      "id": "SAT-MTH-030",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-GEO-02",
+      "front": "Similar triangles",
+      "back": "Matching angles are equal and matching sides are in the same ratio. Areas scale by the ratio squared.",
+      "example": "A triangle with sides 3, 4, 5 and one with sides 6, 8, 10 have ratio 2, so the larger has 4 times the area."
+    },
+    {
+      "id": "SAT-MTH-031",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-GEO-01",
+      "front": "Volume of a cylinder, cone and sphere",
+      "back": "Cylinder πr²h. Cone (1/3)πr²h. Sphere (4/3)πr³.",
+      "example": "Cylinder r = 2, h = 5: 20π. Cone r = 3, h = 4: 12π. Sphere r = 3: 36π."
+    },
+    {
+      "id": "SAT-MTH-032",
+      "v": 1,
+      "level": "easy",
+      "skill": "MATH-ALG-03",
+      "front": "What do m and b mean in f(x) = mx + b?",
+      "back": "m is the rate of change (the slope): how much f(x) changes when x goes up by 1. b is the starting value, f(0), where the graph crosses the vertical axis.",
+      "example": "f(x) = 3x + 5: every increase of 1 in x adds 3 to f(x), and f(0) = 5."
+    },
+    {
+      "id": "SAT-MTH-033",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ALG-03",
+      "front": "How to find a linear function from a table",
+      "back": "Pick two rows and compute (change in output) ÷ (change in input). If every pair gives the same value, that is the slope m. Then use one row to find b.",
+      "example": "Rows (1, 7), (3, 13), (6, 22): 6/2 = 3 and 9/3 = 3, so m = 3. Then 7 = 3(1) + b gives b = 4, so f(x) = 3x + 4."
+    },
+    {
+      "id": "SAT-MTH-034",
+      "v": 1,
+      "level": "easy",
+      "skill": "MATH-ALG-03",
+      "front": "Finding f(a)",
+      "back": "Replace every x in the rule with a, then compute. The output belongs to the input a.",
+      "example": "f(x) = 2x - 9, so f(5) = 2(5) - 9 = 1."
+    },
+    {
+      "id": "SAT-MTH-035",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ALG-03",
+      "front": "Finding x when f(x) equals a number",
+      "back": "Set the rule equal to that number and solve for x.",
+      "example": "f(x) = 4x + 3 and f(x) = 27: 4x = 24, so x = 6."
+    },
+    {
+      "id": "SAT-MTH-036",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ALG-03",
+      "front": "Slope in a story",
+      "back": "The slope is the change in the output for each 1 unit of input. Say it with units: dollars per hour, miles per gallon.",
+      "example": "C = 12h + 40 gives the cost C in dollars for h hours. Each extra hour adds $12."
+    },
+    {
+      "id": "SAT-MTH-037",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ALG-03",
+      "front": "Intercept in a story",
+      "back": "The y-intercept is the output when the input is 0. It is often a fixed fee or a starting amount.",
+      "example": "In C = 12h + 40, the 40 is the fee charged even for 0 hours: $40."
+    },
+    {
+      "id": "SAT-MTH-038",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-ALG-03",
+      "front": "Adding a number to a whole function",
+      "back": "g(x) = f(x) + k moves the graph up by k and changes only the intercept, not the slope.",
+      "example": "If f(x) = 2x + 1, then g(x) = f(x) + 4 = 2x + 5. Both have slope 2."
+    },
+    {
+      "id": "SAT-MTH-039",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-ALG-03",
+      "front": "Rate of change between two inputs",
+      "back": "From a to b the average rate of change is (f(b) - f(a)) ÷ (b - a). For a linear function it equals the slope everywhere.",
+      "example": "f(2) = 7 and f(6) = 19: the rate is (19 - 7) ÷ (6 - 2) = 3."
+    },
+    {
+      "id": "SAT-MTH-040",
+      "v": 1,
+      "level": "easy",
+      "skill": "MATH-ALG-05",
+      "front": "When does an inequality sign flip?",
+      "back": "Flip the sign only when you multiply or divide both sides by a negative number.",
+      "example": "-3x > 12 becomes x < -4. But x + 3 > 12 stays x > 9."
+    },
+    {
+      "id": "SAT-MTH-041",
+      "v": 1,
+      "level": "easy",
+      "skill": "MATH-ALG-05",
+      "front": "Words to inequality signs",
+      "back": "At least means ≥. At most and no more than mean ≤. More than means >. Fewer than means <. Only at least and at most include the boundary.",
+      "example": "\"Scores at least 90\" is s ≥ 90. \"Fewer than 90\" is s < 90."
+    },
+    {
+      "id": "SAT-MTH-042",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ALG-05",
+      "front": "Solving a two-sided inequality",
+      "back": "Do the same step to all three parts at once.",
+      "example": "-2 < 3x - 1 ≤ 8: add 1 to get -1 < 3x ≤ 9, then divide by 3 to get -1/3 < x ≤ 3."
+    },
+    {
+      "id": "SAT-MTH-043",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ALG-05",
+      "front": "Is a point a solution?",
+      "back": "Substitute its x and y. If the inequality is true, the point is a solution; if it is false, it is not.",
+      "example": "Is (1, 3) a solution of y > 2x - 1? 3 > 2(1) - 1 = 1 is true, so yes."
+    },
+    {
+      "id": "SAT-MTH-044",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-ALG-05",
+      "front": "Graph of a linear inequality",
+      "back": "Draw the boundary line: solid for ≤ or ≥, dashed for < or >. Shade the side that makes a test point true.",
+      "example": "For y ≥ x + 1, test (0, 0): 0 ≥ 1 is false, so shade the side away from the origin."
+    },
+    {
+      "id": "SAT-MTH-045",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-ALG-05",
+      "front": "Greatest or least whole number that works",
+      "back": "Solve the inequality first, then choose the greatest or least whole number that still satisfies it.",
+      "example": "4x + 7 ≤ 50 gives x ≤ 10.75, so the greatest whole number is 10."
+    },
+    {
+      "id": "SAT-MTH-046",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-ALG-05",
+      "front": "Budget inequalities",
+      "back": "Total cost = (price × quantity) + fixed fee. Then compare with the limit.",
+      "example": "Each ticket costs $5 and a fee is $15. With $115 to spend: 5n + 15 ≤ 115, so n ≤ 20."
+    },
+    {
+      "id": "SAT-MTH-047",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-ALG-05",
+      "front": "A system of inequalities",
+      "back": "A solution must make every inequality true at once. Test a point against each one.",
+      "example": "x + y ≤ 6 and x ≥ 2: the point (3, 2) works because 5 ≤ 6 and 3 ≥ 2, while (1, 2) fails the second."
+    },
+    {
+      "id": "SAT-MTH-048",
+      "v": 1,
+      "level": "easy",
+      "skill": "MATH-PSD-04",
+      "front": "Trend of a scatterplot",
+      "back": "Points rising left to right show a positive association, falling shows a negative one, and no clear pattern shows little or none.",
+      "example": "Hours of practice against errors made might fall as practice rises: a negative association."
+    },
+    {
+      "id": "SAT-MTH-049",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-04",
+      "front": "Line of best fit",
+      "back": "A straight line that follows the overall trend, with points scattered about equally above and below it. It gives predicted values, not exact ones.",
+      "example": "If the line says y = 2.5x + 10, then at x = 8 the predicted value is 30."
+    },
+    {
+      "id": "SAT-MTH-050",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-04",
+      "front": "Slope of a best-fit line in context",
+      "back": "The slope is the predicted change in y for each 1 unit increase in x. Say it with units.",
+      "example": "In y = 2.5x + 10, each extra hour of study predicts 2.5 more points."
+    },
+    {
+      "id": "SAT-MTH-051",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-04",
+      "front": "Intercept of a best-fit line",
+      "back": "It is the predicted y when x = 0. Sometimes that makes sense, and sometimes it is outside the data and means little.",
+      "example": "In y = 2.5x + 10, a student who studies 0 hours is predicted to score 10."
+    },
+    {
+      "id": "SAT-MTH-052",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-04",
+      "front": "Residual",
+      "back": "Residual = actual value - predicted value. A positive residual means the point is above the line.",
+      "example": "Actual 40, predicted 36.5: the residual is 3.5."
+    },
+    {
+      "id": "SAT-MTH-053",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-PSD-04",
+      "front": "Interpolation versus extrapolation",
+      "back": "Predicting inside the range of the data is interpolation and is fairly safe. Predicting far outside it is extrapolation and is much less reliable.",
+      "example": "Data covers ages 10 to 15. Predicting at age 12 is fine; predicting at age 40 is not."
+    },
+    {
+      "id": "SAT-MTH-054",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-PSD-04",
+      "front": "Linear or exponential model from data",
+      "back": "If equal steps in x add the same amount to y, use a linear model. If they multiply y by the same factor, use an exponential model.",
+      "example": "Values 5, 10, 20, 40: each is 2 times the one before, so the model is exponential, y = 5 · 2^x."
+    },
+    {
+      "id": "SAT-MTH-055",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-PSD-04",
+      "front": "Effect of an outlier",
+      "back": "One point far from the pattern can pull the best-fit line toward it, changing the slope and the intercept.",
+      "example": "One unusually high point at the right end can tilt a flat trend line upward."
+    },
+    {
+      "id": "SAT-MTH-056",
+      "v": 1,
+      "level": "easy",
+      "skill": "MATH-PSD-06",
+      "front": "Sample and population",
+      "back": "The population is the whole group you want to know about. The sample is the part you actually measured. A conclusion applies to the population only if the sample is random.",
+      "example": "Surveying 150 of a school's 1,200 students: the school is the population."
+    },
+    {
+      "id": "SAT-MTH-057",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-06",
+      "front": "Estimating a population count",
+      "back": "Sample proportion × population size. This is an estimate, not an exact count.",
+      "example": "45 of 150 sampled students walk to school, so about (45/150) × 1,200 = 360 of 1,200 walk."
+    },
+    {
+      "id": "SAT-MTH-058",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-06",
+      "front": "Reading a margin of error",
+      "back": "The population value is likely to lie between the estimate minus the margin and the estimate plus the margin.",
+      "example": "An estimate of 62% with a margin of error of 3% gives 59% to 65%."
+    },
+    {
+      "id": "SAT-MTH-059",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-06",
+      "front": "Sample size and margin of error",
+      "back": "A larger random sample usually gives a smaller margin of error, and so a narrower interval.",
+      "example": "Surveying 1,000 people instead of 100 gives a narrower interval around the estimate."
+    },
+    {
+      "id": "SAT-MTH-060",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-06",
+      "front": "What the margin of error does not cover",
+      "back": "It reflects random sampling variation only. It does not fix bias from a poorly chosen sample or badly worded questions.",
+      "example": "A survey at a gym about exercise may be biased no matter how small its margin of error."
+    },
+    {
+      "id": "SAT-MTH-061",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-PSD-06",
+      "front": "Which values are plausible?",
+      "back": "Any value inside the interval is plausible. A value outside it is not supported by the data.",
+      "example": "With an interval of 59% to 65%, a true value of 70% is not plausible."
+    },
+    {
+      "id": "SAT-MTH-062",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-PSD-06",
+      "front": "Sample statistic or population parameter?",
+      "back": "A statistic (such as the sample mean) describes the sample. A parameter describes the population. Statistics are used to estimate parameters.",
+      "example": "The mean height of 40 sampled trees is a statistic; the mean height of every tree in the forest is the parameter."
+    },
+    {
+      "id": "SAT-MTH-063",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-PSD-06",
+      "front": "Confidence level and width",
+      "back": "A higher confidence level gives a wider interval for the same data.",
+      "example": "A 99% interval is wider than a 90% interval from the same sample."
+    },
+    {
+      "id": "SAT-MTH-064",
+      "v": 1,
+      "level": "easy",
+      "skill": "MATH-PSD-07",
+      "front": "Random sample: what can you conclude?",
+      "back": "A random sample from a population lets you generalize to that population, and only that population.",
+      "example": "A random sample of students at one school supports conclusions about that school, not all schools."
+    },
+    {
+      "id": "SAT-MTH-065",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-07",
+      "front": "Cause and effect needs random assignment",
+      "back": "Only an experiment with random assignment to groups can support a cause-and-effect conclusion. An observational study shows association only.",
+      "example": "Randomly assigning plants to two fertilizers and comparing growth can show that the fertilizer caused a difference."
+    },
+    {
+      "id": "SAT-MTH-066",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-07",
+      "front": "Check the sample before the claim",
+      "back": "Ask who was sampled and how. Volunteer responses and convenience samples are often biased and cannot be generalized.",
+      "example": "Calling in to a radio show gives volunteer responses, not a random sample."
+    },
+    {
+      "id": "SAT-MTH-067",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-07",
+      "front": "Correlation is not causation",
+      "back": "Two things moving together does not show that one causes the other. A third factor may drive both.",
+      "example": "Ice cream sales and sunburns rise together because both rise in hot weather."
+    },
+    {
+      "id": "SAT-MTH-068",
+      "v": 1,
+      "level": "medium",
+      "skill": "MATH-PSD-07",
+      "front": "Why a control group matters",
+      "back": "A control group shows what happens without the treatment, so you can compare.",
+      "example": "Testing a new study method only on one group tells you nothing unless another group does not use it."
+    },
+    {
+      "id": "SAT-MTH-069",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-PSD-07",
+      "front": "Margin of error and a majority claim",
+      "back": "If 50% is inside the estimate's interval, you cannot say a majority supports it.",
+      "example": "52% ± 4% runs from 48% to 56%, which includes 50%, so a majority is not certain."
+    },
+    {
+      "id": "SAT-MTH-070",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-PSD-07",
+      "front": "Small samples",
+      "back": "A small sample gives a wide, unreliable interval. Be careful with claims from only a few cases.",
+      "example": "Three of four people liking a product says very little about thousands of buyers."
+    },
+    {
+      "id": "SAT-MTH-071",
+      "v": 1,
+      "level": "hard",
+      "skill": "MATH-PSD-07",
+      "front": "Match the conclusion to the study design",
+      "back": "The right conclusion names the right population and the right strength: 'is associated with' for observational data, 'caused' only for randomized experiments.",
+      "example": "An observational study of readers and grades supports 'is associated with', not 'causes'."
+    }
+  ]
 }

@@ -1,116 +1,128 @@
 {
- "id": "sat-traps",
- "exam": "sat",
- "kind": "trap",
- "title": "Answer traps",
- "blurb": "Name the trap and you will stop falling for it. Each card is one way a wrong choice tempts you.",
- "skills": [
-  "RW-IAI-01"
- ],
- "version": 1,
- "status": "approved",
- "source": "original",
- "review": {
-  "reviewed_by": "Atif (owner release approval 2026-12-03)",
-  "reviewed_at": "2026-12-03",
-  "method": "owner-release-v1"
- },
- "cards": [
-  {
-   "id": "SAT-TRP-001",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-IAI-01",
-   "front": "True but not the point",
-   "back": "A real detail from the text that does not answer this question. Ask: does it answer what is asked?"
+  "id": "sat-traps",
+  "exam": "sat",
+  "kind": "trap",
+  "title": "Answer traps",
+  "blurb": "Name the trap and you will stop falling for it. Each card is one way a wrong choice tempts you.",
+  "skills": [
+    "RW-IAI-01"
+  ],
+  "version": 2,
+  "status": "approved",
+  "source": "original",
+  "review": {
+    "reviewed_by": "Atif (owner release approval 2026-12-03)",
+    "reviewed_at": "2026-12-03",
+    "method": "owner-release-v1"
   },
-  {
-   "id": "SAT-TRP-002",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-IAI-01",
-   "front": "Goes too far",
-   "back": "The choice claims more than the text supports, often with words like always, all or proves."
-  },
-  {
-   "id": "SAT-TRP-003",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-IAI-01",
-   "front": "Only half the story",
-   "back": "The choice covers one part of the text and leaves out the rest the question asks about."
-  },
-  {
-   "id": "SAT-TRP-004",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-IAI-01",
-   "front": "Sounds smart, never said",
-   "back": "A reasonable-sounding idea the text never states or implies."
-  },
-  {
-   "id": "SAT-TRP-005",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-IAI-01",
-   "front": "Backwards",
-   "back": "Swaps cause and effect, or who did what to whom."
-  },
-  {
-   "id": "SAT-TRP-006",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "Near miss word",
-   "back": "A word that looks or sounds right but has the wrong meaning or tone in this sentence."
-  },
-  {
-   "id": "SAT-TRP-007",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-IAI-03",
-   "front": "Right number, wrong claim",
-   "back": "The choice reads the graph correctly but does not support the claim the text makes."
-  },
-  {
-   "id": "SAT-TRP-008",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-PSD-02",
-   "front": "Percent trap",
-   "back": "A percent taken of the wrong base, or two percent changes simply added together."
-  },
-  {
-   "id": "SAT-TRP-009",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-ALG-01",
-   "front": "Stopped one step early",
-   "back": "You found x, but the question asked for 2x + 1. Reread the last line before you choose."
-  },
-  {
-   "id": "SAT-TRP-010",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-ALG-01",
-   "front": "Sign slip",
-   "back": "The right size of answer with the wrong sign, often from distributing a minus."
-  },
-  {
-   "id": "SAT-TRP-011",
-   "v": 1,
-   "level": "medium",
-   "skill": "MATH-PSD-01",
-   "front": "Unit mix-up",
-   "back": "The answer is in minutes when the question asked for hours, or units were mixed in the working."
-  },
-  {
-   "id": "SAT-TRP-012",
-   "v": 1,
-   "level": "hard",
-   "skill": "MATH-ADV-01",
-   "front": "Misused a rule",
-   "back": "(a + b)² is not a² + b². √(a + b) is not √a + √b."
-  }
- ]
+  "cards": [
+    {
+      "id": "SAT-TRP-001",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-IAI-01",
+      "front": "True but not the point",
+      "back": "A real detail from the text that does not answer this question. Ask: does it answer what is asked?",
+      "example": "Question: why did the town build the dam? The choice says the dam is 40 feet tall, which is true but never says why it was built."
+    },
+    {
+      "id": "SAT-TRP-002",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-IAI-01",
+      "front": "Goes too far",
+      "back": "The choice claims more than the text supports, often with words like always, all or proves.",
+      "example": "The text says the new tool saved time in most trials. A choice saying it always eliminates errors goes too far."
+    },
+    {
+      "id": "SAT-TRP-003",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-IAI-01",
+      "front": "Only half the story",
+      "back": "The choice covers one part of the text and leaves out the rest the question asks about.",
+      "example": "The text describes both the causes and the cost of a drought. A choice mentioning only the cost covers half of it."
+    },
+    {
+      "id": "SAT-TRP-004",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-IAI-01",
+      "front": "Sounds smart, never said",
+      "back": "A reasonable-sounding idea the text never states or implies.",
+      "example": "A passage about a bakery's early hours. A choice claiming the owner wants to expand sounds sensible, but nothing in the text says so."
+    },
+    {
+      "id": "SAT-TRP-005",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-IAI-01",
+      "front": "Backwards",
+      "back": "Swaps cause and effect, or who did what to whom.",
+      "example": "The text says rising prices led shoppers to buy less. The trap says low sales caused prices to rise."
+    },
+    {
+      "id": "SAT-TRP-006",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "Near miss word",
+      "back": "A word that looks or sounds right but has the wrong meaning or tone in this sentence.",
+      "example": "The sentence needs a word meaning \"hard to see\". \"Obvious\" looks similar in feel but means the opposite."
+    },
+    {
+      "id": "SAT-TRP-007",
+      "v": 2,
+      "level": "hard",
+      "skill": "RW-IAI-03",
+      "front": "Right number, wrong claim",
+      "back": "The choice reads the graph correctly but does not support the claim the text makes.",
+      "example": "The text claims sales doubled in a year. A choice quoting the sales figure for one month is accurate but does not show a doubling."
+    },
+    {
+      "id": "SAT-TRP-008",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-PSD-02",
+      "front": "Percent trap",
+      "back": "A percent taken of the wrong base, or two percent changes simply added together.",
+      "example": "A shirt costs $40 and is 25% off, then another 10% off. Adding 25 + 10 = 35% off is the trap; the price is 40 × 0.75 × 0.9 = $27."
+    },
+    {
+      "id": "SAT-TRP-009",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-ALG-01",
+      "front": "Stopped one step early",
+      "back": "You found x, but the question asked for 2x + 1. Reread the last line before you choose.",
+      "example": "If 3x = 12, what is 2x + 1? Finding x = 4 is not the end; 2(4) + 1 = 9."
+    },
+    {
+      "id": "SAT-TRP-010",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-ALG-01",
+      "front": "Sign slip",
+      "back": "The right size of answer with the wrong sign, often from distributing a minus.",
+      "example": "Solve 5 - 2(x - 3) = 1: 5 - 2x + 6 = 1 gives x = 5. Forgetting to distribute the minus gives 5 - 2x - 6 = 1 and x = -1."
+    },
+    {
+      "id": "SAT-TRP-011",
+      "v": 2,
+      "level": "medium",
+      "skill": "MATH-PSD-01",
+      "front": "Unit mix-up",
+      "back": "The answer is in minutes when the question asked for hours, or units were mixed in the working.",
+      "example": "A runner covers 6 miles in 45 minutes and the question asks for miles per hour. 6 ÷ 45 = 0.13 is the trap; 6 ÷ 0.75 = 8 miles per hour is right."
+    },
+    {
+      "id": "SAT-TRP-012",
+      "v": 2,
+      "level": "hard",
+      "skill": "MATH-ADV-01",
+      "front": "Misused a rule",
+      "back": "(a + b)² is not a² + b². √(a + b) is not √a + √b.",
+      "example": "(x + 3)² = x² + 6x + 9, not x² + 9."
+    }
+  ]
 }
