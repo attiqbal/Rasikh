@@ -126,7 +126,7 @@ function PracticeSample() {
             }}
             className="mt-3 text-sm font-medium text-primary underline underline-offset-4"
           >
-            Try again
+            Pick again
           </button>
         </div>
       )}

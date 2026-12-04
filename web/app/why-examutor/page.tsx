@@ -19,15 +19,15 @@ const points: { complaint: string; answer: string }[] = [
   },
   {
     complaint: "“The guarantee has so much fine print I could never claim it.”",
-    answer: "We do not sell a score guarantee. We would rather show you your own progress than promise a number. If you want your money back, you write to us and we answer every request.",
+    answer: "We do not sell a score guarantee. We would rather show you your own progress than promise a number. If you change your mind, you can ask for a refund while no more than 20% of the package has been used. The rule is in our terms.",
   },
   {
     complaint: "“Hundreds of hours of video before I see one question.”",
-    answer: "Lessons are short and read a step at a time. Videos are a few minutes each, with captions, and every one ends in a practice set on that exact skill.",
+    answer: "Lessons are short and read a step at a time. Videos are a few minutes each, and every one ends in a practice set on that exact skill.",
   },
   {
     complaint: "“I got it wrong and had no idea why.”",
-    answer: "Every answer choice has a reason, and the tutor can retell it more simply. A missed question becomes a flashcard that returns until it sticks.",
+    answer: "Every answer choice has a reason, and the optional AI tutor can retell it more simply. A missed question becomes a flashcard that returns until it sticks.",
   },
   {
     complaint: "“The practice felt nothing like test day.”",
@@ -52,8 +52,7 @@ export default function WhyExamutor() {
     <SitePage current="/why-examutor">
       <PageHero eyebrow="Why Examutor" title={<>Fixing what students <span className="text-pulse">dislike</span></>}>
         <p>
-          We read what students and parents say about test prep in public reviews. The same complaints come up again and
-          again. Here is each one, and what we do about it.
+          Public reviews of test prep keep raising the same themes. These are our own paraphrases, not quotes from real people. Here is each one, and what we do about it.
         </p>
       </PageHero>
 

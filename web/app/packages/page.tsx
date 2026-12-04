@@ -85,6 +85,7 @@ export default async function Packages() {
 
       <section className="band-dark px-4 pb-16 sm:px-6" aria-label="Packages">
         <div className="mx-auto max-w-6xl">
+          <h2 className="sr-only">Free and study plan packages</h2>
           <PackageCards packages={packages} />
         </div>
       </section>

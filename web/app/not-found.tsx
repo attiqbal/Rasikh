@@ -11,7 +11,7 @@ export default function NotFound() {
     { href: "/courses", label: "All courses" },
     ...liveExams.map((e) => ({ href: courseHref(e.id), label: e.name })),
     { href: "/packages", label: "Packages and prices" },
-    { href: "/app", label: "Your account" },
+    { href: "/sign-in", label: "Sign in" },
   ];
   return (
     <SitePage current="">

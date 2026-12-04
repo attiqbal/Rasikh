@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { accessLine, price, type SitePackage } from "@/lib/packages";
+import { accessLine, cardBullets, price, type SitePackage } from "@/lib/packages";
 
 // Package cards and add-on rows for the Packages page and the landing page, laid out like Mock
 // Test Room's: an eyebrow label, the name, a big price, one line on access, the features as
@@ -43,7 +43,7 @@ function PackageCard({ pkg, href }: { pkg: SitePackage; href: string }) {
       </p>
       <p className="mt-3 text-sm text-muted-foreground">{pkg.summary ? `${pkg.summary}. ` : ""}{accessLine(pkg)}</p>
       <ul className="mt-5 flex flex-1 flex-col items-start gap-2">
-        {pkg.bullets.map((b) => (
+        {cardBullets(pkg).map((b) => (
           <li key={b} className={`rounded-2xl px-3 py-1.5 text-sm ${hi ? "bg-[#141414]/10 text-heading" : "bg-muted text-foreground"}`}>
             {b}
           </li>

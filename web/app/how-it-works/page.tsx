@@ -36,8 +36,8 @@ const loop: { icon: ReactNode; title: string; body: string; tools: string[] }[] 
   {
     icon: <BookOpen />,
     title: "Learn",
-    body: "Open the lesson for a weak skill. Read it a step at a time, watch its short videos and ask the tutor when something does not click.",
-    tools: ["Lessons", "Videos", "AI tutor", "Trap guide"],
+    body: "Open the lesson for a weak skill. Read it a step at a time, watch the short video where a skill has one, and ask the tutor when something does not click.",
+    tools: ["Lessons", "Videos (SAT)", "Built-in tutor", "AI tutor (add-on)", "Trap guide"],
   },
   {
     icon: <Layers />,
@@ -72,7 +72,7 @@ const promises: { icon: ReactNode; title: string; body: string }[] = [
 export default function HowItWorks() {
   return (
     <SitePage current="/how-it-works">
-      <PageHero eyebrow="How it works" title={<>Test. Learn. <span className="text-pulse">Repeat.</span></>}>
+      <PageHero eyebrow="How it works" title={<>Test. Learn. <span className="text-pulse">Improve.</span></>}>
         <p>
           Examutor joins testing and tuition into one loop. Tests find the gaps, lessons and the tutor close them,
           practice locks them in, and the next test proves it.

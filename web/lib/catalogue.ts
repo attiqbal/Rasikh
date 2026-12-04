@@ -90,6 +90,10 @@ export function examShort(id: string): string {
   return exams.find((e) => e.id === id)?.short ?? id.toUpperCase();
 }
 
+/** Courses whose short videos are released. GRE and GMAT videos are drafts, so public pages must not promise them (add the id here when they ship). */
+const VIDEO_COURSES = new Set(["sat"]);
+export const courseHasVideos = (id: string) => VIDEO_COURSES.has(id);
+
 /** Public course page of an exam. */
 export const courseHref = (id: string) => `/courses/${id}`;
 

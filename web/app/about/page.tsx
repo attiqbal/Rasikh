@@ -11,7 +11,7 @@ const moments = [
   },
   {
     title: "Stuck at 11pm",
-    body: "Nobody to ask, and the answer key only says “C”. So you can ask the tutor, and it nudges you one step at a time instead of dumping the whole solution. Stop the moment it clicks.",
+    body: "Nobody to ask, and the answer key only says “C”. So you can ask the tutor. The built-in tutor gives hints from notes written for each question, and the optional AI tutor nudges you one step at a time instead of dumping the whole solution. Stop the moment it clicks.",
   },
   {
     title: "Same score, third time",
@@ -26,7 +26,7 @@ const moments = [
 const promises = [
   "You can be wrong here. Nothing is judged, and every miss is just information.",
   "No ads and no selling your data, ever.",
-  "No copied test material. Every question and lesson is written for Examutor and checked by a person.",
+  "No copied test material. Every question and lesson is written for Examutor, developed from careful research and cross-examined by independent reviews.",
   "No score promises. Our mock score is an honest estimate, and we say so.",
 ];
 
@@ -85,7 +85,7 @@ export default function About() {
         <div className="mx-auto max-w-3xl text-center">
           <SectionTitle id="now-title" eyebrow="Where we are">Early, on purpose</SectionTitle>
           <p className="mt-8 leading-relaxed text-foreground">
-            Examutor is open, and everything you need to study is free. The Digital SAT came first; the GRE and the GMAT
+            Examutor is open, and all the practice, lessons, videos and mocks are free. A paid plan adds a day-by-day schedule to your test date. The Digital SAT came first; the GRE and the GMAT
             followed, and more exams come once each one is right. Our <a href="/packages" className="font-medium text-primary underline underline-offset-4">prices</a> and{" "}
             <a href="/legal" className="font-medium text-primary underline underline-offset-4">legal terms</a> are public.
           </p>

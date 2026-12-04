@@ -5,7 +5,7 @@
 // Rules (CLAUDE.md invariant 9): no official-score claims, no College Board affiliation, no
 // ratings or reviews we do not have. Every claim here must also be true on the page itself.
 import type { Metadata } from "next";
-import { catalogue, courseHref, exams, liveExams, outlineOf } from "./catalogue.ts";
+import { catalogue, courseHasVideos, courseHref, exams, liveExams, outlineOf } from "./catalogue.ts";
 import { legalDocs, legalHref } from "./legal.ts";
 import { sectionName } from "./sections.ts";
 import { EXAM_LABEL, plain, readMinutes, type BlogPost } from "./blog.ts";
@@ -33,7 +33,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
   ...liveExams.map((e) => ({
     path: courseHref(e.id),
     title: `${e.name} course`,
-    summary: `${e.tagline} Test format, every skill with its lesson and videos, and the mock exams.`,
+    summary: `${e.tagline} Test format, every skill with its lesson${courseHasVideos(e.id) ? " and videos" : ""}, and the mock exams.`,
     priority: 0.9,
   })),
   { path: "/how-it-works", title: "How it works", summary: "The test, learn, practise, re-test loop, the four app tabs, our promises and the FAQ.", priority: 0.7 },
@@ -43,7 +43,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
   ...POSTS.map((p) => ({ path: postHref(p.slug), title: p.title, summary: p.description, priority: 0.6, lastModified: p.updated })),
   { path: "/tools/financial-calculator", title: "Free financial calculator", summary: "Time value of money, cash flows, bonds, loans and statistics in your browser. No sign-up.", priority: 0.5 },
   { path: "/about", title: "About", summary: "Who Examutor is for and why it exists.", priority: 0.5 },
-  { path: "/tools/financial-calculator", title: "Free financial calculator", summary: "Time value of money, NPV and IRR, bonds, loans and statistics in the browser, no sign-up.", priority: 0.4 },
+  { path: "/contact", title: "Contact", summary: "How to reach Examutor support and the privacy team, and what to include so we can help.", priority: 0.4 },
   { path: "/sign-up", title: "Sign up", summary: "Free account for a learner or a parent.", priority: 0.4 },
   { path: "/legal", title: "Legal", summary: "Terms of service, privacy policy, cookie notice and the other documents that cover an account.", priority: 0.3 },
   ...legalDocs.map((d) => ({ path: legalHref(d.slug), title: d.title, summary: d.summary, priority: 0.2 })),
@@ -61,8 +61,10 @@ export function pageMeta(path: string, title: string, description: string): Meta
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: SITE_NAME, url: path, title: `${title} | ${SITE_NAME}`, description, locale: "en_US" },
-    twitter: { card: "summary_large_image", title: `${title} | ${SITE_NAME}`, description },
+    // The share card is named here because an openGraph object on a page replaces the image the
+    // root layout would otherwise pass down. A segment's own opengraph-image file still wins.
+    openGraph: { type: "website", siteName: SITE_NAME, url: path, title: `${title} | ${SITE_NAME}`, description, locale: "en_US", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE_NAME}: ${SITE_TAGLINE}` }] },
+    twitter: { card: "summary_large_image", title: `${title} | ${SITE_NAME}`, description, images: ["/opengraph-image"] },
   };
 }
 
@@ -82,8 +84,12 @@ export const FAQS: Faq[] = [
     a: "Signing up is free and includes the starting check, practice questions with explanations, lessons, videos and mock exams, so you can see how it works before choosing a study plan.",
   },
   {
+    q: "I am under 18. Can I use Examutor?",
+    a: "Yes, from age 13. A parent or guardian signs up on a family account, adds you with your email address and gives consent by email. You then get your own sign-in link and choose a password. Ask them to open the sign-up page and choose the parent option.",
+  },
+  {
     q: "How much do study plans cost?",
-    a: "Study plans are one payment, never a subscription: Sprint (30 days), Prep (3 months) and Mastery (6 months). The Packages page has the prices. A parent or guardian pays for students aged 13 to 17.",
+    a: "Study plans are one payment, never a subscription: Sprint (30 days), Prep (3 months) and Mastery (6 months), each with a few weeks of extra access to finish. The Packages page has the prices. A parent or guardian pays for students aged 13 to 17.",
   },
   {
     q: "Can I follow my child's progress?",
@@ -203,11 +209,15 @@ export function calculatorJsonLd(): Json {
 export function blogMeta(post: BlogPost): Metadata {
   const path = postHref(post.slug);
   const base = pageMeta(path, post.metaTitle, post.description);
+  // No image here: the post's own opengraph-image file is its share card.
+  const { images: _og, ...openGraph } = base.openGraph ?? {};
+  const { images: _tw, ...twitter } = base.twitter ?? {};
   return {
     ...base,
+    twitter,
     authors: [{ name: SITE_NAME, url: abs("/about") }],
     openGraph: {
-      ...base.openGraph,
+      ...openGraph,
       type: "article",
       publishedTime: post.published,
       modifiedTime: post.updated,
@@ -312,13 +322,13 @@ export function llmsTxt(): string {
     lines.push(`${o.totals.skills} skills and ${o.totals.lessons} lessons.`, "");
     for (const sec of o.sections) {
       lines.push(`- ${sectionName(sec.id)}: ${sec.questions ? `${sec.questions} questions, ` : ""}${sec.minutes} minutes.`);
-      for (const d of sec.domains) lines.push(`  - ${d.name}: ${d.skills.map((k) => k.name).join("; ")}.`);
+      for (const d of sec.domains) lines.push(`  - ${d.name}: ${d.skills.map((k) => k.lesson?.title ?? k.name).join("; ")}.`);
     }
     lines.push("");
   }
   lines.push("## What you get", "");
   lines.push(
-    "- Free: starting check, practice questions with explanations, lessons, videos, timed adaptive mock exams with a results breakdown, skill map, flashcards and the built-in tutor.",
+    "- Free: starting check, practice questions with explanations, lessons, short videos (SAT now, GRE and GMAT later), timed adaptive mock exams with a results breakdown, skill map, flashcards and the built-in tutor.",
     `- Study plans (one payment, never a subscription): ${plans.map((p) => p.title).join(", ")}. A day-by-day plan to the test date that re-plans when a day is missed. Prices are on [Packages](${abs("/packages")}).`,
     "- AI tutor add-on: hints and walk-throughs of reviewed explanations. It never decides answers or scores and is off during mock exams.",
     "- Parents: a family dashboard with each child's streak, skills and plan.",
