@@ -2359,9 +2359,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0008",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -2371,15 +2371,15 @@
    "correct_answer": "C",
    "explanation": "Sentence 1 supplies the rising temperature that motivates the plan.",
    "options": [
-    "A) Sentence 1 explains how trees cool the air in a city.",
-    "B) Sentence 1 offers a counterargument to the mayor's plan.",
-    "C) Sentence 1 states a problem that the plan is meant to address.",
-    "D) Sentence 1 describes the cost of the plan to taxpayers."
+    "A) Sentence 1 explains in detail how trees cool the air in a city through evaporation.",
+    "B) Sentence 1 offers a counterargument to the mayor's plan to plant the new trees.",
+    "C) Sentence 1 states a problem in the city that the mayor's plan is meant to address.",
+    "D) Sentence 1 describes the cost of the mayor's plan to the city's taxpayers over the five years."
    ],
    "distractor_rationales": {
-    "A": "A true detail from the text, but not what the question asks for.",
-    "B": "Reverses a relationship stated in the text.",
-    "D": "Not supported by anything stated in the text."
+    "A": "That explanation is in sentence 2; sentence 1 reports the temperature rise.",
+    "B": "Sentence 1 supports the plan by giving a reason for it; it does not oppose it.",
+    "D": "The text never mentions cost."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -2390,27 +2390,15 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "The mayor announced a plan to plant 10,000 trees in the city over five years. (1) The city's average summer temperature has risen two degrees since 1990. (2) Trees provide shade and cool the air through evaporation, so the plan, officials say, could lower summer temperatures in the most heavily paved neighborhoods.",
-   "distractor_traps": {
-    "A": "det",
-    "B": "rev",
-    "D": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The mayor announced a plan to plant 10,000 trees in the city over five years. (1) The city's average summer temperature has risen two degrees since 1990. (2) Trees provide shade and cool the air through evaporation, so the plan, officials say, could lower summer temperatures in the most heavily paved neighborhoods."
   },
   {
    "question_id": "EX-RW-CAS2-0009",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -2420,15 +2408,15 @@
    "correct_answer": "A",
    "explanation": "The word 'However' marks sentence 1 as challenging the prior belief.",
    "options": [
-    "A) Sentence 1 introduces a finding that challenges a long-held view.",
-    "B) Sentence 1 restates the long-held view.",
-    "C) Sentence 1 gives a solution to a threat to monarchs.",
-    "D) Sentence 1 concludes the discussion of migration."
+    "A) Sentence 1 introduces a recent finding that challenges a long-held view about the monarchs.",
+    "B) Sentence 1 restates the long-held view about the monarchs' route in different words.",
+    "C) Sentence 1 gives a solution to a threat that endangers the survival of the monarchs.",
+    "D) Sentence 1 concludes the discussion of migration by summing up what researchers learned."
    ],
    "distractor_rationales": {
-    "B": "Reverses a relationship stated in the text.",
-    "C": "Not connected to the text or the question.",
-    "D": "Not connected to the text or the question."
+    "B": "The first sentence states the long-held view; sentence 1 begins with 'However' and challenges it.",
+    "C": "The threat appears in sentence 2 and no solution is offered.",
+    "D": "Sentence 2 follows it, so it does not conclude the passage."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -2439,21 +2427,9 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "Researchers had long thought that the migratory route of the monarch butterfly was entirely instinctive. (1) However, a recent study suggests that younger monarchs may also learn the route by following older ones. (2) If so, disrupting older populations could threaten the survival of the migration itself.",
-   "distractor_traps": {
-    "B": "rev",
-    "C": "irr",
-    "D": "irr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Researchers had long thought that the migratory route of the monarch butterfly was entirely instinctive. (1) However, a recent study suggests that younger monarchs may also learn the route by following older ones. (2) If so, disrupting older populations could threaten the survival of the migration itself."
   },
   {
    "question_id": "EX-RW-CAS2-0010",
@@ -2653,9 +2629,9 @@
   },
   {
    "question_id": "EX-RW-CAS3-0003",
-   "version": 3,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 4,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -2665,15 +2641,15 @@
    "correct_answer": "C",
    "explanation": "Text 2 accepts the facts of Text 1 but reframes their significance.",
    "options": [
-    "A) The author would deny that the inventor relied on any earlier research at all.",
-    "B) The author would argue that the inventor deserves no credit for the telegraph.",
+    "A) The author would deny that the inventor relied on any earlier research at all in building it.",
+    "B) The author would argue that the inventor deserves no credit at all for the telegraph.",
     "C) The author would grant the point about earlier work but call the contribution significant.",
-    "D) The author would argue that the earlier researchers deserve the credit for it."
+    "D) The author would argue that the earlier researchers deserve the credit for the telegraph."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Overstates what the text supports.",
-    "D": "Overstates what the text supports."
+    "A": "Text 2 itself says the inventor built on earlier work.",
+    "B": "Text 2 credits him with combining ideas into a working system.",
+    "D": "Text 2 says the inventor's contribution was to make a working system."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -2686,21 +2662,9 @@
     "difficulty_author": 6,
     "difficulty_basis": "reviewed",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Text 1\nHistorians have often credited the inventor with single-handedly creating the telegraph. Contemporary letters, however, show that he drew heavily on the work of earlier researchers.\n\nText 2\nThough it is true that the inventor built on earlier work, that is how most inventions arise. His particular contribution was to combine existing ideas into a practical, working system.",
-   "distractor_traps": {
-    "A": "rev",
-    "B": "ovr",
-    "D": "ovr"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "Text 1\nHistorians have often credited the inventor with single-handedly creating the telegraph. Contemporary letters, however, show that he drew heavily on the work of earlier researchers.\n\nText 2\nThough it is true that the inventor built on earlier work, that is how most inventions arise. His particular contribution was to combine existing ideas into a practical, working system."
   },
   {
    "question_id": "EX-RW-CAS3-0004",
@@ -3925,9 +3889,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0012",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -3937,15 +3901,15 @@
    "correct_answer": "B",
    "explanation": "The passage describes the geese gathering each autumn.",
    "options": [
-    "A) To warn students about the dangers of geese.",
-    "B) To describe a seasonal scene that students can observe.",
-    "C) To explain why geese migrate.",
-    "D) To argue that the library should close in autumn."
+    "A) To warn students about the dangers of the geese that gather on the lake each autumn.",
+    "B) To describe a seasonal scene that students can observe from the library windows.",
+    "C) To explain to students why geese migrate south each year when the weather turns cold.",
+    "D) To argue that the library should close in the autumn when the geese are gathering."
    ],
    "distractor_rationales": {
-    "A": "Not supported by anything stated in the text.",
+    "A": "The text describes the geese without suggesting they are dangerous.",
     "C": "The text says the geese prepare for a flight south but does not explain why geese migrate.",
-    "D": "Not supported by anything stated in the text."
+    "D": "The text offers no argument about closing the library."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -3955,16 +3919,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "Every autumn, thousands of geese gather on the lake near our school. From the library windows students can watch the geese honk and flap as they prepare for the long flight south.",
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Every autumn, thousands of geese gather on the lake near our school. From the library windows students can watch the geese honk and flap as they prepare for the long flight south."
   },
   {
    "question_id": "EX-RW-CAS2-0013",
@@ -5656,9 +5613,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0026",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -5668,15 +5625,15 @@
    "correct_answer": "B",
    "explanation": "'Yet' signals a turn: the archive contradicts the steady-growth story.",
    "options": [
-    "A) It restates the earlier account of the industry in different words.",
+    "A) It restates the earlier account of the industry's steady growth in slightly different words.",
     "B) It introduces evidence that complicates the account given in the previous sentence.",
-    "C) It explains why historians had overlooked the dozens of vessels.",
-    "D) It describes how the town's merchant families made their money."
+    "C) It explains why historians had overlooked the dozens of vessels launched in those years.",
+    "D) It describes how the town's merchant families made their money before the shipyards opened."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "C": "A true detail from the text, but not what the question asks for.",
-    "D": "A true detail from the text, but not what the question asks for."
+    "A": "It turns against the earlier account with 'Yet'; it does not repeat it.",
+    "C": "The sentence reports what the ledgers show, not why historians overlooked the vessels.",
+    "D": "The merchant family is mentioned only as the lender that kept builders afloat."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5688,21 +5645,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "For decades, historians of the harbor town described its shipbuilding industry as a story of steady growth, pointing to the dozens of vessels launched between 1820 and 1860. Yet the archive of the town's largest shipyard tells a different story. Its ledgers show that more than a third of those vessels were built at a loss, kept afloat by loans from a single merchant family. The industry was prosperous in appearance, the ledgers suggest, but fragile in practice, and its collapse in the 1860s was less a sudden blow than the end of a long decline.",
-   "distractor_traps": {
-    "A": "rev",
-    "C": "det",
-    "D": "det"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "For decades, historians of the harbor town described its shipbuilding industry as a story of steady growth, pointing to the dozens of vessels launched between 1820 and 1860. Yet the archive of the town's largest shipyard tells a different story. Its ledgers show that more than a third of those vessels were built at a loss, kept afloat by loans from a single merchant family. The industry was prosperous in appearance, the ledgers suggest, but fragile in practice, and its collapse in the 1860s was less a sudden blow than the end of a long decline."
   },
   {
    "question_id": "EX-RW-CAS2-0027",
@@ -5854,9 +5799,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0030",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -5867,14 +5812,14 @@
    "explanation": "The sentence turns on how her buildings fall short of her principle.",
    "options": [
     "A) It identifies a tension between the architect's stated principle and her built work.",
-    "B) It praises the architect for following her own principle consistently.",
-    "C) It summarizes the argument made in her essays.",
-    "D) It explains why students admired her writing."
+    "B) It praises the architect for following her own principle consistently in her buildings.",
+    "C) It summarizes the argument that the architect made in her essays on how a room feels.",
+    "D) It explains why a generation of students admired the architect's writing so much."
    ],
    "distractor_rationales": {
-    "B": "Reverses a relationship stated in the text.",
-    "C": "Describes only part of the text.",
-    "D": "A true detail from the text, but not what the question asks for."
+    "B": "It reverses the text, which says her buildings rarely lived up to the principle.",
+    "C": "The essay argument comes in the sentence before; this sentence turns to her buildings.",
+    "D": "The sentence is about her buildings, not her readers' admiration."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -5886,21 +5831,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "The mid-century architect did not simply design buildings; she wrote about them, in essays that shaped how a generation of students thought about space. In one, she argued that a room should be judged by how it feels to cross it, not by how it looks from the doorway. Perhaps the most striking feature of her work, however, is how rarely her own buildings lived up to this principle. Her celebrated library, with its cavernous entry hall, is admired from the doorway but, visitors often report, awkward to walk through.",
-   "distractor_traps": {
-    "B": "rev",
-    "C": "part",
-    "D": "det"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "The mid-century architect did not simply design buildings; she wrote about them, in essays that shaped how a generation of students thought about space. In one, she argued that a room should be judged by how it feels to cross it, not by how it looks from the doorway. Perhaps the most striking feature of her work, however, is how rarely her own buildings lived up to this principle. Her celebrated library, with its cavernous entry hall, is admired from the doorway but, visitors often report, awkward to walk through."
   },
   {
    "question_id": "EX-RW-CAS2-0031",
@@ -6002,9 +5935,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0020",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -6014,15 +5947,15 @@
    "correct_answer": "A",
    "explanation": "The passage corrects a negative view by listing benefits.",
    "options": [
-    "A) To argue that a disliked insect has overlooked benefits.",
-    "B) To explain how to keep flies out of a house.",
-    "C) To compare flies with bees.",
-    "D) To report the discovery of a new fly species."
+    "A) To argue that a disliked insect has benefits that people usually overlook.",
+    "B) To explain to readers how they can keep flies out of a house during the summer.",
+    "C) To compare the common housefly with bees as insects that help to pollinate crops.",
+    "D) To report the discovery of a new species of fly that feeds on waste and pollen."
    ],
    "distractor_rationales": {
-    "B": "Not connected to the text or the question.",
-    "C": "Not connected to the text or the question.",
-    "D": "Not supported by anything stated in the text."
+    "B": "The text defends flies and gives no advice for keeping them out.",
+    "C": "The text never mentions bees.",
+    "D": "The text discusses the common housefly, not a new species."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -6032,21 +5965,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Many people regard the common housefly as nothing more than a pest. But flies pollinate crops such as mangoes and cacao, and fly larvae break down waste that would otherwise accumulate. The housefly, the author concludes, is more useful than its reputation suggests.",
-   "distractor_traps": {
-    "B": "irr",
-    "C": "irr",
-    "D": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Many people regard the common housefly as nothing more than a pest. But flies pollinate crops such as mangoes and cacao, and fly larvae break down waste that would otherwise accumulate. The housefly, the author concludes, is more useful than its reputation suggests."
   },
   {
    "question_id": "EX-RW-CAS2-0021",
@@ -6200,9 +6121,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0024",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -6212,15 +6133,15 @@
    "correct_answer": "C",
    "explanation": "'By contrast' marks a difference in scope.",
    "options": [
-    "A) Sentence 2 argues the new book is less honest than the earlier one.",
-    "B) Sentence 2 repeats the description in sentence 1.",
-    "C) Sentence 2 contrasts the focus of the new book with that of the earlier one.",
-    "D) Sentence 2 introduces a third book by the author."
+    "A) Sentence 2 argues that the new book is less honest than the earlier one by the author.",
+    "B) Sentence 2 repeats the description of the earlier book that appears in sentence 1.",
+    "C) Sentence 2 contrasts the focus of the new book with the focus of the earlier one.",
+    "D) Sentence 2 introduces a third book by the same author for the reviewers to compare."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Reverses a relationship stated in the text.",
-    "D": "Not supported by anything stated in the text."
+    "A": "The last sentence says the difference is one of scale, not of candor.",
+    "B": "Sentence 2 describes the new book, and 'by contrast' marks a difference.",
+    "D": "Only two books are discussed."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -6232,21 +6153,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "retag-2026-12-03",
-     "date": "2026-12-03",
-     "method": "difficulty-retag-v1",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Reviewers frequently compare the new memoir with an older, better-known one by the same author. (1) The earlier book is a sweeping chronicle of a public life. (2) The new one, by contrast, concentrates on a single summer and the private decisions that shaped it. The difference, critics note, is one of scale, not of candor.",
-   "distractor_traps": {
-    "A": "rev",
-    "B": "rev",
-    "D": "unsup"
-   },
-   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
+   "stimulus": "Reviewers frequently compare the new memoir with an older, better-known one by the same author. (1) The earlier book is a sweeping chronicle of a public life. (2) The new one, by contrast, concentrates on a single summer and the private decisions that shaped it. The difference, critics note, is one of scale, not of candor."
   },
   {
    "question_id": "EX-RW-CAS2-0025",
@@ -6694,9 +6603,9 @@
   },
   {
    "question_id": "EX-RW-CAS3-0104",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -6706,15 +6615,15 @@
    "correct_answer": "B",
    "explanation": "Both texts separate quick bird recovery from the slower work of cleaning water.",
    "options": [
-    "A) Restored wetlands improve water quality within two years.",
+    "A) Restored wetlands improve the quality of their water within the first two years.",
     "B) The success of a restored wetland cannot be judged from its bird life alone.",
-    "C) Reflooded farm fields attract more birds than natural wetlands do.",
-    "D) Counting birds is the most reliable way to measure a restoration."
+    "C) Reflooded farm fields attract more birds than natural wetlands that were never farmed.",
+    "D) Counting birds is the most reliable way to measure how well a wetland is restored."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "C": "Not supported by anything stated in the text.",
-    "D": "Reverses a relationship stated in the text."
+    "A": "Text 1 says the plants that clean water took nearly a decade.",
+    "C": "Neither text compares restored and natural wetlands.",
+    "D": "Text 2 says a site full of birds may still do little to clean the water."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -6724,21 +6633,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Text 1\nRestoring a wetland takes patience. Within two years of reflooding a former farm field, the site we studied had a thick growth of reeds and a dozen bird species. But the plants that most improve water quality, those that absorb nitrogen from runoff, took nearly a decade to become established.\n\nText 2\nA restored wetland is often judged by the birds it attracts, since birds are easy to count. Yet a site that teems with birds may still be doing little to clean the water that passes through it. Measuring the nitrogen leaving the wetland, as our team did each season for eight years, shows whether the restoration is doing its most important work.",
-   "distractor_traps": {
-    "A": "rev",
-    "C": "unsup",
-    "D": "rev"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Text 1\nRestoring a wetland takes patience. Within two years of reflooding a former farm field, the site we studied had a thick growth of reeds and a dozen bird species. But the plants that most improve water quality, those that absorb nitrogen from runoff, took nearly a decade to become established.\n\nText 2\nA restored wetland is often judged by the birds it attracts, since birds are easy to count. Yet a site that teems with birds may still be doing little to clean the water that passes through it. Measuring the nitrogen leaving the wetland, as our team did each season for eight years, shows whether the restoration is doing its most important work."
   },
   {
    "question_id": "EX-RW-CAS3-0105",
@@ -7310,9 +7207,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0209",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -7323,14 +7220,14 @@
    "explanation": "After Mrs. Jennings's jokes, Marianne's earnest look gives Elinor 'far more pain' than the 'common-place raillery'.",
    "options": [
     "A) It describes a guest's teasing and then explains why both sisters found the teasing amusing.",
-    "B) It describes a guest's teasing and then shows that one sister's concern hurts the other more than the teasing does.",
+    "B) It describes a guest's teasing, then shows that one sister's reaction pains the other more.",
     "C) It praises a guest's wit and then shows how the sisters try to imitate her manner of speaking.",
     "D) It describes the sisters' life in Sussex and then contrasts it with their new life at the dinner."
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "C": "Not supported by anything stated in the text.",
-    "D": "A true detail from the text, but not what the question asks for."
+    "A": "Elinor feels pain, not amusement; the text does not say both found it amusing.",
+    "C": "The text does not say the sisters imitate her.",
+    "D": "Sussex is mentioned only in one of Mrs. Jennings's jokes."
    },
    "provenance": "licensed_open",
    "copyright_declaration": "Quoted text: Jane Austen, Sense and Sensibility (1811), public domain (https://www.gutenberg.org/ebooks/161). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
@@ -7342,13 +7239,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "The following text is from Jane Austen's 1811 novel Sense and Sensibility. Elinor and Marianne Dashwood are dining with new acquaintances.\n\nMrs. Jennings, Lady Middleton's mother, was a good-humoured, merry, fat, elderly woman, who talked a great deal, seemed very happy, and rather vulgar. She was full of jokes and laughter, and before dinner was over had said many witty things on the subject of lovers and husbands; hoped they had not left their hearts behind them in Sussex, and pretended to see them blush whether they did or not. Marianne was vexed at it for her sister's sake, and turned her eyes towards Elinor to see how she bore these attacks, with an earnestness which gave Elinor far more pain than could arise from such common-place raillery as Mrs. Jennings's.",
    "license_source": "public-domain-literature",
@@ -7360,13 +7251,7 @@
     "edition": "Project Gutenberg etext",
     "url": "https://www.gutenberg.org/ebooks/161",
     "excerpt": "verbatim"
-   },
-   "distractor_traps": {
-    "A": "opp",
-    "C": "unsup",
-    "D": "det"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-CAS2-0210",
@@ -7430,9 +7315,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0211",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -7442,15 +7327,15 @@
    "correct_answer": "B",
    "explanation": "A mother who does not usually urge 'fortitude' now does, so the narrator concludes the trouble must be bad.",
    "options": [
-    "A) It shows that Mrs. Dashwood blames Marianne for the misfortune described in the letter.",
+    "A) It shows that Mrs. Dashwood blames Marianne for the misfortune described in Elinor's letter.",
     "B) It draws a conclusion about how serious Marianne's suffering is from her mother's unusual advice.",
-    "C) It explains why the narrator chooses not to repeat Mrs. Dashwood's letters in full.",
-    "D) It suggests that Mrs. Dashwood is less upset by the news than her daughters are."
+    "C) It explains why the narrator chooses not to repeat Mrs. Dashwood's letters to her daughters in full.",
+    "D) It suggests that Mrs. Dashwood is less upset by the news than her daughters are by it."
    ],
    "distractor_rationales": {
-    "A": "Not supported by anything stated in the text.",
-    "C": "A true detail from the text, but not what the question asks for.",
-    "D": "Means the opposite of what the context requires."
+    "A": "The sentence shows how seriously she takes Marianne's suffering, not that she blames her.",
+    "C": "That explanation comes in the first sentence of the passage.",
+    "D": "The text says her disappointment and indignation are as great as, or greater than, theirs."
    },
    "provenance": "licensed_open",
    "copyright_declaration": "Quoted text: Jane Austen, Sense and Sensibility (1811), public domain (https://www.gutenberg.org/ebooks/161). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
@@ -7460,13 +7345,7 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "The following text is from Jane Austen's 1811 novel Sense and Sensibility. Marianne Dashwood has been badly hurt by a broken engagement, and Elinor has written to their mother.\n\nTo give the feelings or the language of Mrs. Dashwood on receiving and answering Elinor's letter would be only to give a repetition of what her daughters had already felt and said; of a disappointment hardly less painful than Marianne's, and an indignation even greater than Elinor's. Long letters from her, quickly succeeding each other, arrived to tell all that she suffered and thought; to express her anxious solicitude for Marianne, and entreat she would bear up with fortitude under this misfortune. Bad indeed must the nature of Marianne's affliction be, when her mother could talk of fortitude!",
    "license_source": "public-domain-literature",
@@ -7478,13 +7357,7 @@
     "edition": "Project Gutenberg etext",
     "url": "https://www.gutenberg.org/ebooks/161",
     "excerpt": "verbatim"
-   },
-   "distractor_traps": {
-    "A": "unsup",
-    "C": "det",
-    "D": "opp"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-CAS2-0212",
@@ -7654,9 +7527,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0222",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -7666,15 +7539,15 @@
    "correct_answer": "D",
    "explanation": "Belief ('deserts are silent'), challenge (Varela's recordings) and conclusion ('quiet only to those who do not listen').",
    "options": [
-    "A) It describes a person's work, explains how the work was paid for, and then lists the places it was shown.",
+    "A) It describes a person's work, explains how the work was paid for, and then lists the places where it was shown.",
     "B) It states a common belief, gives evidence that supports it, and then raises a question for further study.",
-    "C) It compares two deserts, explains why one is quieter, and then describes the animals living in each.",
-    "D) It states a common belief, presents a person's work that challenges it, and then gives a conclusion drawn from that work."
+    "C) It compares two deserts, explains why one is quieter, and then describes the animals that live in each.",
+    "D) It states a common belief, presents a person's work that challenges it, and then draws a conclusion from that work."
    ],
    "distractor_rationales": {
-    "A": "Not supported by anything stated in the text.",
-    "B": "Reverses a relationship stated in the text.",
-    "C": "Not supported by anything stated in the text."
+    "A": "The text never discusses funding or exhibitions.",
+    "B": "The evidence challenges the belief, and no question for further study is raised.",
+    "C": "Only one desert, the Atacama, is discussed."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -7686,21 +7559,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Many people assume that deserts are silent places. Yet sound recordist Leo Varela, who has spent ten years recording in the Atacama, has captured the hum of wind over salt flats, the ticking of rocks cooling at night and the calls of birds that most visitors never notice. His recordings suggest that deserts are quiet only to those who do not listen closely.",
-   "distractor_traps": {
-    "A": "unsup",
-    "B": "rev",
-    "C": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Many people assume that deserts are silent places. Yet sound recordist Leo Varela, who has spent ten years recording in the Atacama, has captured the hum of wind over salt flats, the ticking of rocks cooling at night and the calls of birds that most visitors never notice. His recordings suggest that deserts are quiet only to those who do not listen closely."
   },
   {
    "question_id": "EX-RW-CAS2-0223",
@@ -8204,9 +8065,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0233",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -8218,13 +8079,13 @@
    "options": [
     "A) It describes a useful material, explains how it is used, and then lists its drawbacks compared with steel.",
     "B) It describes a failed experiment, explains why it failed, and then argues that the research should stop.",
-    "C) It compares two materials and then explains why steel remains the better choice for building.",
-    "D) It describes a useful material, explains why it is hard to obtain, and then describes a different way of producing it."
+    "C) It compares two materials and then explains why steel remains the better choice for building things.",
+    "D) It describes a useful material, explains why it is hard to get, and then describes another way to make it."
    ],
    "distractor_rationales": {
     "A": "Not supported by anything stated in the text.",
     "B": "Means the opposite of what the context requires.",
-    "C": "Reverses a relationship stated in the text."
+    "C": "The text says silk is stronger than steel and never argues for steel."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -8234,21 +8095,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Spider silk is stronger, weight for weight, than steel. Yet farming spiders for silk has never worked, because spiders kept together eat one another. Researchers have instead placed the genes for silk proteins into bacteria, which can be grown in large tanks. The silk the bacteria make is not yet as strong as a spider's, but it is improving.",
-   "distractor_traps": {
-    "A": "unsup",
-    "B": "opp",
-    "C": "rev"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Spider silk is stronger, weight for weight, than steel. Yet farming spiders for silk has never worked, because spiders kept together eat one another. Researchers have instead placed the genes for silk proteins into bacteria, which can be grown in large tanks. The silk the bacteria make is not yet as strong as a spider's, but it is improving."
   },
   {
    "question_id": "EX-RW-CAS2-0234",
@@ -8700,9 +8549,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0243",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -8713,14 +8562,14 @@
    "explanation": "Expectation, mixed result (main roads versus side streets), then the dimming response.",
    "options": [
     "A) It states an expected result, reports that the result held everywhere, and describes plans to expand the program.",
-    "B) It describes a problem with streetlights and then compares the cost of different kinds of lamps.",
-    "C) It states an expected result, reports that the result held in one setting but not another, and describes the city's response.",
-    "D) It reports a rise in accidents and then argues that the city should remove the new lamps."
+    "B) It describes a problem with streetlights and then compares the cost of several kinds of lamps for the city.",
+    "C) It states an expected result, reports that it held in one setting but not another, and describes the city's response.",
+    "D) It reports a rise in accidents on side streets and then argues that the city should remove the new lamps entirely."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Not supported by anything stated in the text.",
-    "D": "Overstates what the text supports."
+    "A": "The result did not hold on side streets, and no expansion is mentioned.",
+    "B": "The text never compares lamp costs.",
+    "D": "The city dims the lamps after midnight; it does not remove them."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -8732,21 +8581,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "When the city of Rova replaced its streetlights with brighter LED lamps, officials expected fewer accidents at night. Accidents did fall on main roads. On narrow side streets, however, they rose slightly, and researchers found that drivers on well-lit side streets drove faster. The city now dims the lamps on side streets after midnight.",
-   "distractor_traps": {
-    "A": "rev",
-    "B": "unsup",
-    "D": "ovr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "When the city of Rova replaced its streetlights with brighter LED lamps, officials expected fewer accidents at night. Accidents did fall on main roads. On narrow side streets, however, they rose slightly, and researchers found that drivers on well-lit side streets drove faster. The city now dims the lamps on side streets after midnight."
   },
   {
    "question_id": "EX-RW-CAS2-0244",
@@ -12098,9 +11935,9 @@
   },
   {
    "question_id": "EX-RW-CAS1-0225",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -12108,7 +11945,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
-   "explanation": "Not taking sides is evenhanded.",
+   "explanation": "The text says the documentary takes no side and lets each group speak, so the account is fair to both. 'Evenhanded' means treating both sides fairly.",
    "options": [
     "A) evenhanded",
     "B) impassioned",
@@ -12128,21 +11965,14 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "stimulus": "The documentary does not take sides; instead, it gives an _______ account of the dispute, letting each group explain its position in its own words.",
    "distractor_traps": {
     "B": "tone",
     "C": "word",
     "D": "word"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-CAS1-0226",
@@ -13240,9 +13070,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0301",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -13252,15 +13082,15 @@
    "correct_answer": "D",
    "explanation": "The speaker uses the image of a height to ask listeners to 'pause' and glance at 'the pathway' already traveled before 'continuing the onward march'.",
    "options": [
-    "A) To argue that the century's dangers outweighed its successes",
-    "B) To describe the route of a march that the speaker plans to lead",
-    "C) To announce the policies the new government will follow",
-    "D) To invite listeners to look back on the nation's history before looking ahead"
+    "A) To argue that the dangers of the past century outweighed the successes of the nation",
+    "B) To describe the route of a march that the speaker intends to lead along the nation's roads",
+    "C) To announce the policies that the new government intends to follow during its first year",
+    "D) To invite listeners to look back on the nation's history before they look ahead"
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Takes a figurative expression literally or vice versa.",
-    "C": "Not supported by anything stated in the text."
+    "A": "It reverses the text, which calls the century 'crowned with the triumphs of liberty and law'.",
+    "B": "It takes the figure of the march and the pathway literally.",
+    "C": "The text announces no policies; it asks listeners to reflect."
    },
    "provenance": "licensed_open",
    "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
@@ -13272,13 +13102,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nWe stand to-day upon an eminence which overlooks a hundred years of national life -- a century crowded with perils, but crowned with the triumphs of liberty and law. Before continuing the onward march let us pause on this height for a moment to strengthen our faith and renew our hope by a glance at the pathway along which our people have traveled.",
    "license_source": "public-domain-us-addresses",
@@ -13290,13 +13114,7 @@
     "edition": "NLTK inaugural corpus",
     "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
     "excerpt": "verbatim"
-   },
-   "distractor_traps": {
-    "A": "rev",
-    "B": "fig",
-    "C": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-CAS2-0302",
@@ -13600,9 +13418,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0307",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -13612,15 +13430,15 @@
    "correct_answer": "D",
    "explanation": "The speaker cites the 'beneficial results' of recent conferences, counts even failures as an advance over war, and says 'I am strongly in favor of continuation of this policy.'",
    "options": [
-    "A) To argue that international conferences have mostly ended in failure",
-    "B) To describe one conference in detail and the agreement it produced",
-    "C) To warn that the nation should avoid all contact with other nations",
+    "A) To argue that international conferences have mostly ended in failure and should be dropped",
+    "B) To describe in detail one conference and the particular agreement that it finally produced",
+    "C) To warn that the nation should avoid all contact with other nations and their governments",
     "D) To express support for continuing to settle world affairs through conferences"
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Too broad or too narrow for the text.",
-    "C": "Means the opposite of what the context requires."
+    "A": "It reverses the text, which cites their beneficial results and says even failures advance the cause.",
+    "B": "The text mentions several conferences and describes none in detail.",
+    "C": "It reverses the text, which favors more conferences and consultations."
    },
    "provenance": "licensed_open",
    "copyright_declaration": "Quoted text: Calvin Coolidge, Inaugural Address (1925), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
@@ -13632,13 +13450,7 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "stimulus": "The following text is from Calvin Coolidge's inaugural address as president of the United States, given in 1925.\n\nIf we are to judge by past experience, there is much to be hoped for in international relations from frequent conferences and consultations. We have before us the beneficial results of the Washington conference and the various consultations recently held upon European affairs, some of which were in response to our suggestions and in some of which we were active participants. Even the failures can not but be accounted useful and an immeasurable advance over threatened or actual warfare. I am strongly in favor of continuation of this policy, whenever conditions are such that there is even a promise that practical and favorable results might be secured.",
    "license_source": "public-domain-us-addresses",
@@ -13650,13 +13462,7 @@
     "edition": "NLTK inaugural corpus",
     "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
     "excerpt": "verbatim"
-   },
-   "distractor_traps": {
-    "A": "rev",
-    "B": "scope",
-    "C": "opp"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-CAS2-0321",
@@ -13753,9 +13559,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0323",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -13765,15 +13571,15 @@
    "correct_answer": "B",
    "explanation": "'This is true of many species' grants the belief, and 'But' then adds the wrens' other reason for singing.",
    "options": [
-    "A) It gives the main finding of the study of river wrens.",
-    "B) It concedes part of a common belief before the text adds to it.",
-    "C) It rejects the common belief about why birds sing.",
-    "D) It explains why researchers chose to study river wrens."
+    "A) It gives the main finding of the researchers' study of the river wren's year-round singing.",
+    "B) It concedes part of a common belief before the text goes on to add to that belief.",
+    "C) It rejects the common belief about why birds sing and replaces it with a new one.",
+    "D) It explains why the researchers chose to study the river wren rather than other birds."
    ],
    "distractor_rationales": {
-    "A": "A true detail from the text, but not what the question asks for.",
-    "C": "Means the opposite of what the context requires.",
-    "D": "Not supported by anything stated in the text."
+    "A": "The finding is given in the sentence that begins 'But researchers'.",
+    "C": "The sentence agrees that the belief is true of many species; it does not reject it.",
+    "D": "The text gives no reason for choosing the wrens."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -13785,21 +13591,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Many people believe that birds sing mainly to attract mates. This is true of many species. But researchers studying the river wren found that both males and females sing year-round, long after pairs have formed. The wrens' songs, the researchers argue, also help mark and defend territory.",
-   "distractor_traps": {
-    "A": "det",
-    "C": "opp",
-    "D": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Many people believe that birds sing mainly to attract mates. This is true of many species. But researchers studying the river wren found that both males and females sing year-round, long after pairs have formed. The wrens' songs, the researchers argue, also help mark and defend territory."
   },
   {
    "question_id": "EX-RW-CAS2-0324",
@@ -13946,9 +13740,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0327",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -13958,15 +13752,15 @@
    "correct_answer": "A",
    "explanation": "The sentence gives the pattern a name and says why it happens.",
    "options": [
-    "A) It names and explains the pattern described in the first sentence.",
-    "B) It gives an example of a city that widened its highways.",
-    "C) It argues that cities should never widen highways.",
-    "D) It describes a solution that some cities have tried."
+    "A) It names and explains the pattern that is described in the first sentence of the text.",
+    "B) It gives an example of a particular city that widened its highways and then saw the result.",
+    "C) It argues that cities should never widen their highways, whatever the traffic may be.",
+    "D) It describes a solution that some cities have tried in place of wider roads and highways."
    ],
    "distractor_rationales": {
-    "B": "Not supported by anything stated in the text.",
-    "C": "Overstates what the text supports.",
-    "D": "A true detail from the text, but not what the question asks for."
+    "B": "The text describes the pattern in general terms and names no city.",
+    "C": "It overstates the text, which only explains why traffic returns after widening.",
+    "D": "The solution appears in the last sentence, not this one."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -13978,21 +13772,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "A city that adds lanes to a crowded highway often finds that traffic soon returns to its old level. Economists call this 'induced demand': when driving becomes easier, more people choose to drive. Some cities have therefore turned to buses and trains instead of wider roads.",
-   "distractor_traps": {
-    "B": "unsup",
-    "C": "ovr",
-    "D": "det"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "A city that adds lanes to a crowded highway often finds that traffic soon returns to its old level. Economists call this 'induced demand': when driving becomes easier, more people choose to drive. Some cities have therefore turned to buses and trains instead of wider roads."
   },
   {
    "question_id": "EX-RW-CAS2-0328",
@@ -14089,7 +13871,7 @@
   },
   {
    "question_id": "EX-RW-CAS2-0330",
-   "version": 2,
+   "version": 3,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -14101,15 +13883,15 @@
    "correct_answer": "A",
    "explanation": "The short sentence contrasts the actual time with the expected one; the next sentence explains why.",
    "options": [
-    "A) It reveals that the expectation in the first sentence was wrong.",
-    "B) It explains why the lake filled more slowly than expected.",
-    "C) It gives the year in which the dam was completed.",
-    "D) It suggests that the engineers' calculations were correct."
+    "A) It reveals that the expectation described in the first sentence turned out to be wrong.",
+    "B) It explains why the lake behind the dam filled more slowly than the engineers expected.",
+    "C) It gives the year in which the dam was completed and the lake began to fill with water.",
+    "D) It suggests that the engineers' calculations of the filling time were basically correct."
    ],
    "distractor_rationales": {
-    "B": "A true detail from the text, but not what the question asks for.",
-    "C": "Not supported by anything stated in the text.",
-    "D": "Means the opposite of what the context requires."
+    "B": "The explanation comes in the next sentence, which gives the rainfall and evaporation.",
+    "C": "The sentence gives a length of time, not a year.",
+    "D": "It reverses the sentence's point: eleven years is far longer than three."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -14123,12 +13905,7 @@
     "difficulty_before_audit": 6,
     "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "When the Aldo Dam was built, engineers expected the lake behind it to fill in about three years. It took eleven. Rainfall in the following decade was the lowest on record, and far more water evaporated from the shallow new lake than the engineers had calculated.",
-   "distractor_traps": {
-    "B": "det",
-    "C": "unsup",
-    "D": "opp"
-   }
+   "stimulus": "When the Aldo Dam was built, engineers expected the lake behind it to fill in about three years. It took eleven. Rainfall in the following decade was the lowest on record, and far more water evaporated from the shallow new lake than the engineers had calculated."
   },
   {
    "question_id": "EX-RW-CAS2-0331",
@@ -14282,9 +14059,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0334",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -14294,15 +14071,15 @@
    "correct_answer": "D",
    "explanation": "The sentence answers the criticism with the author's stated intent.",
    "options": [
-    "A) It agrees with the critics that the novel's ending is a flaw.",
-    "B) It describes the questions that the novel's ending leaves open.",
-    "C) It explains why the final chapter is only two pages long.",
-    "D) It gives the author's reason for the feature that critics objected to."
+    "A) It agrees with the critics that the novel's ending is a flaw that spoils the whole book.",
+    "B) It describes the questions that the novel's ending leaves open for readers to wonder about.",
+    "C) It explains why the final chapter of the novel is only two pages long and so hurried.",
+    "D) It gives the author's reason for the feature of the novel that critics objected to."
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "B": "Not supported by anything stated in the text.",
-    "C": "A true detail from the text, but not what the question asks for."
+    "A": "It answers the critics rather than agreeing with them.",
+    "B": "The sentence gives the author's reasons, not the questions themselves.",
+    "C": "It explains why the ending leaves questions open, not the length of the chapter."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -14314,21 +14091,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Critics have called the novel's ending abrupt. The final chapter is only two pages long, and several questions are never answered. But the author has said that she wanted readers to finish the book still wondering, as the characters do.",
-   "distractor_traps": {
-    "A": "opp",
-    "B": "unsup",
-    "C": "det"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Critics have called the novel's ending abrupt. The final chapter is only two pages long, and several questions are never answered. But the author has said that she wanted readers to finish the book still wondering, as the characters do."
   },
   {
    "question_id": "EX-RW-CAS2-0335",
@@ -14482,9 +14247,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0338",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -14494,15 +14259,15 @@
    "correct_answer": "D",
    "explanation": "Otters keep urchins down, which lets kelp grow: one animal shapes the ecosystem.",
    "options": [
-    "A) To argue that sea urchins should be removed from the Ardis coast.",
-    "B) To describe how sea otters hunt sea urchins.",
-    "C) To explain why kelp grows quickly in cold water.",
-    "D) To show how the presence of one animal affects a whole coastal ecosystem."
+    "A) To argue that sea urchins should be removed from the Ardis coast to protect the kelp.",
+    "B) To describe in detail how sea otters hunt and eat the sea urchins that live along the coast.",
+    "C) To explain why kelp grows quickly in cold water compared with other kinds of seaweed.",
+    "D) To show how the presence of one kind of animal can affect a whole coastal ecosystem and its plants."
    ],
    "distractor_rationales": {
-    "A": "Overstates what the text supports.",
-    "B": "Not supported by anything stated in the text.",
-    "C": "Not supported by anything stated in the text."
+    "A": "The text reports what happened; it does not argue for removing urchins.",
+    "B": "The text says otters eat urchins but not how they hunt them.",
+    "C": "The text never discusses why kelp grows quickly."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -14514,21 +14279,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Sea otters eat sea urchins, and sea urchins eat kelp. Where otters disappeared from the Ardis coast, urchins multiplied and the kelp forests shrank. When otters were reintroduced, the kelp returned within a decade.",
-   "distractor_traps": {
-    "A": "ovr",
-    "B": "unsup",
-    "C": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Sea otters eat sea urchins, and sea urchins eat kelp. Where otters disappeared from the Ardis coast, urchins multiplied and the kelp forests shrank. When otters were reintroduced, the kelp returned within a decade."
   },
   {
    "question_id": "EX-RW-CAS2-0339",
@@ -15720,9 +15473,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0403",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -15732,15 +15485,15 @@
    "correct_answer": "B",
    "explanation": "'Can frustrate readers' admits a cost, and 'Yet by the end' turns to the value of the gaps.",
    "options": [
-    "A) It gives the main reason that the novel has been praised by most critics.",
+    "A) It gives the main reason that the novel has been praised by most of the critics who reviewed it.",
     "B) It admits a drawback of the novel's structure before the text explains its value.",
-    "C) It argues that the novel would be better with a single narrator.",
-    "D) It describes the biggest events that happen to the family in the novel."
+    "C) It argues that the novel would be better if it were told by a single narrator throughout.",
+    "D) It describes the biggest events that happen to the family during the sixty years of the novel."
    ],
    "distractor_rationales": {
-    "A": "Not supported by anything stated in the text.",
-    "C": "Overstates what the text supports.",
-    "D": "A true detail from the text, but not what the question asks for."
+    "A": "The sentence mentions that readers may be frustrated; it says nothing about critical praise.",
+    "C": "It overstates the text, which goes on to defend the gaps.",
+    "D": "The text says readers learn of the events only indirectly and never describes them."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -15752,21 +15505,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "The novel follows a family over sixty years. Each chapter is told by a different family member, and no narrator appears twice. As a result, readers learn about the biggest events only through the reactions of people who were not there. This choice can frustrate readers at first. Yet by the end, the gaps themselves become the story: what the family never says to one another matters as much as what it does.",
-   "distractor_traps": {
-    "A": "unsup",
-    "C": "ovr",
-    "D": "det"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The novel follows a family over sixty years. Each chapter is told by a different family member, and no narrator appears twice. As a result, readers learn about the biggest events only through the reactions of people who were not there. This choice can frustrate readers at first. Yet by the end, the gaps themselves become the story: what the family never says to one another matters as much as what it does."
   },
   {
    "question_id": "EX-RW-CAS2-0404",
@@ -16070,9 +15811,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0410",
-   "version": 2,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 3,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -16082,15 +15823,15 @@
    "correct_answer": "B",
    "explanation": "It sharpens the assumption: how a bag is carried matters more than its weight.",
    "options": [
-    "A) It describes how the researchers chose the students in their study.",
+    "A) It describes how the researchers chose the nine hundred students who took part in their study.",
     "B) It gives the finding that refines the assumption described in the first sentence.",
-    "C) It confirms that heavier bags are the main cause of back pain.",
-    "D) It recommends that students stop carrying backpacks to school."
+    "C) It confirms that heavier bags are the main cause of back pain among students who carry them.",
+    "D) It recommends that students stop carrying backpacks to school on one shoulder or both."
    ],
    "distractor_rationales": {
-    "A": "Not supported by anything stated in the text.",
-    "C": "Means the opposite of what the context requires.",
-    "D": "Overstates what the text supports."
+    "A": "The sentence reports a finding, not how students were selected.",
+    "C": "It reverses the sentence's point that pain was linked less to weight than to how the bag was carried.",
+    "D": "The text makes no recommendation."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -16102,21 +15843,9 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
-   "stimulus": "Many people assume that a heavier backpack always causes more back pain. A study of 900 students in the city of Orlo found something more specific. Pain was linked less to the weight of the bag than to how it was carried: students who wore their packs on one shoulder reported pain twice as often.",
-   "distractor_traps": {
-    "A": "unsup",
-    "C": "opp",
-    "D": "ovr"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "Many people assume that a heavier backpack always causes more back pain. A study of 900 students in the city of Orlo found something more specific. Pain was linked less to the weight of the bag than to how it was carried: students who wore their packs on one shoulder reported pain twice as often."
   },
   {
    "question_id": "EX-RW-CAS2-0411",
@@ -18516,9 +18245,9 @@
   },
   {
    "question_id": "EX-RW-CAS1-0501",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -18546,21 +18275,14 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v2",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Although the archive's catalogue presents the letters as a complete record of the merchant's dealings, historian Ilse Marrow found them _______: whole years of correspondence with his Lisbon agents are missing, and several of the surviving letters break off mid-sentence.",
+   "stimulus": "Although the archive's catalog presents the letters as a complete record of the merchant's dealings, historian Ilse Marrow found them _______: whole years of correspondence with his Lisbon agents are missing, and several of the surviving letters break off mid-sentence.",
    "distractor_traps": {
     "B": "opp",
     "C": "word",
     "D": "word"
-   },
-   "reviewer": "Atif (approved 2026-11-11, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-CAS1-0502",
@@ -20004,9 +19726,9 @@
   },
   {
    "question_id": "EX-RW-CAS3-0510",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -20018,13 +19740,13 @@
    "options": [
     "A) Screens are by their nature worse than paper for understanding long and complex texts.",
     "B) Teaching students to annotate digitally makes no difference to how well they understand.",
-    "C) Most students would rather read long passages on paper than read them on screens.",
-    "D) Under at least some conditions, students understand less of what they read on screens than on paper."
+    "C) Most students would rather read long passages on paper than read them on screens, if given the choice.",
+    "D) Under some conditions, students understand less of what they read on screens than on paper."
    ],
    "distractor_rationales": {
     "A": "Describes only part of the text.",
     "B": "Means the opposite of what the context requires.",
-    "C": "Not supported by anything stated in the text."
+    "C": "Neither text reports students' preferences."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -20034,21 +19756,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v2",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "Text 1\nIn one study, students who read passages on paper scored higher on comprehension questions than students who read the same passages on screens. The gap was largest for long passages, leading the researchers to recommend printed texts for extended reading.\n\nText 2\nA later study found the same gap at first. But when students reading on screens were given more time and taught to annotate digitally, their scores matched those of paper readers. The author argues that the gap reflects habits of reading on screens, not screens themselves.",
-   "distractor_traps": {
-    "A": "part",
-    "B": "opp",
-    "C": "unsup"
-   },
-   "reviewer": "Atif (approved 2026-11-11, AI-verified)"
+   "stimulus": "Text 1\nIn one study, students who read passages on paper scored higher on comprehension questions than students who read the same passages on screens. The gap was largest for long passages, leading the researchers to recommend printed texts for extended reading.\n\nText 2\nA later study found the same gap at first. But when students reading on screens were given more time and taught to annotate digitally, their scores matched those of paper readers. The author argues that the gap reflects habits of reading on screens, not screens themselves."
   },
   {
    "question_id": "EX-RW-CAS3-0511",
@@ -21012,9 +20722,9 @@
   },
   {
    "question_id": "EX-RW-CAS2-0605",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -21024,15 +20734,15 @@
    "correct_answer": "C",
    "explanation": "The text moves from the fishing decline to the crafts hall that now draws visitors. It never explains how pottery is made.",
    "options": [
-    "A) It explains how fishing works and then lists the kinds of fish caught near the town.",
-    "B) It praises a town's past and then argues that the town is much worse off today.",
+    "A) It explains how fishing works and then lists the kinds of fish that are caught near the town.",
+    "B) It praises a town's past and then argues that the town is much worse off than before today.",
     "C) It describes a town's difficulties and then explains how the town found a new kind of business.",
-    "D) It describes a crafts hall and then explains how the pottery sold there is made."
+    "D) It describes a crafts hall and then explains how the pottery that is sold there is made."
    ],
    "distractor_rationales": {
-    "A": "Not supported by anything stated in the text.",
-    "B": "Reverses a relationship stated in the text.",
-    "D": "Not supported by anything stated in the text."
+    "A": "The text never lists kinds of fish.",
+    "B": "The town recovers in the end rather than declining further.",
+    "D": "The text never explains how pottery is made."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -21042,21 +20752,9 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
-   "stimulus": "The town of Pell Harbor once relied on fishing. When fish stocks fell in the 1990s, many boats were sold and young people moved away. Then the town turned its old fish market into a crafts hall. Today, visitors come from across the region to buy pottery and woven goods there.",
-   "distractor_traps": {
-    "A": "unsup",
-    "B": "rev",
-    "D": "unsup"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "stimulus": "The town of Pell Harbor once relied on fishing. When fish stocks fell in the 1990s, many boats were sold and young people moved away. Then the town turned its old fish market into a crafts hall. Today, visitors come from across the region to buy pottery and woven goods there."
   },
   {
    "question_id": "EX-RW-CAS2-0606",
