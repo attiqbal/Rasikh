@@ -76,7 +76,7 @@ export function AddOnRows({ packages }: { packages: SitePackage[] }) {
             </span>
           </span>
           <span className="shrink-0 font-display text-2xl text-heading">
-            <span className="text-sm">USD</span>
+            <span className="text-sm">USD</span>{" "}
             {price(a.price_cents)}
           </span>
         </li>
