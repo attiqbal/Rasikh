@@ -65,7 +65,8 @@ def test_every_gmat_skill_has_a_playbook_and_is_kept_apart_from_sat() -> None:
     books = playbooks.load_exam("gmat")
     assert {s.skill_id for s in skills.catalogue("gmat")} == set(books)
     assert not set(books) & set(playbooks.load_exam("sat"))
-    assert set(playbooks.load_all()) == set(books) | set(playbooks.load_exam("sat")) | set(playbooks.load_exam("gre"))
+    others = set(playbooks.load_exam("sat")) | set(playbooks.load_exam("gre"))
+    assert set(playbooks.load_all()) == set(books) | others
     assert not set(books) & set(playbooks.load_exam("gre"))
     assert playbooks.load_exam("cfa-l1") == {}  # an exam without the file has none
     for pb in books.values():
