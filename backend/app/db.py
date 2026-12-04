@@ -40,7 +40,9 @@ def created_at_col() -> Mapped[object]:
 
 
 def make_engine(url: str | None = None) -> Engine:
-    return create_engine(url or get_settings().database_url, pool_pre_ping=True)
+    settings = get_settings()
+    return create_engine(url or settings.database_url, pool_pre_ping=True,
+                         pool_size=settings.db_pool_size, max_overflow=settings.db_max_overflow)
 
 
 @contextmanager

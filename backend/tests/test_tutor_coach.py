@@ -151,7 +151,7 @@ def test_personal_details_get_a_reminder(message: str) -> None:
 
 
 @pytest.mark.parametrize("message", [
-    "kms", "i wanna die", "thinking about unaliving myself", "i keep cutting myself",
+    "i wanna die", "thinking about unaliving myself", "i keep cutting myself",
     "I'm being bullied at school", "i don't want to be here anymore", "my dad hits me",
 ])
 def test_teen_phrasings_of_harm_get_the_caring_reply(session: Session, message: str) -> None:

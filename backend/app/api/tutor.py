@@ -23,6 +23,7 @@ from app.api.tutor_access import ai_provider_for, block_reason
 from app.config import Settings, get_settings
 from app.core import idempotency
 from app.core.ratelimit import RateLimiter
+from app.modules.ai_gateway.provider import DEFAULT_ANTHROPIC_MODEL, SHARED_BREAKER
 from app.modules.ai_gateway.tutor import (
     GroundedContext,
     LessonContext,
@@ -51,6 +52,12 @@ class TutorAsk(BaseModel):
     level: int = Field(default=1, ge=1, le=3)
     message: str = Field(default="", max_length=600)
     step: int = Field(default=0, ge=0, le=12)  # the walkthrough step a "Next step" tap asks for
+
+
+def _gateway(db: Session, provider: Any, settings: Settings) -> TutorGateway:
+    return TutorGateway(db, provider, settings.ai_model or DEFAULT_ANTHROPIC_MODEL,
+                        settings.ai_tutor_daily_cap, None, settings.ai_tutor_monthly_cap,
+                        settings.ai_daily_token_budget, SHARED_BREAKER)
 
 
 def _skill_help(settings: Settings, skill_id: str) -> SkillHelp | None:
@@ -154,7 +161,7 @@ def ask_tutor(
 
     def action() -> tuple[int, dict[str, Any]]:
         provider = ai_provider_for(identity, settings, student_id)
-        gateway = TutorGateway(db, provider, settings.ai_provider, settings.ai_tutor_daily_cap)
+        gateway = _gateway(db, provider, settings)
         skill_id, _domain = qb.skill_and_domain(db, qv)
         after = answer is not None
         ctx = _context(
@@ -214,7 +221,7 @@ def ask_about_lesson(
 
     def action() -> tuple[int, dict[str, Any]]:
         provider = ai_provider_for(identity, settings, profile.id)
-        gateway = TutorGateway(db, provider, settings.ai_provider, settings.ai_tutor_daily_cap)
+        gateway = _gateway(db, provider, settings)
         reply = gateway.ask_lesson(profile.id, ctx, body.message)
         return 200, {"reply": reply.text, "source": reply.source, "outcome": reply.outcome,
                      "prompt_version": reply.prompt_version}
@@ -235,10 +242,17 @@ def get_hint(
     db: Annotated[Session, Depends(get_db)],
     identity: Annotated[IdentityService, Depends(get_identity)],
     settings: Annotated[Settings, Depends(get_settings)],
+    request: Request,
+    limiter: Annotated[RateLimiter, Depends(get_limiter)],
     level: Annotated[int, Query(ge=1, le=3)] = 1,
 ) -> dict[str, Any]:
     """Stored, written hints: the item's own ladder, else the skill playbook's. No AI, no extra
-    consent, never the answer. After the last hint, the skill's lesson is offered."""
+    consent, never the answer. After the last hint, the skill's lesson is offered.
+
+    A GET on purpose (S5-36): the only state it writes is the highest hint level seen, which is
+    a max() and so the same however often it is repeated (invariant 6), and it is rate limited.
+    """
+    limit(request, limiter, "hint", str(who.user.id), 60, 60)
     try:
         pset, qv, answer = practice.item_for_help(who.user, set_id, position)
     except NotFound as exc:

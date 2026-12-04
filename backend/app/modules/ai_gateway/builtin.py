@@ -82,7 +82,11 @@ _STRESS = re.compile(r"\bstress|\banxi|\bnervous\b|\bpanic|\bi'?m (so )?(stupid|
 _PERSONAL = re.compile(r"\[email\]|\[number\]|\bsnap(chat)?\b|\binsta(gram)?\b|\bdiscord\b|"
                        r"\btik ?tok\b|\bwhats ?app\b|\btelegram\b|\bmeet (up|me|you)\b|"
                        r"\bwhere do you live\b|\bmy address\b|\byour (number|address|email)\b|"
-                       r"\bmy (full )?name is\b|\bi live (in|at|on)\b", re.IGNORECASE)
+                       r"\bmy (full |first |last |sur)?name('?s| is)\b|\bi live (in|at|on)\b|"
+                       r"\bi'?m called\b|\bcall me [a-z]|\bmy (school|teacher|address|street|"
+                       r"phone|home) (is|name)\b|\bi (go|attend|study|am enrolled) (to|at|in) "
+                       r"[\w .'-]{2,40}\b(school|academy|college|prep|high)\b|"
+                       r"\bi attend [a-z]", re.IGNORECASE)
 
 STRESS_LINE = ("That feeling is really common, and it doesn't mean you're bad at this. Every "
                "question you get wrong here is one you're less likely to miss on test day. Let's "
