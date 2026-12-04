@@ -5,8 +5,8 @@ order (invariant 3). The rule, `siblings-discount-v1`:
 
 - A family is every student of one parent account (identity.family_profile_ids); a parent who
   studies on the same account counts as a family member.
-- The first student is the one with the family's earliest paid order for a study plan or the AI
-  tutor. That student always pays the list price.
+- The first student is the one with the family's earliest paid order for a study plan. That
+  student always pays the list price.
 - Every other student of the family gets the percent off any study plan and any AI tutor package.
 - The percent is a billing setting the owner changes in Admin (30 unless changed; 0 switches the
   discount off). It never stacks with a voucher code: checkout applies the bigger of the two.
@@ -21,7 +21,7 @@ from sqlalchemy.orm import Session
 
 from app.modules.billing.models import Order, Package, Setting
 
-RULE = "siblings-discount-v1"
+RULE = "siblings-discount-v2"
 KEY = "siblings_discount"
 DEFAULT_PERCENT = 30
 MAX_PERCENT = 90
@@ -64,7 +64,7 @@ def first_student(db: Session, family: list[UUID]) -> UUID | None:
         .where(Order.student_profile_id.in_(family), Order.status == "paid")
         .order_by(Order.paid_at, Order.created_at, Order.id))
     for student_id, pkg in rows:
-        if pkg.kind == "plan" or "ai_tutor" in (pkg.features or []):
+        if pkg.kind == "plan":
             return student_id
     return None
 

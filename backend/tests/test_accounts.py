@@ -263,6 +263,7 @@ def test_password_reset_flow(client: TestClient, mail: FakeEmailSender) -> None:
     ok = client.post("/api/v1/auth/password-reset/confirm",
                      json={"token": token, "new_password": OTHER})
     assert ok.status_code == 200
+    assert mail.sent[-1].subject == "Your Examutor password was changed"  # a security notice
     again = client.post("/api/v1/auth/password-reset/confirm",
                         json={"token": token, "new_password": GOOD})
     assert again.status_code == 400

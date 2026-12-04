@@ -283,6 +283,19 @@ def plan_ending_soon(ctx: MailContext, *, name: str, plan: str, ends: str, days_
     )
 
 
+def order_needs_attention(ctx: MailContext, *, order_ref: str, reason: str, amount: str) -> Spec:
+    """To the owner: a customer paid and no package was granted, so someone must act."""
+    return Spec(
+        kind="order_needs_attention", subject=f"Order {order_ref} needs your attention",
+        category="billing", icon="receipt", preheader="A payment arrived with no package given.",
+        heading="A paid order needs fixing", greeting="Hello,",
+        paragraphs=("A customer paid, but Examutor could not give them the package by itself.",),
+        facts=(("Order reference", order_ref), ("Amount", amount), ("Why", reason)),
+        button=Button("Open Admin orders", ctx.url("/app/admin")),
+        after=("In Admin, open Orders. You can give the package by hand or refund the payment.",),
+    )
+
+
 # --- Studying --------------------------------------------------------------------------------
 
 
@@ -437,7 +450,7 @@ CATALOG: dict[str, Template] = {
     "verify_email": Template(verify_email, "live", "Right after sign-up"),
     "welcome": Template(welcome, "ready", "After the email is confirmed"),
     "reset_password": Template(reset_password, "live", "Forgot password"),
-    "password_changed": Template(password_changed, "ready", "After a password change"),
+    "password_changed": Template(password_changed, "live", "After a password change"),
     "account_exists": Template(account_exists, "live", "Sign-up with an email already in use"),
     "guardian_consent": Template(guardian_consent, "live", "Parent adds a student under 18"),
     "guardian_consent_received": Template(guardian_consent_received, "ready",
@@ -445,10 +458,12 @@ CATALOG: dict[str, Template] = {
     "child_invite": Template(child_invite, "live", "After consent, to the child's own email"),
     "child_joined": Template(child_joined, "ready", "Child finishes sign-in, to the parent"),
     "turning_18": Template(turning_18, "live", "About 30 days before a student turns 18"),
-    "access_granted": Template(access_granted, "ready", "Voucher or admin grant activates a plan"),
-    "purchase_receipt": Template(purchase_receipt, "ready", "Payment confirmed (Stripe)"),
-    "refund_issued": Template(refund_issued, "ready", "Refund processed (Stripe)"),
-    "plan_ending_soon": Template(plan_ending_soon, "ready", "A few days before a pass ends"),
+    "access_granted": Template(access_granted, "live", "Voucher or admin grant activates a plan"),
+    "purchase_receipt": Template(purchase_receipt, "live", "Payment confirmed (Stripe)"),
+    "refund_issued": Template(refund_issued, "live", "Refund processed (Stripe)"),
+    "order_needs_attention": Template(order_needs_attention, "live",
+                                      "To the owner when a payment arrives with no package"),
+    "plan_ending_soon": Template(plan_ending_soon, "live", "A few days before a pass ends"),
     "study_reminder": Template(study_reminder, "ready", "Daily or weekly, if the learner opts in"),
     "mock_report_ready": Template(mock_report_ready, "ready", "A mock exam is finished"),
     "exam_feedback": Template(exam_feedback, "live", "About 14 days after the exam date"),

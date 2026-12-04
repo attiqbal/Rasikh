@@ -3,6 +3,7 @@ profiles and consent. Everything that decides who someone is, or who may see wha
 (invariants 7 and 8).
 """
 
+import logging
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -15,7 +16,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.config import Settings
-from app.core.email import EmailSender
+from app.core.email import EmailDeliveryError, EmailSender
 from app.core.mail import ExamInfo, MailContext, Spec
 from app.core.mail import catalog as mail
 from app.modules.admin_audit import service as audit
@@ -57,6 +58,8 @@ GOOGLE_INTENTS = ("sign_in", "sign_up", "accept_invite")
 NICKNAME_RE = re.compile(r"^[\w .'-]{1,40}$")
 ACCOUNT_TYPES = ("parent", "learner")
 OUTCOMES = ("passed", "not_passed", "declined")
+
+log = logging.getLogger("examutor.identity")
 
 
 class AuthError(Exception):
@@ -262,6 +265,12 @@ class IdentityService:
         self.revoke_all_sessions(user.id)
         audit.record(self.db, user.id, "password_reset", "user", str(user.id))
         self.db.flush()
+        # A security notice: if the owner did not do this, they need to know at once.
+        try:
+            self._deliver(user.email, mail.password_changed(
+                self._mail, when=now().strftime("%d %B %Y, %H:%M UTC").lstrip("0")))
+        except EmailDeliveryError:
+            log.error("password-changed notice not sent")
 
     # ---- student profiles and consent ---------------------------------------------------
     def create_student(self, guardian: User, nickname: str, age_band: str,
