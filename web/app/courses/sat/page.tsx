@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { courseJsonLd, pageMeta } from "@/lib/site";
+import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/site";
+import { GuidesBand } from "@/components/blog-view";
+import { postsFor } from "@/lib/blog-data";
 import { JsonLd } from "@/components/json-ld";
 import { BookOpen, Calculator, Clock, Layers, PlayCircle, Route } from "lucide-react";
 import { catalogue } from "@/lib/catalogue";
@@ -16,6 +18,7 @@ export default function SatCourse() {
   return (
     <SitePage current="/courses">
       <JsonLd data={courseJsonLd("sat")} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Courses", path: "/courses" }, { name: "Digital SAT course", path: "/courses/sat" }])} />
       <PageHero eyebrow="Course · Available now" title={<>Digital <span className="text-pulse">SAT</span></>}>
         <p>
           The whole test, skill by skill. {totals.skills} skills, each with a step-by-step lesson, short animated
@@ -133,6 +136,7 @@ export default function SatCourse() {
           are Examutor estimates, not official SAT scores.
         </p>
       </section>
+      <GuidesBand posts={postsFor("sat")} title="Digital SAT study guides" />
       <ClosingCta title="Start with a free check" />
     </SitePage>
   );

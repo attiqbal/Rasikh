@@ -51,7 +51,7 @@ export default {
   },
   // The Plans page became Packages (2026-11-05); old links still work.
   async redirects() {
-    return [{ source: "/plans", destination: "/packages", permanent: false }];
+    return [{ source: "/plans", destination: "/packages", permanent: true }];
   },
   async rewrites() {
     return [{ source: "/api/v1/:path*", destination: `${api}/api/v1/:path*` }];

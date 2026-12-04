@@ -1,0 +1,51 @@
+import type { BlogPost } from "../blog.ts";
+
+export const post: BlogPost = {
+  slug: "gre-or-gmat",
+  title: "GRE or GMAT? How to choose, fairly",
+  metaTitle: "GRE or GMAT: how to choose between them",
+  description: "A fair side-by-side of the GRE and the GMAT Focus Edition (format, timing, scores, calculators), and the one check that matters most: your programmes.",
+  exam: "general",
+  audience: "Applicants to business school or graduate programmes who can use either test",
+  published: "2026-12-03",
+  updated: "2026-12-03",
+  keyPoints: [
+    "The best choice is usually the test your target programmes accept and value, so check their pages first.",
+    "The GRE has an essay and about 1 hour 58 minutes of testing; the GMAT Focus Edition has no essay and takes 2 hours 15 minutes.",
+    "Scores are on different scales (130 to 170 per GRE measure, 205 to 805 for the GMAT) and cannot be compared by eye.",
+    "If both are accepted, take a free practice test of each and see which feels more natural.",
+  ],
+  blocks: [
+    { t: "p", text: "Many business schools accept both tests, and graduate programmes outside business mostly ask for the GRE. If you are somewhere in the overlap, here is a fair way to decide. Neither test is \"better\"; they ask for different habits." },
+    { t: "h2", text: "Step 1: check your programmes" },
+    { t: "p", text: "Open the admissions page of each programme on your list and note which tests it accepts, whether it prefers one, and what it says about score ranges. This one step settles the question for many applicants. Policies change, so read the current page." },
+    { t: "h2", text: "Step 2: compare the formats" },
+    { t: "table", head: ["Feature", "GRE General Test", "GMAT Focus Edition"], rows: [
+      ["Sections", "Analytical Writing, Verbal, Quantitative", "Quantitative, Verbal, Data Insights"],
+      ["Essay", "Yes, one task (30 minutes)", "No"],
+      ["Testing time", "About 1 hour 58 minutes", "135 minutes (2 hours 15 minutes)"],
+      ["Questions", "27 Verbal and 27 Quantitative, plus the essay", "64 in all (21, 23 and 20)"],
+      ["How it adapts", "Between parts: part 2 follows part 1", "Question by question within a section"],
+      ["Section order", "Essay first, then your Verbal and Quantitative order", "Any order you choose"],
+      ["Moving around", "Skip, mark, return and change answers within a part", "Bookmark, then review and change up to three answers if time remains"],
+      ["Calculator", "On-screen, in Quantitative", "None in Quantitative; on-screen in Data Insights"],
+      ["Scores", "130 to 170 for each of Verbal and Quantitative; 0 to 6 for writing", "205 to 805 total; 60 to 90 for each section"],
+    ] },
+    { t: "h2", text: "Step 3: think about your strengths" },
+    { t: "ul", items: [
+      "If you like vocabulary, long passages and want the freedom to skip and return, the GRE's flexibility within each part may suit you.",
+      "If you like data, logic puzzles and want to choose your section order, the GMAT's Data Insights and section choice may suit you.",
+      "If you dislike essays, the absence of one on the GMAT Focus Edition may matter to you.",
+    ] },
+    { t: "p", text: "These are tendencies, not rules. The only reliable way to find out is to try both." },
+    { t: "h2", text: "Step 4: take a practice test of each" },
+    { t: "p", text: "Do a timed section of each, then compare how it felt, not only the scores. The scales are different, so a number on one cannot be read as a number on the other. Whichever you choose, give yourself enough weeks to prepare; see [GRE format and timing](/blog/gre-format-and-timing) and [GMAT Focus Edition format](/blog/gmat-focus-format)." },
+    { t: "note", text: "Examutor is independent. GRE is a registered trademark of ETS and GMAT is a trademark of GMAC; neither is affiliated with or endorses Examutor. Always confirm acceptance and policies on the programmes' own pages." },
+  ],
+  sources: [
+    { label: "ETS: GRE General Test structure", url: "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html" },
+    { label: "GMAC: GMAT exam structure", url: "https://www.mba.com/exams/gmat-exam/about/exam-structure" },
+  ],
+  related: ["gre-format-and-timing", "gmat-focus-format", "gre-quant-whats-tested"],
+  cta: { label: "Compare the GRE and GMAT courses", href: "/courses" },
+};

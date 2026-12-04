@@ -1,0 +1,48 @@
+import type { BlogPost } from "../blog.ts";
+
+export const post: BlogPost = {
+  slug: "gmat-focus-format",
+  title: "GMAT Focus Edition format: three sections, your order, 64 questions",
+  metaTitle: "GMAT Focus Edition format and section order",
+  description: "How the GMAT Focus Edition is built: three 45-minute sections, 64 questions, a choice of section order, one optional break and a review-and-edit step.",
+  exam: "gmat",
+  audience: "Business school applicants new to the GMAT",
+  published: "2026-12-03",
+  updated: "2026-12-03",
+  keyPoints: [
+    "The GMAT Focus Edition has three sections: Quantitative Reasoning, Verbal Reasoning and Data Insights.",
+    "Each section lasts 45 minutes, for 64 questions in all (21, 23 and 20) and 135 minutes in total.",
+    "You choose the order of the sections before you start.",
+    "At the end of a section, if time remains, you can review bookmarked questions and change up to three answers.",
+  ],
+  blocks: [
+    { t: "p", text: "The GMAT Focus Edition is the current version of the business-school test. It is shorter than the older GMAT, and it hands more control to you." },
+    { t: "h2", text: "The layout" },
+    { t: "table", head: ["Section", "Questions", "Minutes", "Average per question"], rows: [
+      ["Quantitative Reasoning", "21", "45", "about 129 seconds"],
+      ["Verbal Reasoning", "23", "45", "about 117 seconds"],
+      ["Data Insights", "20", "45", "about 135 seconds"],
+      ["Total", "64", "135", ""],
+    ] },
+    { t: "p", text: "The averages are our own arithmetic on the official numbers, not an official figure." },
+    { t: "h2", text: "Choose your order" },
+    { t: "p", text: "You pick the order of the three sections before the test starts. There is no single best order, so test yours in practice. Some people start with the section they find hardest, while their energy is highest. Others start with their strongest to build confidence. Whatever you choose, practise it so the night-before decision is already made." },
+    { t: "h2", text: "The optional break" },
+    { t: "p", text: "There is one optional 10-minute break, which you can take after the first or the second section. If you plan to use it, practise a full-length test with a real break so you know how you feel afterwards." },
+    { t: "h2", text: "Adaptive questions" },
+    { t: "p", text: "Within each section, the difficulty of the next question depends on how you answered the ones before. That is why it is risky to spend too long on one question: you lose time that the later questions need." },
+    { t: "h2", text: "Review and edit" },
+    { t: "p", text: "During a section you can bookmark questions. If time remains after your last answer, you can go back to the bookmarked ones and change up to three answers. That means a bookmark is a promise to yourself: use it for the questions you genuinely want to revisit, not for everything." },
+    { t: "h2", text: "What each section checks" },
+    { t: "ul", items: [
+      "**Quantitative Reasoning:** arithmetic and algebra in problem-solving questions. No calculator is allowed in this section.",
+      "**Verbal Reasoning:** reading comprehension and critical reasoning.",
+      "**Data Insights:** reading data from tables, graphs and several sources, with an on-screen calculator available. See [the five Data Insights question types](/blog/gmat-data-insights-question-types).",
+    ] },
+    { t: "p", text: "Scores for each section run from 60 to 90, and the total runs from 205 to 805. As with any test, treat practice scores as estimates, not predictions." },
+    { t: "note", text: "Rules change. Check the official GMAT pages before you register. GMAT is a trademark of GMAC, which is not affiliated with Examutor." },
+  ],
+  sources: [{ label: "GMAC: GMAT exam structure", url: "https://www.mba.com/exams/gmat-exam/about/exam-structure" }],
+  related: ["gmat-data-insights-question-types", "gre-or-gmat", "learn-from-your-mistakes"],
+  cta: { label: "See the GMAT course", href: "/courses/gmat" },
+};

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DISCLAIMER, pageMeta } from "@/lib/site";
 import { ClosingCta, PageHero, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
-export const metadata: Metadata = pageMeta("/about", "About", "Examutor is made for the student who knew it, got it wrong anyway, and wants to know why.");
+export const metadata: Metadata = pageMeta("/about", "About Examutor: online test prep and tuition", "Examutor is made for the student who knew it, got it wrong anyway and wants to know why. Practice, lessons and mock exams for the SAT, GRE and GMAT.");
 
 const moments = [
   {

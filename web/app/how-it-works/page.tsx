@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { ClosingCta, PageHero, PrimaryButton, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
-export const metadata: Metadata = pageMeta("/how-it-works", "How it works", "Test, learn, practise and re-test: how the tests, lessons, videos, tutor and plans fit together, plus answers to common questions.");
+export const metadata: Metadata = pageMeta("/how-it-works", "How Examutor works: test, learn, practise, re-test", "Test, learn, practise and re-test: how the tests, lessons, videos, tutor and plans fit together, plus answers to common questions.");
 
 const loop: { icon: ReactNode; title: string; body: string; tools: string[] }[] = [
   {
