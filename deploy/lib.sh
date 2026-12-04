@@ -37,6 +37,18 @@ check_test_switches() {
   return 0
 }
 
+# Say loudly when no real email provider is set: sign-up and password reset then deliver nothing.
+warn_email_provider() {
+  local env_name p
+  env_name="$(env_value EXAMUTOR_ENV)"
+  [ "${env_name:-development}" = "development" ] && return 0
+  p="$(env_value EXAMUTOR_EMAIL_PROVIDER)"
+  if [ -z "$p" ] || [ "$p" = "console" ]; then
+    printf '!! WARNING: EXAMUTOR_EMAIL_PROVIDER is "%s": no email is delivered. Set it to resend and add EXAMUTOR_RESEND_API_KEY.\n' "${p:-console}" >&2
+  fi
+  return 0
+}
+
 # Ping a dead-man's-switch URL ($1 = URL, $2 = "" or "/fail"). Never fails the calling script.
 ping_url() { if [ -n "${1:-}" ]; then curl -fsS -m 10 --retry 3 -o /dev/null "$1${2:-}" || true; fi; }
 # Tell the owner something failed: stderr line (cron log) and an email if configured.
