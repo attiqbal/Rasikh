@@ -24,7 +24,9 @@ export default function Dashboard() {
       <PageTitle eyebrow={parent ? "Family" : "Account"} title={parent ? "Your family" : "Account and settings"}>
         {parent
           ? "How each of your children is doing this week, their skills and their plan. Open a child's area to see it as they do."
-          : "Your progress and settings. You can also add a child and follow their progress here."}
+          : invitedChild
+            ? "Your progress and settings."
+            : "Your progress and settings. You can also add a child and follow their progress here."}
       </PageTitle>
       {[...(parent ? children : []), ...(own ? [own] : []), ...(parent ? [] : children)].map((s) => (
         <StudentCard key={s.id} student={s} onChange={reload} />
@@ -77,7 +79,7 @@ function AddChild({ onDone }: { onDone: () => Promise<void> }) {
       <form onSubmit={submit} className="flex flex-col gap-4">
         <h2 className="font-display text-2xl leading-[0.95]">Add a child</h2>
         <p className="text-sm text-muted-foreground">
-          We email you a link to confirm consent. Children must be 13 or older. Add their email and, once you confirm, they
+          We email you a link to confirm consent. Children must be 13 to 17: adults sign up for themselves. Add their email and, once you confirm, they
           get their own sign-in (a password or Google) that opens their profile on your account.
         </p>
         <Field label="Nickname" required maxLength={40} value={nickname} onChange={(e) => setNickname(e.target.value)} />
@@ -101,7 +103,6 @@ function AddChild({ onDone }: { onDone: () => Promise<void> }) {
           <select className="min-h-11 w-full rounded-sm border border-border bg-background px-3 text-heading" value={band} onChange={(e) => setBand(e.target.value)}>
             <option value="13-15">13 to 15</option>
             <option value="16-17">16 to 17</option>
-            <option value="18+">18 or older</option>
           </select>
         </label>
         <label className="block">

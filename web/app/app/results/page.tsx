@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { put } from "@/lib/api";
+import { ApiError, put } from "@/lib/api";
+import { examName } from "@/lib/catalogue";
 import { useMe } from "@/lib/session";
 import { PageTitle } from "@/components/app-nav";
 import { Button, Card, ErrorNote } from "@/components/ui";
@@ -18,8 +19,8 @@ const CHOICES: { value: Outcome; label: string }[] = [
 
 export default function Results() {
   const { me } = useMe();
-  const students = me.students.filter((s) => s.consents.guardian_consent);
   const [exam, setExam] = useState("sat");
+  const students = me.students.filter((s) => s.consents.guardian_consent && s.exams.includes(exam));
   const [done, setDone] = useState<Record<string, Outcome>>({});
   const [error, setError] = useState<string | null>(null);
 
@@ -33,19 +34,25 @@ export default function Results() {
     try {
       await put(`/students/${studentId}/enrolments/${exam}/outcome`, { outcome });
       setDone((d) => ({ ...d, [studentId]: outcome }));
-    } catch {
-      setError("We could not save that. Please try again.");
+    } catch (err) {
+      setError(
+        err instanceof ApiError && err.status === 404
+          ? `${examName(exam)} is not one of this student's courses, so there is nothing to answer for it.`
+          : "We could not save that. Please try again.",
+      );
     }
   }
 
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle eyebrow="Your exam" title="How did it go?">
-        One tap, optional. It helps us check whether Examutor practice matches real results. It is
-        never shown to anyone else and does not change your practice scores.
+      <PageTitle eyebrow={examName(exam)} title="How did it go?">
+        The {examName(exam)} exam: one tap, optional. It helps us check whether Examutor practice
+        matches real results. It is never shown to anyone else and does not change your practice scores.
       </PageTitle>
       <ErrorNote message={error} />
-      {students.length === 0 && <Card>There is no student profile to answer for yet.</Card>}
+      {students.length === 0 && (
+        <Card>There is no student on this account studying for {examName(exam)}, so there is nothing to answer.</Card>
+      )}
       {students.map((s) => (
         <Card key={s.id} className="flex flex-col gap-3">
           <h2 className="font-display text-3xl leading-[0.9]">{s.nickname}</h2>

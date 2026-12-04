@@ -134,6 +134,9 @@ export function Shell({ title, children }: { title: string; children: ReactNode 
       </a>
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{title}</h1>
       {children}
+      <a href="/" className="inline-flex min-h-11 w-fit items-center text-sm text-muted-foreground underline">
+        Back to the Examutor website
+      </a>
     </main>
   );
 }

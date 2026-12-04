@@ -35,9 +35,53 @@ def check_password_policy(password: str, email: str = "") -> None:
     lowered = password.lower()
     if lowered in _BLOCKLIST or len(set(lowered)) <= 3:
         raise PasswordPolicyError("That password is too common. Pick something less guessable.")
-    local = email.split("@")[0].lower()
+    if _predictable(lowered):
+        raise PasswordPolicyError("That password is too easy to guess. Pick something less "
+                                  "guessable, such as a short sentence.")
+    address = email.strip().lower()
+    local = address.split("@")[0]
+    if address and address in lowered:
+        raise PasswordPolicyError("Do not include your email address in your password.")
     if len(local) >= 4 and local in lowered:
         raise PasswordPolicyError("Do not include your email name in your password.")
+
+
+_ROWS = ("qwertyuiopasdfghjklzxcvbnm", "azertyuiopqsdfghjklmwxcvbn",
+         "1234567890", "abcdefghijklmnopqrstuvwxyz")
+_WALKS = tuple(r + r[::-1] for r in _ROWS) + tuple(
+    "".join(rows) for rows in (("qwertyuiop", "asdfghjkl", "zxcvbnm"),
+                               ("1qaz", "2wsx", "3edc", "4rfv", "5tgb", "6yhn", "7ujm")))
+
+
+def _predictable(lowered: str) -> bool:
+    """Keyboard rows, counting runs, one short unit repeated, and digits only: guessed first by
+    anyone trying common patterns, and often missing from word lists."""
+    if lowered.isdigit():
+        return True
+    for unit in range(1, 7):
+        if len(lowered) % unit == 0 and lowered == lowered[:unit] * (len(lowered) // unit):
+            return True
+    core = lowered.strip("0123456789!@#$%^&*()_+-=. ")
+    for walk in _WALKS:
+        for text in (lowered, core):
+            if len(text) >= 8 and text in walk:
+                return True
+    return _long_run(lowered)
+
+
+def _long_run(text: str) -> bool:
+    """Ten or more characters in a row that each step the same way (1234567890, abcdefghij)."""
+    run, last = 1, 0
+    for a, b in zip(text, text[1:], strict=False):
+        step = 1 if (a, b) == ("9", "0") else ord(b) - ord(a)
+        if step in (1, -1):
+            run = run + 1 if step == last else 2
+            last = step
+        else:
+            run, last = 1, 0
+        if run >= 10:
+            return True
+    return False
 
 
 def hash_password(password: str) -> str:

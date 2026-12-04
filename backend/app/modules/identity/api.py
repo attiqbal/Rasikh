@@ -52,7 +52,7 @@ Config = Annotated[Settings, Depends(get_settings)]
 
 class RegisterIn(BaseModel):
     email: str = Field(max_length=320)
-    password: str = Field(max_length=512)
+    password: str = Field(max_length=256)
     accepted_terms: bool
     is_adult: bool
     # "learner": an adult studying for themselves; "parent": adds and follows their children.
@@ -63,11 +63,18 @@ class RegisterIn(BaseModel):
 
 class LoginIn(BaseModel):
     email: str = Field(max_length=320)
-    password: str = Field(max_length=512)
+    password: str = Field(max_length=256)
 
 
 class TokenIn(BaseModel):
     token: str = Field(min_length=10, max_length=200)
+
+
+class ConsentConfirmIn(TokenIn):
+    # The three separate switches on the consent screen; each is off unless ticked.
+    ai_tutor: bool = False
+    research: bool = False
+    marketing: bool = False
 
 
 class EmailIn(BaseModel):
@@ -75,11 +82,28 @@ class EmailIn(BaseModel):
 
 
 class ResetIn(TokenIn):
-    new_password: str = Field(max_length=512)
+    new_password: str = Field(max_length=256)
+
+
+class PasswordChangeIn(BaseModel):
+    current_password: str = Field(max_length=256)
+    new_password: str = Field(max_length=256)
+
+
+class EmailChangeIn(BaseModel):
+    new_email: str = Field(max_length=320)
+    password: str = Field(max_length=256)
+
+
+class StudentUpdateIn(BaseModel):
+    nickname: str | None = Field(default=None, max_length=60)
+    timing_profile: str | None = None
+    age_band: str | None = None
+    turns_18_month: date | None = None
 
 
 class StudentIn(BaseModel):
-    nickname: str = Field(max_length=60)
+    nickname: str = Field(max_length=40)
     age_band: str
     turns_18_month: date | None = None
     timing_profile: str = "standard"
@@ -96,7 +120,7 @@ class ChildLoginIn(BaseModel):
 
 
 class AcceptInviteIn(TokenIn):
-    password: str = Field(max_length=512)
+    password: str = Field(max_length=256)
     accepted_terms: bool = False
 
 
@@ -168,16 +192,34 @@ def register(
 def verify_email(body: TokenIn, identity: Identity) -> dict[str, str]:
     try:
         identity.verify_email(body.token)
-    except InvalidToken as exc:
-        raise HTTPException(400, "This link is invalid or has expired.") from exc
+    except InvalidToken:
+        try:
+            identity.confirm_email_change(body.token)  # the same page confirms a new email
+        except InvalidToken as exc:
+            raise HTTPException(400, "This link is invalid or has expired.") from exc
+        return {"status": "email_changed"}
     return {"status": "verified"}
+
+
+@router.post("/auth/verify-email/resend", status_code=status.HTTP_202_ACCEPTED)
+def resend_verification(body: EmailIn, request: Request, identity: Identity,
+                        limiter: Limiter) -> dict[str, str]:
+    """"Send the confirmation email again". The same answer whoever asks, whatever the email."""
+    limit(request, limiter, "resend-ip", client_key(request), 10, 3600)
+    limit(request, limiter, "resend-email", body.email.strip().lower(), 3, 3600)
+    identity.resend_verification(body.email)
+    return {"status": "check_your_email"}
 
 
 @router.post("/auth/login")
 def login(body: LoginIn, request: Request, response: Response, identity: Identity,
           limiter: Limiter, settings: Annotated[Settings, Depends(get_settings)]) -> dict[str, Any]:
     limit(request, limiter, "login-ip", client_key(request), 30, 900)
-    limit(request, limiter, "login-email", body.email.strip().lower(), 10, 900)
+    email_key = body.email.strip().lower()
+    # Per email AND address: a stranger guessing at someone's email from elsewhere cannot lock
+    # the real owner out. A looser ceiling per email still stops a spread-out attack.
+    limit(request, limiter, "login-email-ip", f"{email_key}|{client_key(request)}", 10, 900)
+    limit(request, limiter, "login-email", email_key, 60, 900)
     try:
         issued = identity.login(body.email, body.password)
     except EmailNotVerified as exc:
@@ -298,11 +340,39 @@ def me(who: Me, identity: Identity) -> dict[str, Any]:
     }
 
 
+@router.post("/me/password")
+def change_password(body: PasswordChangeIn, request: Request, who: Me, identity: Identity,
+                    limiter: Limiter) -> dict[str, str]:
+    limit(request, limiter, "change-password", str(who.user.id), 10, 3600)
+    try:
+        identity.change_password(who.user, body.current_password, body.new_password,
+                                 who.session.id)
+    except AuthError as exc:
+        raise HTTPException(403, "Your current password is not right.") from exc
+    except (InvalidInput, PasswordPolicyError) as exc:
+        raise _bad(exc) from exc
+    return {"status": "password_changed"}
+
+
+@router.post("/me/email", status_code=status.HTTP_202_ACCEPTED)
+def change_email(body: EmailChangeIn, request: Request, who: Me, identity: Identity,
+                 limiter: Limiter) -> dict[str, str]:
+    """Ask to sign in with another email. A confirmation link goes to the new address."""
+    limit(request, limiter, "change-email", str(who.user.id), 5, 3600)
+    try:
+        identity.request_email_change(who.user, body.new_email, body.password)
+    except AuthError as exc:
+        raise HTTPException(403, "Your password is not right.") from exc
+    except InvalidInput as exc:
+        raise _bad(exc) from exc
+    return {"status": "check_your_email"}
+
+
 def _student(identity: IdentityService, p: Any) -> dict[str, Any]:
     return {"id": str(p.id), "nickname": p.nickname, "age_band": p.age_band,
             "timing_profile": p.timing_profile, "consents": identity.consent_state(p.id),
             "is_self": p.login_user_id is not None and p.login_user_id == p.guardian_user_id,
-            "exams": identity.enrolments(p.id)}
+            "exams": identity.enrolments(p.id), "exam_dates": identity.exam_dates(p.id)}
 
 
 def _student_for(identity: IdentityService, who: User, p: Any) -> dict[str, Any]:
@@ -328,6 +398,9 @@ def create_student(
     idempotency_key: Annotated[str, Header(min_length=8, max_length=128)],
 ) -> dict[str, Any]:
     limit(request, limiter, "consent-mail", str(who.user.id), 20, 86400)
+    if body.age_band == "18+" and not body.for_self and body.birth_date is None:
+        # A parent cannot be the guardian of an adult: adults sign up for themselves.
+        raise HTTPException(422, "Children must be 13 to 17. Adults sign up for themselves.")
 
     def action() -> tuple[int, dict[str, Any]]:
         profile = identity.create_student(who.user, body.nickname, body.age_band,
@@ -346,14 +419,50 @@ def create_student(
     return payload
 
 
-@router.post("/students/consent/confirm")
-def confirm_consent(body: TokenIn, identity: Identity) -> dict[str, Any]:
-    """Opened from the guardian's email link; the one-time token is the proof."""
+@router.post("/students/consent/peek")
+def peek_consent(body: TokenIn, identity: Identity) -> dict[str, Any]:
+    """What the consent page shows before the button: who the student is. Uses up nothing."""
     try:
-        profile = identity.confirm_guardian_consent(body.token)
+        return identity.consent_info(body.token)
+    except InvalidToken as exc:
+        raise HTTPException(400, "This link is invalid or has expired.") from exc
+
+
+@router.post("/students/consent/confirm")
+def confirm_consent(body: ConsentConfirmIn, identity: Identity) -> dict[str, Any]:
+    """Opened from the guardian's email link; the one-time token is the proof."""
+    chosen = tuple(k for k in ("ai_tutor", "research", "marketing") if getattr(body, k))
+    try:
+        profile = identity.confirm_guardian_consent(body.token, chosen)
     except InvalidToken as exc:
         raise HTTPException(400, "This link is invalid or has expired.") from exc
     return {"status": "consent_recorded", "student": profile.nickname}
+
+
+@router.patch("/students/{student_id}")
+def update_student(student_id: UUID, body: StudentUpdateIn, who: Me,
+                   identity: Identity) -> dict[str, Any]:
+    """Correct a nickname, practice timing or age group. Repeating it changes nothing."""
+    _owned(identity, who, student_id)
+    try:
+        profile = identity.update_student(who.user, student_id, body.nickname,
+                                          body.timing_profile, body.age_band, body.turns_18_month)
+    except InvalidInput as exc:
+        raise _bad(exc) from exc
+    return _student_for(identity, who.user, profile)
+
+
+@router.post("/students/{student_id}/consent/resend", status_code=status.HTTP_202_ACCEPTED)
+def resend_consent(student_id: UUID, request: Request, who: Me, identity: Identity,
+                   limiter: Limiter) -> dict[str, str]:
+    """A fresh consent email for a student still waiting. The old link stops working."""
+    _guardian(identity, who, student_id)
+    limit(request, limiter, "consent-mail", str(who.user.id), 20, 86400)
+    try:
+        identity.resend_guardian_consent(who.user, student_id)
+    except InvalidInput as exc:
+        raise _bad(exc) from exc
+    return {"status": "check_your_email"}
 
 
 def _owned(identity: IdentityService, who: Principal, student_id: UUID) -> None:

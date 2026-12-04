@@ -22,7 +22,12 @@ Built 2026-11-12. All customer and student email uses one branded layout in `bac
 | inactivity_warning | live | An account unused for about 23 months, a month before it closes |
 | account_closed | live | The account is closed, by its owner or after 24 months unused |
 | deletion_complete | live | A closed account's data has been deleted (14 days after closing) |
-| welcome, password_changed, guardian_consent_received, child_joined | ready | Account and family events |
+| password_changed | live | After a password reset or change (2026-12-04) |
+| email_change, email_changed | live | A new sign-in email is asked for (to the new address), then confirmed (notice to the old one) |
+| guardian_consent_received, child_joined | live | Parent confirms consent (receipt); child finishes sign-in (to the parent) |
+| guardian_consent_reminder | live | About 5 days after a student was added and consent is still waiting; the nightly job sends it once |
+| account_handover | live | The month after a student turns 18, to the student and the guardian |
+| welcome | ready | After the email is confirmed |
 | access_granted, purchase_receipt, refund_issued, plan_ending_soon | ready | Vouchers, Stripe payments, pass expiry |
 | study_reminder, mock_report_ready | ready | Study plan and mock exams |
 | data_export_ready, deletion_requested, support_reply | ready | Privacy requests and support |

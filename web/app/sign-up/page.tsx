@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { wantedPackage } from "@/lib/landing";
 import { GraduationCap, Users, type LucideIcon } from "lucide-react";
-import { ApiError, post, type AccountType } from "@/lib/api";
+import { ApiError, csrf, get, post, type AccountType, type Me } from "@/lib/api";
+import { afterSignIn } from "@/lib/landing";
+import { ResendConfirmation } from "@/components/resend-confirmation";
 import { Button, CourseSelect, ErrorNote, Field, PasswordField, Shell } from "@/components/ui";
 import { liveExams } from "@/lib/catalogue";
 import { GoogleButton } from "@/components/google-button";
@@ -41,6 +43,14 @@ export default function SignUp() {
     // Came from a package on the Packages page: remember it, so the first sign-in opens the
     // payment page with it chosen.
     wantedPackage.set(query.get("package"));
+  }, []);
+
+  // Already signed in: there is nothing to sign up for, so carry on to the study area.
+  useEffect(() => {
+    if (!csrf.get()) return;
+    get<Me>("/me")
+      .then((me) => window.location.replace(afterSignIn(null, me)))
+      .catch(() => undefined);
   }, []);
 
   if (under18) return <AskAParent onBack={() => setUnder18(false)} />;
@@ -118,7 +128,16 @@ function SignUpForm({ as, course, onCourse, onBack }: { as: AccountType; course:
           We sent a link to <strong>{email}</strong>. Open it to confirm your address, then sign in.
           {learner ? " Your study area is ready as soon as you do." : " Then add your first child."}
         </p>
-        <a href="/sign-in" className="font-semibold text-primary underline">
+        <details className="text-sm">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-primary underline">
+            Did not get it?
+          </summary>
+          <div className="mt-2 flex flex-col gap-3">
+            <p className="text-muted-foreground">It can take a minute and may be in your spam folder. We can send it again.</p>
+            <ResendConfirmation initialEmail={email} />
+          </div>
+        </details>
+        <a href="/sign-in" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
           Go to sign in
         </a>
       </Shell>
