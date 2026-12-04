@@ -16,7 +16,7 @@ export const post: BlogPost = {
     "A calculator is allowed for the whole Math section, and a reference sheet of common formulas is provided.",
   ],
   blocks: [
-    { t: "p", text: "The SAT is taken on a screen, and its shape is different from the paper test many older guides describe. If you only learn one thing before you start preparing, learn this structure. Everything else (pacing, strategy, what to practise) follows from it." },
+    { t: "p", text: "The SAT is taken on a screen, and its shape is different from the paper test many older guides describe. If you only learn one thing before you start preparing, learn this structure. Everything else (pacing, strategy, what to practice) follows from it." },
     { t: "h2", text: "The shape of the test" },
     { t: "table", head: ["Section", "Modules", "Questions", "Minutes"], rows: [
       ["Reading and Writing", "2 modules of 27 questions", "54", "64 (32 per module)"],
@@ -44,7 +44,7 @@ export const post: BlogPost = {
     { t: "p", text: "Most Math questions are multiple choice with four options. The rest are student-produced response questions, where you type your own answer instead of choosing one. The test shows an on-screen preview of what you typed, so check it before you move on." },
     { t: "h2", text: "How the adaptive modules work" },
     { t: "p", text: "The first module of each section has a broad mix of easy, medium and hard questions. Your performance on it decides whether the second module of that section is the higher-difficulty or the lower-difficulty version. The exact cut-offs are not published, so nobody outside the test maker can tell you the precise number of correct answers that unlocks the harder module." },
-    { t: "p", text: "Two practical consequences follow. First, the first module matters more than it looks, so do not rush it. Second, if the second module feels easier than you expected, that does not mean you did badly. It is how the test is designed." },
+    { t: "p", text: "Two practical consequences follow. First, the first module matters more than it looks, so do not rush it. Second, an easier second module is how the test adapts. It can limit the top of your score range, so protect the first module rather than assuming an easy second module means you did well or badly." },
     { t: "h2", text: "Tools you get on the day" },
     { t: "ul", items: [
       "A graphing calculator is built into the test app for the whole Math section, and you may also bring an approved calculator of your own.",
@@ -53,7 +53,7 @@ export const post: BlogPost = {
     ] },
     { t: "note", text: "Check the official SAT pages before test day. Formats and rules can change, and these are the ones we read from. Examutor is independent and is not affiliated with or endorsed by the College Board." },
     { t: "h2", text: "What to do with this" },
-    { t: "p", text: "Use the structure to plan practice. Time yourself per module, not per test. Practise Reading and Writing in short bursts of 27 questions and Math in sets of 22. Our [8-week study plan](/blog/sat-study-plan-8-weeks) shows one way to fit that around school, and [how much time you get per question](/blog/sat-time-per-question) turns the numbers above into a pacing target." },
+    { t: "p", text: "Use the structure to plan practice. Time yourself per module, not per test. Practice Reading and Writing in short bursts of 27 questions and Math in sets of 22. Our [8-week study plan](/blog/sat-study-plan-8-weeks) shows one way to fit that around school, and [how much time you get per question](/blog/sat-time-per-question) turns the numbers above into a pacing target." },
   ],
   sources: [
     { label: "College Board: SAT test structure", url: "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure" },

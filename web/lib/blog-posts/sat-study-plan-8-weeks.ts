@@ -12,7 +12,7 @@ export const post: BlogPost = {
   keyPoints: [
     "Start with a baseline test, then spend most of your time on the skills where you lose the most points.",
     "Take a full timed mock about every two weeks, and review each one properly.",
-    "Keep the last week light: review your error log, rest and practise the test-day routine.",
+    "Keep the last week light: review your error log, rest and practice the test-day routine.",
     "This is an outline, not a guarantee. Change it to fit your school schedule and starting point.",
   ],
   blocks: [
@@ -23,7 +23,7 @@ export const post: BlogPost = {
     { t: "table", head: ["Week", "Focus", "What to do"], rows: [
       ["1", "Baseline", "Take a full timed practice test. Mark every miss as knowledge gap, careless slip or time problem. List your five weakest skills."],
       ["2", "Skills, round 1", "Study your weakest skills with a lesson and a short practice set for each. Add each miss to your error log."],
-      ["3", "Skills, round 2", "Continue with the next group of skills. Practise Reading and Writing in 27-question blocks and Math in 22-question blocks, with a timer."],
+      ["3", "Skills, round 2", "Continue with the next group of skills. Practice Reading and Writing in 27-question blocks and Math in 22-question blocks, with a timer."],
       ["4", "Mock 2", "Take a second full timed mock. Compare section scores with week 1. Rebuild your skill list from the new misses."],
       ["5", "Targeted repair", "Spend most of the week on the skills still costing you points. Redo old misses without looking at the answer."],
       ["6", "Pace and stamina", "Time every set to your per-question average. Do one full Math and one full Reading and Writing section in one sitting."],
@@ -39,7 +39,7 @@ export const post: BlogPost = {
     ] },
     { t: "h2", text: "If you have more or less time" },
     { t: "p", text: "With four weeks, do the baseline, two weeks of skill repair and one mock in the middle, then taper. With twelve weeks, add a skills round and a fourth mock, and slow the pace. The structure stays the same: measure, repair, test again." },
-    { t: "p", text: "Examutor's study plans build this calendar for you from your starting check and re-plan if you miss a day, but you can follow the outline above with any good materials." },
+    { t: "p", text: "Examutor's study plans build this calendar for you from your starting check and show a missed day as catch-up work, but you can follow the outline above with any good materials." },
   ],
   sources: [{ label: "College Board: SAT test structure", url: "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure" }],
   related: ["sat-time-per-question", "learn-from-your-mistakes", "choosing-a-target-sat-score"],

@@ -11,7 +11,7 @@ export const post: BlogPost = {
   updated: "2026-12-03",
   keyPoints: [
     "The most useful help is practical: a quiet space, a regular slot, and a clear test date.",
-    "Ask about the plan and the skills being practised, not only about the last score.",
+    "Ask about the plan and the skills being practiced, not only about the last score.",
     "Look for clear pricing, no auto-renewal surprises and honest claims in any prep service.",
     "Students aged 13 to 17 need a parent or guardian to consent to a learning account, and the parent can follow progress.",
   ],

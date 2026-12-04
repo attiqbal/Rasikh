@@ -43,7 +43,6 @@ export const PUBLIC_PAGES: PublicPage[] = [
   ...POSTS.map((p) => ({ path: postHref(p.slug), title: p.title, summary: p.description, priority: 0.6, lastModified: p.updated })),
   { path: "/tools/financial-calculator", title: "Free financial calculator", summary: "Time value of money, cash flows, bonds, loans and statistics in your browser. No sign-up.", priority: 0.5 },
   { path: "/about", title: "About", summary: "Who Examutor is for and why it exists.", priority: 0.5 },
-  { path: "/tools/financial-calculator", title: "Free financial calculator", summary: "Time value of money, NPV and IRR, bonds, loans and statistics in the browser, no sign-up.", priority: 0.4 },
   { path: "/sign-up", title: "Sign up", summary: "Free account for a learner or a parent.", priority: 0.4 },
   { path: "/legal", title: "Legal", summary: "Terms of service, privacy policy, cookie notice and the other documents that cover an account.", priority: 0.3 },
   ...legalDocs.map((d) => ({ path: legalHref(d.slug), title: d.title, summary: d.summary, priority: 0.2 })),

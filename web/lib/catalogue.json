@@ -1106,6 +1106,10 @@
          "name": "Backwards"
         },
         {
+         "code": "rw-routine",
+         "name": "The safe-answer routine for Reading and Writing"
+        },
+        {
          "code": "scope",
          "name": "Too big or too small"
         },
@@ -1147,6 +1151,10 @@
          "name": "Backwards"
         },
         {
+         "code": "rw-routine",
+         "name": "The safe-answer routine for Reading and Writing"
+        },
+        {
          "code": "scope",
          "name": "Too big or too small"
         },
@@ -1178,6 +1186,10 @@
         {
          "code": "rev",
          "name": "Backwards"
+        },
+        {
+         "code": "rw-routine",
+         "name": "The safe-answer routine for Reading and Writing"
         }
        ]
       },
@@ -1211,6 +1223,10 @@
         {
          "code": "rev",
          "name": "Backwards"
+        },
+        {
+         "code": "rw-routine",
+         "name": "The safe-answer routine for Reading and Writing"
         },
         {
          "code": "scope",
@@ -1259,6 +1275,10 @@
          "name": "Flips the meaning"
         },
         {
+         "code": "rw-routine",
+         "name": "The safe-answer routine for Reading and Writing"
+        },
+        {
          "code": "tone",
          "name": "Right idea, wrong strength"
         },
@@ -1300,6 +1320,10 @@
          "name": "Backwards"
         },
         {
+         "code": "rw-routine",
+         "name": "The safe-answer routine for Reading and Writing"
+        },
+        {
          "code": "scope",
          "name": "Too big or too small"
         },
@@ -1337,6 +1361,10 @@
          "name": "Backwards"
         },
         {
+         "code": "rw-routine",
+         "name": "The safe-answer routine for Reading and Writing"
+        },
+        {
          "code": "und",
          "name": "Too timid"
         },
@@ -1365,6 +1393,10 @@
         {
          "code": "rel",
          "name": "Wrong link word"
+        },
+        {
+         "code": "rw-routine",
+         "name": "The safe-answer routine for Reading and Writing"
         }
        ]
       },
@@ -1392,6 +1424,10 @@
          "name": "Backwards"
         },
         {
+         "code": "rw-routine",
+         "name": "The safe-answer routine for Reading and Writing"
+        },
+        {
          "code": "unsup",
          "name": "Sounds smart, never said"
         }
@@ -1416,6 +1452,10 @@
         {
          "code": "punct",
          "name": "Broken boundary"
+        },
+        {
+         "code": "rw-routine",
+         "name": "The safe-answer routine for Reading and Writing"
         }
        ]
       },
@@ -1441,6 +1481,10 @@
         {
          "code": "par",
          "name": "Out of line"
+        },
+        {
+         "code": "rw-routine",
+         "name": "The safe-answer routine for Reading and Writing"
         },
         {
          "code": "tense",
@@ -1476,7 +1520,20 @@
         "minutes": 8
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-sign",
+         "name": "Sign slip"
+        },
+        {
+         "code": "m-stop",
+         "name": "Stopped one step early"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-ALG-02",
@@ -1488,7 +1545,24 @@
         "minutes": 8
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-read",
+         "name": "Misread the graph or table"
+        },
+        {
+         "code": "m-setup",
+         "name": "Wrong equation from words"
+        },
+        {
+         "code": "m-sign",
+         "name": "Sign slip"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-ALG-03",
@@ -1500,7 +1574,24 @@
         "minutes": 8
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-rule",
+         "name": "Misused a rule"
+        },
+        {
+         "code": "m-sign",
+         "name": "Sign slip"
+        },
+        {
+         "code": "m-stop",
+         "name": "Stopped one step early"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-ALG-04",
@@ -1512,7 +1603,12 @@
         "minutes": 9
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-ALG-05",
@@ -1524,7 +1620,12 @@
         "minutes": 8
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       }
      ]
     },
@@ -1541,7 +1642,20 @@
         "minutes": 9
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-rule",
+         "name": "Misused a rule"
+        },
+        {
+         "code": "m-sign",
+         "name": "Sign slip"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-ADV-02",
@@ -1553,7 +1667,32 @@
         "minutes": 10
        },
        "videos": 4,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-extra",
+         "name": "One step too many"
+        },
+        {
+         "code": "m-factor",
+         "name": "Off by a factor"
+        },
+        {
+         "code": "m-rule",
+         "name": "Misused a rule"
+        },
+        {
+         "code": "m-sign",
+         "name": "Sign slip"
+        },
+        {
+         "code": "m-slip",
+         "name": "Careless slip"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-ADV-03",
@@ -1565,7 +1704,36 @@
         "minutes": 10
        },
        "videos": 5,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-extra",
+         "name": "One step too many"
+        },
+        {
+         "code": "m-factor",
+         "name": "Off by a factor"
+        },
+        {
+         "code": "m-percent",
+         "name": "Percent trap"
+        },
+        {
+         "code": "m-round",
+         "name": "Calculator and rounding trap"
+        },
+        {
+         "code": "m-setup",
+         "name": "Wrong equation from words"
+        },
+        {
+         "code": "m-slip",
+         "name": "Careless slip"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       }
      ]
     },
@@ -1582,7 +1750,20 @@
         "minutes": 8
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-round",
+         "name": "Calculator and rounding trap"
+        },
+        {
+         "code": "m-unit",
+         "name": "Unit mix-up"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-PSD-02",
@@ -1594,7 +1775,16 @@
         "minutes": 8
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-percent",
+         "name": "Percent trap"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-PSD-03",
@@ -1606,7 +1796,20 @@
         "minutes": 8
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-rule",
+         "name": "Misused a rule"
+        },
+        {
+         "code": "m-stop",
+         "name": "Stopped one step early"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-PSD-04",
@@ -1618,7 +1821,20 @@
         "minutes": 8
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-asked",
+         "name": "Answered a different question"
+        },
+        {
+         "code": "m-read",
+         "name": "Misread the graph or table"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-PSD-05",
@@ -1630,7 +1846,20 @@
         "minutes": 8
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-asked",
+         "name": "Answered a different question"
+        },
+        {
+         "code": "m-setup",
+         "name": "Wrong equation from words"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-PSD-06",
@@ -1642,7 +1871,16 @@
         "minutes": 8
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-round",
+         "name": "Calculator and rounding trap"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-PSD-07",
@@ -1654,7 +1892,16 @@
         "minutes": 7
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-asked",
+         "name": "Answered a different question"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       }
      ]
     },
@@ -1671,7 +1918,20 @@
         "minutes": 8
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-factor",
+         "name": "Off by a factor"
+        },
+        {
+         "code": "m-formula",
+         "name": "Wrong formula"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-GEO-02",
@@ -1683,7 +1943,16 @@
         "minutes": 9
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-setup",
+         "name": "Wrong equation from words"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-GEO-03",
@@ -1695,7 +1964,24 @@
         "minutes": 10
        },
        "videos": 4,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-formula",
+         "name": "Wrong formula"
+        },
+        {
+         "code": "m-round",
+         "name": "Calculator and rounding trap"
+        },
+        {
+         "code": "m-unit",
+         "name": "Unit mix-up"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       },
       {
        "id": "MATH-GEO-04",
@@ -1707,7 +1993,16 @@
         "minutes": 10
        },
        "videos": 3,
-       "traps": []
+       "traps": [
+        {
+         "code": "m-formula",
+         "name": "Wrong formula"
+        },
+        {
+         "code": "math-routine",
+         "name": "The safe-answer routine for Math"
+        }
+       ]
       }
      ]
     }
@@ -1746,18 +2041,18 @@
    "id": "sprint",
    "title": "Sprint: 30-day crash course",
    "days": 30,
-   "minutes_per_day": 75,
+   "minutes_per_day": 55,
    "mocks": 4,
-   "summary": "One month, every day, about 75 minutes a day. Two skills a day with the concept, worked and trap videos, four full mocks, and the last days spent on your weakest skills.",
+   "summary": "One month, every day, about 55 minutes on a study day (a full mock day takes about 2.5 hours). Two skills a day with the concept, worked and trap videos, four full mocks, and the last days spent on your weakest skills.",
    "best_for": "Your test is 4 to 6 weeks away and you want a structured sprint."
   },
   {
    "id": "prep",
    "title": "Prep: 3-month course",
    "days": 91,
-   "minutes_per_day": 45,
+   "minutes_per_day": 40,
    "mocks": 5,
-   "summary": "Thirteen weeks, six days a week, about 45 minutes a day. Every skill gets a learn day and a sharpen day with all three videos, readings and timed practice. Five full mocks.",
+   "summary": "Thirteen weeks, six days a week, about 40 minutes on a study day (a full mock day takes about 2.5 hours). Every skill gets a learn day and a sharpen day with all three videos, readings and timed practice. Five full mocks.",
    "best_for": "Your test is about 3 months away: the standard full preparation."
   },
   {
@@ -1766,7 +2061,7 @@
    "days": 182,
    "minutes_per_day": 35,
    "mocks": 7,
-   "summary": "Twenty-six weeks, five days a week, about 35 minutes a day. A full lecture course: every skill over three days (learn, apply, sharpen), readings, spaced flashcards, then a second mastery pass on your weakest skills. Seven full mocks.",
+   "summary": "Twenty-six weeks, five days a week, about 35 minutes on a study day (a full mock day takes about 2.5 hours). A full lecture course: every skill over three days (learn, apply, sharpen), readings, spaced flashcards, then a second mastery pass on your weakest skills. Seven full mocks.",
    "best_for": "Your test is 5 to 7 months away, or you want to build the foundations properly."
   }
  ]
