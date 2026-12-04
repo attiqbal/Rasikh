@@ -25,6 +25,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 METHOD = "course-plan-template-v1"
+# GMAT plans are at version 2 (2026-12-04): two critical reasoning skills joined the path (GM-VR-06, GM-VR-07)
+# and the summary says that day 1 is a full mock. A changed plan goes back to draft until it is released again.
+PLAN_VERSION = {"gre": 1, "gmat": 2}
+DAY_ONE_NOTE = {"gmat": " Day 1 is a full 145-minute mock to set your baseline, so keep the first day free; "
+                        "the daily target applies from day 2."}
 
 EXAMS = {
     "gre": dict(
@@ -241,9 +246,9 @@ class Course:
                         skills.append(sk)
             weeks.append({"week": w // 7 + 1, "skills": skills, "days": chunk})
         return {
-            "plan_id": plan_id, "exam": self.exam, "version": 1, "template_method": METHOD,
+            "plan_id": plan_id, "exam": self.exam, "version": PLAN_VERSION[self.exam], "template_method": METHOD,
             "status": "draft", "title": s["title"], "days": s["days"],
-            "target_minutes_per_day": s["minutes"], "summary": s["summary"], "best_for": s["best_for"],
+            "target_minutes_per_day": s["minutes"], "summary": s["summary"] + DAY_ONE_NOTE.get(self.exam, ""), "best_for": s["best_for"],
             "mocks": len(s["mocks"]), "weeks": weeks}
 
 

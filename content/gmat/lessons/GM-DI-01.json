@@ -1,6 +1,6 @@
 {
   "lesson_id": "LESSON-GM-DI-01",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "GM-DI-01",
   "title": "Data sufficiency: judge, don't solve",
@@ -32,6 +32,17 @@
       "answer": "Together are sufficient (choice C)"
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: yes or no question",
+      "problem": "Is the positive integer n even? (1) n + 3 is odd. (2) n is a multiple of 3.",
+      "steps": [
+        "Statement 1 alone: n + 3 is odd only when n is even. Always yes, so sufficient.",
+        "Statement 2 alone: n could be 3 (odd) or 6 (even). Yes and no both possible, so not sufficient.",
+        "Only statement 1 is sufficient."
+      ],
+      "answer": "Statement (1) alone is sufficient (choice A)"
+    },
+    {
       "type": "checkpoint",
       "title": "Try one yourself",
       "prompt": "A practice question on data sufficiency."
@@ -42,12 +53,19 @@
       "body": "For a yes/no question, a statement is sufficient if it always gives yes or always gives no. If it can give yes for one value and no for another, it is not sufficient."
     },
     {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Answering the question instead of judging it: stop as soon as you know whether one answer is fixed.\n\nCombining too soon: test each statement alone first, and forget the other one while you do.\n\nIgnoring the stem: 'positive', 'integer' or 'x is not 0' limit the cases for both statements.\n\nCalling a definite no insufficient: in a yes/no question, 'always no' is sufficient. Only 'sometimes yes, sometimes no' is not.\n\nAssuming a statement is true for all numbers: pick two different numbers that fit the statement and see whether the answer changes."
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
         "Judge sufficiency; do not finish the calculation.",
         "One definite answer means sufficient. Two possible answers means not.",
-        "Combine only after each statement fails alone."
+        "Combine only after each statement fails alone.",
+        "In yes/no questions, a definite no is sufficient too.",
+        "Respect the limits in the stem (positive, integer) for both statements."
       ]
     },
     {
@@ -58,5 +76,6 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed.",
+  "revision": "Version 2 (2026-12-04): revised by AI after the 2026-12-03 owner release of version 1; the release approval does not cover this revision and it awaits re-confirmation."
 }

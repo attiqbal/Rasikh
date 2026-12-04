@@ -206,7 +206,7 @@ def patches(base: dict[str, dict]) -> dict[str, dict]:
         if f.name.startswith("_"):
             continue
         mod = importlib.import_module(f"revisions.{f.stem}")
-        for qid, (note, opts, expl) in mod.PATCHES.items():
+        for qid, (note, opts, expl) in getattr(mod, "PATCHES", {}).items():
             assert qid not in out, qid
             it = base[qid]
             options = list(it["options"])
@@ -219,6 +219,25 @@ def patches(base: dict[str, dict]) -> dict[str, dict]:
                 fields["explanation"] = expl
             out[qid] = revise(it, note, "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
                               **fields)
+        for qid, (note, change) in getattr(mod, "FIELD_PATCHES", {}).items():
+            assert qid not in out, qid
+            it = base[qid]
+            fields = change(it) if callable(change) else change
+            assert all(fields[k] != it[k] for k in fields), qid
+            out[qid] = revise(it, note, "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
+                              **fields)
+    return out
+
+
+def difficulty(base: dict[str, dict]) -> dict[str, dict]:
+    from revisions.fixes import DIFFICULTY
+    out = {}
+    for qid, band in DIFFICULTY.items():
+        it = base[qid]
+        new = revise(it, f"difficulty band {it['difficulty_initial']} to {band}: a plain item read at the higher band in the audit",
+                     "difficulty re-tagged by hand; key and wording unchanged", difficulty_initial=band)
+        new["validation_results"]["difficulty_before_review"] = it["difficulty_initial"]
+        out[qid] = new
     return out
 
 
@@ -247,6 +266,7 @@ def main() -> int:
     parts = [redraw_di(base), retag(base)]
     parts.append({q: n for q, it in base.items() if (n := fix_change(it)) and it.get("clone_group", "").startswith("GM-DI-01:ds_change")})
     parts.append(patches(base))
+    parts.append(difficulty(base))
     # ascending options last so a patched item is sorted too: apply to the patched version
     merged = merge(*parts, base=base)
     for qid, it in base.items():

@@ -36449,14 +36449,14 @@
   },
   {
    "question_id": "GM-QR-05-S037",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "An editor picks 3 essays to publish from 11 entries. Two of the entries are by the same author, and only one of them may be picked. How many different selections are possible?",
+   "stem": "An editor picks 3 essays to publish from 11 entries. Two of the entries are by the same author, and the editor will not pick both of them. How many different selections are possible?",
    "correct_answer": "B",
    "explanation": "All selections: C(11,3) = 165. Those containing both: C(9,1) = 9. Allowed: 156.",
    "provenance": "original_ai_assisted",
@@ -36464,16 +36464,15 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-05:committee_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "wording: 'only one of them may be picked' could be read as 'exactly one'; now says the editor will not pick both"
     }
    },
    "clone_group": "GM-QR-05:committee_story:2",
@@ -36490,19 +36489,18 @@
     "156."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-05-S038",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "An editor picks 3 essays to publish from 9 entries. Two of the entries are by the same author, and only one of them may be picked. How many different selections are possible?",
+   "stem": "An editor picks 3 essays to publish from 9 entries. Two of the entries are by the same author, and the editor will not pick both of them. How many different selections are possible?",
    "correct_answer": "C",
    "explanation": "All selections: C(9,3) = 84. Those containing both: C(7,1) = 7. Allowed: 77.",
    "provenance": "original_ai_assisted",
@@ -36510,16 +36508,15 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-05:committee_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "wording: 'only one of them may be picked' could be read as 'exactly one'; now says the editor will not pick both"
     }
    },
    "clone_group": "GM-QR-05:committee_story:2",
@@ -36536,19 +36533,18 @@
     "77."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-05-S039",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "An editor picks 3 essays to publish from 6 entries. Two of the entries are by the same author, and only one of them may be picked. How many different selections are possible?",
+   "stem": "An editor picks 3 essays to publish from 6 entries. Two of the entries are by the same author, and the editor will not pick both of them. How many different selections are possible?",
    "correct_answer": "C",
    "explanation": "All selections: C(6,3) = 20. Those containing both: C(4,1) = 4. Allowed: 16.",
    "provenance": "original_ai_assisted",
@@ -36556,16 +36552,15 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-05:committee_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "wording: 'only one of them may be picked' could be read as 'exactly one'; now says the editor will not pick both"
     }
    },
    "clone_group": "GM-QR-05:committee_story:2",
@@ -36582,19 +36577,18 @@
     "16."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-05-S040",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "An editor picks 5 essays to publish from 9 entries. Two of the entries are by the same author, and only one of them may be picked. How many different selections are possible?",
+   "stem": "An editor picks 5 essays to publish from 9 entries. Two of the entries are by the same author, and the editor will not pick both of them. How many different selections are possible?",
    "correct_answer": "C",
    "explanation": "All selections: C(9,5) = 126. Those containing both: C(7,3) = 35. Allowed: 91.",
    "provenance": "original_ai_assisted",
@@ -36602,16 +36596,15 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-05:committee_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "wording: 'only one of them may be picked' could be read as 'exactly one'; now says the editor will not pick both"
     }
    },
    "clone_group": "GM-QR-05:committee_story:2",
@@ -36628,19 +36621,18 @@
     "91."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-05-S041",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "An editor picks 3 essays to publish from 10 entries. Two of the entries are by the same author, and only one of them may be picked. How many different selections are possible?",
+   "stem": "An editor picks 3 essays to publish from 10 entries. Two of the entries are by the same author, and the editor will not pick both of them. How many different selections are possible?",
    "correct_answer": "C",
    "explanation": "All selections: C(10,3) = 120. Those containing both: C(8,1) = 8. Allowed: 112.",
    "provenance": "original_ai_assisted",
@@ -36648,16 +36640,15 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-05:committee_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "wording: 'only one of them may be picked' could be read as 'exactly one'; now says the editor will not pick both"
     }
    },
    "clone_group": "GM-QR-05:committee_story:2",
@@ -36674,19 +36665,18 @@
     "112."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-05-S042",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "An editor picks 4 essays to publish from 11 entries. Two of the entries are by the same author, and only one of them may be picked. How many different selections are possible?",
+   "stem": "An editor picks 4 essays to publish from 11 entries. Two of the entries are by the same author, and the editor will not pick both of them. How many different selections are possible?",
    "correct_answer": "B",
    "explanation": "All selections: C(11,4) = 330. Those containing both: C(9,2) = 36. Allowed: 294.",
    "provenance": "original_ai_assisted",
@@ -36694,16 +36684,15 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-QR-05:committee_story:2 (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "wording: 'only one of them may be picked' could be read as 'exactly one'; now says the editor will not pick both"
     }
    },
    "clone_group": "GM-QR-05:committee_story:2",
@@ -36720,8 +36709,7 @@
     "294."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": false
   },
   {
    "question_id": "GM-QR-05-S043",

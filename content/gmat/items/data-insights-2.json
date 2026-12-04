@@ -6408,8 +6408,8 @@
   },
   {
    "question_id": "GM-DI-02-D012",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6423,16 +6423,15 @@
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GM-DI-02:ta_products (statements evaluated in code)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "two products tied on units sold; the grill now sold 79 units (every statement keeps its answer)"
     }
    },
    "clone_group": "GM-DI-02:ta_products",
@@ -6465,7 +6464,7 @@
     [
      "Grill",
      "93",
-     "73"
+     "79"
     ]
    ],
    "statements": [
@@ -6478,8 +6477,7 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-02-D013",

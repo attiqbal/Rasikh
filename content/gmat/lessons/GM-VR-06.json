@@ -1,0 +1,66 @@
+{
+  "lesson_id": "LESSON-GM-VR-06",
+  "skill_id": "GM-VR-06",
+  "title": "Inference and resolving a discrepancy",
+  "summary": "Stay inside the statements for must-be-true questions, and find the fact that makes two puzzling statements fit together.",
+  "minutes": 10,
+  "version": 1,
+  "status": "draft",
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Two question types, one habit",
+      "body": "A must-be-true (or 'most strongly supported') question asks what follows from the statements. A resolve-the-discrepancy question gives two facts that seem to clash and asks which extra fact lets both be true.\n\nThe habit is the same: state the facts in your own words first, and do not add anything the statements do not give."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: must be true",
+      "problem": "Every vehicle that the depot services is either a bus or a tram. This week the depot serviced 30 vehicles, and 12 of them were trams.\n\nIf the statements above are true, which of the following must also be true? (A) The depot services more buses than trams over a year. (B) 18 of the vehicles serviced this week were buses. (C) Most of the trams the depot services are old. (D) The depot services no other kind of vehicle in a typical week. (E) The depot services trams more often than buses.",
+      "steps": [
+        "Combine the facts: 30 vehicles, each a bus or a tram, 12 of them trams.",
+        "So 30 - 12 = 18 were buses. That follows from the statements alone: (B).",
+        "(A) and (E) go beyond one week. (C) adds a fact about age. (D) ignores that the statements are about only this week."
+      ],
+      "answer": "(B)"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question. Decide first whether it asks what must be true or what explains a puzzle."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: resolve a discrepancy",
+      "problem": "Last year the museum cut its entry fee by half, yet its total entry revenue rose.\n\nWhich of the following, if true, most helps to resolve the apparent discrepancy? (A) Other museums in the city also cut their fees last year. (B) The museum's running costs rose last year. (C) The number of visitors to the museum more than doubled after the cut. (D) Entry fees at the museum had not changed for ten years before the cut. (E) The museum is open six days a week.",
+      "steps": [
+        "The puzzle: a lower fee, but more revenue. Revenue is fee x visitors, so visitors must have risen enough to outweigh the cut.",
+        "(C) says visitors more than doubled: half the fee x more than twice the visitors is more revenue. It explains both facts.",
+        "(A), (B), (D) and (E) do not touch the link between the fee and the number of visitors."
+      ],
+      "answer": "(C)"
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Too strong: words such as all, only and never usually go past what the statements say. 'Some' means at least one, and 'most' means more than half.\n\nCould be true is not must be true: a choice that fits the statements is not enough; it has to follow from them.\n\nHalf an explanation: a discrepancy answer that explains one of the two facts, or only restates the puzzle, does not resolve it."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Put the facts in your own words before reading the options.",
+        "Must be true: only what follows from the statements, with no added assumption.",
+        "Discrepancy: the answer must make both facts true at once.",
+        "Beware extreme words and options that restate the puzzle."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

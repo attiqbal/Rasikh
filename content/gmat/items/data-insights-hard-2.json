@@ -3218,31 +3218,30 @@
   },
   {
    "question_id": "GM-DI-04-U002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 6,
    "answer_type": "two_part_analysis",
-   "stem": "A theatre raised its ticket price by p percent, and the number of tickets it sold fell by q percent. As a result its ticket revenue rose by 8 percent. The value of p was exactly twice the value of q. Select the value of p and the value of q. Make only one selection in each column.",
+   "stem": "A theatre raised its ticket price by p percent, and the number of tickets it sold fell by q percent. As a result its ticket revenue rose by 8 percent. The value of p was exactly twice the value of q, and the price rise was less than 50 percent. Select the value of p and the value of q. Make only one selection in each column.",
    "correct_answer": "B|A",
-   "explanation": "Revenue is price times tickets, so (1 + p/100)(1 - q/100) = 1.08. With p = 2q and u = q/100: (1 + 2u)(1 - u) = 1.08, so 2u^2 - u + 0.08 = 0 and u = 0.1 or 0.4. q = 40 would need p = 80, which is not offered, so p = 20 and q = 10 (1.2 × 0.9 = 1.08). The other offered pair with p = 2q, 50 and 25, gives 1.125.",
+   "explanation": "Revenue is price times tickets, so (1 + p/100)(1 - q/100) = 1.08. With p = 2q and u = q/100: (1 + 2u)(1 - u) = 1.08, so 2u^2 - u + 0.08 = 0 and u = 0.1 or 0.4. q = 40 would need p = 80, which breaks the condition that the rise was under 50 percent, so p = 20 and q = 10 (1.2 × 0.9 = 1.08). The other offered pair with p = 2q, 50 and 25, gives 1.125.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "di_hard2: tried every pair of options",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "two values of q satisfy the equations (10 and 40); the stem now says the price rise was under 50 percent, which leaves one"
     }
    },
    "options": [
@@ -3258,8 +3257,7 @@
     "q"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-DI-04-U003",

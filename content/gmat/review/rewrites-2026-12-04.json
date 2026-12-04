@@ -4474,6 +4474,459 @@
    "estimated_time_seconds": 135,
    "calculator_allowed": true
   },
+  "GM-QR-05-S037": {
+   "question_id": "GM-QR-05-S037",
+   "version": 2,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GM-QR-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "An editor picks 3 essays to publish from 11 entries. Two of the entries are by the same author, and the editor will not pick both of them. How many different selections are possible?",
+   "correct_answer": "B",
+   "explanation": "All selections: C(11,3) = 165. Those containing both: C(9,1) = 9. Allowed: 156.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "check": "GM-QR-05:committee_story:2 (exact arithmetic)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "wording: 'only one of them may be picked' could be read as 'exactly one'; now says the editor will not pick both"
+    }
+   },
+   "clone_group": "GM-QR-05:committee_story:2",
+   "options": [
+    "A) 120",
+    "B) 156",
+    "C) 164",
+    "D) 165",
+    "E) 171"
+   ],
+   "solution_steps": [
+    "C(11,3) = 165.",
+    "Both chosen: 9.",
+    "156."
+   ],
+   "estimated_time_seconds": 135,
+   "calculator_allowed": false
+  },
+  "GM-QR-05-S038": {
+   "question_id": "GM-QR-05-S038",
+   "version": 2,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GM-QR-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "An editor picks 3 essays to publish from 9 entries. Two of the entries are by the same author, and the editor will not pick both of them. How many different selections are possible?",
+   "correct_answer": "C",
+   "explanation": "All selections: C(9,3) = 84. Those containing both: C(7,1) = 7. Allowed: 77.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "check": "GM-QR-05:committee_story:2 (exact arithmetic)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "wording: 'only one of them may be picked' could be read as 'exactly one'; now says the editor will not pick both"
+    }
+   },
+   "clone_group": "GM-QR-05:committee_story:2",
+   "options": [
+    "A) 35",
+    "B) 56",
+    "C) 77",
+    "D) 83",
+    "E) 84"
+   ],
+   "solution_steps": [
+    "C(9,3) = 84.",
+    "Both chosen: 7.",
+    "77."
+   ],
+   "estimated_time_seconds": 135,
+   "calculator_allowed": false
+  },
+  "GM-QR-05-S039": {
+   "question_id": "GM-QR-05-S039",
+   "version": 2,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GM-QR-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "An editor picks 3 essays to publish from 6 entries. Two of the entries are by the same author, and the editor will not pick both of them. How many different selections are possible?",
+   "correct_answer": "C",
+   "explanation": "All selections: C(6,3) = 20. Those containing both: C(4,1) = 4. Allowed: 16.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "check": "GM-QR-05:committee_story:2 (exact arithmetic)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "wording: 'only one of them may be picked' could be read as 'exactly one'; now says the editor will not pick both"
+    }
+   },
+   "clone_group": "GM-QR-05:committee_story:2",
+   "options": [
+    "A) 4",
+    "B) 10",
+    "C) 16",
+    "D) 19",
+    "E) 20"
+   ],
+   "solution_steps": [
+    "C(6,3) = 20.",
+    "Both chosen: 4.",
+    "16."
+   ],
+   "estimated_time_seconds": 135,
+   "calculator_allowed": false
+  },
+  "GM-QR-05-S040": {
+   "question_id": "GM-QR-05-S040",
+   "version": 2,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GM-QR-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "An editor picks 5 essays to publish from 9 entries. Two of the entries are by the same author, and the editor will not pick both of them. How many different selections are possible?",
+   "correct_answer": "C",
+   "explanation": "All selections: C(9,5) = 126. Those containing both: C(7,3) = 35. Allowed: 91.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "check": "GM-QR-05:committee_story:2 (exact arithmetic)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "wording: 'only one of them may be picked' could be read as 'exactly one'; now says the editor will not pick both"
+    }
+   },
+   "clone_group": "GM-QR-05:committee_story:2",
+   "options": [
+    "A) 21",
+    "B) 56",
+    "C) 91",
+    "D) 125",
+    "E) 126"
+   ],
+   "solution_steps": [
+    "C(9,5) = 126.",
+    "Both chosen: 35.",
+    "91."
+   ],
+   "estimated_time_seconds": 135,
+   "calculator_allowed": false
+  },
+  "GM-QR-05-S041": {
+   "question_id": "GM-QR-05-S041",
+   "version": 2,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GM-QR-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "An editor picks 3 essays to publish from 10 entries. Two of the entries are by the same author, and the editor will not pick both of them. How many different selections are possible?",
+   "correct_answer": "C",
+   "explanation": "All selections: C(10,3) = 120. Those containing both: C(8,1) = 8. Allowed: 112.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "check": "GM-QR-05:committee_story:2 (exact arithmetic)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "wording: 'only one of them may be picked' could be read as 'exactly one'; now says the editor will not pick both"
+    }
+   },
+   "clone_group": "GM-QR-05:committee_story:2",
+   "options": [
+    "A) 56",
+    "B) 84",
+    "C) 112",
+    "D) 119",
+    "E) 120"
+   ],
+   "solution_steps": [
+    "C(10,3) = 120.",
+    "Both chosen: 8.",
+    "112."
+   ],
+   "estimated_time_seconds": 135,
+   "calculator_allowed": false
+  },
+  "GM-QR-05-S042": {
+   "question_id": "GM-QR-05-S042",
+   "version": 2,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GM-QR-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "An editor picks 4 essays to publish from 11 entries. Two of the entries are by the same author, and the editor will not pick both of them. How many different selections are possible?",
+   "correct_answer": "B",
+   "explanation": "All selections: C(11,4) = 330. Those containing both: C(9,2) = 36. Allowed: 294.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "check": "GM-QR-05:committee_story:2 (exact arithmetic)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "wording: 'only one of them may be picked' could be read as 'exactly one'; now says the editor will not pick both"
+    }
+   },
+   "clone_group": "GM-QR-05:committee_story:2",
+   "options": [
+    "A) 210",
+    "B) 294",
+    "C) 323",
+    "D) 329",
+    "E) 330"
+   ],
+   "solution_steps": [
+    "C(11,4) = 330.",
+    "Both chosen: 36.",
+    "294."
+   ],
+   "estimated_time_seconds": 135,
+   "calculator_allowed": false
+  },
+  "GM-DI-02-G007": {
+   "question_id": "GM-DI-02-G007",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 4,
+   "answer_type": "table_analysis",
+   "stem": "The table shows the price and the number of units sold last month for five kitchen products made by one company.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "N|N|Y",
+   "explanation": "The toaster brought in the most revenue of the five products: No. The product with the highest price sold the fewest units: No. The blender accounted for more than 20 percent of total revenue: Yes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "check": "GM-DI-02:ta_products (statements evaluated in code)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "two products shared the highest price, so 'the product with the highest price' was arguable; the mixer's price is now 87 (every statement keeps its answer)"
+    }
+   },
+   "clone_group": "GM-DI-02:ta_products",
+   "table": [
+    [
+     "Product",
+     "Price ($)",
+     "Units sold"
+    ],
+    [
+     "Kettle",
+     "71",
+     "165"
+    ],
+    [
+     "Toaster",
+     "53",
+     "836"
+    ],
+    [
+     "Blender",
+     "84",
+     "467"
+    ],
+    [
+     "Mixer",
+     "87",
+     "602"
+    ],
+    [
+     "Grill",
+     "41",
+     "553"
+    ]
+   ],
+   "statements": [
+    "The toaster brought in the most revenue of the five products",
+    "The product with the highest price sold the fewest units",
+    "The blender accounted for more than 20 percent of total revenue"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "estimated_time_seconds": 120,
+   "calculator_allowed": true
+  },
+  "GM-DI-02-D012": {
+   "question_id": "GM-DI-02-D012",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 4,
+   "answer_type": "table_analysis",
+   "stem": "The table shows the price and the number of units sold last month for five kitchen products made by one company.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "N|Y|N",
+   "explanation": "The product with the highest price sold the fewest units: No. The grill brought in more revenue than the toaster: Yes. The grill accounted for more than 20 percent of total revenue: No.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "check": "GM-DI-02:ta_products (statements evaluated in code)",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "two products tied on units sold; the grill now sold 79 units (every statement keeps its answer)"
+    }
+   },
+   "clone_group": "GM-DI-02:ta_products",
+   "table": [
+    [
+     "Product",
+     "Price ($)",
+     "Units sold"
+    ],
+    [
+     "Kettle",
+     "98",
+     "320"
+    ],
+    [
+     "Toaster",
+     "50",
+     "73"
+    ],
+    [
+     "Blender",
+     "118",
+     "535"
+    ],
+    [
+     "Mixer",
+     "120",
+     "521"
+    ],
+    [
+     "Grill",
+     "93",
+     "79"
+    ]
+   ],
+   "statements": [
+    "The product with the highest price sold the fewest units",
+    "The grill brought in more revenue than the toaster",
+    "The grill accounted for more than 20 percent of total revenue"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "estimated_time_seconds": 120,
+   "calculator_allowed": true
+  },
+  "GM-DI-04-U002": {
+   "question_id": "GM-DI-04-U002",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "A theatre raised its ticket price by p percent, and the number of tickets it sold fell by q percent. As a result its ticket revenue rose by 8 percent. The value of p was exactly twice the value of q, and the price rise was less than 50 percent. Select the value of p and the value of q. Make only one selection in each column.",
+   "correct_answer": "B|A",
+   "explanation": "Revenue is price times tickets, so (1 + p/100)(1 - q/100) = 1.08. With p = 2q and u = q/100: (1 + 2u)(1 - u) = 1.08, so 2u^2 - u + 0.08 = 0 and u = 0.1 or 0.4. q = 40 would need p = 80, which breaks the condition that the rise was under 50 percent, so p = 20 and q = 10 (1.2 × 0.9 = 1.08). The other offered pair with p = 2q, 50 and 25, gives 1.125.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-12-04",
+   "validation_results": {
+    "key_verified_by": "ambiguity removed; key re-computed from the changed data and unchanged; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "check": "di_hard2: tried every pair of options",
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "two values of q satisfy the equations (10 and 40); the stem now says the price rise was under 50 percent, which leaves one"
+    }
+   },
+   "options": [
+    "A) 10",
+    "B) 20",
+    "C) 25",
+    "D) 35",
+    "E) 40",
+    "F) 50"
+   ],
+   "columns": [
+    "p",
+    "q"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
   "GM-VR-01-W001": {
    "question_id": "GM-VR-01-W001",
    "version": 2,
@@ -6065,7 +6518,7 @@
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Studies show that people who own dogs walk more than people who do not. A health agency therefore recommends that inactive adults adopt dogs to increase their exercise.\n\nThe recommendation depends on which of the following assumptions?",
    "correct_answer": "B",
@@ -6084,7 +6537,7 @@
     "revision": {
      "batch": "revise-2026-12-04",
      "from_version": 1,
-     "note": "answer-length cue removed: the keyed option no longer stands out as the longest"
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; difficulty band 6 to 4: a plain item read at the higher band in the audit"
     }
    },
    "options": [
@@ -6989,7 +7442,7 @@
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Regional manager: Closing the branch office will save money, because its rent and staff costs are higher than the revenue it brings in directly.\n\nWhich of the following, if true, most weakens the manager's argument?",
    "correct_answer": "A",
@@ -7006,7 +7459,7 @@
     "revision": {
      "batch": "revise-2026-12-04",
      "from_version": 1,
-     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails"
+     "note": "answer-length cue removed: the keyed option no longer stands out as the longest; explanation expanded to say why each wrong option fails; difficulty band 5 to 4: a plain item read at the higher band in the audit"
     }
    },
    "options": [
