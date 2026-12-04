@@ -53,12 +53,30 @@ def coach(message: str = "", step: int = 0, **changes: object) -> builtin.Coache
 
 
 def test_every_skill_has_a_playbook_with_a_three_step_ladder() -> None:
-    books = playbooks.load_all()
+    books = playbooks.load_exam("sat")
     assert {s.skill_id for s in skills.catalogue()} == set(books)
     for pb in books.values():
         assert len(pb.hints) == 3 and 3 <= len(pb.method) <= 6
         for line in (*pb.hints, *pb.method, pb.big_idea, pb.fast_tip, pb.self_check):
             assert "answer is" not in line.lower() and "the correct choice" not in line.lower()
+
+
+def test_every_gmat_skill_has_a_playbook_and_is_kept_apart_from_sat() -> None:
+    books = playbooks.load_exam("gmat")
+    assert {s.skill_id for s in skills.catalogue("gmat")} == set(books)
+    assert not set(books) & set(playbooks.load_exam("sat"))
+    assert set(playbooks.load_all()) == set(books) | set(playbooks.load_exam("sat"))
+    assert playbooks.load_exam("gre") == {}  # an exam without the file has none
+    for pb in books.values():
+        assert len(pb.hints) == 3 and 3 <= len(pb.method) <= 6
+        for line in (*pb.hints, *pb.method, pb.big_idea, pb.fast_tip, pb.self_check):
+            assert "answer is" not in line.lower() and "the correct choice" not in line.lower()
+
+
+def test_draft_gmat_playbooks_are_hidden_until_released() -> None:
+    assert playbooks.load_all()["GM-QR-01"].status == "draft"
+    assert playbooks.for_skill(Settings(serve_unreviewed_items=False), "GM-QR-01") is None
+    assert playbooks.for_skill(Settings(serve_unreviewed_items=True), "GM-QR-01") is not None
 
 
 def test_draft_playbooks_are_only_served_in_a_private_test(monkeypatch: pytest.MonkeyPatch) -> None:

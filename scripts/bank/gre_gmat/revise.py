@@ -198,16 +198,26 @@ def retag(base: dict[str, dict]) -> dict[str, dict]:
 
 # ------------------------------------------------------------------ hand-written patches
 def patches(base: dict[str, dict]) -> dict[str, dict]:
-    """revisions/*.json: {question_id: {"note": ..., "fields": {...}}}. A patch that changes options or the
-    key says so in `key_check`, and the script re-checks that the keyed text is the one the patch names."""
+    """revisions/*.py: PATCHES = {question_id: (note, {letter: new option text}, new explanation or None)}.
+    The key letter never moves; the new text replaces the option under that letter."""
+    import importlib
     out: dict[str, dict] = {}
-    for f in sorted(PATCH_DIR.glob("*.json")):
-        for qid, p in json.loads(f.read_text()).items():
+    for f in sorted(PATCH_DIR.glob("*.py")):
+        if f.name.startswith("_"):
+            continue
+        mod = importlib.import_module(f"revisions.{f.stem}")
+        for qid, (note, opts, expl) in mod.PATCHES.items():
+            assert qid not in out, qid
             it = base[qid]
-            fields = dict(p["fields"])
-            if "options" in fields:
-                assert len(fields["options"]) == len(it["options"]), qid
-            out[qid] = revise(it, p["note"], p.get("checked", "wording revised by hand; key re-read; needs an independent blind solve"),
+            options = list(it["options"])
+            for letter, text in opts.items():
+                i = LETTERS.index(letter)
+                assert i < len(options) and options[i].startswith(letter + ") "), (qid, letter)
+                options[i] = f"{letter}) {text}"
+            fields: dict = {"options": options}
+            if expl:
+                fields["explanation"] = expl
+            out[qid] = revise(it, note, "wording revised by hand, key letter unchanged and re-read; needs an independent blind solve",
                               **fields)
     return out
 
