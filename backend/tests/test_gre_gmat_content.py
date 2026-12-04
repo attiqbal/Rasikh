@@ -106,7 +106,7 @@ def test_lessons_point_at_real_skills_and_are_released(exam: str) -> None:
     for f in files:
         d = json.loads(f.read_text())
         assert d["skill_id"] in skills
-        if d["status"] == "approved":  # released 2026-12-03 (a later revision says so in `revision`)
+        if d["status"] == "approved":  # released 2026-12-03; a later revision says so
             assert d["review_method"].startswith("owner-release-v1")
         else:  # new lessons stay hidden drafts until the owner releases them
             assert d["status"] == "draft" and d["version"] == 1
