@@ -13,6 +13,7 @@ import { learningPath, sectionPace, skillName } from "@/lib/catalogue";
 import { sectionName } from "@/lib/sections";
 import { levelNote, levelTag } from "@/lib/practice-level";
 import { useCurrentStudent } from "@/lib/current-student";
+import { correctAnswerText } from "@/lib/answer-text";
 
 type Summary = {
   total: number;
@@ -201,7 +202,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
         )}
       </div>
       {q.unreviewed && (
-        <p className="rounded-sm bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
+        <p className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
           Draft question, not yet approved by a reviewer. Private testing only.
         </p>
       )}
@@ -226,12 +227,12 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
               </>
             ) : (
               <>
-                <XCircle aria-hidden className="text-danger" /> Not quite. The answer is {item.feedback?.correct_answer}.
+                <XCircle aria-hidden className="text-danger" /> Not quite. The answer is {correctAnswerText(q, item.feedback?.correct_answer)}.
               </>
             )}
           </p>
           {!item.correct && item.confidence === "sure" && (
-            <p className="rounded-sm bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
+            <p className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
               You were sure about this one, so it is worth a second look. Mistakes we feel sure about
               are the ones that stick best once we see why.
             </p>
@@ -243,7 +244,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
             />
           )}
           {explanation.slice(0, revealed).map((line, i) => (
-            <RichText key={i} text={line} math={q.section === "math"} className="animate-rise" />
+            <RichText key={i} text={line} math={q.section === "math" || q.section === "quantitative_reasoning"} className="animate-rise" />
           ))}
           {revealed < explanation.length && (
             <div className="flex gap-2">

@@ -3,7 +3,7 @@ import type { TrapCard } from "@/lib/api";
 
 export function DraftNote({ what = "page" }: { what?: string }) {
   return (
-    <p className="rounded-sm bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
+    <p className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
       Draft {what}, not yet approved by a reviewer. Private testing only.
     </p>
   );
@@ -25,7 +25,7 @@ export function SafetyCard({ card, intro }: { card: TrapCard; intro?: string }) 
         ))}
       </ol>
       <a href={`/app/traps/${card.code}`} className="text-sm font-semibold text-primary underline">
-        Learn this trap
+        {intro?.startsWith("Stay safe") ? "Learn this routine" : "Learn this trap"}
       </a>
       {card.unreviewed && <p className="text-xs text-muted-foreground">Draft text, awaiting review.</p>}
     </div>

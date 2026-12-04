@@ -39,7 +39,7 @@ const FUNCS: { label: string; text: string }[] = [
 
 export function LocalCalculator({ note }: { note?: string }) {
   const [lines, setLines] = useState<string[]>([""]);
-  const [angle, setAngle] = useState<AngleMode>("rad");
+  const [angle, setAngle] = useState<AngleMode>("deg");
   const [tab, setTab] = useState<"calc" | "graph">("calc");
   const [more, setMore] = useState(false);
   const [pad, setPad] = useState(true); // the keypad shares the panel with the graph, so it can fold away

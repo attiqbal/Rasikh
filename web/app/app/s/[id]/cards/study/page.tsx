@@ -40,7 +40,6 @@ export default function Study({ params }: { params: Promise<{ id: string }> }) {
         const rest = (q ?? []).slice(1);
         return r === "again" ? [...rest, { ...card, stage: "learning" }] : rest;
       });
-      if (r === "again") setTotal((n) => n + 1);
       setFlipped(false);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Could not save that.");
@@ -67,10 +66,11 @@ export default function Study({ params }: { params: Promise<{ id: string }> }) {
   const back = `/app/s/${id}/cards${args.deck ? `/${args.deck}` : ""}${qs({ exam: args.exam })}`;
   if (error) return <div className="flex flex-col gap-4"><ErrorNote message={error} /><a className="text-primary" href={back}>Back</a></div>;
   if (!queue) return <p>Loading…</p>;
-  const done = total - queue.length;
+  // A card sent round again still counts once: progress is cards finished out of cards in this session.
+  const done = total - new Set(queue.map((c) => c.id)).size;
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle back={{ label: args.deck ? "Deck" : "Flashcards", href: back }} title={card ? card.deck_title : "Session done"} />
+      <PageTitle back={{ label: args.deck ? "Deck" : "Flashcards", href: back }} title={card ? (args.deck ? card.deck_title : "Review") : "Session done"} />
       {card ? (
         <>
           <SessionProgress done={done} total={total} label="Cards done this session" />
@@ -84,7 +84,7 @@ export default function Study({ params }: { params: Promise<{ id: string }> }) {
           {flipped ? (
             <>
               <RatingBar next={card.next} onRate={rate} />
-              <p className="text-center text-xs text-muted-foreground">Under each button: when you will see the card again. Swipe right for Good, left for Again.</p>
+              <p className="text-center text-xs text-muted-foreground">Under each button: when you will see the card again.<span className="hidden [@media(pointer:coarse)]:inline"> Swipe right for Good, left for Again.</span></p>
               <GoDeeper studentId={id} card={card} />
             </>
           ) : (

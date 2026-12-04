@@ -68,6 +68,11 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
         Based on your last 10 answers in each skill, from practice and finished mocks. A study aid,
         not a score.
       </p>
+      <p className="text-sm text-muted-foreground">
+        Tap a skill to start a 10-question set on it. The number in each ring is how many questions you have answered
+        there; the ring fills as the skill goes from Not started to Building, Solid and Mastered. Under each tile,
+        open its lesson and videos instead.
+      </p>
       {path.view.subjects.filter((sub) => sub.units.some((u) => u.steps.some((st) => st.kind === "lesson"))).map((sub) => (
         <section key={sub.id} aria-label={sub.name} className="flex flex-col gap-4">
           <h2 className="font-display text-3xl">{sub.name}</h2>
@@ -97,7 +102,7 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
                           {s.questions > 0 && <PaceChip seconds={pace?.skills[s.skill_id]?.median_seconds} target={pace?.targets[s.section] ?? (s.section === "math" ? 95 : 71)} />}
                         </button>
                         {s.lesson_id && (
-                          <a href={`/app/s/${id}/lessons/${s.lesson_id}`} className="block min-h-6 text-center text-xs font-semibold text-primary underline">
+                          <a href={`/app/s/${id}/lessons/${s.lesson_id}`} className="flex min-h-11 items-center justify-center text-center text-sm font-semibold text-primary underline">
                             Lesson{s.videos ? ` + ${plural(s.videos, "video")}` : ""}
                           </a>
                         )}

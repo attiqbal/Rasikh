@@ -10,7 +10,7 @@ const SHEET: { title: string; lines: string[] }[] = [
 
 export function MathReference() {
   return (
-    <section aria-label="Formula reference" className="flex flex-col gap-3 rounded-md border border-border bg-card p-4">
+    <section aria-label="Formula reference" tabIndex={0} className="flex max-h-[38dvh] flex-col gap-3 overflow-y-auto rounded-md border border-border bg-card p-4 md:max-h-none">
       <h2 className="font-semibold">Formula reference</h2>
       {SHEET.map((s) => (
         <div key={s.title}>
