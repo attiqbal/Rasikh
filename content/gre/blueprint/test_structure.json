@@ -49,7 +49,11 @@
         "sentence_equivalence",
         "reading_comprehension",
         "select_in_passage"
-      ]
+      ],
+      "domain_shares": {
+        "Text Completion and Sentence Equivalence": 0.5,
+        "Reading Comprehension": 0.5
+      }
     },
     {
       "section": "quantitative_reasoning",
@@ -84,7 +88,13 @@
         "multiple_choice_multiple",
         "numeric_entry",
         "data_interpretation_set"
-      ]
+      ],
+      "domain_shares": {
+        "Arithmetic": 0.25,
+        "Algebra": 0.25,
+        "Geometry": 0.25,
+        "Data analysis": 0.25
+      }
     }
   ],
   "order_rule": "Analytical Writing first; Verbal and Quantitative follow in either order.",

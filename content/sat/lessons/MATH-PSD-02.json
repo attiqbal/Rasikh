@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-MATH-PSD-02",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "MATH-PSD-02",
   "title": "Percentages",
-  "summary": "Find a percent of a number, percent change, and the original value before a change.",
-  "minutes": 8,
+  "summary": "Work with percent change, discounts, successive changes, percentage points and growth.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -43,6 +43,58 @@
       "answer": "$60"
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: find the percent change",
+      "problem": "A price rises from $40 to $46. By what percent did it rise?",
+      "steps": [
+        "Change: 46 - 40 = 6.",
+        "Divide by the original: 6 / 40 = 0.15, which is 15%."
+      ],
+      "answer": "15%"
+    },
+    {
+      "type": "text",
+      "title": "Percentage points and compounding",
+      "body": "A change from 8% to 10% is 2 percentage points, but it is a 25% increase, because 2 / 8 = 0.25. Say 'percentage points' for a difference between two percents.\n\nGrowth that repeats each year multiplies each time: after n years, start × (1 + rate)^n."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: growth for two years",
+      "problem": "A $200 account grows 10% each year. What is it worth after 2 years?",
+      "steps": [
+        "Each year multiplies by 1.10.",
+        "200 × 1.10 × 1.10 = 242.",
+        "Adding 10% twice (20%) would give 240, which is wrong."
+      ],
+      "answer": "$242"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: tax and tip",
+      "problem": "A $50 meal has 8% tax added, and a 20% tip is figured on the pre-tax $50. What is the total?",
+      "steps": [
+        "Tax: 50 × 0.08 = 4.",
+        "Tip: 50 × 0.20 = 10.",
+        "Total: 50 + 4 + 10 = 64."
+      ],
+      "answer": "$64"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Using the new value as the base for percent change.",
+        "Adding successive percent changes instead of multiplying.",
+        "Taking 30% off the sale price to get the original.",
+        "Confusing percentage points with percent."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -57,5 +109,8 @@
       "title": "One more",
       "prompt": "Another practice question on the same skill."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

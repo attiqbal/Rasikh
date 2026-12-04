@@ -32,7 +32,7 @@ export default function TrapLibrary() {
   return (
     <div className="flex flex-col gap-5">
       <PageTitle back={{ label: "Learn", href: studentHref(student, "/lessons", "/app/learn") }} title="Trap guide">
-        Every wrong answer on the SAT is built to catch a particular mistake. Learn the traps, and you can see them
+        Many wrong answers on the SAT are built to catch a particular mistake. Learn the traps, and you can see them
         coming.
       </PageTitle>
       {list.length === 0 ? (

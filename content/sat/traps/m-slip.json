@@ -5,7 +5,7 @@
   "family": "math",
   "name": "Careless slip",
   "one_liner": "An arithmetic or copying slip, not a concept gap.",
-  "definition": "Copying 36 as 63, adding 7 + 8 as 14, or dropping a term when rewriting a line. These come from speed, not from not knowing the maths.",
+  "definition": "Copying 36 as 63, adding 7 + 8 as 14, or dropping a term when rewriting a line. These come from speed, not from not knowing the math.",
   "how_it_fools_you": "When you know the method, you stop checking. Slips go up when you rush.",
   "checklist": [
     "Write each line in full rather than doing two steps in your head.",
@@ -23,7 +23,10 @@
       "why": "31 - 7 is 24, so x = 8. A quick check: 3 times 8 plus 7 is 31."
     }
   ],
-  "skills": [],
+  "skills": [
+    "MATH-ADV-02",
+    "MATH-ADV-03"
+  ],
   "status": "approved",
   "version": 1,
   "provenance": "original_ai_assisted",

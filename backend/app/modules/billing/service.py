@@ -20,8 +20,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.modules.admin_audit import service as audit
-from app.modules.billing import siblings
-from app.modules.billing.models import Grant, Package, Redemption, Setting, Voucher
+from app.modules.billing import notify, siblings
+from app.modules.billing.models import Grant, Order, Package, Redemption, Setting, Voucher
 from app.modules.identity.models import StudentProfile, User
 from app.modules.identity.service import IdentityService
 
@@ -56,6 +56,22 @@ def now() -> datetime:
 
 def today() -> date:
     return now().date()
+
+
+def escape_like(text: str) -> str:
+    """Make `%` and `_` in a search box mean themselves (use with ilike(..., escape="\\"))."""
+    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+def money(db: Session) -> dict[str, int]:
+    """What customers paid, less refunds, and how many orders are in each state."""
+    gross = db.scalar(select(func.coalesce(func.sum(Order.amount_cents - Order.refunded_cents), 0))
+                      .where(Order.status.in_(("paid", "paid_unfulfilled")))) or 0
+    counts = dict(db.execute(select(Order.status, func.count()).group_by(Order.status)).all())
+    return {"revenue_cents": int(gross), "paid": counts.get("paid", 0),
+            "needs_attention": counts.get("paid_unfulfilled", 0),
+            "refunded": counts.get("refunded", 0), "disputed": counts.get("disputed", 0),
+            "pending": counts.get("pending", 0)}
 
 
 def normalise_code(raw: str) -> str:
@@ -176,6 +192,9 @@ class BillingService:
             .join(Voucher, Redemption.voucher_id == Voucher.id)
             .where(Voucher.code == code, Redemption.student_profile_id == profile.id))
         if earlier is not None:
+            if earlier.package_id != package_id:
+                raise BadRequest(f"That code has already been used for this student, on "
+                                 f"{earlier.package_name}.")
             return earlier.as_dict(), False
         q = self.quote(code, package_id)
         if q.to_pay_cents > 0:
@@ -203,11 +222,19 @@ class BillingService:
         claim.commit()
         audit.record(self.db, user.id, "billing.voucher_redeemed", "student_profile",
                      str(profile.id), {"code": q.voucher.code, "package": q.package.id})
+        self._tell_access(profile, grant, "A voucher code")
         return grant.as_dict(), True
 
     def _grant(self, student_id: UUID, pkg: Package, source: str,
                redemption_id: UUID | None = None, granted_by: UUID | None = None) -> Grant:
         start = now()
+        # Buying a package the student already has adds to it: the new period starts when the
+        # current one ends, so nobody loses days to a second purchase.
+        current_end = self.db.scalar(select(func.max(Grant.ends_at)).where(
+            Grant.student_profile_id == student_id, Grant.package_id == pkg.id,
+            Grant.revoked_at.is_(None), Grant.ends_at > start))
+        if current_end is not None and pkg.access_days:
+            start = current_end
         g = Grant(student_profile_id=student_id, package_id=pkg.id, package_name=pkg.name,
                   features=list(pkg.features), source=source, redemption_id=redemption_id,
                   granted_by=granted_by, starts_at=start,
@@ -215,6 +242,15 @@ class BillingService:
         self.db.add(g)
         self.db.flush()
         return g
+
+    def _tell_access(self, profile: StudentProfile, grant: Grant, source: str) -> None:
+        """Email the guardian (or the student's own login) that a package is now active."""
+        owner = self.db.get(User, profile.guardian_user_id or profile.login_user_id)
+        if owner is None:
+            return
+        notify.send(self.identity.mailer, self.identity.settings, owner.email, "access_granted",
+                    name=profile.nickname, plan=grant.package_name,
+                    ends=notify.day(grant.ends_at), source=source)
 
     # ------------------------------------------------------------------- admin
     def _admin(self, user: User) -> None:
@@ -239,7 +275,7 @@ class BillingService:
             "discount_cents": self.db.scalar(select(func.sum(Redemption.discount_cents))) or 0,
             "live_codes": sum(voucher_status(v, on) == "live" for v in vouchers),
             "all_codes": len(vouchers),
-            "revenue_cents": 0, "payments": "off",
+            **money(self.db),
         }
 
     def siblings_discount(self, user: User) -> dict[str, Any]:
@@ -262,6 +298,7 @@ class BillingService:
         """Edit packages in place and add new ones. Students keep what they already have."""
         self._admin(user)
         known = {p.id: p for p in self.packages(True)}
+        changes: dict[str, Any] = {}
         for row in rows:
             unknown = set(row["features"]) - set(FEATURES)
             if unknown:
@@ -275,12 +312,16 @@ class BillingService:
             elif p.kind == "free":
                 row = {**row, "price_cents": 0, "access_days": None, "features": [],
                        "active": True}
+            before = {f: getattr(p, f, None) for f in ("price_cents", "access_days", "active")}
             for f in ("name", "label", "summary", "price_cents", "access_days", "features",
                       "bullets", "highlight", "active", "sort"):
                 setattr(p, f, row[f])
+            after = {f: getattr(p, f) for f in before}
+            if before != after:
+                changes[p.id] = {"before": before, "after": after}
         self.db.flush()
         audit.record(self.db, user.id, "billing.packages_saved", "billing_packages", "all",
-                     {"ids": [r["id"] for r in rows]})
+                     {"ids": [r["id"] for r in rows], "changes": changes})
         return self.packages(True)
 
     def vouchers(self, user: User) -> list[dict[str, Any]]:
@@ -357,25 +398,31 @@ class BillingService:
             if self.db.scalar(select(Voucher).where(Voucher.code == code)) is None:
                 return code
 
-    def students(self, user: User, search: str = "") -> list[dict[str, Any]]:
-        """Accounts and their students, with what each student has. Newest first, 100 at most."""
+    def students(self, user: User, search: str = "", limit: int = 50,
+                 offset: int = 0) -> list[dict[str, Any]]:
+        """Accounts and their students, with what each student has. Newest first, one page."""
         self._admin(user)
-        q = select(User).order_by(User.created_at.desc()).limit(100)
+        q = select(User).order_by(User.created_at.desc(), User.id)
         if search.strip():
-            q = q.where(User.email.ilike(f"%{search.strip()}%"))
-        out = []
+            q = q.where(User.email.ilike(f"%{escape_like(search.strip())}%", escape="\\"))
+        users = list(self.db.scalars(q.limit(min(max(limit, 1), 100)).offset(max(offset, 0))))
+        ids = [u.id for u in users]
+        profiles = list(self.db.scalars(select(StudentProfile).where(
+            StudentProfile.guardian_user_id.in_(ids) | StudentProfile.login_user_id.in_(ids))
+        )) if ids else []
         at = now()
-        for u in self.db.scalars(q):
-            profiles = self.db.scalars(select(StudentProfile).where(
-                (StudentProfile.guardian_user_id == u.id)
-                | (StudentProfile.login_user_id == u.id)))
-            kids = []
-            for p in profiles:
-                grants = self.db.scalars(select(Grant).where(
-                    Grant.student_profile_id == p.id, Grant.revoked_at.is_(None),
-                    (Grant.ends_at.is_(None)) | (Grant.ends_at > at)))
-                kids.append({"id": str(p.id), "nickname": p.nickname, "age_band": p.age_band,
-                             "packages": [g.as_dict() for g in grants]})
+        by_profile: dict[Any, list[Grant]] = {}
+        if profiles:
+            for g in self.db.scalars(select(Grant).where(
+                    Grant.student_profile_id.in_([p.id for p in profiles]),
+                    Grant.revoked_at.is_(None),
+                    (Grant.ends_at.is_(None)) | (Grant.ends_at > at))):
+                by_profile.setdefault(g.student_profile_id, []).append(g)
+        out = []
+        for u in users:
+            kids = [{"id": str(p.id), "nickname": p.nickname, "age_band": p.age_band,
+                     "packages": [g.as_dict() for g in by_profile.get(p.id, [])]}
+                    for p in profiles if u.id in (p.guardian_user_id, p.login_user_id)]
             out.append({"id": str(u.id), "email": u.email, "role": u.role,
                         "account_type": u.account_type, "status": u.status,
                         "created_at": u.created_at.isoformat(), "students": kids})
@@ -390,6 +437,7 @@ class BillingService:
         g = self._grant(profile.id, pkg, "admin", granted_by=user.id)
         audit.record(self.db, user.id, "billing.package_given", "student_profile",
                      str(profile.id), {"package": pkg.id})
+        self._tell_access(profile, g, "Given by Examutor")
         return g.as_dict()
 
     def take_back(self, user: User, grant_id: UUID) -> None:

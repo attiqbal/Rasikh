@@ -1,9 +1,11 @@
 # Deployment: the locked private server
 
-Examutor runs on one private server, locked so that only approved people can open it. Everything
-needed is in `deploy/`; this page is the runbook. Nothing here is a public launch: the server
-serves draft questions and the tutor to everyone, which is only allowed because nobody
-outside the approved list can reach it.
+Examutor runs on one server. Everything needed is in `deploy/`; this page is the runbook. The
+browser password lock (`deploy/people.sh`) was removed on 2026-11-11 and the script is gone: the
+site is open and the app checks every session itself. `deploy/env.example` is safe by default (no
+free paid features, no drafts); the private-test switches are described in
+`docs/operations/GO_LIVE.md`, Part 4, and `deploy/deploy.sh` refuses to start a non-development
+server with them on unless `EXAMUTOR_ALLOW_TEST_SWITCHES=1` is set.
 
 Current target: an Oracle Cloud VM (1 core, 8 GB RAM, Ubuntu 26.x), domain on Cloudflare.
 
@@ -11,8 +13,7 @@ Current target: an Oracle Cloud VM (1 core, 8 GB RAM, Ubuntu 26.x), domain on Cl
 
 ```
 browser ──HTTPS──> Caddy (ports 80/443)
-                     │  1. password prompt for everything (deploy/access/users.caddy)
-                     │  2. HTTPS certificate from Let's Encrypt, renewed automatically
+                     │  HTTPS certificate from Let's Encrypt, renewed automatically
                      ├── /api/v1/*  ──> api   (FastAPI; runs migrations on start)
                      ├── /videos/*  ──> files in /srv/examutor/videos (lecture videos)
                      └── everything ──> web   (Next.js)
@@ -23,26 +24,21 @@ browser ──HTTPS──> Caddy (ports 80/443)
 |---|---|
 | Services | `deploy/compose.yml` (Docker Compose, project name `examutor`) |
 | Images | `deploy/api.Dockerfile`, `deploy/web.Dockerfile` (built on the server from this repo) |
-| Lock + HTTPS | `deploy/Caddyfile` |
+| HTTPS, headers, log redaction | `deploy/Caddyfile` |
 | Settings and secrets | `deploy/.env` on the server only (template: `deploy/env.example`; git-ignored) |
-| People allowed in | `deploy/access/users.caddy` on the server only (bcrypt hashes; git-ignored) |
 | Backups | `/var/backups/examutor` on the server, nightly at 03:15 + before every deploy |
 | Lecture videos | `/srv/examutor/videos` on the server (`<label>.mp4` + `.vtt`; never in git) |
 
 Only ports 22, 80 and 443 are open. Postgres, Redis, the API and the web app have no published
 ports; they talk on a private Docker network.
 
-### Two locks
+### Accounts
 
-1. **The site lock** (Caddy): a browser username/password prompt in front of every page and every
-   API call. Without it you get `401` and nothing else, and search engines see nothing
-   (`X-Robots-Tag: noindex` is also sent). One line per person, so access can be removed per person:
-   `deploy/people.sh`.
-2. **The Examutor account** inside the app, as usual. Email delivery is not set up yet (provider
-   undecided), so sign-up and reset emails never arrive. The owner makes accounts with
-   `deploy/account.sh` instead: verified email, one student profile with consent recorded, AI tutor
-   on. It goes through the normal identity service flows, so the audit log and consent records are
-   the same as a real sign-up.
+The site is open; people sign in with an Examutor account. When no email provider is set
+(`EXAMUTOR_EMAIL_PROVIDER=console`) sign-up and reset emails are not delivered, so the owner makes
+accounts with `deploy/account.sh` (verified email, one student profile with consent recorded). It
+goes through the normal identity service flows, so the audit log and consent records are the same
+as a real sign-up. Set `postmark` or `resend` plus its key before a public launch.
 
 ## First-time setup
 
@@ -84,13 +80,12 @@ sudo mkdir -p /opt/examutor && sudo chown ubuntu:ubuntu /opt/examutor && git clo
 
 ```bash
 sudo deploy/server-setup.sh && sudo usermod -aG docker ubuntu   # Docker, firewall, updates, nightly backup
-sudo deploy/setup-env.sh "" you@example.com                      # deploy/.env, then the first person
+sudo deploy/setup-env.sh "" you@example.com                      # deploy/.env
 ```
 
 `setup-env.sh` with an empty first argument uses `<public-ip>.sslip.io` as the address. That name
 always points at the IP inside it, so Caddy can get a real HTTPS certificate before any DNS is set
-up. It then runs `people.sh add`: pick a username (e.g. `atif`) and **save the password it
-prints**, it is shown once. `deploy/.env` and `deploy/access/` stay root-only on purpose.
+up. `deploy/.env` stays root-only on purpose.
 
 ### 4. Deploy
 
@@ -98,9 +93,8 @@ prints**, it is shown once. `deploy/.env` and `deploy/access/` stay root-only on
 sudo deploy/deploy.sh --no-pull && sudo deploy/account.sh create attiqbal@gmail.com Atif 18+
 ```
 
-The first build takes about 10 minutes on 1 core. Open `https://<public-ip>.sslip.io`, enter the
-site username/password, then sign in to Examutor with the email and the password `account.sh`
-printed.
+The first build takes about 10 minutes on 1 core. Open `https://<public-ip>.sslip.io`, then sign in to Examutor with the email and the password
+`account.sh` printed.
 
 ### 5. Claude Code on the server (optional)
 
@@ -119,12 +113,9 @@ All commands from `/opt/examutor` as `ubuntu`. The scripts need `sudo` in front,
 | Task | Command |
 |---|---|
 | Deploy the latest `main` | `deploy/deploy.sh` (backup, pull, build, restart, import questions) |
-| Let someone in | `deploy/people.sh add <username>`, then `deploy/account.sh create <email> <nickname> [13-15\|16-17\|18+]` |
-| New site password | `deploy/people.sh password <username>` |
-| Take someone's access away | `deploy/people.sh remove <username>` (instant) |
+| Make an account | `deploy/account.sh create <email> <nickname> [13-15\|16-17\|18+]` |
 | Forgotten app password | `deploy/account.sh reset-password <email>` (signs them out everywhere) |
 | Open Admin (packages, prices, voucher codes) to an account | `deploy/account.sh make-admin <email>`, then sign out and in again |
-| Who has access | `deploy/people.sh list` |
 | Status / logs | `docker compose -f deploy/compose.yml ps` / `... logs -f --tail 100 api` |
 | Restart one part | `docker compose -f deploy/compose.yml restart api` |
 | Database shell | `docker compose -f deploy/compose.yml exec postgres psql -U examutor` |
@@ -235,3 +226,19 @@ deploys need Atif's explicit approval (CLAUDE.md).
 - Do not enable `ufw` on Oracle's Ubuntu image; it conflicts with the image's own iptables rules,
   which `server-setup.sh` edits and saves instead.
 - Both x86 and Arm (Ampere) shapes work; every image used is multi-architecture.
+
+## Monitoring
+
+Nothing in the stack pages anyone by itself; set these up once (no credentials belong in the repo).
+
+- **Uptime:** add an external monitor (UptimeRobot, Better Stack or similar, free tiers are enough)
+  on `https://<domain>/api/v1/health` every minute, expecting HTTP 200 and the text `"status":"ok"`,
+  with email or phone alerts to the owner. Add a second one on `https://<domain>/` for the web app.
+- **Payments:** in the Stripe dashboard turn on webhook failure emails (Developers, Webhooks, the
+  endpoint, alerts). A failing webhook means paid customers are not unlocked.
+- **Backups:** a dead-man's-switch check (healthchecks.io style) per job; see
+  `docs/operations/BACKUP_RESTORE.md`.
+- **Errors:** `docker compose -f deploy/compose.yml logs --tail 200 api | grep -i -E 'error|traceback'`
+  after a deploy; an error tracker is a later step and must scrub personal data before sending.
+- The API's interactive docs (`/api/v1/docs`, `/api/v1/openapi.json`) exist only when
+  `EXAMUTOR_ENV=development`.

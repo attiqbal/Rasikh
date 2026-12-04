@@ -11,7 +11,7 @@ Keep personal data only as long as a stated purpose needs it. Delete or de-ident
 | Account profile (email, nickname, goals) | While the account is active | Deleted within 30 days of closure |
 | Responses, attempts, reports | While the account is active | Deleted within 30 days of closure; de-identified item statistics may stay |
 | Interrupted / abandoned attempts | As above | As above (excluded from reports) |
-| Tutor conversations | 90 days from creation, or until deleted by the user | Deleted or de-identified |
+| Tutor conversations | 90 days from creation, or until deleted by the user | De-identified (student link removed, names and numbers masked), then kept up to 24 months to improve the product, then deleted. Safety-message conversations are deleted at 90 days. |
 | Consent records | Account life plus 6 years | Deleted |
 | Billing and tax records | As the law requires (often 6-7 years) | Deleted |
 | Support messages | 24 months after the case closes | Deleted |

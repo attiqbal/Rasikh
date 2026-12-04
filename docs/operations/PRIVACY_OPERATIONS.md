@@ -19,7 +19,7 @@ only.
 
 | Policy line | What the job does | Code |
 | --- | --- | --- |
-| Tutor conversations: 90 days | Deletes tutor records past their date | `ai_gateway/tutor.py` `purge_expired` |
+| Tutor conversations: 90 days | De-identifies tutor records past 90 days (deletes safety messages), deletes anonymous ones after 24 months | `ai_gateway/tutor.py` `purge_expired` |
 | Unverified sign-ups: 7 days | Erases accounts whose email was never confirmed | `identity/retention.py` `purge_unverified` |
 | Guardian never confirmed: 7 days | Deletes students with no consent and no open consent link | `purge_unconfirmed_students` |
 | Inactive accounts: 24 months, warning at 23 | Emails a warning at about 23 months without a sign-in by anyone in the family; closes the account at 24 months, at least 28 days after the warning. Signing in cancels it | `inactive` |

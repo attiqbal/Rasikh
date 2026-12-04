@@ -4,12 +4,23 @@ from datetime import date
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from app.api.deps import Principal, check_origin, current_principal, get_db, get_identity
+from app.api.deps import (
+    Principal,
+    check_origin,
+    client_key,
+    current_principal,
+    get_db,
+    get_identity,
+    get_limiter,
+    limit,
+)
+from app.config import Settings, get_settings
 from app.core import idempotency
+from app.core.ratelimit import RateLimiter
 from app.modules.billing import service as bs
 from app.modules.billing import siblings
 from app.modules.billing.service import BillingService
@@ -87,17 +98,35 @@ class GiveIn(BaseModel):
 
 # ---------------------------------------------------------------------- public
 @router.get("/packages")
-def list_packages(billing: Billing) -> dict[str, Any]:
+def list_packages(billing: Billing,
+                  settings: Annotated[Settings, Depends(get_settings)]) -> dict[str, Any]:
     """The Packages page. Public: no sign-in needed to see what is offered."""
     return {"packages": [bs.package_dict(p) for p in billing.packages()], "currency": "USD",
-            "payments": "off", "siblings_discount_percent": siblings.percent(billing.db)}
+            "payments": "on" if settings.stripe_secret_key else "off",
+            "siblings_discount_percent": siblings.percent(billing.db)}
+
+
+def _code_limits(request: Request, limiter: RateLimiter, who: Principal) -> None:
+    """Codes can be guessed, so both code endpoints share a small allowance per account and per
+    address."""
+    limit(request, limiter, "code-user", str(who.user.id), 10, 900)
+    limit(request, limiter, "code-ip", client_key(request), 40, 900)
+
+
+def _code_failed(request: Request, limiter: RateLimiter, who: Principal, exc: Exception) -> None:
+    """Every wrong code counts again, so a run of guesses is shut off for the hour."""
+    if isinstance(exc, bs.BadRequest) and "know that code" in str(exc):
+        limit(request, limiter, "code-wrong", str(who.user.id), 5, 3600)
 
 
 @router.post("/packages/check-code")
-def check_code(body: CodeIn, who: Me, billing: Billing) -> dict[str, Any]:
+def check_code(body: CodeIn, request: Request, who: Me, billing: Billing,
+               limiter: Annotated[RateLimiter, Depends(get_limiter)]) -> dict[str, Any]:
+    _code_limits(request, limiter, who)
     try:
         return billing.quote(body.code, body.package_id).as_dict()
     except bs.BadRequest as exc:
+        _code_failed(request, limiter, who, exc)
         raise _errors(exc) from exc
 
 
@@ -111,11 +140,14 @@ def student_packages(student_id: UUID, who: Me, billing: Billing) -> dict[str, A
 
 
 @router.post("/students/{student_id}/redeem")
-def redeem(student_id: UUID, body: CodeIn, who: Me, billing: Billing,
-           response: Response) -> dict[str, Any]:
+def redeem(student_id: UUID, body: CodeIn, request: Request, who: Me, billing: Billing,
+           response: Response,
+           limiter: Annotated[RateLimiter, Depends(get_limiter)]) -> dict[str, Any]:
+    _code_limits(request, limiter, who)
     try:
         grant, created = billing.redeem(who.user, student_id, body.code, body.package_id)
     except Exception as exc:
+        _code_failed(request, limiter, who, exc)
         raise _errors(exc) from exc
     response.status_code = 201 if created else 200
     return grant
@@ -207,9 +239,11 @@ def admin_delete_voucher(voucher_id: UUID, who: Me, billing: Billing) -> Respons
 
 @router.get("/admin/students")
 def admin_students(who: Me, billing: Billing,
-                   q: Annotated[str, Query(max_length=100)] = "") -> dict[str, Any]:
+                   q: Annotated[str, Query(max_length=100)] = "",
+                   limit: Annotated[int, Query(ge=1, le=100)] = 50,
+                   offset: Annotated[int, Query(ge=0, le=100_000)] = 0) -> dict[str, Any]:
     try:
-        return {"accounts": billing.students(who.user, q)}
+        return {"accounts": billing.students(who.user, q, limit, offset)}
     except Exception as exc:
         raise _errors(exc) from exc
 

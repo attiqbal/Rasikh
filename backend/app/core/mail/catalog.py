@@ -113,13 +113,26 @@ def password_changed(ctx: MailContext, *, when: str) -> Spec:
         paragraphs=("The password for your Examutor account was changed. You have been signed "
                     "out on other devices.",),
         facts=(("When", when),),
-        button=Button("Reset my password", ctx.url("/sign-in")),
+        button=Button("Reset my password", ctx.url("/reset-password")),
         note=("Was this not you?", "Reset your password straight away using the button above, "
               f"then write to {ctx.brand.support_email} so we can check the account."),
     )
 
 
-def account_exists(ctx: MailContext) -> Spec:
+def account_exists(ctx: MailContext, *, closed: bool = False) -> Spec:
+    if closed:
+        return Spec(
+            kind="account_exists", subject="Your Examutor account is closed",
+            category="security", icon="lock", preheader="Someone tried to sign up with your email.",
+            heading="This account is closed", greeting="Hello,",
+            paragraphs=("Someone tried to create an Examutor account with this email address. "
+                        "An account with this email was closed. For 14 days after closing its "
+                        "data is still there, and we can reopen it.",),
+            note=("Want it back?", f"Write to {ctx.brand.support_email} from this email "
+                  "address within 14 days of closing and we reopen the account with everything "
+                  "in it. After that the data is deleted and you can sign up again."),
+            after=("If it was not you, you can ignore this message.",),
+        )
     return Spec(
         kind="account_exists", subject="You already have an Examutor account",
         category="security", icon="lock", preheader="Someone tried to sign up with your email.",
@@ -130,6 +143,32 @@ def account_exists(ctx: MailContext) -> Spec:
         button=Button("Sign in", ctx.url("/sign-in")),
         after=("If it was not you, you can ignore this message. Nothing has changed on your "
                "account.",),
+    )
+
+
+def email_change(ctx: MailContext, *, link: str, hours_valid: int = 24) -> Spec:
+    return Spec(
+        kind="email_change", subject="Confirm your new Examutor email",
+        category="security", icon="mail", preheader="One tap to make this your sign-in email.",
+        heading="Confirm your new email", greeting="Hello,",
+        paragraphs=("You asked to use this address to sign in to Examutor. Use the button "
+                    "below to confirm it. Until you do, your old email keeps working.",),
+        facts=(("Link valid for", f"{hours_valid} hours"),),
+        button=Button("Confirm this email", link),
+        note=("Did not ask for this?", "Ignore this email and nothing changes."),
+    )
+
+
+def email_changed(ctx: MailContext, *, when: str) -> Spec:
+    return Spec(
+        kind="email_changed", subject="The email on your Examutor account was changed",
+        category="security", icon="shield", preheader="If this was not you, act now.",
+        heading="Your sign-in email was changed", greeting="Hello,",
+        paragraphs=("The sign-in email of your Examutor account was changed. This address no "
+                    "longer signs in. You have been signed out on every device.",),
+        facts=(("When", when),),
+        note=("Was this not you?", f"Write to {ctx.brand.support_email} straight away so we "
+              "can check the account."),
     )
 
 
@@ -153,8 +192,8 @@ def guardian_consent(ctx: MailContext, *, student: str, link: str, days_valid: i
         facts=(("Student", s), ("Link valid for", _days(days_valid))),
         button=Button("Review and confirm", link),
         after=("You can see, export or delete the data, and withdraw consent, at any time from "
-               "your family page. The AI tutor and other optional choices stay off unless you "
-               "turn them on.",),
+               "your family page. Withdrawing consent deletes the student's profile. The AI "
+               "tutor and other optional choices stay off unless you turn them on.",),
         note=("Did not expect this?", "Do not click the link. Write to "
               f"{ctx.brand.privacy_email} and we will delete the pending account."),
     )
@@ -171,7 +210,25 @@ def guardian_consent_received(ctx: MailContext, *, student: str, when: str) -> S
         facts=(("Student", s), ("Recorded", when)),
         button=Button("Open the family page", ctx.url("/app")),
         after=("You can change optional choices or withdraw consent at any time from the family "
-               "page.",),
+               "page. Withdrawing consent deletes the student's profile.",),
+    )
+
+
+def guardian_consent_reminder(ctx: MailContext, *, student: str, link: str,
+                              days_valid: int = 7) -> Spec:
+    s = clean(student)
+    return Spec(
+        kind="guardian_consent_reminder", subject=f"{s} is still waiting for your consent",
+        category="account", icon="family",
+        preheader="Without it the profile is removed in a few days.",
+        heading="Please confirm consent", greeting="Hello,",
+        paragraphs=(f"You added {s} to Examutor, but we have not had your consent yet. Under 18s "
+                    "cannot save progress until a parent or guardian confirms. If nothing "
+                    f"happens, we delete {s}'s pending profile automatically.",),
+        facts=(("Student", s), ("New link valid for", _days(days_valid))),
+        button=Button("Review and confirm", link),
+        note=("Did not expect this?", "Do not click the link. Write to "
+              f"{ctx.brand.privacy_email} and we will delete the pending profile."),
     )
 
 
@@ -201,6 +258,24 @@ def child_joined(ctx: MailContext, *, student: str) -> Spec:
         paragraphs=(f"{s} has chosen how to sign in to Examutor. You can follow their progress, "
                     "study plan and mock results from your family page.",),
         button=Button("Open the family page", ctx.url("/app")),
+    )
+
+
+def account_handover(ctx: MailContext, *, student: str, is_guardian: bool) -> Spec:
+    s = clean(student)
+    if is_guardian:
+        paras = (f"{s} is now 18, so their Examutor account is theirs. You no longer manage "
+                 "their settings, and you can no longer see their progress.",)
+        head, sub, hi = f"{s} now has their own account", f"{s}'s account is now theirs", _hi("")
+    else:
+        paras = ("You are now 18, so your Examutor account is yours. Your parent or guardian "
+                 "no longer manages it or sees your progress, unless you chose to keep them "
+                 "linked. You can review your settings and privacy choices at any time.",)
+        head, sub, hi = "Your account is now yours", "Your Examutor account is now yours", _hi(s)
+    return Spec(
+        kind="account_handover", subject=sub, category="account", icon="family",
+        preheader="Guardian control has ended.", heading=head, greeting=hi, paragraphs=paras,
+        button=Button("Open Examutor", ctx.url("/app")),
     )
 
 
@@ -283,6 +358,60 @@ def plan_ending_soon(ctx: MailContext, *, name: str, plan: str, ends: str, days_
     )
 
 
+def order_needs_attention(ctx: MailContext, *, order_ref: str, reason: str, amount: str) -> Spec:
+    """To the owner: a customer paid and no package was granted, so someone must act."""
+    return Spec(
+        kind="order_needs_attention", subject=f"Order {order_ref} needs your attention",
+        category="billing", icon="receipt", preheader="A payment arrived with no package given.",
+        heading="A paid order needs fixing", greeting="Hello,",
+        paragraphs=("A customer paid, but Examutor could not give them the package by itself.",),
+        facts=(("Order reference", order_ref), ("Amount", amount), ("Why", reason)),
+        button=Button("Open Admin orders", ctx.url("/app/admin")),
+        after=("In Admin, open Orders. You can give the package by hand or refund the payment.",),
+    )
+
+
+def safety_alert(ctx: MailContext, *, student: str) -> Spec:
+    """To a parent or guardian: the tutor showed their child a supportive safety message. No
+    message text is sent, only that it happened."""
+    return Spec(
+        kind="safety_alert", subject=f"Please check in with {clean(student)}",
+        category="security", icon="shield", preheader="A gentle heads-up from the Examutor tutor.",
+        heading="Please check in with your child", greeting="Hello,",
+        paragraphs=(f"While using the study tutor, {clean(student)} wrote something that suggested "
+                    "they may be having a hard time. The tutor replied kindly and pointed them to "
+                    "a trusted adult and to free help lines.",
+                    "We do not share what was written. This is only so you can check in with them "
+                    "gently. It may be nothing, and the worry may not be about you or home."),
+        facts=(("If someone is in danger", "Call your local emergency number"),
+               ("UK helpline (free, any time)", "Samaritans, 116 123"),
+               ("Other countries", "findahelpline.com")),
+        after=(f"Questions? Write to {ctx.brand.support_email}.",),
+    )
+
+
+def safety_alert_notice(ctx: MailContext, *, students: str) -> Spec:
+    """One-time notice to guardians who consented before the safety alert existed."""
+    return Spec(
+        kind="safety_alert_notice",
+        subject="A change to how the Examutor tutor looks after children",
+        category="account", icon="shield",
+        preheader="We will now tell you if the tutor shows a safety message.",
+        heading="We will tell you if the tutor shows a safety message", greeting="Hello,",
+        paragraphs=(f"You added {clean(students)} to Examutor. If the study tutor ever shows them "
+                    "its safety message, for example after they write about hurting themselves, we "
+                    "will now email you so you can check in with them. The email will not include "
+                    "what they wrote, and we send at most one a day.",
+                    "We have also changed how long tutor questions are kept: after 90 days "
+                    "they are "
+                    "made anonymous (the link to your child is removed and names and numbers are "
+                    "masked) and kept for up to 24 months to improve the tutor and the website."),
+        button=Button("Read the updated Privacy Policy", ctx.url("/legal/privacy")),
+        after=(f"If you have questions, or want the tutor switched off for your child, write to "
+               f"{ctx.brand.support_email}.",),
+    )
+
+
 # --- Studying --------------------------------------------------------------------------------
 
 
@@ -308,9 +437,10 @@ def mock_report_ready(ctx: MailContext, *, name: str, exam: ExamInfo, mock_name:
         category="learning", icon="chart", exam=exam, estimate_notice=True,
         preheader="See where you gained and what to practise next.",
         heading="Your mock report is ready", greeting=_hi(name),
-        paragraphs=(f"You finished {mock_name}. The report shows your results by skill, the "
-                    "questions to review and what to practise next. It is a labelled estimate "
-                    "that can be off by tens of points, and the method may improve over time.",),
+        paragraphs=(f"You finished {mock_name}. The report shows how many questions you got "
+                    "right in each section and skill, the questions to review and what to "
+                    "practise next. Examutor does not give a score estimate yet, so the report "
+                    "shows exact counts only.",),
         button=Button("Open my report", link),
     )
 
@@ -437,18 +567,30 @@ CATALOG: dict[str, Template] = {
     "verify_email": Template(verify_email, "live", "Right after sign-up"),
     "welcome": Template(welcome, "ready", "After the email is confirmed"),
     "reset_password": Template(reset_password, "live", "Forgot password"),
-    "password_changed": Template(password_changed, "ready", "After a password change"),
+    "password_changed": Template(password_changed, "live", "After a password change or reset"),
+    "email_change": Template(email_change, "live", "To the new address, when the email is changed"),
+    "email_changed": Template(email_changed, "live", "To the old address, once the email changed"),
     "account_exists": Template(account_exists, "live", "Sign-up with an email already in use"),
     "guardian_consent": Template(guardian_consent, "live", "Parent adds a student under 18"),
-    "guardian_consent_received": Template(guardian_consent_received, "ready",
+    "guardian_consent_reminder": Template(guardian_consent_reminder, "live",
+                                          "Parent has not confirmed consent after 5 days"),
+    "guardian_consent_received": Template(guardian_consent_received, "live",
                                           "Parent confirms consent"),
     "child_invite": Template(child_invite, "live", "After consent, to the child's own email"),
-    "child_joined": Template(child_joined, "ready", "Child finishes sign-in, to the parent"),
+    "child_joined": Template(child_joined, "live", "Child finishes sign-in, to the parent"),
+    "account_handover": Template(account_handover, "live",
+                                 "The month after a student turns 18, to both"),
     "turning_18": Template(turning_18, "live", "About 30 days before a student turns 18"),
-    "access_granted": Template(access_granted, "ready", "Voucher or admin grant activates a plan"),
-    "purchase_receipt": Template(purchase_receipt, "ready", "Payment confirmed (Stripe)"),
-    "refund_issued": Template(refund_issued, "ready", "Refund processed (Stripe)"),
-    "plan_ending_soon": Template(plan_ending_soon, "ready", "A few days before a pass ends"),
+    "access_granted": Template(access_granted, "live", "Voucher or admin grant activates a plan"),
+    "purchase_receipt": Template(purchase_receipt, "live", "Payment confirmed (Stripe)"),
+    "refund_issued": Template(refund_issued, "live", "Refund processed (Stripe)"),
+    "safety_alert": Template(safety_alert, "live",
+                             "To the guardian when the tutor shows a child its safety message"),
+    "safety_alert_notice": Template(safety_alert_notice, "live",
+                                    "One time, to guardians who consented earlier"),
+    "order_needs_attention": Template(order_needs_attention, "live",
+                                      "To the owner when a payment arrives with no package"),
+    "plan_ending_soon": Template(plan_ending_soon, "live", "A few days before a pass ends"),
     "study_reminder": Template(study_reminder, "ready", "Daily or weekly, if the learner opts in"),
     "mock_report_ready": Template(mock_report_ready, "ready", "A mock exam is finished"),
     "exam_feedback": Template(exam_feedback, "live", "About 14 days after the exam date"),

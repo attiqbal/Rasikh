@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-MATH-ALG-05",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "MATH-ALG-05",
   "title": "Linear inequalities",
-  "summary": "Solve and write inequalities, and remember to flip the sign when you multiply or divide by a negative.",
-  "minutes": 8,
+  "summary": "Solve and graph linear inequalities, translate words into inequality signs, and handle compound and absolute-value inequalities.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -38,6 +38,71 @@
       "body": "At least means ≥. At most and no more than mean ≤. More than means >. Fewer than means <.\n\nFor a graph of y > 2x + 1, the boundary line is dashed (points on it are not included) and the region above it is shaded. For ≥ the line is solid."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: flip the sign",
+      "problem": "Solve -3x + 7 ≥ 22.",
+      "steps": [
+        "Subtract 7: -3x ≥ 15.",
+        "Divide by -3 and flip the sign: x ≤ -5.",
+        "Check with x = -6: -3(-6) + 7 = 25, which is at least 22."
+      ],
+      "answer": "x ≤ -5"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: two conditions at once",
+      "problem": "Which values of x satisfy both 2(x - 1) < 10 and x + 3 ≥ 1?",
+      "steps": [
+        "First: 2x - 2 < 10, so x < 6.",
+        "Second: x ≥ -2.",
+        "Both together: -2 ≤ x < 6. The value -2 is included; 6 is not."
+      ],
+      "answer": "-2 ≤ x < 6"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "text",
+      "title": "Absolute value inequalities",
+      "body": "|x - a| < k means x is within k of a, so a - k < x < a + k. |x - a| > k means x is more than k away, so x < a - k or x > a + k.\n\nSolve the 'inside' as two separate inequalities and keep the direction straight."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: distance",
+      "problem": "Solve |x - 3| < 5.",
+      "steps": [
+        "x is within 5 of 3, so 3 - 5 < x < 3 + 5.",
+        "That gives -2 < x < 8.",
+        "Check x = 0: |0 - 3| = 3 < 5."
+      ],
+      "answer": "-2 < x < 8"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a budget with two items",
+      "problem": "Notebooks cost $4 each and pens cost $2 each. With at most $30 and 5 notebooks already chosen, what is the greatest number of pens?",
+      "steps": [
+        "Spent on notebooks: 5 × 4 = 20.",
+        "20 + 2p ≤ 30, so 2p ≤ 10 and p ≤ 5.",
+        "The greatest number is 5."
+      ],
+      "answer": "5 pens"
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Forgetting to flip the sign when dividing by a negative.",
+        "Using ≤ when the words say 'fewer than'.",
+        "Giving a decimal when the answer must be a whole number.",
+        "Shading the wrong side: test one point.",
+        "Treating |x - 3| < 5 as x < 8 only."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -52,5 +117,8 @@
       "title": "One more",
       "prompt": "Another practice question on the same skill."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

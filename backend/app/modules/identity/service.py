@@ -3,6 +3,7 @@ profiles and consent. Everything that decides who someone is, or who may see wha
 (invariants 7 and 8).
 """
 
+import logging
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -15,7 +16,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.config import Settings
-from app.core.email import EmailSender
+from app.core.email import EmailDeliveryError, EmailSender
 from app.core.mail import ExamInfo, MailContext, Spec
 from app.core.mail import catalog as mail
 from app.modules.admin_audit import service as audit
@@ -33,7 +34,7 @@ from app.modules.identity.models import (
     User,
 )
 
-TERMS_VERSION = "1.0"
+TERMS_VERSION = "1.1"  # 1.1 (2026-12-03): start-now and refund terms, 9.2 and 9.3
 PRIVACY_VERSION = "1.0"
 GUARDIAN_CONSENT_VERSION = "1.0"
 AI_TUTOR_VERSION = "1.0"
@@ -51,12 +52,15 @@ TOKEN_TTL = {
     "reset_password": timedelta(hours=1),
     "guardian_consent": timedelta(days=7),
     "child_invite": timedelta(days=7),
+    "change_email": timedelta(days=1),
 }
 GOOGLE_STATE_TTL = timedelta(minutes=10)
 GOOGLE_INTENTS = ("sign_in", "sign_up", "accept_invite")
 NICKNAME_RE = re.compile(r"^[\w .'-]{1,40}$")
 ACCOUNT_TYPES = ("parent", "learner")
 OUTCOMES = ("passed", "not_passed", "declined")
+
+log = logging.getLogger("examutor.identity")
 
 
 class AuthError(Exception):
@@ -91,6 +95,11 @@ class NotRegistered(Exception):
 
 def now() -> datetime:
     return datetime.now(UTC)
+
+
+def stamp(t: datetime) -> str:
+    """"4 December 2026, 14:05 UTC": how security emails say when something happened."""
+    return f"{t.day} {t:%B %Y}, {t:%H:%M} UTC"
 
 
 def normalise_email(raw: str) -> str:
@@ -139,7 +148,14 @@ class IdentityService:
         security.check_password_policy(password, email)
         existing = self._user_by_email(email)
         if existing is not None:
-            self._deliver(email, mail.account_exists(self._mail))
+            if existing.status == "pending" and existing.email_verified_at is None:
+                # The first mail was lost or expired: send a fresh confirmation (the newest
+                # password typed wins, and older links stop working).
+                existing.password_hash = security.hash_password(password)
+                self._send_verification(existing)
+                return
+            self._deliver(email, mail.account_exists(
+                self._mail, closed=existing.status == "closed"))
             return
         user = User(email=email, password_hash=security.hash_password(password), role="guardian",
                     account_type=account_type)
@@ -149,10 +165,25 @@ class IdentityService:
             self._record_consent(user.id, None, kind, True, "in_app")
         if account_type == "learner":
             self._add_profile(user, own_name, "18+", None, "standard", exam_code, is_self=True)
+        self._send_verification(user)
+
+    def _send_verification(self, user: User) -> None:
+        self._cancel_tokens(user.id, "verify_email")
         self._issue_email_link(
-            user, "verify_email", email, "/verify-email",
+            user, "verify_email", user.email, "/verify-email",
             lambda link: mail.verify_email(
                 self._mail, link=link, hours_valid=self._hours("verify_email")))
+
+    def resend_verification(self, email: str) -> None:
+        """"Send it again" for the sign-up confirmation. Looks the same to the caller whether
+        or not the email has an account (the caller rate-limits it)."""
+        try:
+            email = normalise_email(email)
+        except InvalidInput:
+            return
+        user = self._user_by_email(email)
+        if user is not None and user.status == "pending" and user.email_verified_at is None:
+            self._send_verification(user)
 
     def verify_email(self, token: str) -> None:
         row = self._consume(token, "verify_email")
@@ -262,6 +293,63 @@ class IdentityService:
         self.revoke_all_sessions(user.id)
         audit.record(self.db, user.id, "password_reset", "user", str(user.id))
         self.db.flush()
+        # A security notice: a failed send must not undo the reset.
+        try:
+            self._deliver(user.email, mail.password_changed(self._mail, when=stamp(now())))
+        except EmailDeliveryError:
+            log.error("password-changed notice not sent")
+
+    # ---- account settings: password and email ------------------------------------------
+    def change_password(self, user: User, current: str, new: str,
+                        keep_session: UUID | None = None) -> None:
+        """A signed-in person changes their own password. Their other devices are signed out
+        and they get the "password changed" email."""
+        if user.password_hash is None:
+            raise InvalidInput("You sign in with Google, so there is no password to change. "
+                               "Use Forgot password to set one.")
+        if not security.verify_password(user.password_hash, current):
+            raise AuthError
+        security.check_password_policy(new, user.email)
+        user.password_hash = security.hash_password(new)
+        for sess in self.db.scalars(select(AuthSession).where(
+                AuthSession.user_id == user.id, AuthSession.revoked_at.is_(None))):
+            if sess.id != keep_session:
+                sess.revoked_at = now()
+        audit.record(self.db, user.id, "password_changed", "user", str(user.id))
+        self.db.flush()
+        self._deliver(user.email, mail.password_changed(self._mail, when=stamp(now())))
+
+    def request_email_change(self, user: User, new_email: str, password: str) -> None:
+        """Ask to sign in with another email. The new address must be confirmed first. The
+        answer is the same whether or not that address is taken (no account enumeration)."""
+        new = normalise_email(new_email)
+        if user.password_hash is None:
+            raise InvalidInput("You sign in with Google, so the email cannot be changed here.")
+        if not security.verify_password(user.password_hash, password):
+            raise AuthError
+        if new == user.email.lower():
+            raise InvalidInput("That is already your email.")
+        if self._user_by_email(new) is not None:
+            self._deliver(new, mail.account_exists(self._mail))
+            return
+        self._cancel_tokens(user.id, "change_email")
+        self._issue_email_link(
+            user, "change_email", new, "/verify-email",
+            lambda link: mail.email_change(self._mail, link=link,
+                                           hours_valid=self._hours("change_email")))
+
+    def confirm_email_change(self, token: str) -> None:
+        row = self._consume(token, "change_email")
+        user = self.db.get(User, row.user_id) if row.user_id else None
+        if user is None or user.status != "active" or self._user_by_email(row.target_email):
+            raise InvalidToken
+        old = user.email
+        user.email = row.target_email
+        user.email_verified_at = now()
+        self.revoke_all_sessions(user.id)
+        audit.record(self.db, user.id, "email_changed", "user", str(user.id))
+        self.db.flush()
+        self._deliver(old, mail.email_changed(self._mail, when=stamp(now())))
 
     # ---- student profiles and consent ---------------------------------------------------
     def create_student(self, guardian: User, nickname: str, age_band: str,
@@ -284,7 +372,9 @@ class IdentityService:
                 age_band = age.band_for(birth_date, now().date())
             except age.TooYoung as exc:
                 raise InvalidInput(str(exc)) from exc
-            turns_18_month = age.turns_18_month(birth_date) if age_band != "18+" else None
+            if age_band == "18+":
+                raise InvalidInput("Children must be 13 to 17. Adults sign up for themselves.")
+            turns_18_month = age.turns_18_month(birth_date)
         invite_to = self._check_child_email(guardian, child_email) if child_email else None
         if age_band not in ("13-15", "16-17", "18+"):
             raise InvalidInput("Students must be 13 or older.")
@@ -316,7 +406,7 @@ class IdentityService:
         audit.record(self.db, guardian.id, "student_created", "student_profile", str(profile.id))
         return profile
 
-    def confirm_guardian_consent(self, token: str) -> StudentProfile:
+    def confirm_guardian_consent(self, token: str, choices: tuple[str, ...] = ()) -> StudentProfile:
         row = self._consume(token, "guardian_consent")
         if row.student_profile_id is None or row.user_id is None:
             raise InvalidToken
@@ -324,9 +414,89 @@ class IdentityService:
         if profile is None or profile.deleted_at is not None:
             raise InvalidToken
         self._record_consent(row.user_id, profile.id, "guardian_consent", True, "email_link")
+        for kind in choices:  # the separate switches shown beside the button, off by default
+            if kind in OPTIONAL_CONSENTS:
+                self._record_consent(row.user_id, profile.id, kind, True, "email_link")
+        guardian = self.db.get(User, row.user_id)
+        if guardian is not None:
+            self._deliver(guardian.email, mail.guardian_consent_received(
+                self._mail, student=profile.nickname, when=stamp(now())))
         if profile.invite_email and profile.login_user_id is None:
             self._send_child_invite(profile)  # no invite before the parent has consented
         return profile
+
+    def consent_info(self, token: str) -> dict[str, Any]:
+        """What the consent page shows before the guardian presses the button. Does not use
+        up the link. A link already used for a confirmed consent says so."""
+        row = self.db.scalar(select(EmailToken).where(
+            EmailToken.token_hash == security.token_hash(token),
+            EmailToken.purpose == "guardian_consent"))
+        if row is None or row.student_profile_id is None:
+            raise InvalidToken
+        profile = self.db.get(StudentProfile, row.student_profile_id)
+        if profile is None or profile.deleted_at is not None:
+            raise InvalidToken
+        done = self.has_consent(profile.id, "guardian_consent")
+        if row.used_at is None and (row.expires_at <= now() or done):
+            raise InvalidToken
+        if row.used_at is not None and not done:
+            raise InvalidToken
+        codes = self.enrolments(profile.id)
+        return {"status": "already_confirmed" if done else "waiting",
+                "student": profile.nickname, "age_band": profile.age_band,
+                "exams": [self._exam_info(c).name for c in codes]}
+
+    def resend_guardian_consent(self, guardian: User, profile_id: UUID) -> None:
+        """A new consent link for a student still waiting. The old link stops working."""
+        profile = self.guardian_profile(guardian, profile_id)
+        if self.has_consent(profile.id, "guardian_consent"):
+            raise InvalidInput("Consent is already confirmed for this student.")
+        self._cancel_tokens(guardian.id, "guardian_consent", profile.id)
+        codes = self.enrolments(profile.id)
+        self._issue_email_link(
+            guardian, "guardian_consent", guardian.email, f"/consent/{profile.id}",
+            lambda link: mail.guardian_consent(
+                self._mail, student=profile.nickname, link=link,
+                days_valid=self._hours("guardian_consent") // 24,
+                exam=self._exam_info(codes[0]) if codes else None),
+            profile_id=profile.id)
+        audit.record(self.db, guardian.id, "consent_email_resent", "student_profile",
+                     str(profile.id))
+
+    def update_student(self, user: User, profile_id: UUID, nickname: str | None = None,
+                       timing_profile: str | None = None, age_band: str | None = None,
+                       turns_18_month: date | None = None) -> StudentProfile:
+        """Correct a profile. The guardian (or an adult on their own profile) may change the
+        nickname and practice timing; the guardian may also correct a child's age band between
+        13-15 and 16-17. A child signed in to their own profile may change only the nickname.
+        """
+        profile = self.owned_profile(user, profile_id)
+        manages = self.controlled_profile_ok(user, profile)
+        if nickname is not None:
+            profile.nickname = self._check_nickname(nickname)
+        if timing_profile is not None and timing_profile != profile.timing_profile:
+            if not manages:
+                raise InvalidInput("Ask your parent or guardian to change the practice timing.")
+            if timing_profile not in ("standard", "time_and_half", "double_time"):
+                raise InvalidInput("Unknown timing profile.")
+            profile.timing_profile = timing_profile
+        if age_band is not None and age_band != profile.age_band:
+            if not manages or profile.guardian_user_id != user.id or profile.age_band == "18+":
+                raise InvalidInput("The age group cannot be changed here.")
+            if age_band not in ("13-15", "16-17"):
+                raise InvalidInput("Children must be 13 to 17. Adults sign up for themselves.")
+            profile.age_band = age_band
+        if turns_18_month is not None and manages and profile.age_band != "18+":
+            profile.turns_18_on = turns_18_month.replace(day=1)
+            profile.turning_18_notified_at = None
+        audit.record(self.db, user.id, "student_updated", "student_profile", str(profile.id))
+        self.db.flush()
+        return profile
+
+    @staticmethod
+    def controlled_profile_ok(user: User, profile: StudentProfile) -> bool:
+        return profile.guardian_user_id == user.id or (
+            profile.age_band == "18+" and profile.login_user_id == user.id)
 
     def set_optional_consent(self, guardian: User, profile_id: UUID, kind: str,
                              granted: bool) -> None:
@@ -533,6 +703,11 @@ class IdentityService:
             select(Enrolment.exam_code).where(Enrolment.student_profile_id == profile_id)
             .order_by(Enrolment.created_at, Enrolment.exam_code)))
 
+    def exam_dates(self, profile_id: UUID) -> dict[str, str | None]:
+        return {r.exam_code: r.exam_date.isoformat() if r.exam_date else None
+                for r in self.db.scalars(select(Enrolment).where(
+                    Enrolment.student_profile_id == profile_id))}
+
     def enrol(self, user: User, profile_id: UUID, exam_code: str) -> list[str]:
         """Open another course for a student. Repeating it changes nothing (invariant 6)."""
         profile = self.owned_profile(user, profile_id)
@@ -704,7 +879,8 @@ class IdentityService:
     @staticmethod
     def _check_nickname(nickname: str) -> str:
         if not NICKNAME_RE.match(nickname.strip()):
-            raise InvalidInput("Use a nickname of 1 to 40 characters. No full names needed.")
+            raise InvalidInput("Use a nickname of 1 to 40 letters, numbers, spaces, dots, hyphens "
+                               "or apostrophes. No full names needed.")
         return nickname.strip()
 
     @staticmethod
@@ -736,6 +912,15 @@ class IdentityService:
                 days_valid=self._hours("child_invite") // 24,
                 exam=self._exam_info(codes[0]) if codes else None),
             profile_id=profile.id)
+
+    def _cancel_tokens(self, user_id: UUID, purpose: str, profile_id: UUID | None = None) -> None:
+        """Make every open one-time link of this kind stop working (a new one replaces them)."""
+        q = select(EmailToken).where(EmailToken.user_id == user_id, EmailToken.purpose == purpose,
+                                     EmailToken.used_at.is_(None))
+        if profile_id is not None:
+            q = q.where(EmailToken.student_profile_id == profile_id)
+        for row in self.db.scalars(q):
+            row.used_at = now()
 
     def _cancel_invites(self, profile_id: UUID) -> None:
         for row in self.db.scalars(select(EmailToken).where(
@@ -778,6 +963,9 @@ class IdentityService:
         self._cancel_invites(profile.id)
         audit.record(self.db, user.id, "child_login_accepted", "student_profile", str(profile.id))
         self.db.flush()
+        guardian = self.db.get(User, profile.guardian_user_id) if profile.guardian_user_id else None
+        if guardian is not None and guardian.id != user.id and guardian.status == "active":
+            self._deliver(guardian.email, mail.child_joined(self._mail, student=profile.nickname))
         return self._new_session(user)
 
     @staticmethod

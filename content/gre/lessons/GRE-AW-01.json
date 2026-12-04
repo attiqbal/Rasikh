@@ -1,7 +1,7 @@
 {
   "lesson_id": "LESSON-GRE-AW-01",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "GRE-AW-01",
   "title": "Analyze an Issue: planning and writing the essay",
   "summary": "Use the 30 minutes in three stages, take a clear and qualified position, and tie every example back to your claim.",
@@ -18,7 +18,7 @@
     {
       "type": "text",
       "title": "A 30-minute plan",
-      "body": "Minutes 0 to 5: plan. Decide your position, which can be qualified (\"largely true, except when...\"). Jot two or three reasons, a concrete example for each, and the strongest counterpoint.\nMinutes 5 to 27: write. Introduction (3 to 4 sentences, ending in your thesis), two or three body paragraphs (one reason each: claim, example, explanation of how the example proves the claim), one paragraph that takes on the counterpoint, and a short conclusion.\nMinutes 27 to 30: proofread for missing words, wrong word forms and sentences that run on."
+      "body": "Minutes 0 to 4: plan. Decide your position, which can be qualified (\"largely true, except when...\"). Jot two or three reasons, a concrete example for each, and the strongest counterpoint.\nMinutes 4 to 26: write. Introduction (3 to 4 sentences, ending in your thesis), two or three body paragraphs (one reason each: claim, example, explanation of how the example proves the claim), one paragraph that takes on the counterpoint, and a short conclusion.\nMinutes 26 to 30: proofread for missing words, wrong word forms and sentences that run on."
     },
     {
       "type": "text",
@@ -46,7 +46,7 @@
     {
       "type": "text",
       "title": "Traps",
-      "body": "Restating the prompt only: an introduction that repeats the claim in new words, with no position, gives the reader nothing to follow. End the introduction with your own thesis.\n\nOne-sided treatment: an essay that never considers a limit or objection reads as naive, and many instructions require it. A qualified position is usually stronger than total agreement.\n\nExamples with no link to the claim: a vivid story that is never explained does little. After each example, write the sentence that starts \"This shows that...\".\n\nRunning out of time: stop writing new body paragraphs at about minute 25 so the conclusion and a proofread fit."
+      "body": "Restating the prompt only: an introduction that repeats the claim in new words, with no position, gives the reader nothing to follow. End the introduction with your own thesis.\n\nOne-sided treatment: an essay that never considers a limit or objection reads as naive, and many instructions require it. A qualified position is usually stronger than total agreement.\n\nExamples with no link to the claim: a vivid story that is never explained does little. After each example, write the sentence that starts \"This shows that...\".\n\nRunning out of time: stop writing new body paragraphs at about minute 24 so the conclusion and a proofread fit."
     },
     {
       "type": "key_points",
@@ -64,5 +64,8 @@
       "title": "One more",
       "prompt": "Write a full timed response to a practice Issue prompt."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
 }

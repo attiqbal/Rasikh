@@ -756,33 +756,27 @@
   },
   {
    "question_id": "GRE-VR-02-V002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "text_completion",
-   "stem": "Although the architect's buildings appear (i)______ at first glance, closer study reveals an (ii)______ attention to detail that rewards the patient viewer.",
+   "stem": "Although the architect's buildings appear (i)______ at first glance, closer study reveals (ii)______ attention to detail that rewards the patient viewer.",
    "correct_answer": "A|A",
    "explanation": "'Although' contrasts a simple first look with careful detail: plain, exacting.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "blanks": [
     {
@@ -806,8 +800,7 @@
      "correct_letter": "A"
     }
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GRE-VR-02-V003",
@@ -866,33 +859,27 @@
   },
   {
    "question_id": "GRE-VR-02-V004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "text_completion",
-   "stem": "Scientists had long regarded the phenomenon as (i)______, a curiosity of no wider importance, until a series of experiments showed it to be (ii)______ to understanding how cells divide. Its rehabilitation was (iii)______.",
+   "stem": "Scientists had long regarded the phenomenon as (i)______, a curiosity of no wider importance, until a series of experiments showed it to be (ii)______ to understanding how cells divide. Its rehabilitation was (iii)______: every current textbook treats it as a central topic.",
    "correct_answer": "C|B|B",
-   "explanation": "From a curiosity of no importance to essential: marginal, integral; the rehabilitation was complete.",
+   "explanation": "From a curiosity of no importance to essential: marginal, integral. The colon after the third blank gives its meaning: every textbook now treats the topic as central, so the rehabilitation was complete, not temporary or partial.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "blanks": [
     {
@@ -920,14 +907,13 @@
      "options": [
       "temporary",
       "complete",
-      "reluctant"
+      "partial"
      ],
      "correct": "complete",
      "correct_letter": "B"
     }
    ],
-   "estimated_time_seconds": 150,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 150
   },
   {
    "question_id": "GRE-VR-02-V005",
@@ -984,43 +970,37 @@
   },
   {
    "question_id": "GRE-VR-02-V006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "text_completion",
-   "stem": "The region's economy, once (i)______ on a single crop, has become far more (ii)______, with tourism and light manufacturing now as important as farming.",
+   "stem": "The region's economy, which once (i)______ a single crop for nearly all of its income, has become far more (ii)______, with tourism and light manufacturing now as important as farming.",
    "correct_answer": "B|A",
-   "explanation": "Once relying on one crop, now several sectors: dependent, diversified.",
+   "explanation": "'For nearly all of its income' fixes the first blank: the economy was dependent on one crop, which sets up the contrast with 'far more diversified'.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "blanks": [
     {
      "label": "i",
      "options": [
-      "independent",
-      "dependent",
-      "focused"
+      "indifferent to",
+      "dependent on",
+      "disdainful of"
      ],
-     "correct": "dependent",
+     "correct": "dependent on",
      "correct_letter": "B"
     },
     {
@@ -1034,8 +1014,7 @@
      "correct_letter": "A"
     }
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GRE-VR-02-V007",
@@ -1469,31 +1448,27 @@
   },
   {
    "question_id": "GRE-VR-03-V006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multi_select",
-   "stem": "Her ______ remarks at the dinner offended several guests who had expected a more tactful speech.",
+   "stem": "Her ______ remarks at the dinner offended several guests who had come expecting a warm toast.",
    "correct_answer": "B,E",
-   "explanation": "Offending guests who expected tact: tactless, undiplomatic.",
+   "explanation": "Offending guests who expected a warm toast points to a lack of tact: tactless, undiplomatic.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-s6-2026-12-03-independent-rating-minus-one"
    },
    "options": [
     "A) humble",
@@ -1504,8 +1479,7 @@
     "F) brief"
    ],
    "select_count": 2,
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GRE-VR-03-V007",
@@ -1757,8 +1731,8 @@
   },
   {
    "question_id": "GRE-VR-03-V013",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "retired",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-03",
@@ -1770,18 +1744,13 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "retired": "retired as a near-duplicate of GRE-VR-03-W021"
    },
    "options": [
     "A) valuable",
@@ -1792,8 +1761,7 @@
     "F) diverse"
    ],
    "select_count": 2,
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GRE-VR-03-V014",
@@ -1921,8 +1889,8 @@
   },
   {
    "question_id": "GRE-VR-04-V001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -1934,30 +1902,23 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
-    "A) describe how early telescopes were built",
+    "A) trace the improvement of lenses over the seventeenth century",
     "B) argue that early observers were biased against astronomy as a whole",
     "C) praise the first astronomers who used the telescope to study the moon",
     "D) revise an account of how the telescope came to be accepted",
-    "E) explain why the moon has mountains"
+    "E) argue that early telescopes were too crude to be of any scientific use"
    ],
    "stimulus": "Historians of science once described the adoption of the telescope in the early seventeenth century as a swift triumph of observation over tradition. Closer study of letters from the period suggests a slower and more contested process. Early instruments were crude, and many observers who looked through them saw blurs where others reported mountains on the moon. Disagreements over what the telescope showed were as much about the reliability of the instrument as about astronomy itself. Acceptance came not from a single decisive observation but from the gradual improvement of lenses, the spread of instructions for using them and the accumulation of reports from observers who agreed with one another.",
    "passage_id": "GRE-P21",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-05-V001",
@@ -2045,8 +2006,8 @@
   },
   {
    "question_id": "GRE-VR-04-V002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -2058,35 +2019,28 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "options": [
     "A) comparing the gardens of different cities by the size of their harvests",
     "B) showing that urban gardens should be judged by the goals their users actually have",
     "C) arguing that urban gardens produce too little food to justify the land they occupy",
-    "D) describing how neighbours can start and run an urban garden together",
-    "E) explaining why neighbours rarely meet"
+    "D) describing the social activities that take place in urban gardens",
+    "E) recommending that programmes fund shared tools and seating before any other expense"
    ],
    "stimulus": "Urban gardens are often promoted for the fresh food they provide, yet surveys of gardeners suggest that food is rarely their main motive. Many describe the garden chiefly as a place to meet neighbours, and some grow little that they eat. This finding has practical consequences. Programmes that judge gardens by their harvests may close plots that serve their communities well, while programmes that recognise the social role of gardens tend to invest in shared tools, seating and events. Neither approach is wrong in itself, but evaluating a garden by a goal its users do not share is likely to produce misleading conclusions.",
    "passage_id": "GRE-P22",
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-04-V003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -2098,32 +2052,25 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) discourage community events",
     "B) limit the number of gardeners on each plot",
     "C) measure each garden's harvest more carefully",
-    "D) invest in shared tools, seating and events",
+    "D) spend money on facilities that bring gardeners together",
     "E) close plots that produce low harvests each year"
    ],
    "stimulus": "Urban gardens are often promoted for the fresh food they provide, yet surveys of gardeners suggest that food is rarely their main motive. Many describe the garden chiefly as a place to meet neighbours, and some grow little that they eat. This finding has practical consequences. Programmes that judge gardens by their harvests may close plots that serve their communities well, while programmes that recognise the social role of gardens tend to invest in shared tools, seating and events. Neither approach is wrong in itself, but evaluating a garden by a goal its users do not share is likely to produce misleading conclusions.",
    "passage_id": "GRE-P22",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GRE-VR-05-V003",
@@ -2169,8 +2116,8 @@
   },
   {
    "question_id": "GRE-VR-04-V004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GRE-VR-04",
@@ -2182,23 +2129,17 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
-    "A) the history of steam power",
+    "A) the reasons factory owners preferred close supervision of their workers",
     "B) why workshops were more efficient than the factories that replaced them during the industrial revolution",
     "C) a debate about the relative importance of machines and work organisation in the industrial revolution",
     "D) the new materials and steam engines used in the earliest machines of the period",
@@ -2206,8 +2147,7 @@
    ],
    "stimulus": "Conventional accounts of the industrial revolution emphasise new machines, but some economic historians argue that changes in how work was organised mattered as much. Gathering workers in factories allowed owners to supervise them closely, to set fixed hours and to divide tasks into simple steps. These changes raised output even where the machinery was no better than that used in workshops. Critics of this view reply that supervision alone cannot explain the scale of the growth that followed, which required steam power and new materials. The debate is less a contest between rival causes than a question of emphasis, since the factory and the machine developed together and each made the other more valuable.",
    "passage_id": "GRE-P23",
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GRE-VR-05-V004",

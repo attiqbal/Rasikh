@@ -84,16 +84,21 @@ def count_by_skill(db: Session, settings: Settings, exam: str = "sat") -> dict[s
 
 def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str, int],
                   taken: set[str], rng: random.Random,
-                  exam: str = "sat", balance_domains: bool = False) -> list[QuestionVersion]:
+                  exam: str = "sat", balance_domains: bool = False,
+                  domain_shares: dict[str, float] | None = None) -> list[QuestionVersion]:
     """Questions for one exam module: `bands` maps "easy"/"medium"/"hard" to how many are wanted.
 
     With `balance_domains` (GMAT pools) the domain with the fewest questions chosen so far goes
     first, so small domains (e.g. Table Analysis next to Data Sufficiency) get an equal share.
 
-    Easy is difficulty 1-3, medium 4-5, hard 6-7. Within a band the domain with most questions
-    left goes first, so every domain is represented, and near-clones are skipped. `taken` holds
-    question ids already used by the form and is updated. A short band is topped up from the
-    nearest bands.
+    With `domain_shares` (SAT, GRE: the blueprint's share per domain) the module gets each domain's
+    share of its questions, spread across the bands: the domain with the most of its quota still
+    open goes first, and a domain whose band is empty is skipped (its quota is made up elsewhere).
+
+    Easy is difficulty 1-3, medium 4-5, hard 6-7. Without shares, the domain with most questions
+    left goes first within a band, so every domain is represented, and near-clones are skipped.
+    `taken` holds question ids already used by the form and is updated. A short band is topped
+    up from the nearest bands.
     """
     ranges = {"easy": (1, 3), "medium": (4, 5), "hard": (6, 7)}
     order = ["easy", "medium", "hard"]
@@ -113,12 +118,14 @@ def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str
     chosen: list[QuestionVersion] = []
     signatures: set[str] = set()
     used: Counter[str] = Counter()
+    quota = domain_quotas(domain_shares, sum(bands.values()), rng) if domain_shares else {}
 
     def take(band: str) -> bool:
         domains = pool[band]
-        def order_key(d: str) -> tuple[int, int, float]:
+
+        def order_key(d: str) -> tuple[int, int, int, float]:
             share = used[d] if balance_domains else 0
-            return share, -len(domains[d]), rng.random()
+            return -(quota.get(d, 0) - used[d]), share, -len(domains[d]), rng.random()
 
         for domain in sorted(domains, key=order_key):
             while domains[domain]:
@@ -144,6 +151,22 @@ def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str
             shortfall -= 1
     rng.shuffle(chosen)
     return chosen
+
+
+def domain_quotas(shares: dict[str, float], total: int, rng: random.Random) -> dict[str, int]:
+    """Whole questions per domain for a module of `total`: the largest remainder method.
+
+    Ties between equal remainders are broken at random, so the odd question rotates between
+    domains from one form to the next.
+    """
+    weight = sum(shares.values())
+    raw = {d: total * w / weight for d, w in shares.items()}
+    quota = {d: int(v) for d, v in raw.items()}
+    spare = total - sum(quota.values())
+    order = sorted(raw, key=lambda d: (-(raw[d] - quota[d]), rng.random()))
+    for d in order[:spare]:
+        quota[d] += 1
+    return quota
 
 
 def pick_sets_for_form(db: Session, settings: Settings, section: str, count: int,

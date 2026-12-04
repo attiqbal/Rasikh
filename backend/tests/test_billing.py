@@ -225,4 +225,4 @@ def test_admin_edits_packages_without_changing_what_students_have(
     assert not entitlements.has_ai_tutor(Settings(ai_tutor_access="off"),
                                          uuid.UUID(sid), session)
     ov = client.get("/api/v1/admin/overview").json()
-    assert ov["payments"] == "off" and ov["revenue_cents"] == 0 and ov["students"] >= 1
+    assert ov["revenue_cents"] == 0 and ov["needs_attention"] == 0 and ov["students"] >= 1

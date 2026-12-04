@@ -1,132 +1,146 @@
 {
- "id": "sat-transitions",
- "exam": "sat",
- "kind": "rule",
- "title": "Transition words",
- "blurb": "Match the link word to the logic: same direction, opposite direction, cause, example or sequence.",
- "skills": [
-  "RW-EOI-01"
- ],
- "version": 1,
- "status": "draft",
- "source": "original",
- "review": {
-  "reviewed_by": null,
-  "reviewed_at": null
- },
- "cards": [
-  {
-   "id": "SAT-TRN-001",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-EOI-01",
-   "front": "however, nevertheless, by contrast",
-   "back": "Contrast: the next sentence pushes against the one before.",
-   "example": "The plan was cheap. However, it was slow."
+  "id": "sat-transitions",
+  "exam": "sat",
+  "kind": "rule",
+  "title": "Transition words",
+  "blurb": "Match the link word to the logic: same direction, opposite direction, cause, example or sequence.",
+  "skills": [
+    "RW-EOI-01"
+  ],
+  "version": 2,
+  "status": "approved",
+  "source": "original",
+  "review": {
+    "reviewed_by": "Atif (owner release approval 2026-12-03)",
+    "reviewed_at": "2026-12-03",
+    "method": "owner-release-v1"
   },
-  {
-   "id": "SAT-TRN-002",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-EOI-01",
-   "front": "therefore, thus, consequently, as a result",
-   "back": "Cause and effect: the next sentence follows from the one before."
-  },
-  {
-   "id": "SAT-TRN-003",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-EOI-01",
-   "front": "for example, for instance",
-   "back": "Example: the next sentence shows a specific case of the general claim."
-  },
-  {
-   "id": "SAT-TRN-004",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-EOI-01",
-   "front": "moreover, furthermore, in addition",
-   "back": "Addition: the next sentence adds another point in the same direction."
-  },
-  {
-   "id": "SAT-TRN-005",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-EOI-01",
-   "front": "similarly, likewise",
-   "back": "Comparison: the next sentence shows the same pattern in a different case."
-  },
-  {
-   "id": "SAT-TRN-006",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-EOI-01",
-   "front": "in fact, indeed",
-   "back": "Emphasis: the next sentence strengthens or goes further than the one before."
-  },
-  {
-   "id": "SAT-TRN-007",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-EOI-01",
-   "front": "nonetheless, even so, still",
-   "back": "Concession: despite what was just said, the next point holds."
-  },
-  {
-   "id": "SAT-TRN-008",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-EOI-01",
-   "front": "meanwhile",
-   "back": "At the same time, or in another place, often with a contrast."
-  },
-  {
-   "id": "SAT-TRN-009",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-EOI-01",
-   "front": "instead, rather",
-   "back": "Replacement: one thing happens in place of what was expected."
-  },
-  {
-   "id": "SAT-TRN-010",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-EOI-01",
-   "front": "that is, in other words",
-   "back": "Restatement: the next sentence says the same thing more clearly."
-  },
-  {
-   "id": "SAT-TRN-011",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-EOI-01",
-   "front": "finally, subsequently, later",
-   "back": "Sequence: the next event comes after the one before."
-  },
-  {
-   "id": "SAT-TRN-012",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-EOI-01",
-   "front": "The two-sentence test for transitions",
-   "back": "Cover the choices, read the sentence before and after, and name the link yourself (contrast? cause? example?). Then pick the word that fits."
-  },
-  {
-   "id": "SAT-TRN-013",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-EOI-01",
-   "front": "Otherwise",
-   "back": "If not; the next sentence says what would happen if the first condition failed."
-  },
-  {
-   "id": "SAT-TRN-014",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-EOI-01",
-   "front": "Granted",
-   "back": "Concession that admits a point before arguing against it."
-  }
- ]
+  "cards": [
+    {
+      "id": "SAT-TRN-001",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-EOI-01",
+      "front": "however, nevertheless, by contrast",
+      "back": "Contrast: the next sentence pushes against the one before.",
+      "example": "The plan was cheap. However, it was slow."
+    },
+    {
+      "id": "SAT-TRN-002",
+      "v": 2,
+      "level": "easy",
+      "skill": "RW-EOI-01",
+      "front": "therefore, thus, consequently, as a result",
+      "back": "Cause and effect: the next sentence follows from the one before.",
+      "example": "The pump failed overnight. As a result, the basement flooded."
+    },
+    {
+      "id": "SAT-TRN-003",
+      "v": 2,
+      "level": "easy",
+      "skill": "RW-EOI-01",
+      "front": "for example, for instance",
+      "back": "Example: the next sentence shows a specific case of the general claim.",
+      "example": "Many birds migrate at night. For example, warblers travel mostly after dark."
+    },
+    {
+      "id": "SAT-TRN-004",
+      "v": 2,
+      "level": "easy",
+      "skill": "RW-EOI-01",
+      "front": "moreover, furthermore, in addition",
+      "back": "Addition: the next sentence adds another point in the same direction.",
+      "example": "The new route is faster. Moreover, it costs less."
+    },
+    {
+      "id": "SAT-TRN-005",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-EOI-01",
+      "front": "similarly, likewise",
+      "back": "Comparison: the next sentence shows the same pattern in a different case.",
+      "example": "Dolphins use clicks to find food. Similarly, bats use calls to hunt in the dark."
+    },
+    {
+      "id": "SAT-TRN-006",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-EOI-01",
+      "front": "in fact, indeed",
+      "back": "Emphasis: the next sentence strengthens or goes further than the one before.",
+      "example": "The test was not easy. In fact, most students found it the hardest of the year."
+    },
+    {
+      "id": "SAT-TRN-007",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-EOI-01",
+      "front": "nonetheless, even so, still",
+      "back": "Concession: despite what was just said, the next point holds.",
+      "example": "The forecast was poor. Nonetheless, the festival went ahead."
+    },
+    {
+      "id": "SAT-TRN-008",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-EOI-01",
+      "front": "meanwhile",
+      "back": "At the same time, or in another place, often with a contrast.",
+      "example": "The band tuned up on stage. Meanwhile, the crowd was still lining up outside."
+    },
+    {
+      "id": "SAT-TRN-009",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-EOI-01",
+      "front": "instead, rather",
+      "back": "Replacement: one thing happens in place of what was expected.",
+      "example": "She did not take the bus. Instead, she walked."
+    },
+    {
+      "id": "SAT-TRN-010",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-EOI-01",
+      "front": "that is, in other words",
+      "back": "Restatement: the next sentence says the same thing more clearly.",
+      "example": "The soil is acidic. In other words, its pH is below 7."
+    },
+    {
+      "id": "SAT-TRN-011",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-EOI-01",
+      "front": "finally, subsequently, later",
+      "back": "Sequence: the next event comes after the one before.",
+      "example": "The team drafted the plan in May. Later, they tested it in the field."
+    },
+    {
+      "id": "SAT-TRN-012",
+      "v": 2,
+      "level": "hard",
+      "skill": "RW-EOI-01",
+      "front": "The two-sentence test for transitions",
+      "back": "Cover the choices, read the sentence before and after, and name the link yourself (contrast? cause? example?). Then pick the word that fits.",
+      "example": "Sentence 1: The lake froze early. Sentence 2: Ice fishing began a month sooner. The link is cause and effect, so pick \"As a result\"."
+    },
+    {
+      "id": "SAT-TRN-013",
+      "v": 2,
+      "level": "hard",
+      "skill": "RW-EOI-01",
+      "front": "Otherwise",
+      "back": "If not; the next sentence says what would happen if the first condition failed.",
+      "example": "Lock the door before you leave. Otherwise, the wind may blow it open."
+    },
+    {
+      "id": "SAT-TRN-014",
+      "v": 2,
+      "level": "hard",
+      "skill": "RW-EOI-01",
+      "front": "Granted",
+      "back": "Concession that admits a point before arguing against it.",
+      "example": "Granted, the course is hard. Still, most students finish it."
+    }
+  ]
 }

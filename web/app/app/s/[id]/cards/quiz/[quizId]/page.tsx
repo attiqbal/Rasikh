@@ -82,15 +82,15 @@ export default function DeckQuiz({ params }: { params: Promise<{ id: string; qui
             <p className="eyebrow text-muted-foreground">{q.direction === "reverse" ? "Which word means this?" : "Pick the right answer"}</p>
             <p className={q.direction === "reverse" ? "text-xl font-semibold leading-snug text-heading" : "font-display text-4xl leading-[0.95] text-heading"}>{q.prompt}</p>
           </Card>
-          <ul aria-label="Choices" className="flex flex-col gap-2">
+          <ul role="radiogroup" aria-label="Choices" className="flex flex-col gap-2">
             {q.options.map((o) => {
               const why = a?.explanations.find((e) => e.key === o.key)?.why;
               const isKey = a && o.key === a.answer;
               const isPick = a && o.key === a.choice;
               const ring = !a ? "ring-transparent hover:ring-primary" : isKey ? "ring-success" : isPick ? "ring-danger" : "ring-transparent opacity-80";
               return (
-                <li key={o.key}>
-                  <button type="button" onClick={() => choose(o.key)} disabled={!!a || busy} aria-pressed={!!isPick}
+                <li key={o.key} role="none">
+                  <button type="button" role="radio" onClick={() => choose(o.key)} disabled={!!a || busy} aria-checked={!!isPick}
                     className={`flex w-full items-start gap-3 rounded-[var(--radius-md)] bg-card px-4 py-3 text-left ring-2 ${ring}`}>
                     <span aria-hidden className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${isKey ? "bg-success text-background" : isPick ? "bg-danger text-background" : "border border-border"}`}>
                       {isKey ? <Check className="size-4" /> : isPick ? <X className="size-4" /> : o.key}

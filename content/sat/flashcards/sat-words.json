@@ -1,307 +1,3584 @@
 {
- "id": "sat-words",
- "exam": "sat",
- "kind": "vocab",
- "title": "Words in context",
- "blurb": "Precise, everyday-academic words that turn up in short passages. Learn the meaning and the tone.",
- "skills": [
-  "RW-CAS-01"
- ],
- "version": 1,
- "status": "draft",
- "source": "original",
- "review": {
-  "reviewed_by": null,
-  "reviewed_at": null
- },
- "cards": [
-  {
-   "id": "SAT-WIC-001",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-CAS-01",
-   "front": "ambivalent",
-   "back": "Having mixed feelings; pulled two ways at once.",
-   "example": "Maya was ambivalent about the move: excited by the new school, sad to leave her team."
+  "id": "sat-words",
+  "exam": "sat",
+  "kind": "vocab",
+  "title": "Words in context",
+  "blurb": "Precise, everyday-academic words that turn up in short passages. Learn the meaning and the tone.",
+  "skills": [
+    "RW-CAS-01"
+  ],
+  "version": 2,
+  "status": "approved",
+  "source": "original",
+  "review": {
+    "reviewed_by": "Atif (owner release approval 2026-12-03)",
+    "reviewed_at": "2026-12-03",
+    "method": "owner-release-v1"
   },
-  {
-   "id": "SAT-WIC-002",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "arbitrary",
-   "back": "Chosen on a whim, not for a reason or by a rule.",
-   "example": "The cut-off of 47 points looked arbitrary until the coach explained it."
-  },
-  {
-   "id": "SAT-WIC-003",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "candid",
-   "back": "Honest and direct, even when the truth is awkward.",
-   "example": "In a candid interview, the founder admitted the first product failed."
-  },
-  {
-   "id": "SAT-WIC-004",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-CAS-01",
-   "front": "concede",
-   "back": "To admit that a point is true, often reluctantly.",
-   "example": "The author concedes that the data are limited, then argues they still matter."
-  },
-  {
-   "id": "SAT-WIC-005",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "corroborate",
-   "back": "To back up a claim with more evidence.",
-   "example": "A second lab's results corroborated the original finding."
-  },
-  {
-   "id": "SAT-WIC-006",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-CAS-01",
-   "front": "curtail",
-   "back": "To cut short or reduce.",
-   "example": "Heavy rain curtailed the outdoor festival."
-  },
-  {
-   "id": "SAT-WIC-007",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "discern",
-   "back": "To notice or make out something that is not obvious.",
-   "example": "It was hard to discern any pattern in the early results."
-  },
-  {
-   "id": "SAT-WIC-008",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "disparate",
-   "back": "Clearly different; not alike at all.",
-   "example": "The museum gathers disparate objects, from fossils to phones."
-  },
-  {
-   "id": "SAT-WIC-009",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "elusive",
-   "back": "Hard to find, catch, define or remember.",
-   "example": "A full explanation of the bird's route remained elusive."
-  },
-  {
-   "id": "SAT-WIC-010",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-CAS-01",
-   "front": "undermine",
-   "back": "To weaken something gradually, often from below or behind.",
-   "example": "Missing data undermine the study's conclusion."
-  },
-  {
-   "id": "SAT-WIC-011",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-CAS-01",
-   "front": "equivocal",
-   "back": "Open to more than one reading, often on purpose; unclear.",
-   "example": "The mayor gave an equivocal answer that pleased both sides."
-  },
-  {
-   "id": "SAT-WIC-012",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "exacerbate",
-   "back": "To make a problem worse.",
-   "example": "Skipping sleep exacerbated her stress before the exam."
-  },
-  {
-   "id": "SAT-WIC-013",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "feasible",
-   "back": "Possible and practical to do.",
-   "example": "Building the bridge in one summer was not feasible."
-  },
-  {
-   "id": "SAT-WIC-014",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-CAS-01",
-   "front": "idiosyncratic",
-   "back": "Peculiar to one person or thing; quirky.",
-   "example": "The painter's idiosyncratic use of green made her work easy to spot."
-  },
-  {
-   "id": "SAT-WIC-015",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "impartial",
-   "back": "Not taking sides; fair to everyone.",
-   "example": "The judges stayed impartial, scoring each team on the same rubric."
-  },
-  {
-   "id": "SAT-WIC-016",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "inadvertent",
-   "back": "Not done on purpose; accidental.",
-   "example": "An inadvertent error in the spreadsheet doubled the totals."
-  },
-  {
-   "id": "SAT-WIC-017",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "meticulous",
-   "back": "Extremely careful about details.",
-   "example": "Her meticulous notes let others repeat the experiment exactly."
-  },
-  {
-   "id": "SAT-WIC-018",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-CAS-01",
-   "front": "mitigate",
-   "back": "To make something less severe (not to remove it).",
-   "example": "Planting trees can mitigate the heat in city streets."
-  },
-  {
-   "id": "SAT-WIC-019",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "novel",
-   "back": "New and unlike what came before (as an adjective).",
-   "example": "The team tried a novel approach: testing the idea with children first."
-  },
-  {
-   "id": "SAT-WIC-020",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-CAS-01",
-   "front": "obscure",
-   "back": "Not well known, or hard to understand; as a verb, to hide.",
-   "example": "The poem draws on an obscure local legend."
-  },
-  {
-   "id": "SAT-WIC-021",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "plausible",
-   "back": "Seeming reasonable or likely to be true.",
-   "example": "Her explanation was plausible, but she had no proof."
-  },
-  {
-   "id": "SAT-WIC-022",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-CAS-01",
-   "front": "pragmatic",
-   "back": "Focused on what works in practice rather than on theory.",
-   "example": "A pragmatic plan fixed the leak first and argued about the design later."
-  },
-  {
-   "id": "SAT-WIC-023",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "prolific",
-   "back": "Producing a lot of work or results.",
-   "example": "A prolific writer, he published a book almost every year."
-  },
-  {
-   "id": "SAT-WIC-024",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-CAS-01",
-   "front": "reconcile",
-   "back": "To make two things fit together, or bring people back together.",
-   "example": "The historian tried to reconcile two diaries that disagreed on the date."
-  },
-  {
-   "id": "SAT-WIC-025",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-CAS-01",
-   "front": "resilient",
-   "back": "Able to recover quickly after difficulty.",
-   "example": "The resilient coral regrew after the storm."
-  },
-  {
-   "id": "SAT-WIC-026",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "scrutinize",
-   "back": "To examine very closely.",
-   "example": "Reviewers scrutinized every graph in the report."
-  },
-  {
-   "id": "SAT-WIC-027",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "skeptical",
-   "back": "Doubtful; wanting proof before believing.",
-   "example": "Scientists were skeptical of the claim until it was repeated."
-  },
-  {
-   "id": "SAT-WIC-028",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-CAS-01",
-   "front": "tenuous",
-   "back": "Very weak or slight, easy to break.",
-   "example": "The link between the two events is tenuous at best."
-  },
-  {
-   "id": "SAT-WIC-029",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-CAS-01",
-   "front": "underscore",
-   "back": "To emphasize; to show that something matters.",
-   "example": "The results underscore the need for more sleep."
-  },
-  {
-   "id": "SAT-WIC-030",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-CAS-01",
-   "front": "wane",
-   "back": "To decrease gradually in size, strength or importance.",
-   "example": "Interest in the fad waned after a few months."
-  },
-  {
-   "id": "SAT-WIC-031",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "advocate",
-   "back": "(verb) To publicly support; (noun) a person who argues for a cause.",
-   "example": "She advocates for safer bike lanes."
-  },
-  {
-   "id": "SAT-WIC-032",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-CAS-01",
-   "front": "ascertain",
-   "back": "To find out for certain.",
-   "example": "Investigators worked to ascertain the cause of the fire."
-  }
- ]
+  "cards": [
+    {
+      "id": "SAT-WIC-001",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "ambivalent",
+      "back": "Having mixed feelings; pulled two ways at once.",
+      "example": "Maya was ambivalent about the move: excited by the new school, sad to leave her team."
+    },
+    {
+      "id": "SAT-WIC-002",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "arbitrary",
+      "back": "Chosen on a whim, not for a reason or by a rule.",
+      "example": "The cut-off of 47 points looked arbitrary until the coach explained it."
+    },
+    {
+      "id": "SAT-WIC-003",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "candid",
+      "back": "Honest and direct, even when the truth is awkward.",
+      "example": "In a candid interview, the founder admitted the first product failed."
+    },
+    {
+      "id": "SAT-WIC-004",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "concede",
+      "back": "To admit that a point is true, often reluctantly.",
+      "example": "The author concedes that the data are limited, then argues they still matter."
+    },
+    {
+      "id": "SAT-WIC-005",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "corroborate",
+      "back": "To back up a claim with more evidence.",
+      "example": "A second lab's results corroborated the original finding."
+    },
+    {
+      "id": "SAT-WIC-006",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "curtail",
+      "back": "To cut short or reduce.",
+      "example": "Heavy rain curtailed the outdoor festival."
+    },
+    {
+      "id": "SAT-WIC-007",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "discern",
+      "back": "To notice or make out something that is not obvious.",
+      "example": "It was hard to discern any pattern in the early results."
+    },
+    {
+      "id": "SAT-WIC-008",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "disparate",
+      "back": "Clearly different; not alike at all.",
+      "example": "The museum gathers disparate objects, from fossils to phones."
+    },
+    {
+      "id": "SAT-WIC-009",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "elusive",
+      "back": "Hard to find, catch, define or remember.",
+      "example": "A full explanation of the bird's route remained elusive."
+    },
+    {
+      "id": "SAT-WIC-010",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "undermine",
+      "back": "To weaken something gradually, often from below or behind.",
+      "example": "Missing data undermine the study's conclusion."
+    },
+    {
+      "id": "SAT-WIC-011",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "equivocal",
+      "back": "Open to more than one reading, often on purpose; unclear.",
+      "example": "The mayor gave an equivocal answer that pleased both sides."
+    },
+    {
+      "id": "SAT-WIC-012",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "exacerbate",
+      "back": "To make a problem worse.",
+      "example": "Skipping sleep exacerbated her stress before the exam."
+    },
+    {
+      "id": "SAT-WIC-013",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "feasible",
+      "back": "Possible and practical to do.",
+      "example": "Building the bridge in one summer was not feasible."
+    },
+    {
+      "id": "SAT-WIC-014",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "idiosyncratic",
+      "back": "Peculiar to one person or thing; quirky.",
+      "example": "The painter's idiosyncratic use of green made her work easy to spot."
+    },
+    {
+      "id": "SAT-WIC-015",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "impartial",
+      "back": "Not taking sides; fair to everyone.",
+      "example": "The judges stayed impartial, scoring each team on the same rubric."
+    },
+    {
+      "id": "SAT-WIC-016",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "inadvertent",
+      "back": "Not done on purpose; accidental.",
+      "example": "An inadvertent error in the spreadsheet doubled the totals."
+    },
+    {
+      "id": "SAT-WIC-017",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "meticulous",
+      "back": "Extremely careful about details.",
+      "example": "Her meticulous notes let others repeat the experiment exactly."
+    },
+    {
+      "id": "SAT-WIC-018",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "mitigate",
+      "back": "To make something less severe (not to remove it).",
+      "example": "Planting trees can mitigate the heat in city streets."
+    },
+    {
+      "id": "SAT-WIC-019",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "novel",
+      "back": "New and unlike what came before (as an adjective).",
+      "example": "The team tried a novel approach: testing the idea with children first."
+    },
+    {
+      "id": "SAT-WIC-020",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "obscure",
+      "back": "Not well known, or hard to understand; as a verb, to hide.",
+      "example": "The poem draws on an obscure local legend."
+    },
+    {
+      "id": "SAT-WIC-021",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "plausible",
+      "back": "Seeming reasonable or likely to be true.",
+      "example": "Her explanation was plausible, but she had no proof."
+    },
+    {
+      "id": "SAT-WIC-022",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "pragmatic",
+      "back": "Focused on what works in practice rather than on theory.",
+      "example": "A pragmatic plan fixed the leak first and argued about the design later."
+    },
+    {
+      "id": "SAT-WIC-023",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "prolific",
+      "back": "Producing a lot of work or results.",
+      "example": "A prolific writer, he published a book almost every year."
+    },
+    {
+      "id": "SAT-WIC-024",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "reconcile",
+      "back": "To make two things fit together, or bring people back together.",
+      "example": "The historian tried to reconcile two diaries that disagreed on the date."
+    },
+    {
+      "id": "SAT-WIC-025",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "resilient",
+      "back": "Able to recover quickly after difficulty.",
+      "example": "The resilient coral regrew after the storm."
+    },
+    {
+      "id": "SAT-WIC-026",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "scrutinize",
+      "back": "To examine very closely.",
+      "example": "Reviewers scrutinized every graph in the report."
+    },
+    {
+      "id": "SAT-WIC-027",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "skeptical",
+      "back": "Doubtful; wanting proof before believing.",
+      "example": "Scientists were skeptical of the claim until it was repeated."
+    },
+    {
+      "id": "SAT-WIC-028",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "tenuous",
+      "back": "Very weak or slight, easy to break.",
+      "example": "The link between the two events is tenuous at best."
+    },
+    {
+      "id": "SAT-WIC-029",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "underscore",
+      "back": "To emphasize; to show that something matters.",
+      "example": "The results underscore the need for more sleep."
+    },
+    {
+      "id": "SAT-WIC-030",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "wane",
+      "back": "To decrease gradually in size, strength or importance.",
+      "example": "Interest in the fad waned after a few months."
+    },
+    {
+      "id": "SAT-WIC-031",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "advocate",
+      "back": "(verb) To publicly support; (noun) a person who argues for a cause.",
+      "example": "She advocates for safer bike lanes."
+    },
+    {
+      "id": "SAT-WIC-032",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "ascertain",
+      "back": "To find out for certain.",
+      "example": "Investigators worked to ascertain the cause of the fire."
+    },
+    {
+      "id": "SAT-WIC-033",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "abate",
+      "back": "To grow less intense or widen less; to die down.",
+      "example": "After an hour the storm began to abate, and the streets slowly filled again."
+    },
+    {
+      "id": "SAT-WIC-034",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "abstain",
+      "back": "To choose deliberately not to do something, especially to vote or to indulge.",
+      "example": "Two members abstained from the vote because they had not read the report."
+    },
+    {
+      "id": "SAT-WIC-035",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "accentuate",
+      "back": "To make something stand out so it is more noticeable.",
+      "example": "The bright border accentuates the plain gray of the poster."
+    },
+    {
+      "id": "SAT-WIC-036",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "acclaim",
+      "back": "Enthusiastic public praise.",
+      "example": "The young pianist won acclaim from critics across the country."
+    },
+    {
+      "id": "SAT-WIC-037",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "accommodate",
+      "back": "To make room for, or to adjust so as to suit someone's needs.",
+      "example": "The school added a ramp to accommodate students who use wheelchairs."
+    },
+    {
+      "id": "SAT-WIC-038",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "acquiesce",
+      "back": "To go along with something reluctantly, without protest.",
+      "example": "Tired of arguing, Dana acquiesced and let the group choose the restaurant."
+    },
+    {
+      "id": "SAT-WIC-039",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "acute",
+      "back": "Sharp or severe; also, quick to notice small details.",
+      "example": "An acute shortage of clean water forced the town to ration supplies."
+    },
+    {
+      "id": "SAT-WIC-040",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "adamant",
+      "back": "Refusing to change your mind; firmly set.",
+      "example": "The mayor was adamant that the bridge would stay open during repairs."
+    },
+    {
+      "id": "SAT-WIC-041",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "adept",
+      "back": "Skilled at something that takes practice.",
+      "example": "She is adept at turning a rough sketch into a clean diagram."
+    },
+    {
+      "id": "SAT-WIC-042",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "adhere",
+      "back": "To stick firmly; to follow a rule or plan closely.",
+      "example": "Builders must adhere to the safety code on every site."
+    },
+    {
+      "id": "SAT-WIC-043",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "adjacent",
+      "back": "Next to or very near something.",
+      "example": "The library is adjacent to the park, so students often study outdoors."
+    },
+    {
+      "id": "SAT-WIC-044",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "admonish",
+      "back": "To warn or scold someone gently but seriously.",
+      "example": "The coach admonished the team to stop celebrating until the match was over."
+    },
+    {
+      "id": "SAT-WIC-045",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "adversity",
+      "back": "A period of hardship or bad luck.",
+      "example": "The family faced adversity after the flood, but they rebuilt within a year."
+    },
+    {
+      "id": "SAT-WIC-046",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "aesthetic",
+      "back": "Relating to beauty or the look of something.",
+      "example": "The architect chose the stone for its aesthetic appeal as much as its strength."
+    },
+    {
+      "id": "SAT-WIC-047",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "affable",
+      "back": "Friendly and easy to talk to.",
+      "example": "The affable host greeted every guest by name."
+    },
+    {
+      "id": "SAT-WIC-048",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "aggregate",
+      "back": "A total formed by adding separate parts; to gather into one whole.",
+      "example": "The aggregate of the three donations was enough to buy new microscopes."
+    },
+    {
+      "id": "SAT-WIC-049",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "alleviate",
+      "back": "To make a pain or problem less severe.",
+      "example": "Extra bus routes helped alleviate crowding in the morning."
+    },
+    {
+      "id": "SAT-WIC-050",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "allocate",
+      "back": "To set aside or share out for a particular purpose.",
+      "example": "The council allocated part of the budget to repair the old pool."
+    },
+    {
+      "id": "SAT-WIC-051",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "aloof",
+      "back": "Distant and not willing to join in with others.",
+      "example": "Though kind, he remained aloof and rarely joined the lunchtime conversations."
+    },
+    {
+      "id": "SAT-WIC-052",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "altruistic",
+      "back": "Caring about the good of others before your own.",
+      "example": "The altruistic volunteer gave up her weekends to tutor younger students."
+    },
+    {
+      "id": "SAT-WIC-053",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "amass",
+      "back": "To collect a large amount over time.",
+      "example": "Over many years the museum amassed a collection of rare maps."
+    },
+    {
+      "id": "SAT-WIC-054",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "ambiguous",
+      "back": "Open to more than one meaning; unclear.",
+      "example": "The sign's wording was ambiguous, so drivers were unsure where to park."
+    },
+    {
+      "id": "SAT-WIC-055",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "ameliorate",
+      "back": "To make a bad situation better.",
+      "example": "New drainage helped ameliorate the flooding in the lower fields."
+    },
+    {
+      "id": "SAT-WIC-056",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "amenable",
+      "back": "Willing to listen or be persuaded.",
+      "example": "The manager was amenable to changing the schedule if staff asked early."
+    },
+    {
+      "id": "SAT-WIC-057",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "analogous",
+      "back": "Alike in some important way, so that one can illuminate the other.",
+      "example": "The heart is often called analogous to a pump because both move fluid."
+    },
+    {
+      "id": "SAT-WIC-058",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "anecdote",
+      "back": "A short, true story used to make a point.",
+      "example": "The speaker opened with an anecdote about her first day as a nurse."
+    },
+    {
+      "id": "SAT-WIC-059",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "animosity",
+      "back": "Strong ill will toward someone.",
+      "example": "Years of disputes over land left a deep animosity between the two families."
+    },
+    {
+      "id": "SAT-WIC-060",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "anomaly",
+      "back": "Something that does not fit the usual pattern.",
+      "example": "One unusually warm week in January was an anomaly in an otherwise cold winter."
+    },
+    {
+      "id": "SAT-WIC-061",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "antiquated",
+      "back": "So old-fashioned that it is no longer useful.",
+      "example": "The office still used an antiquated filing system that slowed everyone down."
+    },
+    {
+      "id": "SAT-WIC-062",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "apathetic",
+      "back": "Showing little interest or concern.",
+      "example": "Voters grew apathetic after years of broken promises."
+    },
+    {
+      "id": "SAT-WIC-063",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "appease",
+      "back": "To calm someone by giving in to their demands.",
+      "example": "The company offered a refund to appease the angry customer."
+    },
+    {
+      "id": "SAT-WIC-064",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "apprehensive",
+      "back": "Worried that something bad may happen.",
+      "example": "Lena felt apprehensive before her first speech in front of the class."
+    },
+    {
+      "id": "SAT-WIC-065",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "arduous",
+      "back": "Requiring great effort over a long time.",
+      "example": "The arduous climb took the hikers nearly nine hours."
+    },
+    {
+      "id": "SAT-WIC-066",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "articulate",
+      "back": "To express clearly in words; also, able to speak clearly.",
+      "example": "She articulated her objection so plainly that no one misunderstood her."
+    },
+    {
+      "id": "SAT-WIC-067",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "ascribe",
+      "back": "To credit something to a particular cause or person.",
+      "example": "Historians ascribe the poem to a monk, though no one signed it."
+    },
+    {
+      "id": "SAT-WIC-068",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "aspire",
+      "back": "To have a strong hope of reaching a goal.",
+      "example": "Many of the students aspire to careers in medicine."
+    },
+    {
+      "id": "SAT-WIC-069",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "assert",
+      "back": "To state something firmly as true.",
+      "example": "The author asserts that cities grew faster than villages in that era."
+    },
+    {
+      "id": "SAT-WIC-070",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "assimilate",
+      "back": "To take in and fully understand or absorb.",
+      "example": "It took weeks to assimilate all the new vocabulary."
+    },
+    {
+      "id": "SAT-WIC-071",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "astute",
+      "back": "Quick to see what matters and to judge it well.",
+      "example": "An astute investor, she noticed the warning signs before the others did."
+    },
+    {
+      "id": "SAT-WIC-072",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "attribute",
+      "back": "To regard something as caused by or belonging to a person or thing.",
+      "example": "The team attributed its success to months of steady practice."
+    },
+    {
+      "id": "SAT-WIC-073",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "audacious",
+      "back": "Boldly daring, sometimes shockingly so.",
+      "example": "The audacious plan to cross the desert on foot surprised even the experts."
+    },
+    {
+      "id": "SAT-WIC-074",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "augment",
+      "back": "To make something larger by adding to it.",
+      "example": "He augmented his income by teaching evening classes."
+    },
+    {
+      "id": "SAT-WIC-075",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "austere",
+      "back": "Plain and strict, with no comfort or decoration.",
+      "example": "The monks lived in austere rooms with a bed, a desk and nothing more."
+    },
+    {
+      "id": "SAT-WIC-076",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "authentic",
+      "back": "Real and genuine, not copied or faked.",
+      "example": "Experts confirmed the letter was authentic."
+    },
+    {
+      "id": "SAT-WIC-077",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "autonomous",
+      "back": "Able to govern or act independently.",
+      "example": "The island's autonomous council makes its own local laws."
+    },
+    {
+      "id": "SAT-WIC-078",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "avid",
+      "back": "Eager and enthusiastic about an interest.",
+      "example": "An avid reader, Priya finished three novels over the break."
+    },
+    {
+      "id": "SAT-WIC-079",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "banal",
+      "back": "So ordinary and predictable that it is boring.",
+      "example": "The film's banal dialogue made the audience restless."
+    },
+    {
+      "id": "SAT-WIC-080",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "belie",
+      "back": "To give a false impression of; to contradict.",
+      "example": "His calm voice belied the nervousness he felt."
+    },
+    {
+      "id": "SAT-WIC-081",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "benevolent",
+      "back": "Kind and generous toward others.",
+      "example": "A benevolent donor paid for the new reading room."
+    },
+    {
+      "id": "SAT-WIC-082",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "benign",
+      "back": "Gentle and harmless; not dangerous.",
+      "example": "The doctor said the growth was benign and needed no treatment."
+    },
+    {
+      "id": "SAT-WIC-083",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "bolster",
+      "back": "To support or strengthen.",
+      "example": "New data bolstered the researchers' claim that the soil was improving."
+    },
+    {
+      "id": "SAT-WIC-084",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "brevity",
+      "back": "Shortness of speech or writing.",
+      "example": "The editor praised the brevity of her summary."
+    },
+    {
+      "id": "SAT-WIC-085",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "broach",
+      "back": "To raise a delicate subject for the first time.",
+      "example": "He waited until dinner to broach the subject of moving."
+    },
+    {
+      "id": "SAT-WIC-086",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "buoyant",
+      "back": "Able to float; also, cheerful and hopeful.",
+      "example": "After the win, the team was buoyant on the long bus ride home."
+    },
+    {
+      "id": "SAT-WIC-087",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "burgeon",
+      "back": "To grow or increase rapidly.",
+      "example": "Small businesses began to burgeon once the new rail line opened."
+    },
+    {
+      "id": "SAT-WIC-088",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "callous",
+      "back": "Unfeeling toward the suffering of others.",
+      "example": "It was callous to laugh at someone who had just lost the race."
+    },
+    {
+      "id": "SAT-WIC-089",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "camaraderie",
+      "back": "Friendly trust among people who spend time together.",
+      "example": "Long practices built camaraderie among the rowers."
+    },
+    {
+      "id": "SAT-WIC-090",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "capricious",
+      "back": "Changing suddenly and without clear reason.",
+      "example": "The capricious weather turned from sun to hail within minutes."
+    },
+    {
+      "id": "SAT-WIC-091",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "catalyst",
+      "back": "Something that causes or speeds up a change.",
+      "example": "The scandal was a catalyst for reform of the city's hiring rules."
+    },
+    {
+      "id": "SAT-WIC-092",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "caustic",
+      "back": "Biting and bitter, especially in speech.",
+      "example": "Her caustic reply made the room go silent."
+    },
+    {
+      "id": "SAT-WIC-093",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "censure",
+      "back": "To criticize formally and severely.",
+      "example": "The committee voted to censure the senator for misusing funds."
+    },
+    {
+      "id": "SAT-WIC-094",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "cessation",
+      "back": "The act of stopping, either for a time or for good.",
+      "example": "The cessation of rain let the crews return to work."
+    },
+    {
+      "id": "SAT-WIC-095",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "chronic",
+      "back": "Lasting a long time or coming back again and again.",
+      "example": "A chronic shortage of teachers hurt the district for years."
+    },
+    {
+      "id": "SAT-WIC-096",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "circumspect",
+      "back": "Careful to think about risks before acting.",
+      "example": "Circumspect in her answers, she avoided promising what she could not deliver."
+    },
+    {
+      "id": "SAT-WIC-097",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "clandestine",
+      "back": "Done in secret, often because it is not allowed.",
+      "example": "The clandestine meetings took place after midnight."
+    },
+    {
+      "id": "SAT-WIC-098",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "coalesce",
+      "back": "To come together and form one whole.",
+      "example": "Scattered protests coalesced into a national movement."
+    },
+    {
+      "id": "SAT-WIC-099",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "coerce",
+      "back": "To force someone to act by threats or pressure.",
+      "example": "The contract was void because the tenant had been coerced into signing it."
+    },
+    {
+      "id": "SAT-WIC-100",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "cogent",
+      "back": "Clear, logical and convincing.",
+      "example": "Her cogent argument persuaded even the skeptics on the panel."
+    },
+    {
+      "id": "SAT-WIC-101",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "coherent",
+      "back": "Logical and consistent; easy to follow.",
+      "example": "The essay was coherent because each paragraph built on the last."
+    },
+    {
+      "id": "SAT-WIC-102",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "collaborate",
+      "back": "To work jointly with others toward a shared aim.",
+      "example": "Two labs collaborated to map the river's pollution."
+    },
+    {
+      "id": "SAT-WIC-103",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "colloquial",
+      "back": "Belonging to everyday informal speech.",
+      "example": "The author's colloquial style makes the history feel like a conversation."
+    },
+    {
+      "id": "SAT-WIC-104",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "commemorate",
+      "back": "To honor the memory of a person or event.",
+      "example": "The town built a small garden to commemorate the founders."
+    },
+    {
+      "id": "SAT-WIC-105",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "compelling",
+      "back": "Strongly convincing or impossible to ignore.",
+      "example": "The photographs gave compelling evidence of the erosion."
+    },
+    {
+      "id": "SAT-WIC-106",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "complacent",
+      "back": "Too satisfied with the way things are to try harder.",
+      "example": "After three wins in a row, the team grew complacent and stopped training hard."
+    },
+    {
+      "id": "SAT-WIC-107",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "complement",
+      "back": "Something that completes or goes well with another thing.",
+      "example": "The sharp cheese is a perfect complement to the sweet pear."
+    },
+    {
+      "id": "SAT-WIC-108",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "comprehensive",
+      "back": "Including nearly everything that matters.",
+      "example": "The report offers a comprehensive review of every school in the county."
+    },
+    {
+      "id": "SAT-WIC-109",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "concise",
+      "back": "Giving much information in few words.",
+      "example": "A concise summary fits on a single page."
+    },
+    {
+      "id": "SAT-WIC-110",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "condone",
+      "back": "To accept or overlook behavior that is wrong.",
+      "example": "The school does not condone cheating of any kind."
+    },
+    {
+      "id": "SAT-WIC-111",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "conducive",
+      "back": "Making a certain result likely or easy.",
+      "example": "A quiet room is conducive to deep concentration."
+    },
+    {
+      "id": "SAT-WIC-112",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "confound",
+      "back": "To confuse or surprise, especially by going against expectations.",
+      "example": "The results confounded the researchers, who had predicted the opposite."
+    },
+    {
+      "id": "SAT-WIC-113",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "conjecture",
+      "back": "A guess based on incomplete evidence.",
+      "example": "Whether the ruins were a temple is mere conjecture; no records survive."
+    },
+    {
+      "id": "SAT-WIC-114",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "consensus",
+      "back": "General agreement among a group.",
+      "example": "The committee reached a consensus after two hours of talks."
+    },
+    {
+      "id": "SAT-WIC-115",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "consolidate",
+      "back": "To combine into one stronger or more solid whole.",
+      "example": "The bank consolidated its three offices into a single building."
+    },
+    {
+      "id": "SAT-WIC-116",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "conspicuous",
+      "back": "Easy to see; standing out.",
+      "example": "The red door was conspicuous among the gray houses."
+    },
+    {
+      "id": "SAT-WIC-117",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "contemplate",
+      "back": "To think about something carefully and at length.",
+      "example": "She contemplated the offer for a week before replying."
+    },
+    {
+      "id": "SAT-WIC-118",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "contend",
+      "back": "To argue that something is true; also, to compete.",
+      "example": "Critics contend that the new rule helps only large firms."
+    },
+    {
+      "id": "SAT-WIC-119",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "contention",
+      "back": "A point someone argues; also, disagreement.",
+      "example": "His central contention is that cheaper fares increased ridership."
+    },
+    {
+      "id": "SAT-WIC-120",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "contingent",
+      "back": "Depending on something else that may or may not happen.",
+      "example": "The trip is contingent on good weather."
+    },
+    {
+      "id": "SAT-WIC-121",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "contradict",
+      "back": "To say the opposite of; to conflict with.",
+      "example": "The second study contradicts the findings of the first."
+    },
+    {
+      "id": "SAT-WIC-122",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "conventional",
+      "back": "Following accepted, usual ways.",
+      "example": "She chose a conventional career path, as her parents had."
+    },
+    {
+      "id": "SAT-WIC-123",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "converge",
+      "back": "To come together at one point.",
+      "example": "The three roads converge at the old mill."
+    },
+    {
+      "id": "SAT-WIC-124",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "copious",
+      "back": "Abundant; in large amounts.",
+      "example": "He took copious notes during the lecture."
+    },
+    {
+      "id": "SAT-WIC-125",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "cordial",
+      "back": "Warm and polite.",
+      "example": "The two leaders had a cordial meeting despite their differences."
+    },
+    {
+      "id": "SAT-WIC-126",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "credible",
+      "back": "Believable and worthy of trust.",
+      "example": "A credible witness has no reason to lie and saw the event clearly."
+    },
+    {
+      "id": "SAT-WIC-127",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "criterion",
+      "back": "A standard used to judge or decide something.",
+      "example": "Clear writing was the main criterion for the contest."
+    },
+    {
+      "id": "SAT-WIC-128",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "cultivate",
+      "back": "To develop or encourage through care; also, to farm.",
+      "example": "The teacher worked to cultivate curiosity in her students."
+    },
+    {
+      "id": "SAT-WIC-129",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "cumulative",
+      "back": "Growing in amount by successive additions.",
+      "example": "The cumulative effect of small savings is large over decades."
+    },
+    {
+      "id": "SAT-WIC-130",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "cursory",
+      "back": "Done quickly, without attention to detail.",
+      "example": "A cursory glance at the map missed the narrow side road."
+    },
+    {
+      "id": "SAT-WIC-131",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "cynical",
+      "back": "Doubting that people act from good motives.",
+      "example": "A cynical voter assumes every promise is a trick."
+    },
+    {
+      "id": "SAT-WIC-132",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "debilitate",
+      "back": "To weaken greatly.",
+      "example": "A long illness debilitated him, and he needed months to recover."
+    },
+    {
+      "id": "SAT-WIC-133",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "decipher",
+      "back": "To work out the meaning of something hard to read.",
+      "example": "Scholars deciphered the faded letters under a bright lamp."
+    },
+    {
+      "id": "SAT-WIC-134",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "decorum",
+      "back": "Polite, proper behavior suited to an occasion.",
+      "example": "Visitors are expected to keep decorum in the courtroom."
+    },
+    {
+      "id": "SAT-WIC-135",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "deference",
+      "back": "Polite respect shown by giving in to another's judgment.",
+      "example": "Out of deference to the elders, the younger members waited to speak."
+    },
+    {
+      "id": "SAT-WIC-136",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "deliberate",
+      "back": "Done on purpose and with care; to think slowly about.",
+      "example": "The deliberate pause gave her words extra weight."
+    },
+    {
+      "id": "SAT-WIC-137",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "delineate",
+      "back": "To describe or outline something precisely.",
+      "example": "The treaty delineated the border down to the last river bend."
+    },
+    {
+      "id": "SAT-WIC-138",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "demonstrate",
+      "back": "To show clearly, by example or evidence.",
+      "example": "The experiment demonstrates how heat moves through metal."
+    },
+    {
+      "id": "SAT-WIC-139",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "denounce",
+      "back": "To publicly condemn something as wrong.",
+      "example": "Local leaders denounced the dumping of waste in the river."
+    },
+    {
+      "id": "SAT-WIC-140",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "depict",
+      "back": "To show or portray in words or images.",
+      "example": "The mural depicts workers building the first railroad."
+    },
+    {
+      "id": "SAT-WIC-141",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "deplete",
+      "back": "To use up so that little is left.",
+      "example": "Years of overfishing depleted the bay's stocks."
+    },
+    {
+      "id": "SAT-WIC-142",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "deride",
+      "back": "To mock someone as foolish or worthless.",
+      "example": "Critics derided the plan as hopelessly naive."
+    },
+    {
+      "id": "SAT-WIC-143",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "derive",
+      "back": "To obtain from a source.",
+      "example": "Many English words derive from Latin roots."
+    },
+    {
+      "id": "SAT-WIC-144",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "desolate",
+      "back": "Empty, lonely and bleak.",
+      "example": "The desolate road ran for miles without a single house."
+    },
+    {
+      "id": "SAT-WIC-145",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "deter",
+      "back": "To discourage someone from acting by making it seem unwise.",
+      "example": "High fines deter drivers from parking in front of the hydrants."
+    },
+    {
+      "id": "SAT-WIC-146",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "detrimental",
+      "back": "Causing harm or damage.",
+      "example": "Lack of sleep is detrimental to learning."
+    },
+    {
+      "id": "SAT-WIC-147",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "devise",
+      "back": "To invent or plan something by careful thought.",
+      "example": "The students devised a new method for sorting the samples."
+    },
+    {
+      "id": "SAT-WIC-148",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "dexterity",
+      "back": "Skill in using the hands or mind quickly and neatly.",
+      "example": "The surgeon's dexterity was clear in every stitch."
+    },
+    {
+      "id": "SAT-WIC-149",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "diligent",
+      "back": "Steady and careful in effort.",
+      "example": "A diligent student, he reviewed his notes every night."
+    },
+    {
+      "id": "SAT-WIC-150",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "diminish",
+      "back": "To become or make smaller or less.",
+      "example": "The noise diminished as the train moved away."
+    },
+    {
+      "id": "SAT-WIC-151",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "discord",
+      "back": "Disagreement and tension between people.",
+      "example": "The new schedule caused discord among the staff."
+    },
+    {
+      "id": "SAT-WIC-152",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "discreet",
+      "back": "Careful not to attract attention or reveal secrets.",
+      "example": "A discreet assistant never repeated what was said in meetings."
+    },
+    {
+      "id": "SAT-WIC-153",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "discrepancy",
+      "back": "A difference between things that ought to match.",
+      "example": "The auditor found a discrepancy between the two ledgers."
+    },
+    {
+      "id": "SAT-WIC-154",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "discriminate",
+      "back": "To see a difference between things; also, to treat people unfairly.",
+      "example": "Trained tasters can discriminate between very similar teas."
+    },
+    {
+      "id": "SAT-WIC-155",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "disdain",
+      "back": "A feeling that something is beneath your respect.",
+      "example": "He looked at the cheap souvenirs with disdain."
+    },
+    {
+      "id": "SAT-WIC-156",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "disillusion",
+      "back": "To free from a false belief, often with disappointment.",
+      "example": "The long delays disillusioned many early supporters of the project."
+    },
+    {
+      "id": "SAT-WIC-157",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "dismiss",
+      "back": "To decide that something is not worth considering.",
+      "example": "The judge dismissed the claim for lack of evidence."
+    },
+    {
+      "id": "SAT-WIC-158",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "disparage",
+      "back": "To speak of as having little value.",
+      "example": "Rival coaches disparaged the young team's chances."
+    },
+    {
+      "id": "SAT-WIC-159",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "disperse",
+      "back": "To scatter or spread over a wide area.",
+      "example": "The crowd dispersed once the rain began."
+    },
+    {
+      "id": "SAT-WIC-160",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "disseminate",
+      "back": "To spread information widely.",
+      "example": "The agency disseminates weather warnings by text message."
+    },
+    {
+      "id": "SAT-WIC-161",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "dissent",
+      "back": "Disagreement with an official or majority view.",
+      "example": "One judge wrote a long dissent against the ruling."
+    },
+    {
+      "id": "SAT-WIC-162",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "distinct",
+      "back": "Clearly separate or different from others.",
+      "example": "The two species look alike but are distinct."
+    },
+    {
+      "id": "SAT-WIC-163",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "diverge",
+      "back": "To split and go in different directions.",
+      "example": "Their paths diverged after school, and they lost touch."
+    },
+    {
+      "id": "SAT-WIC-164",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "diverse",
+      "back": "Showing a wide range of different kinds.",
+      "example": "The city's diverse neighborhoods offer food from dozens of cultures."
+    },
+    {
+      "id": "SAT-WIC-165",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "divulge",
+      "back": "To reveal something that was meant to be secret.",
+      "example": "She refused to divulge the name of her source."
+    },
+    {
+      "id": "SAT-WIC-166",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "dogmatic",
+      "back": "Stating opinions as undeniable truth.",
+      "example": "The dogmatic reviewer would not consider that he might be wrong."
+    },
+    {
+      "id": "SAT-WIC-167",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "dormant",
+      "back": "Temporarily inactive, as if asleep.",
+      "example": "The seeds stay dormant until spring warms the soil."
+    },
+    {
+      "id": "SAT-WIC-168",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "dubious",
+      "back": "Doubtful or not to be trusted.",
+      "example": "The claim seemed dubious because no one could repeat the result."
+    },
+    {
+      "id": "SAT-WIC-169",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "eccentric",
+      "back": "Odd in a way that differs from normal habits, often harmlessly.",
+      "example": "The eccentric inventor wore a lab coat to the grocery store."
+    },
+    {
+      "id": "SAT-WIC-170",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "eclectic",
+      "back": "Drawing from many different sources or styles.",
+      "example": "Her eclectic playlist mixed jazz, folk and electronic music."
+    },
+    {
+      "id": "SAT-WIC-171",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "efficacy",
+      "back": "The power to produce the intended result.",
+      "example": "Trials tested the efficacy of the new vaccine."
+    },
+    {
+      "id": "SAT-WIC-172",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "elaborate",
+      "back": "Detailed and complicated; also, to add detail.",
+      "example": "The elaborate costume took months to sew."
+    },
+    {
+      "id": "SAT-WIC-173",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "eloquent",
+      "back": "Fluent and persuasive in speech or writing.",
+      "example": "An eloquent speaker, he held the audience for an hour."
+    },
+    {
+      "id": "SAT-WIC-174",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "elucidate",
+      "back": "To make something clear by explaining it.",
+      "example": "The diagram elucidates how the pump works."
+    },
+    {
+      "id": "SAT-WIC-175",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "emanate",
+      "back": "To flow out from a source.",
+      "example": "A warm glow emanated from the cabin window."
+    },
+    {
+      "id": "SAT-WIC-176",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "embellish",
+      "back": "To make more interesting by adding details, sometimes untrue ones.",
+      "example": "He embellished the story until the small fish became a giant."
+    },
+    {
+      "id": "SAT-WIC-177",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "eminent",
+      "back": "Famous and respected in a field.",
+      "example": "An eminent scientist opened the conference."
+    },
+    {
+      "id": "SAT-WIC-178",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "empirical",
+      "back": "Based on observation or experiment rather than theory.",
+      "example": "Empirical data from forty farms supported the claim."
+    },
+    {
+      "id": "SAT-WIC-179",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "emulate",
+      "back": "To copy because you admire.",
+      "example": "Young athletes often emulate their heroes."
+    },
+    {
+      "id": "SAT-WIC-180",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "encompass",
+      "back": "To include or surround completely.",
+      "example": "The course encompasses both ancient and modern history."
+    },
+    {
+      "id": "SAT-WIC-181",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "endeavor",
+      "back": "A serious attempt; to try hard.",
+      "example": "Building the telescope was a decade-long endeavor."
+    },
+    {
+      "id": "SAT-WIC-182",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "endorse",
+      "back": "To give public support or approval.",
+      "example": "Three local groups endorsed the proposal."
+    },
+    {
+      "id": "SAT-WIC-183",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "enhance",
+      "back": "To improve the quality or value of something.",
+      "example": "Fresh paint enhanced the look of the old shop."
+    },
+    {
+      "id": "SAT-WIC-184",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "enigma",
+      "back": "A person or thing that is hard to understand.",
+      "example": "The author's final years remain an enigma."
+    },
+    {
+      "id": "SAT-WIC-185",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "ephemeral",
+      "back": "Lasting only a very short time.",
+      "example": "The snow was ephemeral, melting before noon."
+    },
+    {
+      "id": "SAT-WIC-186",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "equitable",
+      "back": "Fair and equal to everyone involved.",
+      "example": "They agreed on an equitable way to share the costs."
+    },
+    {
+      "id": "SAT-WIC-187",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "erratic",
+      "back": "Not regular or steady; unpredictable.",
+      "example": "The patient's heartbeat became erratic during the night."
+    },
+    {
+      "id": "SAT-WIC-188",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "erroneous",
+      "back": "Wrong because of a mistake.",
+      "example": "The erroneous total was corrected the next day."
+    },
+    {
+      "id": "SAT-WIC-189",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "esoteric",
+      "back": "Understood by only a small, specialized group.",
+      "example": "The paper was too esoteric for anyone outside the field."
+    },
+    {
+      "id": "SAT-WIC-190",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "essential",
+      "back": "Absolutely necessary.",
+      "example": "Water is essential to every living thing."
+    },
+    {
+      "id": "SAT-WIC-191",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "eulogy",
+      "back": "A speech of praise, often for someone who has died.",
+      "example": "His daughter gave the eulogy at the service."
+    },
+    {
+      "id": "SAT-WIC-192",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "evoke",
+      "back": "To bring a feeling or memory to mind.",
+      "example": "The smell of pine evoked memories of childhood camping trips."
+    },
+    {
+      "id": "SAT-WIC-193",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "exemplify",
+      "back": "To be a typical example of.",
+      "example": "Her kindness exemplifies the spirit of the club."
+    },
+    {
+      "id": "SAT-WIC-194",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "exhaustive",
+      "back": "Covering every possible detail.",
+      "example": "An exhaustive search of the files turned up nothing."
+    },
+    {
+      "id": "SAT-WIC-195",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "exhort",
+      "back": "To urge strongly.",
+      "example": "The captain exhorted the crew to keep rowing."
+    },
+    {
+      "id": "SAT-WIC-196",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "exonerate",
+      "back": "To clear of blame.",
+      "example": "New video evidence exonerated the driver."
+    },
+    {
+      "id": "SAT-WIC-197",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "expedite",
+      "back": "To make a process happen faster.",
+      "example": "Extra staff were hired to expedite the applications."
+    },
+    {
+      "id": "SAT-WIC-198",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "explicit",
+      "back": "Stated clearly and directly, leaving no doubt.",
+      "example": "The rules gave explicit instructions about where to park."
+    },
+    {
+      "id": "SAT-WIC-199",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "exploit",
+      "back": "To make full use of; also, to take unfair advantage of.",
+      "example": "The company exploited a gap in the market that rivals had missed."
+    },
+    {
+      "id": "SAT-WIC-200",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "extraneous",
+      "back": "Not belonging to the subject at hand.",
+      "example": "Cut any extraneous details from the summary."
+    },
+    {
+      "id": "SAT-WIC-201",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "extrapolate",
+      "back": "To extend known facts to guess about the unknown.",
+      "example": "From five years of growth, they extrapolated sales for the next two."
+    },
+    {
+      "id": "SAT-WIC-202",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "facilitate",
+      "back": "To make an action or process easier.",
+      "example": "The new software facilitates communication between teams."
+    },
+    {
+      "id": "SAT-WIC-203",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "fallacy",
+      "back": "A false belief or faulty piece of reasoning.",
+      "example": "It is a fallacy to think that a bigger sample is always a better one."
+    },
+    {
+      "id": "SAT-WIC-204",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "fastidious",
+      "back": "Very careful about details and cleanliness.",
+      "example": "The fastidious editor checked every comma."
+    },
+    {
+      "id": "SAT-WIC-205",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "feign",
+      "back": "To pretend to feel or be something.",
+      "example": "He feigned interest while checking his watch."
+    },
+    {
+      "id": "SAT-WIC-206",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "fervent",
+      "back": "Showing deep and sincere feeling.",
+      "example": "She was a fervent supporter of public libraries."
+    },
+    {
+      "id": "SAT-WIC-207",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "fickle",
+      "back": "Changing often without good reason.",
+      "example": "The fickle crowd cheered the team one week and booed it the next."
+    },
+    {
+      "id": "SAT-WIC-208",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "finite",
+      "back": "Having limits; not endless.",
+      "example": "Fossil fuels are a finite resource."
+    },
+    {
+      "id": "SAT-WIC-209",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "flourish",
+      "back": "To grow well or thrive.",
+      "example": "Wildflowers flourished after the spring rains."
+    },
+    {
+      "id": "SAT-WIC-210",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "fluctuate",
+      "back": "To rise and fall irregularly.",
+      "example": "Prices fluctuate with the harvest."
+    },
+    {
+      "id": "SAT-WIC-211",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "foster",
+      "back": "To encourage the growth of something.",
+      "example": "The program fosters a love of reading in young children."
+    },
+    {
+      "id": "SAT-WIC-212",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "fragile",
+      "back": "Easily broken or damaged.",
+      "example": "Pack the fragile glasses in plenty of paper."
+    },
+    {
+      "id": "SAT-WIC-213",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "frugal",
+      "back": "Careful about spending money.",
+      "example": "The frugal family saved half of every paycheck."
+    },
+    {
+      "id": "SAT-WIC-214",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "futile",
+      "back": "Having no chance of success.",
+      "example": "Trying to bail out the boat with a spoon was futile."
+    },
+    {
+      "id": "SAT-WIC-215",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "galvanize",
+      "back": "To shock or excite into taking action.",
+      "example": "The news galvanized the town into raising funds."
+    },
+    {
+      "id": "SAT-WIC-216",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "garner",
+      "back": "To gather or earn, especially praise or support.",
+      "example": "The novel garnered attention from critics abroad."
+    },
+    {
+      "id": "SAT-WIC-217",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "generate",
+      "back": "To produce or bring into being.",
+      "example": "The turbines generate enough power for the whole village."
+    },
+    {
+      "id": "SAT-WIC-218",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "genuine",
+      "back": "Truly what it is said to be; sincere.",
+      "example": "Her surprise was genuine."
+    },
+    {
+      "id": "SAT-WIC-219",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "gratuitous",
+      "back": "Unnecessary and done without good reason.",
+      "example": "Critics called the film's violence gratuitous."
+    },
+    {
+      "id": "SAT-WIC-220",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "gregarious",
+      "back": "Fond of company; sociable.",
+      "example": "A gregarious host, he invited the whole street to the party."
+    },
+    {
+      "id": "SAT-WIC-221",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "guile",
+      "back": "Clever and sly skill at tricking people.",
+      "example": "The fox in the story wins by guile, not strength."
+    },
+    {
+      "id": "SAT-WIC-222",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "hamper",
+      "back": "To get in the way of progress.",
+      "example": "Fog hampered the search teams."
+    },
+    {
+      "id": "SAT-WIC-223",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "haphazard",
+      "back": "Lacking order or plan.",
+      "example": "Books were piled in a haphazard way on every shelf."
+    },
+    {
+      "id": "SAT-WIC-224",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "harbor",
+      "back": "To hold in the mind; also, to give shelter.",
+      "example": "She harbored doubts about the plan but kept quiet."
+    },
+    {
+      "id": "SAT-WIC-225",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "hinder",
+      "back": "To make something slower or harder to do.",
+      "example": "Thick mud hindered the rescuers."
+    },
+    {
+      "id": "SAT-WIC-226",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "hypothesis",
+      "back": "A proposed explanation that can be tested.",
+      "example": "The students' hypothesis was that plants grow faster in blue light."
+    },
+    {
+      "id": "SAT-WIC-227",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "illuminate",
+      "back": "To light up; to make clearer.",
+      "example": "The letters illuminate daily life in a small port town."
+    },
+    {
+      "id": "SAT-WIC-228",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "illusory",
+      "back": "Seeming real but actually false.",
+      "example": "The profits proved illusory once the costs were counted."
+    },
+    {
+      "id": "SAT-WIC-229",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "immerse",
+      "back": "To involve deeply or place completely in a liquid.",
+      "example": "He immersed himself in the study of birds."
+    },
+    {
+      "id": "SAT-WIC-230",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "impede",
+      "back": "To get in the way of; to slow down.",
+      "example": "Fallen trees impeded the rescuers' progress."
+    },
+    {
+      "id": "SAT-WIC-231",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "imminent",
+      "back": "About to happen very soon.",
+      "example": "The dark clouds warned that a storm was imminent."
+    },
+    {
+      "id": "SAT-WIC-232",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "impending",
+      "back": "About to occur, often with a sense of threat.",
+      "example": "The impending deadline made everyone tense."
+    },
+    {
+      "id": "SAT-WIC-233",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "implausible",
+      "back": "Not likely to be true or believed.",
+      "example": "An alibi that depended on three coincidences seemed implausible."
+    },
+    {
+      "id": "SAT-WIC-234",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "implicit",
+      "back": "Suggested or understood without being said.",
+      "example": "There was an implicit agreement that no one would mention the mistake."
+    },
+    {
+      "id": "SAT-WIC-235",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "imply",
+      "back": "To suggest without stating directly.",
+      "example": "Her smile implied that she already knew the answer."
+    },
+    {
+      "id": "SAT-WIC-236",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "inadequate",
+      "back": "Not enough or not good enough.",
+      "example": "The old pipes were inadequate for the growing town."
+    },
+    {
+      "id": "SAT-WIC-237",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "incentive",
+      "back": "Something that encourages people to act.",
+      "example": "Lower fares are an incentive to take the bus."
+    },
+    {
+      "id": "SAT-WIC-238",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "incessant",
+      "back": "Continuing without pause.",
+      "example": "The incessant noise from the road kept her awake."
+    },
+    {
+      "id": "SAT-WIC-239",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "incidental",
+      "back": "Happening as a minor part of something larger.",
+      "example": "The discovery of the coin was incidental to the main dig."
+    },
+    {
+      "id": "SAT-WIC-240",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "incongruous",
+      "back": "Out of place or not fitting with its surroundings.",
+      "example": "A neon sign looked incongruous on the old stone house."
+    },
+    {
+      "id": "SAT-WIC-241",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "indifferent",
+      "back": "Having no particular interest or concern.",
+      "example": "He was indifferent to which movie they watched."
+    },
+    {
+      "id": "SAT-WIC-242",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "indigenous",
+      "back": "Originating in and native to a place.",
+      "example": "The kiwi is indigenous to New Zealand."
+    },
+    {
+      "id": "SAT-WIC-243",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "indispensable",
+      "back": "So necessary that you cannot do without it.",
+      "example": "A good map is indispensable on a long hike."
+    },
+    {
+      "id": "SAT-WIC-244",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "induce",
+      "back": "To bring about or persuade.",
+      "example": "The drug induces drowsiness."
+    },
+    {
+      "id": "SAT-WIC-245",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "inevitable",
+      "back": "Certain to happen; unavoidable.",
+      "example": "With so many students, delays were inevitable."
+    },
+    {
+      "id": "SAT-WIC-246",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "infer",
+      "back": "To conclude from evidence rather than from a direct statement.",
+      "example": "From the wet pavement we inferred that it had rained."
+    },
+    {
+      "id": "SAT-WIC-247",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "inherent",
+      "back": "Being a permanent, essential part of something.",
+      "example": "Risk is inherent in any new business."
+    },
+    {
+      "id": "SAT-WIC-248",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "innate",
+      "back": "Present from birth; natural rather than learned.",
+      "example": "Babies have an innate ability to recognize faces."
+    },
+    {
+      "id": "SAT-WIC-249",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "innocuous",
+      "back": "Not harmful or likely to offend.",
+      "example": "The remark seemed innocuous, but it upset her."
+    },
+    {
+      "id": "SAT-WIC-250",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "innovative",
+      "back": "Using new and original ideas or methods.",
+      "example": "The innovative design cut the cost of building in half."
+    },
+    {
+      "id": "SAT-WIC-251",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "insatiable",
+      "back": "Impossible to satisfy.",
+      "example": "She had an insatiable appetite for books."
+    },
+    {
+      "id": "SAT-WIC-252",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "insidious",
+      "back": "Spreading in a hidden way and causing harm.",
+      "example": "The insidious fungus damaged the crop before anyone noticed."
+    },
+    {
+      "id": "SAT-WIC-253",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "insight",
+      "back": "A clear, deep understanding of a person or situation.",
+      "example": "The diary offers insight into life on a whaling ship."
+    },
+    {
+      "id": "SAT-WIC-254",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "insular",
+      "back": "Cut off from or uninterested in outside ideas.",
+      "example": "The insular community rarely welcomed newcomers."
+    },
+    {
+      "id": "SAT-WIC-255",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "integral",
+      "back": "Essential as a part of a whole.",
+      "example": "Trust is integral to any good partnership."
+    },
+    {
+      "id": "SAT-WIC-256",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "integrity",
+      "back": "Honesty and strong moral principles.",
+      "example": "The judge was known for her integrity."
+    },
+    {
+      "id": "SAT-WIC-257",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "interim",
+      "back": "Temporary, covering the time between two things.",
+      "example": "An interim manager ran the office until a new director was hired."
+    },
+    {
+      "id": "SAT-WIC-258",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "intricate",
+      "back": "Having many small, closely connected parts.",
+      "example": "The intricate pattern took weeks to weave."
+    },
+    {
+      "id": "SAT-WIC-259",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "intrinsic",
+      "back": "Belonging to the true nature of a thing.",
+      "example": "The coin's intrinsic value is the metal it contains."
+    },
+    {
+      "id": "SAT-WIC-260",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "inundate",
+      "back": "To overwhelm with a great amount.",
+      "example": "After the broadcast, the station was inundated with calls."
+    },
+    {
+      "id": "SAT-WIC-261",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "invoke",
+      "back": "To call on as support or as an authority.",
+      "example": "The lawyer invoked an old law to defend her client."
+    },
+    {
+      "id": "SAT-WIC-262",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "irrelevant",
+      "back": "Not connected to the matter at hand.",
+      "example": "His age is irrelevant to whether he can do the job."
+    },
+    {
+      "id": "SAT-WIC-263",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "jeopardize",
+      "back": "To put at risk of harm or loss.",
+      "example": "Cutting the budget could jeopardize the whole program."
+    },
+    {
+      "id": "SAT-WIC-264",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "judicious",
+      "back": "Showing good judgment and sense.",
+      "example": "A judicious use of salt improved the soup without hiding the flavor."
+    },
+    {
+      "id": "SAT-WIC-265",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "juxtapose",
+      "back": "To place side by side to show a contrast.",
+      "example": "The exhibit juxtaposes old photos with views of the same streets today."
+    },
+    {
+      "id": "SAT-WIC-266",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "kindle",
+      "back": "To start a fire or to awaken a feeling.",
+      "example": "The trip kindled her interest in geology."
+    },
+    {
+      "id": "SAT-WIC-267",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "lament",
+      "back": "To express sorrow or regret.",
+      "example": "Farmers lamented the loss of the orchard."
+    },
+    {
+      "id": "SAT-WIC-268",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "lavish",
+      "back": "Generous and abundant, sometimes excessively.",
+      "example": "The hotel served a lavish breakfast."
+    },
+    {
+      "id": "SAT-WIC-269",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "legitimate",
+      "back": "Lawful or reasonable; accepted as valid.",
+      "example": "She raised a legitimate concern about safety."
+    },
+    {
+      "id": "SAT-WIC-270",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "lethargic",
+      "back": "Sluggish and without energy.",
+      "example": "The heat made everyone lethargic by afternoon."
+    },
+    {
+      "id": "SAT-WIC-271",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "levity",
+      "back": "Light humor at a time when things are serious.",
+      "example": "A joke brought a moment of levity to the tense meeting."
+    },
+    {
+      "id": "SAT-WIC-272",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "lucid",
+      "back": "Clearly expressed and easy to understand.",
+      "example": "The guide gave a lucid account of how the engine works."
+    },
+    {
+      "id": "SAT-WIC-273",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "lucrative",
+      "back": "Producing a great deal of money.",
+      "example": "Selling fruit at the station proved lucrative."
+    },
+    {
+      "id": "SAT-WIC-274",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "magnanimous",
+      "back": "Generous and forgiving, especially toward a rival.",
+      "example": "The magnanimous winner praised her opponent's effort."
+    },
+    {
+      "id": "SAT-WIC-275",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "malleable",
+      "back": "Easily shaped or influenced.",
+      "example": "Gold is malleable and can be hammered into thin sheets."
+    },
+    {
+      "id": "SAT-WIC-276",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "mandate",
+      "back": "An official order or authority to act.",
+      "example": "The law is a mandate that all schools provide clean water."
+    },
+    {
+      "id": "SAT-WIC-277",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "manifest",
+      "back": "Clear and obvious; to show plainly.",
+      "example": "Her joy was manifest in her wide smile."
+    },
+    {
+      "id": "SAT-WIC-278",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "marginal",
+      "back": "Small and of minor importance.",
+      "example": "The new design brought only a marginal gain in speed."
+    },
+    {
+      "id": "SAT-WIC-279",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "mediocre",
+      "back": "Of only average or middling quality.",
+      "example": "The meal was mediocre: neither bad nor memorable."
+    },
+    {
+      "id": "SAT-WIC-280",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "mercurial",
+      "back": "Quickly and unpredictably changing in mood.",
+      "example": "The mercurial director was cheerful at dawn and furious by noon."
+    },
+    {
+      "id": "SAT-WIC-281",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "mimic",
+      "back": "To copy the actions or voice of another.",
+      "example": "The parrot can mimic a ringing phone."
+    },
+    {
+      "id": "SAT-WIC-282",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "minuscule",
+      "back": "Extremely small.",
+      "example": "A minuscule crack in the glass caused the leak."
+    },
+    {
+      "id": "SAT-WIC-283",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "miser",
+      "back": "A person who hoards money and spends as little as possible.",
+      "example": "The old miser counted his coins nightly and never bought a gift."
+    },
+    {
+      "id": "SAT-WIC-284",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "mundane",
+      "back": "Ordinary and lacking excitement.",
+      "example": "She wrote about the mundane details of daily life."
+    },
+    {
+      "id": "SAT-WIC-285",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "nascent",
+      "back": "Just beginning to develop.",
+      "example": "The nascent industry employed only a handful of people."
+    },
+    {
+      "id": "SAT-WIC-286",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "negligible",
+      "back": "So small that it can be ignored.",
+      "example": "The difference in cost is negligible."
+    },
+    {
+      "id": "SAT-WIC-287",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "nonchalant",
+      "back": "Calm and unconcerned in a relaxed way.",
+      "example": "He acted nonchalant, though his hands were shaking."
+    },
+    {
+      "id": "SAT-WIC-288",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "notorious",
+      "back": "Famous for something bad.",
+      "example": "The road is notorious for its sharp, unmarked bends."
+    },
+    {
+      "id": "SAT-WIC-289",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "nuance",
+      "back": "A very small difference in meaning or tone.",
+      "example": "A good translator preserves every nuance."
+    },
+    {
+      "id": "SAT-WIC-290",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "obsolete",
+      "back": "No longer used because something better exists.",
+      "example": "Film cameras became obsolete when digital ones arrived."
+    },
+    {
+      "id": "SAT-WIC-291",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "obstinate",
+      "back": "Stubbornly refusing to change.",
+      "example": "The obstinate mule would not cross the stream."
+    },
+    {
+      "id": "SAT-WIC-292",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "ominous",
+      "back": "Suggesting that something bad is coming.",
+      "example": "Ominous clouds gathered over the hills."
+    },
+    {
+      "id": "SAT-WIC-293",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "opaque",
+      "back": "Not letting light through; hard to understand.",
+      "example": "The contract's opaque wording hid the real costs."
+    },
+    {
+      "id": "SAT-WIC-294",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "opportune",
+      "back": "Occurring at a good time.",
+      "example": "She waited for an opportune moment to ask for time off."
+    },
+    {
+      "id": "SAT-WIC-295",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "ostensible",
+      "back": "Appearing to be true, but perhaps not actually so.",
+      "example": "The ostensible reason for the visit was to deliver a letter."
+    },
+    {
+      "id": "SAT-WIC-296",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "ostentatious",
+      "back": "Showing off wealth in a way meant to impress.",
+      "example": "The ostentatious mansion had three fountains."
+    },
+    {
+      "id": "SAT-WIC-297",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "paradox",
+      "back": "A statement or situation that seems to contradict itself yet may be true.",
+      "example": "It is a paradox that the more choices people have, the less satisfied they sometimes feel."
+    },
+    {
+      "id": "SAT-WIC-298",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "partisan",
+      "back": "Strongly loyal to one side or party, often without fairness.",
+      "example": "The partisan crowd booed every call against the home team."
+    },
+    {
+      "id": "SAT-WIC-299",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "paramount",
+      "back": "More important than anything else.",
+      "example": "Safety is paramount on a construction site."
+    },
+    {
+      "id": "SAT-WIC-300",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "pervasive",
+      "back": "Spreading into every part of something.",
+      "example": "A pervasive smell of smoke filled the valley."
+    },
+    {
+      "id": "SAT-WIC-301",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "perceive",
+      "back": "To become aware of through the senses or the mind.",
+      "example": "Most viewers perceive the two lines as different lengths."
+    },
+    {
+      "id": "SAT-WIC-302",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "peripheral",
+      "back": "On the edge; of minor importance.",
+      "example": "Cost is peripheral to the main question of safety."
+    },
+    {
+      "id": "SAT-WIC-303",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "perpetuate",
+      "back": "To keep something going so that it lasts.",
+      "example": "Repeating the rumor only perpetuates it."
+    },
+    {
+      "id": "SAT-WIC-304",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "persevere",
+      "back": "To keep going despite difficulty.",
+      "example": "She persevered through years of failed experiments."
+    },
+    {
+      "id": "SAT-WIC-305",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "pertinent",
+      "back": "Directly relevant to the matter.",
+      "example": "Please include only the pertinent facts."
+    },
+    {
+      "id": "SAT-WIC-306",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "placid",
+      "back": "Calm and not easily disturbed.",
+      "example": "The placid lake reflected the hills like a mirror."
+    },
+    {
+      "id": "SAT-WIC-307",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "poignant",
+      "back": "Causing a sharp, touching feeling of sadness.",
+      "example": "The poignant letter described a soldier's last night at home."
+    },
+    {
+      "id": "SAT-WIC-308",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "potent",
+      "back": "Having great power or strength.",
+      "example": "A potent argument can change minds quickly."
+    },
+    {
+      "id": "SAT-WIC-309",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "precarious",
+      "back": "Not safe or stable; likely to fall or fail.",
+      "example": "The cup sat in a precarious spot on the edge of the shelf."
+    },
+    {
+      "id": "SAT-WIC-310",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "precedent",
+      "back": "An earlier event used as a guide for later ones.",
+      "example": "The ruling set a precedent for similar cases."
+    },
+    {
+      "id": "SAT-WIC-311",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "predominant",
+      "back": "Most common or strongest in a group.",
+      "example": "Oak is the predominant tree in the forest."
+    },
+    {
+      "id": "SAT-WIC-312",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "prestigious",
+      "back": "Respected and admired because of high status.",
+      "example": "She won a place at a prestigious school of music."
+    },
+    {
+      "id": "SAT-WIC-313",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "pretense",
+      "back": "A false show of something that is not real.",
+      "example": "He kept up the pretense of being busy."
+    },
+    {
+      "id": "SAT-WIC-314",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "prevalent",
+      "back": "Widespread at a given time or place.",
+      "example": "Flu is most prevalent in winter."
+    },
+    {
+      "id": "SAT-WIC-315",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "primarily",
+      "back": "Mainly or chiefly.",
+      "example": "The park is used primarily by walkers and cyclists."
+    },
+    {
+      "id": "SAT-WIC-316",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "pristine",
+      "back": "Clean and unspoiled, as if new.",
+      "example": "Snow covered the field in a pristine white sheet."
+    },
+    {
+      "id": "SAT-WIC-317",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "proficient",
+      "back": "Skilled and competent at a task.",
+      "example": "She is proficient in three languages."
+    },
+    {
+      "id": "SAT-WIC-318",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "profound",
+      "back": "Deep, intense or far-reaching.",
+      "example": "The invention had a profound effect on farming."
+    },
+    {
+      "id": "SAT-WIC-319",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "proliferate",
+      "back": "To multiply or increase rapidly.",
+      "example": "Coffee shops proliferated along the main street."
+    },
+    {
+      "id": "SAT-WIC-320",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "prominent",
+      "back": "Standing out; important or well known.",
+      "example": "A prominent clock tower rises above the square."
+    },
+    {
+      "id": "SAT-WIC-321",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "propensity",
+      "back": "A natural tendency to behave in a certain way.",
+      "example": "He has a propensity for losing his keys."
+    },
+    {
+      "id": "SAT-WIC-322",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "prudent",
+      "back": "Showing good sense and care about the future.",
+      "example": "It is prudent to save some money each month."
+    },
+    {
+      "id": "SAT-WIC-323",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "quell",
+      "back": "To put an end to; to calm.",
+      "example": "Police quickly quelled the disturbance."
+    },
+    {
+      "id": "SAT-WIC-324",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "quandary",
+      "back": "A state of not knowing which of several choices to make.",
+      "example": "Offered two good jobs, she was in a quandary."
+    },
+    {
+      "id": "SAT-WIC-325",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "rampant",
+      "back": "Spreading without control.",
+      "example": "Rumors were rampant after the announcement."
+    },
+    {
+      "id": "SAT-WIC-326",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "rebuke",
+      "back": "To criticize sharply.",
+      "example": "The teacher rebuked him for talking during the test."
+    },
+    {
+      "id": "SAT-WIC-327",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "recede",
+      "back": "To move back or away.",
+      "example": "When the flood receded, mud covered the road."
+    },
+    {
+      "id": "SAT-WIC-328",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "reclusive",
+      "back": "Avoiding other people and living alone.",
+      "example": "The reclusive painter rarely left her house."
+    },
+    {
+      "id": "SAT-WIC-329",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "redundant",
+      "back": "Not needed because it repeats something already there.",
+      "example": "The phrase \"free gift\" is redundant."
+    },
+    {
+      "id": "SAT-WIC-330",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "refute",
+      "back": "To prove that something is false.",
+      "example": "New evidence refuted the old theory."
+    },
+    {
+      "id": "SAT-WIC-331",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "reiterate",
+      "back": "To say again for emphasis.",
+      "example": "The principal reiterated that homework was due Monday."
+    },
+    {
+      "id": "SAT-WIC-332",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "relinquish",
+      "back": "To give up a claim or hold on something.",
+      "example": "The king relinquished the throne to his son."
+    },
+    {
+      "id": "SAT-WIC-333",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "reluctant",
+      "back": "Unwilling and hesitant.",
+      "example": "He was reluctant to speak in front of strangers."
+    },
+    {
+      "id": "SAT-WIC-334",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "remedy",
+      "back": "A way to fix a problem or cure an illness.",
+      "example": "Rest is the best remedy for a cold."
+    },
+    {
+      "id": "SAT-WIC-335",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "remnant",
+      "back": "A small part that is left after the rest is gone.",
+      "example": "A remnant of the old wall still stands."
+    },
+    {
+      "id": "SAT-WIC-336",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "renounce",
+      "back": "To give up formally or reject.",
+      "example": "The writer renounced her earlier views."
+    },
+    {
+      "id": "SAT-WIC-337",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "replicate",
+      "back": "To copy or repeat exactly, especially a test.",
+      "example": "Other labs could not replicate the result."
+    },
+    {
+      "id": "SAT-WIC-338",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "reprimand",
+      "back": "A formal, stern rebuke.",
+      "example": "The officer received a reprimand for being late."
+    },
+    {
+      "id": "SAT-WIC-339",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "repudiate",
+      "back": "To reject as untrue or unfair.",
+      "example": "The mayor repudiated the rumor."
+    },
+    {
+      "id": "SAT-WIC-340",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "rescind",
+      "back": "To officially cancel or take back.",
+      "example": "The board rescinded the new rule after complaints."
+    },
+    {
+      "id": "SAT-WIC-341",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "resolute",
+      "back": "Firmly determined and not changing course.",
+      "example": "Resolute despite the delay, the team pressed on."
+    },
+    {
+      "id": "SAT-WIC-342",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "reticent",
+      "back": "Unwilling to share thoughts or feelings.",
+      "example": "Reticent by nature, he said little about his past."
+    },
+    {
+      "id": "SAT-WIC-343",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "retrospect",
+      "back": "A look back at past events.",
+      "example": "In retrospect, the warning signs were plain."
+    },
+    {
+      "id": "SAT-WIC-344",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "revere",
+      "back": "To feel deep respect and admiration for.",
+      "example": "Students revered their teacher for her patience."
+    },
+    {
+      "id": "SAT-WIC-345",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "rigorous",
+      "back": "Strict, thorough and demanding.",
+      "example": "The program has rigorous standards for every graduate."
+    },
+    {
+      "id": "SAT-WIC-346",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "robust",
+      "back": "Strong and healthy; able to withstand stress.",
+      "example": "A robust economy created many new jobs."
+    },
+    {
+      "id": "SAT-WIC-347",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "rudimentary",
+      "back": "Basic and undeveloped.",
+      "example": "He had only a rudimentary grasp of the language."
+    },
+    {
+      "id": "SAT-WIC-348",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "ruminate",
+      "back": "To think deeply about something over time.",
+      "example": "She ruminated on the offer during the long drive."
+    },
+    {
+      "id": "SAT-WIC-349",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "sagacious",
+      "back": "Having good judgment gained from experience.",
+      "example": "A sagacious leader listens before deciding."
+    },
+    {
+      "id": "SAT-WIC-350",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "salient",
+      "back": "Most noticeable or important.",
+      "example": "The salient point of the report is the rise in costs."
+    },
+    {
+      "id": "SAT-WIC-351",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "sanction",
+      "back": "An official approval; also, a penalty for breaking a rule.",
+      "example": "The council gave its sanction to the new market."
+    },
+    {
+      "id": "SAT-WIC-352",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "scarcity",
+      "back": "A shortage; not enough of something.",
+      "example": "Water scarcity forced villages to share one well."
+    },
+    {
+      "id": "SAT-WIC-353",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "scrupulous",
+      "back": "Very careful to do what is right.",
+      "example": "A scrupulous accountant, she checked every figure twice."
+    },
+    {
+      "id": "SAT-WIC-354",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "serene",
+      "back": "Calm, peaceful and untroubled.",
+      "example": "The garden was serene in the early morning."
+    },
+    {
+      "id": "SAT-WIC-355",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "shrewd",
+      "back": "Sharp in judging people and situations, especially in business.",
+      "example": "A shrewd trader, he bought when prices were low."
+    },
+    {
+      "id": "SAT-WIC-356",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "solicit",
+      "back": "To ask for something such as money or help.",
+      "example": "Volunteers solicited donations outside the store."
+    },
+    {
+      "id": "SAT-WIC-357",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "sporadic",
+      "back": "Happening now and then, not regularly.",
+      "example": "Sporadic showers fell throughout the day."
+    },
+    {
+      "id": "SAT-WIC-358",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "stagnant",
+      "back": "Not moving or developing.",
+      "example": "Wages stayed stagnant for a decade."
+    },
+    {
+      "id": "SAT-WIC-359",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "steadfast",
+      "back": "Firmly loyal and unchanging.",
+      "example": "She remained steadfast in her support for her friends."
+    },
+    {
+      "id": "SAT-WIC-360",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "stipulate",
+      "back": "To state as a required condition.",
+      "example": "The lease stipulates that pets are not allowed."
+    },
+    {
+      "id": "SAT-WIC-361",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "subsequent",
+      "back": "Coming after in time or order.",
+      "example": "Subsequent studies confirmed the first finding."
+    },
+    {
+      "id": "SAT-WIC-362",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "subtle",
+      "back": "Delicate and not obvious; hard to notice.",
+      "example": "There was a subtle change in her tone."
+    },
+    {
+      "id": "SAT-WIC-363",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "succinct",
+      "back": "Brief and clearly expressed.",
+      "example": "His succinct reply said everything in one line."
+    },
+    {
+      "id": "SAT-WIC-364",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "superficial",
+      "back": "On the surface only; not deep.",
+      "example": "The inspector made only a superficial check of the engine."
+    },
+    {
+      "id": "SAT-WIC-365",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "superfluous",
+      "back": "More than is needed.",
+      "example": "Cut every superfluous word from the draft."
+    },
+    {
+      "id": "SAT-WIC-366",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "supplant",
+      "back": "To take the place of, often by force or skill.",
+      "example": "Email largely supplanted handwritten letters."
+    },
+    {
+      "id": "SAT-WIC-367",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "surmise",
+      "back": "To suppose without strong evidence.",
+      "example": "From the muddy boots, we surmised he had walked home."
+    },
+    {
+      "id": "SAT-WIC-368",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "susceptible",
+      "back": "Likely to be affected or influenced by something.",
+      "example": "Young plants are susceptible to frost."
+    },
+    {
+      "id": "SAT-WIC-369",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "sustain",
+      "back": "To keep going over time; to support.",
+      "example": "The farm cannot sustain so many animals."
+    },
+    {
+      "id": "SAT-WIC-370",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "tangible",
+      "back": "Real enough to be touched or clearly seen.",
+      "example": "Higher test scores were tangible proof that the tutoring worked."
+    },
+    {
+      "id": "SAT-WIC-371",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "tedious",
+      "back": "Long and boring.",
+      "example": "The tedious task of sorting the files took all day."
+    },
+    {
+      "id": "SAT-WIC-372",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "temperate",
+      "back": "Moderate and not extreme.",
+      "example": "The region has a temperate climate with mild winters."
+    },
+    {
+      "id": "SAT-WIC-373",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "tentative",
+      "back": "Not final; made with hesitation.",
+      "example": "They made tentative plans to meet on Friday."
+    },
+    {
+      "id": "SAT-WIC-374",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "thwart",
+      "back": "To stop someone from achieving a goal.",
+      "example": "A late goal thwarted the visitors' hopes of winning."
+    },
+    {
+      "id": "SAT-WIC-375",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "tranquil",
+      "back": "Calm and free of disturbance.",
+      "example": "A tranquil stream ran past the cottage."
+    },
+    {
+      "id": "SAT-WIC-376",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "transient",
+      "back": "Lasting only a short time.",
+      "example": "The village had a transient population of seasonal workers."
+    },
+    {
+      "id": "SAT-WIC-377",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "transparent",
+      "back": "Easily seen through; open and honest.",
+      "example": "The company published a transparent account of its spending."
+    },
+    {
+      "id": "SAT-WIC-378",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "trivial",
+      "back": "Of little value or importance.",
+      "example": "Do not waste time on trivial details."
+    },
+    {
+      "id": "SAT-WIC-379",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "ubiquitous",
+      "back": "Seeming to be everywhere at once.",
+      "example": "Smartphones are now ubiquitous."
+    },
+    {
+      "id": "SAT-WIC-380",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "unanimous",
+      "back": "Agreed to by everyone.",
+      "example": "The vote was unanimous."
+    },
+    {
+      "id": "SAT-WIC-381",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "unwarranted",
+      "back": "Having no good reason; not justified.",
+      "example": "The criticism was unwarranted given her careful work."
+    },
+    {
+      "id": "SAT-WIC-382",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "vacillate",
+      "back": "To go back and forth between choices.",
+      "example": "He vacillated for weeks about which college to attend."
+    },
+    {
+      "id": "SAT-WIC-383",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-CAS-01",
+      "front": "vague",
+      "back": "Not clear or specific.",
+      "example": "The directions were so vague that we got lost."
+    },
+    {
+      "id": "SAT-WIC-384",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "validate",
+      "back": "To confirm that something is true or worthwhile.",
+      "example": "The second experiment validated the first."
+    },
+    {
+      "id": "SAT-WIC-385",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "venerate",
+      "back": "To regard with great respect.",
+      "example": "The town venerates its founder with an annual festival."
+    },
+    {
+      "id": "SAT-WIC-386",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "verbose",
+      "back": "Using more words than are needed.",
+      "example": "The verbose report could be cut in half."
+    },
+    {
+      "id": "SAT-WIC-387",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "versatile",
+      "back": "Able to adapt to many uses.",
+      "example": "Flour is a versatile ingredient."
+    },
+    {
+      "id": "SAT-WIC-388",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "vestige",
+      "back": "A small trace of something that once existed.",
+      "example": "A few stones are the only vestige of the old fort."
+    },
+    {
+      "id": "SAT-WIC-389",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "viable",
+      "back": "Capable of working or succeeding.",
+      "example": "Solar panels are now a viable option for the school."
+    },
+    {
+      "id": "SAT-WIC-390",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "vigilant",
+      "back": "Alert and watching carefully for danger.",
+      "example": "Guards stayed vigilant through the night."
+    },
+    {
+      "id": "SAT-WIC-391",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "vindicate",
+      "back": "To clear of blame or prove right.",
+      "example": "The final report vindicated her early warnings."
+    },
+    {
+      "id": "SAT-WIC-392",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "volatile",
+      "back": "Likely to change quickly and without warning.",
+      "example": "Oil prices have been volatile this year."
+    },
+    {
+      "id": "SAT-WIC-393",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "voracious",
+      "back": "Having a huge appetite, as for food or books.",
+      "example": "A voracious reader, she finished the series in a week."
+    },
+    {
+      "id": "SAT-WIC-394",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "whimsical",
+      "back": "Playful and unusual in a charming way.",
+      "example": "The garden had whimsical statues of frogs."
+    },
+    {
+      "id": "SAT-WIC-395",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-CAS-01",
+      "front": "wary",
+      "back": "Cautious about possible danger.",
+      "example": "Wary of thin ice, they kept to the shore."
+    },
+    {
+      "id": "SAT-WIC-396",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-CAS-01",
+      "front": "zealous",
+      "back": "Full of energy and strong devotion to a cause.",
+      "example": "Zealous volunteers cleaned the beach every weekend."
+    }
+  ]
 }

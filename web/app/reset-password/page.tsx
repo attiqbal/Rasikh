@@ -43,8 +43,16 @@ function Inner() {
           <Field label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         )}
         <ErrorNote message={error} />
+        {token && error && (
+          <p className="text-sm">
+            <a href="/reset-password" className="inline-flex min-h-11 items-center font-semibold text-primary underline">Ask for a new reset link</a>
+          </p>
+        )}
         <Button>{token ? "Change password" : "Send reset link"}</Button>
       </form>
+      <a href="/sign-in" className="inline-flex min-h-11 w-fit items-center text-sm font-semibold text-primary underline">
+        Back to sign in
+      </a>
     </Shell>
   );
 }

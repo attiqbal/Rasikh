@@ -227,6 +227,20 @@ def outputs() -> dict[Path, tuple[str, str, list]]:
 
 
 AUDIT = json.loads((Path(__file__).resolve().parent / "audit_bands.json").read_text())
+VERSIONS_FILE = Path(__file__).resolve().parent / "item_versions.json"
+PINS: dict[str, int] = json.loads(VERSIONS_FILE.read_text()) if VERSIONS_FILE.exists() else {}
+
+
+def apply_pins(items: list[dict]) -> list[dict]:
+    """Stamp the pinned version on items whose generated content changed after approval (invariant 4).
+
+    scripts/bank/gre_gmat/bump_versions.py records baseline version + 1 here; generators emit version 1, so the pin
+    keeps a regeneration reproducible. A pinned version has no approval record, so the item is a draft until reviewed."""
+    for it in items:
+        pin = PINS.get(it["question_id"])
+        if pin is not None and pin > it["version"]:
+            it["version"] = pin
+    return items
 
 
 def apply_audit_bands(items: list[dict]) -> list[dict]:
@@ -325,6 +339,7 @@ def main(argv: list[str]) -> int:
     check = "--check" in argv
     bad = 0
     for path, (batch, note, items) in outputs().items():
+        apply_pins(items)
         apply_audit_bands(items)
         apply_rewrites(items)
         apply_retirements(items)

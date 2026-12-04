@@ -4,7 +4,8 @@ from __future__ import annotations
 from fractions import Fraction
 from statistics import mean, median
 
-from common import NAMES, Maker, fmt, money
+from common import NAMES, Maker, art, fmt, money
+from psd07_data import DESIGNS
 
 
 def R(m: Maker, a, b):
@@ -109,7 +110,7 @@ def psd02_reverse(m: Maker):
     sale = Fraction(orig * (100 - disc), 100)
     if sale.denominator != 1:
         return
-    m.spr(4, f"After a {disc}% discount, a jacket sells for ${int(sale)}. What was the original price of the jacket, in dollars?", orig,
+    m.spr(4, f"After {art(disc)} {disc}% discount, a jacket sells for ${int(sale)}. What was the original price of the jacket, in dollars?", orig,
           f"The sale price is {100 - disc}% of the original: 0.{100 - disc:02d} * P = {int(sale)}, so P = {orig}.")
 
 
@@ -235,7 +236,7 @@ def psd05_simple(m: Maker):
     n_ = {"red": r, "blue": b, "green": g}[pick]
     f = Fraction(n_, r + b + g)
     m.mc(2, f"A bag contains {r} red marbles, {b} blue marbles, and {g} green marbles. One marble is chosen at random. What is the probability that it is {pick}?", f,
-         [(Fraction(n_, r + b + g - n_), "compared favourable to unfavourable"), (Fraction(1, 3), "assumed each colour is equally likely"), (Fraction(r + b + g - n_, r + b + g), "gave the complement"), (Fraction(n_, max(r, b, g)), "used the largest group as the denominator")],
+         [(Fraction(n_, r + b + g - n_), "compared favorable to unfavorable"), (Fraction(1, 3), "assumed each color is equally likely"), (Fraction(r + b + g - n_, r + b + g), "gave the complement"), (Fraction(n_, max(r, b, g)), "used the largest group as the denominator")],
          f"{n_} of the {r + b + g} marbles are {pick}, so the probability is {fmt(f)}.", vf=fmt)
 
 
@@ -286,21 +287,13 @@ def psd06_moe(m: Maker):
 
 
 # ---------------- PSD-07 study design
-DESIGNS = [
-    ("random sample", "{n} students were selected at random from all {pop} students at a school and surveyed about lunch.", "The results can reasonably be generalized to all {pop} students at the school", ["The results can likely be generalized to all students in the country", "The results probably show that the cafeteria menu causes students' preferences", "The results likely apply only to the {n} students who were surveyed"]),
-    ("volunteers", "A website invited visitors to take a poll about online privacy, and {n} visitors chose to respond.", "The results may not represent all internet users because respondents chose themselves", ["The results likely represent all internet users because the sample is large", "The results likely show that most internet users care about privacy", "The sample is probably random because anyone could respond"]),
-    ("random assignment", "{n} volunteers with trouble sleeping were randomly assigned to follow a new bedtime routine or to keep their usual routine. The routine group reported better sleep.", "The routine likely caused better sleep among volunteers like these", ["The routine likely improves sleep for all adults everywhere", "Random assignment cannot support any conclusion about cause", "The result likely applies to people who sleep well"]),
-    ("observational", "A study of {n} adults found that those who drank more coffee also reported more headaches. Participants were not assigned to any treatment.", "The study shows an association but cannot show that coffee causes headaches", ["The study likely shows that coffee causes headaches", "The study likely shows that headaches cause people to drink coffee", "The study shows that coffee and headaches are unrelated"]),
-]
-
-
 def psd07_design(m: Maker):
-    kind, text, correct, wrongs = m.rng.choice(DESIGNS)
+    text, correct, wrongs, expl = m.rng.choice(DESIGNS)
     n_ = R(m, 4, 30) * 10
     pop = R(m, 5, 30) * 100
     fm = lambda s: s.format(n=n_, pop=pop)
-    m.mc(5, f"{fm(text)}\n\nWhich conclusion is best supported by the study design?", fm(correct), [(fm(w), "overreaches what the design supports") for w in wrongs],
-         f"Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).", vf=str, verified="logic-template")
+    m.mc(5, f"{fm(text)}\n\nWhich conclusion is best supported by the study design?", fm(correct), [(fm(w), why) for w, why in wrongs],
+         fm(expl), vf=str, verified="logic-template")
 
 
 PSD01 = [psd01_unit_rate, psd01_scale, psd01_ratio, psd01_convert, psd01_work]

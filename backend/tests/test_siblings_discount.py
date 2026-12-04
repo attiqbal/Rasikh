@@ -50,7 +50,7 @@ def test_the_second_student_pays_less_and_the_first_never_does(
     first, csrf = consented_student(client, mail, "parent@example.com")
     second = add_child(client, mail, csrf, "Noor")
     offer = client.get(f"/api/v1/students/{second}/packages").json()["siblings_discount"]
-    assert offer == {"percent": 30, "applies": False, "rule": "siblings-discount-v1",
+    assert offer == {"percent": 30, "applies": False, "rule": "siblings-discount-v2",
                      "prices": {}}  # nobody in the family has paid yet
 
     paid = pay(client, stripe, first, csrf, "prep")
@@ -67,7 +67,7 @@ def test_the_second_student_pays_less_and_the_first_never_does(
     assert unit_amount(stripe) == 15900 - 4770 == body["amount_cents"]
     order = session.scalars(select(Order).where(Order.id == body["order_id"])).one()
     assert (order.discount_kind, order.discount_rule, order.discount_cents, order.voucher_id) == (
-        "siblings", "siblings-discount-v1", 4770, None)
+        "siblings", "siblings-discount-v2", 4770, None)
 
     # The first student's later purchases stay at the list price, whoever else has paid.
     again = buy(client, first, csrf, "ai_month").json()
@@ -150,7 +150,7 @@ def test_the_owner_sets_the_percent_in_admin_and_zero_switches_it_off(
 
     acsrf = admin_csrf(client, mail, session)
     assert client.get("/api/v1/admin/siblings-discount").json() == {
-        "percent": 30, "rule": "siblings-discount-v1", "max_percent": 90}
+        "percent": 30, "rule": "siblings-discount-v2", "max_percent": 90}
     assert client.put("/api/v1/admin/siblings-discount", json={"percent": 91},
                       headers=acsrf).status_code == 422
     for _ in range(2):  # saving twice is one change

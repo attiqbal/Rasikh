@@ -135,8 +135,9 @@ class Order(Base):
 
     __tablename__ = "billing_orders"
     __table_args__ = (
-        CheckConstraint("status in ('pending','paid','expired','failed','refunded','disputed')",
-                        name="status"),
+        CheckConstraint(
+            "status in ('pending','paid','expired','failed','refunded','disputed',"
+            "'paid_unfulfilled')", name="status"),
         CheckConstraint("amount_cents > 0 and price_cents >= amount_cents", name="amounts"),
         CheckConstraint("discount_kind is null or discount_kind in ('voucher','siblings')",
                         name="discount_kind"),
@@ -158,7 +159,16 @@ class Order(Base):
     # by code, the version of that rule (invariant 3).
     discount_kind: Mapped[str | None] = mapped_column(String(10))
     discount_rule: Mapped[str | None] = mapped_column(String(40))
-    status: Mapped[str] = mapped_column(String(10), default="pending", server_default="pending")
+    # The version of the start-now and refund wording the buyer ticked at checkout
+    # (payments.START_NOW_TERMS), kept with the financial record as proof (invariant 3).
+    start_now_terms: Mapped[str | None] = mapped_column(String(40))
+    # 'paid_unfulfilled': Stripe took the money but no package was granted; the owner fixes it
+    # in Admin (see `note`).
+    status: Mapped[str] = mapped_column(String(16), default="pending", server_default="pending",
+                                        index=True)
+    note: Mapped[str | None] = mapped_column(String(200))
+    stripe_url: Mapped[str | None] = mapped_column(String(1000))
+    refunded_cents: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     stripe_session_id: Mapped[str | None] = mapped_column(String(255), unique=True)
     stripe_payment_intent: Mapped[str | None] = mapped_column(String(255), index=True)
     grant_id: Mapped[uuid.UUID | None] = mapped_column(

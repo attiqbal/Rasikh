@@ -71,6 +71,23 @@ test.describe("signed out", () => {
     await page.waitForURL("**/packages");
   });
 
+  // The Content-Security-Policy is enforced (2026-12-03): the page must load without the browser
+  // refusing anything, and a keyboard user's first Tab reaches the skip link.
+  test("the security policy is enforced and refuses nothing the site needs", async ({ page }) => {
+    await page.addInitScript(() => {
+      (window as unknown as { refused: string[] }).refused = [];
+      document.addEventListener("securitypolicyviolation", (e) =>
+        (window as unknown as { refused: string[] }).refused.push(`${e.violatedDirective} ${e.blockedURI}`));
+    });
+    const res = await page.goto("/");
+    expect(res?.headers()["content-security-policy"]).toContain("default-src 'self'");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.goto("/courses/sat");
+    expect(await page.evaluate(() => (window as unknown as { refused: string[] }).refused)).toEqual([]);
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  });
+
   // Crawlers are never signed in.
   test("crawlers and AI agents get robots.txt, sitemap.xml, llms.txt and page metadata", async ({ page, request }) => {
     const robots = await (await request.get("/robots.txt")).text();
@@ -84,7 +101,7 @@ test.describe("signed out", () => {
     expect(await llms.text()).toContain("None of them is affiliated with or endorses Examutor");
     await page.goto("/courses/sat");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/courses\/sat$/);
-    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2); // course + breadcrumb
     // The home page is short: no prices or FAQ there any more; the FAQ lives on How it works.
     await page.goto("/");
     await expect(page.locator("#packages, #faq")).toHaveCount(0);
@@ -266,7 +283,11 @@ test("ask the examiner during a mock", async ({ page }) => {
   const state = {
     id: "e2e-exam", mode: "mock", status: "in_progress", server_now: new Date(now).toISOString(),
     label: "Examutor simulation; not an official SAT score",
+    rules: { exam: "SAT", unit: "Module", calculator_sections: ["math"], finish_note: null, faq: [
+      { topic: "questions", q: "Can you help me with a question?", a: "No. Just like on test day, the examiner can't explain, hint at or check any question." },
+    ] },
     module: {
+      calculator: true,
       section: "math", module_no: 1, started_at: new Date(now).toISOString(),
       deadline_at: new Date(now + 35 * 60_000).toISOString(),
       questions: [{
@@ -280,7 +301,7 @@ test("ask the examiner during a mock", async ({ page }) => {
   await page.route("**/api/v1/exams/e2e-exam", (r) => r.fulfill({ json: state }));
   await page.route("**/api/v1/exams/e2e-exam/help", (r) => {
     sent = r.request().postDataJSON();
-    return r.fulfill({ status: 201, json: { id: "h1", status: "open" } });
+    return r.fulfill({ status: 201, json: { id: "h1", status: "open", redacted: false } });
   });
   await page.goto("/app/exam/e2e-exam");
   await page.getByRole("button", { name: "Ask examiner" }).click();
@@ -299,6 +320,10 @@ test("ask the examiner during a mock", async ({ page }) => {
   await expect(page.getByRole("timer")).toBeVisible();
 });
 
+test.describe("sign-up as a visitor", () => {
+  // A signed-in person is sent on to the study area, so the choice is only seen signed out.
+  test.use({ storageState: { cookies: [], origins: [] } });
+
 test("sign-up offers two paths and the courses page lists the exams", async ({ page }) => {
   await page.goto("/sign-up");
   await expect(page.getByRole("button", { name: /I want to study/ })).toBeVisible();
@@ -311,6 +336,7 @@ test("sign-up offers two paths and the courses page lists the exams", async ({ p
   await expect(page.getByRole("link", { name: /Digital SAT/ }).first()).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Courses" })).toHaveAttribute("aria-current", "page");
   await accessible(page, "courses");
+});
 });
 
 test("the family dashboard shows each child's week, skills and plan", async ({ page }) => {
@@ -327,7 +353,11 @@ test("the built-in calculator works in a Math module", async ({ page }) => {
   const state = {
     id: "e2e-calc", mode: "mock", status: "in_progress", server_now: new Date(now).toISOString(),
     label: "Examutor simulation; not an official SAT score",
+    rules: { exam: "SAT", unit: "Module", calculator_sections: ["math"], finish_note: null, faq: [
+      { topic: "questions", q: "Can you help me with a question?", a: "No. Just like on test day, the examiner can't explain, hint at or check any question." },
+    ] },
     module: {
+      calculator: true,
       section: "math", module_no: 1, started_at: new Date(now).toISOString(),
       deadline_at: new Date(now + 35 * 60_000).toISOString(),
       questions: [{

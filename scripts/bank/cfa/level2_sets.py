@@ -25,6 +25,12 @@ def table(rows):
     return "\n".join(out)
 
 
+def well_spaced(vals, min_gap):
+    """True when every pair of options is at least min_gap apart, so display rounding cannot decide the key."""
+    vals = list(vals)
+    return all(abs(a - b) >= min_gap for i, a in enumerate(vals) for b in vals[i + 1:])
+
+
 def ncdf(x):
     return 0.5 * (1 + math.erf(x / math.sqrt(2)))
 
@@ -93,7 +99,7 @@ def fx_set(rnd):
     pd, pf = round(rnd.uniform(0.01, 0.05), 3), round(rnd.uniform(0.005, 0.04), 3)
     dom, frn = rnd.choice([("USD", "EUR"), ("GBP", "CHF"), ("CAD", "AUD")])
     f_irp = s * (1 + rd) / (1 + rf)
-    quoted = round(f_irp * (1 + rnd.choice([0.004, 0.006, -0.005])), 4)
+    quoted = round(f_irp * (1 + rnd.choice([0.004, 0.006, 0.005])), 4)  # above parity, so the round trip earns a profit
     v = (f"An analyst studies the {dom}/{frn} market, quoted as {dom} per 1 {frn}. Spot is {s}. One-year interest rates are {rd:.1%} in "
          f"{dom} and {rf:.1%} in {frn}. Expected one-year inflation is {pd:.1%} in {dom} and {pf:.1%} in {frn}. "
          f"The one-year forward is quoted at {quoted}.")
@@ -101,19 +107,24 @@ def fx_set(rnd):
     loan = 1_000_000
     profit = (loan / s) * (1 + rf) * quoted - loan * (1 + rd)
     wrong_profit = loan * (1 + rf) / (1 + rd) * quoted / s - loan
+    exp_wrong = [s * (1 + pf) / (1 + pd), s * (1 + rd) / (1 + rf), s * (1 + pd) * (1 + pf)]
+    irp_wrong = [s * (1 + rf) / (1 + rd), s * (1 + rd) * (1 + rf), s * (1 + rd)]
+    if profit <= 0 or not well_spaced([f_irp, *irp_wrong], 0.002 * s) or not well_spaced([exp_spot, *exp_wrong], 0.002 * s):
+        return None
+    ccy = f"ccy:{dom}"
     return dict(skill="Equilibrium exchange rates", vignette=v, questions=[
         q(f"What one-year forward rate is implied by covered interest rate parity ({dom} per {frn})?", f_irp,
-          [(s * (1 + rf) / (1 + rd), "rates inverted"), (s * (1 + rd - rf), "simple rate difference"), (s * (1 + rd), "foreign rate ignored")],
+          [(s * (1 + rf) / (1 + rd), "rates inverted"), (s * (1 + rd) * (1 + rf), "multiplied by the foreign factor instead of dividing"), (s * (1 + rd), "foreign rate ignored")],
           s * (1 + rd) / (1 + rf), "rate4", "F = S x (1 + price-currency rate) / (1 + base-currency rate)."),
         q(f"What spot rate in one year does relative purchasing power parity imply ({dom} per {frn})?", exp_spot,
-          [(s * (1 + pf) / (1 + pd), "inflation rates inverted"), (s * (1 + rd) / (1 + rf), "used interest rates"), (s * (1 + pd - pf), "simple difference")],
+          [(s * (1 + pf) / (1 + pd), "inflation rates inverted"), (s * (1 + rd) / (1 + rf), "used interest rates"), (s * (1 + pd) * (1 + pf), "multiplied by the foreign factor instead of dividing")],
           s * (1 + pd) / (1 + pf), "rate4", "Relative PPP: S1 = S0 x (1 + domestic inflation) / (1 + foreign inflation)."),
         q(f"Using the quoted forward, how does the {frn} trade in the forward market relative to spot?", quoted / s - 1,
           [(s / quoted - 1, "inverted"), (quoted - s, "absolute difference, not percent"), (f_irp / s - 1, "parity forward, not the quote")],
           (quoted - s) / s, "pct_signed_frac", "Forward premium (+) or discount (-) = F / S - 1."),
         q(f"A trader borrows {dom} 1,000,000 for one year, converts at spot, invests in {frn} and sells the proceeds forward at the quoted rate. What is the {dom} arbitrage profit?", profit,
           [(wrong_profit, "borrowed and lent at the wrong rates"), (loan * (rf - rd), "ignored exchange rates"), (profit / (1 + rd), "discounted the profit")],
-          (loan * (1 + rf) / s) * quoted - loan * (1 + rd), "money_signed", "Profit = (loan / S)(1 + r foreign) F - loan (1 + r domestic)."),
+          (loan * (1 + rf) / s) * quoted - loan * (1 + rd), ccy, "Profit = (loan / S)(1 + r foreign) F - loan (1 + r domestic)."),
     ])
 
 
@@ -231,7 +242,7 @@ def cost_of_capital_set(rnd):
 def fcff_set(rnd):
     f1 = rnd.randrange(80, 300, 10)
     gr = rnd.choice([0.04, 0.06, 0.08])
-    f = [f1, f1 * (1 + gr), f1 * (1 + gr) ** 2]
+    f = [f1, round(f1 * (1 + gr), 1), round(f1 * (1 + gr) ** 2, 1)]  # exactly as printed in the vignette
     w, g = rnd.choice([0.08, 0.09, 0.10, 0.11]), rnd.choice([0.02, 0.025, 0.03])
     debt, cash, sh = rnd.randrange(300, 900, 50), rnd.randrange(40, 200, 10), rnd.choice([50, 80, 100, 120])
     co = rnd.choice(NAMES)
@@ -328,12 +339,18 @@ def spot_curve_set(rnd):
     f21 = (1 + z3) ** 3 / (1 + z2) ** 2 - 1
     price = cpn * (d1 + d2 + d3) + 100 * d3
     par = (1 - d3) / (d1 + d2 + d3)
+    p_wrong = [cpn * 3 / (1 + z3) ** 2 + 100 / (1 + z3) ** 3, cpn / (1 + z1) + cpn / (1 + z1) ** 2 + (cpn + 100) / (1 + z1) ** 3, cpn * (d1 + d2 + d3)]
+    if not (well_spaced([f11 * 100, (z2 - z1) * 100, z2 * 100, ((1 + z2) ** 2 - (1 + z1)) * 100], 0.05)
+            and well_spaced([f21 * 100, (z3 - z2) * 100, z3 * 100, ((1 + z3) ** 3 - (1 + z2) ** 2) * 100], 0.05)
+            and well_spaced([price, *p_wrong], 0.15)
+            and well_spaced([par * 100, z3 * 100, (z1 + z2 + z3) / 3 * 100, (1 - d3) / 3 * 100], 0.03)):
+        return None
     return dict(skill="Term structure and rate dynamics", vignette=v, questions=[
         q("What is the implied one-year forward rate one year from now?", f11 * 100,
-          [((z2 - z1) * 100, "simple difference of spot rates"), (((1 + z2) / (1 + z1) - 1) * 100, "wrong exponent"), ((2 * z2 - z1) * 100, "linear approximation")],
+          [((z2 - z1) * 100, "simple difference of spot rates"), (z2 * 100, "the two-year spot rate"), (((1 + z2) ** 2 - (1 + z1)) * 100, "forgot to divide by one plus the one-year rate")],
           ((1 + z2) ** 2 - (1 + z1)) / (1 + z1) * 100, "rate4pct", "(1 + z2)^2 = (1 + z1)(1 + f)."),
         q("What is the implied one-year forward rate two years from now?", f21 * 100,
-          [((z3 - z2) * 100, "simple difference of spot rates"), (((1 + z3) / (1 + z2) - 1) * 100, "wrong exponents"), ((3 * z3 - 2 * z2) * 100, "linear approximation")],
+          [((z3 - z2) * 100, "simple difference of spot rates"), (z3 * 100, "the three-year spot rate"), (((1 + z3) ** 3 - (1 + z2) ** 2) * 100, "forgot to divide by the two-year growth factor")],
           ((1 + z3) ** 3 / (1 + z2) ** 2 - 1) * 100, "rate4pct", "(1 + z3)^3 = (1 + z2)^2 (1 + f)."),
         q("What is the arbitrage-free price of the 3-year bond per 100 of face value?", price,
           [(cpn * 3 / (1 + z3) ** 2 + 100 / (1 + z3) ** 3, "approximate flat discounting"), (cpn / (1 + z1) + cpn / (1 + z1) ** 2 + (cpn + 100) / (1 + z1) ** 3, "discounted everything at the 1-year rate"), (cpn * (d1 + d2 + d3), "face value omitted")],

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import sympy as sp
 from common import Maker
+from psd07_data import EASY_SCOPE
 from math_hints import HINTS
 
 x, y, s, d = sp.symbols("x y s d", positive=True)
@@ -159,42 +160,12 @@ def t4e_pens(m: Maker):
 
 
 # ================================================================ PSD-07 evaluating claims (easy)
-EASY_SCOPE = [
-    ("A reporter asked {n} customers who were leaving one coffee shop in the morning whether they liked the new menu.",
-     "The results may not represent all of the shop's customers, because the sample was not random",
-     ["The results represent all coffee drinkers in the country", "The results show that the new menu is the best in the city",
-      "The results apply only to customers who visit in the afternoon"]),
-    ("{n} students were chosen at random from a school's full roster and asked how long they spend on homework each night.",
-     "The results can be generalized to the students at the school",
-     ["The results can be generalized to all students in the country", "The results show that homework causes lower grades",
-      "The results apply only to the students who were asked"]),
-    ("An online store emailed a survey to every customer, and the {n} customers who replied gave an average rating of 4.7 out of 5.",
-     "The average rating may not reflect all customers, because only some chose to reply",
-     ["The average rating reflects all customers, because the survey went to everyone", "The store's products are rated 4.7 by customers of every store",
-      "The average rating would be the same for any {n} customers"]),
-    ("A coach randomly assigned {n} players to practise with a new warm-up routine or the usual one. The new routine group had fewer injuries over the season.",
-     "The new routine likely reduced injuries for players like those in the study",
-     ["The new routine likely reduces injuries for all athletes in every sport", "The study shows only an association, not a cause",
-      "The usual routine likely causes more injuries for all players"]),
-    ("{n} randomly selected voters in a county were asked whether they support a new library. The results were used to estimate support among all voters in the county.",
-     "The estimate is reasonable for the county's voters, because the sample was selected at random",
-     ["The estimate is reasonable for voters in every county in the state", "The estimate shows that the library will be built",
-      "The estimate applies only to the {n} voters who were asked"]),
-    ("A gym posted a sign asking members to rate the showers, and {n} members who happened to see the sign wrote a rating.",
-     "The ratings may not represent all members, because respondents chose to take part",
-     ["The ratings represent all members, because the sign was posted for everyone", "The ratings show that members everywhere dislike gym showers",
-      "The ratings would be the same for any group of {n} members"]),
-]
-
-
 def t7e_scope(m: Maker):
-    text, key, wrongs = m.rng.choice(EASY_SCOPE)
+    text, key, wrongs, expl = m.rng.choice(EASY_SCOPE)
     n = R(m, 4, 40) * 5
     f = lambda t: t.format(n=n)  # noqa: E731
     m.mc(3, f"{f(text)}\n\nWhich conclusion is best supported by how the data were collected?", f(key),
-         [(f(w), "overreaches what the design supports") for w in wrongs],
-         "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. "
-         "Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+         [(f(w), why) for w, why in wrongs], f(expl),
          vf=str, verified="logic-template")
 
 

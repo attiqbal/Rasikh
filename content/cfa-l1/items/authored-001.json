@@ -599,8 +599,8 @@
   },
   {
    "question_id": "CFA1-AI-Ac4bc7538",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "AI",
    "domain": "Alternative Investments",
    "skill_id": "CFA1-AI-05",
@@ -608,12 +608,12 @@
    "answer_type": "multiple_choice",
    "stem": "An investor owns farmland and leases it to a tenant farmer for a fixed annual cash rent. Compared with farming the land directly and selling the crop, the investor's income is:",
    "options": [
-    "A) less exposed to crop yield and price swings because the tenant bears production outcomes, although land values and the ability to re-let remain tied to farm economics.",
+    "A) less exposed to crop yield and price swings, because the tenant bears production outcomes",
     "B) more exposed to crop yield and price swings, because the landowner ultimately bears the outcome of each harvest.",
     "C) free of any link to commodity prices, because land values are independent of crop economics."
    ],
    "correct_answer": "A",
-   "explanation": "Under a fixed cash lease the tenant carries the yield and price risk of each crop, so the landlord's income is more stable. The landlord is not fully insulated: land values and rent levels at renewal still reflect crop profitability. B reverses who bears production risk under a fixed cash lease. C is wrong because land value depends on the income that can be earned from farming it.",
+   "explanation": "Under a fixed cash lease the tenant carries the yield and price risk of each crop, so the landlord's income is more stable. The caveat is that the landlord is not fully insulated: land values and rent levels at renewal still reflect crop profitability. B reverses who bears production risk under a fixed cash lease. C is wrong because land value depends on the income that can be earned from farming it.",
    "distractors": {
     "B": "Assuming the landlord bears harvest risk under a fixed cash lease.",
     "C": "Believing land values are unrelated to crop prices and farm profitability."
@@ -622,15 +622,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-AI-A0d38cdf2",
@@ -879,12 +871,12 @@
   },
   {
    "question_id": "CFA1-CF-A11caca9f",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "CF",
    "domain": "Corporate Finance",
    "skill_id": "CFA1-CF-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A founder owns 100% of a private manufacturing firm and runs it day to day. The firm then lists on a stock exchange, and the founder sells down to a 15% holding while staying on as chief executive. Which consequence is most directly associated with this change?",
    "options": [
@@ -902,15 +894,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-CF-A1cc1d99c",
@@ -1194,8 +1178,8 @@
   },
   {
    "question_id": "CFA1-CF-Ad5d3acfc",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "CF",
    "domain": "Corporate Finance",
    "skill_id": "CFA1-CF-04",
@@ -1204,37 +1188,29 @@
    "stem": "A toy retailer needs extra inventory financing for only the three months before the holiday season. The treasurer takes a three-year fixed-rate term loan instead of drawing on a revolving credit line that can be drawn and repaid as needed. What is the principal drawback of this choice?",
    "options": [
     "A) The firm bears greater refinancing risk, because the loan must be rolled over each year.",
-    "B) There is no real drawback, because longer maturities are always safer and their cost is irrelevant.",
+    "B) The firm is exposed to rising short-term rates, because the loan reprices each quarter.",
     "C) The firm pays interest on borrowed funds that sit idle for much of the year, raising the cost of a temporary need."
    ],
    "correct_answer": "C",
-   "explanation": "A temporary need is best matched with flexible short-term funding. A term loan leaves the money outstanding, and costing interest, after the seasonal peak has passed, often held as idle cash. A reverses the risk: a three-year loan has less rollover risk than short-term debt, not more. B is wrong because longer maturity is not free; it removes flexibility and adds cost when the need is brief.",
+   "explanation": "A temporary need is best matched with flexible short-term funding. A term loan leaves the money outstanding, and costing interest, after the seasonal peak has passed, often held as idle cash. A reverses the risk: a three-year loan has less rollover risk than short-term debt, not more. B is wrong because a fixed-rate term loan does not reprice each quarter; the real drawback is the cost of carrying unneeded funds when the need is brief.",
    "distractors": {
     "A": "Reversing refinancing risk, which is higher for short-term debt than for a three-year loan.",
-    "B": "Believing longer maturity is always better and ignoring the cost of carrying unneeded funds."
+    "B": "Attributing floating-rate repricing risk to a fixed-rate term loan."
    },
    "generator": "claude-authored-v1",
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-CF-A812ba463",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "CF",
    "domain": "Corporate Finance",
    "skill_id": "CFA1-CF-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A supplier offers terms of 2/10, net 30. The buyer can borrow from its bank at 9% a year and is considering skipping the discount and paying on day 30 to keep its cash longer. Using a 365-day year, which action is best and why?",
    "options": [
@@ -1252,15 +1228,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-CF-A1663b0d9",
@@ -1369,8 +1337,8 @@
   },
   {
    "question_id": "CFA1-CF-A89dc5725",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "CF",
    "domain": "Corporate Finance",
    "skill_id": "CFA1-CF-05",
@@ -1378,9 +1346,9 @@
    "answer_type": "multiple_choice",
    "stem": "A company estimates that a pilot plant has an NPV of -15 million on its stand-alone cash flows. If the pilot succeeds, the company would have the right, but not the obligation, to build a full-scale plant. Which statement is most appropriate?",
    "options": [
-    "A) Reject it, because a negative NPV means the project destroys value in every case.",
+    "A) Reject it, because the stand-alone NPV is negative.",
     "B) Accept it only if the estimated value of the embedded expansion option exceeds 15 million.",
-    "C) Accept it, because an embedded option guarantees that the project's total value is positive."
+    "C) Accept it, because an embedded option makes the project's total value positive."
    ],
    "correct_answer": "B",
    "explanation": "A project's value is its stand-alone NPV plus the value of embedded real options. The expansion option has non-negative value, but it must exceed the 15 million shortfall for the total to be positive. A ignores the option value. C overstates: an option adds value but does not guarantee the total is positive.",
@@ -1392,15 +1360,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-CF-A3e8867f8",
@@ -2034,12 +1994,12 @@
   },
   {
    "question_id": "CFA1-DER-A2aa417e1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA1-DER-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The spot exchange rate is 1.2000 USD per EUR. The one-year risk-free rates, annually compounded, are 3% in USD and 1% in EUR. What is the no-arbitrage one-year forward rate in USD per EUR?",
    "options": [
@@ -2057,15 +2017,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-DER-A788ad4fe",
@@ -2139,14 +2091,14 @@
   },
   {
    "question_id": "CFA1-DER-A0d242664",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA1-DER-06",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "On the last trading day of a deliverable futures contract on a non-dividend-paying stock, the futures price is 105 while the stock trades at 102. Ignoring transaction costs, which statement is correct?",
+   "stem": "At expiration of a deliverable futures contract on a non-dividend-paying stock, with delivery immediate, the futures price is 105 while the stock trades at 102. Ignoring transaction costs, which statement is correct?",
    "options": [
     "A) An arbitrage exists: buy the stock at 102, sell the futures at 105 and deliver.",
     "B) An arbitrage exists: sell the stock short and buy the futures at 105.",
@@ -2162,15 +2114,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-DER-A3d90b6c8",
@@ -2419,12 +2363,12 @@
   },
   {
    "question_id": "CFA1-DER-Adac88751",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "DER",
    "domain": "Derivatives and Risk Management",
    "skill_id": "CFA1-DER-10",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A stock at 80 will be either 100 or 60 after one period. A dealer sells 800 European calls with an exercise price of 85 and wants a riskless hedge over the period. How many shares should the dealer buy?",
    "options": [
@@ -2442,15 +2386,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-DER-A0d142081",
@@ -2629,8 +2565,8 @@
   },
   {
    "question_id": "CFA1-ECO-A339725a6",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ECO",
    "domain": "Economics",
    "skill_id": "CFA1-ECO-02",
@@ -2638,12 +2574,12 @@
    "answer_type": "multiple_choice",
    "stem": "In Veldoria, real GDP is still growing but at a slowing pace, the unemployment rate is at a multi-decade low, inflation is accelerating, and the central bank has been raising its policy rate. Which phase of the business cycle does this most closely describe?",
    "options": [
-    "A) Early expansion",
-    "B) Late expansion, near the peak",
+    "A) Recovery",
+    "B) Slowdown",
     "C) Contraction"
    ],
    "correct_answer": "B",
-   "explanation": "Slowing but still positive growth, very tight labour markets, accelerating inflation and rate increases are characteristic of the late stage of an expansion as capacity constraints bind and policy tightens. A is wrong because early expansions typically feature high but falling unemployment and subdued inflation. C is wrong because output is still growing; a contraction involves falling real GDP.",
+   "explanation": "Slowing but still positive growth, very tight labour markets, accelerating inflation and rate increases are characteristic of the slowdown phase, as capacity constraints bind and policy tightens. A is wrong because a recovery typically features falling but still high unemployment and subdued inflation. C is wrong because output is still growing; a contraction involves falling real GDP.",
    "distractors": {
     "A": "Assuming any positive growth means an early recovery, ignoring the tight labour market and rising inflation that mark a mature expansion.",
     "C": "Equating a slowdown in the growth rate with an outright decline in output."
@@ -2652,20 +2588,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ECO-Afe83a6a1",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ECO",
    "domain": "Economics",
    "skill_id": "CFA1-ECO-02",
@@ -2678,7 +2606,7 @@
     "C) A movement down along a stable short-run Phillips curve"
    ],
    "correct_answer": "A",
-   "explanation": "Higher input costs shift short-run aggregate supply to the left, raising the price level while reducing output and employment (stagflation). B is wrong because a rightward demand shift raises both prices and output, with unemployment falling. C is wrong because a movement along a stable short-run Phillips curve trades higher inflation for lower unemployment, not higher inflation with higher unemployment.",
+   "explanation": "Higher input costs shift short-run aggregate supply to the left, raising the price level while reducing output and employment (stagflation). B is wrong because a rightward demand shift raises both prices and output, with unemployment falling. C is wrong because a movement down along a stable short-run Phillips curve gives lower inflation with higher unemployment, not higher inflation with higher unemployment.",
    "distractors": {
     "B": "Attributing all inflation to excess demand, which would raise output and cut unemployment.",
     "C": "Reading the Phillips curve trade-off as applying to a supply shock, when a supply shock moves both inflation and unemployment up together."
@@ -2687,15 +2615,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ECO-Ae28c462b",
@@ -2734,21 +2654,21 @@
   },
   {
    "question_id": "CFA1-ECO-Af71229e3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ECO",
    "domain": "Economics",
    "skill_id": "CFA1-ECO-03",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A government cuts taxes and funds the cut entirely by issuing new bonds. Households are fully rational, anticipate that the debt will be repaid through higher future taxes, and raise their current saving by exactly the amount of the tax cut. What is the effect on aggregate demand?",
+   "stem": "A government cuts taxes and funds the cut entirely by issuing new bonds. Households are fully rational and anticipate that the debt will be repaid through higher future taxes. According to Ricardian equivalence, what is the effect on aggregate demand?",
    "options": [
     "A) It rises by the tax cut multiplied by the full fiscal multiplier.",
     "B) It rises, but by less than the multiplier would suggest, because higher interest rates crowd out private investment.",
     "C) It is unchanged, because the higher private saving offsets the tax cut (Ricardian equivalence)."
    ],
    "correct_answer": "C",
-   "explanation": "If households save the entire tax cut to pay future taxes, their consumption does not change, so debt-financed tax cuts leave aggregate demand unchanged; this is Ricardian equivalence. A ignores the expectations stated in the stem. B describes crowding out, a different mechanism that is not what offsets the cut here.",
+   "explanation": "Under Ricardian equivalence households save the entire tax cut to pay future taxes, so their consumption does not change, so debt-financed tax cuts leave aggregate demand unchanged; this is Ricardian equivalence. A ignores the expectations stated in the stem. B describes crowding out, a different mechanism that is not what offsets the cut here.",
    "distractors": {
     "A": "Applying the standard multiplier as if households spend the tax cut, ignoring that they anticipate future taxes.",
     "B": "Substituting the crowding-out argument for the saving offset that the stem describes."
@@ -2757,15 +2677,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ECO-Aa8d83d61",
@@ -2979,8 +2891,8 @@
   },
   {
    "question_id": "CFA1-ECO-A39eb8c4a",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ECO",
    "domain": "Economics",
    "skill_id": "CFA1-ECO-05",
@@ -2989,8 +2901,8 @@
    "stem": "A portfolio manager expects a sharp escalation of a regional conflict. Which consideration is most appropriate when assessing the portfolio's diversification?",
    "options": [
     "A) Correlations between risky assets tend to rise in stress, so diversification across them may protect less than normal-times data suggest.",
-    "B) Holding securities from many countries removes geopolitical risk, because it is purely company-specific.",
-    "C) Government bonds of every country can be relied on to rise in a crisis, so they are a guaranteed hedge."
+    "B) Holding securities from many countries largely diversifies geopolitical risk, since it mostly affects individual companies.",
+    "C) Government bonds of most countries rise in a crisis, so they are a reliable hedge."
    ],
    "correct_answer": "A",
    "explanation": "In crises correlations among risky assets typically increase, so diversification benefits estimated from calm periods overstate protection. B is wrong because geopolitical shocks can be systematic and affect many markets at once. C is wrong because safe-haven behaviour is common but not guaranteed, and depends on the issuer's own credit and the nature of the shock.",
@@ -3002,15 +2914,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ECO-Ad4ba35d4",
@@ -3119,14 +3023,14 @@
   },
   {
    "question_id": "CFA1-ECO-Aed1c51eb",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ECO",
    "domain": "Economics",
    "skill_id": "CFA1-ECO-07",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A country runs a current account deficit equal to 4% of GDP. Its capital account balance is negligible, and the statistical discrepancy is ignored. Which statement follows from the balance of payments identity?",
+   "stem": "A country runs a current account deficit equal to 4% of GDP. Its capital account balance is negligible, and the statistical discrepancy is ignored. Using the convention that the current, capital and financial account balances sum to zero, which statement follows?",
    "options": [
     "A) The financial account (including official reserves) shows a net inflow of about 4% of GDP, meaning net borrowing from or asset sales to foreigners.",
     "B) The financial account also shows a deficit of about 4% of GDP.",
@@ -3142,15 +3046,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ECO-A237ef7a3",
@@ -3259,21 +3155,21 @@
   },
   {
    "question_id": "CFA1-ECO-Aeed36675",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ECO",
    "domain": "Economics",
    "skill_id": "CFA1-ECO-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "The spot rate is 1 EUR = 1.2000 USD. The one-year interest rate is 4% in USD and 1% in EUR. Assuming covered interest rate parity holds, what is the one-year forward rate in USD per EUR?",
+   "stem": "The spot rate is 1 USD = 0.8500 EUR. The one-year interest rate is 5% in USD and 2% in EUR. Assuming covered interest rate parity holds, what is the one-year forward rate in EUR per USD?",
    "options": [
-    "A) 1.2356",
-    "B) 1.2000",
-    "C) 1.1654"
+    "A) 0.8257",
+    "B) 0.8500",
+    "C) 0.8750"
    ],
    "correct_answer": "A",
-   "explanation": "With USD as the price currency and EUR as the base, forward = spot x (1 + i USD) / (1 + i EUR) = 1.2000 x 1.04 / 1.01 = 1.2000 x 1.02970 = 1.2356. The higher-interest-rate currency (USD) trades at a forward discount, so more USD are needed per EUR. B assumes the forward equals spot, which would leave an arbitrage opportunity. C inverts the interest rate ratio: 1.2000 x 1.01 / 1.04 = 1.1654.",
+   "explanation": "With EUR as the price currency and USD as the base, forward = spot x (1 + i EUR) / (1 + i USD) = 0.8500 x 1.02 / 1.05 = 0.8257. The higher-interest-rate currency (USD) trades at a forward discount, so fewer EUR are needed per USD. B assumes the forward equals spot, which would leave an arbitrage opportunity. C inverts the interest rate ratio: 0.8500 x 1.05 / 1.02 = 0.8750.",
    "distractors": {
     "B": "Assuming the forward rate equals the spot rate regardless of the interest rate differential.",
     "C": "Inverting the ratio of interest factors, which gives the wrong direction of the forward adjustment."
@@ -3282,15 +3178,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ECO-A371b57bb",
@@ -3714,12 +3602,12 @@
   },
   {
    "question_id": "CFA1-EQ-A518c310b",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "EQ",
    "domain": "Equities",
    "skill_id": "CFA1-EQ-06",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Kestrel Instruments expects earnings of $5.00 per share next year and pays out 60% of earnings. Its return on equity is 15% and is expected to stay constant, as is the payout ratio. The required return on equity is 11%. Using the constant-growth dividend discount model with the sustainable growth rate, the value per share is closest to:",
    "options": [
@@ -3737,15 +3625,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-EQ-Ac8034c09",
@@ -4239,8 +4119,8 @@
   },
   {
    "question_id": "CFA1-ETH-A37db53c8",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-01",
@@ -4250,7 +4130,7 @@
    "options": [
     "A) A lack of technical knowledge about the fund's features.",
     "B) A deliberate decision to break the law for personal gain.",
-    "C) Overconfidence in her own ethics combined with situational influences such as short-term pressure."
+    "C) Overconfidence in her ethics together with short-term pressure."
    ],
    "correct_answer": "C",
    "explanation": "People tend to overrate their own ethics, and situational influences such as targets, bonuses and short-term pressure can lead them to act in ways they would normally reject, often without noticing. Nothing in the case suggests Priya lacked knowledge (A) or consciously chose to break the law (B).",
@@ -4262,20 +4142,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-A29bc718f",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-02",
@@ -4283,7 +4155,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which statement about the scope of the CFA Institute Code of Ethics and Standards of Professional Conduct is most accurate?",
    "options": [
-    "A) They apply to all CFA Institute members and to candidates in the CFA Program, whether or not they hold the charter.",
+    "A) They apply to all CFA Institute members and to CFA Program candidates.",
     "B) They apply only to members who have been awarded the CFA charter.",
     "C) They apply only to members working in jurisdictions without securities regulation."
    ],
@@ -4297,15 +4169,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-Ac6056146",
@@ -4484,14 +4348,14 @@
   },
   {
    "question_id": "CFA1-ETH-A0c8ac282",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-03",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Which of the following personal actions by a CFA charterholder is most likely to violate Standard I(D) Misconduct?",
+   "stem": "Which of the following actions by a CFA charterholder is most likely to violate Standard I(D) Misconduct?",
    "options": [
     "A) Being convicted of falsifying expense reports at a former employer.",
     "B) Being arrested once at a peaceful protest for an act of civil disobedience that involved no dishonesty.",
@@ -4507,20 +4371,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-A00040467",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-04",
@@ -4528,8 +4384,8 @@
    "answer_type": "multiple_choice",
    "stem": "Analyst Kenji combines public filings, store-traffic counts he gathered himself, and supplier comments on well-known industry trends. He concludes that Delmora Retail will miss its earnings forecast and issues a sell recommendation. Has Kenji violated Standard II(A) Material Nonpublic Information?",
    "options": [
-    "A) Yes, because his conclusion is material and not yet known to the market.",
-    "B) No, because he reached the conclusion by combining public information and nonmaterial nonpublic information under the mosaic theory.",
+    "A) Yes, because his conclusion is material and was not yet known to the market.",
+    "B) No, because he combined public information with nonmaterial nonpublic information (mosaic theory).",
     "C) Yes, because he must first get the company to confirm his conclusion publicly."
    ],
    "correct_answer": "B",
@@ -4542,15 +4398,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-A6914c9a1",
@@ -4659,8 +4507,8 @@
   },
   {
    "question_id": "CFA1-ETH-A51282952",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-05",
@@ -4668,8 +4516,8 @@
    "answer_type": "multiple_choice",
    "stem": "Hartwell Asset Management receives a small allocation of a heavily oversubscribed IPO. The portfolio manager gives all the shares to the firm's three highest-fee clients, although the issue is suitable for many smaller accounts. Under Standard III(B) Fair Dealing, this allocation is:",
    "options": [
-    "A) a violation, because shares should be allocated fairly, for example pro rata, among all accounts for which the issue is suitable.",
-    "B) acceptable, because firms may favour clients who pay the highest fees.",
+    "A) a violation, because shares should be allocated fairly, such as pro rata, among suitable accounts.",
+    "B) acceptable, because firms are entitled to favour clients who pay the highest fees.",
     "C) acceptable, as long as the smaller clients are told about the allocation afterwards."
    ],
    "correct_answer": "A",
@@ -4682,15 +4530,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-A38e0f003",
@@ -4729,8 +4569,8 @@
   },
   {
    "question_id": "CFA1-ETH-A581ac51f",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-05",
@@ -4738,9 +4578,9 @@
    "answer_type": "multiple_choice",
    "stem": "In marketing material, portfolio manager Ines shows the five-year return of the firm's best-performing account under the heading 'Our equity strategy return', without noting that other accounts in the same strategy did worse. Which statement is most accurate?",
    "options": [
-    "A) There is no violation, because the figure is accurate for that account.",
+    "A) There is no violation, because the figure is accurate for that one account and nothing false is stated.",
     "B) There is no violation, provided the firm does not claim compliance with GIPS.",
-    "C) This violates Standard III(D) Performance Presentation, because it gives a misleading picture of the strategy's results."
+    "C) This violates Standard III(D) Performance Presentation, because it misleads about the strategy's results."
    ],
    "correct_answer": "C",
    "explanation": "Standard III(D) requires performance information to be fair, accurate and complete. Presenting one hand-picked account as the strategy's return is misleading even if the number is accurate for that account. The Standard applies to all members whether or not the firm claims GIPS compliance.",
@@ -4752,15 +4592,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-A7220f330",
@@ -4834,8 +4666,8 @@
   },
   {
    "question_id": "CFA1-ETH-Aaef06e2f",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-06",
@@ -4844,8 +4676,8 @@
    "stem": "Gregor is promoted to head of trading and finds that his firm has no procedures for monitoring employees' personal trading. Under Standard IV(C) Responsibilities of Supervisors, what is his most appropriate action?",
    "options": [
     "A) Accept the role and rely on each trader's judgment until a problem arises.",
-    "B) Resign from the firm immediately.",
-    "C) Decline in writing to accept supervisory responsibility until adequate compliance procedures are in place, and urge the firm to adopt them."
+    "B) Resign from the firm immediately and tell the regulator about the missing procedures.",
+    "C) Decline in writing to accept supervision until adequate procedures exist, and urge the firm to adopt them."
    ],
    "correct_answer": "C",
    "explanation": "Supervisors must make reasonable efforts to prevent and detect violations, which requires an adequate compliance system. If none exists, the member should decline supervisory responsibility in writing until one is adopted, and push for it. Waiting for problems (A) fails the duty to prevent them, and the Standard does not require resignation (B).",
@@ -4857,20 +4689,12 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-A71f27dfd",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-06",
@@ -4878,7 +4702,7 @@
    "answer_type": "multiple_choice",
    "stem": "Analyst Freya finds that her employer is systematically overcharging clients. After raising it internally with no result, she reports the matter to the securities regulator. Does this breach her duty under Standard IV(A) Loyalty?",
    "options": [
-    "A) No, because loyalty to an employer does not require taking part in or concealing conduct that harms clients or markets.",
+    "A) No, because loyalty to an employer does not require concealing conduct that harms clients or markets.",
     "B) Yes, because members must never disclose employer information to outside parties.",
     "C) Yes, unless she resigns before making the report."
    ],
@@ -4892,15 +4716,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-A6b424554",
@@ -5044,38 +4860,30 @@
   },
   {
    "question_id": "CFA1-ETH-Aa5f1d223",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-08",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Analyst Noor owns a large personal stake in Quillon Software and is about to publish a buy recommendation on the stock. Under Standard VI(A) Disclosure of Conflicts, what must she do?",
+   "stem": "Analyst Noor owns a large personal stake in Quillon Software and is about to publish a buy recommendation on the stock. Under Standard VI(A), Avoid or Disclose Conflicts, which action satisfies the Standard while she keeps her shares?",
    "options": [
-    "A) Sell her shares before publishing, because owning them is prohibited.",
+    "A) Tell her compliance department about the stake and leave it out of the report, because owning the shares is allowed.",
     "B) Nothing, provided she believes the recommendation is objective.",
     "C) Disclose her ownership prominently and in plain language in the report."
    ],
    "correct_answer": "C",
-   "explanation": "Standard VI(A) requires full, fair, prominent disclosure of matters that could reasonably impair objectivity, such as owning the stock being recommended. The Standard requires disclosure; it does not ban ownership (A). Her own belief in her objectivity does not remove the need to disclose (B).",
+   "explanation": "Standard VI(A) requires members to avoid a conflict or make full, fair and prominent disclosure of matters that could reasonably impair objectivity, such as owning the stock being recommended. The Standard does not ban ownership, so she may keep the shares if she discloses them to the readers of the report (C). Telling only compliance (A) leaves readers uninformed, and her own belief in her objectivity does not remove the need to disclose (B).",
    "distractors": {
-    "A": "Believing conflicts must always be removed rather than disclosed.",
+    "A": "Believing that internal disclosure to compliance satisfies the duty owed to readers of the report.",
     "B": "Believing personal confidence in one's objectivity makes disclosure unnecessary."
    },
    "generator": "claude-authored-v1",
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-A5383723e",
@@ -5114,8 +4922,8 @@
   },
   {
    "question_id": "CFA1-ETH-A598971a3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-08",
@@ -5123,9 +4931,9 @@
    "answer_type": "multiple_choice",
    "stem": "Financial planner Elodie receives a fee from Westvale Tax Advisers for every client she refers to them. Under Standard VI(C) Referral Fees, to whom must she disclose this arrangement?",
    "options": [
-    "A) Only to her employer.",
+    "A) To her employer, but not to clients, who are not parties to the fee.",
     "B) To her employer, clients and prospective clients, before entering into any formal agreement for services.",
-    "C) Only to clients who actually use Westvale, after the referral."
+    "C) To clients who actually use Westvale, after the referral is made."
    ],
    "correct_answer": "B",
    "explanation": "Standard VI(C) requires disclosure of referral compensation to the employer, clients and prospective clients before any formal agreement for services, so they can judge the recommendation and its cost. Telling only the employer (A), or telling clients only after the referral (C), comes too late or leaves out parties who must be told.",
@@ -5137,26 +4945,18 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-A5e7cdb94",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Research analyst Theo's firm is lead underwriter for an upcoming bond issue by Kestrel Energy. Theo is writing a favourable report on Kestrel. Which action best satisfies Standard VI(A) Disclosure of Conflicts?",
+   "stem": "Research analyst Theo's firm is lead underwriter for an upcoming bond issue by Kestrel Energy. Theo is writing a favourable report on Kestrel. Which action best satisfies Standard VI(A), Avoid or Disclose Conflicts?",
    "options": [
     "A) Leave out the underwriting role, because it involves the firm rather than Theo personally.",
     "B) Disclose the underwriting role only to the compliance department.",
@@ -5172,15 +4972,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-A5acab577",
@@ -5289,16 +5081,16 @@
   },
   {
    "question_id": "CFA1-ETH-A359147c0",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-10",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Wealth manager Corin sees that a client's account appears to be used to move funds from illegal activity. Applicable law requires suspicious activity to be reported. A colleague says Standard III(E) Preservation of Confidentiality forbids disclosing anything about the client. What is the best course of action?",
    "options": [
-    "A) Report as the law requires, because Standard III(E) allows disclosure when the information concerns a client's illegal activities or when disclosure is required by law.",
+    "A) Report as the law requires.",
     "B) Keep the information confidential, because the duty of confidentiality to clients overrides legal reporting duties.",
     "C) Close the account quietly and say nothing, which satisfies both confidentiality and the law."
    ],
@@ -5312,29 +5104,21 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-A794f3acb",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "ETH",
    "domain": "Ethical and Professional Standards",
    "skill_id": "CFA1-ETH-10",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Analyst Sofia rates Pelham Chemicals a 'sell'. Her firm's head of investment banking, hoping to win Pelham's next equity offering, asks her to change the rating to 'hold' without any new analysis. What should Sofia do?",
    "options": [
     "A) Change the rating, because Standard IV(A) Loyalty requires her to act in her employer's interest.",
-    "B) Keep the rating her analysis supports, because Standard I(B) Independence and Objectivity requires her to resist pressure that would compromise her judgment.",
+    "B) Keep the rating her analysis supports, because Standard I(B) requires her to resist the pressure.",
     "C) Change the rating but disclose the investment banking relationship in the report."
    ],
    "correct_answer": "B",
@@ -5347,15 +5131,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-ETH-A58f60654",
@@ -5639,8 +5415,8 @@
   },
   {
    "question_id": "CFA1-FI-A59077562",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FI",
    "domain": "Fixed Income",
    "skill_id": "CFA1-FI-07",
@@ -5653,7 +5429,7 @@
     "C) The current yield"
    ],
    "correct_answer": "B",
-   "explanation": "Yield to worst is the lowest of the yields to each possible redemption date. At a price of 108 the investor loses 6 of premium by call in three years (redeemed at 102), a much quicker loss than amortising it over ten years, so the yield to call is lower than the yield to maturity (roughly 4.8% versus about 6.0%). The current yield (7/108, about 6.5%) is higher than both and is not a redemption yield at all.",
+   "explanation": "Yield to worst is the lowest of the yields to each possible redemption date. At a price of 108 the investor loses 6 of premium by call in three years (redeemed at 102), a much quicker loss than amortising it over ten years, so the yield to call is lower than the yield to maturity (roughly 4.7% versus about 5.9%). The current yield (7/108, about 6.5%) is higher than both and is not a redemption yield at all.",
    "distractors": {
     "A": "Assuming holding to maturity is the conservative case, ignoring that the issuer would call a 7% bond priced well above its call price.",
     "C": "Treating current yield as the worst case; it ignores the redemption price, here the premium loss, so it overstates return."
@@ -5662,15 +5438,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-FI-A9e89b5ce",
@@ -5884,14 +5652,14 @@
   },
   {
    "question_id": "CFA1-FI-A6200850c",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FI",
    "domain": "Fixed Income",
    "skill_id": "CFA1-FI-12",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Bonds A and B have the same price, yield to maturity and modified duration, but bond A has higher convexity. Which statement about a large parallel shift in yields is correct?",
+   "stem": "Option-free bonds A and B have the same price, yield to maturity and modified duration, but bond A has higher convexity. Which statement about a large parallel shift in yields is correct?",
    "options": [
     "A) Bond A outperforms bond B whether yields rise or fall.",
     "B) Bond A outperforms bond B only if yields fall.",
@@ -5907,15 +5675,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-FI-A2c195a0d",
@@ -6129,8 +5889,8 @@
   },
   {
    "question_id": "CFA1-FI-A44f0d1ee",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FI",
    "domain": "Fixed Income",
    "skill_id": "CFA1-FI-18",
@@ -6146,21 +5906,13 @@
    "explanation": "Credit card balances are non-amortising and revolving. During the lockout or revolving period, principal collections are reinvested in new receivables so the notes' outstanding principal does not decline. Principal only starts to be repaid in the amortisation period.",
    "distractors": {
     "B": "Applying the pass-through logic of amortising mortgage pools, where principal collected is paid to investors.",
-    "C": "Applying the sequential pay-down of amortising auto loan ABS, which have no revolving period."
+    "C": "Applying the sequential pay-down of amortising auto loan ABS, which typically amortise from issuance."
    },
    "generator": "claude-authored-v1",
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-FI-A83b28a08",
@@ -6444,8 +6196,8 @@
   },
   {
    "question_id": "CFA1-FSA-A7afe923a",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FSA",
    "domain": "Financial Statement Analysis",
    "skill_id": "CFA1-FSA-04",
@@ -6458,7 +6210,7 @@
     "C) Interest paid as a financing activity and dividends paid as an operating activity."
    ],
    "correct_answer": "B",
-   "explanation": "Under US GAAP, interest paid is an operating cash flow because interest expense is deducted in arriving at net income, while dividends paid to shareholders are a financing cash flow. A applies a financing classification for interest, which is a permitted option under IFRS but not under US GAAP. C reverses the logic and is not permitted under US GAAP for dividends.",
+   "explanation": "Under US GAAP, interest paid is an operating cash flow because interest expense is deducted in arriving at net income, while dividends paid to shareholders are a financing cash flow. A applies a financing classification for interest, which is the IFRS treatment some firms use but is not the US GAAP classification. C reverses the logic and is not permitted under US GAAP for dividends.",
    "distractors": {
     "A": "Applying the IFRS option of classifying interest paid as financing to a US GAAP firm.",
     "C": "Reversing the treatment: treating dividends as an operating cost of doing business."
@@ -6467,15 +6219,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-FSA-A4a7a539f",
@@ -6619,8 +6363,8 @@
   },
   {
    "question_id": "CFA1-FSA-Ac95b02b4",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FSA",
    "domain": "Financial Statement Analysis",
    "skill_id": "CFA1-FSA-06",
@@ -6633,7 +6377,7 @@
     "C) 18"
    ],
    "correct_answer": "A",
-   "explanation": "FIFO inventory is 400 + 60 = 460. The higher inventory raises pre-tax income over time by 60, but this brings an extra tax liability of 60 x 30% = 18. Equity rises by the after-tax amount: 60 x (1 - 0.30) = 42. B ignores the tax effect. C is only the deferred tax liability.",
+   "explanation": "FIFO inventory is 400 + 60 = 460. The higher inventory means cumulative pre-tax income to date would have been 60 higher, but this brings an extra tax liability of 60 x 30% = 18. Equity rises by the after-tax amount: 60 x (1 - 0.30) = 42. B ignores the tax effect. C is only the deferred tax liability.",
    "distractors": {
     "B": "Ignoring the tax effect of the restatement.",
     "C": "Reporting the tax liability instead of the after-tax equity change."
@@ -6642,15 +6386,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-FSA-Affa153c0",
@@ -6724,21 +6460,21 @@
   },
   {
    "question_id": "CFA1-FSA-A6e7ba4ac",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "FSA",
    "domain": "Financial Statement Analysis",
    "skill_id": "CFA1-FSA-08",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A company issued a bond with face value 1,000,000 and a 6% annual coupon. The effective interest rate at issuance was 8%. At the start of Year 3 the bond's carrying amount is 900,000. Using the effective interest method, what is the carrying amount at the end of Year 3, after the coupon is paid?",
+   "stem": "A company issued a bond with face value 1,000,000 and a 6% annual coupon. The effective interest rate at issuance was 8%. At the start of Year 3, with six years remaining, the bond's carrying amount is 907,542. Using the effective interest method, what is the carrying amount at the end of Year 3, after the coupon is paid?",
    "options": [
-    "A) 912,000",
-    "B) 972,000",
-    "C) 888,000"
+    "A) 920,146",
+    "B) 980,146",
+    "C) 894,939"
    ],
    "correct_answer": "A",
-   "explanation": "Interest expense = 900,000 x 8% = 72,000. The coupon paid is 1,000,000 x 6% = 60,000. The difference of 12,000 is discount amortisation and is added to the carrying amount: 900,000 + 12,000 = 912,000. B adds the whole interest expense and ignores the cash coupon paid. C subtracts the amortisation, but a discount bond's carrying amount rises toward face value.",
+   "explanation": "Interest expense = 907,542 x 8% = 72,603. The coupon paid is 1,000,000 x 6% = 60,000. The difference of 12,603 is discount amortisation and is added to the carrying amount: 907,542 + 12,603 = 920,146. B adds the whole interest expense and ignores the cash coupon paid. C subtracts the amortisation, but a discount bond's carrying amount rises toward face value.",
    "distractors": {
     "B": "Adding the full interest expense without deducting the cash coupon.",
     "C": "Subtracting discount amortisation instead of adding it."
@@ -6747,15 +6483,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-FSA-Ab0766e6b",
@@ -7144,12 +6872,12 @@
   },
   {
    "question_id": "CFA1-PC-Adeeaf1f3",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "PC",
    "domain": "Portfolio Construction",
    "skill_id": "CFA1-PC-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Two risky assets have return standard deviations of 10% (Asset L) and 30% (Asset H), and their returns are perfectly negatively correlated (correlation -1). What weight in Asset L produces a portfolio with zero standard deviation?",
    "options": [
@@ -7167,15 +6895,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-PC-Ae1757a8e",
@@ -7704,8 +7424,8 @@
   },
   {
    "question_id": "CFA1-PC-Aa00afa0f",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "PC",
    "domain": "Portfolio Construction",
    "skill_id": "CFA1-PC-05",
@@ -7713,9 +7433,9 @@
    "answer_type": "multiple_choice",
    "stem": "An adviser distinguishes cognitive errors from emotional biases when planning how to work with clients. Which statement is most consistent with the standard distinction?",
    "options": [
-    "A) Cognitive errors come from faulty reasoning or memory and can often be reduced with better information and training, while emotional biases come from feelings and are harder to correct, so advisers often adapt to them.",
+    "A) Cognitive errors come from faulty reasoning or memory and can often be reduced with better information, while emotional biases come from feelings and are harder to correct, so advisers often adapt to them.",
     "B) Emotional biases come from faulty reasoning and are easily corrected with education, while cognitive errors come from feelings and must be accommodated.",
-    "C) Both are corrected equally well by education, so an adviser should always try to eliminate them before investing."
+    "C) Both are corrected equally well by education, so an adviser should try to eliminate them before investing."
    ],
    "correct_answer": "A",
    "explanation": "Cognitive errors arise from reasoning or memory mistakes, so better data, training and structured processes can often reduce them. Emotional biases arise spontaneously from feelings and are more resistant to correction, so advisers frequently moderate their effects by adapting the portfolio to the client. B reverses the two categories. C wrongly treats both as equally correctable.",
@@ -7727,15 +7447,7 @@
    "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
    "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
    "author": "claude-authored",
-   "reviewer": "Atif (delegated, AI-verified)",
-   "validation_results": {
-    "approval": {
-     "approval_id": "approved-2026-11-12-cfa",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-cfa-v1",
-     "provisional": true
-    }
-   }
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "CFA1-PC-A19724c8a",

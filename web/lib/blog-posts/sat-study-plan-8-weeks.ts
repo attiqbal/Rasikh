@@ -1,0 +1,47 @@
+import type { BlogPost } from "../blog.ts";
+
+export const post: BlogPost = {
+  slug: "sat-study-plan-8-weeks",
+  title: "An 8-week Digital SAT study plan you can adjust",
+  metaTitle: "8-week Digital SAT study plan (week by week)",
+  description: "A week-by-week outline for eight weeks of Digital SAT preparation: baseline, skill work, timed mocks, review and a calm final week. No score promises.",
+  exam: "sat",
+  audience: "Students with about two months before a test date",
+  published: "2026-12-03",
+  updated: "2026-12-03",
+  keyPoints: [
+    "Start with a baseline test, then spend most of your time on the skills where you lose the most points.",
+    "Take a full timed mock about every two weeks, and review each one properly.",
+    "Keep the last week light: review your error log, rest and practice the test-day routine.",
+    "This is an outline, not a guarantee. Change it to fit your school schedule and starting point.",
+  ],
+  blocks: [
+    { t: "p", text: "Eight weeks is enough time to cover the test's skills and still repeat them. It is also short enough that you cannot afford to study everything equally. The plan below spends your time where it helps most." },
+    { t: "h2", text: "Before week 1" },
+    { t: "p", text: "Pick your test date, and a [target score](/blog/choosing-a-target-sat-score) from your college list. Decide on a regular study slot you can keep: 45 to 90 minutes on five days a week is a common, realistic load. Consistency beats a heroic weekend." },
+    { t: "h2", text: "The weeks" },
+    { t: "table", head: ["Week", "Focus", "What to do"], rows: [
+      ["1", "Baseline", "Take a full timed practice test. Mark every miss as knowledge gap, careless slip or time problem. List your five weakest skills."],
+      ["2", "Skills, round 1", "Study your weakest skills with a lesson and a short practice set for each. Add each miss to your error log."],
+      ["3", "Skills, round 2", "Continue with the next group of skills. Practice Reading and Writing in 27-question blocks and Math in 22-question blocks, with a timer."],
+      ["4", "Mock 2", "Take a second full timed mock. Compare section scores with week 1. Rebuild your skill list from the new misses."],
+      ["5", "Targeted repair", "Spend most of the week on the skills still costing you points. Redo old misses without looking at the answer."],
+      ["6", "Pace and stamina", "Time every set to your per-question average. Do one full Math and one full Reading and Writing section in one sitting."],
+      ["7", "Mock 3", "Take a third full mock under real conditions: same time of day, no phone, a 10-minute break. Review it fully and fix the top three issues."],
+      ["8", "Taper", "Review your error log and formula sheet, keep sets short, sleep well and rehearse the test-day routine: documents, device, calculator."],
+    ] },
+    { t: "h2", text: "Rules that keep the plan honest" },
+    { t: "ul", items: [
+      "**Review is half the work.** A mock you do not review teaches you very little. Spend as long reviewing as you did taking it.",
+      "**Redo, do not just reread.** Return to missed questions a few days later and solve them again from scratch.",
+      "**Change the plan, not the goal.** If a skill takes longer than expected, move something else, not your rest days.",
+      "**Do not compare mock scores to official ones.** [Practice scores are estimates](/blog/sat-score-explained). Watch the trend instead.",
+    ] },
+    { t: "h2", text: "If you have more or less time" },
+    { t: "p", text: "With four weeks, do the baseline, two weeks of skill repair and one mock in the middle, then taper. With twelve weeks, add a skills round and a fourth mock, and slow the pace. The structure stays the same: measure, repair, test again." },
+    { t: "p", text: "Examutor's study plans build this calendar for you from your starting check and show a missed day as catch-up work, but you can follow the outline above with any good materials." },
+  ],
+  sources: [{ label: "College Board: SAT test structure", url: "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure" }],
+  related: ["sat-time-per-question", "learn-from-your-mistakes", "choosing-a-target-sat-score"],
+  cta: { label: "Get a study plan from a free starting check", href: "/sign-up" },
+};

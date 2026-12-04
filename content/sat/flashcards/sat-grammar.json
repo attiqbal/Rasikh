@@ -1,175 +1,182 @@
 {
- "id": "sat-grammar",
- "exam": "sat",
- "kind": "rule",
- "title": "Grammar and punctuation rules",
- "blurb": "The sentence-boundary and agreement rules behind most Standard English questions.",
- "skills": [
-  "RW-SEC-01"
- ],
- "version": 1,
- "status": "draft",
- "source": "original",
- "review": {
-  "reviewed_by": null,
-  "reviewed_at": null
- },
- "cards": [
-  {
-   "id": "SAT-GRM-001",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-SEC-01",
-   "front": "What can a period or a semicolon join?",
-   "back": "Two complete sentences (independent clauses). Each side must be able to stand alone.",
-   "example": "The lab closed early; the samples stayed frozen."
+  "id": "sat-grammar",
+  "exam": "sat",
+  "kind": "rule",
+  "title": "Grammar and punctuation rules",
+  "blurb": "The sentence-boundary and agreement rules behind most Standard English questions.",
+  "skills": [
+    "RW-SEC-01"
+  ],
+  "version": 2,
+  "status": "approved",
+  "source": "original",
+  "review": {
+    "reviewed_by": "Atif (owner release approval 2026-12-03)",
+    "reviewed_at": "2026-12-03",
+    "method": "owner-release-v1"
   },
-  {
-   "id": "SAT-GRM-002",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-SEC-01",
-   "front": "Comma splice",
-   "back": "Two complete sentences joined by only a comma. Fix with a period, a semicolon, or a comma plus FANBOYS (for, and, nor, but, or, yet, so).",
-   "example": "Wrong: It rained, we stayed in. Right: It rained, so we stayed in."
-  },
-  {
-   "id": "SAT-GRM-003",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-SEC-01",
-   "front": "What must come before a colon?",
-   "back": "A complete sentence. After it: a list, an explanation, or an example of what came before.",
-   "example": "She packed one thing: her notebook."
-  },
-  {
-   "id": "SAT-GRM-004",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-SEC-01",
-   "front": "Dash pairs and comma pairs",
-   "back": "A side remark set off in the middle of a sentence needs matching marks on both sides: two commas or two dashes, never one of each."
-  },
-  {
-   "id": "SAT-GRM-005",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-SEC-01",
-   "front": "Comma before \"which\" but not before \"that\"",
-   "back": "\"Which\" adds extra information and takes a comma. \"That\" picks out which one and takes no comma.",
-   "example": "The bridge, which opened in 1990, is closing. The bridge that opened in 1990 is closing."
-  },
-  {
-   "id": "SAT-GRM-006",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-SEC-01",
-   "front": "Semicolon plus a conjunctive adverb",
-   "back": "Join two sentences with \"; however,\" \"; therefore,\" or \"; moreover,\" and a comma after the adverb."
-  },
-  {
-   "id": "SAT-GRM-007",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-SEC-01",
-   "front": "Commas in a list with internal commas",
-   "back": "Use semicolons between the items.",
-   "example": "They visited Lima, Peru; Quito, Ecuador; and Bogotá, Colombia."
-  },
-  {
-   "id": "SAT-GRM-008",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-SEC-01",
-   "front": "Never put a single comma between...",
-   "back": "...a subject and its verb, or a verb and its object.",
-   "example": "Wrong: The students in the back row, laughed."
-  },
-  {
-   "id": "SAT-GRM-009",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-SEC-01",
-   "front": "Punctuation with a title or name right after a noun",
-   "back": "If the name is essential (there are many), no commas. If it is the only one, use commas.",
-   "example": "The poet Ana Ruiz read first (one of many poets). My only sister, Lena, read second."
-  },
-  {
-   "id": "SAT-GRM-010",
-   "v": 1,
-   "level": "easy",
-   "skill": "RW-SEC-02",
-   "front": "Subject-verb agreement across a long phrase",
-   "back": "Find the true subject and ignore the phrase in between.",
-   "example": "The box of old letters is (not are) heavy."
-  },
-  {
-   "id": "SAT-GRM-011",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-SEC-02",
-   "front": "Each, every, everyone, neither",
-   "back": "These are singular and take a singular verb and pronoun.",
-   "example": "Each of the players has (not have) a locker."
-  },
-  {
-   "id": "SAT-GRM-012",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-SEC-02",
-   "front": "Pronoun agreement",
-   "back": "A pronoun must match the noun it replaces in number. \"The company\" is singular, so it takes \"its\".",
-   "example": "The company raised its prices."
-  },
-  {
-   "id": "SAT-GRM-013",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-SEC-02",
-   "front": "Its versus it's; their versus they're",
-   "back": "It's = it is. Its = belonging to it. They're = they are. Their = belonging to them."
-  },
-  {
-   "id": "SAT-GRM-014",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-SEC-02",
-   "front": "Dangling modifier",
-   "back": "An opening describing phrase must be followed right away by the thing it describes.",
-   "example": "Wrong: Running late, the bus left without me. Right: Running late, I missed the bus."
-  },
-  {
-   "id": "SAT-GRM-015",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-SEC-02",
-   "front": "Parallel structure",
-   "back": "Items in a list or a comparison take the same form.",
-   "example": "She likes hiking, swimming and reading (not \"to read\")."
-  },
-  {
-   "id": "SAT-GRM-016",
-   "v": 1,
-   "level": "medium",
-   "skill": "RW-SEC-02",
-   "front": "Verb tense consistency",
-   "back": "Keep the tense the passage uses unless the timeline changes. Look for time words like \"in 1850\" or \"now\"."
-  },
-  {
-   "id": "SAT-GRM-017",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-SEC-02",
-   "front": "Possessive plural nouns",
-   "back": "Add an apostrophe after the s for plural nouns ending in s: the students' work. For plurals without s: the children's work."
-  },
-  {
-   "id": "SAT-GRM-018",
-   "v": 1,
-   "level": "hard",
-   "skill": "RW-SEC-02",
-   "front": "Who versus whom",
-   "back": "Who is a subject (who did it). Whom is an object (to whom, for whom). Test: he means who, him means whom."
-  }
- ]
+  "cards": [
+    {
+      "id": "SAT-GRM-001",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-SEC-01",
+      "front": "What can a period or a semicolon join?",
+      "back": "Two complete sentences (independent clauses). Each side must be able to stand alone.",
+      "example": "The lab closed early; the samples stayed frozen."
+    },
+    {
+      "id": "SAT-GRM-002",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-SEC-01",
+      "front": "Comma splice",
+      "back": "Two complete sentences joined by only a comma. Fix with a period, a semicolon, or a comma plus FANBOYS (for, and, nor, but, or, yet, so).",
+      "example": "Wrong: It rained, we stayed in. Right: It rained, so we stayed in."
+    },
+    {
+      "id": "SAT-GRM-003",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-SEC-01",
+      "front": "What must come before a colon?",
+      "back": "A complete sentence. After it: a list, an explanation, or an example of what came before.",
+      "example": "She packed one thing: her notebook."
+    },
+    {
+      "id": "SAT-GRM-004",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-SEC-01",
+      "front": "Dash pairs and comma pairs",
+      "back": "A side remark set off in the middle of a sentence needs matching marks on both sides: two commas or two dashes, never one of each.",
+      "example": "The old bridge, built in 1902, still carries traffic. Not: The old bridge, built in 1902 - still carries traffic."
+    },
+    {
+      "id": "SAT-GRM-005",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-SEC-01",
+      "front": "Comma before \"which\" but not before \"that\"",
+      "back": "\"Which\" adds extra information and takes a comma. \"That\" picks out which one and takes no comma.",
+      "example": "The bridge, which opened in 1990, is closing. The bridge that opened in 1990 is closing."
+    },
+    {
+      "id": "SAT-GRM-006",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-SEC-01",
+      "front": "Semicolon plus a conjunctive adverb",
+      "back": "Join two sentences with \"; however,\" \"; therefore,\" or \"; moreover,\" and a comma after the adverb.",
+      "example": "The road was closed; however, the shop stayed open."
+    },
+    {
+      "id": "SAT-GRM-007",
+      "v": 1,
+      "level": "hard",
+      "skill": "RW-SEC-01",
+      "front": "Commas in a list with internal commas",
+      "back": "Use semicolons between the items.",
+      "example": "They visited Lima, Peru; Quito, Ecuador; and Bogotá, Colombia."
+    },
+    {
+      "id": "SAT-GRM-008",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-SEC-01",
+      "front": "Never put a single comma between...",
+      "back": "...a subject and its verb, or a verb and its object.",
+      "example": "Wrong: The students in the back row, laughed."
+    },
+    {
+      "id": "SAT-GRM-009",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-SEC-01",
+      "front": "Punctuation with a title or name right after a noun",
+      "back": "If the name is essential (there are many), no commas. If it is the only one, use commas.",
+      "example": "The poet Ana Ruiz read first (one of many poets). My only sister, Lena, read second."
+    },
+    {
+      "id": "SAT-GRM-010",
+      "v": 1,
+      "level": "easy",
+      "skill": "RW-SEC-02",
+      "front": "Subject-verb agreement across a long phrase",
+      "back": "Find the true subject and ignore the phrase in between.",
+      "example": "The box of old letters is (not are) heavy."
+    },
+    {
+      "id": "SAT-GRM-011",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-SEC-02",
+      "front": "Each, every, everyone, neither",
+      "back": "These are singular and take a singular verb and pronoun.",
+      "example": "Each of the players has (not have) a locker."
+    },
+    {
+      "id": "SAT-GRM-012",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-SEC-02",
+      "front": "Pronoun agreement",
+      "back": "A pronoun must match the noun it replaces in number. \"The company\" is singular, so it takes \"its\".",
+      "example": "The company raised its prices."
+    },
+    {
+      "id": "SAT-GRM-013",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-SEC-02",
+      "front": "Its versus it's; their versus they're",
+      "back": "It's = it is. Its = belonging to it. They're = they are. Their = belonging to them.",
+      "example": "The dog wagged its tail. It's a friendly dog, and they're proud of their garden."
+    },
+    {
+      "id": "SAT-GRM-014",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-SEC-02",
+      "front": "Dangling modifier",
+      "back": "An opening describing phrase must be followed right away by the thing it describes.",
+      "example": "Wrong: Running late, the bus left without me. Right: Running late, I missed the bus."
+    },
+    {
+      "id": "SAT-GRM-015",
+      "v": 1,
+      "level": "medium",
+      "skill": "RW-SEC-02",
+      "front": "Parallel structure",
+      "back": "Items in a list or a comparison take the same form.",
+      "example": "She likes hiking, swimming and reading (not \"to read\")."
+    },
+    {
+      "id": "SAT-GRM-016",
+      "v": 2,
+      "level": "medium",
+      "skill": "RW-SEC-02",
+      "front": "Verb tense consistency",
+      "back": "Keep the tense the passage uses unless the timeline changes. Look for time words like \"in 1850\" or \"now\".",
+      "example": "In 1850 the town grew quickly, and by 1860 it had a school. Today it is quiet."
+    },
+    {
+      "id": "SAT-GRM-017",
+      "v": 2,
+      "level": "hard",
+      "skill": "RW-SEC-02",
+      "front": "Possessive plural nouns",
+      "back": "Add an apostrophe after the s for plural nouns ending in s: the students' work. For plurals without s: the children's work.",
+      "example": "The students' lockers are in the hall; the children's coats are by the door."
+    },
+    {
+      "id": "SAT-GRM-018",
+      "v": 2,
+      "level": "hard",
+      "skill": "RW-SEC-02",
+      "front": "Who versus whom",
+      "back": "Who is a subject (who did it). Whom is an object (to whom, for whom). Test: he means who, him means whom.",
+      "example": "Who wrote the report? To whom should I send it? (He wrote it, so who; send it to him, so whom.)"
+    }
+  ]
 }

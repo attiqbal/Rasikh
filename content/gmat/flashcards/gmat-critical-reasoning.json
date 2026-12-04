@@ -5,21 +5,27 @@
  "title": "Critical reasoning moves",
  "blurb": "Arguments, gaps and the answers that fill or widen them.",
  "skills": [
-  "GM-VR-03"
+  "GM-VR-03",
+  "GM-VR-04",
+  "GM-VR-05",
+  "GM-VR-06",
+  "GM-VR-07",
+  "GM-VR-01"
  ],
- "version": 1,
- "status": "draft",
+ "version": 2,
+ "status": "approved",
  "source": "original",
  "review": {
-  "reviewed_by": null,
-  "reviewed_at": null
+  "reviewed_by": "Atif (owner release approval 2026-12-03)",
+  "reviewed_at": "2026-12-03",
+  "method": "owner-release-v1"
  },
  "cards": [
   {
    "id": "GM-CR-001",
-   "v": 1,
+   "v": 2,
    "level": "easy",
-   "skill": "GM-VR-03",
+   "skill": "GM-VR-07",
    "front": "Parts of an argument",
    "back": "Premises (evidence), a conclusion (the main claim) and assumptions (unstated links the conclusion needs)."
   },
@@ -105,25 +111,25 @@
   },
   {
    "id": "GM-CR-012",
-   "v": 1,
+   "v": 2,
    "level": "medium",
-   "skill": "GM-VR-02",
+   "skill": "GM-VR-06",
    "front": "Inference questions",
    "back": "The right answer must be true from the passage. Avoid choices that only might be true."
   },
   {
    "id": "GM-CR-013",
-   "v": 1,
+   "v": 2,
    "level": "medium",
-   "skill": "GM-VR-02",
+   "skill": "GM-VR-06",
    "front": "Resolve the paradox",
    "back": "Find a fact that lets both surprising statements be true at once."
   },
   {
    "id": "GM-CR-014",
-   "v": 1,
+   "v": 2,
    "level": "hard",
-   "skill": "GM-VR-02",
+   "skill": "GM-VR-07",
    "front": "Boldface questions",
    "back": "Label each bold part as evidence, conclusion, or opposing point before reading the choices."
   },
@@ -142,6 +148,39 @@
    "skill": "GM-VR-01",
    "front": "Extreme words in reading answers",
    "back": "always, never, only, all: these are often wrong unless the passage is just as strong."
+  },
+  {
+   "id": "GM-CR-017",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-VR-07",
+   "front": "Main conclusion questions",
+   "back": "The main conclusion is the claim the rest of the argument is there to support. Test a sentence with 'because': if the others back it up, it is the conclusion."
+  },
+  {
+   "id": "GM-CR-018",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-07",
+   "front": "Role of a statement",
+   "back": "Say what the statement does (evidence, the main claim, a claim the author rejects, background) before you read the choices, then match your label."
+  },
+  {
+   "id": "GM-CR-019",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-06",
+   "front": "Must be true versus could be true",
+   "back": "A must-be-true answer follows from the statements with no extra assumption. 'Could be true' is not enough, and words such as all, only and never usually go too far."
+  },
+  {
+   "id": "GM-CR-020",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-VR-06",
+   "front": "Resolve the paradox: weak answers",
+   "back": "Wrong answers restate the puzzle, explain only one of the two facts, or make the conflict worse. Test each choice against both facts."
   }
- ]
+ ],
+ "revision_note": "Version 2 (2026-12-04): cards re-tagged to the new critical reasoning skills GM-VR-06 and GM-VR-07 and four cards added. AI-written; the owner release of 2026-12-03 covered version 1."
 }

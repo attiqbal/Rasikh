@@ -46,6 +46,7 @@ log = logging.getLogger("examutor.retention")
 
 PURGE_AFTER = timedelta(days=14)        # closed account -> erased (policy: within 30 days)
 UNCONFIRMED_AFTER = timedelta(days=7)   # email or guardian consent never confirmed
+CONSENT_REMINDER_AFTER = timedelta(days=5)  # one reminder before a waiting student is removed
 WARN_AFTER = timedelta(days=700)        # about 23 months without a sign-in
 CLOSE_AFTER = timedelta(days=730)       # 24 months
 NOTICE = timedelta(days=28)             # at least this long between the warning and closing
@@ -153,6 +154,41 @@ class AccountRetention:
         for user in users:
             self._purge(user, t, "unverified_signup_deleted", notify=False)
         return len(users)
+
+    def remind_unconfirmed_students(self, t: datetime) -> int:
+        """Once, after about 5 days: tell the guardian a student is still waiting for consent
+        and that it will be removed, with a fresh link that works for another 7 days."""
+        confirmed = exists().where(ConsentRecord.student_profile_id == StudentProfile.id,
+                                   ConsentRecord.kind == "guardian_consent",
+                                   ConsentRecord.granted.is_(True))
+        profiles = list(self.db.scalars(select(StudentProfile).where(
+            StudentProfile.created_at <= t - CONSENT_REMINDER_AFTER,
+            StudentProfile.created_at > t - UNCONFIRMED_AFTER - CONSENT_REMINDER_AFTER,
+            StudentProfile.consent_reminded_at.is_(None), StudentProfile.deleted_at.is_(None),
+            StudentProfile.guardian_user_id.is_not(None), ~confirmed)))
+        sent = 0
+        for p in profiles:
+            guardian = self.db.get(User, p.guardian_user_id) if p.guardian_user_id else None
+            if guardian is None or guardian.status != "active":
+                continue
+            p.consent_reminded_at = t  # mark first so a mail failure never repeats it
+            self.db.flush()
+            self.identity._cancel_tokens(guardian.id, "guardian_consent", p.id)
+            nickname = p.nickname
+
+            def build(link: str, nickname: str = nickname) -> Spec:
+                return mail.guardian_consent_reminder(
+                    self.identity._mail, student=nickname, link=link,
+                    days_valid=self.identity._hours("guardian_consent") // 24)
+
+            try:
+                self.identity._issue_email_link(
+                    guardian, "guardian_consent", guardian.email, f"/consent/{p.id}", build,
+                    profile_id=p.id)
+                sent += 1
+            except Exception:  # noqa: BLE001
+                log.warning("could not send the consent reminder")
+        return sent
 
     def purge_unconfirmed_students(self, t: datetime) -> int:
         """Erase students whose guardian never confirmed consent: older than 7 days, no consent
@@ -280,11 +316,20 @@ class AccountRetention:
         if p.login_user_id is None or p.login_user_id == p.guardian_user_id:
             return 0  # no sign-in of their own yet: handed over once they have one
         p.turns_18_on = None
+        guardian = self.db.get(User, p.guardian_user_id) if p.guardian_user_id else None
+        student = self.db.get(User, p.login_user_id)
         if p.keep_guardian_linked:
             audit.record(self.db, None, "student_turned_18", "student_profile", str(p.id),
                          {"guardian": "kept"})
             return 1
         self._end_guardian_link(p, None)
+        if student is not None and student.status == "active":
+            self._send(student.email, mail.account_handover(
+                self.identity._mail, student=p.nickname, is_guardian=False))
+        if guardian is not None and guardian.status == "active" and (
+                student is None or guardian.id != student.id):
+            self._send(guardian.email, mail.account_handover(
+                self.identity._mail, student=p.nickname, is_guardian=True))
         return 1
 
     def _end_guardian_link(self, p: StudentProfile, actor: UUID | None) -> None:

@@ -62,7 +62,7 @@ export default async function Packages() {
     },
     {
       q: "Can I get a refund?",
-      a: "Yes, ask. Write to support@examutor.com from the email on your account, say which package you bought, and we reply to every request. Packages are single payments that never renew, so there is nothing to cancel. Your legal rights as a customer are not affected; the details are in our terms of service at examutor.com/legal/terms.",
+      a: "Yes, if no more than 20% of the package has been used. Write to support@examutor.com from the email on your account and say which package you bought. A package counts as more than 20% used once 20% of its access time has passed or 20% of what it includes has been used (study-plan days or AI tutor replies), and then it cannot be refunded. Access starts as soon as you pay, so at checkout you ask for it to start now, which ends the 14-day right to cancel. Packages never renew, so there is nothing to cancel later. Faulty content is always put right; the details are in our terms of service at examutor.com/legal/terms.",
     },
   ];
 
@@ -85,6 +85,7 @@ export default async function Packages() {
 
       <section className="band-dark px-4 pb-16 sm:px-6" aria-label="Packages">
         <div className="mx-auto max-w-6xl">
+          <h2 className="sr-only">Free and study plan packages</h2>
           <PackageCards packages={packages} />
         </div>
       </section>

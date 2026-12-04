@@ -1,10 +1,10 @@
 {
   "lesson_id": "LESSON-MATH-ADV-02",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "MATH-ADV-02",
   "title": "Nonlinear equations and systems",
-  "summary": "Solve quadratic equations by factoring or the quadratic formula, and solve a line-and-curve system.",
+  "summary": "Solve quadratic, absolute-value, radical and rational equations, spot extraneous solutions, and solve a line-and-curve system.",
   "minutes": 10,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
@@ -33,6 +33,73 @@
       "prompt": "Here is a real practice question on this skill. Take your time."
     },
     {
+      "type": "text",
+      "title": "Absolute-value equations",
+      "body": "|expression| = k asks for every number whose distance from zero is k. Split it into two cases: the expression equals k, or the expression equals -k. If k is negative there is no solution, because a distance cannot be negative.\n\nAlways write both cases down. Stopping after the first one is the most common way to lose the point."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: absolute value",
+      "problem": "Solve |2x - 5| = 9.",
+      "steps": [
+        "Case 1: 2x - 5 = 9, so 2x = 14 and x = 7.",
+        "Case 2: 2x - 5 = -9, so 2x = -4 and x = -2.",
+        "Check both: |14 - 5| = 9 and |-4 - 5| = 9."
+      ],
+      "answer": "x = 7 or x = -2"
+    },
+    {
+      "type": "text",
+      "title": "Radical equations and extraneous solutions",
+      "body": "When the unknown is under a square root: (1) get the root alone on one side, (2) square both sides, (3) solve, and (4) check every answer in the original equation.\n\nSquaring can create answers that do not work. These are called extraneous solutions. The check in step 4 is not optional: a square root is never negative, so any answer that makes the root equal to a negative number must be thrown out."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a radical equation",
+      "problem": "Solve √(x + 6) = x.",
+      "steps": [
+        "Both sides are already arranged with the root alone. Square both sides: x + 6 = x^2.",
+        "Rearrange: x^2 - x - 6 = 0, so (x - 3)(x + 2) = 0, giving x = 3 or x = -2.",
+        "Check x = 3: √9 = 3, which is true.",
+        "Check x = -2: √4 = 2, but the right side is -2, so it fails. It is extraneous."
+      ],
+      "answer": "x = 3 only"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "text",
+      "title": "Rational equations",
+      "body": "A rational equation has the unknown in a denominator. Multiply every term by the common denominator to clear the fractions, solve, then reject any answer that makes a denominator zero.\n\nBefore you start, note the values that are not allowed. Those can never be solutions, even if the algebra produces them."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a rational equation",
+      "problem": "Solve 12/(x + 1) = x.",
+      "steps": [
+        "Not allowed: x = -1, since it makes the denominator zero.",
+        "Multiply both sides by (x + 1): 12 = x(x + 1), so x^2 + x - 12 = 0.",
+        "Factor: (x + 4)(x - 3) = 0, so x = -4 or x = 3.",
+        "Check: 12/(-3) = -4 and 12/4 = 3. Both work."
+      ],
+      "answer": "x = -4 or x = 3"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a solution that is not allowed",
+      "problem": "Solve (x^2 - 9)/(x - 3) = 6.",
+      "steps": [
+        "Not allowed: x = 3, since it makes the denominator zero.",
+        "Factor the top: (x - 3)(x + 3)/(x - 3). For x ≠ 3 the fraction simplifies to x + 3.",
+        "Solve x + 3 = 6, which gives x = 3.",
+        "But x = 3 is the one value that is not allowed, so it is rejected."
+      ],
+      "answer": "No solution"
+    },
+    {
       "type": "worked_example",
       "title": "Worked example: a line meets a parabola",
       "problem": "How many solutions does the system y = x^2 + 1 and y = 2x have?",
@@ -45,19 +112,51 @@
       "answer": "Exactly one solution, (1, 2)"
     },
     {
+      "type": "text",
+      "title": "Sum and product of the solutions",
+      "body": "For ax^2 + bx + c = 0 the solutions add up to -b/a and multiply to c/a. If a question asks only for the sum or the product, you can read it straight from the coefficients without solving.\n\nExample: for x^2 - 7x + 10 = 0 the sum is 7 and the product is 10 (the solutions are 2 and 5). For 2x^2 - 12x + 5 = 0 the sum is 12/2 = 6."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a line meets a parabola at two points",
+      "problem": "Find the points where y = x^2 - 4x + 3 and y = x - 1 meet.",
+      "steps": [
+        "Set the y-values equal: x^2 - 4x + 3 = x - 1.",
+        "Move everything to one side: x^2 - 5x + 4 = 0, so (x - 1)(x - 4) = 0.",
+        "x = 1 or x = 4. Find y with the simpler equation y = x - 1: y = 0 and y = 3.",
+        "Check in the parabola: 1 - 4 + 3 = 0 and 16 - 16 + 3 = 3."
+      ],
+      "answer": "(1, 0) and (4, 3)"
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Giving only one case of an absolute-value equation.",
+        "Skipping the check after squaring or clearing denominators, and so keeping an extraneous solution.",
+        "Cancelling terms instead of factors: only common factors cancel.",
+        "Answering with a solution when the question asks for the sum, the product or the positive solution.",
+        "Forgetting to move everything to one side before factoring."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
-        "Get 0 on one side before factoring.",
+        "Get 0 on one side before factoring, then use factoring, the formula or the discriminant.",
         "Discriminant positive: 2 solutions; zero: 1; negative: none.",
+        "Absolute value: two cases. Radical or rational: check every answer.",
         "For a line and a curve, set the expressions for y equal.",
-        "Check whether the question wants a solution, the sum of solutions, or the positive one."
+        "Read what the question wants: a solution, the sum, the product or a point."
       ]
     },
     {
       "type": "checkpoint",
-      "title": "One more",
-      "prompt": "Another practice question on the same skill."
+      "title": "A third one",
+      "prompt": "A third practice question on the same skill, with a new twist."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

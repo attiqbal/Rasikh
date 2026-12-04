@@ -5,81 +5,77 @@
  "items": [
   {
    "question_id": "GM-QR-03-AQ2001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "If |2x - 5| = x + 1, what is the sum of all values of x that satisfy the equation?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "Case 2x - 5 = x + 1 gives x = 6; case 2x - 5 = -(x + 1) gives x = 4/3, and both make x + 1 nonnegative, so the sum is 22/3. Keeping only the positive case gives 6, and negating only the 1 gives x = 2 and a sum of 8.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 26/3",
-    "B) 14/3",
-    "C) 8",
-    "D) 6",
-    "E) 22/3"
+    "A) 14/3",
+    "B) 6",
+    "C) 22/3",
+    "D) 8",
+    "E) 26/3"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-03-AQ2002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 7,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy |x - 3| + |x + 2| < 9?",
-   "correct_answer": "B",
+   "correct_answer": "C",
    "explanation": "The left side is the total distance from x to 3 and to -2; it equals 5 on [-2, 3], equals 2x - 1 for x > 3 (so x < 5) and 1 - 2x for x < -2 (so x > -4). The integers -3 through 4 give 8; including an endpoint such as -4 or 5 gives 9.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) 6",
-    "B) 8",
-    "C) 10",
-    "D) 7",
-    "E) 9"
+    "B) 7",
+    "C) 8",
+    "D) 9",
+    "E) 10"
    ],
-   "estimated_time_seconds": 150,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 150
   },
   {
    "question_id": "GM-QR-03-AQ2003",
@@ -116,120 +112,114 @@
   },
   {
    "question_id": "GM-QR-03-AQ2004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "If r and s are the two roots of x^2 - 6x + 4 = 0, what is the value of r/s + s/r?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "r/s + s/r = (r^2 + s^2)/(rs), and r^2 + s^2 = (r + s)^2 - 2rs = 36 - 8 = 28, so the value is 28/4 = 7. Forgetting to subtract 2rs gives 36/4 = 9.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 9",
-    "B) 8",
-    "C) 5/2",
-    "D) 3/2",
-    "E) 7"
+    "A) 3/2",
+    "B) 5/2",
+    "C) 7",
+    "D) 8",
+    "E) 9"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-03-AQ2005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "How many integers n with -10 <= n <= 10 satisfy (n - 2)(n + 5)(n - 9) < 0?",
-   "correct_answer": "A",
+   "correct_answer": "D",
    "explanation": "The product is negative for n < -5 and for 2 < n < 9, so the integers are -10 through -6 (5 values) and 3 through 8 (6 values), 11 in total. Counting only the middle interval gives 6, and including a zero such as 2 or 9 gives 12.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 11",
-    "B) 6",
+    "A) 6",
+    "B) 9",
     "C) 10",
-    "D) 9",
+    "D) 11",
     "E) 12"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-03-AQ2006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "For how many integer values of k does the equation x^2 + kx + 9 = 0 have no real solutions?",
-   "correct_answer": "A",
+   "correct_answer": "C",
    "explanation": "No real solutions requires k^2 - 36 < 0, so -6 < k < 6, which holds for the integers -5 through 5. Forgetting negative k gives 5, and including k = 6 and k = -6 (where there is one repeated root) gives 13.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 11",
-    "B) 13",
-    "C) 12",
-    "D) 10",
-    "E) 5"
+    "A) 5",
+    "B) 10",
+    "C) 11",
+    "D) 12",
+    "E) 13"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-03-AQ2007",
@@ -311,81 +301,77 @@
   },
   {
    "question_id": "GM-QR-03-AQ2009",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "The equation x^2 + bx + 16 = 0, where b > 0, has exactly one real solution. What is that solution?",
-   "correct_answer": "C",
+   "correct_answer": "B",
    "explanation": "Exactly one solution means b^2 = 64, so b = 8 and the equation is (x + 4)^2 = 0, giving x = -4. The trap is answering 8 (the value of b) or 4 (dropping the sign).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 4",
-    "B) -8",
-    "C) -4",
-    "D) -2",
+    "A) -8",
+    "B) -4",
+    "C) -2",
+    "D) 4",
     "E) 8"
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-QR-03-AQ2010",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If (x + 1)/(x - 2) = (x + 5)/(x + 1), what is the value of x?",
-   "correct_answer": "D",
+   "correct_answer": "E",
    "explanation": "Cross-multiplying gives x^2 + 2x + 1 = x^2 + 3x - 10, so x = 11, which does not make any denominator zero. Sign slips while expanding (x + 5)(x - 2) lead to -11 or 9.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 9",
-    "B) 7",
-    "C) -11",
-    "D) 11",
-    "E) 3"
+    "A) -11",
+    "B) 3",
+    "C) 7",
+    "D) 9",
+    "E) 11"
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-QR-03-AQ2011",
@@ -422,164 +408,156 @@
   },
   {
    "question_id": "GM-QR-03-AQ2012",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "If |x + 1| <= 4 and |y - 2| <= 3, what is the difference between the greatest possible value and the least possible value of x - y?",
-   "correct_answer": "B",
+   "correct_answer": "E",
    "explanation": "The conditions give -5 <= x <= 3 and -1 <= y <= 5, so x - y ranges from -5 - 5 = -10 to 3 - (-1) = 4, a difference of 14. Stopping at the greatest value gives 4 and at the size of the least value gives 10.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 12",
-    "B) 14",
-    "C) 7",
-    "D) 10",
-    "E) 4"
+    "A) 4",
+    "B) 7",
+    "C) 10",
+    "D) 12",
+    "E) 14"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-03-AQ2013",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "One root of the equation 2x^2 + kx - 15 = 0, where k is a constant, is 3. What is the other root?",
-   "correct_answer": "D",
+   "correct_answer": "B",
    "explanation": "The product of the roots is -15/2, so the other root is (-15/2)/3 = -5/2 (equivalently k = -1 and 2x^2 - x - 15 = (x - 3)(2x + 5)). Forgetting to divide by the leading coefficient 2 gives -5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) -5",
-    "B) 5",
+    "B) -5/2",
     "C) -3/2",
-    "D) -5/2",
-    "E) 5/2"
+    "D) 5/2",
+    "E) 5"
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-QR-03-AQ2014",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy x^2 < 5x + 14?",
-   "correct_answer": "B",
+   "correct_answer": "C",
    "explanation": "Rearranged, (x - 7)(x + 2) < 0, so -2 < x < 7, which contains the integers -1 through 6, that is 8 integers. Including one endpoint gives 9 and both gives 10.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) 6",
-    "B) 8",
-    "C) 9",
-    "D) 7",
+    "B) 7",
+    "C) 8",
+    "D) 9",
     "E) 10"
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-QR-03-AQ2015",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "How many real numbers x satisfy ||x - 2| - 3| = 1 ?",
-   "correct_answer": "B",
+   "correct_answer": "E",
    "explanation": "The equation means |x - 2| - 3 = 1 or -1, so |x - 2| = 4 or 2, giving x = 6, -2, 4, 0. Taking only the positive branch at either level gives 2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 3",
-    "B) 4",
+    "A) 0",
+    "B) 1",
     "C) 2",
-    "D) 1",
-    "E) 0"
+    "D) 3",
+    "E) 4"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-03-AQ2016",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -591,307 +569,291 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 115",
+    "A) 95",
     "B) 110",
-    "C) 120",
-    "D) 125",
-    "E) 95"
+    "C) 115",
+    "D) 120",
+    "E) 125"
    ],
-   "estimated_time_seconds": 150,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 150
   },
   {
    "question_id": "GM-QR-03-AQ2017",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "What is the product of all real solutions of x^2 - 7|x| + 10 = 0 ?",
-   "correct_answer": "C",
+   "correct_answer": "E",
    "explanation": "Since x^2 = |x|^2, the equation is (|x| - 2)(|x| - 5) = 0, so x = 2, -2, 5, -5 and the product is (-4)(-25) = 100. Treating it as x^2 - 7x + 10 = 0 gives only 2 and 5 and the product 10.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 0",
-    "B) 49",
-    "C) 100",
-    "D) 10",
-    "E) -100"
+    "A) -100",
+    "B) 0",
+    "C) 10",
+    "D) 49",
+    "E) 100"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-03-AQ2018",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "If -3 < a < 2 and -1 < b < 4, which of the following could be the value of ab?",
-   "correct_answer": "E",
+   "correct_answer": "B",
    "explanation": "The extreme products come from the endpoints: (-3)(4) = -12 and (2)(4) = 8, both excluded because the inequalities are strict, so ab lies strictly between -12 and 8; -11 works with a = -2.8 and b = 55/14, about 3.93. The trap is choosing an endpoint value such as 8 or -12.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 12",
-    "B) -12",
-    "C) 9",
-    "D) 8",
-    "E) -11"
+    "A) -12",
+    "B) -11",
+    "C) 8",
+    "D) 9",
+    "E) 12"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-03-AQ2019",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If x + y = 7 and x^2 + y^2 = 29, what is the value of |x - y| ?",
-   "correct_answer": "A",
+   "correct_answer": "B",
    "explanation": "From (x + y)^2 = 49, xy = (49 - 29)/2 = 10, so (x - y)^2 = 29 - 20 = 9 and |x - y| = 3. Stopping at (x - y)^2 gives 9.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 3",
-    "B) 1",
-    "C) 9",
+    "A) 1",
+    "B) 3",
+    "C) 5",
     "D) 7",
-    "E) 5"
+    "E) 9"
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-QR-03-AQ2020",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 7,
    "answer_type": "multiple_choice",
    "stem": "The solution set of the inequality x^2 + bx + c < 0, where b and c are constants, is -3 < x < 5. What is the value of b + c?",
-   "correct_answer": "D",
+   "correct_answer": "A",
    "explanation": "The quadratic must be (x + 3)(x - 5) = x^2 - 2x - 15, so b = -2 and c = -15 and b + c = -17. Using (x - 3)(x + 5) instead gives b = 2 and b + c = -13.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 13",
-    "B) 17",
+    "A) -17",
+    "B) -13",
     "C) -2",
-    "D) -17",
-    "E) -13"
+    "D) 13",
+    "E) 17"
    ],
-   "estimated_time_seconds": 150,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 150
   },
   {
    "question_id": "GM-QR-04-AQ2001",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Working together at their constant rates, Ines and Tobias can sort a shipment in 6 hours. Working alone, Ines needs 5 fewer hours than Tobias needs alone. How many hours does Ines need to sort the shipment alone?",
-   "correct_answer": "E",
+   "correct_answer": "C",
    "explanation": "With Ines taking a hours, 1/a + 1/(a + 5) = 1/6 gives a^2 - 7a - 30 = 0, so a = 10 (Tobias takes 15). Answering 15 gives Tobias's time, and 12 comes from doubling the joint time.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 12",
-    "B) 15",
-    "C) 9",
-    "D) 8",
-    "E) 10"
+    "A) 8",
+    "B) 9",
+    "C) 10",
+    "D) 12",
+    "E) 15"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-04-AQ2002",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Pipe X alone fills a tank in 12 hours and pipe Y alone fills it in 18 hours. Starting with an empty tank, both pipes are opened for 3 hours, and then pipe X is shut off. How many more hours does pipe Y need to fill the tank?",
-   "correct_answer": "B",
+   "correct_answer": "C",
    "explanation": "In 3 hours both fill 3(1/12 + 1/18) = 5/12 of the tank, leaving 7/12, which Y fills in (7/12)(18) = 10.5 hours. Ignoring Y's work in the first 3 hours leaves 3/4 of the tank and gives 13.5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 12",
-    "B) 10.5",
-    "C) 13.5",
-    "D) 9",
-    "E) 7"
+    "A) 7",
+    "B) 9",
+    "C) 10.5",
+    "D) 12",
+    "E) 13.5"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-04-AQ2003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "An inlet valve can fill an empty pool in 6 hours, and a drain can empty a full pool in 10 hours. The pool is one-third full when both the inlet and the drain are opened at the same time. How many hours will it take for the pool to become full?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "The net rate is 1/6 - 1/10 = 1/15 pool per hour, and 2/3 of the pool remains, so it takes (2/3)(15) = 10 hours. Forgetting the pool is already one-third full gives 15, and adding the rates gives 2.5-type answers.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) 5",
     "B) 7.5",
-    "C) 12",
-    "D) 10",
+    "C) 10",
+    "D) 12",
     "E) 15"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-04-AQ2004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -903,29 +865,27 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 45",
+    "A) 36",
     "B) 40",
     "C) 42",
     "D) 130/3",
-    "E) 36"
+    "E) 45"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-04-AQ2005",
@@ -968,120 +928,114 @@
   },
   {
    "question_id": "GM-QR-04-AQ2006",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A boat travels 36 kilometers downstream in 2 hours and returns the same 36 kilometers upstream in 3 hours. If the boat's speed in still water and the speed of the current are both constant, what is the speed of the current, in kilometers per hour?",
-   "correct_answer": "C",
+   "correct_answer": "B",
    "explanation": "Downstream speed is 18 and upstream speed is 12, so the current is half their difference, (18 - 12)/2 = 3. Taking the full difference gives 6, and 15 is the boat's still-water speed.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 4",
-    "B) 15",
-    "C) 3",
-    "D) 2",
-    "E) 6"
+    "A) 2",
+    "B) 3",
+    "C) 4",
+    "D) 6",
+    "E) 15"
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-QR-04-AQ2007",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Two trains run toward each other on parallel tracks between stations 380 miles apart. The first leaves its station at 1:00 p.m. at 50 miles per hour; the second leaves the other station at 2:00 p.m. at 60 miles per hour. How far from the first train's station are they when they pass each other?",
-   "correct_answer": "A",
+   "correct_answer": "D",
    "explanation": "By 2:00 the first train has gone 50 miles, leaving 330 miles that close at 110 miles per hour, which takes 3 hours, so the first train has gone 50 + 150 = 200 miles. Ignoring the head start gives 380(50/110), about 173, and omitting the first hour's distance gives 150.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 200",
+    "A) 150",
     "B) 180",
     "C) 190",
-    "D) 150",
+    "D) 200",
     "E) 230"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-04-AQ2008",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "A deposit of $5,000 earns 8 percent annual interest compounded semiannually. How many dollars more interest does it earn in one year than it would earn at 8 percent simple annual interest?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "Semiannual compounding applies 4 percent twice: 5,000(1.04)^2 = 5,408, so interest is $408 versus $400 simple, a difference of $8. Assuming compounding makes no difference within one year gives 0.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 32",
-    "B) 16",
-    "C) 0",
-    "D) 8",
-    "E) 4"
+    "A) 0",
+    "B) 4",
+    "C) 8",
+    "D) 16",
+    "E) 32"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-04-AQ2009",
@@ -1124,164 +1078,156 @@
   },
   {
    "question_id": "GM-QR-04-AQ2010",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A savings bond worth $2,500 grows to $3,025 in two years at a fixed annual interest rate compounded annually. What is the annual interest rate?",
-   "correct_answer": "E",
+   "correct_answer": "B",
    "explanation": "3,025/2,500 = 1.21 = (1.1)^2, so the annual rate is 10 percent. Treating the 21 percent total gain as one year gives 21%, and splitting it as simple interest gives 10.5%.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) 9%",
-    "B) 21%",
-    "C) 11%",
-    "D) 10.5%",
-    "E) 10%"
+    "B) 10%",
+    "C) 10.5%",
+    "D) 11%",
+    "E) 21%"
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GM-QR-04-AQ2011",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Of the 80 students in a language program, 44 study French, 36 study Spanish, and 18 study neither language. How many students study exactly one of the two languages?",
-   "correct_answer": "A",
+   "correct_answer": "D",
    "explanation": "Students studying at least one language number 80 - 18 = 62, so both = 44 + 36 - 62 = 18, and exactly one = 62 - 18 = 44. Answering 62 counts those taking both, and 18 is the overlap itself.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 44",
-    "B) 36",
-    "C) 62",
-    "D) 18",
-    "E) 26"
+    "A) 18",
+    "B) 26",
+    "C) 36",
+    "D) 44",
+    "E) 62"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-04-AQ2012",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 7,
    "answer_type": "multiple_choice",
    "stem": "At a firm of 100 employees, 50 use spreadsheet software, 45 use design software, and 40 use database software. Ten employees use all three, and 8 use none of the three. How many employees use exactly two of the three?",
-   "correct_answer": "C",
+   "correct_answer": "B",
    "explanation": "92 employees use at least one; the counts 50 + 45 + 40 = 135 count exactly-two users twice and all-three users three times, so 135 - 92 = (exactly two) + 2(10), giving 23. Forgetting the second extra count for the triple group gives 33.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 43",
-    "B) 28",
-    "C) 23",
+    "A) 13",
+    "B) 23",
+    "C) 28",
     "D) 33",
-    "E) 13"
+    "E) 43"
    ],
-   "estimated_time_seconds": 150,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 150
   },
   {
    "question_id": "GM-QR-04-AQ2013",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Of the 60 members of a club, 38 enjoy hiking and 31 enjoy kayaking. What is the difference between the greatest possible and the least possible number of members who enjoy both activities?",
-   "correct_answer": "A",
+   "correct_answer": "C",
    "explanation": "The overlap is at most 31 (all kayakers hike) and at least 38 + 31 - 60 = 9, so the difference is 22. Assuming the least overlap is 0 gives 31, and 9 is only the minimum.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 22",
+    "A) 7",
     "B) 9",
-    "C) 31",
-    "D) 7",
-    "E) 29"
+    "C) 22",
+    "D) 29",
+    "E) 31"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-04-AQ2014",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -1293,68 +1239,64 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 8",
-    "B) 7.5",
+    "A) 7.5",
+    "B) 8",
     "C) 9",
     "D) 10",
     "E) 12"
    ],
-   "estimated_time_seconds": 105,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 105
   },
   {
    "question_id": "GM-QR-04-AQ2015",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "A driver covers a 200-mile trip at a constant speed. Had the speed been 10 miles per hour faster, the trip would have taken 1 hour less. What was the driver's actual speed, in miles per hour?",
-   "correct_answer": "D",
+   "correct_answer": "C",
    "explanation": "200/v - 200/(v + 10) = 1 gives v^2 + 10v - 2,000 = 0, so v = 40 (the trip takes 5 hours instead of 4). Answering 50 gives the faster hypothetical speed.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 45",
-    "B) 50",
-    "C) 30",
-    "D) 40",
-    "E) 35"
+    "A) 30",
+    "B) 35",
+    "C) 40",
+    "D) 45",
+    "E) 50"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-04-AQ2016",
@@ -1397,125 +1339,119 @@
   },
   {
    "question_id": "GM-QR-04-AQ2017",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Two runners start together from the same point on a 400-meter circular track and run in the same direction at constant speeds of 5 meters per second and 3 meters per second. After how many seconds are both runners next at the starting point at the same time?",
-   "correct_answer": "B",
+   "correct_answer": "D",
    "explanation": "The faster runner is at the start every 80 seconds and the slower every 400/3 seconds; the first common time is when 5t and 3t are both multiples of 400, which is t = 400. The time for the faster runner to lap the slower (400/2 = 200) is the trap.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) 80",
-    "B) 400",
+    "B) 200",
     "C) 240",
-    "D) 200",
+    "D) 400",
     "E) 1200"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-04-AQ2018",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "An amount invested at simple annual interest grows to $5,900 after 3 years and to $6,500 after 5 years. What is the annual interest rate?",
-   "correct_answer": "B",
+   "correct_answer": "C",
    "explanation": "Interest is $600 over 2 years, or $300 per year, so the principal is 5,900 - 3(300) = 5,000 and the rate is 300/5,000 = 6%. Dividing 300 by 6,500 or 5,900 gives about 5%, and using the two-year interest gives 12%.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) 4%",
-    "B) 6%",
-    "C) 5%",
-    "D) 12%",
-    "E) 7.5%"
+    "B) 5%",
+    "C) 6%",
+    "D) 7.5%",
+    "E) 12%"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-04-AQ2019",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
    "difficulty_initial": 7,
    "answer_type": "multiple_choice",
    "stem": "In a survey, the ratio of respondents who own a bicycle to those who do not is 3 to 2. One-third of the bicycle owners and three-fourths of the non-owners own a scooter. If 120 respondents own a scooter, how many people were surveyed?",
-   "correct_answer": "A",
+   "correct_answer": "C",
    "explanation": "With 3k owners and 2k non-owners, scooter owners number k + 1.5k = 2.5k = 120, so k = 48 and 5k = 240. The main trap is applying each fraction to the whole survey rather than to its own group.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
-    "A) 240",
-    "B) 180",
-    "C) 200",
+    "A) 180",
+    "B) 200",
+    "C) 240",
     "D) 288",
     "E) 300"
    ],
-   "estimated_time_seconds": 150,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 150
   },
   {
    "question_id": "GM-QR-04-AQ2020",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -1527,29 +1463,27 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "author key (authored/gmat-quant-hard-2.json); blind solve decides approval",
-    "approval": {
-     "approval_id": "approved-2026-11-12-authored",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) 150",
-    "B) 240",
-    "C) 200",
-    "D) 360",
-    "E) 300"
+    "B) 200",
+    "C) 240",
+    "D) 300",
+    "E) 360"
    ],
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   }
  ]
 }

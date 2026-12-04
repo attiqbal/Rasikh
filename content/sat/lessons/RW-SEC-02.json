@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-RW-SEC-02",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "RW-SEC-02",
   "title": "Form, structure and sense",
-  "summary": "Make verbs agree with their subjects, keep tenses consistent, and choose the right pronoun, possessive and modifier.",
-  "minutes": 9,
+  "summary": "Make verbs agree with their subjects, keep tenses and list forms consistent, and choose the right pronoun, possessive, who or whom, comparative and modifier.",
+  "minutes": 11,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -33,16 +33,108 @@
     },
     {
       "type": "text",
-      "title": "Tense, pronouns and possessives",
-      "body": "Tense: match the time frame the rest of the text uses. If the text tells a past event, stay in the past unless a clue word (now, today) shifts it.\n\nPronouns: 'it' and 'its' for a singular thing, 'they' and 'their' for plural. 'Its' is possessive; 'it's' means 'it is'.\n\nPossessives: one student's book, two students' books, the children's books.\n\nModifiers: a describing phrase at the start of a sentence must describe the word right after the comma. 'Walking to school, the rain started' says the rain was walking."
+      "title": "Compound subjects and tricky subjects",
+      "body": "Two subjects joined by 'and' are plural: The pilot and the navigator are ready. With 'either/or' and 'neither/nor', the verb agrees with the subject closer to it: Neither the players nor the coach was late.\n\nWords like each, every, everyone, and neither (alone) are singular: Each of the plans is ready. A subject can also come after the verb: There are two reasons. Find the real subject, then check the verb."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: tense",
+      "problem": "In 1850 the town built its first school. By 1860 the school ______ over two hundred students. Which verb fits: has taught, taught, or teaches?",
+      "steps": [
+        "Time clues: 'In 1850' and 'By 1860' place the story in the past.",
+        "The sentence tells a past event, so keep the past: 'taught'.",
+        "'Teaches' would shift to the present for no reason, and 'has taught' links to now."
+      ],
+      "answer": "taught"
+    },
+    {
+      "type": "text",
+      "title": "Pronouns and possessives",
+      "body": "Pronouns must match the noun they stand for: 'it' and 'its' for one thing, 'they' and 'their' for several. Watch for a pronoun that could point to two nouns; the better choice is the clear one.\n\nPossessives: one student's book, two students' books, the children's books. Its means belonging to it; it's means it is. Their is belonging to them; they're means they are."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: pronoun agreement",
+      "problem": "The committee announced ______ decision on Friday, and then it adjourned. Which word fits: its or their?",
+      "steps": [
+        "A committee acting as one group is a single thing, and the sentence already uses 'it' for it.",
+        "So the matching possessive is 'its' (belonging to it).",
+        "'Their' would switch to a plural for no reason."
+      ],
+      "answer": "its"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "text",
+      "title": "Parallel structure",
+      "body": "Items in a list or comparison should have the same grammatical form. If the first two items end in -ing, the last must too. 'Maya enjoys sketching, painting and to carve' breaks the pattern; 'sketching, painting and carving' keeps it.\n\nThe same goes for 'not only ... but also' and 'both ... and': what follows each part must match."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: parallel list",
+      "problem": "The club's goals are to protect the wetland, to teach visitors and ______. Which choice completes the list in parallel form: restoring the old trail, or to restore the old trail?",
+      "steps": [
+        "The first two items start with 'to' plus a verb.",
+        "The third item must do the same: to restore the old trail.",
+        "'Restoring the old trail' changes the form."
+      ],
+      "answer": "to restore the old trail"
+    },
+    {
+      "type": "text",
+      "title": "Who versus whom, and comparisons",
+      "body": "Use who for the person doing the action (a subject) and whom for the person receiving it (an object). Test: if he or she fits, use who; if him or her fits, use whom.\n\nComparisons: use -er (or 'more') for two things and -est (or 'most') for three or more. Use fewer for things you can count and less for amounts you cannot count: fewer cars, less traffic."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: who or whom",
+      "problem": "The scientist ______ the committee honored gave a short speech. Which word fits: who or whom?",
+      "steps": [
+        "Rearrange the clause: the committee honored him or her (the scientist).",
+        "'Him' fits, so the word is the object: whom."
+      ],
+      "answer": "whom"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: comparing",
+      "problem": "Of the two bridges, the old stone bridge is the ______ (shorter or shortest)?",
+      "steps": [
+        "Two things are compared.",
+        "Use the -er form: shorter.",
+        "With three bridges, 'shortest' would be right."
+      ],
+      "answer": "shorter"
+    },
+    {
+      "type": "text",
+      "title": "Modifiers",
+      "body": "A describing phrase at the start of a sentence must describe the word right after the comma. 'Walking to school, the rain started' says the rain was walking; 'Walking to school, we felt the rain start' is correct.\n\nWhen a choice puts a noun that cannot do the action right after the comma, it is a dangling modifier."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Picking the verb that agrees with the noun closest to it, not the real subject.",
+        "Shifting tense because the sentence feels different, when the timeline has not changed.",
+        "Writing its' or it's for the possessive 'its'.",
+        "Putting the apostrophe before the s in a plural: students's or student's books for several students.",
+        "Mixing -ing and to-forms in a list.",
+        "Using 'whom' for a subject because it sounds formal."
+      ]
     },
     {
       "type": "key_points",
       "title": "Remember",
       "items": [
         "Cross out the extra phrase to find the subject.",
-        "Keep the tense the text is already using.",
+        "Keep the tense the text is already using, unless a time clue changes it.",
         "Its means belonging to it; it's means it is.",
+        "Keep list items in the same form.",
         "An opening describing phrase must sit next to the thing it describes."
       ]
     },
@@ -51,5 +143,8 @@
       "title": "One more",
       "prompt": "Another practice question on the same skill."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

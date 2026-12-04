@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-RW-CAS-02",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "RW-CAS-02",
   "title": "Text structure and purpose",
-  "summary": "Say what a text, or one sentence in it, is doing: describing, arguing, contrasting, giving an example or raising a problem.",
-  "minutes": 8,
+  "summary": "Say what a sentence or a whole text is doing: purpose, function, and structure, including examples, concessions and turns.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -38,6 +38,60 @@
       "body": "Before reading the choices, label each sentence with a short tag: claim, example, contrast, result, question. Then the overall structure is easy to see, for example 'old view, new finding, conclusion'.\n\nMatch the choice to your map. If a choice mentions something your map does not have, such as a solution or a comparison of two studies, cross it out."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: an example sentence",
+      "problem": "Some animals change color to hide from predators. The cuttlefish, for instance, can match a sandy seabed in seconds. What is the function of the second sentence?",
+      "steps": [
+        "The first sentence makes a general claim.",
+        "'For instance' signals a specific case of that claim.",
+        "So the second sentence gives an example that illustrates the claim."
+      ],
+      "answer": "It gives a specific example of the claim in the first sentence"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a concession",
+      "problem": "Critics say the new bridge is expensive. It is. But over thirty years it will save drivers far more than it costs. What does the sentence 'It is.' do?",
+      "steps": [
+        "The critics make a claim: the bridge is expensive.",
+        "'It is.' agrees with that point, so it concedes it.",
+        "'But' then turns the argument to the writer's own point."
+      ],
+      "answer": "It concedes a point before the writer argues the opposite"
+    },
+    {
+      "type": "text",
+      "title": "Describing the whole text",
+      "body": "A question may ask for the overall structure. Describe the moves in order, for example: 'presents a common belief, reports findings that challenge it, and proposes an alternative'.\n\nIn a story or poem the purpose is often to show a feeling, a change, or a contrast, not to argue a claim. Ask what the passage makes the reader see or feel."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: overall structure",
+      "problem": "A text says planners long believed that wider roads reduce traffic. A study of twelve cities found traffic grew after widening. The authors suggest cheaper options such as bus lanes. Which choice best describes the structure?",
+      "steps": [
+        "Move 1: a common belief. Move 2: findings that challenge it. Move 3: an alternative.",
+        "A choice that says 'describes the history of road building' is only the topic, not the structure.",
+        "The right choice names all three moves in order."
+      ],
+      "answer": "Presents a common belief, reports evidence against it, and suggests an alternative"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Naming the topic instead of the function.",
+        "Using a verb that is too strong: 'attacks' where the writer only questions.",
+        "Describing what the sentence says rather than what it does.",
+        "Forgetting to look at the sentences on either side.",
+        "Choosing a structure with a part the text does not have, such as a solution."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -52,5 +106,8 @@
       "title": "One more",
       "prompt": "Another practice question on the same skill."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

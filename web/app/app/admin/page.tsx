@@ -11,9 +11,10 @@ import { accessLength, price, usd, type SitePackage } from "@/lib/packages";
 // like Mock Test Room's: one page, tabs along the top, plain forms. The server checks the role on
 // every call; this page only hides itself from everyone else.
 
-type Tab = "overview" | "codes" | "packages" | "students" | "used";
+type Tab = "overview" | "orders" | "codes" | "packages" | "students" | "used";
 const TABS: { key: Tab; label: string }[] = [
   { key: "overview", label: "Overview" },
+  { key: "orders", label: "Orders" },
   { key: "codes", label: "Voucher codes" },
   { key: "packages", label: "Packages and prices" },
   { key: "students", label: "Students" },
@@ -35,7 +36,7 @@ export default function Admin() {
     // Wider than the student pages: tables need the room.
     <div className="relative left-1/2 w-[min(72rem,calc(100vw-2rem))] -translate-x-1/2">
       <h1 className="font-display text-6xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">Admin</h1>
-      <p className="mt-2 text-muted-foreground">Packages, prices and voucher codes. Only you can see this page.</p>
+      <p className="mt-2 text-muted-foreground">Orders, packages, prices and voucher codes. Only you can see this page.</p>
       <div role="tablist" aria-label="Admin" className="-mx-1 mt-6 flex gap-2 overflow-x-auto px-1 pb-1">
         {TABS.map((t) => (
           <button
@@ -51,6 +52,7 @@ export default function Admin() {
       </div>
       <div className="mt-6">
         {tab === "overview" && <Overview go={setTab} />}
+        {tab === "orders" && <Orders />}
         {tab === "codes" && <Codes />}
         {tab === "packages" && <Packages />}
         {tab === "students" && <Students />}
@@ -84,21 +86,23 @@ const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 
 // ------------------------------------------------------------------ Overview
 type OverviewData = {
   accounts: number; students: number; students_with_package: number; active_packages: number;
-  codes_used: number; discount_cents: number; live_codes: number; all_codes: number; revenue_cents: number; payments: string;
+  codes_used: number; discount_cents: number; live_codes: number; all_codes: number; revenue_cents: number;
+  paid: number; needs_attention: number; refunded: number; disputed: number; pending: number;
 };
 
 function Overview({ go }: { go: (t: Tab) => void }) {
   const [d, error] = useLoad<OverviewData>("/admin/overview");
   if (!d) return error ? <ErrorNote message={error} /> : <p>Loading…</p>;
   const tiles: { label: string; value: string; note: string; tab?: Tab }[] = [
-    { label: "Revenue", value: usd(d.revenue_cents), note: d.payments === "off" ? "Payments not switched on yet" : "" },
-    { label: "Given with codes", value: usd(d.discount_cents), note: `${d.codes_used} codes used`, tab: "used" },
+    { label: "Revenue", value: usd(d.revenue_cents), note: `${d.paid} paid · ${d.refunded} refunded · ${d.disputed} disputed`, tab: "orders" },
+    { label: "Needs you", value: String(d.needs_attention), note: d.needs_attention ? "Paid, but no package given. Open Orders." : "Nothing is waiting", tab: "orders" },
+    { label: "Given with codes", value: usd(d.discount_cents), note: `${d.codes_used} ${d.codes_used === 1 ? "code" : "codes"} used`, tab: "used" },
     { label: "Students", value: String(d.students), note: `${d.students_with_package} with a package · ${d.accounts} accounts`, tab: "students" },
     { label: "Live codes", value: String(d.live_codes), note: `of ${d.all_codes}`, tab: "codes" },
   ];
   return (
     <div className="flex flex-col gap-4">
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map((t) => (
           <li key={t.label}>
             <button onClick={() => t.tab && go(t.tab)} disabled={!t.tab} className={`${panel} w-full text-left enabled:hover:ring-2 enabled:hover:ring-primary`}>
@@ -110,7 +114,7 @@ function Overview({ go }: { go: (t: Tab) => void }) {
         ))}
       </ul>
       <p className="text-sm text-muted-foreground">
-        Until payments are connected, students get packages from codes that cover the whole price, or from you under Students.
+        Orders shows every payment, what each student has used (for the 20% refund rule), and lets you give a package or refund by hand. You can also give a package under Students.
       </p>
     </div>
   );
@@ -497,6 +501,125 @@ function GiveMenu({ packages, onGive, who }: { packages: SitePackage[]; onGive: 
 
 // --------------------------------------------------------------- Codes used
 type Used = { id: string; code: string; email: string; student: string; package_id: string; price_cents: number; discount_cents: number; at: string };
+
+// -------------------------------------------------------------------- Orders
+type OrderRowT = {
+  id: string; ref: string; email: string; student: string; package: string; status: string; note: string;
+  price_cents: number; discount_cents: number; amount_cents: number; refunded_cents: number; created_at: string; paid_at: string | null;
+  usage: { percent: number; basis: string; refundable: boolean }; can_fulfil: boolean; can_refund: boolean;
+};
+const ORDER_STATUS: Record<string, string> = {
+  pending: "Waiting for payment", paid: "Paid", paid_unfulfilled: "Paid, needs you", expired: "Expired",
+  failed: "Failed", refunded: "Refunded", disputed: "Disputed",
+};
+const PAGE = 50;
+
+/** Every order, newest first. Money and access are decided on the server; the buttons here only
+ *  ask it to give a package or refund. Refund asks twice and carries an Idempotency-Key. */
+function Orders() {
+  const [status, setStatus] = useState("");
+  const [q, setQ] = useState("");
+  const [query, setQuery] = useState("");
+  const [offset, setOffset] = useState(0);
+  const [data, error, load] = useLoad<{ orders: OrderRowT[]; total: number }>(
+    `/admin/orders?status=${encodeURIComponent(status)}&q=${encodeURIComponent(query)}&limit=${PAGE}&offset=${offset}`,
+  );
+  const [err, setErr] = useState<string | null>(null);
+  const [sure, setSure] = useState<string | null>(null);
+  const [keys] = useState<Record<string, string>>({});
+
+  async function act(id: string, what: "fulfil" | "refund") {
+    setErr(null);
+    try {
+      if (what === "refund") {
+        keys[id] ??= newKey("refund");
+        await post(`/admin/orders/${id}/refund`, {}, keys[id]);
+      } else {
+        await post(`/admin/orders/${id}/fulfil`, {});
+      }
+      setSure(null);
+      await load();
+    } catch (e) {
+      setErr(e instanceof ApiError ? e.message : "That did not work. Try again.");
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <form onSubmit={(e) => { e.preventDefault(); setOffset(0); setQuery(q); }} className="flex flex-wrap gap-2">
+        <label className="sr-only" htmlFor="orders-status">Status</label>
+        <select id="orders-status" value={status} onChange={(e) => { setOffset(0); setStatus(e.target.value); }} className={`${input} w-auto rounded-full px-4`}>
+          <option value="">All orders</option>
+          {Object.entries(ORDER_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+        <label className="sr-only" htmlFor="orders-search">Search by email</label>
+        <input id="orders-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by email" className={`${input} min-w-48 flex-1 rounded-full px-5`} />
+        <Button type="submit" variant="ghost"><Search aria-hidden className="size-4" /> Search</Button>
+      </form>
+      <ErrorNote message={err ?? error} />
+      {data && data.orders.length === 0 && <p className={panel}>No orders yet.</p>}
+      {data && data.orders.length > 0 && (
+        <div className="overflow-x-auto rounded-[var(--radius-lg)] bg-card">
+          <table className="w-full min-w-[56rem] text-left text-sm">
+            <caption className="sr-only">Orders, newest first</caption>
+            <thead className="text-muted-foreground">
+              <tr className="border-b border-hairline">
+                {["Order", "Account and student", "Package", "Status", "Paid", "Used", "Actions"].map((h) => <th key={h} scope="col" className="p-3 font-medium">{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {data.orders.map((o) => (
+                <tr key={o.id} className="border-b border-hairline align-top last:border-0">
+                  <td className="p-3"><span className="font-mono text-heading">{o.ref}</span><br />{day(o.created_at)}</td>
+                  <td className="p-3">{o.email}<br /><span className="text-muted-foreground">{o.student || "student deleted"}</span></td>
+                  <td className="p-3">{o.package}</td>
+                  <td className="p-3">
+                    <span className={`rounded-full px-2.5 py-1 text-xs ${o.status === "paid_unfulfilled" ? "bg-primary text-primary-foreground" : "bg-muted text-heading"}`}>{ORDER_STATUS[o.status] ?? o.status}</span>
+                    {o.note && <span className="mt-1 block text-xs text-muted-foreground">{o.note}</span>}
+                  </td>
+                  <td className="p-3 tabular-nums text-heading">
+                    {usd(o.amount_cents)}
+                    {o.discount_cents > 0 && <span className="block text-xs text-muted-foreground">{usd(o.discount_cents)} off</span>}
+                    {o.refunded_cents > 0 && <span className="block text-xs text-muted-foreground">{usd(o.refunded_cents)} refunded</span>}
+                  </td>
+                  <td className="p-3 tabular-nums">
+                    {o.paid_at ? (
+                      <span title="The 20% rule in the Terms" className={o.usage.refundable ? "text-heading" : "text-danger"}>
+                        {o.usage.percent}%{o.usage.refundable ? "" : " (over 20%)"}
+                      </span>
+                    ) : "–"}
+                  </td>
+                  <td className="p-3">
+                    <span className="flex flex-wrap gap-2">
+                      {o.can_fulfil && <Button variant="ghost" onClick={() => act(o.id, "fulfil")}>Give package</Button>}
+                      {o.can_refund && sure !== o.id && <Button variant="ghost" onClick={() => setSure(o.id)}>Refund</Button>}
+                      {o.can_refund && sure === o.id && (
+                        <>
+                          <Button onClick={() => act(o.id, "refund")}>Yes, refund {usd(o.amount_cents)}</Button>
+                          <Button variant="ghost" onClick={() => setSure(null)}>Cancel</Button>
+                        </>
+                      )}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {data && data.total > PAGE && (
+        <div className="flex items-center justify-between text-sm text-muted-foreground">
+          <Button variant="ghost" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE))}>Newer</Button>
+          <span>{offset + 1} to {Math.min(offset + PAGE, data.total)} of {data.total}</span>
+          <Button variant="ghost" disabled={offset + PAGE >= data.total} onClick={() => setOffset(offset + PAGE)}>Older</Button>
+        </div>
+      )}
+      <p className="text-sm text-muted-foreground">
+        Refund returns the whole payment through Stripe and takes the package back. The usage figure follows the rule in the Terms (no refund once more than 20% is used); it is a guide, and the decision is yours.
+      </p>
+    </div>
+  );
+}
 
 function CodesUsed() {
   const [data, error] = useLoad<{ codes_used: Used[] }>("/admin/codes-used");

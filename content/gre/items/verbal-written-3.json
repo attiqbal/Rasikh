@@ -1684,31 +1684,25 @@
   },
   {
    "question_id": "GRE-VR-02-X004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-02",
    "difficulty_initial": 3,
    "answer_type": "text_completion",
-   "stem": "The scientist's early hypothesis, (i)______ by her peers, was later (ii)______ by data from three independent laboratories.",
+   "stem": "The scientist's early hypothesis, (i)______ by her peers when she first presented it, was later (ii)______ by data from three independent laboratories, much to the embarrassment of her former critics.",
    "correct_answer": "B|A",
-   "explanation": "'Later' signals a reversal: first mocked, then shown right. Ridiculed, vindicated.",
+   "explanation": "'Her former critics' were embarrassed, so her peers had ridiculed the hypothesis and the later data vindicated it. Embraced or refuted would not embarrass critics.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "blanks": [
     {
@@ -1732,8 +1726,7 @@
      "correct_letter": "A"
     }
    ],
-   "estimated_time_seconds": 90,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 90
   },
   {
    "question_id": "GRE-VR-02-X005",
@@ -3215,31 +3208,25 @@
   },
   {
    "question_id": "GRE-VR-02-X031",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-02",
    "difficulty_initial": 5,
    "answer_type": "text_completion",
-   "stem": "Initially (i)______ about the merger, the board grew (ii)______ as projections of savings were revised downward three times, and by the final vote the merger was (iii)______ only by the chair's casting vote.",
+   "stem": "Initially (i)______ about the merger, the board grew (ii)______ as projections of savings were revised downward three times, and by the final vote the merger was (iii)______ only by the chair's casting vote, so the deal went ahead.",
    "correct_answer": "B|A|A",
-   "explanation": "'Initially' then 'grew' marks a shift from hopeful, sanguine, to doubtful, sceptical, as forecasts fell; a casting vote that barely carries the motion means it was approved.",
+   "explanation": "'Initially' then 'grew' marks a shift from hopeful, sanguine, to doubtful, sceptical, as forecasts fell; 'the deal went ahead' shows the casting vote carried the merger, so it was approved.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "blanks": [
     {
@@ -3273,8 +3260,7 @@
      "correct_letter": "A"
     }
    ],
-   "estimated_time_seconds": 120,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 120
   },
   {
    "question_id": "GRE-VR-02-X032",

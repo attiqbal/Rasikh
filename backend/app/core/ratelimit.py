@@ -37,9 +37,11 @@ class RedisRateLimiter:
 
     def allow(self, key: str, limit: int, window_seconds: int) -> bool:
         name = f"rl:{key}"
+        # SET NX EX creates the counter together with its expiry in one step, so a crash can never
+        # leave a counter without an expiry (which would block that key for ever). INCR then keeps
+        # the TTL and is atomic.
+        self._r.set(name, 0, nx=True, ex=window_seconds)
         count = int(self._r.incr(name))
-        if count == 1:
-            self._r.expire(name, window_seconds)
         return count <= limit
 
 

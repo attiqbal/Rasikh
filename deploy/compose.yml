@@ -8,6 +8,12 @@ name: examutor
 # Where the containers' logs go. The deploy scripts pick "journald" (the server journal, which
 # keeps 90 days: deploy/install-jobs.sh) when the journal is running, otherwise Docker's "local"
 # files, which rotate by size. Access logs hold IP addresses, so they must not pile up for ever.
+# Hardening shared by every service: no privilege escalation through setuid binaries. Each service
+# also has a memory limit so one runaway container cannot take the 8 GB host down.
+x-hardening: &hardening
+  security_opt:
+    - no-new-privileges:true
+
 x-logging: &logging
   driver: ${EXAMUTOR_LOG_DRIVER:-local}
 
@@ -16,6 +22,10 @@ services:
     image: caddy:2.10-alpine
     restart: unless-stopped
     logging: *logging
+    <<: *hardening
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    mem_limit: 256m
     ports:
       - "80:80"
       - "443:443"
@@ -41,6 +51,9 @@ services:
     image: examutor-web:latest
     restart: unless-stopped
     logging: *logging
+    <<: *hardening
+    cap_drop: [ALL]
+    mem_limit: 1g
     depends_on:
       api: { condition: service_healthy }
 
@@ -51,6 +64,9 @@ services:
     image: examutor-api:latest
     restart: unless-stopped
     logging: *logging
+    <<: *hardening
+    cap_drop: [ALL]
+    mem_limit: 1g
     env_file: .env
     environment:
       EXAMUTOR_DATABASE_URL: postgresql+psycopg://examutor:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}@postgres:5432/examutor
@@ -72,6 +88,11 @@ services:
     image: postgres:16
     restart: unless-stopped
     logging: *logging
+    <<: *hardening
+    # Postgres starts as root to fix file ownership, then drops to its own user: keep those caps.
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    mem_limit: 2g
     environment:
       POSTGRES_USER: examutor
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -87,6 +108,10 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     logging: *logging
+    <<: *hardening
+    cap_drop: [ALL]
+    cap_add: [SETGID, SETUID]
+    mem_limit: 256m
     # Only rate-limit counters live here; nothing needs to survive a restart.
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     healthcheck:

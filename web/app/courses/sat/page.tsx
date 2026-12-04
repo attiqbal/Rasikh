@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { courseJsonLd, pageMeta } from "@/lib/site";
+import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/site";
+import { GuidesBand } from "@/components/blog-view";
+import { postsFor } from "@/lib/blog-data";
 import { JsonLd } from "@/components/json-ld";
 import { BookOpen, Calculator, Clock, Layers, PlayCircle, Route } from "lucide-react";
 import { catalogue } from "@/lib/catalogue";
@@ -16,6 +18,7 @@ export default function SatCourse() {
   return (
     <SitePage current="/courses">
       <JsonLd data={courseJsonLd("sat")} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Courses", path: "/courses" }, { name: "Digital SAT course", path: "/courses/sat" }])} />
       <PageHero eyebrow="Course · Available now" title={<>Digital <span className="text-pulse">SAT</span></>}>
         <p>
           The whole test, skill by skill. {totals.skills} skills, each with a step-by-step lesson, short animated
@@ -65,7 +68,7 @@ export default function SatCourse() {
               A calculator and a formula list are on screen for the whole Math section, as on test day.
             </Fact>
             <Fact icon={<Clock />} title="A fair clock">
-              Our server keeps the time, so a slow phone or a closed tab never steals or adds minutes.
+              Our server keeps the time, so a slow phone cannot change it. It keeps running if you close the tab.
             </Fact>
           </ul>
         </div>
@@ -128,10 +131,12 @@ export default function SatCourse() {
 
       <section className="band-dark px-4 pt-16 text-center text-sm text-muted-foreground sm:px-6">
         <p className="mx-auto max-w-2xl">
-          All questions and lessons are written by Examutor and reviewed by people. None are copied from College Board
-          material. Mock results are Examutor estimates, not official SAT scores.
+          All questions and lessons are original to Examutor, developed with careful research into the real test and
+          cross-examined by independent reviews before release. None are copied from College Board material. Mock results
+          are Examutor estimates, not official SAT scores.
         </p>
       </section>
+      <GuidesBand posts={postsFor("sat")} title="Digital SAT study guides" />
       <ClosingCta title="Start with a free check" />
     </SitePage>
   );

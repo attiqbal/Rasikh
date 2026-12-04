@@ -2033,42 +2033,40 @@
   },
   {
    "question_id": "GM-QR-05-H003",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
    "difficulty_initial": 7,
    "answer_type": "multiple_choice",
    "stem": "Three fair six-sided dice are rolled. What is the probability that the total is 5?",
-   "correct_answer": "C",
+   "correct_answer": "D",
    "explanation": "Totals of 5 come from 1, 1, 3 and 1, 2, 2, each in 3 orders: 6 outcomes of 216, so 1/36. Trap: 1/108 counts the two sets of values without their orders, 2/216.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in quant_hard2.py; needs subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) 1/108",
     "B) 1/72",
-    "C) 1/36",
-    "D) 1/24",
-    "E) 5/216"
+    "C) 5/216",
+    "D) 1/36",
+    "E) 1/24"
    ],
    "calculator_allowed": false,
-   "estimated_time_seconds": 150,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 150
   },
   {
    "question_id": "GM-QR-05-H004",
@@ -2540,8 +2538,8 @@
   },
   {
    "question_id": "GM-QR-06-H004",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -2553,29 +2551,27 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade",
+   "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in quant_hard2.py; needs subject review",
+    "key_verified_by": "key letter re-derived from the unchanged correct option; needs an independent blind solve",
     "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
+    "revision": {
+     "batch": "revise-2026-12-04",
+     "from_version": 1,
+     "note": "numeric options put in ascending order, as on the real test; the key letter follows its value"
     }
    },
    "options": [
     "A) 2/5",
     "B) 3/5",
     "C) 12/5",
-    "D) 4",
-    "E) 16/5"
+    "D) 16/5",
+    "E) 4"
    ],
    "calculator_allowed": false,
-   "estimated_time_seconds": 135,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "estimated_time_seconds": 135
   },
   {
    "question_id": "GM-QR-06-H005",

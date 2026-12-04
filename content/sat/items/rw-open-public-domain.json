@@ -4,9 +4,9 @@
   "items": [
     {
       "question_id": "EX-RW-PD-IAI1-001",
-      "version": 1,
-      "status": "approved",
-      "tier": "exam_grade",
+      "version": 2,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
       "section": "reading_writing",
       "domain": "Information and Ideas",
       "skill_id": "RW-IAI-01",
@@ -15,8 +15,8 @@
       "stimulus": "The following text is from Jane Austen's 1817 novel Persuasion.\n\nSoon, however, she began to reason with herself, and try to be feeling less. Eight years, almost eight years had passed, since all had been given up. How absurd to be resuming the agitation which such an interval had banished into distance and indistinctness! What might not eight years do? Events of every description, changes, alienations, removals--all, all must be comprised in it, and oblivion of the past-- how natural, how certain too! It included nearly a third part of her own life.",
       "stem": "Which choice best states the main idea of the text?",
       "options": [
-        "A) Anne regrets the choices she made eight years earlier and wishes she could undo them.",
-        "B) Anne tries to calm her feelings by telling herself that eight years is long enough to have changed everything.",
+        "A) Anne regrets the choices she made eight years ago and wishes that she could undo them all.",
+        "B) Anne tries to calm her feelings by telling herself that eight years is long enough to change things.",
         "C) Anne is surprised to learn how many events have taken place during the past eight years.",
         "D) Anne decides that she has wasted nearly a third of her life worrying about the past."
       ],
@@ -24,7 +24,7 @@
       "explanation": "Anne 'began to reason with herself' and argues that eight years must have brought change and forgetting; that effort to feel less is the main idea.",
       "distractor_rationales": {
         "A": "The text never says she wishes to undo her choices.",
-        "C": "She imagines what eight years 'might' do; she does not learn of actual events.",
+        "C": "She imagines what eight years might do; she does not learn of actual events.",
         "D": "The 'third part of her own life' measures the time; she does not call it wasted."
       },
       "distractor_traps": {
@@ -51,19 +51,12 @@
       "updated_at": "2026-11-02",
       "validation_results": {
         "key_verified_by": "author-check; needs independent blind solve",
-        "difficulty_basis": "author",
-        "approval": {
-          "approval_id": "approved-2026-11-12-ai",
-          "date": "2026-11-12",
-          "method": "ai-blind-solve-v3",
-          "provisional": true
-        }
-      },
-      "reviewer": "Atif (delegated, AI-verified)"
+        "difficulty_basis": "author"
+      }
     },
     {
       "question_id": "EX-RW-PD-IAI1-002",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -74,17 +67,17 @@
       "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\nNear the ruins of the castle of Rossmore, in Ireland, is a small cabin, in which there once lived a widow and her four children. As long as she was able to work, she was very industrious, and was accounted the best spinner in the parish; but she overworked herself at last, and fell ill, so that she could not sit to her wheel as she used to do, and was obliged to give it up to her eldest daughter, Mary.",
       "stem": "Which choice best states the main idea of the text?",
       "options": [
-        "A) A widow who had been the best spinner in her parish became too ill to work, so her eldest daughter took over the spinning.",
-        "B) A family living near a ruined castle in Ireland was forced to leave its cabin.",
+        "A) A widow, once the best spinner in her parish, fell too ill to work, so her daughter took over.",
+        "B) A family living near a ruined castle in Ireland was forced to leave its small cabin there.",
         "C) A mother taught all four of her children to spin so that the family could earn more money.",
-        "D) Mary was a more skilful spinner than her mother had ever been."
+        "D) Mary was a more skillful spinner than her mother had ever been in the whole parish."
       ],
       "correct_answer": "A",
       "explanation": "The text tells how the hard-working widow overworked herself, fell ill and gave her wheel to Mary.",
       "distractor_rationales": {
         "B": "The family still lives in the cabin; nothing says they leave.",
         "C": "Only Mary takes over the wheel; teaching all four is never mentioned.",
-        "D": "The mother is called the best spinner; Mary's skill is not compared."
+        "D": "The mother is called the best spinner; Mary's skill is not compared with hers."
       },
       "distractor_traps": {
         "B": "unsup",
@@ -115,7 +108,7 @@
     },
     {
       "question_id": "EX-RW-PD-IAI1-003",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -126,16 +119,16 @@
       "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\nOakly laughed at his own folly, in having been persuaded to go to law about the plum-tree; and he, in process of time, so completely conquered his early prejudice against Scotchmen, that he and Grant became partners in business. Mr. Grant's book-LARNING and knowledge of arithmetic he found highly useful to him; and he, on his side, possessed a great many active, good qualities, which became serviceable to his partner.",
       "stem": "Which choice best states the main idea of the text?",
       "options": [
-        "A) Oakly wins his lawsuit about the plum-tree and then forgives Grant.",
-        "B) Grant teaches Oakly arithmetic so that Oakly can run his business alone.",
-        "C) Oakly overcomes his early prejudice, and he and Grant become partners who each benefit from the other's strengths.",
-        "D) Oakly comes to believe that knowledge from books is more useful than active, practical qualities."
+        "A) Oakly wins his lawsuit about the plum-tree and then forgives Grant for the whole dispute.",
+        "B) Grant teaches Oakly arithmetic so that Oakly can run the business by himself in the end.",
+        "C) Oakly overcomes his early prejudice, and he and Grant become partners who each benefit from the other.",
+        "D) Oakly comes to believe that knowledge from books is more useful than any active, practical quality."
       ],
       "correct_answer": "C",
       "explanation": "Oakly 'conquered his early prejudice', the two became partners, and each found the other's qualities useful.",
       "distractor_rationales": {
         "A": "Oakly laughs at his folly in going to law; the text does not say he won.",
-        "B": "Grant's arithmetic is useful to Oakly in their joint business, not so Oakly can work alone.",
+        "B": "Grant's arithmetic is useful to Oakly in their joint business, not so that Oakly can work alone.",
         "D": "The text values both kinds of quality, each serving the partner."
       },
       "distractor_traps": {
@@ -167,7 +160,7 @@
     },
     {
       "question_id": "EX-RW-PD-IAI1-004",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -178,10 +171,10 @@
       "stimulus": "The following text is from G. K. Chesterton's 1908 novel The Man Who Was Thursday.\n\nNEXT morning five bewildered but hilarious people took the boat for Dover. The poor old Colonel might have had some cause to complain, having been first forced to fight for two factions that didn't exist, and then knocked down with an iron lantern. But he was a magnanimous old gentleman, and being much relieved that neither party had anything to do with dynamite, he saw them off on the pier with great geniality.",
       "stem": "Which choice best states the main idea of the text?",
       "options": [
-        "A) The Colonel is angry at the five travellers for involving him in a fight.",
-        "B) Five travellers must hurry to Dover before the Colonel can complain about them.",
-        "C) The Colonel learns that the factions he fought for were planning to use dynamite.",
-        "D) Despite having been badly treated, the Colonel is generous and cheerful as he sees the travellers off."
+        "A) The Colonel is angry at the five travelers for involving him in a fight against his will.",
+        "B) Five travelers must hurry to Dover before the Colonel can find a reason to complain about them.",
+        "C) The Colonel learns that the factions he fought for were planning to use dynamite in the city.",
+        "D) Despite having been badly treated, the Colonel is generous and cheerful as he sees the travelers off."
       ],
       "correct_answer": "D",
       "explanation": "The text admits he 'might have had some cause to complain' but says he was magnanimous and saw them off with 'great geniality'.",
@@ -219,7 +212,7 @@
     },
     {
       "question_id": "EX-RW-PD-IAI1-005",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -230,10 +223,10 @@
       "stimulus": "The following text is from Jane Austen's 1817 novel Persuasion.\n\nVery, very happy were both Elizabeth and Anne Elliot as they walked in. Elizabeth arm in arm with Miss Carteret, and looking on the broad back of the dowager Viscountess Dalrymple before her, had nothing to wish for which did not seem within her reach; and Anne--but it would be an insult to the nature of Anne's felicity, to draw any comparison between it and her sister's; the origin of one all selfish vanity, of the other all generous attachment.",
       "stem": "Which choice best states the main idea of the text?",
       "options": [
-        "A) Elizabeth is happier than Anne because she is walking with Miss Carteret.",
-        "B) Both sisters are very happy, but the narrator suggests that Anne's happiness comes from a far better source than Elizabeth's.",
-        "C) Anne envies the attention that Elizabeth receives from the dowager Viscountess.",
-        "D) Anne and Elizabeth are happy for exactly the same reasons."
+        "A) Elizabeth is happier than Anne because she is walking arm in arm with Miss Carteret.",
+        "B) Both sisters are very happy, but Anne's happiness springs from a far better source than Elizabeth's.",
+        "C) Anne envies the attention that Elizabeth receives from the dowager Viscountess Dalrymple.",
+        "D) Anne and Elizabeth are happy for exactly the same reasons, since they walk in together."
       ],
       "correct_answer": "B",
       "explanation": "Both are 'very, very happy', but Elizabeth's joy comes from 'selfish vanity' and Anne's from 'generous attachment'.",
@@ -271,9 +264,9 @@
     },
     {
       "question_id": "EX-RW-PD-IAI1-006",
-      "version": 1,
-      "status": "approved",
-      "tier": "exam_grade",
+      "version": 2,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
       "section": "reading_writing",
       "domain": "Information and Ideas",
       "skill_id": "RW-IAI-01",
@@ -282,10 +275,10 @@
       "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\nBrian, after the shop was shut up at night, used to amuse himself with reading some little books which the schoolmaster who formerly taught him arithmetic was so good as to lend him. Amongst these he one evening met with a little book full of the history of birds and beasts; he looked immediately to see whether the pigeon was mentioned amongst the birds, and, to his great joy, he found a full description and history of his favourite bird.",
       "stem": "Which choice best states the main idea of the text?",
       "options": [
-        "A) Brian is delighted to find a full description of his favourite bird in a borrowed book.",
-        "B) Brian closes the shop early so that he can read about birds and beasts.",
-        "C) Brian's old schoolmaster teaches him the history of pigeons.",
-        "D) Brian prefers reading about birds to studying arithmetic."
+        "A) Brian is delighted to find a full description of his favorite bird in a borrowed book.",
+        "B) Brian closes the shop early each night so that he can read about birds and beasts.",
+        "C) Brian's old schoolmaster teaches him the history of pigeons during his evening lessons.",
+        "D) Brian prefers reading about birds to studying arithmetic with his old schoolmaster."
       ],
       "correct_answer": "A",
       "explanation": "In a book lent by his old schoolmaster, Brian finds 'to his great joy' a full description of the pigeon.",
@@ -318,19 +311,12 @@
       "updated_at": "2026-11-02",
       "validation_results": {
         "key_verified_by": "author-check; needs independent blind solve",
-        "difficulty_basis": "author",
-        "approval": {
-          "approval_id": "approved-2026-11-12-ai",
-          "date": "2026-11-12",
-          "method": "ai-blind-solve-v3",
-          "provisional": true
-        }
-      },
-      "reviewer": "Atif (delegated, AI-verified)"
+        "difficulty_basis": "author"
+      }
     },
     {
       "question_id": "EX-RW-PD-IAI1-007",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -341,10 +327,10 @@
       "stimulus": "The following text is from Jane Austen's 1811 novel Sense and Sensibility.\n\nMarianne had promised to be guided by her mother's opinion, and she submitted to it therefore without opposition, though it proved perfectly different from what she wished and expected, though she felt it to be entirely wrong, formed on mistaken grounds, and that by requiring her longer continuance in London it deprived her of the only possible alleviation of her wretchedness, the personal sympathy of her mother, and doomed her to such society and such scenes as must prevent her ever knowing a moment's rest.",
       "stem": "Which choice best states the main idea of the text?",
       "options": [
-        "A) Marianne persuades her mother to let her leave London.",
-        "B) Marianne is pleased that her mother's advice matches her own wishes.",
-        "C) Marianne refuses to follow her mother's advice because she thinks it is mistaken.",
-        "D) Marianne keeps her promise to follow her mother's opinion even though she believes it is wrong and will make her more unhappy."
+        "A) Marianne persuades her mother to let her leave London sooner than her mother had planned.",
+        "B) Marianne is pleased that her mother's advice matches her own wishes and expectations.",
+        "C) Marianne refuses to follow her mother's advice because she thinks that it is entirely mistaken.",
+        "D) Marianne keeps her promise to follow her mother's opinion even though she thinks it is wrong."
       ],
       "correct_answer": "D",
       "explanation": "She 'submitted to it therefore without opposition, though' she felt it was entirely wrong and would deny her any relief.",
@@ -382,7 +368,7 @@
     },
     {
       "question_id": "EX-RW-PD-IAI1-008",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -393,17 +379,17 @@
       "stimulus": "The following text is from Jane Austen's 1815 novel Emma.\n\nThe gipsies did not wait for the operations of justice; they took themselves off in a hurry. The young ladies of Highbury might have walked again in safety before their panic began, and the whole history dwindled soon into a matter of little importance but to Emma and her nephews:--in her imagination it maintained its ground, and Henry and John were still asking every day for the story of Harriet and the gipsies, and still tenaciously setting her right if she varied in the slightest particular from the original recital.",
       "stem": "Which choice best states the main idea of the text?",
       "options": [
-        "A) The young ladies of Highbury remain frightened long after the gipsies leave.",
-        "B) Although the incident with the gipsies soon seems unimportant to most people, it stays vivid for Emma and her young nephews.",
-        "C) Emma's nephews are afraid of the gipsies and ask her for protection every day.",
-        "D) The gipsies are punished for their actions before they leave Highbury."
+        "A) The young ladies of Highbury remain frightened for a long time after the gypsies have left the neighborhood.",
+        "B) Although the incident with the gypsies soon seems unimportant to most, it stays vivid for Emma and her nephews.",
+        "C) Emma's nephews are afraid of the gypsies and ask her for protection from them every day for weeks.",
+        "D) The gypsies are punished for their actions before they leave the village of Highbury, as the law requires."
       ],
       "correct_answer": "B",
       "explanation": "The 'whole history dwindled' for most, but in Emma's imagination 'it maintained its ground' and her nephews ask for the story daily.",
       "distractor_rationales": {
         "A": "They 'might have walked again in safety before their panic began'.",
         "C": "The nephews ask for the story, not for protection.",
-        "D": "The gipsies 'did not wait for the operations of justice'."
+        "D": "The gypsies 'did not wait for the operations of justice'."
       },
       "distractor_traps": {
         "A": "opp",
@@ -493,9 +479,9 @@
     },
     {
       "question_id": "EX-RW-PD-IAI2-002",
-      "version": 1,
-      "status": "approved",
-      "tier": "exam_grade",
+      "version": 2,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
       "section": "reading_writing",
       "domain": "Information and Ideas",
       "skill_id": "RW-IAI-02",
@@ -504,17 +490,17 @@
       "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\nIt was in vain that Mary related the fact. She saw that she gained no belief, as her character was not known to this man, or to any of those who were present. She left the fair as soon as she could; and though she struggled against it, she felt very melancholy. Still she exerted herself every day at her little manufacture; and she endeavoured to console herself by reflecting that she had two friends left who would not give up her character, and who continued steadily to protect her and her sisters.\n\nClaim: Although Mary is unhappy, she keeps working and looks for comfort.",
       "stem": "Which quotation from the text most effectively illustrates the claim?",
       "options": [
-        "A) \"It was in vain that Mary related the fact.\"",
+        "A) \"It was in vain that Mary related the fact. She saw that she gained no belief, as her character was not known\"",
         "B) \"Still she exerted herself every day at her little manufacture; and she endeavoured to console herself\"",
-        "C) \"She saw that she gained no belief, as her character was not known to this man\"",
-        "D) \"She left the fair as soon as she could\""
+        "C) \"She saw that she gained no belief, as her character was not known to this man, or to any of those\"",
+        "D) \"She left the fair as soon as she could; and though she struggled against it, she felt very melancholy\""
       ],
       "correct_answer": "B",
       "explanation": "'Still she exerted herself every day' shows her continuing to work, and 'endeavoured to console herself' shows her seeking comfort.",
       "distractor_rationales": {
-        "A": "Shows her failure to be believed, not her persistence.",
-        "C": "Explains why she was not believed.",
-        "D": "Shows her leaving, not persisting."
+        "A": "It shows her failure to be believed, not her persistence.",
+        "C": "It explains why she was not believed.",
+        "D": "It shows her leaving and her sadness, not her persistence or search for comfort."
       },
       "distractor_traps": {
         "A": "det",
@@ -540,21 +526,14 @@
       "updated_at": "2026-11-02",
       "validation_results": {
         "key_verified_by": "author-check; needs independent blind solve",
-        "difficulty_basis": "author",
-        "approval": {
-          "approval_id": "approved-2026-11-12-ai",
-          "date": "2026-11-12",
-          "method": "ai-blind-solve-v3",
-          "provisional": true
-        }
-      },
-      "reviewer": "Atif (delegated, AI-verified)"
+        "difficulty_basis": "author"
+      }
     },
     {
       "question_id": "EX-RW-PD-IAI2-003",
-      "version": 1,
-      "status": "approved",
-      "tier": "exam_grade",
+      "version": 2,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
       "section": "reading_writing",
       "domain": "Information and Ideas",
       "skill_id": "RW-IAI-02",
@@ -563,16 +542,16 @@
       "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\n\"Some of them! All of them, I think, seem to be wrong, if I can read,\" said her father, rather angrily, and he pointed out to her sundry strange mistakes. Her head, indeed, had been running upon her poor lamb. She corrected all the mistakes with so much patience, and bore to be blamed with so much good humour, that her father at last said, that it was impossible ever to scold Susan, without being in the wrong at the last.\n\nClaim: Susan accepts criticism calmly.",
       "stem": "Which quotation from the text most effectively illustrates the claim?",
       "options": [
-        "A) \"Her head, indeed, had been running upon her poor lamb.\"",
-        "B) \"said her father, rather angrily, and he pointed out to her sundry strange mistakes\"",
-        "C) \"Some of them! All of them, I think, seem to be wrong, if I can read,\"",
+        "A) \"and he pointed out to her sundry strange mistakes. Her head, indeed, had been running upon her poor lamb.\"",
+        "B) \"if I can read,\" said her father, rather angrily, and he pointed out to her sundry strange mistakes\"",
+        "C) \"Some of them! All of them, I think, seem to be wrong, if I can read,\" said her father, rather angrily\"",
         "D) \"She corrected all the mistakes with so much patience, and bore to be blamed with so much good humour\""
       ],
       "correct_answer": "D",
       "explanation": "Correcting mistakes 'with so much patience' and bearing blame 'with so much good humour' is calm acceptance of criticism.",
       "distractor_rationales": {
-        "A": "Explains why she made mistakes, not how she took criticism.",
-        "B": "Describes the father's anger, not Susan's response.",
+        "A": "It explains why she made mistakes, not how she took criticism.",
+        "B": "It describes the father's anger, not Susan's response.",
         "C": "This is the criticism itself, not her reaction to it."
       },
       "distractor_traps": {
@@ -599,15 +578,8 @@
       "updated_at": "2026-11-02",
       "validation_results": {
         "key_verified_by": "author-check; needs independent blind solve",
-        "difficulty_basis": "author",
-        "approval": {
-          "approval_id": "approved-2026-11-12-ai",
-          "date": "2026-11-12",
-          "method": "ai-blind-solve-v3",
-          "provisional": true
-        }
-      },
-      "reviewer": "Atif (delegated, AI-verified)"
+        "difficulty_basis": "author"
+      }
     },
     {
       "question_id": "EX-RW-PD-IAI2-004",
@@ -729,9 +701,9 @@
     },
     {
       "question_id": "EX-RW-PD-IAI2-006",
-      "version": 1,
-      "status": "approved",
-      "tier": "exam_grade",
+      "version": 2,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
       "section": "reading_writing",
       "domain": "Information and Ideas",
       "skill_id": "RW-IAI-02",
@@ -743,7 +715,7 @@
         "A) \"He carried one of the swords.\"",
         "B) \"Evan MacIan came out the next morning into the little garden to a fresh silver day\"",
         "C) \"his long face looking more austere than ever in that cold light, his eyelids a little heavy\"",
-        "D) \"Turnbull was in the little house behind him, demolishing the end of an early breakfast and humming a tune to himself\""
+        "D) \"Turnbull was in the little house behind him, demolishing the end of an early breakfast and humming a tune\""
       ],
       "correct_answer": "D",
       "explanation": "Eating breakfast and 'humming a tune' shows Turnbull at ease; the other choices describe only MacIan or the morning.",
@@ -776,21 +748,14 @@
       "updated_at": "2026-11-02",
       "validation_results": {
         "key_verified_by": "author-check; needs independent blind solve",
-        "difficulty_basis": "author",
-        "approval": {
-          "approval_id": "approved-2026-11-12-ai",
-          "date": "2026-11-12",
-          "method": "ai-blind-solve-v3",
-          "provisional": true
-        }
-      },
-      "reviewer": "Atif (delegated, AI-verified)"
+        "difficulty_basis": "author"
+      }
     },
     {
       "question_id": "EX-RW-PD-IAI2-007",
-      "version": 1,
-      "status": "approved",
-      "tier": "exam_grade",
+      "version": 2,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
       "section": "reading_writing",
       "domain": "Information and Ideas",
       "skill_id": "RW-IAI-02",
@@ -800,7 +765,7 @@
       "stem": "Which quotation from the text most effectively illustrates the claim?",
       "options": [
         "A) \"Turnbull ran off ahead with a rapidity now far greater than his rival's\"",
-        "B) \"Then five minutes passed, and then seven minutes; and MacIan bit his lip and swung his sword\"",
+        "B) \"Then five minutes passed, and then seven minutes; and MacIan bit his lip\"",
         "C) \"soon vanished over the disputed sand-hill\"",
         "D) \"the small figure of the missing man appeared on the ridge against the sky\""
       ],
@@ -835,19 +800,12 @@
       "updated_at": "2026-11-02",
       "validation_results": {
         "key_verified_by": "author-check; needs independent blind solve",
-        "difficulty_basis": "author",
-        "approval": {
-          "approval_id": "approved-2026-11-12-ai",
-          "date": "2026-11-12",
-          "method": "ai-blind-solve-v3",
-          "provisional": true
-        }
-      },
-      "reviewer": "Atif (delegated, AI-verified)"
+        "difficulty_basis": "author"
+      }
     },
     {
       "question_id": "EX-RW-PD-IAI2-008",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -858,17 +816,17 @@
       "stimulus": "The following text is from Jane Austen's 1817 novel Persuasion.\n\nThe sounds were retreating, and Anne distinguished no more. Her own emotions still kept her fixed. She had much to recover from, before she could move. The listener's proverbial fate was not absolutely hers; she had heard no evil of herself, but she had heard a great deal of very painful import. She saw how her own character was considered by Captain Wentworth, and there had been just that degree of feeling and curiosity about her in his manner which must give her extreme agitation.\n\nClaim: What Anne overhears upsets her, even though nobody spoke badly of her.",
       "stem": "Which quotation from the text most effectively illustrates the claim?",
       "options": [
-        "A) \"The sounds were retreating, and Anne distinguished no more.\"",
+        "A) \"The sounds were retreating, and Anne distinguished no more. Her own emotions still kept her fixed.\"",
         "B) \"she had heard no evil of herself, but she had heard a great deal of very painful import\"",
-        "C) \"She saw how her own character was considered by Captain Wentworth\"",
-        "D) \"Her own emotions still kept her fixed.\""
+        "C) \"She saw how her own character was considered by Captain Wentworth, and there had been just that degree of feeling\"",
+        "D) \"Her own emotions still kept her fixed. She had much to recover from, before she could move.\""
       ],
       "correct_answer": "B",
       "explanation": "This quotation contains both parts of the claim: 'no evil of herself' and 'very painful import'.",
       "distractor_rationales": {
-        "A": "Describes the conversation fading, not her reaction.",
-        "C": "Shows what she learned but not that it upset her or that nobody spoke badly of her.",
-        "D": "Shows strong emotion but not the 'no evil of herself' part of the claim."
+        "A": "It describes the conversation fading and her emotion, not what she learned or that nobody spoke badly of her.",
+        "C": "It shows what she learned but not that it upset her or that nobody spoke badly of her.",
+        "D": "It shows strong emotion but not the 'no evil of herself' part of the claim."
       },
       "distractor_traps": {
         "A": "det",
@@ -1371,7 +1329,7 @@
     },
     {
       "question_id": "EX-RW-PD-CAS2-001",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -1382,10 +1340,10 @@
       "stimulus": "The following text is from G. K. Chesterton's 1908 novel The Man Who Was Thursday.\n\nThe beast outstripped the cabs. They lost him round several corners, and when they came to one of the gates of the Earl's Court Exhibition they found themselves finally blocked. In front of them was an enormous crowd; in the midst of it was an enormous elephant, heaving and shuddering as such shapeless creatures do. [But the President had disappeared.]",
       "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
       "options": [
-        "A) It explains why the crowd had gathered.",
+        "A) It explains why such a large crowd had gathered at the gate of the Earl's Court Exhibition.",
         "B) It reveals that, despite the chase, the pursuers have lost the person they were after.",
-        "C) It describes the elephant's behaviour in more detail.",
-        "D) It suggests that the President was hiding inside the crowd."
+        "C) It describes the elephant's behavior and its shuddering movements in even more detail.",
+        "D) It suggests that the President was hiding somewhere inside the crowd around the elephant."
       ],
       "correct_answer": "B",
       "explanation": "After the elephant is found, 'But' introduces the twist that the President, whom they were chasing, is gone.",
@@ -1423,9 +1381,9 @@
     },
     {
       "question_id": "EX-RW-PD-CAS2-002",
-      "version": 1,
-      "status": "approved",
-      "tier": "exam_grade",
+      "version": 2,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
       "section": "reading_writing",
       "domain": "Craft and Structure",
       "skill_id": "RW-CAS-02",
@@ -1434,10 +1392,10 @@
       "stimulus": "The following text is from Jane Austen's 1815 novel Emma.\n\n[Mrs. Weston was most comfortably pleased on the occasion.] Her looks and words had nothing to restrain them. She was happy, she knew she was happy, and knew she ought to be happy. Her congratulations were warm and open; but Emma could not speak so fluently. _She_ was a little occupied in weighing her own feelings, and trying to understand the degree of her agitation, which she rather thought was considerable.",
       "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
       "options": [
-        "A) It introduces a reaction that the text later contrasts with Emma's.",
-        "B) It explains why Emma is agitated.",
-        "C) It suggests that Mrs. Weston is pretending to be pleased.",
-        "D) It summarises the news that Emma has received."
+        "A) It introduces a reaction that the text later contrasts with Emma's much quieter reaction.",
+        "B) It explains why Emma is so agitated by the news that she has just received.",
+        "C) It suggests that Mrs. Weston is only pretending to be pleased on the occasion.",
+        "D) It summarizes the news that Emma has received and the way that she has taken it."
       ],
       "correct_answer": "A",
       "explanation": "The first sentence sets up Mrs. Weston's open pleasure, which is then contrasted with Emma's: 'but Emma could not speak so fluently'.",
@@ -1470,19 +1428,12 @@
       "updated_at": "2026-11-02",
       "validation_results": {
         "key_verified_by": "author-check; needs independent blind solve",
-        "difficulty_basis": "author",
-        "approval": {
-          "approval_id": "approved-2026-11-12-ai",
-          "date": "2026-11-12",
-          "method": "ai-blind-solve-v3",
-          "provisional": true
-        }
-      },
-      "reviewer": "Atif (delegated, AI-verified)"
+        "difficulty_basis": "author"
+      }
     },
     {
       "question_id": "EX-RW-PD-CAS2-003",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -1493,15 +1444,15 @@
       "stimulus": "The following text is from Jane Austen's 1815 novel Emma.\n\nMrs. Weston said no more; and Emma could imagine with what surprize and mortification she must be returning to her seat. [This was Mr. Elton! the amiable, obliging, gentle Mr. Elton.--] She looked round for a moment; he had joined Mr. Knightley at a little distance, and was arranging himself for settled conversation, while smiles of high glee passed between him and his wife.",
       "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
       "options": [
-        "A) It expresses Emma's admiration for Mr. Elton's kindness.",
-        "B) It reports what Mrs. Weston says to Emma.",
-        "C) It ironically sets Mr. Elton's reputation against the unkind behaviour Emma has just seen.",
-        "D) It explains why Mr. Elton has joined Mr. Knightley."
+        "A) It expresses Emma's real admiration for Mr. Elton's kindness toward the guests present.",
+        "B) It reports what Mrs. Weston says to Emma as she returns to her seat in the room.",
+        "C) It ironically sets Mr. Elton's reputation against the unkind behavior Emma has just seen.",
+        "D) It explains why Mr. Elton has joined Mr. Knightley for a settled conversation."
       ],
       "correct_answer": "C",
       "explanation": "Emma has just imagined Mrs. Weston's 'mortification'; calling Elton 'amiable, obliging, gentle' is bitter irony, confirmed by the 'smiles of high glee' with his wife.",
       "distractor_rationales": {
-        "A": "Takes the ironic praise literally.",
+        "A": "It takes the ironic praise literally.",
         "B": "Mrs. Weston 'said no more'; this is Emma's thought.",
         "D": "It gives no reason for where he sits."
       },
@@ -1534,7 +1485,7 @@
     },
     {
       "question_id": "EX-RW-PD-CAS2-004",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -1545,10 +1496,10 @@
       "stimulus": "The following text is from G. K. Chesterton's 1909 novel The Ball and the Cross.\n\nEvan MacIan came out the next morning into the little garden to a fresh silver day, his long face looking more austere than ever in that cold light, his eyelids a little heavy. [He carried one of the swords.] Turnbull was in the little house behind him, demolishing the end of an early breakfast and humming a tune to himself, which could be heard through the open window. A moment or two later he leapt to his feet and came out into the sunlight, still munching toast, his own sword stuck under his arm like a walking-stick.",
       "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
       "options": [
-        "A) It shows that MacIan is too tired to notice what he is carrying.",
+        "A) It shows that MacIan is too tired to notice what he is carrying in his hand.",
         "B) It contrasts MacIan's serious purpose with Turnbull's careless way of holding his own sword.",
-        "C) It explains why Turnbull is humming.",
-        "D) It reveals that MacIan has taken Turnbull's sword."
+        "C) It explains why Turnbull is humming a tune as he finishes his early breakfast.",
+        "D) It reveals that MacIan has taken Turnbull's sword from the house and carried it out."
       ],
       "correct_answer": "B",
       "explanation": "MacIan simply 'carried' a sword, matching his austere face; Turnbull later has his sword 'stuck under his arm like a walking-stick'. The sentence sets up that contrast.",
@@ -1586,7 +1537,7 @@
     },
     {
       "question_id": "EX-RW-PD-CAS2-005",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -1598,9 +1549,9 @@
       "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
       "options": [
         "A) It builds suspense by showing time passing and MacIan's growing impatience.",
-        "B) It explains how Turnbull escaped from MacIan.",
-        "C) It shows that MacIan had given up waiting.",
-        "D) It describes the landscape around the sand-hill."
+        "B) It explains how Turnbull managed to escape from MacIan after the chase was over.",
+        "C) It shows that MacIan had given up waiting for Turnbull and was ready to walk away.",
+        "D) It describes the landscape around the sand-hill in some detail for the reader."
       ],
       "correct_answer": "A",
       "explanation": "The counted minutes and MacIan's restless actions build tension before he sets off and Turnbull reappears.",
@@ -1638,7 +1589,7 @@
     },
     {
       "question_id": "EX-RW-PD-CAS2-006",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -1649,10 +1600,10 @@
       "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\n[It was in vain that Mary related the fact.] She saw that she gained no belief, as her character was not known to this man, or to any of those who were present. She left the fair as soon as she could; and though she struggled against it, she felt very melancholy. Still she exerted herself every day at her little manufacture; and she endeavoured to console herself by reflecting that she had two friends left who would not give up her character, and who continued steadily to protect her and her sisters.",
       "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
       "options": [
-        "A) It suggests that Mary is not telling the truth.",
-        "B) It shows that Mary has convinced the people at the fair.",
+        "A) It suggests that Mary is not telling the truth about what she saw at the fair.",
+        "B) It shows that Mary has convinced all of the people who are present at the fair.",
         "C) It establishes Mary's failure to be believed, which explains her sadness in the rest of the text.",
-        "D) It introduces the two friends who protect Mary."
+        "D) It introduces the two friends who stay loyal to Mary and protect her from the crowd."
       ],
       "correct_answer": "C",
       "explanation": "Her account is 'in vain': she 'gained no belief', which leads to her feeling 'very melancholy'.",
@@ -1690,7 +1641,7 @@
     },
     {
       "question_id": "EX-RW-PD-CAS2-007",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -1702,9 +1653,9 @@
       "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
       "options": [
         "A) It asks a question that Anne answers in the next sentence by listing the changes time can bring.",
-        "B) It shows that Anne is unsure how long it has been since the events she remembers.",
-        "C) It suggests that Anne believes nothing has changed in eight years.",
-        "D) It introduces a new character into the scene."
+        "B) It shows that Anne is unsure how long it has been since the events that she remembers.",
+        "C) It suggests that Anne believes nothing at all has changed in the eight years since then.",
+        "D) It introduces a new character into the scene who will answer Anne's question for her."
       ],
       "correct_answer": "A",
       "explanation": "The question is followed by 'Events of every description, changes, alienations, removals': Anne answers it herself.",
@@ -1742,7 +1693,7 @@
     },
     {
       "question_id": "EX-RW-PD-CAS2-008",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "tier": "exam_grade_candidate",
       "section": "reading_writing",
@@ -1753,10 +1704,10 @@
       "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\n[Oakly laughed at his own folly, in having been persuaded to go to law about the plum-tree;] and he, in process of time, so completely conquered his early prejudice against Scotchmen, that he and Grant became partners in business. Mr. Grant's book-LARNING and knowledge of arithmetic he found highly useful to him; and he, on his side, possessed a great many active, good qualities, which became serviceable to his partner.",
       "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
       "options": [
-        "A) It shows that Oakly is still angry about the plum-tree.",
-        "B) It shows Oakly looking back on an old quarrel as foolish, which prepares for the partnership described next.",
-        "C) It explains Grant's knowledge of arithmetic.",
-        "D) It suggests that Oakly won the case about the plum-tree."
+        "A) It shows that Oakly is still angry about the plum-tree and about having gone to law.",
+        "B) It shows Oakly looking back on an old quarrel as foolish, which prepares for the partnership.",
+        "C) It explains Grant's knowledge of arithmetic and how he came to learn it as a boy.",
+        "D) It suggests that Oakly won the case about the plum-tree and then felt proud of the result."
       ],
       "correct_answer": "B",
       "explanation": "Laughing at 'his own folly' shows the quarrel is behind him, leading to his conquering his prejudice and partnering with Grant.",

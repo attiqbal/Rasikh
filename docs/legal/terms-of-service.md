@@ -1,6 +1,6 @@
 # Terms of Service
 
-Version: 1.0 · Effective date: 17 November 2026 · Operator: Maiz AI Ltd, registered in England and Wales (company number 17579512), registered office 20 Wenlock Road, London, N1 7GU, England ("Examutor", "we", "us"). Examutor is a trading name of Maiz AI Ltd, and Maiz AI Ltd is the party you contract with.
+Version: 1.1 · Effective date: 3 December 2026 (version 1.0: 17 November 2026; 1.1 adds the start-now and refund terms in 9.2 and 9.3) · Operator: Maiz AI Ltd, registered in England and Wales (company number 17579512), registered office 20 Wenlock Road, London, N1 7GU, England ("Examutor", "we", "us"). Examutor is a trading name of Maiz AI Ltd, and Maiz AI Ltd is the party you contract with.
 
 ## 1. Who these Terms are for
 1.1 Examutor is an online practice service for standardised tests: the Digital SAT, the GRE and the GMAT. It offers lessons, practice questions, timed mock exams, explanations, progress reports and an optional AI tutor.
@@ -50,9 +50,10 @@ Version: 1.0 · Effective date: 17 November 2026 · Operator: Maiz AI Ltd, regis
 
 ## 9. Payments
 9.1 Prices, billing period and what each plan includes are shown before purchase. Payments are handled by Stripe, which acts as the seller of record and collects any sales tax or VAT; we do not receive card numbers.
-9.2 Packages are one-time purchases for the access period shown at checkout. They do not renew automatically. If you want a refund, write to support@examutor.com and we will look at every request. Your legal rights as a customer, including any right to cancel or to a remedy for faulty digital content, are not affected.
-9.3 Access to paid features is decided by our servers from the packages on your account.
-9.4 Taxes are added where required.
+9.2 Packages are one-time purchases for the access period shown at checkout. They do not renew automatically. Access starts as soon as the payment goes through. Before paying, you ask us to start it straight away and confirm that you understand that, once it starts, you lose the 14-day right to cancel that consumer law (in the UK, the Consumer Contracts Regulations 2013) would otherwise give you for digital content. We keep a record of that confirmation with your order.
+9.3 **Refunds.** You can still ask for a refund by writing to support@examutor.com from the email on your account. We refund a package if no more than 20% of it has been used. A package is more than 20% used once 20% of its access period has passed, or once 20% of what it includes has been used (the days of its study plan, or the AI tutor replies it includes), whichever comes first. A package more than 20% used is not eligible for a refund. This does not affect your right to a repair, replacement or refund for digital content that is faulty or not as described.
+9.4 Access to paid features is decided by our servers from the packages on your account.
+9.5 Taxes are added where required.
 
 ## 10. Privacy
 Our Privacy Policy explains how we handle personal information. It forms part of these Terms.

@@ -3,6 +3,7 @@ owned, idempotent action, and focus days pick weak skills by rule (never by an A
 
 import json
 from collections.abc import Iterator
+from dataclasses import replace
 from datetime import date, timedelta
 
 import pytest
@@ -49,7 +50,9 @@ def test_every_plan_covers_all_skills_videos_and_mocks(plan_id: str) -> None:
     assert sum(t["type"] == "mock" for t in tasks) == mocks == plan.raw["mocks"]
     # each mock is reviewed afterwards
     assert sum(t["type"] == "mock_review" for t in tasks) == mocks
-    assert plan.raw["status"] == "draft"  # a human approves a plan before it is sold
+    # Released on Atif's approval of 2026-12-03, with the approval recorded on the plan.
+    assert plan.raw["status"] == "approved"
+    assert plan.raw["review_method"].startswith("owner-release-v1")
 
 
 def test_validation_rejects_gaps_unknown_videos_and_duplicate_keys() -> None:
@@ -86,7 +89,7 @@ def test_catalogue_and_preview_are_open_but_enrolling_needs_the_package(
     sid, csrf = consented_student(client, mail)
     cat = client.get("/api/v1/study-plans").json()
     assert [p["plan_id"] for p in cat["plans"]] == list(PLANS)
-    assert all(p["unreviewed"] for p in cat["plans"])
+    assert not any(p["unreviewed"] for p in cat["plans"])
     prev = client.get("/api/v1/study-plans/prep").json()
     assert len(prev["preview_days"]) == templates.PREVIEW_DAYS and len(prev["outline"]) == 13
     r = client.post(f"/api/v1/students/{sid}/study-plan", json={"plan_id": "prep"},
@@ -96,8 +99,12 @@ def test_catalogue_and_preview_are_open_but_enrolling_needs_the_package(
 
 
 def test_drafts_are_hidden_unless_unreviewed_content_is_allowed(
-    client: TestClient, mail: FakeEmailSender
+    client: TestClient, mail: FakeEmailSender, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    # The committed plans are released; a draft copy of them must stay hidden.
+    drafts = tuple(replace(p, status="draft", raw={**p.raw, "status": "draft"})
+                   for p in templates.load_all())
+    monkeypatch.setattr(templates, "load_all", lambda exam=templates.DEFAULT_EXAM: drafts)
     consented_student(client, mail)
     assert client.get("/api/v1/study-plans").json()["plans"] == []
     assert client.get("/api/v1/study-plans/prep").status_code == 404

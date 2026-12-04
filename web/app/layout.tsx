@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US" },
   twitter: { card: "summary_large_image" },
+  // Allow full-size image previews and long snippets in results (and in AI answers' citations).
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   formatDetection: { telephone: false },
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "black" },
 };
@@ -35,6 +37,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${archivoBlack.variable} ${inter.variable}`}>
       <body className="min-h-dvh">
+        {/* Keyboard and screen-reader users can jump past the header and menus (WCAG 2.4.1). */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:font-semibold focus:text-primary-foreground"
+        >
+          Skip to content
+        </a>
         {children}
         <PwaSetup />
       </body>

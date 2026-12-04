@@ -13,6 +13,11 @@ import { examOfId, isEssaySkill } from "@/lib/courses";
 import { stepAfter } from "@/lib/learning-path";
 import { Crumbs } from "@/components/app-nav";
 import { skillInfo, skillOrder } from "@/lib/catalogue";
+import { RichText } from "@/components/rich-text";
+import { correctAnswerText } from "@/lib/answer-text";
+
+// Lesson text uses the same maths layout as practice (exponents, roots, symbols), for the skills that need it.
+const isMathSkill = (skillId: string) => /^(MATH|GRE-QR|GM-QR|GM-DI)/.test(skillId);
 
 // A worked example or checkpoint must be finished before Continue; its own component then
 // reports when it is. Starting not-ready avoids a frame where Continue is wrongly enabled.
@@ -39,6 +44,13 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
     if (h.startsWith("#video")) setView("watch");
     if (h.startsWith("#video-")) setVideoLabel(h.slice("#video-".length));
   }, []);
+
+  // Pin the video being watched: marking it watched must not make the page jump to the next unwatched one.
+  useEffect(() => {
+    if (view !== "watch" || videoLabel || !lesson) return;
+    const first = lesson.videos.find((v) => !v.watched) ?? lesson.videos[0];
+    if (first) setVideoLabel(first.label);
+  }, [view, videoLabel, lesson]);
 
   useEffect(() => {
     get<Lesson>(`/students/${id}/lessons/${lessonId}`)
@@ -204,10 +216,10 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
 }
 
 function BlockView({ block, skillId, studentId, onReady }: { block: LessonBlock; skillId: string; studentId: string; onReady: (v: boolean) => void }) {
-  if (block.type === "worked_example") return <Worked block={block} onReady={onReady} />;
+  if (block.type === "worked_example") return <Worked block={block} math={isMathSkill(skillId)} onReady={onReady} />;
   if (block.type === "checkpoint" && isEssaySkill(skillId)) return <EssayCheckpoint block={block} studentId={studentId} onReady={onReady} />;
   if (block.type === "checkpoint") return <Checkpoint block={block} skillId={skillId} studentId={studentId} onReady={onReady} />;
-  return <Reading block={block} onReady={onReady} />;
+  return <Reading block={block} math={isMathSkill(skillId)} onReady={onReady} />;
 }
 
 /** An essay skill has no question to draw: its checkpoint sends the student to the timed essay page. */
@@ -225,24 +237,24 @@ function EssayCheckpoint({ block, studentId, onReady }: { block: LessonBlock; st
   );
 }
 
-function Reading({ block, onReady }: { block: LessonBlock; onReady: (v: boolean) => void }) {
+function Reading({ block, math, onReady }: { block: LessonBlock; math: boolean; onReady: (v: boolean) => void }) {
   useEffect(() => onReady(true), [onReady]);
   return (
     <Card className="animate-rise flex flex-col gap-3">
       {block.title && <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{block.title}</h1>}
       {block.body?.split("\n\n").map((p, i) => (
-        <p key={i} className="text-lg leading-relaxed">{p}</p>
+        <RichText key={i} text={p} math={math} className="text-lg leading-relaxed" />
       ))}
       {block.items && (
         <ul className="list-disc pl-5 text-lg leading-relaxed">
-          {block.items.map((it, i) => <li key={i}>{it}</li>)}
+          {block.items.map((it, i) => <li key={i}><RichText inline text={it} math={math} /></li>)}
         </ul>
       )}
     </Card>
   );
 }
 
-function Worked({ block, onReady }: { block: LessonBlock; onReady: (v: boolean) => void }) {
+function Worked({ block, math, onReady }: { block: LessonBlock; math: boolean; onReady: (v: boolean) => void }) {
   const steps = block.steps ?? [];
   const [shown, setShown] = useState(0);
   const finished = shown >= steps.length;
@@ -250,12 +262,12 @@ function Worked({ block, onReady }: { block: LessonBlock; onReady: (v: boolean) 
   return (
     <Card className="flex flex-col gap-3">
       {block.title && <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{block.title}</h1>}
-      <p className="whitespace-pre-wrap rounded-md bg-muted p-4 text-lg leading-relaxed">{block.problem}</p>
+      <RichText text={block.problem ?? ""} math={math} className="rounded-md bg-muted p-4 text-lg leading-relaxed" />
       {steps.slice(0, shown).map((s, i) => (
-        <p key={i} className="animate-rise text-lg leading-relaxed"><span className="font-semibold">Step {i + 1}. </span>{s}</p>
+        <p key={i} className="animate-rise text-lg leading-relaxed"><span className="font-semibold">Step {i + 1}. </span><RichText inline text={s} math={math} /></p>
       ))}
       {finished && block.answer && (
-        <p className="animate-rise font-semibold" role="status">Answer: {block.answer}</p>
+        <p className="animate-rise font-semibold" role="status">Answer: <RichText inline text={block.answer} math={math} /></p>
       )}
       {!finished && (
         <Button variant="ghost" onClick={() => setShown(shown + 1)}>
@@ -328,10 +340,10 @@ function Checkpoint({ block, skillId, studentId, onReady }: { block: LessonBlock
                 {item.correct ? (
                   <><CheckCircle2 aria-hidden className="animate-pop text-success" /> Correct</>
                 ) : (
-                  <><XCircle aria-hidden className="text-danger" /> Not quite. The answer is {item.feedback?.correct_answer}.</>
+                  <><XCircle aria-hidden className="text-danger" /> Not quite. The answer is {correctAnswerText(item.question, item.feedback?.correct_answer)}.</>
                 )}
               </p>
-              {item.feedback?.explanation && <p className="whitespace-pre-wrap">{item.feedback.explanation}</p>}
+              {item.feedback?.explanation && <RichText text={item.feedback.explanation} math={isMathSkill(skillId)} />}
             </Card>
           )}
         </>

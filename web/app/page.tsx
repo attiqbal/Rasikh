@@ -15,8 +15,10 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, pageMeta, siteJsonLd } from 
 // Copy is draft for review (docs/product/DESIGN_SYSTEM.md section 6.1). Keep the College Board
 // disclaimers (CLAUDE.md invariant 9).
 
-const HOME_TITLE = `${SITE_NAME} | ${SITE_TAGLINE}: practice tests, mock exams and lessons`;
-const home = pageMeta("/", HOME_TITLE, SITE_DESCRIPTION);
+const HOME_TITLE = `${SITE_NAME}: SAT, GRE and GMAT practice tests and mock exams`;
+// Search results show about 155 characters, so the page description is shorter than SITE_DESCRIPTION.
+const HOME_DESCRIPTION = "Free SAT, GRE and GMAT practice tests, timed mock exams, lessons, short videos and a tutor, with a study plan that adapts to your results.";
+const home = pageMeta("/", HOME_TITLE, HOME_DESCRIPTION);
 export const metadata: Metadata = {
   ...home,
   // The home page's title stands alone, without the " | Examutor" template.
@@ -42,8 +44,8 @@ const steps: { icon: ReactNode; label: string; title: string; body: string; tool
     icon: <BookOpen />,
     label: "Learn",
     title: "Get why, not just what",
-    body: "A short lesson and a few minutes of video for the exact skill you missed. Stuck? Ask the tutor.",
-    tools: [{ name: "Lessons" }, { name: "Videos" }, { name: "Tutor" }, { name: "AI tutor", tag: "Add-on" }],
+    body: "A short lesson on the exact skill you missed, with a few minutes of video for SAT skills. Stuck? Ask the tutor.",
+    tools: [{ name: "Lessons" }, { name: "Videos" }, { name: "Built-in tutor" }, { name: "AI tutor", tag: "Add-on" }],
     href: "/courses/sat#skills",
     link: "Every skill and lesson",
   },
@@ -94,7 +96,7 @@ export default function Home() {
       <SendSignedInHome />
       <SiteHeader current="/" />
 
-      <main>
+      <main id="main">
         {/* Hero: what this is, in one line, and the two ways to start. */}
         <section className="band-dark -mt-20 px-4 pb-16 pt-32 text-center sm:px-6 md:pb-24 md:pt-40" aria-labelledby="hero-title">
           <p className="eyebrow inline-flex items-center gap-2 rounded-full border-2 border-primary px-4 py-2 text-heading">
@@ -113,6 +115,10 @@ export default function Home() {
             <SecondaryButton href="#look-inside">Try a question</SecondaryButton>
           </div>
           <p className="eyebrow mt-5 text-muted-foreground">Free to start · No card needed</p>
+          <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
+            Aged 13 to 17? A parent or guardian signs you up and gives consent, then you get your own sign-in.{" "}
+            <a href="/sign-up?ask=parent" className="font-medium text-heading underline underline-offset-4">Here is how</a>.
+          </p>
           <IconTiles className="mt-12 md:mt-16" />
         </section>
 
@@ -123,7 +129,7 @@ export default function Home() {
               <h2 id="courses-title" className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">
                 Pick your course
               </h2>
-              <p className="max-w-xs text-muted-foreground">Same sections, timing and question types as the real test.</p>
+              <p className="max-w-xs text-muted-foreground">Built to follow the real test's sections and timing.</p>
             </div>
             <ul className="mt-10 grid gap-4 md:grid-cols-2">
               {courses.map((c) => (
@@ -142,7 +148,7 @@ export default function Home() {
         <section id="how" className="band-cream scroll-mt-20 px-4 py-16 sm:px-6 md:py-24" aria-labelledby="how-title">
           <div className="mx-auto max-w-6xl">
             <SectionTitle id="how-title" eyebrow="What you get · How it works">
-              Find it. Fix it. Prove it.
+              Test. Learn. Practise. Re-test.
             </SectionTitle>
             <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((s, i) => (

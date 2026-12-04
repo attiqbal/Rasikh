@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { ClosingCta, PageHero, PrimaryButton, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
-export const metadata: Metadata = pageMeta("/how-it-works", "How it works", "Test, learn, practise and re-test: how the tests, lessons, videos, tutor and plans fit together, plus answers to common questions.");
+export const metadata: Metadata = pageMeta("/how-it-works", "How Examutor works: test, learn, practise, re-test", "Test, learn, practise and re-test: how the tests, lessons, videos, tutor and plans fit together, plus answers to common questions.");
 
 const loop: { icon: ReactNode; title: string; body: string; tools: string[] }[] = [
   {
@@ -36,8 +36,8 @@ const loop: { icon: ReactNode; title: string; body: string; tools: string[] }[] 
   {
     icon: <BookOpen />,
     title: "Learn",
-    body: "Open the lesson for a weak skill. Read it a step at a time, watch its short videos and ask the tutor when something does not click.",
-    tools: ["Lessons", "Videos", "AI tutor", "Trap guide"],
+    body: "Open the lesson for a weak skill. Read it a step at a time, watch the short video where a skill has one, and ask the tutor when something does not click.",
+    tools: ["Lessons", "Videos (SAT)", "Built-in tutor", "AI tutor (add-on)", "Trap guide"],
   },
   {
     icon: <Layers />,
@@ -62,8 +62,8 @@ const menu: { icon: ReactNode; title: string; body: string }[] = [
 ];
 
 const promises: { icon: ReactNode; title: string; body: string }[] = [
-  { icon: <ShieldCheck />, title: "Original, reviewed questions", body: "Every question and lesson is written for Examutor and checked by people before students see it." },
-  { icon: <Clock />, title: "A fair clock", body: "Timers, answer keys and scores are set by our own checked rules on our server. Never by AI." },
+  { icon: <ShieldCheck />, title: "Researched, cross-examined questions", body: "Every question and lesson is developed for Examutor from careful research into the real test, then cross-examined by independent reviews before students see it." },
+  { icon: <Clock />, title: "A fair clock", body: "Timers, marking and scores come from fixed, checked rules on our server. Never from an AI." },
   { icon: <Brain />, title: "A tutor that teaches", body: "The AI tutor gives hints and explains reviewed solutions. It is never available during a mock." },
   { icon: <UserCheck />, title: "Guardians in control", body: "Students aged 13 to 17 need a guardian's consent. The AI tutor is a separate choice the guardian makes." },
   { icon: <Lock />, title: "Only what we need", body: "We ask for an age range, never a birth date, and we never show ads." },
@@ -72,7 +72,7 @@ const promises: { icon: ReactNode; title: string; body: string }[] = [
 export default function HowItWorks() {
   return (
     <SitePage current="/how-it-works">
-      <PageHero eyebrow="How it works" title={<>Test. Learn. <span className="text-pulse">Repeat.</span></>}>
+      <PageHero eyebrow="How it works" title={<>Test. Learn. <span className="text-pulse">Improve.</span></>}>
         <p>
           Examutor joins testing and tuition into one loop. Tests find the gaps, lessons and the tutor close them,
           practice locks them in, and the next test proves it.

@@ -149,7 +149,7 @@ def set4(s: Set) -> None:
     # ---------------------------------------------------------------- Problem-Solving and Data Analysis (10)
     P1, P2, P3, P4, P5, P6, P7 = ("MATH-PSD-0%d" % i for i in range(1, 8))
     s.spr(P1, 2, "On a map, 1 inch represents 25 miles. Two towns are 3.5 inches apart on the map. What is the actual distance, in miles, between the towns?", "87.5", ["87.5", "175/2"],
-          "3.5 × 25 = 87.5 miles.",
+          "Each inch represents 25 miles, so 3.5 inches represent 3.5 × 25 = 87.5 miles.",
           ("Each inch stands for the same distance.", "Multiply the map distance by the scale.", "Include the units."),
           F(7, 2) * 25 == F(175, 2))
     s.spr(P1, 4, "A train travels at 72 kilometers per hour. What is its speed, in meters per second?", "20", ["20"],
@@ -157,7 +157,7 @@ def set4(s: Set) -> None:
           ("Convert kilometers to meters.", "Convert hours to seconds.", "Divide the distance by the time."),
           F(72 * 1000, 3600) == 20)
     s.spr(P2, 2, "20 is what percent of 80?", "25", ["25"],
-          "20/80 = 0.25, which is 25%.",
+          "To find what percent 20 is of 80, divide: 20/80 = 0.25, which is 25%.",
           ("Divide the part by the whole.", "Convert the decimal to a percent.", "Check that the part is smaller than the whole."),
           F(20, 80) == F(1, 4))
     s.spr(P2, 4, "A town's population grew from 8,000 to 9,360. By what percent did the population increase?", "17", ["17"],
@@ -197,12 +197,12 @@ def set4(s: Set) -> None:
     # ---------------------------------------------------------------- Geometry and Trigonometry (10)
     G1, G2, G3, G4 = ("MATH-GEO-0%d" % i for i in range(1, 5))
     s.spr(G1, 2, "A triangle has a base of 14 and a height of 9. What is the area of the triangle?", "63", ["63"],
-          "Area = (1/2)(14)(9) = 63.",
+          "The area of a triangle is one-half the base times the height: (1/2)(14)(9) = 63.",
           ("Recall the triangle area formula.", "Half the base times the height.", "Multiply carefully."),
           F(1, 2) * 14 * 9 == 63)
     s.mc(G1, 3, "A right circular cone has a radius of 3 centimeters and a height of 4 centimeters. What is the volume of the cone, in cubic centimeters?", "12π",
          [("36π", "forgot the factor of one third"), ("4π", "used only one of the dimensions"), ("48π", "used the volume of a different solid")],
-         "V = (1/3)π(3^2)(4) = 12π.",
+         "The volume of a cone is one-third pi r squared h: V = (1/3)π(3^2)(4) = 12π cubic centimeters.",
          ("Recall the cone volume formula.", "Square the radius.", "Multiply by the height, then by one third."),
          F(1, 3) * 9 * 4 == 12)
     s.spr(G1, 4, "A square has a diagonal of length 10√2. What is the perimeter of the square?", "40", ["40"],

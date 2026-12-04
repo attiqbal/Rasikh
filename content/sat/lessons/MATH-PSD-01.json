@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-MATH-PSD-01",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "MATH-PSD-01",
   "title": "Ratios, rates, proportions and units",
-  "summary": "Set up proportions, convert units step by step, and keep track of what each number means.",
-  "minutes": 8,
+  "summary": "Use ratios, rates, proportions and unit conversions, keeping units in the calculation.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -13,7 +13,7 @@
     {
       "type": "text",
       "title": "Keep the units in the calculation",
-      "body": "Write units next to every number and treat them like factors that cancel. To convert 90 km per hour to metres per second: 90 km/h × 1000 m/km ÷ 3600 s/h = 25 m/s.\n\nA proportion says two ratios are equal: 3/4 = x/20. Cross-multiply: 4x = 60, x = 15."
+      "body": "Write units next to every number and treat them like factors that cancel. To convert 90 km per hour to meters per second: 90 km/h × 1000 m/km ÷ 3600 s/h = 25 m/s.\n\nA proportion says two ratios are equal: 3/4 = x/20. Cross-multiply: 4x = 60, x = 15."
     },
     {
       "type": "worked_example",
@@ -37,6 +37,52 @@
       "body": "A unit rate is the amount per one unit: 150 km in 2.5 hours is 60 km per hour. Comparing unit rates is the cleanest way to decide which deal is better or which car is faster.\n\nWatch for questions that ask for the rate in different units from the ones given, such as minutes instead of hours."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: which deal is better?",
+      "problem": "A 12-pack costs $8.40 and a 20-pack costs $13.00. Which is cheaper per item?",
+      "steps": [
+        "12-pack: 8.40 ÷ 12 = $0.70 each.",
+        "20-pack: 13.00 ÷ 20 = $0.65 each.",
+        "The 20-pack is cheaper per item."
+      ],
+      "answer": "The 20-pack, $0.65 each"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: change the time unit",
+      "problem": "A machine fills 150 bottles every 5 minutes. How many bottles does it fill in one hour?",
+      "steps": [
+        "Per minute: 150 ÷ 5 = 30 bottles.",
+        "One hour is 60 minutes: 30 × 60 = 1,800."
+      ],
+      "answer": "1,800 bottles"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a ratio to a count",
+      "problem": "The ratio of cats to dogs at a shelter is 3 to 5. There are 40 animals in all. How many are cats?",
+      "steps": [
+        "Parts: 3 + 5 = 8.",
+        "Cats are 3/8 of 40: 3/8 × 40 = 15."
+      ],
+      "answer": "15 cats"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Putting like units on opposite levels of a proportion.",
+        "Converting a time unit but not the rest of the rate.",
+        "Comparing totals instead of unit rates.",
+        "Treating a part-to-part ratio (3 to 5) as a part-to-whole one."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -51,5 +97,8 @@
       "title": "One more",
       "prompt": "Another practice question on the same skill."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

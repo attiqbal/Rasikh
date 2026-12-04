@@ -5,7 +5,7 @@
   "family": "math",
   "name": "Unit mix-up",
   "one_liner": "The answer is in the wrong unit, or units were mixed in the working.",
-  "definition": "Minutes left as seconds, centimetres mixed with metres, square units treated like plain units (1 square metre is 10,000 square centimetres, not 100).",
+  "definition": "Minutes left as seconds, centimeters mixed with meters, square units treated like plain units (1 square meter is 10,000 square centimeters, not 100).",
   "how_it_fools_you": "The number comes out right for the unit you happened to use, and that version is one of the choices.",
   "checklist": [
     "Write units next to every number in your working.",
@@ -23,7 +23,10 @@
       "why": "90 divided by 45 is 2 km per minute. Per hour, 90 divided by 0.75 = 120."
     }
   ],
-  "skills": [],
+  "skills": [
+    "MATH-GEO-03",
+    "MATH-PSD-01"
+  ],
   "status": "approved",
   "version": 1,
   "provenance": "original_ai_assisted",

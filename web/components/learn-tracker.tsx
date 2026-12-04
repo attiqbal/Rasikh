@@ -207,7 +207,14 @@ export function useTimedSet(studentId: string) {
 
 /** "48 s" against the test pace: green at or under it, amber up to a quarter over, red beyond. */
 export function PaceChip({ seconds, target, className = "" }: { seconds: number | null | undefined; target: number; className?: string }) {
-  if (seconds == null) return <span className={`text-[11px] text-muted-foreground ${className}`} title="No timed answers yet">– s</span>;
+  if (seconds == null) {
+    return (
+      <span className={`text-[11px] text-muted-foreground ${className}`} title="No timed answers yet">
+        <span aria-hidden>– s</span>
+        <span className="sr-only">No timed answers yet</span>
+      </span>
+    );
+  }
   const tone = seconds <= target ? "bg-success/15 text-success" : seconds <= target * 1.25 ? "bg-warning/15 text-warning" : "bg-danger/15 text-danger";
   return (
     <span title={`Your median time per question; the test allows about ${target} s`} className={`rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums ${tone} ${className}`}>

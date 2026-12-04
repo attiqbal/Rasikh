@@ -1,7 +1,7 @@
 {
   "lesson_id": "LESSON-GRE-QR-01",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "GRE-QR-01",
   "title": "Number properties: factors, remainders and units digits",
   "summary": "Use prime factorization, the remainder form n = dq + r, and units-digit cycles instead of brute force.",
@@ -67,6 +67,11 @@
       "body": "Forgetting 1 or 0: 1 is a factor of every integer, 0 is even, and 0 is a multiple of every integer. Questions that say \"integer\" without \"positive\" allow 0 and negatives.\n\nCounting a repeated factor twice: in 2³ × 3², the factor 2 counts once in the list of distinct primes, but the exponent 3 matters for the number of factors.\n\nThe wrong cycle position: a remainder of 0 points to the last term of the units-digit cycle, not the first. Also check the cycle length for each base: 4 and 9 cycle every 2, while 5 and 6 never change."
     },
     {
+      "type": "text",
+      "title": "Answer formats: type it in, or pick every correct choice",
+      "body": "Numeric Entry: you type the answer into a box. Enter an integer or a decimal, or a fraction such as 17/24 in two boxes; do not round unless the question says to, and give the exact value the question asks for. Check that your answer has the units and form requested (a count is a whole number; a percent may be a decimal).\n\nMulti-answer questions (\"select all that apply\"): there is no partial credit, so judge every choice on its own. Test each option against the question separately, and select all those that work, which may be one or several. Do not stop at the first correct one."
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -82,5 +87,8 @@
       "title": "One more",
       "prompt": "Another practice question on number properties."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
 }

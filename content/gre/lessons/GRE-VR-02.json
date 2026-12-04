@@ -1,7 +1,7 @@
 {
   "lesson_id": "LESSON-GRE-VR-02",
   "version": 1,
-  "status": "draft",
+  "status": "approved",
   "skill_id": "GRE-VR-02",
   "title": "Text completion with two or three blanks",
   "summary": "Start with the blank that has the strongest clue, then let each answer constrain the next, and reread the whole passage.",
@@ -70,5 +70,8 @@
       "title": "One more",
       "prompt": "Another multi-blank text completion."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
 }

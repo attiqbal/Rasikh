@@ -97,6 +97,11 @@ function Inner() {
         />
         <ErrorNote message={error} />
         <Button disabled={busy || (!existing && !terms)}>{busy ? "Setting up…" : existing ? "Sign in and join" : "Create my sign-in"}</Button>
+        {existing && (
+          <a href="/reset-password" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline">
+            Forgot your password?
+          </a>
+        )}
       </form>
     </Shell>
   );

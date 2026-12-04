@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/site";
 import { ArrowRight, BookOpen, ClipboardCheck, PlayCircle, Timer } from "lucide-react";
-import { catalogue, courseHref, exams } from "@/lib/catalogue";
+import { catalogue, courseHasVideos, courseHref, exams, outlineOf } from "@/lib/catalogue";
 import { MyCourses } from "@/components/my-courses";
 import { ClosingCta, PageHero, SectionTitle, SitePage } from "@/components/marketing";
+import { GuidesBand } from "@/components/blog-view";
+import { getPost } from "@/lib/blog-data";
 
-export const metadata: Metadata = pageMeta("/courses", "Courses", "Exam courses with practice tests, mock exams, lessons, videos, a tutor and a study plan. The Digital SAT, the GRE and the GMAT are live now.");
+export const metadata: Metadata = pageMeta("/courses", "SAT, GRE and GMAT prep courses", "Exam courses with practice tests, mock exams, lessons, videos, a tutor and a study plan. The Digital SAT, the GRE and the GMAT are live now.");
 
 // Signed-out course list. Each exam in content/exams.json that is live, or planned and listed,
 // gets a card; every course follows the same Test, Learn, Practise, Re-test shape
@@ -14,8 +16,14 @@ const SAME = [
   { icon: <ClipboardCheck />, label: "Practice tests by skill" },
   { icon: <Timer />, label: "Timed mock exams" },
   { icon: <BookOpen />, label: "Lessons for every skill" },
-  { icon: <PlayCircle />, label: "Short videos" },
-];
+  { icon: <PlayCircle />, label: "Short videos", videos: true },
+] as { icon: React.ReactNode; label: string; videos?: boolean }[];
+
+/** "30 skills · 30 lessons · 102 videos" from the catalogue; videos only for courses that have them. */
+function courseCounts(id: string): string {
+  const t = outlineOf(id)?.totals ?? catalogue.totals;
+  return [`${t.skills} skills`, `${t.lessons} lessons`, courseHasVideos(id) ? `${t.videos} videos` : ""].filter(Boolean).join(" · ");
+}
 
 export default function Courses() {
   const live = exams.filter((e) => e.status === "live");
@@ -45,13 +53,9 @@ export default function Courses() {
                     <ArrowRight aria-hidden className="size-8 shrink-0 text-primary transition group-hover:translate-x-1" />
                   </span>
                   <span className="text-muted-foreground">{e.tagline} Scored {e.score_label}.</span>
-                  {e.id === "sat" && (
-                    <span className="text-sm text-heading">
-                      {catalogue.totals.skills} skills · {catalogue.totals.lessons} lessons · {catalogue.totals.videos} videos
-                    </span>
-                  )}
+                  <span className="text-sm text-heading">{courseCounts(e.id)}</span>
                   <ul className="flex flex-wrap gap-2">
-                    {SAME.map((s) => (
+                    {SAME.filter((s) => !s.videos || courseHasVideos(e.id)).map((s) => (
                       <li key={s.label} className="inline-flex items-center gap-1.5 rounded-full border-2 border-hairline px-3 py-1.5 text-sm text-heading">
                         <span aria-hidden className="text-primary [&>svg]:size-4">{s.icon}</span>
                         {s.label}
@@ -73,7 +77,7 @@ export default function Courses() {
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-muted-foreground">We add a new exam once its questions and lessons have been reviewed.</p>
+              <p className="mt-2 text-muted-foreground">We add a new exam once its questions and lessons are ready.</p>
             )}
           </div>
           <ul className="mt-8 flex flex-col gap-1 text-center text-xs text-muted-foreground">
@@ -83,6 +87,7 @@ export default function Courses() {
           </ul>
         </div>
       </section>
+      <GuidesBand posts={["gre-or-gmat", "digital-sat-format", "parents-guide-to-test-prep", "learn-from-your-mistakes"].map(getPost).filter((p) => !!p)} title="Not sure where to start?" />
       <ClosingCta />
     </SitePage>
   );

@@ -1,7 +1,7 @@
 {
   "lesson_id": "LESSON-GRE-QR-05",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "GRE-QR-05",
   "title": "Geometry: triangles, circles and angles",
   "summary": "Draw and label your own figure, find the hidden right triangle, and match the formula to what is asked.",
@@ -28,7 +28,7 @@
         "Draw a diagonal of the rectangle. Its corners are on the circle and it passes through the center, so the diagonal is a diameter.",
         "The diagonal splits the rectangle into right triangles with legs 6 and 8, so the diagonal is 10 (a 6-8-10 triple).",
         "The diameter is 10, so the radius is 5.",
-        "Area = π × 5² = 25π. Using 10 as the radius would give 100π, a listed trap."
+        "Area = π × 5² = 25π. Using 10 as the radius would give 100π, a common trap."
       ],
       "answer": "25π"
     },
@@ -82,5 +82,8 @@
       "title": "One more",
       "prompt": "Another practice question on geometry."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
 }

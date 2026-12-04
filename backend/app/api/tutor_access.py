@@ -40,4 +40,5 @@ def ai_provider_for(identity: IdentityService, settings: Settings,
         return None
     if settings.ai_provider == "stub" and settings.env != "development":
         return None  # the canned test provider is never shown to students as an "AI"
-    return build_provider(settings.ai_provider, settings.ai_api_key, settings.ai_model)
+    return build_provider(settings.ai_provider, settings.ai_api_key, settings.ai_model,
+                          settings.ai_timeout_s)

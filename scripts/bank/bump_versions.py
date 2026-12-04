@@ -16,7 +16,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import gen_math  # noqa: E402
+import gen_math_exam  # noqa: E402
 import gen_rw  # noqa: E402
+import rw_open_pd  # noqa: E402
 from common import ROOT, VERSIONS_FILE  # noqa: E402
 
 # Learning aids and bank metadata: adding them does not change the question, options or key, so existing reviews stay valid.
@@ -61,6 +63,7 @@ def main(rw_ref: str, math_ref: str) -> None:
     base = {**baseline_items(rw_ref, "rw-"), **baseline_items(math_ref, "math-")}
     pinned = json.loads(VERSIONS_FILE.read_text()) if VERSIONS_FILE.exists() else {}
     fresh = [it for items in [*gen_rw.build().values(), *gen_math.build().values()] for it in items]
+    fresh += gen_math_exam.build_final() + rw_open_pd.build_final()
     bumped = 0
     for it in fresh:
         old = base.get(it["question_id"])

@@ -139,8 +139,11 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
   const report = useWatchProgress(studentId, video, (v) => onWatched?.(v));
   const ref = useRef<HTMLVideoElement>(null);
   const [speed, setSpeed] = useState(1);
+  // The label of a video that has just played to its end: the page says so and offers the next one,
+  // rather than swapping the player away without a word.
+  const [endedLabel, setEndedLabel] = useState<string | null>(null);
   useEffect(() => setSpeed(readSpeed()), []);
-  useEffect(() => setBroken(false), [current]);
+  useEffect(() => { setBroken(false); setEndedLabel(null); }, [current]);
   useEffect(() => {
     if (ref.current) ref.current.playbackRate = speed;
   }, [speed, current]);
@@ -167,7 +170,7 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
             }}
             onTimeUpdate={(e) => report(e.currentTarget.currentTime)}
             onPause={(e) => report(e.currentTarget.currentTime, false, true)}
-            onEnded={(e) => report(e.currentTarget.currentTime, true)}
+            onEnded={(e) => { report(e.currentTarget.currentTime, true); setEndedLabel(video.label); }}
           >
             <source src={video.src!} type="video/mp4" />
             {video.captions && <track kind="captions" src={video.captions} srcLang="en" label="English" default />}
@@ -184,6 +187,17 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
           </div>
         )}
       </div>
+
+      {endedLabel === video.label && (
+        <div role="status" className="flex flex-col gap-2 rounded-[var(--radius-lg)] bg-card p-4 ring-2 ring-success sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-2 font-semibold text-heading"><CheckCircle2 aria-hidden className="size-5 text-success" />Video done and marked watched.</p>
+          {next ? (
+            <Button onClick={() => onSelect(next.label)}>Play next: {next.title}</Button>
+          ) : (
+            <p className="text-sm text-muted-foreground">That was the last video in this list.</p>
+          )}
+        </div>
+      )}
 
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">

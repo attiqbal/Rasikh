@@ -61,13 +61,22 @@ class Settings(BaseSettings):
     # written explanations, steps, choice rationales and lesson notes (no AI, no network).
     # The AI tutor is on top of that and is decided by the server:
     #   ai_provider: "builtin" (no AI), "anthropic" (needs ai_api_key), "stub" (tests only).
-    #   ai_tutor_access: "off" (nobody), "all" (private testing only), later "paid" with billing.
+    #   ai_tutor_access: "off" (nobody), "all" (private testing only); otherwise grants decide.
     # A student also needs the guardian's separate AI-tutor consent before anything goes to an AI.
     ai_provider: str = "builtin"
     ai_api_key: str = ""  # secret: set only through the environment, never committed
     ai_model: str = ""  # empty = the provider's default model
     ai_tutor_access: str = "off"
     ai_tutor_daily_cap: int = 30
+    ai_tutor_monthly_cap: int = 300  # replies served per student in a rolling 30 days
+    # Global spend guard: AI tokens (in + out) per UTC day across all students. Over it, every
+    # turn is answered by the built-in tutor until tomorrow. 0 = no guard.
+    ai_daily_token_budget: int = 2_000_000
+    ai_timeout_s: float = 8.0
+    # Database pool per worker. The AI call runs while a connection is held, so give the pool
+    # room for a provider slowdown.
+    db_pool_size: int = 10
+    db_max_overflow: int = 20
 
     # Desmos graphing calculator, a paid extra on top of the free built-in calculator.
     # Until billing exists: "off" (paid students only, so nobody yet) or "all" (private testing).

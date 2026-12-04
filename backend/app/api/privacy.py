@@ -4,11 +4,13 @@ reach into every module's data. Ownership is checked on every call (invariant 7)
 data is reachable only by the guardian or, from 18, by the student.
 """
 
+from datetime import UTC, datetime
 from typing import Annotated, Any
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
+from sqlalchemy import select
 
 from app.api.deps import (
     Principal,
@@ -21,6 +23,7 @@ from app.api.deps import (
 from app.config import Settings, get_settings
 from app.core.ratelimit import RateLimiter
 from app.modules.ai_gateway import tutor
+from app.modules.billing.models import Grant
 from app.modules.identity.retention import AccountRetention, day
 from app.modules.identity.service import AuthError, IdentityService, InvalidInput, NotFound
 from app.privacy import export
@@ -68,6 +71,31 @@ def export_account(request: Request, response: Response, who: Me, identity: Iden
             or (p.age_band == "18+" and p.login_user_id == who.user.id)]
     _download(response, "examutor-account-data.json")
     return export.account_export(identity.db, who.user.id, mine)
+
+
+@router.get("/account/close-check")
+def close_check(who: Me, identity: Identity) -> dict[str, Any]:
+    """What closing would do besides deleting data: paid access that would end, and whether
+    this person can close the account at all (staff and children cannot)."""
+    accounts = AccountRetention(identity)
+    now = datetime.now(UTC)
+    ids = [p.id for p in identity.list_students(who.user)
+           if p.guardian_user_id == who.user.id]
+    grants = list(identity.db.scalars(select(Grant).where(
+        Grant.student_profile_id.in_(ids), Grant.revoked_at.is_(None),
+        (Grant.ends_at.is_(None)) | (Grant.ends_at > now)))) if ids else []
+    can = who.user.role in ("guardian", "student") and not accounts.is_child_login(who.user)
+    reason = None
+    if who.user.role not in ("guardian", "student"):
+        reason = "staff"
+    elif not can:
+        reason = "child"
+    return {"can_close": can, "reason": reason,
+            "active_packages": [{"name": g.package_name, "source": g.source,
+                                 "paid": g.paid_cents > 0,
+                                 "ends_at": g.ends_at.isoformat() if g.ends_at else None}
+                                for g in grants],
+            "has_paid": any(g.paid_cents > 0 for g in grants)}
 
 
 @router.post("/account/close")

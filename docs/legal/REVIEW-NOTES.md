@@ -17,6 +17,7 @@ places together whenever the text changes.
 | Terms 1.1 | "practice service for the Digital SAT" now names the Digital SAT, the GRE and the GMAT, and lists lessons | The site sells all three courses |
 | Terms 2.1, 2.2, 2.3 | Non-affiliation and "not an official score" now cover College Board, ETS and GMAC | Same |
 | Terms 9 | Heading "Payments (when paid plans exist)" is now "Payments"; 9.3 says access comes from "the packages on your account", not "your subscription status" | Packages are on sale and are one-time purchases |
+| Terms 9.2, 9.3 (version 1.1, 2026-12-03) | Access starts at payment; the buyer asks for it to start now and accepts losing the 14-day right to cancel (checkout tick box); refunds only while no more than 20% of the package is used, with "used" defined; faulty-content remedies kept. Old 9.3 and 9.4 become 9.4 and 9.5 | Atif's decisions on the 2026-12-03 site audit |
 | Privacy 1, 3; Guardian consent; Student notice; AI tutor 5 | "SAT" replaced by "test" where the sentence is about any course | Same |
 | Privacy 5 | "error monitoring" removed from the list of provider types | No error-monitoring provider is used |
 | Privacy 17 | The unfilled ICO registration line was removed | Add it back with the number once the ICO fee is paid |

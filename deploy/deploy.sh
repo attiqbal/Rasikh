@@ -4,7 +4,7 @@
 #   sudo deploy/deploy.sh --no-pull  deploy what is checked out now
 # Database migrations run automatically when the API starts. A backup is taken first.
 source "$(dirname "$0")/lib.sh"
-need_root; need_env
+need_root; need_env; check_test_switches; warn_email_provider
 
 if [ "${1:-}" != "--no-pull" ]; then
   say "Fetching the latest code"
@@ -16,7 +16,7 @@ echo "Deploying $(git -C "$REPO_DIR" log -1 --format='%h %s')"
 
 if dc ps --status running postgres 2>/dev/null | grep -q postgres; then
   say "Backup before deploying"
-  bash "$DEPLOY_DIR/backup.sh"
+  EXAMUTOR_SKIP_OFFSITE=1 bash "$DEPLOY_DIR/backup.sh"
 fi
 
 say "Building (a few minutes on a 1-core server)"

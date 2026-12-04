@@ -9,7 +9,7 @@
      "t": "p",
      "inl": [
       {
-       "text": "Version: 1.0 · Effective date: 17 November 2026 · Operator: Maiz AI Ltd, registered in England and Wales (company number 17579512), registered office 20 Wenlock Road, London, N1 7GU, England (\"Examutor\", \"we\", \"us\"). Examutor is a trading name of Maiz AI Ltd, and Maiz AI Ltd is the party you contract with."
+       "text": "Version: 1.1 · Effective date: 3 December 2026 (version 1.0: 17 November 2026; 1.1 adds the start-now and refund terms in 9.2 and 9.3) · Operator: Maiz AI Ltd, registered in England and Wales (company number 17579512), registered office 20 Wenlock Road, London, N1 7GU, England (\"Examutor\", \"we\", \"us\"). Examutor is a trading name of Maiz AI Ltd, and Maiz AI Ltd is the party you contract with."
       }
      ]
     },
@@ -364,7 +364,7 @@
      "t": "p",
      "inl": [
       {
-       "text": "9.2 Packages are one-time purchases for the access period shown at checkout. They do not renew automatically. If you want a refund, write to support@examutor.com and we will look at every request. Your legal rights as a customer, including any right to cancel or to a remedy for faulty digital content, are not affected."
+       "text": "9.2 Packages are one-time purchases for the access period shown at checkout. They do not renew automatically. Access starts as soon as the payment goes through. Before paying, you ask us to start it straight away and confirm that you understand that, once it starts, you lose the 14-day right to cancel that consumer law (in the UK, the Consumer Contracts Regulations 2013) would otherwise give you for digital content. We keep a record of that confirmation with your order."
       }
      ]
     },
@@ -372,7 +372,14 @@
      "t": "p",
      "inl": [
       {
-       "text": "9.3 Access to paid features is decided by our servers from the packages on your account."
+       "text": "9.3 "
+      },
+      {
+       "text": "Refunds.",
+       "b": true
+      },
+      {
+       "text": " You can still ask for a refund by writing to support@examutor.com from the email on your account. We refund a package if no more than 20% of it has been used. A package is more than 20% used once 20% of its access period has passed, or once 20% of what it includes has been used (the days of its study plan, or the AI tutor replies it includes), whichever comes first. A package more than 20% used is not eligible for a refund. This does not affect your right to a repair, replacement or refund for digital content that is faulty or not as described."
       }
      ]
     },
@@ -380,7 +387,15 @@
      "t": "p",
      "inl": [
       {
-       "text": "9.4 Taxes are added where required."
+       "text": "9.4 Access to paid features is decided by our servers from the packages on your account."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "inl": [
+      {
+       "text": "9.5 Taxes are added where required."
       }
      ]
     },
@@ -975,7 +990,7 @@
      "t": "p",
      "inl": [
       {
-       "text": "Off by default. If turned on by a guardian (or adult student), the text of the student's question and the relevant approved question content are sent to our AI provider to produce a reply. We do not send the student's name, email or account identifiers. Tutor conversations are kept for 90 days, then deleted or de-identified, unless the user deletes them sooner. See "
+       "text": "Off by default. If turned on by a guardian (or adult student), the text of the student's question and the relevant approved question content are sent to our AI provider to produce a reply. We do not send the student's name, email or account identifiers. Tutor conversations are kept against the student's profile for 90 days, unless the user deletes them sooner. After 90 days we remove the link to the student and mask names, links and long numbers, and we keep only the anonymous question text, for up to 24 months, to improve the tutor and the website. It cannot be traced back to a student, so it cannot be returned or deleted on request after that point. A message that triggered the tutor's safety reply is deleted at 90 days and is never kept anonymously. If the tutor shows a child its safety message, we email their parent or guardian that it happened, without the words the child wrote. See "
       },
       {
        "text": "AI Tutor Terms",
@@ -1446,7 +1461,7 @@
         "b": true
        },
        {
-        "text": " Allow the student to use the AI tutor. Questions typed to the tutor and the relevant approved question text are sent to Anthropic. See "
+        "text": " Allow the student to use the AI tutor. Questions typed to the tutor and the relevant approved question text are sent to Anthropic. If the tutor shows your child its safety message (for example after a message about self-harm), we email you that it happened, without what they wrote. Old questions are made anonymous after 90 days and kept to improve the product. See "
        },
        {
         "text": "AI Tutor Terms",
@@ -1628,7 +1643,7 @@
        "b": true
       },
       {
-       "text": " it is off unless your guardian turns it on. It can be wrong. It never decides your score. Don't type private things like your address or full name into it."
+       "text": " it is off unless your guardian turns it on. It can be wrong. It never decides your score. Don't type private things like your address or full name into it. If you write something that worries the tutor about your safety, it will point you to help, and we may email your parent or guardian so someone can check in. After 90 days your questions are made anonymous."
       }
      ]
     },
@@ -1758,7 +1773,7 @@
      "t": "p",
      "inl": [
       {
-       "text": "Tutor conversations are stored against the student's profile for 90 days so the student can look back, then deleted or fully de-identified. Users can delete a conversation any time. Samples may be reviewed by trained staff to check quality and safety only with the separate \"Improve Examutor\" opt-in, with identifiers removed."
+       "text": "Tutor conversations are stored against the student's profile for 90 days so the student can look back. Users can delete a conversation any time within those 90 days. After 90 days the link to the student is removed and names, links and long numbers are masked. The anonymous question text is kept for up to 24 months to improve the tutor and the website, then deleted. We do not use it to identify or contact anyone. A conversation that triggered the safety message is deleted at 90 days and is not kept anonymously."
       }
      ]
     },
@@ -1781,7 +1796,7 @@
       ],
       [
        {
-        "text": "The tutor is told to stay on study topics, not give medical, legal or personal advice, and to refuse unsafe requests. If a student writes about self-harm, abuse or danger, the tutor shows a supportive message with a pointer to trusted adults and local crisis lines, and does not continue the topic."
+        "text": "The tutor is told to stay on study topics, not give medical, legal or personal advice, and to refuse unsafe requests. If a student writes about self-harm, abuse or danger, the tutor shows a supportive message with a pointer to trusted adults and local crisis lines, and does not continue the topic. For a student under 18 with a parent or guardian on the account, we also email that parent or guardian (at most once a day) to say the safety message was shown, so they can check in. The email does not include what the student wrote. An adult studying on their own account is not alerted to anyone."
        }
       ],
       [
@@ -1942,7 +1957,7 @@
        ],
        [
         {
-         "text": "Deleted or de-identified"
+         "text": "De-identified (student link removed, names and numbers masked), then kept up to 24 months to improve the product, then deleted. Safety-message conversations are deleted at 90 days."
         }
        ]
       ],

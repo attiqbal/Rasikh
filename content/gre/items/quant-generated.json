@@ -2018,42 +2018,36 @@
   },
   {
    "question_id": "GRE-QR-02-G015",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "If x is 145 percent of y, and y is 95 percent of z, then x is what percent of z?",
-   "correct_answer": "B",
+   "correct_answer": "C",
    "explanation": "x = 1.45y and y = 0.95z, so x = 1.3775z: 137.75 percent.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
     "check": "GRE-QR-02:percent_of_percent (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:percent_of_percent",
    "options": [
     "A) 50",
-    "B) 137.75",
-    "C) 240",
-    "D) 1377.5",
-    "E) 13775"
+    "B) 95",
+    "C) 137.75",
+    "D) 145",
+    "E) 240"
    ],
    "solution_steps": [
     "x = (p/100)y.",
@@ -2061,8 +2055,7 @@
     "x = 1.3775z."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-02-G016",
@@ -8001,8 +7994,8 @@
   },
   {
    "question_id": "GRE-QR-07-G005",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "retired",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-07",
@@ -8021,12 +8014,7 @@
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
     "check": "GRE-QR-07:fraction_arith (exact arithmetic)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "retired": "retired: the divisor (8/8) is a generator artifact (equals 1)"
    },
    "clone_group": "GRE-QR-07:fraction_arith",
    "options": [
@@ -8042,8 +8030,7 @@
     "= 29/28."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-07-G006",
@@ -8511,40 +8498,34 @@
   },
   {
    "question_id": "GRE-QR-07-G017",
-   "version": 1,
-   "status": "approved",
+   "version": 2,
+   "status": "draft",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-07",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "What is the 28th digit to the right of the decimal point in the decimal form of 30/37?",
-   "correct_answer": "A",
+   "correct_answer": "D",
    "explanation": "30/37 repeats with period 3: 0.810... Since 28 = 3 × 9 + 1, the digit is position 1 of the block: 8.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-12-04",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-12-04 after audit S6; needs an independent blind solve",
     "difficulty_basis": "author",
-    "check": "GRE-QR-07:repeating_digit (long division)",
-    "approval": {
-     "approval_id": "approved-2026-11-11-ai",
-     "date": "2026-11-11",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "check": "GRE-QR-07:repeating_digit (long division)"
    },
    "clone_group": "GRE-QR-07:repeating_digit",
    "options": [
-    "A) 8",
-    "B) 9",
-    "C) 10",
-    "D) 11",
-    "E) 12"
+    "A) 0",
+    "B) 1",
+    "C) 3",
+    "D) 8",
+    "E) 9"
    ],
    "solution_steps": [
     "Repeating block of length 3.",
@@ -8552,8 +8533,7 @@
     "Digit 8."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true,
-   "reviewer": "Atif (delegated, AI-verified)"
+   "calculator_allowed": true
   },
   {
    "question_id": "GRE-QR-07-G018",

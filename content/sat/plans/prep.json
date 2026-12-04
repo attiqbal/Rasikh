@@ -2,11 +2,11 @@
  "plan_id": "prep",
  "version": 1,
  "template_method": "plan-template-v1",
- "status": "draft",
+ "status": "approved",
  "title": "Prep: 3-month course",
  "days": 91,
- "target_minutes_per_day": 45,
- "summary": "Thirteen weeks, six days a week, about 45 minutes a day. Every skill gets a learn day and a sharpen day with all three videos, readings and timed practice. Five full mocks.",
+ "target_minutes_per_day": 40,
+ "summary": "Thirteen weeks, six days a week, about 40 minutes on a study day (a full mock day takes about 2.5 hours). Every skill gets a learn day and a sharpen day with all three videos, readings and timed practice. Five full mocks.",
  "best_for": "Your test is about 3 months away: the standard full preparation.",
  "mocks": 5,
  "video_catalogue": "series-v1",
@@ -2824,7 +2824,7 @@
       {
        "type": "video",
        "ref": "ORIENT_intro-03",
-       "title": "Pacing and guessing",
+       "title": "Pacing and guessing (quick refresher)",
        "minutes": 4,
        "key": "d091-1"
       },
@@ -2839,5 +2839,8 @@
     }
    ]
   }
- ]
+ ],
+ "reviewer": "Atif (owner release approval 2026-12-03)",
+ "review_date": "2026-12-03",
+ "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
 }

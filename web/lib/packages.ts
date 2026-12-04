@@ -87,7 +87,26 @@ export function accessLength(days: number | null): string {
   return `${days} days`;
 }
 
+/** Length of each study plan in days. The plan is what you buy; access runs a little longer so a missed week does not cost you the end. */
+const PLAN_DAYS: Record<string, number> = { "study_plan:sprint": 30, "study_plan:prep": 90, "study_plan:mastery": 180 };
+
+export function planDays(pkg: SitePackage): number | null {
+  for (const f of pkg.features) if (PLAN_DAYS[f]) return PLAN_DAYS[f];
+  return null;
+}
+
 export function accessLine(pkg: SitePackage): string {
   if (pkg.kind === "free") return "Free for as long as you like";
+  const plan = planDays(pkg);
+  if (plan && pkg.access_days && pkg.access_days > plan) {
+    return `One payment. The plan runs ${plan === 30 ? "30 days" : accessLength(plan)}, and you keep access for ${accessLength(pkg.access_days)} so you can catch up. Never renews by itself.`;
+  }
   return `One payment for ${accessLength(pkg.access_days)} of access. Never renews by itself.`;
+}
+
+/** Card bullets without the "4 months of access" line the access sentence already says. */
+export function cardBullets(pkg: SitePackage): string[] {
+  return pkg.bullets
+    .filter((b) => !/of access$/i.test(b))
+    .map((b) => b.replace(/^(\d+) full mocks at the right moments$/i, "$1 mocks scheduled for you"));
 }

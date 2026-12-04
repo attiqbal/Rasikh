@@ -79,6 +79,16 @@ def test_importer_loads_every_item_and_is_idempotent(session: Session) -> None:
     assert n == len(items)
 
 
+def test_a_new_version_can_move_a_question_to_another_skill(session: Session) -> None:
+    item = load_dir(DEFAULT_DIR)[0]
+    import_items(session, [item])
+    moved = {**item, "version": item["version"] + 1, "status": "draft",
+             "skill_id": "MATH-ALG-02", "domain": "Algebra"}
+    import_items(session, [moved])
+    q = session.get(Question, item["question_id"])
+    assert q is not None and q.skill_id == "MATH-ALG-02"
+
+
 def test_importer_refuses_to_change_a_frozen_version(session: Session) -> None:
     items = load_dir(DEFAULT_DIR)[:1]
     import_items(session, items)

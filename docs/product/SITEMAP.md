@@ -18,6 +18,7 @@ a drop-down (hamburger) on phones, plus a "Start free" bar in the thumb zone.
 | Why Examutor | `/why-examutor` | Common complaints about test prep (renewals, guarantee fine print, video hours, unclear explanations) and what we do; ends with what we do not have yet. No rival is named (2026-12-03) |
 | Packages | `/packages` (`/plans` redirects) | Free starter, Sprint, Prep, Mastery cards with prices from the API (Admin edits them), voucher code box, add-ons, free vs plan table, FAQ |
 | About | `/about` | How we work, where we are, disclaimers |
+| Financial calculator | `/tools/financial-calculator` | Free tool, no sign-up: time value of money, NPV/IRR, bonds, loans, statistics. Linked from the footer ("Free") and listed in the sitemap and `llms.txt` since 2026-12-03 (it was public but linked from nowhere) |
 | Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account. Sign-up asks "I want to study" or "I'm a parent" (`?as=learner` / `?as=parent` skip the question); under-18s get a link to send a parent. A learner picks their course (`?course=` preselects it). `?package=` (from a package card) is remembered on the device, so the first sign-in opens Packages and codes with that package chosen |
 | Legal | `/legal`, `/legal/<slug>` | Terms, Privacy, Cookies, Guardian Consent, Student Notice, AI Tutor Terms, Data Retention, Subprocessors. Generated from `docs/legal/*.md` by `web/scripts/build-legal.mjs` into `web/lib/legal.json` (`npm run legal`; `npm test` fails when stale). Linked from sign-up, the child invite, the footer and email footers |
 | Not found | any other address | `web/app/not-found.tsx`: branded 404 with links to Home, the courses, Packages and the account |
@@ -30,7 +31,7 @@ went, it was the same page as Start free). Phones and tablets keep every link in
 
 Search engines and AI agents: every public page sets its own title, description, canonical link
 and share card; `/robots.txt`, `/sitemap.xml` and `/llms.txt` are built from `web/lib/site.ts`. A new
-public page goes into `PUBLIC_PAGES` there. See docs/product/SEO.md.
+public page goes into `PUBLIC_PAGES` there. Public pages now include `/blog` (study guides, 15 posts, footer link, bands on the courses pages), `/blog/<slug>`, `/blog/feed.xml` and `/tools/financial-calculator`. See docs/product/SEO.md and SEO_KEYWORD_PLAN.md.
 
 The course and plans pages read `web/lib/catalogue.json`, generated from `content/sat` by
 `web/scripts/build-catalogue.mjs` (the web image only contains `web/`). `npm test` fails when the

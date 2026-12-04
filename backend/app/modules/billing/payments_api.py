@@ -6,7 +6,7 @@ from functools import lru_cache
 from typing import Annotated, Any
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -37,6 +37,7 @@ router = APIRouter(prefix="/api/v1", tags=["payments"], dependencies=[Depends(ch
 webhook_router = APIRouter(prefix="/api/v1/payments", tags=["payments"])
 
 Me = Annotated[Principal, Depends(current_principal)]
+MAX_WEBHOOK_BYTES = 256 * 1024  # Stripe events are a few KB
 
 
 @lru_cache
@@ -61,6 +62,9 @@ Payments = Annotated[PaymentsService, Depends(get_payments)]
 class CheckoutIn(BaseModel):
     package_id: Slug
     code: Annotated[str, Field(max_length=40)] = ""
+    # The buyer ticked "start my access now" (and the refund wording) on the checkout form.
+    # Needed for any order that goes to Stripe; a code that covers the whole price needs none.
+    start_now: bool = False
 
 
 @router.get("/payments/status")
@@ -74,7 +78,7 @@ def checkout(student_id: UUID, body: CheckoutIn, request: Request, who: Me, paym
              limiter: Annotated[RateLimiter, Depends(get_limiter)]) -> dict[str, Any]:
     limit(request, limiter, "checkout", str(who.user.id), 20, 3600)
     try:
-        return payments.checkout(who.user, student_id, body.package_id, body.code)
+        return payments.checkout(who.user, student_id, body.package_id, body.code, body.start_now)
     except pay.PaymentsUnavailable as exc:
         raise HTTPException(
             503, "Payments are not available right now. Please try again soon.") from exc
@@ -92,10 +96,57 @@ def orders(student_id: UUID, who: Me, payments: Payments) -> dict[str, Any]:
         raise HTTPException(404, "Not found") from exc
 
 
+@router.get("/admin/orders")
+def admin_orders(who: Me, payments: Payments,
+                 status: Annotated[str, Query(max_length=16)] = "",
+                 q: Annotated[str, Query(max_length=100)] = "",
+                 limit: Annotated[int, Query(ge=1, le=100)] = 50,
+                 offset: Annotated[int, Query(ge=0, le=100_000)] = 0) -> dict[str, Any]:
+    try:
+        return payments.admin_orders(who.user, status, q, limit, offset)
+    except bs.Forbidden as exc:
+        raise HTTPException(403, "Admin only") from exc
+
+
+@router.post("/admin/orders/{order_id}/fulfil")
+def admin_fulfil(order_id: UUID, who: Me, payments: Payments) -> dict[str, Any]:
+    """Give the package for an order that was paid but not granted. Safe to repeat."""
+    try:
+        return payments.admin_fulfil(who.user, order_id)
+    except bs.Forbidden as exc:
+        raise HTTPException(403, "Admin only") from exc
+    except bs.NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+    except bs.BadRequest as exc:
+        raise HTTPException(409, str(exc)) from exc
+
+
+@router.post("/admin/orders/{order_id}/refund")
+def admin_refund(order_id: UUID, who: Me, payments: Payments,
+                 idempotency_key: Annotated[str, Header(min_length=8, max_length=128)]
+                 ) -> dict[str, Any]:
+    """Refund the whole payment and take the package back. The Idempotency-Key is required;
+    repeating the call refunds once."""
+    try:
+        return payments.admin_refund(who.user, order_id)
+    except bs.Forbidden as exc:
+        raise HTTPException(403, "Admin only") from exc
+    except bs.NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+    except bs.BadRequest as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except pay.PaymentsUnavailable as exc:
+        raise HTTPException(503, "Stripe could not be reached. Try again soon.") from exc
+
+
 @webhook_router.post("/stripe/webhook")
 async def stripe_webhook(request: Request, payments: Payments,
                          settings: Annotated[Settings, Depends(get_settings)]) -> dict[str, str]:
+    if int(request.headers.get("content-length") or 0) > MAX_WEBHOOK_BYTES:
+        raise HTTPException(413, "Too large")
     body = await request.body()
+    if len(body) > MAX_WEBHOOK_BYTES:
+        raise HTTPException(413, "Too large")
     if not settings.stripe_webhook_secret:
         raise HTTPException(503, "Webhook not configured")
     try:

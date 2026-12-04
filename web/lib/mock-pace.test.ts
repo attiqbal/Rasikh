@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { MockTrendRow } from "./api.ts";
 import { leave, startDwell, total } from "./dwell.ts";
-import { deltaText, paceAdvice, span, trendDeltas, type SectionPace } from "./mock-pace.ts";
+import { deltaText, noArrowNote, paceAdvice, span, trendDeltas, type SectionPace } from "./mock-pace.ts";
 
 const pace = (over: Partial<SectionPace>): SectionPace => ({
   target_seconds: 71, questions: 54, timed: 54, median_seconds: 60,
@@ -33,6 +33,21 @@ test("trend deltas compare each mock with the one before", () => {
   assert.equal(deltaText(0), "same as the mock before");
   assert.equal(deltaText(1), "up 1 percentage point");
   assert.equal(deltaText(-8), "down 8 percentage points");
+});
+
+test("trend arrows only compare mocks run the same way", () => {
+  const row = (percent: number, over: Partial<MockTrendRow> = {}) => ({ percent, route: "easier/easier", ...over }) as MockTrendRow;
+  // A student who improves is routed to the harder module: the percent may fall but is not compared.
+  assert.deepEqual(trendDeltas([row(70), row(62, { route: "harder/harder" })]), [null, null]);
+  assert.deepEqual(trendDeltas([row(50), row(62)]), [null, 12]);
+  // An incomplete mock (a section left empty) is never compared, either way round.
+  assert.deepEqual(trendDeltas([row(50), row(22, { incomplete: true }), row(60)]), [null, null, null]);
+  // GMAT: raw counts depend on the band reached.
+  const g = (percent: number, band: number) => ({ percent, route: null, band }) as MockTrendRow;
+  assert.deepEqual(trendDeltas([g(50, 5), g(55, 5.2), g(40, 7)]), [null, 5, null]);
+  assert.equal(noArrowNote(row(62, { route: "harder/harder" }), row(70)), "A different route from the mock before, so not compared");
+  assert.equal(noArrowNote(row(22, { incomplete: true }), row(70)), "Not counted: a whole section was left empty");
+  assert.equal(noArrowNote(row(62), undefined), "Your starting point");
 });
 
 test("dwell adds up every visit to a question", () => {

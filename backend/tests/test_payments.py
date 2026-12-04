@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from app.config import Settings, get_settings
 from app.core.email import FakeEmailSender
 from app.main import app
+from app.modules.billing import payments as pay
 from app.modules.billing import payments_api
 from app.modules.billing.models import Grant, Order, Voucher
 from app.modules.billing.stripe_client import (
@@ -36,6 +37,13 @@ class FakeStripe:
     def __init__(self) -> None:
         self.created: list[dict[str, Any]] = []
         self.fail = False
+        self.refunds: list[str] = []
+
+    def create_refund(self, payment_intent: str, idempotency_key: str) -> dict[str, Any]:
+        if self.fail:
+            raise StripeError("down")
+        self.refunds.append(payment_intent)
+        return {"id": f"re_{len(self.refunds)}"}
 
     def create_checkout_session(
             self, params: dict[str, Any], idempotency_key: str) -> dict[str, Any]:
@@ -84,9 +92,10 @@ def completed(session_id: str, order_id: str, amount: int, event_id: str | None 
 
 
 def buy(client: TestClient, sid: str, csrf: dict[str, str], package: str = "prep",
-        code: str = "") -> Any:
+        code: str = "", start_now: bool = True) -> Any:
     return client.post(f"/api/v1/students/{sid}/checkout",
-                       json={"package_id": package, "code": code}, headers=csrf)
+                       json={"package_id": package, "code": code, "start_now": start_now},
+                       headers=csrf)
 
 
 # ---------------------------------------------------------------- unit: the Stripe client
@@ -142,6 +151,18 @@ def test_checkout_uses_the_server_price_and_returns_a_stripe_url(
     order = session.scalars(select(Order)).one()
     assert order.status == "pending" and order.amount_cents == 9900
     assert not session.scalars(select(Grant).where(Grant.source == "payment")).all()  # nothing yet
+    # The start-now and refund wording the buyer ticked is kept with the order and sent to Stripe.
+    assert order.start_now_terms == pay.START_NOW_TERMS
+    assert stripe.created[0]["metadata"]["start_now_terms"] == pay.START_NOW_TERMS
+
+
+def test_paying_needs_the_start_now_tick_but_a_free_code_does_not(
+    client: TestClient, mail: FakeEmailSender, stripe: FakeStripe, session: Session
+) -> None:
+    sid, csrf = consented_student(client, mail, "parent@example.com")
+    r = buy(client, sid, csrf, "prep", start_now=False)
+    assert r.status_code == 409 and "Tick the box" in r.json()["detail"]
+    assert not stripe.created and not session.scalars(select(Order)).all()
 
 
 def test_checkout_rejects_free_unknown_and_other_peoples_students(
@@ -201,7 +222,8 @@ def test_wrong_amount_or_currency_or_unpaid_never_grants(
 ) -> None:
     sid, csrf, order_id, cs = make_order(client, mail, stripe)
     assert send(client, completed(cs, order_id, 100)).json() == {"received": "mismatch"}
-    assert session.scalars(select(Order)).one().status == "failed"
+    bad = session.scalars(select(Order)).one()
+    assert bad.status == "paid_unfulfilled" and "did not match" in (bad.note or "")
     sid2, csrf2, order2, cs2 = make_order(client, mail, stripe, email="other@example.com")
     unpaid = completed(cs2, order2, 9900, status="unpaid")
     assert send(client, unpaid).json() == {"received": "waiting"}
@@ -270,7 +292,8 @@ def test_full_price_code_skips_stripe_and_grants_free(
     make_code(client, acsrf, code="FREE-1", package_ids=["prep"])
     client.post("/api/v1/auth/logout", headers=acsrf)
     sid, csrf = consented_student(client, mail, "parent@example.com")
-    r = buy(client, sid, csrf, "prep", "FREE-1")
+    # Nothing is paid, so the start-now tick is not needed.
+    r = buy(client, sid, csrf, "prep", "FREE-1", start_now=False)
     assert r.status_code == 200 and r.json()["free"] is True and not stripe.created
 
 

@@ -1,15 +1,52 @@
 {
   "lesson_id": "LESSON-GM-QR-02",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "GM-QR-02",
-  "title": "Combined rates and work",
-  "summary": "Add rates, never times, and use them for pipes, machines and people working together.",
-  "minutes": 8,
+  "title": "Percents, ratios and rates",
+  "summary": "Find the base for every percent, split a ratio into parts of a total, and add rates for combined work.",
+  "minutes": 12,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
   "blocks": [
+    {
+      "type": "text",
+      "title": "Percent of what?",
+      "body": "Every percent has a base. Percent change = (new - old) / old, so the base is the starting value. A 50 percent rise followed by a 50 percent fall does not bring you back: 1.5 x 0.5 = 0.75, a 25 percent loss.\n\nTurn successive changes into multipliers and multiply them: up 20 percent is x 1.2, down 10 percent is x 0.9. Never add the percents."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: successive changes",
+      "problem": "A price rises 20 percent and then falls 10 percent. What is the net change in the price?",
+      "steps": [
+        "Multiplier for the rise: 1.2. Multiplier for the fall: 0.9.",
+        "Net multiplier: 1.2 x 0.9 = 1.08.",
+        "1.08 means the price ended 8 percent above where it started (not 10 percent, which is what adding the percents would give)."
+      ],
+      "answer": "An 8 percent increase"
+    },
+    {
+      "type": "text",
+      "title": "Ratios are parts of a total",
+      "body": "A ratio such as 3:5 says the whole is split into 3 + 5 = 8 equal parts. One part is the total / 8. Then each side is its number of parts. Check that the pieces add back to the total."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: splitting by a ratio",
+      "problem": "Red and blue paint are mixed in the ratio 3:5 to make 40 litres. How many litres of blue paint are in the mix?",
+      "steps": [
+        "Parts: 3 + 5 = 8.",
+        "One part: 40 / 8 = 5 litres.",
+        "Blue is 5 parts: 5 x 5 = 25 litres. (Check: red 15 + blue 25 = 40.)"
+      ],
+      "answer": "25 litres"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on percents and ratios."
+    },
     {
       "type": "text",
       "title": "Think in rates",
@@ -28,7 +65,7 @@
     },
     {
       "type": "checkpoint",
-      "title": "Try one yourself",
+      "title": "Now a rates question",
       "prompt": "A practice question on combined rates."
     },
     {
@@ -40,8 +77,10 @@
       "type": "key_points",
       "title": "Remember",
       "items": [
-        "Rate = amount / time. Add rates for working together; subtract for working against.",
-        "Never add times.",
+        "A percent always has a base: percent change is measured from the starting value.",
+        "Multiply successive percent changes as multipliers; never add them.",
+        "A ratio a:b splits the total into a + b equal parts.",
+        "Rate = amount / time. Add rates for working together; subtract for working against. Never add times.",
         "Total time = whole job / combined rate."
       ]
     },
@@ -50,5 +89,9 @@
       "title": "One more",
       "prompt": "Another question on the same skill."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed.",
+  "revision": "Version 2 (2026-12-04): revised by AI after the 2026-12-03 owner release of version 1; the release approval does not cover this revision and it awaits re-confirmation."
 }

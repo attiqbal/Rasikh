@@ -1,19 +1,19 @@
 {
   "lesson_id": "LESSON-MATH-PSD-05",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "MATH-PSD-05",
   "title": "Probability and conditional probability",
-  "summary": "Find probabilities from tables, including 'given that' questions where the denominator changes.",
-  "minutes": 8,
+  "summary": "Find probabilities from tables, use conditional probability, and handle independent events, 'at least one' and drawing without replacement.",
+  "minutes": 10,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
   "blocks": [
     {
       "type": "text",
-      "title": "Favourable over total",
-      "body": "Probability = number of favourable outcomes / total number of outcomes.\n\nIn a two-way table, the key is choosing the right total. 'Given that' or 'of the' tells you to use only that row or column as the total."
+      "title": "Favorable over total",
+      "body": "Probability = number of favorable outcomes / total number of outcomes.\n\nIn a two-way table, the key is choosing the right total. 'Given that' or 'of the' tells you to use only that row or column as the total."
     },
     {
       "type": "worked_example",
@@ -37,13 +37,65 @@
       "body": "Using the grand total (200) when the question restricts the group. Using the wrong row instead of the column. Reading 'of the sport players, what fraction play an instrument' (36/90) when the question asks the reverse (36/80).\n\nWrite the denominator in words before you calculate: 'out of all instrument players'."
     },
     {
+      "type": "text",
+      "title": "Independent events and 'at least one'",
+      "body": "For independent events, multiply: P(A and B) = P(A) × P(B). Without replacement, the second probability changes because the pool is smaller.\n\nFor 'at least one', it is often easier to find the probability of none and subtract it from 1."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: independent events",
+      "problem": "A fair coin is flipped and a fair six-sided die is rolled. What is the probability of heads and a 4?",
+      "steps": [
+        "P(heads) = 1/2 and P(4) = 1/6.",
+        "Independent, so multiply: 1/2 × 1/6 = 1/12."
+      ],
+      "answer": "1/12"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: at least one",
+      "problem": "A fair coin is flipped twice. What is the probability of at least one head?",
+      "steps": [
+        "P(no heads) = P(tails twice) = 1/2 × 1/2 = 1/4.",
+        "P(at least one head) = 1 - 1/4 = 3/4."
+      ],
+      "answer": "3/4"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: without replacement",
+      "problem": "A bag has 3 red and 2 blue marbles. Two are drawn without putting the first back. What is the probability both are red?",
+      "steps": [
+        "First draw: 3/5 are red.",
+        "Second draw: 2 red out of 4 left, so 2/4.",
+        "Both red: 3/5 × 2/4 = 6/20 = 3/10."
+      ],
+      "answer": "3/10"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Using the grand total when the question says 'given that'.",
+        "Adding probabilities of 'and' events instead of multiplying.",
+        "Forgetting the pool shrinks when drawing without replacement.",
+        "Reading P(A given B) as P(B given A)."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
-        "Probability = favourable / total.",
+        "Probability = favorable / total.",
         "'Given that' shrinks the total to that group.",
         "P(A given B) is usually not the same as P(B given A).",
-        "Name the denominator in words before calculating."
+        "Name the denominator in words before calculating.",
+        "For 'at least one', try 1 minus 'none'."
       ]
     },
     {
@@ -51,5 +103,8 @@
       "title": "One more",
       "prompt": "Another practice question on the same skill."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

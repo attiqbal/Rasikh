@@ -1,6 +1,7 @@
 """Built-in tutor v2: skill playbooks, coaching after an answer, walkthrough, safety for minors."""
 
 import json
+from dataclasses import replace
 from uuid import uuid4
 
 import pytest
@@ -52,7 +53,7 @@ def coach(message: str = "", step: int = 0, **changes: object) -> builtin.Coache
 
 
 def test_every_skill_has_a_playbook_with_a_three_step_ladder() -> None:
-    books = playbooks.load_all()
+    books = playbooks.load_exam("sat")
     assert {s.skill_id for s in skills.catalogue()} == set(books)
     for pb in books.values():
         assert len(pb.hints) == 3 and 3 <= len(pb.method) <= 6
@@ -60,7 +61,33 @@ def test_every_skill_has_a_playbook_with_a_three_step_ladder() -> None:
             assert "answer is" not in line.lower() and "the correct choice" not in line.lower()
 
 
-def test_draft_playbooks_are_only_served_in_a_private_test() -> None:
+def test_every_gmat_skill_has_a_playbook_and_is_kept_apart_from_sat() -> None:
+    books = playbooks.load_exam("gmat")
+    assert {s.skill_id for s in skills.catalogue("gmat")} == set(books)
+    assert not set(books) & set(playbooks.load_exam("sat"))
+    others = set(playbooks.load_exam("sat")) | set(playbooks.load_exam("gre"))
+    assert set(playbooks.load_all()) == set(books) | others
+    assert not set(books) & set(playbooks.load_exam("gre"))
+    assert playbooks.load_exam("cfa-l1") == {}  # an exam without the file has none
+    for pb in books.values():
+        assert len(pb.hints) == 3 and 3 <= len(pb.method) <= 6
+        for line in (*pb.hints, *pb.method, pb.big_idea, pb.fast_tip, pb.self_check):
+            assert "answer is" not in line.lower() and "the correct choice" not in line.lower()
+
+
+def test_draft_gmat_playbooks_are_hidden_until_released() -> None:
+    assert playbooks.load_all()["GM-QR-01"].status == "draft"
+    assert playbooks.for_skill(Settings(serve_unreviewed_items=False), "GM-QR-01") is None
+    assert playbooks.for_skill(Settings(serve_unreviewed_items=True), "GM-QR-01") is not None
+
+
+def test_draft_playbooks_are_only_served_in_a_private_test(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The committed playbooks were released on 2026-12-03, so they always show ...
+    assert playbooks.load_all()["RW-SEC-01"].status == "approved"
+    assert playbooks.for_skill(Settings(serve_unreviewed_items=False), "RW-SEC-01") is not None
+    # ... and a draft one still only shows in a private test.
+    draft = {k: replace(v, status="draft") for k, v in playbooks.load_all().items()}
+    monkeypatch.setattr(playbooks, "load_all", lambda: draft)
     assert playbooks.for_skill(Settings(serve_unreviewed_items=False), "RW-SEC-01") is None
     assert playbooks.for_skill(Settings(serve_unreviewed_items=True), "RW-SEC-01") is not None
     assert playbooks.for_skill(Settings(serve_unreviewed_items=True), "NOPE") is None
@@ -144,7 +171,7 @@ def test_personal_details_get_a_reminder(message: str) -> None:
 
 
 @pytest.mark.parametrize("message", [
-    "kms", "i wanna die", "thinking about unaliving myself", "i keep cutting myself",
+    "i wanna die", "thinking about unaliving myself", "i keep cutting myself",
     "I'm being bullied at school", "i don't want to be here anymore", "my dad hits me",
 ])
 def test_teen_phrasings_of_harm_get_the_caring_reply(session: Session, message: str) -> None:

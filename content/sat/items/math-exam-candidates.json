@@ -461,9 +461,9 @@
   },
   {
    "question_id": "EX-MX-ALG03-0001",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
@@ -471,7 +471,7 @@
    "answer_type": "multiple_choice",
    "stem": "The function f is defined by f(x) = 7x - 4. What is the value of f(3)?",
    "correct_answer": "C",
-   "explanation": "f(3) = 7(3) - 4 = 21 - 4 = 17.",
+   "explanation": "Substitute x = 3 into f(x) = 7x - 4: f(3) = 7(3) - 4 = 21 - 4 = 17.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -486,13 +486,7 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "options": [
     "A) 25",
@@ -504,8 +498,7 @@
     "A": "added instead of subtracting",
     "B": "arithmetic slip",
     "D": "Right size, wrong sign."
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-MX-ALG03-0002",
@@ -1062,9 +1055,9 @@
   },
   {
    "question_id": "EX-MX-ADV01-0001",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
@@ -1072,7 +1065,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which expression is equivalent to 3(x + 4) - 2(x - 1)?",
    "correct_answer": "A",
-   "explanation": "3x + 12 - 2x + 2 = x + 14.",
+   "explanation": "Distribute the 3 and the -2: 3x + 12 - 2x + 2. Then combine like terms: 3x - 2x = x and 12 + 2 = 14, so the expression is x + 14.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -1087,13 +1080,7 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "options": [
     "A) x + 14",
@@ -1105,8 +1092,7 @@
     "B": "sign error",
     "C": "dropped the middle term",
     "D": "flipped one sign"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-MX-ADV01-0002",
@@ -1394,9 +1380,9 @@
   },
   {
    "question_id": "EX-MX-ADV02-0001",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-02",
@@ -1404,7 +1390,7 @@
    "answer_type": "multiple_choice",
    "stem": "What are the solutions to x^2 = 81?",
    "correct_answer": "C",
-   "explanation": "x = ±√81 = ±9.",
+   "explanation": "Take the square root of both sides, remembering both the positive and the negative root: x = ±√81 = ±9.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -1419,13 +1405,7 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "options": [
     "A) x = 9 only",
@@ -1437,8 +1417,7 @@
     "A": "assumed the two solutions are equal",
     "B": "divided by two instead of taking the square root",
     "D": "took the square instead of the square root"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-MX-ADV02-0002",
@@ -1758,9 +1737,9 @@
   },
   {
    "question_id": "EX-MX-ADV03-0001",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-03",
@@ -1768,7 +1747,7 @@
    "answer_type": "multiple_choice",
    "stem": "The function f is defined by f(x) = x^2 - 3x. What is the value of f(-2)?",
    "correct_answer": "B",
-   "explanation": "f(-2) = 4 + 6 = 10.",
+   "explanation": "Substitute x = -2: f(-2) = (-2)^2 - 3(-2) = 4 + 6 = 10. Squaring -2 gives 4, and subtracting -6 adds 6.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -1783,13 +1762,7 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "options": [
     "A) -2",
@@ -1801,8 +1774,7 @@
     "A": "sign error",
     "C": "flipped one sign",
     "D": "Right size, wrong sign."
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-MX-ADV03-0002",
@@ -2125,9 +2097,9 @@
   },
   {
    "question_id": "EX-MX-PSD01-0001",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-01",
@@ -2135,7 +2107,7 @@
    "answer_type": "multiple_choice",
    "stem": "A recipe uses 3 cups of flour for every 2 cups of milk. How many cups of flour are needed for 8 cups of milk?",
    "correct_answer": "D",
-   "explanation": "3/2 = f/8, so f = 12.",
+   "explanation": "The flour-to-milk ratio is 3 to 2, so 3/2 = f/8 for 8 cups of milk. Multiplying both sides by 8 gives f = 12.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -2150,13 +2122,7 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "options": [
     "A) 5.33",
@@ -2168,8 +2134,7 @@
     "A": "inverted the ratio",
     "B": "added the difference instead of scaling",
     "C": "doubled instead of scaling"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-MX-PSD01-0002",
@@ -2402,9 +2367,9 @@
   },
   {
    "question_id": "EX-MX-PSD04-0001",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-04",
@@ -2412,7 +2377,7 @@
    "answer_type": "multiple_choice",
    "stem": "A scatterplot of the number of hours studied, h, and test score, s, for 30 students has a line of best fit s = 4.2h + 61. Based on the line, what is the predicted score for a student who studied 5 hours?",
    "correct_answer": "B",
-   "explanation": "s = 4.2(5) + 61 = 21 + 61 = 82.",
+   "explanation": "Substitute h = 5 into the line of best fit: s = 4.2(5) + 61 = 21 + 61 = 82.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -2428,13 +2393,7 @@
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "options": [
     "A) 65.2",
@@ -2446,14 +2405,13 @@
     "A": "added the slope to the intercept",
     "C": "read the slope as a value of y",
     "D": "described the intercept"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-MX-PSD05-0001",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-05",
@@ -2477,13 +2435,7 @@
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "options": [
     "A) 3/10",
@@ -2494,9 +2446,8 @@
    "distractor_rationales": {
     "A": "counted only the red marbles",
     "C": "counted only the blue marbles",
-    "D": "compared favourable to unfavourable"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+    "D": "compared favorable to unfavorable"
+   }
   },
   {
    "question_id": "EX-MX-PSD05-0002",
@@ -2732,9 +2683,9 @@
   },
   {
    "question_id": "EX-MX-GEO02-0001",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
@@ -2742,7 +2693,7 @@
    "answer_type": "multiple_choice",
    "stem": "In a triangle, two angles measure 48° and 67°. What is the measure of the third angle?",
    "correct_answer": "C",
-   "explanation": "180 - 48 - 67 = 65.",
+   "explanation": "The angles of a triangle add to 180 degrees, so the third angle is 180 - 48 - 67 = 65 degrees.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -2757,13 +2708,7 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "options": [
     "A) 115°",
@@ -2775,8 +2720,7 @@
     "A": "added instead of subtracting",
     "B": "added all the angles",
     "D": "arithmetic slip"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-MX-GEO02-0002",
@@ -2821,9 +2765,9 @@
   },
   {
    "question_id": "EX-MX-GEO03-0001",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -2831,7 +2775,7 @@
    "answer_type": "multiple_choice",
    "stem": "A right triangle has legs of lengths 9 and 12. What is the length of the hypotenuse?",
    "correct_answer": "C",
-   "explanation": "√(81 + 144) = √225 = 15.",
+   "explanation": "By the Pythagorean theorem the hypotenuse is √(9^2 + 12^2) = √(81 + 144) = √225 = 15.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -2846,13 +2790,7 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "options": [
     "A) 21",
@@ -2864,8 +2802,7 @@
     "A": "added the legs",
     "B": "subtracted the squares instead of adding",
     "D": "forgot to take the square root"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-MX-GEO03-0002",
@@ -4659,9 +4596,9 @@
   },
   {
    "question_id": "EX-MX-ALG03-0008",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
@@ -4669,7 +4606,7 @@
    "answer_type": "multiple_choice",
    "stem": "For the linear function f, f(3) = k and f(k) = 3, where k is a constant and k ≠ 3. What is the slope of the graph of y = f(x)?",
    "correct_answer": "C",
-   "explanation": "Slope = (3 - k)/(k - 3) = -1.",
+   "explanation": "The graph passes through (3, k) and (k, 3), so the slope is (3 - k)/(k - 3). The numerator is the opposite of the denominator, so the slope is -1.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -4686,13 +4623,7 @@
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 1",
@@ -4704,8 +4635,7 @@
     "A": "Right size, wrong sign.",
     "B": "forgot to divide by the change in x",
     "D": "inverted the ratio"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-MX-ALG02-0007",
@@ -5057,9 +4987,9 @@
   },
   {
    "question_id": "EX-MX-PSD04-0002",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-04",
@@ -5067,7 +4997,7 @@
    "answer_type": "student_produced_response",
    "stem": "The number of visitors to a website is modeled by n(t) = 500(1.2)^t, where t is the number of weeks since launch. According to the model, how many visitors are there 3 weeks after launch?",
    "correct_answer": "864",
-   "explanation": "n(3) = 500 × 1.728 = 864.",
+   "explanation": "Substitute t = 3: n(3) = 500(1.2)^3 = 500 × 1.728 = 864.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -5084,18 +5014,11 @@
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "864"
-   ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-MX-GEO01-0005",
@@ -6949,9 +6872,9 @@
   },
   {
    "question_id": "EX-MX-PSD01-0005",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-01",
@@ -6959,7 +6882,7 @@
    "answer_type": "student_produced_response",
    "stem": "On a map, 1 inch represents 25 miles. Two towns are 3.5 inches apart on the map. What is the actual distance, in miles, between the towns?",
    "correct_answer": "87.5",
-   "explanation": "3.5 × 25 = 87.5 miles.",
+   "explanation": "Each inch represents 25 miles, so 3.5 inches represent 3.5 × 25 = 87.5 miles.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -6974,19 +6897,12 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "accepted_answers": [
     "87.5",
     "175/2"
-   ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-MX-PSD01-0006",
@@ -7032,9 +6948,9 @@
   },
   {
    "question_id": "EX-MX-PSD02-0005",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-02",
@@ -7042,7 +6958,7 @@
    "answer_type": "student_produced_response",
    "stem": "20 is what percent of 80?",
    "correct_answer": "25",
-   "explanation": "20/80 = 0.25, which is 25%.",
+   "explanation": "To find what percent 20 is of 80, divide: 20/80 = 0.25, which is 25%.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -7057,18 +6973,11 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "accepted_answers": [
     "25"
-   ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-MX-PSD02-0006",
@@ -7376,9 +7285,9 @@
   },
   {
    "question_id": "EX-MX-GEO01-0006",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -7386,7 +7295,7 @@
    "answer_type": "student_produced_response",
    "stem": "A triangle has a base of 14 and a height of 9. What is the area of the triangle?",
    "correct_answer": "63",
-   "explanation": "Area = (1/2)(14)(9) = 63.",
+   "explanation": "The area of a triangle is one-half the base times the height: (1/2)(14)(9) = 63.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -7401,24 +7310,17 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "accepted_answers": [
     "63"
-   ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   ]
   },
   {
    "question_id": "EX-MX-GEO01-0007",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
@@ -7426,7 +7328,7 @@
    "answer_type": "multiple_choice",
    "stem": "A right circular cone has a radius of 3 centimeters and a height of 4 centimeters. What is the volume of the cone, in cubic centimeters?",
    "correct_answer": "C",
-   "explanation": "V = (1/3)π(3^2)(4) = 12π.",
+   "explanation": "The volume of a cone is one-third pi r squared h: V = (1/3)π(3^2)(4) = 12π cubic centimeters.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
@@ -7441,13 +7343,7 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author",
-    "approval": {
-     "approval_id": "approved-2026-11-12-ai",
-     "date": "2026-11-12",
-     "method": "ai-blind-solve-v3",
-     "provisional": true
-    }
+    "difficulty_basis": "author"
    },
    "options": [
     "A) 36π",
@@ -7459,8 +7355,7 @@
     "A": "forgot the factor of one third",
     "B": "used only one of the dimensions",
     "D": "used the volume of a different solid"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-MX-GEO01-0008",

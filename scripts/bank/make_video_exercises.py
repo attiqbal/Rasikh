@@ -4,6 +4,7 @@ A study plan schedules a video and then its exercise set. The set is a rule, not
 questions: the server draws items for the skill (and the trap focus, for trap videos) with the
 normal practice engine, so approved-only gating, marking and mastery all stay as they are.
 Run from the repo root: python3 scripts/bank/make_video_exercises.py
+(first build from the video table), or with --refresh to recompute pool_size from the current bank.
 """
 from __future__ import annotations
 
@@ -24,13 +25,38 @@ KINDS = {
 }
 
 
-def pool() -> dict[str, list[dict]]:
+def pool(approved_only: bool = False) -> dict[str, list[dict]]:
     by_skill: dict[str, list[dict]] = defaultdict(list)
     for path in sorted((ROOT / "content/sat/items").glob("*.json")):
         for it in json.loads(path.read_text())["items"]:
-            if it["status"] != "retired":
+            if it["status"] == "approved" or (not approved_only and it["status"] != "retired"):
                 by_skill[it["skill_id"]].append(it)
     return by_skill
+
+
+def refresh() -> None:
+    """Recompute pool_size (and the dependent flags) of every set in the committed file from the current bank.
+
+    pool_size is the number of approved items a student can be served in the set's difficulty band. Run this after the
+    bank or its approvals change: backend/tests/test_video_exercises.py fails while the file is stale (audit S6-12).
+    """
+    data = json.loads(OUT.read_text())
+    items = pool(approved_only=True)
+    for entry in data["exercises"]:
+        ex = entry.get("exercise")
+        if not ex:
+            continue
+        pool_items = items[entry["skill_id"]]
+        band = [i for i in pool_items if ex["difficulty_min"] <= i["difficulty_initial"] <= ex["difficulty_max"]]
+        ex["pool_size"] = len(band)
+        if entry["kind"] == "traps":
+            codes = Counter(c for i in pool_items for c in (i.get("distractor_traps") or {}).values())
+            ex["trap_codes_in_pool"] = sorted(codes)
+        ex.pop("needs_more_items", None)
+        if len(band) < ex["questions"] * 2:
+            ex["needs_more_items"] = True  # fewer than 2 sets of fresh questions
+    OUT.write_text(json.dumps(data, indent=1) + "\n")
+    print(f"refreshed {sum(1 for e in data['exercises'] if e.get('exercise'))} sets")  # noqa: T201
 
 
 def main() -> None:
@@ -73,4 +99,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    refresh() if "--refresh" in sys.argv else main()

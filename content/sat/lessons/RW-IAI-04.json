@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-RW-IAI-04",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "RW-IAI-04",
   "title": "Inferences",
-  "summary": "Finish a text with the conclusion that follows most logically from what it says, without adding outside assumptions.",
-  "minutes": 8,
+  "summary": "Complete an argument with the conclusion that follows: small safe steps, logic words, rules, and avoiding choices that go too far.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -38,6 +38,55 @@
       "body": "Look for words that show the structure of the argument: however, because, although, only, unless. They tell you which way the conclusion has to go.\n\nIf the text sets up a contrast (scientists expected X, however...), the ending usually completes the surprise. If it sets up a rule (only when...), the ending applies the rule."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: a contrast",
+      "problem": "Although many early critics dismissed the invention as a toy, its use in factories soon showed that it was _______. Which ending fits: practical, amusing, or fragile?",
+      "steps": [
+        "'Although ... dismissed as a toy' sets up a contrast.",
+        "The ending must go against 'a toy': useful and serious.",
+        "'Practical' fits. 'Amusing' agrees with 'toy' and does not contrast."
+      ],
+      "answer": "practical"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: applying a rule",
+      "problem": "The library charges a fine only for books returned more than seven days late. Sam returned his book five days late. Therefore, _______",
+      "steps": [
+        "The rule: a fine only if more than 7 days late.",
+        "Sam is 5 days late, which is not more than 7.",
+        "So Sam does not owe a fine."
+      ],
+      "answer": "Sam does not owe a fine"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: spot the too-strong choice",
+      "problem": "A text says that in a survey of farms, most of those using the new seed grew more wheat. Which conclusion is best supported: the seed always raises yield, or the seed is likely to raise yield on many farms?",
+      "steps": [
+        "'Most' and 'a survey' are modest.",
+        "'Always' goes beyond the text.",
+        "'Likely to raise yield on many farms' fits what the text allows."
+      ],
+      "answer": "The seed is likely to raise yield on many farms"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Choosing a bold answer that adds a new fact.",
+        "Using outside knowledge instead of the text.",
+        "Reversing cause and effect.",
+        "Choosing a true statement that does not follow from the text.",
+        "Missing a logic word such as 'only' or 'unless'."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -52,5 +101,8 @@
       "title": "One more",
       "prompt": "Another practice question on the same skill."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

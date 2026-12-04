@@ -23,7 +23,7 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.core import entitlements
-from app.modules.assessment import adaptive, forms, mock_pace
+from app.modules.assessment import adaptive, forms, mock_pace, mock_rules
 from app.modules.assessment.models import (
     ExamAttempt,
     ExamForm,
@@ -31,6 +31,8 @@ from app.modules.assessment.models import (
     FormModule,
     FormRouting,
     ModuleAttempt,
+    PracticeItem,
+    PracticeSet,
     Response,
     ResponseEvent,
 )
@@ -119,18 +121,75 @@ class ExamService:
         sections = [s["section"] for s in spec["sections"] if forms._modules_of(s)]
         return sections, (sections[0] if spec.get("break_minutes") else None)
 
+    def seen_questions(self, student_id: UUID, exam: str,
+                       before: ExamAttempt | None = None) -> set[str]:
+        """Ids of the questions this student has already met in a mock or in practice.
+
+        A mock counts every question of a module the student opened (a question-adaptive
+        section only the ones it served, because the rest of its pool was never shown). With
+        `before` (an attempt), only what the student met up to the moment it started, without it.
+        """
+        seen: set[str] = set()
+        plain = select(QuestionVersion.question_id).join(
+            FormItem, FormItem.question_version_id == QuestionVersion.id).join(
+            ModuleAttempt, ModuleAttempt.form_module_id == FormItem.form_module_id).join(
+            ExamAttempt, ExamAttempt.id == ModuleAttempt.exam_attempt_id).where(
+            ExamAttempt.student_profile_id == student_id, ExamAttempt.exam_code == exam,
+            ExamAttempt.flow.is_(None))
+        pooled = select(ExamAttempt).where(
+            ExamAttempt.student_profile_id == student_id, ExamAttempt.exam_code == exam,
+            ExamAttempt.flow.is_not(None))
+        practice = select(QuestionVersion.question_id).join(
+            PracticeItem, PracticeItem.question_version_id == QuestionVersion.id).join(
+            PracticeSet, PracticeSet.id == PracticeItem.practice_set_id).where(
+            PracticeSet.student_profile_id == student_id)
+        if before is not None:
+            plain = plain.where(ExamAttempt.created_at <= before.created_at,
+                                ExamAttempt.id != before.id)
+            pooled = pooled.where(ExamAttempt.created_at <= before.created_at,
+                                  ExamAttempt.id != before.id)
+            practice = practice.where(PracticeSet.created_at <= before.created_at)
+        seen.update(self.db.scalars(plain))
+        for attempt in self.db.scalars(pooled):
+            for module in self._modules(attempt):
+                seen.update(qv.question_id for _i, qv in self._served_items(module))
+        seen.update(self.db.scalars(practice))
+        return seen
+
     def _pick_form(self, student_id: UUID, exam: str = exams.DEFAULT_EXAM) -> ExamForm:
+        """A form this student has not seen: no question they met before, in a mock or in practice.
+
+        A stored unused form is reused only if it follows the blueprint's domain mix and shares
+        no question with the student's history. Otherwise a new form is built without the
+        questions already seen; only when the bank is too small for that does it fall back to
+        reusing them (the report then says how many repeats it holds).
+        """
         used = set(self.db.scalars(select(ExamAttempt.form_id).where(
             ExamAttempt.student_profile_id == student_id)))
+        seen = self.seen_questions(student_id, exam)
         candidates = self.db.scalars(select(ExamForm).where(
-            ExamForm.status.in_(("draft", "published")), ExamForm.exam_code == exam)).all()
+            ExamForm.status.in_(("draft", "published")), ExamForm.exam_code == exam)
+            .order_by(ExamForm.created_at)).all()
         for form in candidates:
-            if form.id not in used and (form.fully_reviewed
-                                        or self.settings.serve_unreviewed_items):
-                return form
+            if form.id in used or not (form.fully_reviewed
+                                       or self.settings.serve_unreviewed_items):
+                continue
+            if forms.mix_problems(self.db, form):
+                form.status = "retired"  # built before the blueprint mix: never handed out
+                continue
+            if seen and seen & forms.form_questions(self.db, form):
+                continue
+            return form
         key = f"form-{self.now():%Y%m%d}-{uuid4().hex[:10]}"
         try:
-            return forms.assemble_form(self.db, self.settings, key, self.rng, exam=exam)
+            try:
+                return forms.assemble_form(self.db, self.settings, key, self.rng, exam=exam,
+                                           exclude_questions=seen)
+            except forms.NotEnoughQuestions:
+                if not seen:
+                    raise
+                # The bank is too small to avoid every repeat: build from all of it.
+                return forms.assemble_form(self.db, self.settings, key, self.rng, exam=exam)
         except (forms.NotEnoughQuestions, forms.UnsupportedFormat) as exc:
             raise NoForm from exc
 
@@ -349,9 +408,11 @@ class ExamService:
             sec = counts["sections"].setdefault(
                 module.section, {"correct": 0, "scored": 0, "modules": {}})
             correct, scored = 0, self._unreached(module)
+            answered = 0
             responses = {r.question_version_id: r for r in self.db.scalars(select(Response).where(
                 Response.module_attempt_id == module.id))}
             for item, qv in self._served_items(module):
+                answered += 1 if responses.get(qv.id) and responses[qv.id].answer else 0
                 if item.is_pretest:
                     continue
                 ok = bool(responses.get(qv.id) and responses[qv.id].is_correct)
@@ -364,11 +425,20 @@ class ExamService:
                 correct += 1 if ok else 0
             sec["modules"][str(module.module_no)] = {
                 "correct": correct, "scored": scored, "close_reason": module.close_reason,
-                "route": (module.routing_inputs or {}).get("variant")}
-            if self._state(module) is not None:
+                "route": (module.routing_inputs or {}).get("variant"), "answered": answered}
+            sec["answered"] = sec.get("answered", 0) + answered
+            state = self._state(module)
+            if state is not None:
                 sec["modules"][str(module.module_no)]["unreached"] = self._unreached(module)
+                sec["modules"][str(module.module_no)]["band"] = max(state["bands"])
             sec["correct"] += correct
             sec["scored"] += scored
+        # A section nobody touched (a walked-away mock, or a module handed in empty) makes the
+        # whole attempt "incomplete": its counts are shown, but it is not in the trend and its
+        # answers do not feed the skill map.
+        counts["incomplete"] = [name for name, sec in counts["sections"].items()
+                                if not sec.get("answered")]
+        attempt.counts_in_reports = not counts["incomplete"]
         # No score estimate yet: it needs the approved item parameter set (see BUILD_PLAN 3A).
         self.db.add(ScoreReport(
             exam_attempt_id=attempt.id, counts=counts, estimate=None,
@@ -400,12 +470,17 @@ class ExamService:
             "features": {"desmos": entitlements.has_desmos(
                 self.settings, attempt.student_profile_id, self.db)},
             "exam": attempt.exam_code,
+            "rules": mock_rules.build(attempt.exam_code, attempt.mode),
         }
         if attempt.flow is not None:
             done = [m.section for m in self._modules(attempt) if m.closed_at is not None]
             out["section_order"] = attempt.flow["order"]
             out["sections_done"] = done
         if attempt.status == "break" and attempt.break_deadline_at:
+            sections, _ = self._flow(attempt)
+            done_sections = {m.section for m in self._modules(attempt)}
+            out["rules"]["after_break"] = next(
+                (sec for sec in sections if sec not in done_sections), None)
             out["break_deadline_at"] = attempt.break_deadline_at.isoformat()
             out["can_end_break_early"] = attempt.mode == "practice" or attempt.flow is not None
             if attempt.flow is not None:
@@ -415,6 +490,8 @@ class ExamService:
         module = self._open(attempt) if attempt.status == "in_progress" else None
         if module is not None:
             out["module"] = self._module_view(module)
+            out["module"]["calculator"] = mock_rules.has_calculator(attempt.exam_code,
+                                                                   module.section)
         return out
 
     def _answered(self, attempt: ExamAttempt) -> int:
@@ -562,6 +639,10 @@ class ExamService:
         self.settle(old)
         if old.status not in LIVE:
             raise Conflict("not_running")
+        if old.restarted_from_id is not None:
+            # One restart per mock: each new form is a fresh look at about a hundred questions.
+            raise Conflict("You have already started this mock again once. "
+                           "If something is still wrong, tell the examiner.")
         module = self._open(old)
         if module is not None:
             self._close(old, module, "interrupted", self.now())
@@ -600,6 +681,8 @@ class ExamService:
         assert rep is not None  # noqa: S101 - written in the same step as 'scored'
         review: list[dict[str, Any]] = []
         timed: list[mock_pace.Timed] = []
+        met_before = self.seen_questions(attempt.student_profile_id, attempt.exam_code, attempt)
+        repeated = 0
         for module in self._modules(attempt):
             responses = {r.question_version_id: r for r in self.db.scalars(select(Response).where(
                 Response.module_attempt_id == module.id))}
@@ -614,6 +697,7 @@ class ExamService:
                 r = responses.get(qv.id)
                 seconds = mock_pace.seconds_of(r.dwell_ms) if r and r.answer else None
                 correct = bool(r and r.is_correct)
+                repeated += 1 if not item.is_pretest and qv.question_id in met_before else 0
                 timed.append({"section": module.section, "seconds": seconds, "target": target,
                               "correct": correct})
                 review.append({
@@ -624,11 +708,12 @@ class ExamService:
                     "correct": correct,
                     "seconds": seconds, "pace": mock_pace.label(seconds, target),
                     "question": qb.public_view(qv), "feedback": qb.feedback_view(qv)})
-        return {"id": str(attempt.id), "mode": attempt.mode, "counts": rep.counts,
+        return {"id": str(attempt.id), "mode": attempt.mode, "exam": attempt.exam_code,
+                "unit": mock_rules.unit_name(attempt.exam_code), "counts": rep.counts,
                 "estimate": rep.estimate, "score_method_version": rep.score_method_version,
                 "routing_policy_version": rep.routing_policy_version,
                 "label": self._label(attempt), "pacing": mock_pace.summarise(timed),
-                "review": review}
+                "repeated_questions": repeated, "review": review}
 
     def history(self, user: User, student_id: UUID, exam_code: str | None = None,
                 limit: int = 20) -> dict[str, Any]:

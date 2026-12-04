@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-MATH-PSD-07",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "approved",
   "skill_id": "MATH-PSD-07",
   "title": "Evaluating statistical claims",
-  "summary": "Judge what a study can and cannot show: random sampling, random assignment and cause.",
-  "minutes": 7,
+  "summary": "Judge what a study can and cannot show: random sampling, random assignment, margin of error and the limits of a conclusion.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -13,7 +13,7 @@
     {
       "type": "text",
       "title": "Two kinds of random",
-      "body": "Random sampling (choosing who is in the study at random from a population) lets you generalise results to that population.\n\nRandom assignment (randomly putting participants into treatment groups) lets you conclude cause and effect. An observational study with no random assignment can show association only."
+      "body": "Random sampling (choosing who is in the study at random from a population) lets you generalize results to that population.\n\nRandom assignment (randomly putting participants into treatment groups) lets you conclude cause and effect. An observational study with no random assignment can show association only."
     },
     {
       "type": "worked_example",
@@ -32,13 +32,78 @@
       "prompt": "Here is a real practice question on this skill. Take your time."
     },
     {
+      "type": "text",
+      "title": "Who was sampled, and how?",
+      "body": "Before you trust a claim, ask who was studied. A random sample gives each member of the population a fair chance, so it tends to look like the population. A convenience sample (whoever was easy to reach) and a voluntary-response sample (whoever chose to answer) tend to over-represent people with strong views.\n\nA result applies only to the population that was sampled. A random sample of students at one school supports claims about that school, not all students."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: how far does the conclusion reach?",
+      "problem": "A survey picked 400 members at random from a club of 8,000. In the sample, 60% prefer a morning meeting. Which conclusion is best supported?",
+      "steps": [
+        "The sample is random, so it can be generalized to the club's 8,000 members.",
+        "It cannot be generalized to other clubs or the public.",
+        "Best-supported conclusion: about 60% of the club's members prefer a morning meeting, with some sampling error."
+      ],
+      "answer": "About 60% of this club's members prefer mornings, not all people"
+    },
+    {
+      "type": "text",
+      "title": "Margin of error and claims",
+      "body": "An estimate comes with a margin of error. The population value is plausibly anywhere in the interval from the estimate minus the margin to the estimate plus the margin.\n\nA claim such as 'a majority' is supported only if the whole interval is above 50%. The margin of error also does not fix a biased sample."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a majority claim",
+      "problem": "A random poll finds 52% support with a margin of error of 4 percentage points. Is it certain that a majority supports the proposal?",
+      "steps": [
+        "The interval runs from 52 - 4 = 48% to 52 + 4 = 56%.",
+        "50% is inside that interval, so the true value could be below 50%.",
+        "It is not certain that a majority supports the proposal."
+      ],
+      "answer": "No, 50% is inside the interval"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "text",
+      "title": "Experiments",
+      "body": "A well-designed experiment has a treatment group and a control group, and participants are randomly assigned to each. Random assignment makes the groups similar, so a difference in results can be credited to the treatment.\n\nWithout random assignment, another factor may explain the difference. With random assignment but no random sample, you can claim cause for the participants, but you cannot generalize to a larger population."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: cause or only association?",
+      "problem": "Students were randomly assigned to study with a new app or without it. The app group scored higher. The students were volunteers from one class. What is the best conclusion?",
+      "steps": [
+        "Random assignment: a cause-and-effect conclusion is supported.",
+        "Volunteers from one class, not a random sample: the result cannot be generalized to all students.",
+        "Best conclusion: the app likely raised scores for students like these volunteers."
+      ],
+      "answer": "The app likely caused higher scores for these volunteers, not for all students"
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Saying 'causes' about an observational study.",
+        "Generalizing to a population the sample never came from.",
+        "Ignoring a tiny sample, or how the volunteers were chosen.",
+        "Treating a margin of error as protection against bias.",
+        "Mixing up random sampling (who is in) with random assignment (who gets the treatment)."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
-        "Random sampling lets you generalise to the population sampled.",
+        "Random sampling lets you generalize to the population sampled.",
         "Random assignment lets you claim cause and effect.",
         "Without random assignment: association only.",
-        "Volunteers and convenience samples limit who the results apply to."
+        "Volunteers and convenience samples limit who the results apply to.",
+        "A majority claim needs the whole interval above 50%."
       ]
     },
     {
@@ -46,5 +111,8 @@
       "title": "One more",
       "prompt": "Another practice question on the same skill."
     }
-  ]
+  ],
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

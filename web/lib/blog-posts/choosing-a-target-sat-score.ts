@@ -1,0 +1,40 @@
+import type { BlogPost } from "../blog.ts";
+
+export const post: BlogPost = {
+  slug: "choosing-a-target-sat-score",
+  title: "How to choose a target SAT score without guessing",
+  metaTitle: "How to choose a target SAT score",
+  description: "A practical way to pick a target SAT score from the colleges you are considering, check their test policies, and turn the target into weekly goals.",
+  exam: "sat",
+  audience: "Students and parents deciding how high to aim",
+  published: "2026-12-03",
+  updated: "2026-12-03",
+  keyPoints: [
+    "Build the target from the colleges on your list, not from a round number or a friend's score.",
+    "Most US colleges publish a Common Data Set that shows the middle range of scores of enrolled first-year students.",
+    "Test policies differ: some schools require scores, some make them optional, and policies change from year to year.",
+    "Turn the target into a gap, then into weekly goals by skill.",
+  ],
+  blocks: [
+    { t: "p", text: "\"What is a good score?\" has no single answer. A good score is one that fits the places you want to apply to, so start there." },
+    { t: "h2", text: "Step 1: make a short list" },
+    { t: "p", text: "Write down five to eight colleges: a few ambitious ones, a few likely ones and one or two safe choices. You can change the list later. You need it now so the target has something to point at." },
+    { t: "h2", text: "Step 2: find each college's score range" },
+    { t: "p", text: "Most US colleges publish a Common Data Set, a standard report that usually lists the middle range of SAT scores for enrolled first-year students. Search for the college name plus \"Common Data Set\" and read the section on first-year admissions. Note the lower and upper ends of the range for each college." },
+    { t: "p", text: "That range describes students who enrolled. It is not a cut-off, and a score outside it does not settle your chances either way. It is simply a sensible reference." },
+    { t: "h2", text: "Step 3: check each college's test policy" },
+    { t: "p", text: "Some colleges require test scores, some make them optional and some do not consider them at all. These policies have changed repeatedly in recent years, so read the admissions page of each college for the year you will apply, not an old article. If a college is test-optional, ask whether a strong score would help your application in your case." },
+    { t: "h2", text: "Step 4: set the target and the gap" },
+    { t: "ol", items: [
+      "Pick the score that sits comfortably inside the range for most of your list. That is your main target.",
+      "Take a [starting check or a full practice test](/sign-up) to see where you are today.",
+      "Subtract. The gap, split between the two sections, tells you how much work is ahead.",
+    ] },
+    { t: "h2", text: "Step 5: be honest about time" },
+    { t: "p", text: "A gap you can close in 8 to 12 weeks of steady work looks different from one that needs six months. If your test date is close, it can be wiser to focus on the skills where you lose the most points than to chase a number. Our [8-week plan](/blog/sat-study-plan-8-weeks) is one realistic shape for that." },
+    { t: "note", text: "Nobody can promise a score. Progress varies a lot between students, and we do not publish average improvements because we do not yet have enough of our own data to do so honestly." },
+  ],
+  sources: [{ label: "College Board: how scores are calculated", url: "https://satsuite.collegeboard.org/scores/what-scores-mean/how-scores-calculated" }],
+  related: ["sat-score-explained", "sat-study-plan-8-weeks", "parents-guide-to-test-prep"],
+  cta: { label: "Find out where you stand", href: "/sign-up" },
+};

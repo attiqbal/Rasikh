@@ -87,6 +87,7 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: "/#look-inside", label: "Try a question" },
       { href: "/sign-up", label: "Start free" },
+      { href: "/tools/financial-calculator", label: "Financial calculator" },
     ],
   },
   {
@@ -102,9 +103,10 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: "/how-it-works", label: "How it works" },
       { href: "/how-it-works#faq", label: "FAQ" },
+      { href: "/blog", label: "Study guides" },
       { href: "/why-examutor", label: "Why Examutor" },
       { href: "/about", label: "About us" },
-      { href: "mailto:support@examutor.com", label: "Contact support" },
+      { href: "/contact", label: "Contact us" },
     ],
   },
   {
@@ -148,7 +150,7 @@ export function SiteFooter() {
         <hr className="mt-12 border-hairline" />
         <p
           aria-hidden
-          className="mt-8 select-none font-display text-[19vw] uppercase leading-[0.8] tracking-[-0.05em] text-heading lg:text-[11.5rem]"
+          className="mt-8 select-none font-display text-[min(14.5vw,11.5rem)] uppercase leading-[0.8] tracking-[-0.05em] text-heading"
         >
           Examutor
         </p>
@@ -169,7 +171,7 @@ export function SitePage({ current, children }: { current: string; children: Rea
   return (
     <div className="relative overflow-x-clip">
       <SiteHeader current={current} />
-      <main>{children}</main>
+      <main id="main">{children}</main>
       <SiteFooter />
       <SiteTabBar current={current} />
     </div>
