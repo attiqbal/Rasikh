@@ -168,7 +168,7 @@ Atif's go-ahead, because they decide what is free and what is paid:
 | `EXAMUTOR_AI_TUTOR_ACCESS` | `all` | `off` (the AI add-on is bought or granted) |
 | `EXAMUTOR_STUDY_PLAN_ACCESS` | `all` | `off` (plans come with a package or a code) |
 | `EXAMUTOR_DESMOS_ACCESS` | `all` | `off` |
-| `EXAMUTOR_EMAIL_PROVIDER` | `console` (no email is delivered) | `postmark` or `resend`, with `EXAMUTOR_POSTMARK_SERVER_TOKEN` or `EXAMUTOR_RESEND_API_KEY` set; test a sign-up email first |
+| `EXAMUTOR_EMAIL_PROVIDER` | `console` (no email is delivered) | `resend`, with `EXAMUTOR_RESEND_API_KEY` set and examutor.com verified in Resend; test a sign-up email first |
 | `EXAMUTOR_RETENTION_ENABLED` | unset (the nightly privacy job only reports) | `true` (it deletes what the retention policy says) |
 
 Before setting `EXAMUTOR_RETENTION_ENABLED=true`, show Atif the last line of

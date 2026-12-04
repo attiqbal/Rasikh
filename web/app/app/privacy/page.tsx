@@ -61,7 +61,7 @@ export default function PrivacyAndData() {
         </h2>
         <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm text-muted-foreground">
           <li>Answers, results and progress: while the account is open.</li>
-          <li>AI tutor conversations: 90 days, then they are deleted.</li>
+          <li>AI tutor conversations: 90 days, then made anonymous (kept up to 24 months to improve the tutor, then deleted).</li>
           <li>A closed account: its data is deleted 14 days after closing.</li>
           <li>An account nobody signs in to for 24 months is closed, after a warning email a month before.</li>
           <li>Consent records are kept for 6 years and payment records as long as tax law requires, with nothing else attached.</li>

@@ -3,11 +3,14 @@ consent and ownership (identity), the paid add-on (entitlements), no help during
 (assessment), and the question material (question bank). The gateway itself knows none of them.
 """
 
+import logging
+from datetime import UTC, datetime, timedelta
 from typing import Annotated, Any
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from pydantic import BaseModel, Field
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import (
@@ -22,7 +25,12 @@ from app.api.deps import (
 from app.api.tutor_access import ai_provider_for, block_reason
 from app.config import Settings, get_settings
 from app.core import idempotency
+from app.core.email import EmailDeliveryError
+from app.core.mail import MailContext
+from app.core.mail import catalog as mail
 from app.core.ratelimit import RateLimiter
+from app.modules.admin_audit import service as audit
+from app.modules.ai_gateway.models import TutorInteraction
 from app.modules.ai_gateway.provider import DEFAULT_ANTHROPIC_MODEL, SHARED_BREAKER
 from app.modules.ai_gateway.tutor import (
     GroundedContext,
@@ -38,11 +46,13 @@ from app.modules.assessment import practice as pr
 from app.modules.assessment.api import get_practice
 from app.modules.assessment.service import has_active_mock
 from app.modules.curriculum import playbooks
+from app.modules.identity.models import StudentProfile, User
 from app.modules.identity.service import IdentityService, NotFound
 from app.modules.learn import lessons, skills, trap_profile, traps
 from app.modules.question_bank import service as qb
 from app.modules.scoring import marking
 
+log = logging.getLogger("examutor.tutor")
 router = APIRouter(prefix="/api/v1", tags=["tutor"], dependencies=[Depends(check_origin)])
 Me = Annotated[Principal, Depends(current_principal)]
 
@@ -106,6 +116,37 @@ def _links(db: Session, settings: Settings, qv: Any, student_id: UUID, answer: s
         out.append({"kind": "practice", "label": "Try 3 like this", "skill_id": skill_id,
                     "student_id": str(student_id)})
     return out
+
+
+ALERT_ADDED = (" We have also let your parent or guardian know, so someone can check in with you.")
+
+
+def alert_guardian(db: Session, identity: IdentityService, student_id: UUID) -> bool:
+    """When the safety message is shown to a child, email their guardian (once a day at most).
+    No message text is sent. An adult studying on their own account has no guardian to tell."""
+    profile = db.get(StudentProfile, student_id)
+    if profile is None or profile.guardian_user_id is None:
+        return False
+    if profile.login_user_id == profile.guardian_user_id:  # an adult on their own account
+        return False
+    guardian = db.get(User, profile.guardian_user_id)
+    if guardian is None:
+        return False
+    recent = db.scalar(select(func.count()).select_from(TutorInteraction).where(
+        TutorInteraction.student_profile_id == student_id,
+        TutorInteraction.fallback_reason == "safety_message",
+        TutorInteraction.created_at >= datetime.now(UTC) - timedelta(days=1))) or 0
+    if recent > 1:  # one email a day, however many messages
+        return True
+    try:
+        ctx = MailContext.from_settings(identity.settings)
+        identity.mailer.send(mail.build(ctx, "safety_alert", guardian.email,
+                                        student=profile.nickname))
+    except (EmailDeliveryError, KeyError):
+        log.error("safety alert email not sent")
+        return False
+    audit.record(db, None, "tutor.guardian_alerted", "student_profile", str(student_id))
+    return True
 
 
 def _chips(suggestions: tuple[Suggestion, ...]) -> list[dict[str, Any]]:
@@ -172,7 +213,9 @@ def ask_tutor(
                             body.step)
         practice.record_help(who.user, set_id, position,
                              hint_level=body.level if body.mode == "hint" else 0, tutor=True)
-        return 200, {"reply": reply.text, "source": reply.source, "outcome": reply.outcome,
+        text = reply.text + (ALERT_ADDED if reply.crisis and alert_guardian(
+            db, identity, student_id) else "")
+        return 200, {"reply": text, "source": reply.source, "outcome": reply.outcome,
                      "prompt_version": reply.prompt_version,
                      "suggestions": _chips(reply.suggestions),
                      "links": _links(db, settings, qv, student_id, answer, skill_id)
@@ -223,7 +266,9 @@ def ask_about_lesson(
         provider = ai_provider_for(identity, settings, profile.id)
         gateway = _gateway(db, provider, settings)
         reply = gateway.ask_lesson(profile.id, ctx, body.message)
-        return 200, {"reply": reply.text, "source": reply.source, "outcome": reply.outcome,
+        text = reply.text + (ALERT_ADDED if reply.crisis and alert_guardian(
+            db, identity, profile.id) else "")
+        return 200, {"reply": text, "source": reply.source, "outcome": reply.outcome,
                      "prompt_version": reply.prompt_version}
 
     try:

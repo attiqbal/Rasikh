@@ -990,7 +990,7 @@
      "t": "p",
      "inl": [
       {
-       "text": "Off by default. If turned on by a guardian (or adult student), the text of the student's question and the relevant approved question content are sent to our AI provider to produce a reply. We do not send the student's name, email or account identifiers. Tutor conversations are kept for 90 days, then deleted or de-identified, unless the user deletes them sooner. See "
+       "text": "Off by default. If turned on by a guardian (or adult student), the text of the student's question and the relevant approved question content are sent to our AI provider to produce a reply. We do not send the student's name, email or account identifiers. Tutor conversations are kept against the student's profile for 90 days, unless the user deletes them sooner. After 90 days we remove the link to the student and mask names, links and long numbers, and we keep only the anonymous question text, for up to 24 months, to improve the tutor and the website. It cannot be traced back to a student, so it cannot be returned or deleted on request after that point. A message that triggered the tutor's safety reply is deleted at 90 days and is never kept anonymously. If the tutor shows a child its safety message, we email their parent or guardian that it happened, without the words the child wrote. See "
       },
       {
        "text": "AI Tutor Terms",
@@ -1461,7 +1461,7 @@
         "b": true
        },
        {
-        "text": " Allow the student to use the AI tutor. Questions typed to the tutor and the relevant approved question text are sent to Anthropic. See "
+        "text": " Allow the student to use the AI tutor. Questions typed to the tutor and the relevant approved question text are sent to Anthropic. If the tutor shows your child its safety message (for example after a message about self-harm), we email you that it happened, without what they wrote. Old questions are made anonymous after 90 days and kept to improve the product. See "
        },
        {
         "text": "AI Tutor Terms",
@@ -1643,7 +1643,7 @@
        "b": true
       },
       {
-       "text": " it is off unless your guardian turns it on. It can be wrong. It never decides your score. Don't type private things like your address or full name into it."
+       "text": " it is off unless your guardian turns it on. It can be wrong. It never decides your score. Don't type private things like your address or full name into it. If you write something that worries the tutor about your safety, it will point you to help, and we may email your parent or guardian so someone can check in. After 90 days your questions are made anonymous."
       }
      ]
     },
@@ -1773,7 +1773,7 @@
      "t": "p",
      "inl": [
       {
-       "text": "Tutor conversations are stored against the student's profile for 90 days so the student can look back, then deleted or fully de-identified. Users can delete a conversation any time. Samples may be reviewed by trained staff to check quality and safety only with the separate \"Improve Examutor\" opt-in, with identifiers removed."
+       "text": "Tutor conversations are stored against the student's profile for 90 days so the student can look back. Users can delete a conversation any time within those 90 days. After 90 days the link to the student is removed and names, links and long numbers are masked. The anonymous question text is kept for up to 24 months to improve the tutor and the website, then deleted. We do not use it to identify or contact anyone. A conversation that triggered the safety message is deleted at 90 days and is not kept anonymously."
       }
      ]
     },
@@ -1796,7 +1796,7 @@
       ],
       [
        {
-        "text": "The tutor is told to stay on study topics, not give medical, legal or personal advice, and to refuse unsafe requests. If a student writes about self-harm, abuse or danger, the tutor shows a supportive message with a pointer to trusted adults and local crisis lines, and does not continue the topic."
+        "text": "The tutor is told to stay on study topics, not give medical, legal or personal advice, and to refuse unsafe requests. If a student writes about self-harm, abuse or danger, the tutor shows a supportive message with a pointer to trusted adults and local crisis lines, and does not continue the topic. For a student under 18 with a parent or guardian on the account, we also email that parent or guardian (at most once a day) to say the safety message was shown, so they can check in. The email does not include what the student wrote. An adult studying on their own account is not alerted to anyone."
        }
       ],
       [
@@ -1957,7 +1957,7 @@
        ],
        [
         {
-         "text": "Deleted or de-identified"
+         "text": "De-identified (student link removed, names and numbers masked), then kept up to 24 months to improve the product, then deleted. Safety-message conversations are deleted at 90 days."
         }
        ]
       ],

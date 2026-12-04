@@ -51,7 +51,7 @@ def run(db: Session, mailer: EmailSender, settings: Settings,
     t = at or datetime.now(UTC)
     accounts = retention(db, mailer, settings)
     steps: list[tuple[str, Callable[[], Any]]] = [
-        ("tutor_conversations_deleted", lambda: tutor.purge_expired(db, t)),
+        ("tutor_conversations", lambda: tutor.purge_expired(db, t)),
         ("unverified_signups_deleted", lambda: accounts.purge_unverified(t)),
         ("consent_reminders_sent", lambda: accounts.remind_unconfirmed_students(t)),
         ("unconfirmed_students_deleted", lambda: accounts.purge_unconfirmed_students(t)),
