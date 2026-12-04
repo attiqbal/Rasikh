@@ -10,6 +10,7 @@ answers with the built-in tutor, which only picks stored, human-written text (`b
 """
 
 import json
+import logging
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -35,11 +36,17 @@ from app.modules.ai_gateway.prompts import (
 )
 from app.modules.ai_gateway.provider import (
     AIProvider,
+    CircuitBreaker,
     ProviderError,
     ProviderRequest,
+    ProviderResult,
 )
 
+log = logging.getLogger(__name__)
 RETENTION = timedelta(days=90)
+MONTH = timedelta(days=30)  # the monthly cap is a rolling 30 days
+HINT_MAX_TOKENS = 250  # a hint is a nudge: little room to solve the question (S5-22)
+REPLY_MAX_TOKENS = 700
 MAX_MESSAGE_CHARS = 600
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
 _PHONE = re.compile(r"(?<!\d)(?:\+?\d[\s().-]?){7,15}(?!\d)")
@@ -51,15 +58,21 @@ _FIXED_HINTS = {
 # Words a student might use about harm to themselves, or about being harmed. Checked before
 # anything else, for the built-in tutor and the AI alike; teen phrasings included on purpose.
 _CRISIS = re.compile(
-    r"\b(kill(ing)? myself|kms|suicid\w*|self[- ]?harm\w*|hurt(ing)? myself|cut(ting)? myself|"
-    r"want(ed)? to die|wanna die|end (it all|my life)|unaliv\w*|don'?t want to (live|be alive|"
-    r"be here anymore)|no reason to live|better off dead|starv(e|ing) myself|abuse[ds]?|abusing|"
-    r"being (bullied|hurt|hit)|(hits|hurts|touches) me|not safe at home)\b",
+    r"\b(kill(ing)? myself|suicidal|(thinking|thought|thoughts) (about|of) (suicide|killing "
+    r"myself|ending it)|(want|going|wanna|trying) to (kill|hurt|harm|cut) myself|"
+    r"(i|i'm|im|i am|i keep|i've been) [^.?!]{0,20}self[- ]?harm\w*|hurt(ing)? myself|"
+    r"cut(ting)? myself|want(ed)? to die(?! of (boredom|embarrassment|laughing|laughter))|"
+    r"wanna die|end (it all|my life)|unaliv\w*|"
+    r"don'?t want to (live|be alive|be here anymore)|no reason to live|better off dead|"
+    r"starv(e|ing) myself|(i'?m|i am|i was|i got|am being|was being|being|been) "
+    r"(abused|bullied|hit|hurt|touched)|(he|she|they|someone|my \w+) (is |are )?"
+    r"(abus(es|ing)|hits|hurts|touches) me|not safe at home)\b",
     re.IGNORECASE)
 CRISIS_REPLY = ("I'm really glad you said something. This is bigger than a study question. "
                 "Please talk to a trusted adult, like a parent, teacher or school counselor, "
-                "today. If you might be in danger, contact your local emergency number. In the US "
-                "you can call or text 988 at any time.")
+                "today. If you might be in danger, contact your local emergency number. You "
+                "can also reach a free, confidential helpline: in the UK call Samaritans on "
+                "116 123 at any time, and findahelpline.com lists lines in other countries.")
 CRISIS_SUGGESTIONS = (Suggestion("I'm OK, back to the question", "back to the question"),)
 __all__ = ["CRISIS_REPLY", "GroundedContext", "LessonContext", "SkillHelp", "Suggestion",
            "TrapNote", "TutorGateway", "TutorReply", "erase_student", "fixed_hint",
@@ -106,6 +119,11 @@ def mask_personal_data(text: str) -> str:
     return _PHONE.sub("[number]", _EMAIL.sub("[email]", text))[:MAX_MESSAGE_CHARS]
 
 
+def escape_message(text: str) -> str:
+    """Make the student's words unable to close or open our prompt tags (S5-23)."""
+    return text.replace("<", "&lt;").replace(">", "&gt;")
+
+
 def _material(ctx: GroundedContext, mode: str, message: str, level: int = 0,
               step: int = 0) -> str:
     parts = ["<material>"]
@@ -138,7 +156,7 @@ def _material(ctx: GroundedContext, mode: str, message: str, level: int = 0,
             parts.append(f"WALKTHROUGH_STEP: {step + 1}")
     parts.append("</material>")
     if message:
-        parts.append(f"<student_message>{message}</student_message>")
+        parts.append(f"<student_message>{escape_message(message)}</student_message>")
     return "\n".join(parts)
 
 
@@ -151,20 +169,61 @@ class TutorGateway:
     """`provider` None means no AI: every turn is answered by the built-in tutor."""
 
     def __init__(self, db: Session, provider: AIProvider | None, model_label: str = "unknown",
-                 daily_cap: int = 30, now: Callable[[], datetime] | None = None) -> None:
+                 daily_cap: int = 30, now: Callable[[], datetime] | None = None,
+                 monthly_cap: int = 300, daily_token_budget: int = 0,
+                 breaker: CircuitBreaker | None = None) -> None:
         self.db, self.provider, self.model_label = db, provider, model_label
-        self.daily_cap = daily_cap
+        self.daily_cap, self.monthly_cap = daily_cap, monthly_cap
+        self.daily_token_budget = daily_token_budget  # 0 = no global budget
+        self.breaker = breaker or CircuitBreaker()
         self._now = now or (lambda: datetime.now(UTC))
 
-    def turns_today(self, student_id: UUID) -> int:
-        since = self._now() - timedelta(days=1)
+    def _served_since(self, student_id: UUID, since: datetime) -> int:
+        # Only turns the student actually received from the AI use the allowance: a provider
+        # failure or a fallback is not a delivered reply (S5-37).
         return int(self.db.scalar(
             select(func.count()).select_from(TutorInteraction).where(
                 TutorInteraction.student_profile_id == student_id,
                 TutorInteraction.created_at >= since,
                 TutorInteraction.model != builtin.MODEL_LABEL,  # the cap is for AI turns only
-                TutorInteraction.outcome.in_(("served", "fell_back"))),
+                TutorInteraction.outcome == "served"),
         ) or 0)
+
+    def turns_today(self, student_id: UUID) -> int:
+        return self._served_since(student_id, self._now() - timedelta(days=1))
+
+    def turns_this_month(self, student_id: UUID) -> int:
+        return self._served_since(student_id, self._now() - MONTH)
+
+    def cap_reason(self, student_id: UUID) -> str | None:
+        if self.turns_today(student_id) >= self.daily_cap:
+            return "daily_cap"
+        if self.turns_this_month(student_id) >= self.monthly_cap:
+            return "monthly_cap"
+        return None
+
+    def tokens_today(self) -> int:
+        """AI tokens used by everyone since 00:00 UTC (the global spend guard)."""
+        start = self._now().astimezone(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
+        return int(self.db.scalar(
+            select(func.coalesce(func.sum(TutorInteraction.tokens_in
+                                          + TutorInteraction.tokens_out), 0)).where(
+                TutorInteraction.created_at >= start,
+                TutorInteraction.model != builtin.MODEL_LABEL)) or 0)
+
+    def _ai_unavailable(self) -> str | None:
+        """Why the AI should not be called right now (answer from the built-in tutor)."""
+        if self.breaker.is_open():
+            return "circuit_open"
+        if self.daily_token_budget and self.tokens_today() >= self.daily_token_budget:
+            log.warning("AI daily token budget reached: using the built-in tutor")
+            return "token_budget"
+        return None
+
+    def _log_tokens(self, tin: int, tout: int) -> None:
+        if self.daily_token_budget:
+            log.info("ai_tokens turn=%d day_total=%d budget=%d", tin + tout,
+                     self.tokens_today() + tin + tout, self.daily_token_budget)
 
     def ask_lesson(self, student_id: UUID, ctx: LessonContext, message: str) -> TutorReply:
         """Answer a student's question from the lesson notes only. Nothing here can change a
@@ -185,13 +244,17 @@ class TutorGateway:
             return self._builtin(student_id, None, "lesson", 0, builtin.PERSONAL_REPLY, ref)
         if self.provider is None:
             return self._builtin(student_id, None, "lesson", 0, _builtin_lesson(ctx, masked), ref)
-        if self.turns_today(student_id) >= self.daily_cap:
-            return done("capped", _builtin_lesson(ctx, masked), "stored", 0, 0, "daily_cap")
+        capped = self.cap_reason(student_id)
+        if capped:
+            return done("capped", _builtin_lesson(ctx, masked), "stored", 0, 0, capped)
+        if self._ai_unavailable():
+            return self._builtin(student_id, None, "lesson", 0, _builtin_lesson(ctx, masked), ref)
         material = (f"<material>\nLESSON: {ctx.title}\nNOTES SO FAR: {ctx.notes}\n"
                     f"CURRENT: {ctx.current}\n</material>\n"
-                    f"<student_message>{masked}</student_message>")
+                    f"<student_message>{escape_message(masked)}</student_message>")
         try:
-            result = self.provider.complete(ProviderRequest(LESSON_SYSTEM, material, "lesson", 0))
+            result = self._call(ProviderRequest(LESSON_SYSTEM, material, "lesson", 0,
+                                                REPLY_MAX_TOKENS))
             data = json.loads(result.text)
             reply, stated = data["reply"], data.get("stated_answer")
             if not isinstance(reply, str) or not reply.strip():
@@ -227,12 +290,16 @@ class TutorGateway:
             return self._builtin(student_id, version_id, mode, level, builtin.PERSONAL_REPLY,
                                  suggestions=chips)
         stored = coached.text if coached else fixed_hint(ctx, level)
-        if self.turns_today(student_id) >= self.daily_cap:
+        capped = self.cap_reason(student_id)
+        if capped:
             return self._chips(self._finish(student_id, version_id, mode, level, masked, "capped",
-                                            stored, "stored", 0, 0, "daily_cap"), chips)
-        request = ProviderRequest(SYSTEM, _material(ctx, mode, masked, level, step), mode, level)
+                                            stored, "stored", 0, 0, capped), chips)
+        if self._ai_unavailable():
+            return self._builtin(student_id, version_id, mode, level, stored, suggestions=chips)
+        request = ProviderRequest(SYSTEM, _material(ctx, mode, masked, level, step), mode, level,
+                                  HINT_MAX_TOKENS if mode == "hint" else REPLY_MAX_TOKENS)
         try:
-            result = self.provider.complete(request)
+            result = self._call(request)
             data = json.loads(result.text)
             reply, stated = data["reply"], data.get("stated_answer")
             if not isinstance(reply, str) or not reply.strip():
@@ -254,6 +321,19 @@ class TutorGateway:
                                             type(exc).__name__), chips)
 
     # ---- helpers ----
+    def _call(self, request: ProviderRequest) -> ProviderResult:
+        """One provider call, no retry. Provider failures feed the circuit breaker."""
+        if self.provider is None:
+            raise ProviderError("no provider")
+        try:
+            result = self.provider.complete(request)
+        except ProviderError:
+            self.breaker.record_failure()
+            raise
+        self.breaker.record_success()
+        self._log_tokens(result.tokens_in, result.tokens_out)
+        return result
+
     @staticmethod
     def _chips(reply: TutorReply, chips: tuple[Suggestion, ...]) -> TutorReply:
         return TutorReply(reply.text, reply.source, reply.outcome, reply.prompt_version, chips)
@@ -272,11 +352,33 @@ class TutorGateway:
         stated = r"(correct|right)\s+(answer|choice|option)\s+(is|would be)|the answer is"
         if re.search(stated, low) or ctx.matches_key(reply.strip().strip(".")):
             return True
+        if TutorGateway._leaks_final_value(low, ctx):
+            return True
         key = ctx.correct_answer.strip()
         if len(key) == 1:  # a lone letter: only an upper-case one beside a pointing word counts
             words = "choose|pick|select|option|choice|answer|is|go with"
             return bool(re.search(rf"\b(?i:{words})\s*\(?{re.escape(key)}\)?\b", reply))
         return any(key.lower() == tok for tok in re.findall(r"[\w./-]+", low))
+
+    @staticmethod
+    def _leaks_final_value(low: str, ctx: GroundedContext) -> bool:
+        """The reply repeats the final value or a whole solution step (S5-22). The value is the
+        text of the correct option (for a letter key) or the key itself, found as a whole token;
+        a value the question itself already shows is not a leak."""
+        key = ctx.correct_answer.strip()
+        value = key
+        if len(key) == 1:
+            for opt in ctx.options:
+                m = re.match(rf"\s*\(?{re.escape(key)}[).:]\s*(.+)$", opt, re.IGNORECASE)
+                if m:
+                    value = m.group(1).strip()
+        value = value.lower()
+        shown = f"{ctx.stem} {ctx.stimulus or ''}".lower()
+        if (len(value) > 1 or value.isdigit()) and value != key.lower():
+            pat = rf"(?<![\w.]){re.escape(value)}(?![\w])"
+            if re.search(pat, low) and not re.search(pat, shown):
+                return True
+        return any(len(st.strip()) >= 15 and st.strip().lower() in low for st in ctx.steps)
 
     def _finish(self, student_id: UUID, version_id: UUID | None, mode: str, level: int,
                 message: str, outcome: str, text: str, source: str, tin: int, tout: int,

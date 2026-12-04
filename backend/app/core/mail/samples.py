@@ -54,6 +54,8 @@ SAMPLES: list[tuple[str, str, dict[str, Any]]] = [
                               "ends": "12 March 2027", "exam": GMAT}),
     ("refund_issued", "", {"name": "Amina", "plan": "Prep (3 months)", "amount": "USD 99.00",
                            "order_ref": "EX-100482"}),
+    ("order_needs_attention", "", {"order_ref": "EX-100482", "amount": "USD 99.00",
+                                   "reason": "The amount Stripe took did not match the order."}),
     ("plan_ending_soon", "", {"name": "Amina", "plan": "Sprint (30 days)",
                               "ends": "20 November 2026", "days_left": 5, "exam": GRE}),
     ("study_reminder", "gre", {"name": "Amina", "exam": GRE, "minutes": 25,

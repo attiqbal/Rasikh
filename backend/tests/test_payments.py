@@ -37,6 +37,13 @@ class FakeStripe:
     def __init__(self) -> None:
         self.created: list[dict[str, Any]] = []
         self.fail = False
+        self.refunds: list[str] = []
+
+    def create_refund(self, payment_intent: str, idempotency_key: str) -> dict[str, Any]:
+        if self.fail:
+            raise StripeError("down")
+        self.refunds.append(payment_intent)
+        return {"id": f"re_{len(self.refunds)}"}
 
     def create_checkout_session(
             self, params: dict[str, Any], idempotency_key: str) -> dict[str, Any]:
@@ -215,7 +222,8 @@ def test_wrong_amount_or_currency_or_unpaid_never_grants(
 ) -> None:
     sid, csrf, order_id, cs = make_order(client, mail, stripe)
     assert send(client, completed(cs, order_id, 100)).json() == {"received": "mismatch"}
-    assert session.scalars(select(Order)).one().status == "failed"
+    bad = session.scalars(select(Order)).one()
+    assert bad.status == "paid_unfulfilled" and "did not match" in (bad.note or "")
     sid2, csrf2, order2, cs2 = make_order(client, mail, stripe, email="other@example.com")
     unpaid = completed(cs2, order2, 9900, status="unpaid")
     assert send(client, unpaid).json() == {"received": "waiting"}

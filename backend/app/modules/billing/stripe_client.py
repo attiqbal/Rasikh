@@ -28,6 +28,7 @@ class StripeApi(Protocol):
     def create_checkout_session(
         self, params: dict[str, Any], idempotency_key: str) -> dict[str, Any]: ...
     def retrieve_checkout_session(self, session_id: str) -> dict[str, Any]: ...
+    def create_refund(self, payment_intent: str, idempotency_key: str) -> dict[str, Any]: ...
 
 
 def flatten(params: dict[str, Any], prefix: str = "") -> list[tuple[str, str]]:
@@ -80,6 +81,12 @@ class HttpStripe:
 
     def retrieve_checkout_session(self, session_id: str) -> dict[str, Any]:
         return self._call("GET", f"/checkout/sessions/{session_id}")
+
+
+    def create_refund(self, payment_intent: str, idempotency_key: str) -> dict[str, Any]:
+        """Refund the whole payment. Owner-only, from Admin; the key makes a retry refund once."""
+        return self._call("POST", "/refunds", flatten({"payment_intent": payment_intent}),
+                          idempotency_key)
 
 
 def verify_signature(payload: bytes, header: str, secret: str, tolerance: int = 300,

@@ -8,7 +8,7 @@ read -rp "This REPLACES the live database with $file. Type RESTORE to continue: 
 [ "$ok" = "RESTORE" ] || die "Cancelled."
 
 say "Safety backup of the current database first"
-bash "$DEPLOY_DIR/backup.sh"
+EXAMUTOR_SKIP_OFFSITE=1 bash "$DEPLOY_DIR/backup.sh"
 dc stop api web
 say "Restoring"
 dc exec -T postgres dropdb -U examutor --if-exists examutor_restore_old >/dev/null

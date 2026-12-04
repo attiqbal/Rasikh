@@ -18,15 +18,34 @@
   database is not touched. Result: `/var/log/examutor-restore-test.log` (a line starting
   `RESTORE TEST PASSED`). Run it by hand at any time: `sudo deploy/restore-test.sh`.
 
-A backup on the same disk does not survive losing the server. Until off-site backups are automated,
-copy the newest file off now and then, e.g. from your Mac:
+### Off-site copy (encrypted) and alerts
 
-```bash
-ssh ubuntu@<ip> 'sudo sh -c "ls -t /var/backups/examutor/*.dump | head -1 | xargs cat"' > examutor-latest.dump
-```
+A backup on the same disk does not survive losing the server. `deploy/backup.sh` also sends each
+nightly dump (and `deletions.jsonl`) to an encrypted [restic](https://restic.net) repository when
+`RESTIC_REPOSITORY` is set in `deploy/.env`. restic encrypts on the server, so the storage provider
+sees only ciphertext. Setup, once, on the server:
+
+1. `sudo apt install restic`.
+2. Create a bucket at any S3-compatible provider (Backblaze B2, Cloudflare R2, etc.) with a key that
+   can write only to that bucket.
+3. In `deploy/.env` set `RESTIC_REPOSITORY` (for example `s3:https://<endpoint>/<bucket>/examutor`),
+   `RESTIC_PASSWORD` (long, random), `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. Keep the
+   restic password in a password manager as well: without it the off-site copy cannot be read.
+4. Run `sudo deploy/backup.sh` once and check `Off-site copy done.`; `restic snapshots` lists it.
+   The repository keeps 35 daily and 6 monthly snapshots.
+
+Alerts: create two checks at a dead-man's-switch service (healthchecks.io or similar), one expecting
+a ping every day (backup) and one every month (restore test). Put their ping URLs in
+`EXAMUTOR_BACKUP_PING_URL` and `EXAMUTOR_RESTORE_PING_URL`. Each job pings on success and at
+`<url>/fail` on failure, so a failed or missing run emails the owner. Set `EXAMUTOR_ALERT_EMAIL`
+too if the server has a working `mail` command. The pre-deploy and pre-restore safety backups skip
+the off-site copy (`EXAMUTOR_SKIP_OFFSITE=1`).
+
+To restore from off-site: `restic restore latest --target /tmp/restore --tag examutor`, then
+`deploy/restore.sh /tmp/restore/var/backups/examutor/examutor-<time>.dump`.
 
 Also keep a private copy of `deploy/.env` (in a password manager), since the database password is
-in it. People's site passwords can be re-issued with `people.sh password`.
+in it. 
 
 ### Restore
 
@@ -45,6 +64,5 @@ Tested 2026-11-04 on a local copy of the stack: backup, restore, sign-in after r
 
 ## Before public launch (not done yet)
 
-Daily encrypted off-site backups with point-in-time recovery. Until then, copy the newest dump
-off the server by hand as shown above. The restore drill is now the monthly automatic test
+Point-in-time recovery (WAL archiving). Daily encrypted off-site copies already exist (above). The restore drill is now the monthly automatic test
 (`deploy/restore-test.sh`); run it once by hand after the first deploy that includes it.

@@ -31,6 +31,7 @@ from app.db import make_engine
 from app.modules.admin_audit import service as audit
 from app.modules.admin_audit.models import AuditEvent
 from app.modules.ai_gateway import tutor
+from app.modules.billing import housekeeping as billing_housekeeping
 from app.modules.identity.models import StudentProfile, User
 from app.modules.identity.retention import AccountRetention
 from app.modules.identity.service import IdentityService
@@ -60,6 +61,7 @@ def run(db: Session, mailer: EmailSender, settings: Settings,
         ("expired_sessions_links_consents_deleted", lambda: accounts.housekeeping(t)),
         ("audit_events_deleted", lambda: audit.purge_old(db, t)),
         ("exam_feedback_emails_sent", lambda: accounts.identity.due_result_emails()),
+        ("billing_housekeeping", lambda: billing_housekeeping.run(db, mailer, settings, t)),
     ]
     out: dict[str, Any] = {"at": t.isoformat(), "failed": []}
     for name, step in steps:

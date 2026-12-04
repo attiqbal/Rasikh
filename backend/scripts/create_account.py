@@ -37,7 +37,8 @@ WORDS = ("amber", "brisk", "cedar", "delta", "ember", "fable", "grove", "harbor"
 
 
 def new_password() -> str:
-    """Four random words and a number: easy to type on a phone, ~30+ bits beyond the policy."""
+    """Four random words and a number: about 28 bits (4 of 24 words, 3 digits). A shown-once
+    owner-made password behind login rate limits; the person should change it."""
     return "-".join(secrets.choice(WORDS) for _ in range(4)) + f"-{secrets.randbelow(900) + 100}"
 
 

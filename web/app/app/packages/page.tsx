@@ -14,6 +14,7 @@ import { accessLength, usd, type SitePackage } from "@/lib/packages";
 
 type Grant = { id: string; package_id: string; name: string; source: string; starts_at: string; ends_at: string | null };
 type Offer = { percent: number; applies: boolean; prices: Record<string, { discount_cents: number; to_pay_cents: number }> };
+type OrderRow = { id: string; package: string; status: string };
 type Mine = { current: Grant[]; past: Grant[]; features: string[]; siblings_discount?: Offer };
 
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
@@ -23,11 +24,15 @@ export default function MyPackages() {
   const students = me.students.filter((s) => s.consents.guardian_consent);
   const [packages, setPackages] = useState<SitePackage[]>([]);
   const [mine, setMine] = useState<Record<string, Mine>>({});
+  const [stuck, setStuck] = useState<string[]>([]);
   const justPaid = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("paid") === "1";
 
   async function load() {
     const all = await Promise.all(students.map(async (s) => [s.id, await get<Mine>(`/students/${s.id}/packages`)] as const));
     setMine(Object.fromEntries(all));
+    // A payment that arrived but did not give a package: say so, rather than leave a buyer waiting.
+    const orders = await Promise.all(students.map((s) => get<{ orders: OrderRow[] }>(`/students/${s.id}/orders`).catch(() => ({ orders: [] }))));
+    setStuck(orders.flatMap((o) => o.orders).filter((o) => o.status === "paid_unfulfilled").map((o) => o.package));
   }
   useEffect(() => {
     void get<{ packages: SitePackage[] }>("/packages").then((r) => setPackages(r.packages));
@@ -53,7 +58,12 @@ export default function MyPackages() {
 
       {justPaid && (
         <p role="status" className="flex items-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 py-3 font-medium text-primary-foreground">
-          <PartyPopper aria-hidden className="size-5" /> Thank you. Your payment went through. The package shows below in a few seconds, and Stripe emails your receipt.
+          <PartyPopper aria-hidden className="size-5" /> Thank you. Your payment went through. The package shows below in a few seconds, and we email your receipt.
+        </p>
+      )}
+      {stuck.length > 0 && (
+        <p role="alert" className="rounded-[var(--radius-md)] border-2 border-primary px-4 py-3 text-heading">
+          We received your payment for {stuck.join(", ")} but the package has not been added yet. You do not need to pay again. We have been told and will sort it out, usually within one working day. Write to support if you want it sooner.
         </p>
       )}
       <PayBox students={students} packages={packages} offers={Object.fromEntries(Object.entries(mine).map(([id, m]) => [id, m.siblings_discount]))} onDone={load} />
@@ -211,6 +221,10 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
   // now and accept losing that right. The server refuses a paid checkout without this tick and
   // keeps the wording's version with the order (START_NOW_TERMS in backend billing/payments.py).
   const [startNow, setStartNow] = useState(false);
+  // What the code takes off, asked of the server when the box loses focus (codes are rate-limited,
+  // so not on every key).
+  const [quote, setQuote] = useState<{ to_pay_cents: number; discount_cents: number; price_cents: number; free: boolean } | null>(null);
+  const [codeNote, setCodeNote] = useState<string | null>(null);
   useEffect(() => {
     void get<{ enabled: boolean }>("/payments/status").then((r) => setEnabled(r.enabled)).catch(() => setEnabled(false));
   }, []);
@@ -219,7 +233,20 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
   // the amount again at payment, so this is only what the page shows.
   const offer = offers[sid]?.applies ? offers[sid] : undefined;
   const family = (id: string) => offer?.prices[id];
-  const toPay = chosen ? (family(chosen.id)?.to_pay_cents ?? chosen.price_cents) : 0;
+  const familyPay = chosen ? (family(chosen.id)?.to_pay_cents ?? chosen.price_cents) : 0;
+  // A code never stacks with the siblings discount: the bigger of the two applies.
+  const toPay = quote && code ? Math.min(familyPay, quote.to_pay_cents) : familyPay;
+
+  async function checkCode(c = code, pid = chosen?.id) {
+    setQuote(null);
+    setCodeNote(null);
+    if (!c.trim() || !pid) return;
+    try {
+      setQuote(await post(`/packages/check-code`, { code: c, package_id: pid }));
+    } catch (err) {
+      setCodeNote(err instanceof ApiError ? err.message : "Could not check the code.");
+    }
+  }
 
   async function pay(e: React.FormEvent) {
     e.preventDefault();
@@ -258,7 +285,7 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="grid gap-1.5 text-sm font-medium text-heading">
           Package
-          <select value={chosen.id} onChange={(e) => setPkg(e.target.value)} className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 text-heading">
+          <select value={chosen.id} onChange={(e) => { setPkg(e.target.value); void checkCode(code, e.target.value); }} className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 text-heading">
             {sold.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name} ({usd(family(p.id)?.to_pay_cents ?? p.price_cents)}, {accessLength(p.access_days)})
@@ -278,7 +305,8 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
           Code (optional)
           <input
             value={code}
-            onChange={(e) => setCode(e.target.value.toUpperCase())}
+            onChange={(e) => { setCode(e.target.value.toUpperCase()); setQuote(null); setCodeNote(null); }}
+            onBlur={() => void checkCode()}
             maxLength={40}
             autoComplete="off"
             spellCheck={false}
@@ -286,6 +314,12 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
           />
         </label>
       </div>
+      {codeNote && <p role="status" className="text-sm text-danger">{codeNote}</p>}
+      {quote && code && (
+        <p role="status" className="rounded-[var(--radius-md)] bg-background px-4 py-3 text-sm text-heading">
+          Code applied: {chosen.name} is {quote.free ? "free" : usd(quote.to_pay_cents)} instead of {usd(quote.price_cents)}.
+        </p>
+      )}
       {offer && (
         <p role="status" className="flex items-start gap-2 rounded-[var(--radius-md)] bg-background px-4 py-3 text-sm text-heading">
           <Users aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
@@ -320,8 +354,13 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
           </a>
         </span>
       </label>
+      <p className="text-sm text-muted-foreground">
+        You are buying <strong className="text-heading">{chosen.name}</strong> for{" "}
+        <strong className="text-heading">{students.find((s) => s.id === sid)?.nickname ?? "this student"}</strong>:{" "}
+        {chosen.access_days === null ? "no end date" : `${accessLength(chosen.access_days)} of access`}, paid once. It never renews by itself and nothing more is charged.
+      </p>
       <Button type="submit" disabled={busy} className="sm:w-fit">
-        {busy ? "Opening Stripe…" : code ? `Pay with code, ${chosen.name}` : `Pay ${usd(toPay)}`}
+        {busy ? "Opening Stripe…" : quote?.free && code ? `Get ${chosen.name} free` : `Pay ${usd(toPay)}`}
       </Button>
     </form>
   );

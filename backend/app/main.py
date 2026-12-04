@@ -1,4 +1,6 @@
-from fastapi import FastAPI
+from collections.abc import Awaitable, Callable
+
+from fastapi import FastAPI, Request, Response
 
 from app.api.privacy import router as privacy_router
 from app.api.tutor import router as tutor_router
@@ -15,8 +17,25 @@ from app.modules.learn.deck_api import router as decks_router
 from app.modules.learn.traps_api import router as traps_router
 from app.modules.study_planner.api import router as study_plan_router
 
-app = FastAPI(title="Examutor API", version="0.1.0", docs_url="/api/v1/docs",
-              openapi_url="/api/v1/openapi.json")
+_dev = get_settings().env == "development"
+# The interactive docs list every admin and billing endpoint: only in development.
+app = FastAPI(title="Examutor API", version="0.1.0",
+              docs_url="/api/v1/docs" if _dev else None,
+              redoc_url=None,
+              openapi_url="/api/v1/openapi.json" if _dev else None)
+
+
+@app.middleware("http")
+async def api_security_headers(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Never let a shared cache store an API answer; stop content sniffing."""
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    if request.url.path.startswith("/api/v1/") and request.url.path != "/api/v1/health":
+        response.headers.setdefault("Cache-Control", "no-store")
+    return response
+
 app.include_router(identity_router)
 app.include_router(practice_router)
 app.include_router(exam_router)

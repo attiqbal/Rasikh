@@ -13,6 +13,7 @@
 (security_headers) {
 	header {
 		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
 		-Server
 	}
 }
@@ -28,6 +29,14 @@
 
 	# The browser calls /api/v1/... on this same address; send those straight to the API.
 	handle /api/v1/* {
+		# API answers carry personal data: never stored by shared caches. (The API sets the same
+		# header itself on every /api/v1 answer; this covers errors Caddy makes.)
+		header Cache-Control "no-store"
+
+		# Stripe events are small; refuse anything bigger before it reaches the API.
+		request_body /api/v1/payments/stripe/webhook {
+			max_size 256KB
+		}
 		# The API trusts X-Forwarded-For for rate limits, so Caddy always sets it itself from the
 		# real connection and never passes on a value the visitor sent.
 		reverse_proxy api:8000 {
@@ -54,8 +63,22 @@
 		respond "{err.status_code} {err.status_text}" {err.status_code}
 	}
 
+	# Access log. One-time links carry ?token= (reset, verify, consent, invite) and Google sign-in
+	# carries code and state: those values, and credentials in headers, are replaced before writing.
 	log {
 		output stdout
-		format console
+		format filter {
+			wrap console
+			fields {
+				request>uri query {
+					replace token REDACTED
+					replace code REDACTED
+					replace state REDACTED
+				}
+				request>headers>Authorization delete
+				request>headers>Cookie delete
+				resp_headers>Set-Cookie delete
+			}
+		}
 	}
 }

@@ -219,7 +219,7 @@ def login(body: LoginIn, request: Request, response: Response, identity: Identit
     # Per email AND address: a stranger guessing at someone's email from elsewhere cannot lock
     # the real owner out. A looser ceiling per email still stops a spread-out attack.
     limit(request, limiter, "login-email-ip", f"{email_key}|{client_key(request)}", 10, 900)
-    limit(request, limiter, "login-email", email_key, 60, 900)
+    limit(request, limiter, "login-email", email_key, 100, 900)
     try:
         issued = identity.login(body.email, body.password)
     except EmailNotVerified as exc:

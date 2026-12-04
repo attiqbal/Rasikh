@@ -358,6 +358,19 @@ def plan_ending_soon(ctx: MailContext, *, name: str, plan: str, ends: str, days_
     )
 
 
+def order_needs_attention(ctx: MailContext, *, order_ref: str, reason: str, amount: str) -> Spec:
+    """To the owner: a customer paid and no package was granted, so someone must act."""
+    return Spec(
+        kind="order_needs_attention", subject=f"Order {order_ref} needs your attention",
+        category="billing", icon="receipt", preheader="A payment arrived with no package given.",
+        heading="A paid order needs fixing", greeting="Hello,",
+        paragraphs=("A customer paid, but Examutor could not give them the package by itself.",),
+        facts=(("Order reference", order_ref), ("Amount", amount), ("Why", reason)),
+        button=Button("Open Admin orders", ctx.url("/app/admin")),
+        after=("In Admin, open Orders. You can give the package by hand or refund the payment.",),
+    )
+
+
 # --- Studying --------------------------------------------------------------------------------
 
 
@@ -526,10 +539,12 @@ CATALOG: dict[str, Template] = {
     "account_handover": Template(account_handover, "live",
                                  "The month after a student turns 18, to both"),
     "turning_18": Template(turning_18, "live", "About 30 days before a student turns 18"),
-    "access_granted": Template(access_granted, "ready", "Voucher or admin grant activates a plan"),
-    "purchase_receipt": Template(purchase_receipt, "ready", "Payment confirmed (Stripe)"),
-    "refund_issued": Template(refund_issued, "ready", "Refund processed (Stripe)"),
-    "plan_ending_soon": Template(plan_ending_soon, "ready", "A few days before a pass ends"),
+    "access_granted": Template(access_granted, "live", "Voucher or admin grant activates a plan"),
+    "purchase_receipt": Template(purchase_receipt, "live", "Payment confirmed (Stripe)"),
+    "refund_issued": Template(refund_issued, "live", "Refund processed (Stripe)"),
+    "order_needs_attention": Template(order_needs_attention, "live",
+                                      "To the owner when a payment arrives with no package"),
+    "plan_ending_soon": Template(plan_ending_soon, "live", "A few days before a pass ends"),
     "study_reminder": Template(study_reminder, "ready", "Daily or weekly, if the learner opts in"),
     "mock_report_ready": Template(mock_report_ready, "ready", "A mock exam is finished"),
     "exam_feedback": Template(exam_feedback, "live", "About 14 days after the exam date"),

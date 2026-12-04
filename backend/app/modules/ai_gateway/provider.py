@@ -6,6 +6,8 @@
 
 import json
 import logging
+import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -16,7 +18,7 @@ class ProviderRequest:
     user: str  # material and student message, already masked
     mode: str
     level: int
-    max_output_tokens: int = 400
+    max_output_tokens: int = 700
 
 
 @dataclass(frozen=True)
@@ -78,11 +80,12 @@ class AnthropicProvider:
     """Claude through the official SDK. The key comes only from the environment
     (EXAMUTOR_AI_API_KEY); it is never logged or sent anywhere but the API."""
 
-    def __init__(self, api_key: str, model: str, timeout_s: float = 20.0) -> None:
+    def __init__(self, api_key: str, model: str, timeout_s: float = 8.0) -> None:
         import anthropic  # imported here so the offline paths never need the package loaded
 
         self._anthropic = anthropic
-        self._client = anthropic.Anthropic(api_key=api_key, timeout=timeout_s, max_retries=1)
+        # No retry: a slow provider must not hold a request and its DB connection twice.
+        self._client = anthropic.Anthropic(api_key=api_key, timeout=timeout_s, max_retries=0)
         self.model = model
 
     def complete(self, request: ProviderRequest) -> ProviderResult:
@@ -90,7 +93,7 @@ class AnthropicProvider:
         try:
             msg = self._client.messages.create(
                 model=self.model,
-                max_tokens=max(request.max_output_tokens, 1024),
+                max_tokens=request.max_output_tokens,
                 system=request.system,
                 messages=[{"role": "user", "content": request.user}],
                 output_config={"effort": "low",
@@ -109,7 +112,8 @@ log = logging.getLogger(__name__)
 NO_AI = ("", "builtin", "none", "off")
 
 
-def build_provider(name: str, api_key: str = "", model: str = "") -> AIProvider | None:
+def build_provider(name: str, api_key: str = "", model: str = "",
+                   timeout_s: float = 8.0) -> AIProvider | None:
     """The configured AI, or None for the built-in tutor (no AI). A real provider without a key
     also gives None, so a half-finished setup still works instead of erroring."""
     if name in NO_AI:
@@ -121,8 +125,38 @@ def build_provider(name: str, api_key: str = "", model: str = "") -> AIProvider 
             log.warning("EXAMUTOR_AI_PROVIDER=anthropic but EXAMUTOR_AI_API_KEY is empty: "
                         "using the built-in tutor")
             return None
-        return AnthropicProvider(api_key, model or DEFAULT_ANTHROPIC_MODEL)
+        return AnthropicProvider(api_key, model or DEFAULT_ANTHROPIC_MODEL, timeout_s)
     raise ProviderError(f"unknown AI provider: {name}")
 
 
-DEFAULT_ANTHROPIC_MODEL = "claude-opus-5-5"
+# A small, cheap model: a tutor turn is a short, grounded reply (S5-09). Override with
+# EXAMUTOR_AI_MODEL; the code default never silently picks the most expensive model.
+DEFAULT_ANTHROPIC_MODEL = "claude-haiku-5-5"
+
+
+class CircuitBreaker:
+    """After `threshold` provider failures in a row the gateway stops calling the provider for
+    `cooldown_s` seconds and answers from the built-in tutor (S5-24). Process-local on purpose:
+    each worker protects itself and no shared state is needed."""
+
+    def __init__(self, threshold: int = 5, cooldown_s: float = 60.0,
+                 clock: Callable[[], float] = time.monotonic) -> None:
+        self.threshold, self.cooldown_s, self._clock = threshold, cooldown_s, clock
+        self._failures = 0
+        self._open_until = 0.0
+
+    def is_open(self) -> bool:
+        return self._clock() < self._open_until
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self.threshold:
+            self._open_until = self._clock() + self.cooldown_s
+            self._failures = 0
+            log.warning("AI provider circuit opened for %ss", self.cooldown_s)
+
+    def record_success(self) -> None:
+        self._failures = 0
+
+
+SHARED_BREAKER = CircuitBreaker()
