@@ -44,6 +44,11 @@ from app.modules.ai_gateway.provider import (
 
 log = logging.getLogger(__name__)
 RETENTION = timedelta(days=90)
+# After 90 days a conversation is de-identified, not kept against the student: the link to the
+# student is cut and names and numbers are masked. The anonymous text is kept to improve the
+# site, then deleted. Safety messages are never kept past the 90 days.
+ANON_KEEP = timedelta(days=730)
+ANON_STUDENT = UUID(int=0)
 MONTH = timedelta(days=30)  # the monthly cap is a rolling 30 days
 HINT_MAX_TOKENS = 250  # a hint is a nudge: little room to solve the question (S5-22)
 REPLY_MAX_TOKENS = 700
@@ -97,6 +102,7 @@ class TutorReply:
     outcome: str  # served, fell_back, refused, capped
     prompt_version: str = PROMPT_VERSION
     suggestions: tuple[Suggestion, ...] = ()
+    crisis: bool = False  # the safety message was shown; the API layer may alert a guardian
 
 
 def fixed_hint(ctx: GroundedContext, level: int) -> str:
@@ -278,7 +284,7 @@ class TutorGateway:
             reply = self._finish(student_id, version_id, mode, level, masked, "refused",
                                  CRISIS_REPLY, "stored", 0, 0, "safety_message")
             return TutorReply(reply.text, reply.source, reply.outcome, reply.prompt_version,
-                              CRISIS_SUGGESTIONS)
+                              CRISIS_SUGGESTIONS, crisis=True)
         coached = builtin.coach(ctx, masked, step) if mode == "explain" else None
         chips = coached.suggestions if coached else ()
         if self.provider is None:
@@ -392,14 +398,45 @@ class TutorGateway:
             fallback_reason=reason, tokens_in=tin, tokens_out=tout,
             student_message=message or None, reply=text, expires_at=now + RETENTION))
         self.db.flush()
-        return TutorReply(text, source, outcome, prompt_version)
+        return TutorReply(text, source, outcome, prompt_version,
+                          crisis=reason == "safety_message")
 
 
-def purge_expired(db: Session, at: datetime) -> int:
-    """Delete tutor records past their 90 days (the daily retention job calls this)."""
-    result = db.execute(delete(TutorInteraction).where(TutorInteraction.expires_at <= at))
+_URL = re.compile(r"https?://\S+|www\.\S+")
+_HANDLE = re.compile(r"@\w+")
+_LONG_NUMBER = re.compile(r"\d{5,}")
+_NAMEISH = re.compile(r"\b[A-Z][a-z]{2,}\b")
+
+
+def scrub_for_research(text: str) -> str:
+    """Best-effort removal of anything that could identify a person from free text: links,
+    handles, long numbers, and capitalised words that are not the first word of a sentence."""
+    text = _LONG_NUMBER.sub("[number]", _HANDLE.sub("[handle]", _URL.sub("[link]", text)))
+
+    def name(m: re.Match[str]) -> str:
+        before = text[:m.start()].rstrip()
+        return m.group(0) if not before or before[-1] in ".!?:\n" else "[name]"
+
+    return _NAMEISH.sub(name, text)
+
+
+def purge_expired(db: Session, at: datetime) -> dict[str, int]:
+    """The daily retention job: at 90 days a tutor record is de-identified (or deleted, for a
+    safety message); an anonymous record is deleted after ANON_KEEP."""
+    deleted = db.execute(delete(TutorInteraction).where(
+        TutorInteraction.expires_at <= at,
+        (TutorInteraction.student_profile_id == ANON_STUDENT)
+        | (TutorInteraction.fallback_reason == "safety_message")))
+    rows = list(db.scalars(select(TutorInteraction).where(
+        TutorInteraction.expires_at <= at,
+        TutorInteraction.student_profile_id != ANON_STUDENT)))
+    for r in rows:
+        r.student_profile_id = ANON_STUDENT
+        r.student_message = scrub_for_research(r.student_message) if r.student_message else None
+        r.reply = scrub_for_research(r.reply) if r.reply else None
+        r.expires_at = at + ANON_KEEP
     db.flush()
-    return int(getattr(result, "rowcount", 0) or 0)
+    return {"deleted": int(getattr(deleted, "rowcount", 0) or 0), "deidentified": len(rows)}
 
 
 def erase_student(db: Session, student_id: UUID) -> int:

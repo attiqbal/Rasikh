@@ -10,7 +10,7 @@
 
 **Your guardian:** they confirmed your account. They can see your progress, download your data, delete it, or turn features on and off.
 
-**The AI tutor:** it is off unless your guardian turns it on. It can be wrong. It never decides your score. Don't type private things like your address or full name into it.
+**The AI tutor:** it is off unless your guardian turns it on. It can be wrong. It never decides your score. Don't type private things like your address or full name into it. If you write something that worries the tutor about your safety, it will point you to help, and we may email your parent or guardian so someone can check in. After 90 days your questions are made anonymous.
 
 **Scores:** what you see are Examutor estimates. They are not official scores for any test.
 

@@ -335,8 +335,11 @@ def test_tutor_conversations_go_after_90_days_and_old_audit_events_after_24_mont
     tutor_row(session, sid, days_left=90)
     tutor_row(session, sid, days_left=-1)
     out = run(session, mail)
-    assert out["tutor_conversations_deleted"] == 1 and out["failed"] == []
-    assert session.scalar(select(func.count()).select_from(TutorInteraction)) == 1
+    # At 90 days a tutor record is de-identified (it loses the student), not deleted.
+    assert out["tutor_conversations"] == {"deleted": 0, "deidentified": 1} and out["failed"] == []
+    assert session.scalar(select(func.count()).select_from(TutorInteraction)) == 2
+    assert session.scalar(select(func.count()).select_from(TutorInteraction).where(
+        TutorInteraction.student_profile_id == str(sid))) == 1
 
     # History stays tamper-proof: a young audit event cannot be deleted or edited by anyone.
     for stmt in ("delete from admin_audit_events", "update admin_audit_events set action = 'x'",

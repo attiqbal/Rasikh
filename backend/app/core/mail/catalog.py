@@ -296,6 +296,25 @@ def order_needs_attention(ctx: MailContext, *, order_ref: str, reason: str, amou
     )
 
 
+def safety_alert(ctx: MailContext, *, student: str) -> Spec:
+    """To a parent or guardian: the tutor showed their child a supportive safety message. No
+    message text is sent, only that it happened."""
+    return Spec(
+        kind="safety_alert", subject=f"Please check in with {clean(student)}",
+        category="security", icon="shield", preheader="A gentle heads-up from the Examutor tutor.",
+        heading="Please check in with your child", greeting="Hello,",
+        paragraphs=(f"While using the study tutor, {clean(student)} wrote something that suggested "
+                    "they may be having a hard time. The tutor replied kindly and pointed them to "
+                    "a trusted adult and to free help lines.",
+                    "We do not share what was written. This is only so you can check in with them "
+                    "gently. It may be nothing, and the worry may not be about you or home."),
+        facts=(("If someone is in danger", "Call your local emergency number"),
+               ("UK helpline (free, any time)", "Samaritans, 116 123"),
+               ("Other countries", "findahelpline.com")),
+        after=(f"Questions? Write to {ctx.brand.support_email}.",),
+    )
+
+
 # --- Studying --------------------------------------------------------------------------------
 
 
@@ -461,6 +480,8 @@ CATALOG: dict[str, Template] = {
     "access_granted": Template(access_granted, "live", "Voucher or admin grant activates a plan"),
     "purchase_receipt": Template(purchase_receipt, "live", "Payment confirmed (Stripe)"),
     "refund_issued": Template(refund_issued, "live", "Refund processed (Stripe)"),
+    "safety_alert": Template(safety_alert, "live",
+                             "To the guardian when the tutor shows a child its safety message"),
     "order_needs_attention": Template(order_needs_attention, "live",
                                       "To the owner when a payment arrives with no package"),
     "plan_ending_soon": Template(plan_ending_soon, "live", "A few days before a pass ends"),
