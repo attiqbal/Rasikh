@@ -35,6 +35,7 @@ from app.modules.billing import housekeeping as billing_housekeeping
 from app.modules.identity.models import StudentProfile, User
 from app.modules.identity.retention import AccountRetention
 from app.modules.identity.service import IdentityService
+from app.privacy import notices
 
 log = logging.getLogger("examutor.retention")
 DELETION_ACTIONS = ("student_deleted", "account_purged", "unverified_signup_deleted")
@@ -61,6 +62,7 @@ def run(db: Session, mailer: EmailSender, settings: Settings,
         ("expired_sessions_links_consents_deleted", lambda: accounts.housekeeping(t)),
         ("audit_events_deleted", lambda: audit.purge_old(db, t)),
         ("exam_feedback_emails_sent", lambda: accounts.identity.due_result_emails()),
+        ("guardian_safety_notice", lambda: notices.safety_alert_notice(db, mailer, settings)),
         ("billing_housekeeping", lambda: billing_housekeeping.run(db, mailer, settings, t)),
     ]
     out: dict[str, Any] = {"at": t.isoformat(), "failed": []}

@@ -55,6 +55,7 @@ SAMPLES: list[tuple[str, str, dict[str, Any]]] = [
     ("refund_issued", "", {"name": "Amina", "plan": "Prep (3 months)", "amount": "USD 99.00",
                            "order_ref": "EX-100482"}),
     ("safety_alert", "", {"student": "Amina"}),
+    ("safety_alert_notice", "", {"students": "Amina"}),
     ("order_needs_attention", "", {"order_ref": "EX-100482", "amount": "USD 99.00",
                                    "reason": "The amount Stripe took did not match the order."}),
     ("plan_ending_soon", "", {"name": "Amina", "plan": "Sprint (30 days)",
