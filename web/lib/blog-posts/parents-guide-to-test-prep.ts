@@ -1,0 +1,46 @@
+import type { BlogPost } from "../blog.ts";
+
+export const post: BlogPost = {
+  slug: "parents-guide-to-test-prep",
+  title: "A parent's guide to supporting SAT, GRE or GMAT prep",
+  metaTitle: "Parent's guide to supporting your child's test prep",
+  description: "How to help a student prepare for an admissions test without nagging: set up a routine, ask about progress not scores, and know what to look for in a service.",
+  exam: "parents",
+  audience: "Parents and guardians of students preparing for admissions tests",
+  published: "2026-12-03",
+  updated: "2026-12-03",
+  keyPoints: [
+    "The most useful help is practical: a quiet space, a regular slot, and a clear test date.",
+    "Ask about the plan and the skills being practised, not only about the last score.",
+    "Look for clear pricing, no auto-renewal surprises and honest claims in any prep service.",
+    "Students aged 13 to 17 need a parent or guardian to consent to a learning account, and the parent can follow progress.",
+  ],
+  blocks: [
+    { t: "p", text: "Test prep is mostly your child's work. But the adult in the house can make it much easier or much harder. These are the things that tend to help." },
+    { t: "h2", text: "1. Agree on the test date and the target together" },
+    { t: "p", text: "Choose the test date with your child, working back from application deadlines. Then set a target from the colleges or programmes they actually want to apply to; our guide on [choosing a target SAT score](/blog/choosing-a-target-sat-score) shows how to find those ranges. A target that belongs to your child lasts longer than one that was handed over." },
+    { t: "h2", text: "2. Protect a routine, not a number" },
+    { t: "p", text: "A fixed slot of 45 to 90 minutes, a few days a week, beats long bursts. Help with the practical parts: a quiet place, a charged device, and a regular time that does not clash with sport or sleep. Do not hover over every session." },
+    { t: "h2", text: "3. Ask better questions" },
+    { t: "ul", items: [
+      "Instead of \"What did you score?\", ask \"What did you work on, and what are you doing next?\"",
+      "Instead of \"Why did you miss that?\", ask \"What would you do differently next time?\"",
+      "Ask which skills feel shaky. Students often know before the scores show it.",
+    ] },
+    { t: "h2", text: "4. Expect an uneven line" },
+    { t: "p", text: "Practice scores bounce around. A drop after a hard topic is normal and not a sign of failure. Practice scores from any provider are estimates, not predictions of the official result, so watch the direction over several weeks." },
+    { t: "h2", text: "5. Check any prep service carefully" },
+    { t: "ul", items: [
+      "Is the pricing clear? Is it a one-off payment or a subscription that renews by itself?",
+      "Are claims honest? Be wary of score guarantees and of before-and-after numbers with no explanation.",
+      "Is the content original, and does the service say that it is not the test maker?",
+      "How is your child's data handled, and can you ask for it to be deleted?",
+    ] },
+    { t: "h2", text: "How Examutor works for families" },
+    { t: "p", text: "Parents can sign up, add each child by email and confirm. Students aged 13 to 17 need a parent or guardian to consent. The family dashboard shows each child's streak, skills and study plan, and you choose settings such as the AI tutor for each child. Study plans are a single payment, never a subscription, and the free plan lets you try the practice, lessons and mocks first. See [packages and prices](/packages) and the [Digital SAT course](/courses/sat)." },
+    { t: "note", text: "Examutor is an independent practice service and is not affiliated with or endorsed by the College Board, ETS or GMAC. Mock results are estimates, not official scores." },
+  ],
+  sources: [],
+  related: ["choosing-a-target-sat-score", "sat-score-explained", "sat-study-plan-8-weeks"],
+  cta: { label: "Sign up as a parent", href: "/sign-up" },
+};

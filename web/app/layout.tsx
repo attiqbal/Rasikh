@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US" },
   twitter: { card: "summary_large_image" },
+  // Allow full-size image previews and long snippets in results (and in AI answers' citations).
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   formatDetection: { telephone: false },
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "black" },
 };

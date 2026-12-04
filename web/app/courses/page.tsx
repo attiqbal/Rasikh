@@ -4,8 +4,10 @@ import { ArrowRight, BookOpen, ClipboardCheck, PlayCircle, Timer } from "lucide-
 import { catalogue, courseHref, exams } from "@/lib/catalogue";
 import { MyCourses } from "@/components/my-courses";
 import { ClosingCta, PageHero, SectionTitle, SitePage } from "@/components/marketing";
+import { GuidesBand } from "@/components/blog-view";
+import { getPost } from "@/lib/blog-data";
 
-export const metadata: Metadata = pageMeta("/courses", "Courses", "Exam courses with practice tests, mock exams, lessons, videos, a tutor and a study plan. The Digital SAT, the GRE and the GMAT are live now.");
+export const metadata: Metadata = pageMeta("/courses", "SAT, GRE and GMAT prep courses", "Exam courses with practice tests, mock exams, lessons, videos, a tutor and a study plan. The Digital SAT, the GRE and the GMAT are live now.");
 
 // Signed-out course list. Each exam in content/exams.json that is live, or planned and listed,
 // gets a card; every course follows the same Test, Learn, Practise, Re-test shape
@@ -83,6 +85,7 @@ export default function Courses() {
           </ul>
         </div>
       </section>
+      <GuidesBand posts={["gre-or-gmat", "digital-sat-format", "parents-guide-to-test-prep", "learn-from-your-mistakes"].map(getPost).filter((p) => !!p)} title="Not sure where to start?" />
       <ClosingCta />
     </SitePage>
   );
