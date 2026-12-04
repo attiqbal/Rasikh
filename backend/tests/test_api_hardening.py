@@ -19,6 +19,9 @@ def test_security_headers_on_api_answers() -> None:
 def test_docs_disabled_outside_development(monkeypatch: pytest.MonkeyPatch) -> None:
     import app.main as main
 
+    # Other fixtures and tests hold (or later import) the original app object, so it is put back
+    # after the reload: a fresh app left behind would split the suite across two apps.
+    original_app = main.app
     monkeypatch.setenv("EXAMUTOR_ENV", "staging")
     get_settings.cache_clear()
     try:
@@ -29,6 +32,7 @@ def test_docs_disabled_outside_development(monkeypatch: pytest.MonkeyPatch) -> N
         monkeypatch.undo()
         get_settings.cache_clear()
         importlib.reload(main)
+        main.app = original_app
 
 
 class FakeRedis:
