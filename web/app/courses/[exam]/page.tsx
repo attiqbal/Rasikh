@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BookOpen, Calculator, Clock, ListChecks, Route, Shuffle, Undo2 } from "lucide-react";
-import { courseJsonLd, pageMeta } from "@/lib/site";
+import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/site";
+import { GuidesBand } from "@/components/blog-view";
+import { postsFor } from "@/lib/blog-data";
+import type { BlogExam } from "@/lib/blog";
 import { JsonLd } from "@/components/json-ld";
 import { exams, liveExams, outlineOf } from "@/lib/catalogue";
 import { sectionName } from "@/lib/sections";
@@ -65,6 +68,7 @@ export default async function Course({ params }: { params: Promise<{ exam: strin
   return (
     <SitePage current="/courses">
       <JsonLd data={courseJsonLd(id)} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Courses", path: "/courses" }, { name: `${exam.name} course`, path: `/courses/${id}` }])} />
       <PageHero eyebrow="Course · Available now" title={<><span className="text-pulse">{first}</span> {rest.join(" ")}</>}>
         <p>
           {copy.intro} {outline.totals.skills} skills, each with a step-by-step lesson and practice questions, plus full
@@ -155,6 +159,7 @@ export default async function Course({ params }: { params: Promise<{ exam: strin
           results are Examutor estimates, not official {exam.short} scores. {exam.disclaimer}
         </p>
       </section>
+      <GuidesBand posts={postsFor(id as BlogExam)} title={`${exam.short} study guides`} />
       <ClosingCta title="Start with a free check" />
     </SitePage>
   );

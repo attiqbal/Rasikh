@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-RW-EOI-02",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "RW-EOI-02",
   "title": "Rhetorical synthesis (notes questions)",
-  "summary": "Use a student's notes to write a sentence that meets one specific goal.",
-  "minutes": 8,
+  "summary": "Use a set of notes to meet a stated goal: comparison, introduction for a new audience, emphasis on one feature, and what to leave out.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -13,17 +13,17 @@
     {
       "type": "text",
       "title": "The goal is the whole question",
-      "body": "You get a list of notes and a goal, such as 'emphasise a difference between the two studies' or 'introduce the scientist to a new audience'. Every choice is accurate to the notes. Only one meets the goal.\n\nSo read the goal first and underline its key words. You barely need the notes until you check the final answer."
+      "body": "You get a list of notes and a goal, such as 'emphasize a difference between the two studies' or 'introduce the scientist to a new audience'. Every choice is accurate to the notes. Only one meets the goal.\n\nSo read the goal first and underline its key words. You barely need the notes until you check the final answer."
     },
     {
       "type": "worked_example",
       "title": "Worked example: meet the exact goal",
-      "problem": "Notes: Lake A is 40 metres deep. Lake B is 12 metres deep. Both lakes formed from glaciers. Goal: emphasise a difference between the two lakes.",
+      "problem": "Notes: Lake A is 40 meters deep. Lake B is 12 meters deep. Both lakes formed from glaciers. Goal: emphasize a difference between the two lakes.",
       "steps": [
         "The goal word is 'difference'.",
         "A choice saying both lakes formed from glaciers states a similarity, so it fails.",
         "A choice giving only Lake A's depth does not compare anything.",
-        "A choice saying Lake A, at 40 metres, is more than three times as deep as Lake B, at 12 metres, states a difference."
+        "A choice saying Lake A, at 40 meters, is more than three times as deep as Lake B, at 12 meters, states a difference."
       ],
       "answer": "The choice comparing the two depths"
     },
@@ -36,6 +36,49 @@
       "type": "text",
       "title": "Audience and purpose goals",
       "body": "Some goals name an audience: 'for readers unfamiliar with the topic'. Those need a choice that explains or defines things, not one that assumes knowledge.\n\nOther goals name a purpose: 'present the study's aim and method'. Check that the choice includes both the aim and the method, not just one."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: audience",
+      "problem": "Notes: The axolotl is a type of salamander. It lives in lakes near Mexico City. It can regrow lost limbs. Goal: introduce the axolotl to readers who have never heard of it. Which choice does that best?",
+      "steps": [
+        "The audience knows nothing, so the choice must say what it is and where it lives.",
+        "A choice that only says 'it can regrow limbs' assumes they know what it is.",
+        "The best choice defines it as a salamander that lives near Mexico City and can regrow limbs."
+      ],
+      "answer": "The choice that says what the axolotl is, where it lives and one striking fact"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: emphasize one feature",
+      "problem": "Notes: The new train carries 400 passengers. It reaches 300 km/h. The trip takes 2 hours instead of 5. Goal: emphasize how much time the train saves. Which choice does that best?",
+      "steps": [
+        "The goal is time saved.",
+        "The choice should use the 2 hours versus 5 hours note.",
+        "A choice about the number of passengers does not meet the goal."
+      ],
+      "answer": "The choice that compares the 2-hour trip with the old 5-hour trip"
+    },
+    {
+      "type": "text",
+      "title": "Do not use every note",
+      "body": "The best answer uses the one or two notes the goal needs. A choice crammed with all the notes can still miss the goal.\n\nBefore picking, check the accuracy of any numbers or names against the notes. A near-correct choice may change one detail."
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Reading the notes first and getting lost in them.",
+        "Choosing the choice with the most facts.",
+        "Missing that the goal asks for a contrast or an introduction, not just a summary.",
+        "Choosing a choice that is only half of the goal.",
+        "Not checking numbers against the notes."
+      ]
     },
     {
       "type": "key_points",
@@ -55,5 +98,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

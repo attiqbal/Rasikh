@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-MATH-PSD-04",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "MATH-PSD-04",
   "title": "Two-variable data: models and scatterplots",
-  "summary": "Read a scatterplot and its line of best fit, and interpret slope and predictions in context.",
-  "minutes": 8,
+  "summary": "Read scatterplots and lines of best fit, interpret slope and intercept, find residuals, and choose a linear or exponential model.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -37,6 +37,58 @@
       "body": "A residual is actual minus predicted. A point above the line has a positive residual.\n\nDo not trust predictions far outside the data range, and remember that association does not show that one thing causes the other."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: residual",
+      "problem": "The model is y = 4.5x + 52 for hours studied (x) and quiz score (y). A student studied 6 hours and scored 85. What is the residual?",
+      "steps": [
+        "Predicted score: 4.5(6) + 52 = 79.",
+        "Residual = actual - predicted = 85 - 79 = 6.",
+        "The point lies 6 points above the line."
+      ],
+      "answer": "6"
+    },
+    {
+      "type": "text",
+      "title": "Choosing a model",
+      "body": "If equal steps in x add the same amount to y, the points follow a line. If equal steps in x multiply y by the same factor, the pattern is exponential. A curve that rises then falls (or falls then rises) is quadratic.\n\nThe y-intercept is the prediction when x = 0. Sometimes that is meaningful (a starting amount) and sometimes it is outside the data."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: exponential from a table",
+      "problem": "The table shows x = 0, 1, 2, 3 with y = 3, 6, 12, 24. Write a model and predict y at x = 4.",
+      "steps": [
+        "Each step multiplies by 24/12 = 12/6 = 6/3 = 2.",
+        "Start 3, factor 2: y = 3 · 2^x.",
+        "At x = 4: 3 × 16 = 48."
+      ],
+      "answer": "y = 3 · 2^x; 48"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: interpret an intercept",
+      "problem": "Using y = 4.5x + 52, what does the 52 mean in context, and when is it reliable?",
+      "steps": [
+        "It is the predicted score for 0 hours of study.",
+        "It is reliable only if students who study almost nothing are in the data. Otherwise it is an extrapolation."
+      ],
+      "answer": "The predicted score at 0 hours; use with caution"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Reading the slope as the y-intercept, or the reverse.",
+        "Using the line to predict far outside the data.",
+        "Reversing the residual: actual minus predicted.",
+        "Claiming cause from a strong association."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -54,5 +106,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

@@ -1,0 +1,53 @@
+import type { BlogPost } from "../blog.ts";
+
+export const post: BlogPost = {
+  slug: "gre-quant-whats-tested",
+  title: "What GRE Quantitative Reasoning tests and how to prepare",
+  metaTitle: "GRE Quantitative Reasoning: topics and question types",
+  description: "The four GRE Quant content areas, the five question formats, the on-screen calculator and a practical order for studying them.",
+  exam: "gre",
+  audience: "GRE applicants who have not done much maths since school",
+  published: "2026-12-03",
+  updated: "2026-12-03",
+  keyPoints: [
+    "GRE Quantitative Reasoning covers arithmetic, algebra, geometry and data analysis.",
+    "It has two parts of 12 and 15 questions, in 21 and 26 minutes.",
+    "Question formats include quantitative comparison, numeric entry and questions with more than one correct answer.",
+    "An on-screen calculator is provided.",
+  ],
+  blocks: [
+    { t: "p", text: "Many GRE applicants have not touched much maths in years. The good news is that the test covers a defined set of topics, and the skill that matters most is reasoning carefully with them." },
+    { t: "h2", text: "The four content areas" },
+    { t: "ul", items: [
+      "**Arithmetic:** integers, fractions, percentages, ratios, exponents and roots.",
+      "**Algebra:** linear and quadratic equations, inequalities and functions.",
+      "**Geometry:** lines, angles, triangles, circles, area and volume.",
+      "**Data analysis:** statistics, probability, and reading graphs and tables.",
+    ] },
+    { t: "h2", text: "Five question formats" },
+    { t: "ul", items: [
+      "**Quantitative comparison:** compare two quantities and decide which is larger, whether they are equal, or whether it cannot be determined.",
+      "**Multiple choice, one answer.**",
+      "**Multiple choice, one or more answers:** select all that apply, and every correct option is needed.",
+      "**Numeric entry:** type a number or a fraction.",
+      "**Data interpretation sets:** several questions based on one chart or table.",
+    ] },
+    { t: "h2", text: "Time and pace" },
+    { t: "p", text: "Part 1 gives you 21 minutes for 12 questions and part 2 gives you 26 minutes for 15 questions, so about 105 seconds each on average. Quantitative comparison questions often reward a quick test of a few numbers rather than a full solution. Save your longer thinking for the multi-step problems." },
+    { t: "h2", text: "The calculator" },
+    { t: "p", text: "An on-screen calculator is provided in this section. It helps with arithmetic, but it cannot tell you what to calculate. Practise with it, because moving the mouse takes longer than people expect, and mental maths is often faster for simple steps." },
+    { t: "h2", text: "A study order that works" },
+    { t: "ol", items: [
+      "Arithmetic and percentages first: they appear inside everything else.",
+      "Algebra next, especially setting up equations from word problems.",
+      "Geometry facts and formulas, then data analysis.",
+      "Finish with mixed timed sets so you practise switching topics, as the test does.",
+    ] },
+    { t: "p", text: "A very common mistake is to answer a quantitative comparison by checking only one convenient number. Try zero, a negative number, a fraction and a large number, whenever the problem allows, before you decide that the answer is \"cannot be determined\" or not." },
+    { t: "note", text: "Topics and rules come from the exam owner's public pages. Check them before you register. GRE is a registered trademark of ETS, which is not affiliated with Examutor." },
+    { t: "p", text: "See how the whole test fits together in [GRE format and timing](/blog/gre-format-and-timing)." },
+  ],
+  sources: [{ label: "ETS: GRE General Test structure", url: "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html" }],
+  related: ["gre-format-and-timing", "gre-or-gmat", "learn-from-your-mistakes"],
+  cta: { label: "Practise GRE Quantitative", href: "/courses/gre" },
+};

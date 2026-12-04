@@ -1,10 +1,10 @@
 {
   "lesson_id": "LESSON-MATH-GEO-04",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "MATH-GEO-04",
   "title": "Circles",
-  "summary": "Work with arc length, sector area, radians and the equation of a circle.",
+  "summary": "Work with arcs, sectors, radians, inscribed angles, tangent lines and the equation of a circle.",
   "minutes": 10,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
@@ -44,6 +44,60 @@
       "answer": "Center (3, -2), radius 5"
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: sector area",
+      "problem": "A circle has radius 6. What is the area of the sector with a central angle of 60°?",
+      "steps": [
+        "Fraction of the circle: 60/360 = 1/6.",
+        "Area of the whole circle: π × 36 = 36π.",
+        "Sector: 36π / 6 = 6π."
+      ],
+      "answer": "6π"
+    },
+    {
+      "type": "text",
+      "title": "Radians, inscribed angles and tangents",
+      "body": "With radians, arc length is r × θ and sector area is (1/2) r^2 θ.\n\nAn inscribed angle (vertex on the circle) is half of the central angle that cuts the same arc. A tangent line touches the circle at one point and is perpendicular to the radius drawn to that point."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: arc length in radians",
+      "problem": "A circle has radius 5 and a central angle of 3π/5 radians. What is the arc length?",
+      "steps": [
+        "Arc length = r × θ = 5 × 3π/5 = 3π.",
+        "Check in degrees: 3π/5 radians = 108°, and (108/360) × 10π = 3π."
+      ],
+      "answer": "3π"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: tangent line",
+      "problem": "The circle x^2 + y^2 = 25 has a tangent at the point (3, 4). Find its equation.",
+      "steps": [
+        "The radius to (3, 4) has slope 4/3.",
+        "The tangent is perpendicular: slope -3/4.",
+        "y - 4 = -3/4 (x - 3), which gives 3x + 4y = 25.",
+        "Check: 3(3) + 4(4) = 25."
+      ],
+      "answer": "3x + 4y = 25"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Using the diameter as the radius.",
+        "Forgetting that (y + 2)^2 means k = -2.",
+        "Using degrees in a formula that needs radians.",
+        "Leaving the equation unfinished when completing the square: add the same amount to both sides.",
+        "Mixing up circumference and area."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -61,5 +115,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

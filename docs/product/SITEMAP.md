@@ -31,7 +31,7 @@ went, it was the same page as Start free). Phones and tablets keep every link in
 
 Search engines and AI agents: every public page sets its own title, description, canonical link
 and share card; `/robots.txt`, `/sitemap.xml` and `/llms.txt` are built from `web/lib/site.ts`. A new
-public page goes into `PUBLIC_PAGES` there. See docs/product/SEO.md.
+public page goes into `PUBLIC_PAGES` there. Public pages now include `/blog` (study guides, 15 posts, footer link, bands on the courses pages), `/blog/<slug>`, `/blog/feed.xml` and `/tools/financial-calculator`. See docs/product/SEO.md and SEO_KEYWORD_PLAN.md.
 
 The course and plans pages read `web/lib/catalogue.json`, generated from `content/sat` by
 `web/scripts/build-catalogue.mjs` (the web image only contains `web/`). `npm test` fails when the

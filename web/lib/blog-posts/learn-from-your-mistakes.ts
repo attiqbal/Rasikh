@@ -1,0 +1,46 @@
+import type { BlogPost } from "../blog.ts";
+
+export const post: BlogPost = {
+  slug: "learn-from-your-mistakes",
+  title: "How to keep an error log that actually improves your score",
+  metaTitle: "Error log: how to learn from wrong answers",
+  description: "A simple method for reviewing wrong answers on any test: sort every miss into four causes, write one rule, and revisit it on a schedule.",
+  exam: "general",
+  audience: "Anyone preparing for the SAT, GRE, GMAT or another exam",
+  published: "2026-12-03",
+  updated: "2026-12-03",
+  keyPoints: [
+    "A wrong answer is useful only if you know why it was wrong.",
+    "Sort every miss into one of four causes: knowledge gap, misread, careless slip or time.",
+    "Write one short rule per miss, then redo the question a few days later without looking.",
+    "Review the log weekly. The patterns tell you what to study next.",
+  ],
+  blocks: [
+    { t: "p", text: "Most students do a practice question, check the answer, see that it was wrong, nod and move on. The most valuable minute of practice is the one after that." },
+    { t: "h2", text: "The four causes of a miss" },
+    { t: "ul", items: [
+      "**Knowledge gap:** you did not know the rule, word or method. The fix is to learn it.",
+      "**Misread:** you answered a question that was not the one asked (the wrong quantity, a missed \"not\", the wrong passage line). The fix is a reading habit.",
+      "**Careless slip:** you knew it and made an arithmetic or copying error. The fix is a checking habit.",
+      "**Time:** you rushed or ran out of time. The fix is pacing practice, not more content.",
+    ] },
+    { t: "p", text: "Each cause needs a different cure, and it is easy to apply the wrong one. A student who keeps misreading questions does not need another chapter on algebra." },
+    { t: "h2", text: "What goes in the log" },
+    { t: "p", text: "One line per miss is enough, and it must be quick or you will stop doing it:" },
+    { t: "ol", items: [
+      "The skill or question type (for example \"percent change\" or \"Data Sufficiency\").",
+      "The cause, from the four above.",
+      "One rule in your own words: \"Underline what is asked before I solve.\"",
+      "A date to try it again.",
+    ] },
+    { t: "h2", text: "Redo it, do not reread it" },
+    { t: "p", text: "Rereading an explanation feels productive, but it is passive. After a few days, solve the same question again from scratch, without looking. If you get it right, push the next retry further out. If you get it wrong, the rule needs work. This is the idea behind spaced practice, and it is why flashcards and repeated sets help." },
+    { t: "h2", text: "Review the log weekly" },
+    { t: "p", text: "Count the causes. If half your misses are careless slips, the next week should include a checking routine, not new topics. If one skill appears five times, that is your top priority. Plans that follow from your own data beat plans that follow a generic order." },
+    { t: "p", text: "A spreadsheet or a notebook works. Examutor does this automatically: missed questions become flashcards that return until you get them right, and the skill map and traps pages show your patterns. But the method works without any software." },
+    { t: "p", text: "Put the habit to use on a specific section: [SAT Math habits](/blog/sat-math-mistakes) and [SAT grammar traps](/blog/sat-reading-writing-mistakes) are good places to start." },
+  ],
+  sources: [],
+  related: ["sat-math-mistakes", "sat-reading-writing-mistakes", "sat-study-plan-8-weeks"],
+  cta: { label: "Try it with a free starting check", href: "/sign-up" },
+};
