@@ -12,8 +12,8 @@
   "blocks": [
     {
       "type": "text",
-      "title": "Favourable over total",
-      "body": "Probability = number of favourable outcomes / total number of outcomes.\n\nIn a two-way table, the key is choosing the right total. 'Given that' or 'of the' tells you to use only that row or column as the total."
+      "title": "Favorable over total",
+      "body": "Probability = number of favorable outcomes / total number of outcomes.\n\nIn a two-way table, the key is choosing the right total. 'Given that' or 'of the' tells you to use only that row or column as the total."
     },
     {
       "type": "worked_example",
@@ -40,7 +40,7 @@
       "type": "key_points",
       "title": "Remember",
       "items": [
-        "Probability = favourable / total.",
+        "Probability = favorable / total.",
         "'Given that' shrinks the total to that group.",
         "P(A given B) is usually not the same as P(B given A).",
         "Name the denominator in words before calculating."

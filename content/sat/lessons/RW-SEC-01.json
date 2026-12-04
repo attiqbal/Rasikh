@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-RW-SEC-01",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "RW-SEC-01",
   "title": "Boundaries: commas, semicolons, colons and dashes",
-  "summary": "Decide where one idea ends and the next begins, and pick the punctuation that matches.",
-  "minutes": 8,
+  "summary": "Decide where one idea ends and the next begins, and pick the punctuation that matches: commas, semicolons, colons and dashes.",
+  "minutes": 11,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material.",
@@ -16,14 +16,9 @@
       "body": "Almost every boundary question comes down to one test: can each piece stand alone as a complete sentence?\n\nA complete sentence has a subject and a verb and makes sense by itself: The library closed early. A piece that cannot stand alone is incomplete: Because the library closed early.\n\nOnce you know which pieces are complete, the punctuation choice is mostly decided for you."
     },
     {
-      "type": "key_points",
+      "type": "text",
       "title": "The four boundary tools",
-      "items": [
-        "Period, or a semicolon: join two complete sentences. The library closed early; we went home.",
-        "Comma plus a joining word (and, but, so, or): also joins two complete sentences. The library closed early, so we went home.",
-        "Colon: comes after a complete sentence and introduces a list, an explanation or an example. We brought three things: a map, water and a torch.",
-        "Comma alone: never joins two complete sentences. That mistake is called a comma splice."
-      ]
+      "body": "Period, or a semicolon: join two complete sentences. The library closed early; we went home.\n\nComma plus a joining word (and, but, so, or): also joins two complete sentences. The library closed early, so we went home.\n\nColon: comes after a complete sentence and introduces a list, an explanation or an example. We brought three things: a map, water and a flashlight.\n\nComma alone: never joins two complete sentences. That mistake is called a comma splice."
     },
     {
       "type": "worked_example",
@@ -39,12 +34,86 @@
     {
       "type": "checkpoint",
       "title": "Try one yourself",
-      "prompt": "Here is a real practice question on this skill."
+      "prompt": "Here is a real practice question on this skill. Take your time."
     },
     {
       "type": "text",
       "title": "Commas for extras",
       "body": "Extra information that could be removed without breaking the sentence goes between commas (or dashes): My brother, who lives in Denver, called last night.\n\nIf the information is needed to know who or what you mean, there are no commas: The student who finished first won. Take the commas out of the first example and read it again to feel the difference."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: extra or needed?",
+      "problem": "Which is correct? (A) The author, who won the prize last year gave a talk. (B) The author, who won the prize last year, gave a talk.",
+      "steps": [
+        "'who won the prize last year' is extra information, so it needs commas at both ends.",
+        "A has only the first comma, so the extra phrase is not closed off.",
+        "B has both commas."
+      ],
+      "answer": "B"
+    },
+    {
+      "type": "text",
+      "title": "Colons",
+      "body": "A colon must come after a complete sentence. What follows can be a list, an explanation or an example. Never put a colon right after a verb or a preposition.\n\nWrong: The recipe needs: flour, eggs and milk. Right: The recipe needs three things: flour, eggs and milk."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: colon or no colon",
+      "problem": "Which is correct? (A) The kit contains: a map, a compass and a whistle. (B) The kit contains three tools: a map, a compass and a whistle.",
+      "steps": [
+        "In A, 'The kit contains' is not a complete sentence; the verb needs its object.",
+        "In B, 'The kit contains three tools' is complete, so a colon may introduce the list."
+      ],
+      "answer": "B"
+    },
+    {
+      "type": "text",
+      "title": "Dashes",
+      "body": "A dash can set off an extra phrase (use two, one at each end) or add an explanation or a turn at the end of a sentence (use one, after a complete sentence).\n\nThe key rule: a pair of dashes must match, like a pair of commas. Do not open with a comma and close with a dash."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a matching pair",
+      "problem": "Which is punctuated correctly? (A) The old mill, built in 1890 — still grinds grain. (B) The old mill — built in 1890 — still grinds grain. (C) The old mill — built in 1890, still grinds grain.",
+      "steps": [
+        "The phrase 'built in 1890' is extra information.",
+        "Extra information needs matching marks on both sides: two commas or two dashes.",
+        "Only B has two dashes. A and C mix a dash with a comma."
+      ],
+      "answer": "B"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "text",
+      "title": "Semicolons and conjunctive adverbs",
+      "body": "A semicolon can join two complete sentences, often with a word like however, therefore or moreover after it. Put a comma after that word: The road flooded; therefore, the buses were rerouted.\n\nA semicolon can also separate items in a list when the items already contain commas."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: semicolon with however",
+      "problem": "Which is correct? The museum opened early; ______ the line was still short.",
+      "steps": [
+        "Both sides are complete sentences, so a semicolon is fine.",
+        "A word such as 'however' needs a comma after it.",
+        "'however, the line was still short' completes the sentence."
+      ],
+      "answer": "however,"
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "A comma between two complete sentences (the comma splice).",
+        "A colon after an incomplete sentence, such as right after a verb or after 'such as'.",
+        "Only one comma or one dash around extra information.",
+        "A comma after 'because' or between a subject and its verb.",
+        "Forgetting the comma after however or therefore."
+      ]
     },
     {
       "type": "key_points",
@@ -53,7 +122,8 @@
         "Ask first: is each side a complete sentence?",
         "Two complete sentences need a period, a semicolon, or a comma plus a joining word.",
         "A colon needs a complete sentence before it.",
-        "Extra, removable information gets a pair of commas or dashes, one at each end."
+        "Extra, removable information gets a pair of commas or dashes, one at each end.",
+        "Do not separate a subject from its verb with a single comma."
       ]
     },
     {
@@ -62,7 +132,7 @@
       "prompt": "Another practice question on the same skill."
     }
   ],
-  "reviewer": "Atif (delegated, AI-verified)",
-  "review_date": "2026-10-31",
-  "review_method": "delegated-ai-review-v1: every field read in full; examples and worked steps recomputed by hand; no copied College Board text; no official-score claims"
+  "reviewer": "Atif (owner release approval 2026-12-03)",
+  "review_date": "2026-12-03",
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }
