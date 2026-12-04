@@ -315,6 +315,28 @@ def safety_alert(ctx: MailContext, *, student: str) -> Spec:
     )
 
 
+def safety_alert_notice(ctx: MailContext, *, students: str) -> Spec:
+    """One-time notice to guardians who consented before the safety alert existed."""
+    return Spec(
+        kind="safety_alert_notice",
+        subject="A change to how the Examutor tutor looks after children",
+        category="account", icon="shield",
+        preheader="We will now tell you if the tutor shows a safety message.",
+        heading="We will tell you if the tutor shows a safety message", greeting="Hello,",
+        paragraphs=(f"You added {clean(students)} to Examutor. If the study tutor ever shows them "
+                    "its safety message, for example after they write about hurting themselves, we "
+                    "will now email you so you can check in with them. The email will not include "
+                    "what they wrote, and we send at most one a day.",
+                    "We have also changed how long tutor questions are kept: after 90 days "
+                    "they are "
+                    "made anonymous (the link to your child is removed and names and numbers are "
+                    "masked) and kept for up to 24 months to improve the tutor and the website."),
+        button=Button("Read the updated Privacy Policy", ctx.url("/legal/privacy")),
+        after=(f"If you have questions, or want the tutor switched off for your child, write to "
+               f"{ctx.brand.support_email}.",),
+    )
+
+
 # --- Studying --------------------------------------------------------------------------------
 
 
@@ -482,6 +504,8 @@ CATALOG: dict[str, Template] = {
     "refund_issued": Template(refund_issued, "live", "Refund processed (Stripe)"),
     "safety_alert": Template(safety_alert, "live",
                              "To the guardian when the tutor shows a child its safety message"),
+    "safety_alert_notice": Template(safety_alert_notice, "live",
+                                    "One time, to guardians who consented before the alert existed"),
     "order_needs_attention": Template(order_needs_attention, "live",
                                       "To the owner when a payment arrives with no package"),
     "plan_ending_soon": Template(plan_ending_soon, "live", "A few days before a pass ends"),

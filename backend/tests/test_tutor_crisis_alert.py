@@ -68,3 +68,16 @@ def test_old_questions_lose_the_student_and_names_and_safety_messages_are_delete
     # The anonymous copy is deleted after two years; erasing a student never needs it.
     row.expires_at = past
     assert tutor.purge_expired(session, datetime.now(UTC))["deleted"] == 1
+
+
+def test_guardians_who_consented_earlier_are_told_once(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    from app.config import Settings
+    from app.privacy import notices
+    _open(client, mail, session, tutor_consent=False, access="off", status="draft")
+    before = len(mail.sent)
+    assert notices.safety_alert_notice(session, mail, Settings()) == {"sent": 1, "failed": 0}
+    sent = mail.sent[before:]
+    assert len(sent) == 1 and "safety message" in sent[0].text
+    assert notices.safety_alert_notice(session, mail, Settings()) == {"sent": 0, "failed": 0}
