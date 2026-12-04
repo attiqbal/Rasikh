@@ -505,7 +505,7 @@ CATALOG: dict[str, Template] = {
     "safety_alert": Template(safety_alert, "live",
                              "To the guardian when the tutor shows a child its safety message"),
     "safety_alert_notice": Template(safety_alert_notice, "live",
-                                    "One time, to guardians who consented before the alert existed"),
+                                    "One time, to guardians who consented earlier"),
     "order_needs_attention": Template(order_needs_attention, "live",
                                       "To the owner when a payment arrives with no package"),
     "plan_ending_soon": Template(plan_ending_soon, "live", "A few days before a pass ends"),
