@@ -101,7 +101,7 @@ test.describe("signed out", () => {
     expect(await llms.text()).toContain("None of them is affiliated with or endorses Examutor");
     await page.goto("/courses/sat");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/courses\/sat$/);
-    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2); // course + breadcrumb
     // The home page is short: no prices or FAQ there any more; the FAQ lives on How it works.
     await page.goto("/");
     await expect(page.locator("#packages, #faq")).toHaveCount(0);
@@ -320,6 +320,10 @@ test("ask the examiner during a mock", async ({ page }) => {
   await expect(page.getByRole("timer")).toBeVisible();
 });
 
+test.describe("sign-up as a visitor", () => {
+  // A signed-in person is sent on to the study area, so the choice is only seen signed out.
+  test.use({ storageState: { cookies: [], origins: [] } });
+
 test("sign-up offers two paths and the courses page lists the exams", async ({ page }) => {
   await page.goto("/sign-up");
   await expect(page.getByRole("button", { name: /I want to study/ })).toBeVisible();
@@ -332,6 +336,7 @@ test("sign-up offers two paths and the courses page lists the exams", async ({ p
   await expect(page.getByRole("link", { name: /Digital SAT/ }).first()).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Courses" })).toHaveAttribute("aria-current", "page");
   await accessible(page, "courses");
+});
 });
 
 test("the family dashboard shows each child's week, skills and plan", async ({ page }) => {
