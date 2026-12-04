@@ -1,10 +1,10 @@
 {
   "lesson_id": "LESSON-MATH-GEO-02",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "MATH-GEO-02",
   "title": "Lines, angles and triangles",
-  "summary": "Use angle rules, parallel lines and similar triangles to find missing angles and lengths.",
+  "summary": "Use angle facts, parallel lines, exterior angles, similar triangles and area scaling to find missing measurements.",
   "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
@@ -37,6 +37,64 @@
       "body": "Two triangles are similar if two pairs of angles are equal. A line drawn parallel to one side of a triangle cuts off a smaller similar triangle.\n\nSimilar triangles have equal angles and proportional sides; congruent triangles are the same size as well."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: parallel lines",
+      "problem": "Lines l and m are parallel and cut by a transversal. One angle at l measures 65°. What are the alternate interior angle and the co-interior angle?",
+      "steps": [
+        "Alternate interior angles are equal, so the alternate angle is 65°.",
+        "Co-interior (same-side) angles add to 180°, so the co-interior angle is 180 - 65 = 115°."
+      ],
+      "answer": "65° and 115°"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: exterior angle",
+      "problem": "A triangle has interior angles of 40° and 65°. What is the exterior angle at the third vertex?",
+      "steps": [
+        "The third interior angle is 180 - 40 - 65 = 75°.",
+        "The exterior angle sits on a straight line with it: 180 - 75 = 105°.",
+        "Shortcut: an exterior angle equals the sum of the two remote interior angles: 40 + 65 = 105°."
+      ],
+      "answer": "105°"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a parallel line cuts the triangle",
+      "problem": "In triangle ABC, point D is on AB and E is on AC, with DE parallel to BC. AD = 4, DB = 2 and DE = 6. Find BC.",
+      "steps": [
+        "DE parallel to BC makes triangle ADE similar to triangle ABC.",
+        "AB = AD + DB = 6, so the scale factor from ADE to ABC is 6/4 = 1.5.",
+        "BC = DE × 1.5 = 9.",
+        "Check: DE/BC = AD/AB gives 6/9 = 4/6."
+      ],
+      "answer": "BC = 9"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: area of similar shapes",
+      "problem": "Two similar triangles have corresponding sides in the ratio 2 to 3. The smaller has area 20. What is the area of the larger?",
+      "steps": [
+        "Areas scale by the square of the ratio: (3/2)^2 = 9/4.",
+        "20 × 9/4 = 45."
+      ],
+      "answer": "45"
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Matching the wrong sides in similar triangles: match them by angle, not by position on the page.",
+        "Scaling area by the side ratio instead of its square.",
+        "Assuming lines are parallel when the figure only looks that way.",
+        "Confusing alternate interior angles (equal) with co-interior angles (add to 180°)."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -54,5 +112,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }

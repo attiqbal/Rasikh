@@ -93,3 +93,38 @@ def test_algebra_lessons_v2() -> None:
     assert sp.solve(x + 3 >= 1, x).as_set() == sp.Interval(-2, sp.oo)
     assert sp.solve(sp.Abs(x - 3) < 5, x).as_set() == sp.Interval.open(-2, 8) and abs(0 - 3) < 5
     assert 5 * 4 == 20 and sp.solve(20 + 2 * x <= 30, x).as_set() == sp.Interval(-sp.oo, 5)
+
+
+def test_geometry_and_data_lessons_v2() -> None:
+    # GEO-02
+    assert 180 - 65 == 115 and 180 - 40 - 65 == 75 and 180 - 75 == 105 == 40 + 65
+    assert R(6, 4) == R(3, 2) and 6 * R(3, 2) == 9 and R(6, 9) == R(4, 6)
+    assert 20 * R(3, 2) ** 2 == 45
+    # GEO-04
+    assert R(60, 360) * 36 * sp.pi == 6 * sp.pi
+    assert 5 * R(3, 5) * sp.pi == 3 * sp.pi and R(3, 5) * 180 == 108 and R(108, 360) * 10 * sp.pi == 3 * sp.pi
+    assert R(-3, 4) == -1 / R(4, 3) and 3 * 3 + 4 * 4 == 25 and 4 - R(-3, 4) * (0 - 3) == R(7, 4)
+    assert sp.simplify(3 * x + 4 * y - 25).subs({x: 3, y: 4}) == 0
+    # PSD-01
+    assert R(90 * 1000, 3600) == 25 and R(840, 12 * 100) == R(7, 10) and R(1300, 20 * 100) == R(13, 20)
+    assert R(150, 5) * 60 == 1800 and R(3, 8) * 40 == 15
+    # PSD-02
+    assert R(46 - 40, 40) == R(15, 100) and R(2, 8) == R(1, 4)
+    assert 200 * R(11, 10) ** 2 == 242 and 50 + 50 * R(8, 100) + 50 * R(20, 100) == 64
+    # PSD-03
+    assert 5 * 12 - (8 + 10 + 14 + 15) == 13
+    freq = {1: 3, 2: 5, 3: 4, 4: 2}
+    data = sorted(v for v, n in freq.items() for _ in range(n))
+    assert len(data) == 14 and (data[6] + data[7]) / 2 == 2
+    d2 = [2 * v for v in (2, 4, 6)]
+    assert sum(d2) / 3 == 8 and max(d2) - min(d2) == 8 and sum(v + 5 for v in (2, 4, 6)) / 3 == 9
+    # PSD-04
+    assert 4.5 * 6 + 52 == 79 and 85 - 79 == 6
+    assert 6 / 3 == 12 / 6 == 24 / 12 == 2 and 3 * 2**4 == 48 and 3 * 2**0 == 3
+    # PSD-05
+    assert R(1, 2) * R(1, 6) == R(1, 12) and 1 - R(1, 2) * R(1, 2) == R(3, 4)
+    assert R(3, 5) * R(2, 4) == R(3, 10)
+    assert 36 + 44 == 80 and R(36, 80) == R(45, 100)
+    # PSD-06
+    assert R(330, 600) == R(55, 100) and 55 - 4 == 51 > 50 and R(55, 100) * 40000 == 22000
+    assert R(51, 100) * 40000 == 20400 and R(59, 100) * 40000 == 23600

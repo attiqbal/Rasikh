@@ -1,11 +1,11 @@
 {
   "lesson_id": "LESSON-MATH-PSD-06",
-  "version": 1,
+  "version": 2,
   "status": "approved",
   "skill_id": "MATH-PSD-06",
   "title": "Inference from sample statistics and margin of error",
-  "summary": "Draw conclusions about a population from a random sample and read a margin of error correctly.",
-  "minutes": 8,
+  "summary": "Estimate a population from a random sample, use the margin of error, and know what a sample can and cannot support.",
+  "minutes": 9,
   "provenance": "original_ai_assisted",
   "author": "Claude (AI-assisted draft)",
   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
@@ -37,6 +37,42 @@
       "body": "A result of 52% with a margin of error of 3% means the true value is plausibly between 49% and 55%. It does not mean the value is certainly in that range, and it does not mean 52% is exact.\n\nLarger random samples give smaller margins of error. A biased sample is not fixed by making it bigger."
     },
     {
+      "type": "worked_example",
+      "title": "Worked example: use the interval",
+      "problem": "A random survey of 600 voters found that 330 support a plan. The margin of error is 4 percentage points. Estimate the proportion, and say whether a majority is supported.",
+      "steps": [
+        "Proportion: 330 / 600 = 0.55, or 55%.",
+        "Interval: 55 - 4 = 51% to 55 + 4 = 59%.",
+        "The whole interval is above 50%, so a majority is supported."
+      ],
+      "answer": "55%; yes, the whole interval is above 50%"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: scale to the population",
+      "problem": "The city has 40,000 voters. Using the 55% estimate, about how many support the plan?",
+      "steps": [
+        "0.55 × 40,000 = 22,000.",
+        "With the margin of error, the range is 51% to 59%, which is 20,400 to 23,600 voters."
+      ],
+      "answer": "About 22,000 (between 20,400 and 23,600)"
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    },
+    {
+      "type": "key_points",
+      "title": "Common mistakes",
+      "items": [
+        "Generalizing from a sample that was not random.",
+        "Treating the margin of error as a promise.",
+        "Thinking a bigger biased sample is better.",
+        "Applying a sample result to a different population."
+      ]
+    },
+    {
       "type": "key_points",
       "title": "Remember",
       "items": [
@@ -54,5 +90,5 @@
   ],
   "reviewer": "Atif (owner release approval 2026-12-03)",
   "review_date": "2026-12-03",
-  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). The content is original and AI-assisted; it was checked by independent AI reviews and by the repository's content tests (worked steps, links, no copied exam-board text, no official-score claims), not read line by line by a person. Status changed from draft to approved; nothing else changed."
+  "review_method": "owner-release-v1: Released on the owner's written approval in the project thread (2026-12-03 21:20 UTC: 'release the draft content and make the flashcards live'). Version 2 (2026-12-04): expanded with more worked examples, common mistakes and the sub-topics the question bank tests; every number was recomputed by script (backend/tests/test_lesson_math_v2.py) and the text was written fresh for Examutor. Version 2 has not been read line by line by a person."
 }
