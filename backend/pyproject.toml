@@ -230,3 +230,5 @@ forbidden_modules = [
   "app.modules.ai_gateway",
   "app.modules.essay_marking",
 ]
+# The demo seed CLI loads every table (app.models) so foreign keys resolve; the service never does.
+ignore_imports = ["app.modules.national.seed -> app.models"]

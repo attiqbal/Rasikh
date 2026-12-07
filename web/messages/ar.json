@@ -2267,13 +2267,13 @@
     "noGaps": "لا فجوات تتجاوز الحدود في هذه الفترة.",
     "moreGaps": "{n} فجوات أصغر غير معروضة.",
     "gap": {
-      "weak_standard": "معيار ضعيف على مستوى الدولة (الصف {grade})",
-      "curriculum_gap": "تأخر في معيار لدى مدارس منهج {where} (الصف {grade})",
-      "region_gap": "{where} دون المستوى الوطني",
-      "voucher_gap": "{where} دون المستوى الوطني",
-      "track_gap": "متعلمو العربية لغةً إضافية خلف الناطقين بها (الصف {grade})",
-      "flat_region": "{where}: لا ارتفاع واضح",
-      "falling_region": "{where}: في تراجع"
+      "weakStandard": "معيار ضعيف على مستوى الدولة (الصف {grade})",
+      "curriculumGap": "تأخر في معيار لدى مدارس منهج {where} (الصف {grade})",
+      "regionGap": "{where} دون المستوى الوطني",
+      "voucherGap": "{where} دون المستوى الوطني",
+      "trackGap": "متعلمو العربية لغةً إضافية خلف الناطقين بها (الصف {grade})",
+      "flatRegion": "{where}: لا ارتفاع واضح",
+      "fallingRegion": "{where}: في تراجع"
     },
     "nationwide": "على مستوى الدولة",
     "affected": "نحو {n} من {of} طالبًا",
@@ -2282,13 +2282,13 @@
     "borderline": "قريب من الحد",
     "widening": "الفجوة تتسع ({v} نقطة)",
     "pointer": {
-      "weak_in_all_curriculum": "ضعيف في كل المناهج ({n} من {of}): غالبًا مسألة تدريس أو تسلسل على المستوى الوطني.",
-      "weak_in_some_curriculum": "ضعيف في {n} من {of} مناهج: قارِن طرق تدريسه.",
-      "weak_in_all_region": "ضعيف في كل المناطق ({n} من {of}).",
-      "weak_in_some_region": "ضعيف في {n} من {of} مناطق.",
-      "mainly_additional_language": "يتركز لدى متعلمي العربية لغةً إضافية: الناطقون بها يبلغون المستوى.",
-      "weak_for_native_speakers_too": "ضعيف لدى الناطقين بالعربية أيضًا.",
-      "weak_in_this_curriculum_only": "جيد وطنيًا وضعيف في هذا المنهج: تحقّق من مواءمته لهذا المنهج."
+      "weakInAllCurriculum": "ضعيف في كل المناهج ({n} من {of}): غالبًا مسألة تدريس أو تسلسل على المستوى الوطني.",
+      "weakInSomeCurriculum": "ضعيف في {n} من {of} مناهج: قارِن طرق تدريسه.",
+      "weakInAllRegion": "ضعيف في كل المناطق ({n} من {of}).",
+      "weakInSomeRegion": "ضعيف في {n} من {of} مناطق.",
+      "mainlyAdditionalLanguage": "يتركز لدى متعلمي العربية لغةً إضافية: الناطقون بها يبلغون المستوى.",
+      "weakForNativeSpeakersToo": "ضعيف لدى الناطقين بالعربية أيضًا.",
+      "weakInThisCurriculumOnly": "جيد وطنيًا وضعيف في هذا المنهج: تحقّق من مواءمته لهذا المنهج."
     },
     "levers": "أدوات بيد الوزارة ({n})",
     "rasikhCanSupply": "يستطيع راسخ توفير المواد",

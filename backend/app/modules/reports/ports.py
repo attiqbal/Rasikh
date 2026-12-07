@@ -50,7 +50,7 @@ class StandardLabel:
     standard_id: UUID
     code: str
     grade: int
-    title_ar: str
+    title_ar: str | None  # None when the framework is worded in English only (Phase 3)
     title_en: str | None
     framework_code: str
     provenance: Provenance

@@ -9,6 +9,7 @@ import { Card, ErrorNote, LanguageToggle, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import { nationalDemo } from "@/lib/national-api";
+import { camel } from "@/lib/rasikh";
 import {
   clamp01, labelOf, pct, points, range,
   type Direction, type Figure, type Gap, type Lever, type Overview, type RegionView, type ReleaseHeader,
@@ -300,7 +301,7 @@ function GapItem({ gap, levers, regions }: { gap: Gap; levers: Lever[]; regions:
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-semibold text-heading">
           <span className="tabular-nums text-muted-foreground">{gap.order}. </span>
-          {t(`national.gap.${gap.kind}`, { where, grade: w.grade ?? "" })}
+          {t(`national.gap.${camel(gap.kind)}`, { where, grade: w.grade ?? "" })}
         </h3>
         <span className="text-sm tabular-nums text-muted-foreground">{t("national.affected", { n: gap.pupils_affected, of: gap.pupils })}</span>
       </div>
@@ -318,7 +319,7 @@ function GapItem({ gap, levers, regions }: { gap: Gap; levers: Lever[]; regions:
       </p>
       {gap.pointers.length > 0 && (
         <ul className="mt-2 list-disc ps-5 text-sm text-muted-foreground">
-          {gap.pointers.map((p) => <li key={p.kind}>{t(`national.pointer.${p.kind}`, { n: p.weak?.length ?? 0, of: p.of ?? 0 })}</li>)}
+          {gap.pointers.map((p) => <li key={p.kind}>{t(`national.pointer.${camel(p.kind)}`, { n: p.weak?.length ?? 0, of: p.of ?? 0 })}</li>)}
         </ul>
       )}
       {mine.length > 0 && (

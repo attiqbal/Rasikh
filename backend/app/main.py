@@ -17,10 +17,10 @@ from app.modules.learn.deck_api import router as decks_router
 from app.modules.learn.traps_api import router as traps_router
 from app.modules.learner_intelligence.api import router as profile_router
 from app.modules.learning_loop.api import router as loop_router
-from app.modules.reports.api import router as reports_router
-from app.modules.readiness.api import router as readiness_router
-from app.modules.schools.api import router as schools_router
 from app.modules.national.api import router as national_router
+from app.modules.readiness.api import router as readiness_router
+from app.modules.reports.api import router as reports_router
+from app.modules.schools.api import router as schools_router
 from app.modules.standards.api import router as standards_router
 from app.modules.study_planner.api import router as study_plan_router
 from app.modules.thinking_skills.api import router as thinking_router
