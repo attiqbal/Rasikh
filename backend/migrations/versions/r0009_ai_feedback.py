@@ -4,14 +4,14 @@ with any AI draft kept beside it, the log of every AI draft request, and parents
 No column holds a mark, score or band: nothing here is attainment or reported evidence.
 
 Revision ID: r0009
-Revises: r0006
+Revises: r0008
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0009'
-down_revision = 'r0006'
+down_revision = 'r0008'
 branch_labels = None
 depends_on = None
 

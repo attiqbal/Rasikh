@@ -3,14 +3,14 @@
 recording, and recording references with a delete-after time (no audio in the database)
 
 Revision ID: r0011
-Revises: r0008
+Revises: r0010
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0011'
-down_revision = 'r0008'
+down_revision = 'r0010'
 branch_labels = None
 depends_on = None
 

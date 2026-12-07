@@ -7,13 +7,13 @@ Existing rows are all Arabic (the only subject before this revision), so the new
 columns are filled with 'arabic' and then have no default: new rows must name their subject.
 
 Revision ID: r0008
-Revises: r0006
+Revises: r0007
 """
 import sqlalchemy as sa
 from alembic import op
 
 revision = 'r0008'
-down_revision = 'r0006'
+down_revision = 'r0007'
 branch_labels = None
 depends_on = None
 

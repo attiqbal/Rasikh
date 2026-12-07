@@ -21,7 +21,7 @@ Rules:
 | r0004 | WS5 | Reports: period-end snapshots (versioned, settings and integrity), aggregate cells, frozen per-pupil results (school only), exclusions, teacher pack views, support plans and history, self-review notes |
 | r0005 | WS1 | Language preference on accounts; per-item language and direction |
 | r0006 | WS9 | Learner profile: weekly study-aid mastery snapshots, logged focus draws, class and small-group suggestions; adds the focus reason `review` to `learning_loop_focus` |
-| r0007 | WS10 | National and regional aggregates and suppression records (reserved; after WS5) |
+| r0007 | WS10 | National releases (versioned, real or synthetic) and their figures by nation, region, curriculum, voucher, school type and school, with hidden-figure records |
 | r0008 | Phase 3 subjects | Standards worded in English or Arabic (`language` per framework, Arabic text optional when English is given), the `technical` stream; learning-loop assignments, sittings and focus carry their subject |
 | r0009 | WS13 | Teacher-approved AI feedback: writing tasks with success criteria, pupil drafts (safeguarding flag), teacher-released feedback with the AI draft and edit share, AI draft request log, parents' AI consent (no marks) |
 | r0010 | WS12 | Thinking skills: pupils' plan and review reflections (tapped choices, optional short note where allowed) and class-level thinking routine sessions |

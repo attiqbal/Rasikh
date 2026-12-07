@@ -1,18 +1,17 @@
 """thinking skills (WS12): pupils' plan and review reflections (reflect-v1) and the teacher's
 class-level thinking routine sessions
 
-No scores and nothing reported. Chained on r0006 for now; re-chain on the latest Rasikh revision
-at consolidation (docs/architecture/RASIKH_MIGRATIONS.md).
+No scores and nothing reported.
 
 Revision ID: r0010
-Revises: r0006
+Revises: r0009
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0010'
-down_revision = 'r0006'
+down_revision = 'r0009'
 branch_labels = None
 depends_on = None
 

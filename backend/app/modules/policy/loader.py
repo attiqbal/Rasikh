@@ -14,6 +14,7 @@ SETTINGS_MODULES = (
     "app.modules.reading_fluency.settings",
     "app.modules.readiness.settings",
     "app.modules.feedback.settings",
+    "app.modules.national.settings",
 )
 
 

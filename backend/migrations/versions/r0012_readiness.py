@@ -5,14 +5,14 @@ No column holds a percentage, predicted score or rank: reviews store counts of s
 status, the guidance label and next steps, with their method version.
 
 Revision ID: r0012
-Revises: r0008
+Revises: r0011
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0012'
-down_revision = 'r0008'
+down_revision = 'r0011'
 branch_labels = None
 depends_on = None
 
