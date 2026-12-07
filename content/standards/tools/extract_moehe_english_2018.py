@@ -220,7 +220,7 @@ def build(src: Path) -> dict[str, Any]:
         st["review"] = list(dict.fromkeys(st["review"]))
         standards.append(st)
     mc.equal_weights(standards)
-    links = mc.previous_grade_links(standards, "_key", "same-code-previous-grade-v1", limit=1)
+    links = mc.previous_grade_links(standards, "_key", "same-code-previous-grade-v1", limit=1)  # gitleaks:allow
     for s in standards:
         del s["_key"]
     return {
