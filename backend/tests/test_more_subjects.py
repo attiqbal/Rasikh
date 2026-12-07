@@ -14,6 +14,7 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+import tests.test_learning_loop_service as loop_world
 from app.modules.learning_loop.models import Assignment, Sitting
 from app.modules.learning_loop.service import Refused
 from app.modules.learning_loop.tracks import Track
@@ -25,8 +26,6 @@ from app.modules.standards.provenance import Provenance
 from app.modules.standards.service import SqlStandardsService
 from app.modules.tenancy.scopes import Level
 from tests.test_learning_loop_service import (  # noqa: F401  (world is a fixture)
-    CLASS,
-    NATION,
     STANDARDS,
     T0,
     World,
@@ -201,50 +200,50 @@ def test_focus_is_kept_per_subject(world: World, session: Session) -> None:  # n
     w = world
     en = _english(session, w)
     p = w.pupils[2]
-    w.svc.set_focus(w.teacher, CLASS, p, [en[0]], T0)  # the teacher chooses English focus
+    w.svc.set_focus(w.teacher, loop_world.CLASS, p, [en[0]], T0)  # the teacher picks English
     # An Arabic diagnostic still gets Rasikh's Arabic suggestions: the teacher's English choice
     # does not block them, and they do not replace the English focus.
     win = _diagnostic(w)
-    a = w.svc.assign_check(w.teacher, CLASS, win, opens_at=None, closes_at=None,
+    a = w.svc.assign_check(w.teacher, loop_world.CLASS, win, opens_at=None, closes_at=None,
                            client_key="diag", now=T0)
     _sit(w, p, a.id, right=0, now=T0 + timedelta(hours=1))
-    arabic = w.svc.my_focus(p, CLASS, "arabic")
-    english = w.svc.my_focus(p, CLASS, "english")
+    arabic = w.svc.my_focus(p, loop_world.CLASS, "arabic")
+    english = w.svc.my_focus(p, loop_world.CLASS, "english")
     assert arabic and all(f.set_by == "rasikh" and f.subject == "arabic" for f in arabic)
     assert {f.standard_id for f in arabic} <= set(STANDARDS)
     assert [(f.standard_id, f.set_by) for f in english] == [(en[0], "teacher")]
     # Clearing one subject's focus needs the subject, and leaves the other alone.
     with pytest.raises(Refused):
-        w.svc.set_focus(w.teacher, CLASS, p, [], T0)
-    assert w.svc.set_focus(w.teacher, CLASS, p, [], T0, subject="english") == []
-    assert w.svc.my_focus(p, CLASS, "arabic")
+        w.svc.set_focus(w.teacher, loop_world.CLASS, p, [], T0)
+    assert w.svc.set_focus(w.teacher, loop_world.CLASS, p, [], T0, subject="english") == []
+    assert w.svc.my_focus(p, loop_world.CLASS, "arabic")
 
 
 def test_practice_and_focus_never_mix_subjects(world: World, session: Session) -> None:  # noqa: F811
     w = world
     en = _english(session, w)
     with pytest.raises(Refused):
-        w.svc.assign_practice(w.teacher, CLASS, [STANDARDS[0], en[0]], opens_at=T0,
+        w.svc.assign_practice(w.teacher, loop_world.CLASS, [STANDARDS[0], en[0]], opens_at=T0,
                               closes_at=T0 + timedelta(days=1), client_key="mixed", now=T0)
     with pytest.raises(Refused):
-        w.svc.set_focus(w.teacher, CLASS, w.pupils[0], [STANDARDS[0], en[0]], T0)
+        w.svc.set_focus(w.teacher, loop_world.CLASS, w.pupils[0], [STANDARDS[0], en[0]], T0)
     with pytest.raises(Refused):
-        w.svc.set_focus(w.teacher, CLASS, w.pupils[0], [en[0]], T0, subject="arabic")
-    pa = w.svc.assign_practice(w.teacher, CLASS, en, opens_at=T0,
+        w.svc.set_focus(w.teacher, loop_world.CLASS, w.pupils[0], [en[0]], T0, subject="arabic")
+    pa = w.svc.assign_practice(w.teacher, loop_world.CLASS, en, opens_at=T0,
                                closes_at=T0 + timedelta(days=1), client_key="en-practice",
                                now=T0)
     assert pa.subject == "english"
     s = w.svc.start(w.pupils[0], pa.id, T0 + timedelta(minutes=5), client_key="p1")
     assert s.subject == "english" and s.tier == "practice"
     with pytest.raises(Refused):  # Rasikh's own picks must be in the subject named
-        w.svc.apply_rasikh_focus(w.dirs.classes[CLASS].organisation_id, w.pupils[0], "arabic",
+        w.svc.apply_rasikh_focus(loop_world.SCHOOL, w.pupils[0], "arabic",
                                  [(en[0], "review")], "test-v1", T0)
 
 
 def test_checks_carry_their_window_subject(world: World, session: Session) -> None:  # noqa: F811
     w = world
     win = _diagnostic(w)
-    a = w.svc.assign_check(w.teacher, CLASS, win, opens_at=None, closes_at=None,
+    a = w.svc.assign_check(w.teacher, loop_world.CLASS, win, opens_at=None, closes_at=None,
                            client_key="diag", now=T0)
     s = _sit(w, w.pupils[0], a.id, right=2, now=T0 + timedelta(hours=1))
     assert a.subject == "arabic" and s.subject == "arabic"
@@ -260,7 +259,7 @@ def test_the_loop_refuses_subjects_without_official_standards(world: World,  # n
     w = world
     with pytest.raises(Refused):
         w.svc.create_window(
-            w.authority, level=Level.NATION, scope_id=NATION, kind=WindowKind.DIAGNOSTIC,
+            w.authority, level=Level.NATION, scope_id=loop_world.NATION, kind=WindowKind.DIAGNOSTIC,
             subject=subject, grade=5, opens_at=T0, closes_at=T0 + timedelta(days=14),
             supervised=True, locked=True, form_set_key="x", client_key=f"w-{subject}")
     with pytest.raises(Refused):
@@ -270,5 +269,12 @@ def test_the_loop_refuses_subjects_without_official_standards(world: World,  # n
 def test_only_arabic_has_tracks(world: World) -> None:  # noqa: F811
     w = world
     with pytest.raises(Refused):
-        w.svc.set_track(w.teacher, CLASS, w.pupils[0], "english", Track.ADDITIONAL,
+        w.svc.set_track(w.teacher, loop_world.CLASS, w.pupils[0], "english", Track.ADDITIONAL,
                         "English is an additional language", T0)
+
+
+def test_the_loop_api_accepts_exactly_the_loop_subjects() -> None:
+    from typing import get_args
+
+    from app.modules.learning_loop.api import Subject
+    assert set(get_args(Subject)) == set(subjects.LOOP_SUBJECTS)

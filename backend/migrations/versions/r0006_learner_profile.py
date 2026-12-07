@@ -37,8 +37,9 @@ def upgrade() -> None:
     sa.Column('method_version', sa.String(length=24), nullable=False),
     sa.Column('profile_key', sa.String(length=32), nullable=False),
     sa.Column('computed_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
-    sa.ForeignKeyConstraint(['pupil_id'], ['identity_users.id'], name=op.f('fk_learner_intelligence_mastery_pupil_id_identity_users')),
+    sa.ForeignKeyConstraint(['pupil_id'], ['schools_pupils.id'], name=op.f('fk_learner_intelligence_mastery_pupil_id_schools_pupils')),
     sa.ForeignKeyConstraint(['standard_id'], ['standards_standards.id'], name=op.f('fk_learner_intelligence_mastery_standard_id_standards_standards')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_learner_intelligence_mastery_organisation_id_schools_organisations')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_learner_intelligence_mastery')),
     sa.UniqueConstraint('pupil_id', 'standard_id', 'week_start', 'method_version', name='uq_learner_intelligence_mastery_pupil_week'),
     )
@@ -66,7 +67,9 @@ def upgrade() -> None:
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.CheckConstraint("status in ('applied','awaiting_teacher','approved','declined','teacher_kept')", name=op.f('ck_learner_intelligence_focus_draws_status')),
     sa.ForeignKeyConstraint(['decided_by'], ['identity_users.id'], name=op.f('fk_learner_intelligence_focus_draws_decided_by_identity_users')),
-    sa.ForeignKeyConstraint(['pupil_id'], ['identity_users.id'], name=op.f('fk_learner_intelligence_focus_draws_pupil_id_identity_users')),
+    sa.ForeignKeyConstraint(['pupil_id'], ['schools_pupils.id'], name=op.f('fk_learner_intelligence_focus_draws_pupil_id_schools_pupils')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_learner_intelligence_focus_draws_organisation_id_schools_organisations')),
+    sa.ForeignKeyConstraint(['class_id'], ['schools_classes.id'], name=op.f('fk_learner_intelligence_focus_draws_class_id_schools_classes')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_learner_intelligence_focus_draws')),
     sa.UniqueConstraint('pupil_id', 'class_id', 'week_start', 'method_version', name='uq_learner_intelligence_focus_draws_pupil_week'),
     )
@@ -93,6 +96,8 @@ def upgrade() -> None:
     sa.CheckConstraint("status in ('suggested','approved','edited','dismissed')", name=op.f('ck_learner_intelligence_suggestions_status')),
     sa.ForeignKeyConstraint(['decided_by'], ['identity_users.id'], name=op.f('fk_learner_intelligence_suggestions_decided_by_identity_users')),
     sa.ForeignKeyConstraint(['standard_id'], ['standards_standards.id'], name=op.f('fk_learner_intelligence_suggestions_standard_id_standards_standards')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_learner_intelligence_suggestions_organisation_id_schools_organisations')),
+    sa.ForeignKeyConstraint(['class_id'], ['schools_classes.id'], name=op.f('fk_learner_intelligence_suggestions_class_id_schools_classes')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_learner_intelligence_suggestions')),
     sa.UniqueConstraint('class_id', 'week_start', 'kind', 'standard_id', 'seq', name='uq_learner_intelligence_suggestions_class_week'),
     )

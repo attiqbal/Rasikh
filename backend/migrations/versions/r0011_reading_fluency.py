@@ -25,7 +25,7 @@ def upgrade() -> None:
     sa.Column('at', sa.DateTime(timezone=True), nullable=False),
     sa.CheckConstraint("action in ('grant','withdraw')", name=op.f('ck_reading_fluency_audio_consents_action')),
     sa.ForeignKeyConstraint(['parent_id'], ['identity_users.id'], name=op.f('fk_reading_fluency_audio_consents_parent_id_identity_users')),
-    sa.ForeignKeyConstraint(['pupil_id'], ['identity_users.id'], name=op.f('fk_reading_fluency_audio_consents_pupil_id_identity_users')),
+    sa.ForeignKeyConstraint(['pupil_id'], ['schools_pupils.id'], name=op.f('fk_reading_fluency_audio_consents_pupil_id_schools_pupils')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_reading_fluency_audio_consents'))
     )
     op.create_index(op.f('ix_reading_fluency_audio_consents_organisation_id'), 'reading_fluency_audio_consents', ['organisation_id'], unique=False)
@@ -95,7 +95,7 @@ def upgrade() -> None:
     sa.CheckConstraint("status in ('started','scored','stopped')", name=op.f('ck_reading_fluency_readings_status')),
     sa.CheckConstraint("tier in ('practice','school_check','national_check')", name=op.f('ck_reading_fluency_readings_tier')),
     sa.CheckConstraint('grade between 0 and 3', name=op.f('ck_reading_fluency_readings_grade')),
-    sa.ForeignKeyConstraint(['pupil_id'], ['identity_users.id'], name=op.f('fk_reading_fluency_readings_pupil_id_identity_users')),
+    sa.ForeignKeyConstraint(['pupil_id'], ['schools_pupils.id'], name=op.f('fk_reading_fluency_readings_pupil_id_schools_pupils')),
     sa.ForeignKeyConstraint(['teacher_id'], ['identity_users.id'], name=op.f('fk_reading_fluency_readings_teacher_id_identity_users')),
     sa.ForeignKeyConstraint(['window_id'], ['reading_fluency_windows.id'], name=op.f('fk_reading_fluency_readings_window_id_reading_fluency_windows')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_reading_fluency_readings')),
@@ -113,7 +113,7 @@ def upgrade() -> None:
     sa.Column('delete_after', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
-    sa.ForeignKeyConstraint(['pupil_id'], ['identity_users.id'], name=op.f('fk_reading_fluency_recordings_pupil_id_identity_users')),
+    sa.ForeignKeyConstraint(['pupil_id'], ['schools_pupils.id'], name=op.f('fk_reading_fluency_recordings_pupil_id_schools_pupils')),
     sa.ForeignKeyConstraint(['reading_id'], ['reading_fluency_readings.id'], name=op.f('fk_reading_fluency_recordings_reading_id_reading_fluency_readings'), ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_reading_fluency_recordings')),
     sa.UniqueConstraint('reading_id', name=op.f('uq_reading_fluency_recordings_reading_id'))

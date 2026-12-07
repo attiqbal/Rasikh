@@ -26,6 +26,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.db import Base, created_at_col, uuid_pk
 
 USERS = "identity_users.id"
+PUPIL = "schools_pupils.id"
 TIERS = "tier in ('practice','school_check','national_check')"
 
 
@@ -80,7 +81,7 @@ class Reading(Base):
     client_key: Mapped[str] = mapped_column(String(64))  # idempotency (invariant 6)
     organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
     class_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL))
     teacher_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
     window_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid, ForeignKey("reading_fluency_windows.id"))
@@ -121,7 +122,7 @@ class AudioConsent(Base):
 
     id: Mapped[uuid.UUID] = uuid_pk()
     organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     parent_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
     action: Mapped[str] = mapped_column(String(8))
     at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
@@ -137,7 +138,7 @@ class Recording(Base):
     reading_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("reading_fluency_readings.id", ondelete="CASCADE"), unique=True)
     organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     storage_ref: Mapped[str | None] = mapped_column(String(200))
     delete_after: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

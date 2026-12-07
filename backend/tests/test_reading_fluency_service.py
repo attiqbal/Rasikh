@@ -1,5 +1,5 @@
-"""P5 reading fluency against the database, with in-memory stand-ins for WS3's directory,
-parent links, consent records and the settings store.
+"""P5 reading fluency against the database, on real WS3 schools, classes, generated pupils,
+parent links, memberships and setting storage; only the audio store is a stand-in.
 
 Done when: a teacher can run a one-minute reading for a KG-3 pupil, the server times and scores
 it with versioned method and profile keys, practice is never evidence, audio needs authority
@@ -17,77 +17,34 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
+from app.core.email import FakeEmailSender
 from app.modules.identity.models import User
+from app.modules.identity.service import IdentityService
 from app.modules.policy.registry import Value
-from app.modules.policy.resolve import SettingRecord
-from app.modules.policy.store import ScopeChain, SettingChange
 from app.modules.reading_fluency import benchmarks, probes
 from app.modules.reading_fluency.benchmarks import Kind
 from app.modules.reading_fluency.models import AudioConsent, Reading, Recording
+from app.modules.reading_fluency.ports import (
+    SchoolsDirectory,
+    SchoolsGuardians,
+    SchoolsPupilConsent,
+)
 from app.modules.reading_fluency.service import (
     Forbidden,
     NotFound,
     ReadingFluencyService,
     Refused,
 )
-from app.modules.schools.service import SchoolClass
+from app.modules.schools import models as schools_models
+from app.modules.schools.service import Schools
 from app.modules.standards.provenance import Provenance
-from app.modules.tenancy.memberships import Membership, Role
+from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.scopes import Level
 
 T0 = datetime(2026, 10, 4, 6, 0, tzinfo=UTC)  # 09:00 in Doha, a Sunday
-NATION, SCHOOL, OTHER_SCHOOL, CLASS, OTHER_CLASS = (uuid.uuid4() for _ in range(5))
-
-
-@dataclass
-class FakeDirectory:
-    memberships: dict[uuid.UUID, list[Membership]] = field(default_factory=dict)
-    classes: dict[uuid.UUID, SchoolClass] = field(default_factory=dict)
-    rosters: dict[uuid.UUID, list[uuid.UUID]] = field(default_factory=dict)
-
-    def memberships_for(self, person_id: uuid.UUID) -> Sequence[Membership]:
-        return self.memberships.get(person_id, [])
-
-    def school_class(self, class_id: uuid.UUID) -> SchoolClass | None:
-        return self.classes.get(class_id)
-
-    def scope_chain(self, class_id: uuid.UUID) -> ScopeChain:
-        c = self.classes[class_id]
-        return ScopeChain(nation=NATION, school=c.organisation_id, klass=class_id)
-
-    def pupils_in(self, class_id: uuid.UUID) -> Sequence[uuid.UUID]:
-        return self.rosters.get(class_id, [])
-
-
-@dataclass
-class FakeStore:
-    values: dict[tuple[str, Level], Value] = field(default_factory=dict)
-
-    def records(self, key: str, chain: ScopeChain) -> Sequence[SettingRecord]:
-        return [SettingRecord(lvl, sid, value=self.values[(key, lvl)])
-                for lvl, sid in chain.ids().items() if (key, lvl) in self.values]
-
-    def write(self, *a: object, **k: object) -> SettingChange:
-        raise NotImplementedError
-
-    def history(self, *a: object) -> Sequence[SettingChange]:
-        return []
-
-
-@dataclass
-class FakeGuardians:
-    links: set[tuple[uuid.UUID, uuid.UUID]] = field(default_factory=set)
-
-    def is_parent_of(self, parent_id: uuid.UUID, pupil_id: uuid.UUID) -> bool:
-        return (parent_id, pupil_id) in self.links
-
-
-@dataclass
-class FakeConsent:
-    refused: set[uuid.UUID] = field(default_factory=set)
-
-    def data_allowed(self, pupil_id: uuid.UUID) -> bool:
-        return pupil_id not in self.refused
+# Filled per test by the `world` fixture with real row ids.
+NATION = SCHOOL = CLASS = OTHER_CLASS = uuid.uuid4()
 
 
 @dataclass
@@ -101,9 +58,7 @@ class FakeAudio:
 @dataclass
 class World:
     svc: ReadingFluencyService
-    dirs: FakeDirectory
-    store: FakeStore
-    consent: FakeConsent
+    schools: Schools
     audio: FakeAudio
     authority: uuid.UUID
     teacher: uuid.UUID
@@ -113,32 +68,53 @@ class World:
     pupils: list[uuid.UUID]
 
 
-def _user(db: Session, n: int) -> uuid.UUID:
-    u = User(email=f"rf-{uuid.uuid4().hex[:8]}-{n}@example.test", role="student")
+def _user(db: Session, role: str = "guardian") -> User:
+    u = User(email=f"rf-{uuid.uuid4().hex[:10]}@school.example.com", role=role,
+             status="active")
     db.add(u)
     db.flush()
-    return u.id
+    return u
 
 
 @pytest.fixture
-def world(session: Session) -> World:
-    authority, teacher, admin, outsider, parent = (_user(session, i) for i in range(5))
-    pupils = [_user(session, 10 + i) for i in range(4)]
-    dirs = FakeDirectory()
-    dirs.classes[CLASS] = SchoolClass(CLASS, SCHOOL, "2A", 2)
-    dirs.classes[OTHER_CLASS] = SchoolClass(OTHER_CLASS, SCHOOL, "6A", 6)
-    dirs.rosters[CLASS] = pupils
-    dirs.memberships[authority] = [Membership(authority, NATION, Role.AUTHORITY_ADMIN,
-                                              Level.NATION, NATION)]
-    dirs.memberships[teacher] = [Membership(teacher, SCHOOL, Role.TEACHER, Level.CLASS, CLASS)]
-    dirs.memberships[admin] = [Membership(admin, SCHOOL, Role.SCHOOL_ADMIN, Level.SCHOOL, SCHOOL)]
-    dirs.memberships[outsider] = [Membership(outsider, OTHER_SCHOOL, Role.TEACHER, Level.SCHOOL,
-                                             OTHER_SCHOOL)]
-    store, consent, audio = FakeStore(), FakeConsent(), FakeAudio()
-    guardians = FakeGuardians({(parent, pupils[0])})
-    svc = ReadingFluencyService(session, dirs, store, guardians, consent, audio)
-    return World(svc, dirs, store, consent, audio, authority, teacher, admin, outsider, parent,
-                 pupils)
+def world(session: Session, mail: FakeEmailSender) -> World:
+    global NATION, SCHOOL, CLASS, OTHER_CLASS
+    schools = Schools(session, IdentityService(session, mail, get_settings()))
+    staff = _user(session, "admin")
+    authority, teacher, admin, outsider, other_admin, parent = (_user(session)
+                                                                for _ in range(6))
+    sa = schools.actor(staff)
+    nation = schools.create_authority(sa, level=Level.NATION, kind="nation", name="Testland")
+    a = schools.create_organisation(sa, name="School A", nation_id=nation.id, region_id=None,
+                                    curriculum_type="national", voucher=False,
+                                    controller_name="School A LLC")
+    b = schools.create_organisation(sa, name="School B", nation_id=nation.id, region_id=None,
+                                    curriculum_type="national", voucher=False,
+                                    controller_name="School B LLC")
+    schools.grant_authority_admin(sa, authority.email, nation.id)
+    schools.grant_staff(sa, a.id, admin.email, Role.SCHOOL_ADMIN)
+    schools.grant_staff(sa, b.id, other_admin.email, Role.SCHOOL_ADMIN)
+    schools.grant_staff(schools.actor(other_admin), b.id, outsider.email, Role.TEACHER)
+    aa = schools.actor(admin)
+    schools.grant_staff(aa, a.id, teacher.email, Role.TEACHER)
+    klass = schools.create_class(aa, a.id, "2A", 2, "2026-2027")
+    older = schools.create_class(aa, a.id, "6A", 6, "2026-2027")
+    schools.assign_teacher(aa, klass.id, teacher.email)
+    schools.assign_teacher(aa, older.id, teacher.email)
+    pupils = [p.pupil_id for p in schools.add_generated_pupils(aa, klass.id, 4)]
+    schools.add_generated_pupils(aa, older.id, 1)
+    schools.link_parent(aa, a.id, parent.email, pupils[0])
+    NATION, SCHOOL, CLASS, OTHER_CLASS = nation.id, a.id, klass.id, older.id
+    audio = FakeAudio()
+    svc = ReadingFluencyService(session, SchoolsDirectory(schools), schools.store,
+                                SchoolsGuardians(schools), SchoolsPupilConsent(session), audio)
+    return World(svc, schools, audio, authority.id, teacher.id, admin.id, outsider.id,
+                 parent.id, pupils)
+
+
+def _set(w: World, key: str, level: Level, scope_id: uuid.UUID, value: Value) -> None:
+    """Write a setting through WS3's audited store."""
+    w.schools.store.write(key, level, scope_id, value, locked=False, actor_id=w.admin)
 
 
 def _read(w: World, pupil: uuid.UUID, kind: Kind, attempted: int, errors: Sequence[int],
@@ -228,10 +204,20 @@ def test_only_staff_of_the_class_can_run_or_see_readings(world: World) -> None:
         world.svc.start(world.teacher, CLASS, uuid.uuid4(), Kind.WORDS, T0, client_key="y")
 
 
-def test_no_reading_without_the_pupils_consent_record(world: World) -> None:
-    world.consent.refused.add(world.pupils[3])
+def test_no_reading_for_a_real_or_departed_pupil_until_ws3_consent_lands(
+        world: World, session: Session) -> None:
+    real = session.get(schools_models.Pupil, world.pupils[3])
+    assert real is not None
+    real.generated = False  # a real pupil: needs WS3's parental consent records first
+    session.flush()
     with pytest.raises(Refused):
         world.svc.start(world.teacher, CLASS, world.pupils[3], Kind.WORDS, T0, client_key="c")
+    left = session.get(schools_models.Pupil, world.pupils[2])
+    assert left is not None
+    left.left_at = T0 - timedelta(days=1)
+    session.flush()
+    with pytest.raises(Refused):
+        world.svc.start(world.teacher, CLASS, world.pupils[2], Kind.WORDS, T0, client_key="d")
 
 
 def test_letter_sounds_can_be_checked_above_kg_without_a_benchmark(world: World) -> None:
@@ -240,12 +226,9 @@ def test_letter_sounds_can_be_checked_above_kg_without_a_benchmark(world: World)
 
 
 def test_only_kg_to_grade_3(world: World) -> None:
-    world.dirs.rosters[OTHER_CLASS] = [world.pupils[0]]
-    world.dirs.memberships[world.teacher].append(
-        Membership(world.teacher, SCHOOL, Role.TEACHER, Level.CLASS, OTHER_CLASS))
+    pupil = world.svc.directory.pupils_in(OTHER_CLASS)[0]
     with pytest.raises(Refused):
-        world.svc.start(world.teacher, OTHER_CLASS, world.pupils[0], Kind.WORDS, T0,
-                        client_key="g6")
+        world.svc.start(world.teacher, OTHER_CLASS, pupil, Kind.WORDS, T0, client_key="g6")
 
 
 def test_supervised_windows_set_the_tier_but_placeholders_are_never_reportable(
@@ -304,15 +287,15 @@ def test_class_overview_is_in_roster_order_and_suggests_who_to_listen_to(world: 
     _read(world, world.pupils[1], Kind.WORDS, 40, [])  # on track
     _read(world, world.pupils[0], Kind.WORDS, 12, [])  # needs support
     view = world.svc.class_overview(world.teacher, CLASS, T0 + timedelta(weeks=4))
-    assert [v["pupil_id"] for v in view] == world.pupils
+    assert [v["pupil_id"] for v in view] == list(world.svc.directory.pupils_in(CLASS))
     due = {v["pupil_id"]: v["listen_due"] for v in view}
     # Needs support: due after 3 weeks (half of 6); on track: not yet; never read: due.
     assert due[world.pupils[0]] and not due[world.pupils[1]] and due[world.pupils[2]]
 
 
 def _audio_on(w: World) -> None:
-    w.store.values[("fluency.audio_recording_permitted", Level.NATION)] = True
-    w.store.values[("fluency.audio_recording_enabled", Level.SCHOOL)] = True
+    _set(w, "fluency.audio_recording_permitted", Level.NATION, NATION, True)
+    _set(w, "fluency.audio_recording_enabled", Level.SCHOOL, SCHOOL, True)
 
 
 def test_audio_needs_permission_school_switch_and_parent_consent(world: World) -> None:
@@ -323,7 +306,7 @@ def test_audio_needs_permission_school_switch_and_parent_consent(world: World) -
     world.svc.set_audio_consent(world.parent, world.pupils[0], SCHOOL, True, T0)
     with pytest.raises(Refused):  # consent alone is not enough
         world.svc.attach_recording(world.teacher, rid, "s3://x/1", T0)
-    world.store.values[("fluency.audio_recording_enabled", Level.SCHOOL)] = True
+    _set(world, "fluency.audio_recording_enabled", Level.SCHOOL, SCHOOL, True)
     with pytest.raises(Refused):  # the school cannot switch it on without the authority
         world.svc.attach_recording(world.teacher, rid, "s3://x/1", T0)
     _audio_on(world)

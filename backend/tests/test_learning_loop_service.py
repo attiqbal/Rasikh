@@ -1,22 +1,23 @@
-"""WS4 learning loop against the database: real WS2 standards and item links, with in-memory
-stand-ins for WS3's directory and settings store (until WS3 lands).
+"""WS4 learning loop against the database, on real WS2 standards and item links and real WS3
+schools, classes, generated pupils, memberships and setting storage.
 
 Done when (execution plan): a generated class can take the diagnostic in a window and results are
-stored per standard with the method version. Items and standards here are generated placeholders.
+stored per standard with the method version. Items and the test framework are placeholders.
 """
 
 import uuid
-from collections.abc import Sequence
-from dataclasses import dataclass, field
-from datetime import UTC, date, datetime, timedelta
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
+from app.core.email import FakeEmailSender
 from app.modules.identity.models import User
-from app.modules.learning_loop import periods
+from app.modules.identity.service import IdentityService
 from app.modules.learning_loop.models import (
     Answer,
     AnswerDetail,
@@ -26,7 +27,7 @@ from app.modules.learning_loop.models import (
     Sitting,
     TrackChange,
 )
-from app.modules.learning_loop.ports import StandardsItems
+from app.modules.learning_loop.ports import SchoolsDirectory, StandardsItems
 from app.modules.learning_loop.service import (
     Forbidden,
     LearningLoopService,
@@ -37,20 +38,20 @@ from app.modules.learning_loop.service import (
 from app.modules.learning_loop.tracks import Track
 from app.modules.learning_loop.windows import WindowKind
 from app.modules.policy.registry import Value
-from app.modules.policy.resolve import SettingRecord
-from app.modules.policy.store import ScopeChain, SettingChange
+from app.modules.policy.store import ScopeChain
 from app.modules.question_bank.models import Question, QuestionVersion
-from app.modules.schools.service import SchoolClass
+from app.modules.schools.service import Schools
 from app.modules.standards import models as sm
 from app.modules.standards.importer import import_data
 from app.modules.standards.provenance import Provenance
 from app.modules.standards.service import SqlStandardsService
-from app.modules.tenancy.memberships import Membership, Role
+from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.scopes import Level
 
 T0 = datetime(2026, 9, 6, 6, 0, tzinfo=UTC)  # 09:00 in Doha, a Sunday
-NATION, SCHOOL, OTHER_SCHOOL, CLASS = (uuid.uuid4() for _ in range(4))
-STANDARDS: list[uuid.UUID] = []  # filled per test by the `world` fixture (real standard rows)
+# Filled per test by the `world` fixture with real row ids.
+NATION = SCHOOL = OTHER_SCHOOL = CLASS = uuid.UUID(int=0)
+STANDARDS: list[uuid.UUID] = []
 
 # A placeholder framework with three grade 5 standards (fake text), imported through WS2.
 FRAMEWORK = {
@@ -70,60 +71,30 @@ FRAMEWORK = {
 
 
 @dataclass
-class FakeDirectory:
-    memberships: dict[uuid.UUID, list[Membership]] = field(default_factory=dict)
-    classes: dict[uuid.UUID, SchoolClass] = field(default_factory=dict)
-    rosters: dict[uuid.UUID, list[uuid.UUID]] = field(default_factory=dict)
-
-    def memberships_for(self, person_id: uuid.UUID) -> Sequence[Membership]:
-        return self.memberships.get(person_id, [])
-
-    def school_class(self, class_id: uuid.UUID) -> SchoolClass | None:
-        return self.classes.get(class_id)
-
-    def scope_chain(self, class_id: uuid.UUID) -> ScopeChain:
-        c = self.classes[class_id]
-        return ScopeChain(nation=NATION, school=c.organisation_id, klass=class_id)
-
-    def pupils_in(self, class_id: uuid.UUID) -> Sequence[uuid.UUID]:
-        return self.rosters.get(class_id, [])
-
-
-@dataclass
-class FakeStore:
-    values: dict[tuple[str, Level], Value] = field(default_factory=dict)
-
-    def records(self, key: str, chain: ScopeChain) -> Sequence[SettingRecord]:
-        return [SettingRecord(lvl, sid, value=self.values[(key, lvl)])
-                for lvl, sid in chain.ids().items() if (key, lvl) in self.values]
-
-    def write(self, key: str, level: Level, scope_id: uuid.UUID, value: Value | None, *,
-              locked: bool, actor_id: uuid.UUID, reason: str | None = None) -> SettingChange:
-        raise NotImplementedError
-
-    def history(self, key: str, level: Level, scope_id: uuid.UUID) -> Sequence[SettingChange]:
-        return []
-
-
-@dataclass
 class World:
     svc: LearningLoopService
-    dirs: FakeDirectory
-    store: FakeStore
+    schools: Schools
     authority: uuid.UUID
     teacher: uuid.UUID
     admin: uuid.UUID
+    outsider: uuid.UUID
     pupils: list[uuid.UUID]
     pool: dict[uuid.UUID, list[uuid.UUID]]
     anchors: dict[uuid.UUID, list[uuid.UUID]]
     practice: dict[uuid.UUID, list[uuid.UUID]]
 
 
-def _user(db: Session, n: int) -> uuid.UUID:
-    u = User(email=f"loop-{uuid.uuid4().hex[:8]}-{n}@example.test", role="student")
+def _user(db: Session, role: str = "guardian") -> User:
+    u = User(email=f"loop-{uuid.uuid4().hex[:10]}@school.example.com", role=role,
+             status="active")
     db.add(u)
     db.flush()
-    return u.id
+    return u
+
+
+def _set(w: World, key: str, level: Level, scope_id: uuid.UUID, value: Value) -> None:
+    """Write a setting through WS3's audited store, as the school admin."""
+    w.schools.store.write(key, level, scope_id, value, locked=False, actor_id=w.admin)
 
 
 def _item(db: Session, tag: str) -> uuid.UUID:
@@ -145,23 +116,34 @@ def _item(db: Session, tag: str) -> uuid.UUID:
 
 
 @pytest.fixture
-def world(session: Session) -> World:
-    authority, teacher, admin, outsider = (_user(session, i) for i in range(4))
-    pupils = [_user(session, 10 + i) for i in range(6)]
+def world(session: Session, mail: FakeEmailSender) -> World:
+    global NATION, SCHOOL, OTHER_SCHOOL, CLASS
+    schools = Schools(session, IdentityService(session, mail, get_settings()))
+    staff = _user(session, "admin")
+    authority, teacher, admin, other_admin = (_user(session) for _ in range(4))
+    sa = schools.actor(staff)
+    nation = schools.create_authority(sa, level=Level.NATION, kind="nation", name="Testland")
+    a = schools.create_organisation(sa, name="School A", nation_id=nation.id, region_id=None,
+                                    curriculum_type="national", voucher=False,
+                                    controller_name="School A LLC")
+    b = schools.create_organisation(sa, name="School B", nation_id=nation.id, region_id=None,
+                                    curriculum_type="national", voucher=False,
+                                    controller_name="School B LLC")
+    schools.grant_authority_admin(sa, authority.email, nation.id)
+    schools.grant_staff(sa, a.id, admin.email, Role.SCHOOL_ADMIN)
+    schools.grant_staff(sa, b.id, other_admin.email, Role.SCHOOL_ADMIN)
+    aa = schools.actor(admin)
+    schools.grant_staff(aa, a.id, teacher.email, Role.TEACHER)
+    klass = schools.create_class(aa, a.id, "5A", 5, "2026-2027")
+    schools.assign_teacher(aa, klass.id, teacher.email)
+    pupils = [p.pupil_id for p in schools.add_generated_pupils(aa, klass.id, 6)]
+    NATION, SCHOOL, OTHER_SCHOOL, CLASS = nation.id, a.id, b.id, klass.id
+
     import_data(session, FRAMEWORK, "loop-test")
     STANDARDS[:] = list(session.scalars(select(sm.Standard.id).join(
         sm.Framework, sm.Framework.id == sm.Standard.framework_id)
         .where(sm.Framework.code == "test-loop-placeholder").order_by(sm.Standard.code)))
     standards = SqlStandardsService(session)
-    dirs = FakeDirectory()
-    dirs.classes[CLASS] = SchoolClass(CLASS, SCHOOL, "5A", 5)
-    dirs.rosters[CLASS] = pupils
-    dirs.memberships[authority] = [Membership(authority, NATION, Role.AUTHORITY_ADMIN,
-                                              Level.NATION, NATION)]
-    dirs.memberships[teacher] = [Membership(teacher, SCHOOL, Role.TEACHER, Level.CLASS, CLASS)]
-    dirs.memberships[admin] = [Membership(admin, SCHOOL, Role.SCHOOL_ADMIN, Level.SCHOOL, SCHOOL)]
-    dirs.memberships[outsider] = [Membership(outsider, OTHER_SCHOOL, Role.TEACHER, Level.SCHOOL,
-                                             OTHER_SCHOOL)]
     pool = {s: [_item(session, f"s{i} item {j}") for j in range(6)]
             for i, s in enumerate(STANDARDS)}
     anchors = {STANDARDS[0]: [_item(session, "anchor 0")],
@@ -174,9 +156,10 @@ def world(session: Session) -> World:
         for sid, qs in links.items():
             for q in qs:
                 standards.link_item(q, [sid])
-    store = FakeStore()
-    svc = LearningLoopService(session, dirs, store, StandardsItems(standards))
-    return World(svc, dirs, store, authority, teacher, admin, pupils, pool, anchors, practice)
+    svc = LearningLoopService(session, SchoolsDirectory(schools), schools.store,
+                              StandardsItems(standards))
+    return World(svc, schools, authority.id, teacher.id, admin.id, other_admin.id, pupils,
+                 pool, anchors, practice)
 
 
 def _diagnostic(w: World, locked: bool = True, key: str = "diag-s1") -> uuid.UUID:
@@ -376,8 +359,8 @@ def test_practice_gives_feedback_hints_and_is_never_evidence(world: World,
 
 def test_practice_session_cap_ends_the_session_and_asks_for_a_break(world: World) -> None:
     w = world
-    w.store.values[("wellbeing.practice_session_cap_minutes", Level.SCHOOL)] = 10
-    w.store.values[("loop.session_length_guide_minutes", Level.CLASS)] = 5
+    _set(w, "wellbeing.practice_session_cap_minutes", Level.SCHOOL, SCHOOL, 10)
+    _set(w, "loop.session_length_guide_minutes", Level.CLASS, CLASS, 5)
     pa = w.svc.assign_practice(w.teacher, CLASS, [STANDARDS[2]], opens_at=T0,
                                closes_at=T0 + timedelta(days=7), client_key="p1", now=T0)
     p = w.pupils[2]
@@ -448,8 +431,7 @@ def test_teacher_decides_focus_and_rasikh_does_not_override(world: World,
 
 def test_other_schools_and_other_pupils_are_refused(world: World) -> None:
     w = world
-    outsider = next(k for k, v in w.dirs.memberships.items()
-                    if v[0].organisation_id == OTHER_SCHOOL)
+    outsider = w.outsider
     win = _diagnostic(w)
     with pytest.raises(Forbidden):
         w.svc.assign_check(outsider, CLASS, win, opens_at=None, closes_at=None, client_key="x",
@@ -467,7 +449,7 @@ def test_other_schools_and_other_pupils_are_refused(world: World) -> None:
 
 def test_diagnostic_can_be_switched_off_by_the_school(world: World) -> None:
     w = world
-    w.store.values[("loop.start_of_period_diagnostic", Level.SCHOOL)] = False
+    _set(w, "loop.start_of_period_diagnostic", Level.SCHOOL, SCHOOL, False)
     win = _diagnostic(w)
     with pytest.raises(Refused, match="switched off"):
         w.svc.assign_check(w.teacher, CLASS, win, opens_at=None, closes_at=None,
@@ -487,22 +469,7 @@ def test_tracks_record_who_when_and_why(world: World, session: Session) -> None:
     assert len(hist) == 2 and all(h.set_by == w.teacher and h.reason for h in hist)
     current = w.svc.current_track(SCHOOL, p, "arabic")
     assert current is not None and current.track == "native"
-    w.store.values[("loop.arabic_tracks_offered", Level.SCHOOL)] = "native"
+    _set(w, "loop.arabic_tracks_offered", Level.SCHOOL, SCHOOL, "native")
     with pytest.raises(Refused):
         w.svc.set_track(w.teacher, CLASS, p, "arabic", Track.ADDITIONAL, "Not offered here",
                     T0 + timedelta(days=3))
-
-
-def test_periods_generate_from_the_setting_and_custom_dates_are_checked(world: World) -> None:
-    w = world
-    ps = w.svc.periods_for(w.teacher, CLASS, 2026)
-    assert [p.seq for p in ps] == [1, 2] and ps[0].source == "generated"
-    custom = [periods.Period(1, "Term 1", "الفصل الأول", date(2027, 8, 25), date(2027, 12, 10)),
-              periods.Period(2, "Term 2", "الفصل الثاني", date(2028, 1, 3), date(2028, 6, 20))]
-    rows = w.svc.set_custom_periods(w.admin, SCHOOL, 2027, custom, today=date(2027, 6, 1))
-    assert [r.source for r in rows] == ["custom", "custom"]
-    with pytest.raises(Forbidden):
-        w.svc.set_custom_periods(w.teacher, SCHOOL, 2027, custom, today=date(2027, 6, 1))
-    w.store.values[("loop.assessment_periods", Level.SCHOOL)] = "custom"
-    with pytest.raises(Refused, match="custom"):
-        w.svc.periods_for(w.teacher, CLASS, 2028)

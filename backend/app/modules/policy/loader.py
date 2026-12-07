@@ -6,6 +6,7 @@ import importlib
 SETTINGS_MODULES = (
     "app.modules.policy.catalogue",
     "app.modules.standards.settings",
+    "app.modules.schools.settings",
     "app.modules.learning_loop.settings",
     "app.modules.learner_intelligence.settings",
     "app.modules.reading_fluency.settings",

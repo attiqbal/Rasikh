@@ -55,7 +55,7 @@ benchmark profile are official. Today both are placeholders, so nothing is repor
 
 ## Safety (under-13s, Atif 7 Dec: as safe as possible)
 
-- No reading starts unless WS3 says the school may hold the pupil's data (real pupils enabled,
+- No reading starts unless WS3 says the school may hold the pupil's data (today: generated pupils only; once WS3's consent records land: real pupils enabled,
   parental consent recorded and not withdrawn): port `PupilConsent`.
 - At most 4 readings per pupil per 7 days by default (`fluency.max_readings_per_pupil_per_week`).
 - Audio is never needed and is off by default. Recording needs all three:
@@ -85,6 +85,6 @@ benchmark profile are official. Today both are placeholders, so nothing is repor
   below English norms with wide spread, so English norms are not borrowed). Placeholder only.
 - Probe bank: Rasikh-written placeholders, Arabic needs review by an early-reading specialist;
   one passage pair serves grades 1-3. A partner should supply graded, equated forms.
-- Wiring at consolidation: `PupilConsent` and `Guardians` to WS3's consent and parent links,
+- Wiring: `Guardians` and `PupilConsent` now use WS3 (parent links; generated pupils only until WS3's under-13 consent records land here),
   `AudioStore` to the school's storage, HTTP API and teacher screen on the screens branch,
   `evidence_for` into WS5 reports, r0011's down_revision onto the last Rasikh revision.

@@ -5,7 +5,7 @@ Tables: migration `r0003`.
 
 | Step | What happens | Where |
 |---|---|---|
-| Check | A short start-of-period diagnostic in a window. Two parallel forms (A/B) from the same standards, anchor items on both, order shuffled per pupil. No feedback and no hints during a check. | `windows.py`, `forms.py`, `service.start/answer/submit` |
+| Check | A short start-of-period diagnostic in a window (one per WS3 term or semester). Two parallel forms (A/B) from the same standards, anchor items on both, order shuffled per pupil. No feedback and no hints during a check. | `windows.py`, `forms.py`, `service.start/answer/submit` |
 | Plan | Per standard: N, share correct, 95% Wilson interval, band and band range (`attainment-v1`). Rasikh suggests up to N focus standards per pupil (below the minimum first, weak prerequisites before) and small groups for the teacher. The teacher can replace any pupil's focus, and Rasikh never overrides a teacher's choice. | `attainment.py`, `planning.py`, `service.set_focus/class_picture` |
 | Practise | Short sessions on the focus standards with up to three hints per item, an optional "how sure are you?" and the item's explanation after each answer. Check items and anchors never appear in practice. | `service.assign_practice/hint/answer` |
 | Feedback | Automatic and immediate in practice; after the check closes for checks. Teacher-released AI feedback comes in Phase 3. | |
@@ -43,12 +43,27 @@ one may start after a 10-minute break. Assignment notices are timed outside quie
 
 ## Links to WS2 and WS3
 
-- WS2 (standards) is in: every `standard_id` is a foreign key to `standards_standards`, and
-  practice items come from WS2's item links (`SqlStandardsService.items_for_standard`) through
+- **WS2 (standards).** Every `standard_id` is a foreign key to `standards_standards`. Practice
+  items come from WS2's item links (`SqlStandardsService.items_for_standard`) through
   `learning_loop.ports.StandardsItems`. The 2018 Arabic standards text is machine-extracted and
   unproofed, so screens must not present it as official until it is proof-read.
-- WS3 (schools) is not in yet: the loop reads memberships, classes, rosters and scope chains
-  through `learning_loop.ports.Directory`, and tests use an in-memory fake. Organisation and
-  class ids are plain UUIDs until then. On that rebase: add their foreign keys, chain `r0003` on
-  the latest Rasikh revision, wire WS3's service as the `Directory`, then add the HTTP endpoints
-  and the pupil and teacher screens (they need WS3's pupil sign-in).
+- **WS3 (schools).** Organisations, classes and pupils are foreign keys to `schools_*`. A pupil is
+  a `schools_pupils` row; the API maps the signed-in user to it with `Schools.pupil_of`. The loop
+  reads memberships, classes, rosters and scope chains through `ports.SchoolsDirectory`, and
+  settings through WS3's audited `DbSettingStore`. Semesters and terms are WS3's calendar
+  (`Schools.term_on`); WS5 groups results by the term a window opened in.
+- `r0003` revises both `r0001` and `r0002`, joining them into one head.
+
+## HTTP API (`/api/v1/loop`)
+
+| Who | Calls |
+|---|---|
+| Authority admins, school admins and leaders | `POST /windows`, `DELETE /windows/{id}` |
+| Teachers | `GET /classes/{id}/windows`, `POST /classes/{id}/checks`, `POST /classes/{id}/practice`, `GET /classes/{id}/windows/{wid}/picture`, `PUT /classes/{id}/pupils/{pid}/focus`, `PUT /classes/{id}/pupils/{pid}/track` |
+| Pupils (signed in through WS3) | `GET /classes/{id}/mine`, `POST /assignments/{id}/sittings`, `GET /sittings/{id}`, `PUT /sittings/{id}/answers/{qid}`, `POST /sittings/{id}/questions/{qid}/hint`, `POST /sittings/{id}/submit`, `GET /sittings/{id}/results` |
+
+Creating calls take an `Idempotency-Key`. Anything the caller may not see answers 404. Answers
+carry a client revision; a stale or repeated revision changes nothing.
+
+Next: the pupil and teacher screens (Arabic first, through WS1's `t()`), and a content import that
+builds the grade 5 forms from the blueprint once partner items exist.

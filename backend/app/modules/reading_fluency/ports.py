@@ -10,9 +10,14 @@ ever deletes from it.
 from typing import Protocol
 from uuid import UUID
 
-from app.modules.learning_loop.ports import Directory
+from sqlalchemy.orm import Session
 
-__all__ = ["AudioStore", "Directory", "Guardians", "PupilConsent"]
+from app.modules.learning_loop.ports import Directory, SchoolsDirectory
+from app.modules.schools import models as schools_models
+from app.modules.schools.service import Schools
+
+__all__ = ["AudioStore", "Directory", "Guardians", "PupilConsent", "SchoolsDirectory",
+           "SchoolsGuardians", "SchoolsPupilConsent"]
 
 
 class Guardians(Protocol):
@@ -28,3 +33,27 @@ class PupilConsent(Protocol):
 
 class AudioStore(Protocol):
     def delete(self, storage_ref: str) -> None: ...
+
+
+class SchoolsGuardians:
+    """`Guardians` over WS3's parent links (active links only, pupils who have not left)."""
+
+    def __init__(self, schools: Schools) -> None:
+        self.schools = schools
+
+    def is_parent_of(self, parent_id: UUID, pupil_id: UUID) -> bool:
+        return any(p.id == pupil_id for p in self.schools.children_of(parent_id))
+
+
+class SchoolsPupilConsent:
+    """`PupilConsent` over WS3's pupil rows, as safe as possible until WS3's consent records
+    land on this branch: generated (demo) pupils only, never a pupil who has left. When WS3's
+    under-13 consent table arrives, real pupils pass once the school has real pupils enabled
+    and a parent's consent is recorded and not withdrawn."""
+
+    def __init__(self, db: Session) -> None:
+        self.db = db
+
+    def data_allowed(self, pupil_id: UUID) -> bool:
+        p = self.db.get(schools_models.Pupil, pupil_id)
+        return p is not None and p.left_at is None and p.generated

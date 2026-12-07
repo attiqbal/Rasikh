@@ -1,3 +1,10 @@
+# False positives from gitleaks' generic-api-key rule: method names and band-profile names next
+# to a "key" word, not secrets. These commits are in this branch's history and cannot be
+# rewritten (no force-push), so they are listed by fingerprint.
+6fa7d8f18e13c96f0d7349ba2ffcb0766879d232:content/standards/tools/extract_moehe_science_2018.py:generic-api-key:201
+9101a635ded88fa47dca31e4946fff3c7b90519f:content/standards/tools/extract_moehe_maths_2018.py:generic-api-key:183
+1d4bb93561d8556d4a62bcf5799976bf7064dda4:backend/tests/test_learner_profile_service.py:generic-api-key:232
+3250e9faa51c44dfdb1f1c8156b07fc31c889cc2:backend/app/modules/learning_loop/bands.py:generic-api-key:56
 # P5 reading fluency, first commit: a profile name and a probe set name, not secrets
 7885a09e7f463441b53d251df3c16de2468d798f:backend/app/modules/reading_fluency/benchmarks.py:generic-api-key:72
 7885a09e7f463441b53d251df3c16de2468d798f:content/reading_fluency/tools/build_placeholder_probes.py:generic-api-key:122
