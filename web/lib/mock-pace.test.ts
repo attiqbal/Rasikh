@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { MockTrendRow } from "./api.ts";
 import { leave, startDwell, total } from "./dwell.ts";
-import { deltaText, noArrowNote, paceAdvice, span, trendDeltas, type SectionPace } from "./mock-pace.ts";
+import { deltaText, noArrowNote, paceAdvice, paceAdviceKey, span, trendDeltas, type SectionPace } from "./mock-pace.ts";
 
 const pace = (over: Partial<SectionPace>): SectionPace => ({
   target_seconds: 71, questions: 54, timed: 54, median_seconds: 60,
@@ -61,4 +61,10 @@ test("dwell adds up every visit to a question", () => {
   leave(d, 2, 500); // a device clock that jumps back never takes time away
   assert.equal(total(d, 1, 500), 4_000);
   assert.equal(total(d, 2, 500), 5_000);
+});
+
+test("the advice key picks the same case as the English advice", () => {
+  assert.equal(paceAdviceKey(pace({ timed: 0, median_seconds: null })), null);
+  assert.deepEqual(paceAdviceKey(pace({ rushed_misses: 3, slow_misses: 2 })), { key: "rushed", n: 3 });
+  assert.deepEqual(paceAdviceKey(pace({ rushed_misses: 0, slow_misses: 1 })), { key: "slowOne", n: 1 });
 });
