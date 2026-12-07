@@ -19,7 +19,7 @@ from sqlalchemy.orm import Session
 
 from app.modules.ai_gateway.provider import ProviderRequest, ProviderResult, StubProvider
 from app.modules.feedback import service as fsvc
-from app.modules.feedback.models import AIRequest, Feedback, Submission
+from app.modules.feedback.models import AIConsent, AIRequest, Feedback, Submission
 from app.modules.feedback.service import FeedbackService, Forbidden, NotFound, Refused
 from app.modules.identity.models import User
 from app.modules.policy.registry import Value
@@ -125,9 +125,19 @@ def world(session: Session) -> World:
                  other_teacher, outsider, parent, pupils)
 
 
-def _ai_on(w: World) -> None:
+def _ai_on(w: World, consent: bool = True) -> None:
+    """Authority permission and transfer permission, school switch on, and (by default) every
+    pupil's parent has said yes."""
     w.store.values[("feedback.ai_permitted", Level.NATION)] = True
+    w.store.values[("feedback.ai_transfer_permitted", Level.NATION)] = True
     w.store.values[("feedback.ai_drafts_enabled", Level.SCHOOL)] = True
+    if consent:
+        for p in w.pupils:
+            linked = (w.parent, p) in w.dirs.parents
+            w.dirs.parents.add((w.parent, p))  # stands in for each pupil's own parent
+            w.svc.set_ai_consent(w.parent, p, CLASS, True, NOW - timedelta(days=1))
+            if not linked:
+                w.dirs.parents.discard((w.parent, p))
 
 
 def _task(w: World, language: str = "ar") -> uuid.UUID:
@@ -162,6 +172,43 @@ def test_ai_is_off_until_the_authority_permits_and_the_school_switches_it_on(
     _ai_on(w)
     assert w.svc.ai_status(w.teacher, CLASS, NOW)["available"] is True
     assert w.svc.request_ai_draft(w.teacher, s.id, NOW).outcome == "served"
+
+
+def test_writing_goes_abroad_only_with_recorded_transfer_permission(world: World) -> None:
+    w = world
+    _ai_on(w)
+    del w.store.values[("feedback.ai_transfer_permitted", Level.NATION)]
+    s = _submit(w, _task(w))
+    assert w.svc.ai_status(w.teacher, CLASS, NOW)["reason"] == "no_transfer_permission"
+    r = w.svc.request_ai_draft(w.teacher, s.id, NOW)
+    assert (r.outcome, r.reason) == ("refused", "no_transfer_permission") and w.ai.requests == []
+    w.svc.model_in_qatar = True  # a model hosted in Qatar needs no transfer permission
+    assert w.svc.request_ai_draft(w.teacher, s.id, NOW).outcome == "served"
+
+
+def test_each_pupil_needs_a_parents_yes_and_a_no_stops_drafts(world: World) -> None:
+    w = world
+    _ai_on(w, consent=False)
+    s = _submit(w, _task(w))
+    assert w.svc.ai_status(w.teacher, CLASS, NOW)["parent_consent_needed"] is True
+    r = w.svc.request_ai_draft(w.teacher, s.id, NOW)
+    assert (r.outcome, r.reason) == ("refused", "no_parent_consent")
+    assert w.svc.ai_consent(w.teacher, w.pupils[0], CLASS) is None
+    with pytest.raises(Forbidden):  # only the pupil's own parent decides
+        w.svc.set_ai_consent(w.teacher, w.pupils[0], CLASS, True, NOW)
+    with pytest.raises(Forbidden):
+        w.svc.set_ai_consent(w.parent, w.pupils[1], CLASS, True, NOW)
+    first = w.svc.set_ai_consent(w.parent, w.pupils[0], CLASS, True, NOW)
+    assert w.svc.set_ai_consent(w.parent, w.pupils[0], CLASS, True, NOW).id == first.id
+    assert w.svc.request_ai_draft(w.teacher, s.id, NOW).outcome == "served"
+    w.svc.set_ai_consent(w.parent, w.pupils[0], CLASS, False, NOW + timedelta(hours=1))
+    assert w.svc.ai_consent(w.parent, w.pupils[0], CLASS) is False
+    r = w.svc.request_ai_draft(w.teacher, s.id, NOW + timedelta(hours=2), fresh=True)
+    assert (r.outcome, r.reason) == ("refused", "no_parent_consent")
+    # An authority may turn the consent requirement off; the default is on.
+    w.store.values[("feedback.ai_needs_parent_consent", Level.NATION)] = False
+    r = w.svc.request_ai_draft(w.teacher, s.id, NOW + timedelta(hours=2), fresh=True)
+    assert r.outcome == "served"
 
 
 def test_only_the_masked_brief_is_sent_and_the_log_holds_no_text(world: World,
@@ -364,11 +411,14 @@ def test_erasure_removes_writing_feedback_and_log(world: World, session: Session
         == []
     assert session.scalars(select(Feedback).where(Feedback.submission_id == s.id)).all() == []
     assert session.scalars(select(AIRequest).where(AIRequest.submission_id == s.id)).all() == []
+    assert session.scalars(select(AIConsent).where(AIConsent.pupil_id == w.pupils[0])).all() \
+        == []
 
 
 def test_no_mark_column_anywhere() -> None:
     from app.modules.feedback import models
 
-    for m in (models.WritingTask, models.Submission, models.Feedback, models.AIRequest):
+    for m in (models.WritingTask, models.Submission, models.Feedback, models.AIRequest,
+              models.AIConsent):
         cols = {c.key for c in inspect(m).columns}
         assert not cols & {"score", "mark", "band", "grade", "points", "reportable", "level"}

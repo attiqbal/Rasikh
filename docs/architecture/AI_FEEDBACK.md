@@ -25,6 +25,8 @@ always optional.**
 | Rule | Where |
 |---|---|
 | AI is off unless the authority sets `feedback.ai_permitted` and the school or class sets `feedback.ai_drafts_enabled` (which `requires` the permission). Both default off. | `settings.py`, `service.request_ai_draft` |
+| A parent must say yes for that pupil before any of their writing is sent (`feedback.ai_needs_parent_consent`, authority level, default on). A parent can withdraw at any time; the latest decision counts. | `service.set_ai_consent`, `request_ai_draft` |
+| Writing goes to a model outside Qatar only once the authority records it holds the PDPPL transfer permission (`feedback.ai_transfer_permitted`, default off). A model hosted in Qatar (`model_in_qatar`, deployment config) needs no such record. | `service._transfer_ok` |
 | A teacher asks for each draft, one piece of work at a time. Nothing is drafted in bulk or in the background. | `service.request_ai_draft` |
 | Pupils and parents see only released feedback, never a draft. | `service.pupil_view`, `parent_view` |
 | No marks. No column holds a score, band or grade, a draft that gives one is refused, and attainment modules may not import `feedback` (import-linter, both directions). | `models.py`, `feedback_drafts.check_draft`, `pyproject.toml` |
@@ -69,10 +71,10 @@ switched off.
 ## Open before a pilot with real pupils
 
 - **Legal.** Chambers 2026: special-category data (children included) needs prior permission
-  before it is processed outside Qatar. Confirm with counsel whether sending masked writing to the
-  model's region needs NCSA permission or a Qatar-region deployment, and whether parents must
-  consent per pupil (a per-pupil opt-out would be a new setting). Atif allowed under-13s
-  (7 Dec 2026, "as safe as possible"), which is why every AI switch here starts off.
+  before it is processed outside Qatar. Built safe by default (Atif allowed under-13s on
+  7 Dec 2026, "as safe as possible"): drafts are blocked until the authority records the
+  transfer permission or a Qatar-hosted model is configured, and each pupil needs a parent's yes.
+  Counsel should still confirm the permission route and the consent wording parents see.
 - **Safeguarding words.** The Arabic list in `feedback_drafts._CRISIS_AR` was written by Rasikh,
   not a safeguarding lead; it needs review by an Arabic-speaking safeguarding professional.
 - **Screens.** Teacher queue, draft editor, pupil and parent views and the summary are service

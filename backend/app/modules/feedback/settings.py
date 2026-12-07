@@ -37,3 +37,19 @@ DAILY_CAP = register(SettingDef(
     setting_class=SettingClass.DISPLAY, levels=AS, owner="WS13",
     description="Most AI drafts one class can ask for in a day (Doha time). Keeps cost and "
                 "screen time in check; teachers can always write feedback themselves."))
+
+# Children's data (PDPPL special category). Atif, 7 Dec 2026: under-13s are allowed, "as safe as
+# possible". So a parent's consent per pupil is needed by default, and writing may only go to a
+# model outside Qatar once the authority has recorded that it holds the permission to transfer.
+PARENT_CONSENT = register(SettingDef(
+    key="feedback.ai_needs_parent_consent", type=bool, default=True,
+    setting_class=SettingClass.DISPLAY, levels=A, owner="WS13",
+    description="A pupil's writing is sent for an AI draft only after a parent has said yes "
+                "for that pupil. On by default; a parent can withdraw at any time."))
+
+TRANSFER_PERMITTED = register(SettingDef(
+    key="feedback.ai_transfer_permitted", type=bool, default=False,
+    setting_class=SettingClass.DISPLAY, levels=A, owner="WS13",
+    description="The authority records that it holds the permission PDPPL requires to process "
+                "children's data outside Qatar. Without it, AI drafts work only with a model "
+                "hosted in Qatar."))
