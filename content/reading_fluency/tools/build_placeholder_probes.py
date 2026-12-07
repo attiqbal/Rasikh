@@ -119,7 +119,7 @@ def build() -> dict:
         probes.append(probe(f"ps-{form.lower()}", "passage", [1, 2, 3], form, **passage(form),
                             codes=[]))
     return {
-        "set_key": "placeholder-v1",
+        "set_name": "placeholder-v1",
         "provenance": "placeholder",
         "text_status": "needs_review",
         "note": "Drafted by Rasikh for practice and demos. Not official; Arabic needs review "

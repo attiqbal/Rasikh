@@ -69,7 +69,7 @@ def _cuts(table: dict[Kind, dict[int, tuple[float, float]]]) -> dict[tuple[Kind,
 
 
 PLACEHOLDER = Profile(
-    key="placeholder-fluency-v1",
+    key="placeholder-fluency-v1",  # gitleaks:allow (a profile name, not a secret)
     provenance=Provenance.PLACEHOLDER,
     accuracy_floor=0.9,
     cuts=_cuts({

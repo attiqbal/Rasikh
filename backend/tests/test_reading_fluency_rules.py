@@ -94,7 +94,7 @@ def test_forms_alternate() -> None:
 
 
 def test_bank_refuses_a_kind_without_both_forms() -> None:
-    data = {"set_key": "t", "provenance": "placeholder", "probes": [
+    data = {"set_name": "t", "provenance": "placeholder", "probes": [
         {"key": "x", "kind": "words", "grades": [1], "form": "A", "time_limit_s": 60,
          "items": ["a", "b"]}]}
     with pytest.raises(probes.ProbeError):

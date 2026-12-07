@@ -54,7 +54,7 @@ class Probe:
 
 
 def parse(data: dict[str, object]) -> list[Probe]:
-    set_key = str(data["set_key"])
+    set_key = str(data["set_name"])
     provenance = Provenance(str(data["provenance"]))
     raw = data["probes"]
     if not isinstance(raw, list):
