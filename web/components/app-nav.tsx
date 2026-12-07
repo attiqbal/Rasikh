@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTabTitle } from "@/components/ui";
 import { ArrowLeft, Check, ChevronDown, Home, PlayCircle, Plus, Target, Timer, type LucideIcon } from "lucide-react";
 import { ApiError, csrf, post, put, type Student } from "@/lib/api";
@@ -14,6 +14,7 @@ import { InstallMenuItem } from "@/components/pwa";
 import { forgetDevice } from "@/lib/offline-sync";
 import { useT } from "@/components/i18n-provider";
 import { SITE_NAME } from "@/lib/site";
+import { schoolsApi, staffSchools } from "@/lib/schools";
 import { LanguageSwitch } from "@/components/language-switch";
 
 // Signed-in navigation (docs/product/SITEMAP.md): one level only. Four tabs (Home, Learn, Practice,
@@ -84,12 +85,22 @@ export function AppHeader() {
   );
 }
 
+/** Whether the signed-in person works at a school (Rasikh WS3), to show the School link. */
+function useIsSchoolStaff(): boolean {
+  const [yes, setYes] = useState(false);
+  useEffect(() => {
+    schoolsApi.me().then((m) => setYes(staffSchools(m).size > 0), () => setYes(false));
+  }, []);
+  return yes;
+}
+
 /** Student switcher, course switcher and account links. <details> keeps it working without extra state. */
 function AccountMenu({ student }: { student: Student | null }) {
   const { me } = useMe();
   const t = useT();
   const others = me.students.filter((s) => s.consents.guardian_consent && s.id !== student?.id);
   const parent = me.account_type === "parent";
+  const school = useIsSchoolStaff();
   return (
     <details className="group relative [&_summary::-webkit-details-marker]:hidden">
       <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border-2 border-primary ps-1 pe-3 text-sm font-medium">
@@ -136,6 +147,11 @@ function AccountMenu({ student }: { student: Student | null }) {
           <li>
             <a href="/app/privacy" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.privacy")}</a>
           </li>
+          {school && (
+            <li>
+              <a href="/app/school" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.school")}</a>
+            </li>
+          )}
           {me.role === "admin" && (
             <li>
               <a href="/app/admin" className="flex min-h-11 items-center rounded-full px-4 font-medium text-primary hover:bg-[#333]">{t("nav.admin")}</a>
