@@ -5,48 +5,44 @@ import { Copy, Pencil, Plus, Power, Search, Trash2, X } from "lucide-react";
 import { ApiError, api, get, newKey, post, put } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { Button, ErrorNote } from "@/components/ui";
-import { accessLength, price, usd, type SitePackage } from "@/lib/packages";
+import { accessLengthKey, price, usd, type SitePackage } from "@/lib/packages";
+import { useT } from "@/components/i18n-provider";
+import type { T } from "@/lib/i18n";
 
 // Admin, for the owner (role "admin", set with `deploy/account.sh make-admin <email>`). Laid out
 // like Mock Test Room's: one page, tabs along the top, plain forms. The server checks the role on
 // every call; this page only hides itself from everyone else.
 
 type Tab = "overview" | "orders" | "codes" | "packages" | "students" | "used";
-const TABS: { key: Tab; label: string }[] = [
-  { key: "overview", label: "Overview" },
-  { key: "orders", label: "Orders" },
-  { key: "codes", label: "Voucher codes" },
-  { key: "packages", label: "Packages and prices" },
-  { key: "students", label: "Students" },
-  { key: "used", label: "Codes used" },
-];
+const TABS: Tab[] = ["overview", "orders", "codes", "packages", "students", "used"];
 
 export default function Admin() {
   const { me } = useMe();
+  const t = useT();
   const [tab, setTab] = useState<Tab>("overview");
   if (me.role !== "admin") {
     return (
       <div className="flex flex-col gap-3">
-        <h1 className="font-display text-5xl uppercase leading-[0.85]">Admin</h1>
-        <p className="text-muted-foreground">This page is for the owner&apos;s account only.</p>
+        <h1 className="font-display text-5xl uppercase leading-[0.85]">{t("admin.title")}</h1>
+        <p className="text-muted-foreground">{t("admin.ownerOnly")}</p>
       </div>
     );
   }
   return (
     // Wider than the student pages: tables need the room.
     <div className="relative left-1/2 w-[min(72rem,calc(100vw-2rem))] -translate-x-1/2"> {/* i18n-lint-ignore: centring, not direction */}
-      <h1 className="font-display text-6xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">Admin</h1>
-      <p className="mt-2 text-muted-foreground">Orders, packages, prices and voucher codes. Only you can see this page.</p>
-      <div role="tablist" aria-label="Admin" className="-mx-1 mt-6 flex gap-2 overflow-x-auto px-1 pb-1">
-        {TABS.map((t) => (
+      <h1 className="font-display text-6xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">{t("admin.title")}</h1>
+      <p className="mt-2 text-muted-foreground">{t("admin.intro")}</p>
+      <div role="tablist" aria-label={t("admin.title")} className="-mx-1 mt-6 flex gap-2 overflow-x-auto px-1 pb-1">
+        {TABS.map((key) => (
           <button
-            key={t.key}
+            key={key}
             role="tab"
-            aria-selected={tab === t.key}
-            onClick={() => setTab(t.key)}
-            className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-medium ${tab === t.key ? "bg-primary text-primary-foreground" : "bg-card text-heading hover:bg-[#333]"}`}
+            aria-selected={tab === key}
+            onClick={() => setTab(key)}
+            className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-medium ${tab === key ? "bg-primary text-primary-foreground" : "bg-card text-heading hover:bg-[#333]"}`}
           >
-            {t.label}
+            {t(`admin.tab.${key}`)}
           </button>
         ))}
       </div>
@@ -62,17 +58,18 @@ export default function Admin() {
   );
 }
 
-function useLoad<T>(path: string): [T | null, string | null, () => Promise<void>] {
-  const [data, setData] = useState<T | null>(null);
+function useLoad<D>(path: string): [D | null, string | null, () => Promise<void>] {
+  const t = useT();
+  const [data, setData] = useState<D | null>(null);
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(async () => {
     try {
-      setData(await get<T>(path));
+      setData(await get<D>(path));
       setError(null);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not load.");
+      setError(e instanceof ApiError ? e.message : t("admin.loadFailed"));
     }
-  }, [path]);
+  }, [path, t]);
   useEffect(() => {
     void load();
   }, [load]);
@@ -80,8 +77,12 @@ function useLoad<T>(path: string): [T | null, string | null, () => Promise<void>
 }
 
 const panel = "rounded-[var(--radius-lg)] bg-card p-5 md:p-6";
+const len = (days: number | null, t: T) => {
+  const l = accessLengthKey(days);
+  return t(`pkgs.length.${l.key}`, { n: l.n });
+};
 const input = "min-h-11 w-full min-w-0 rounded-2xl border-2 border-border bg-background px-3 text-heading";
-const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+const day = (iso: string) => new Date(iso).toLocaleDateString(typeof document === "undefined" ? undefined : document.documentElement.lang || undefined, { day: "numeric", month: "short", year: "numeric" });
 
 // ------------------------------------------------------------------ Overview
 type OverviewData = {
@@ -90,31 +91,32 @@ type OverviewData = {
   paid: number; needs_attention: number; refunded: number; disputed: number; pending: number;
 };
 
-function Overview({ go }: { go: (t: Tab) => void }) {
+function Overview({ go }: { go: (tab: Tab) => void }) {
+  const t = useT();
   const [d, error] = useLoad<OverviewData>("/admin/overview");
-  if (!d) return error ? <ErrorNote message={error} /> : <p>Loading…</p>;
+  if (!d) return error ? <ErrorNote message={error} /> : <p>{t("common.loading")}</p>;
   const tiles: { label: string; value: string; note: string; tab?: Tab }[] = [
-    { label: "Revenue", value: usd(d.revenue_cents), note: `${d.paid} paid · ${d.refunded} refunded · ${d.disputed} disputed`, tab: "orders" },
-    { label: "Needs you", value: String(d.needs_attention), note: d.needs_attention ? "Paid, but no package given. Open Orders." : "Nothing is waiting", tab: "orders" },
-    { label: "Given with codes", value: usd(d.discount_cents), note: `${d.codes_used} ${d.codes_used === 1 ? "code" : "codes"} used`, tab: "used" },
-    { label: "Students", value: String(d.students), note: `${d.students_with_package} with a package · ${d.accounts} accounts`, tab: "students" },
-    { label: "Live codes", value: String(d.live_codes), note: `of ${d.all_codes}`, tab: "codes" },
+    { label: t("admin.ov.revenue"), value: usd(d.revenue_cents), note: t("admin.ov.revenueNote", { paid: d.paid, refunded: d.refunded, disputed: d.disputed }), tab: "orders" },
+    { label: t("admin.ov.needsYou"), value: String(d.needs_attention), note: d.needs_attention ? t("admin.ov.needsNote") : t("admin.ov.nothing"), tab: "orders" },
+    { label: t("admin.ov.given"), value: usd(d.discount_cents), note: t(d.codes_used === 1 ? "admin.ov.codeUsed" : "admin.ov.codesUsed", { n: d.codes_used }), tab: "used" },
+    { label: t("admin.tab.students"), value: String(d.students), note: t("admin.ov.studentsNote", { n: d.students_with_package, accounts: d.accounts }), tab: "students" },
+    { label: t("admin.ov.live"), value: String(d.live_codes), note: t("admin.ov.of", { n: d.all_codes }), tab: "codes" },
   ];
   return (
     <div className="flex flex-col gap-4">
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {tiles.map((t) => (
-          <li key={t.label}>
-            <button onClick={() => t.tab && go(t.tab)} disabled={!t.tab} className={`${panel} w-full text-start enabled:hover:ring-2 enabled:hover:ring-primary`}>
-              <span className="eyebrow text-muted-foreground">{t.label}</span>
-              <span className="mt-2 block font-display text-5xl leading-none text-heading">{t.value}</span>
-              <span className="mt-2 block text-sm text-muted-foreground">{t.note}</span>
+        {tiles.map((tile) => (
+          <li key={tile.label}>
+            <button onClick={() => tile.tab && go(tile.tab)} disabled={!tile.tab} className={`${panel} w-full text-start enabled:hover:ring-2 enabled:hover:ring-primary`}>
+              <span className="eyebrow text-muted-foreground">{tile.label}</span>
+              <span className="mt-2 block font-display text-5xl leading-none text-heading">{tile.value}</span>
+              <span className="mt-2 block text-sm text-muted-foreground">{tile.note}</span>
             </button>
           </li>
         ))}
       </ul>
       <p className="text-sm text-muted-foreground">
-        Orders shows every payment, what each student has used (for the 20% refund rule), and lets you give a package or refund by hand. You can also give a package under Students.
+        {t("admin.ov.help")}
       </p>
     </div>
   );
@@ -130,12 +132,13 @@ type Form = { code: string; kind: "percent" | "amount"; amount: string; package_
 
 const today = () => new Date().toISOString().slice(0, 10);
 const blank = (): Form => ({ code: "", kind: "percent", amount: "100", package_ids: [], starts_on: today(), ends_on: "", max_uses: "0", note: "", active: true });
-const STATUS: Record<Voucher["status"], { label: string; cls: string }> = {
-  live: { label: "Live", cls: "bg-primary text-primary-foreground" },
-  off: { label: "Off", cls: "bg-muted text-muted-foreground" },
-  scheduled: { label: "Starts later", cls: "border-2 border-hairline text-heading" },
-  expired: { label: "Expired", cls: "bg-muted text-muted-foreground" },
-  used_up: { label: "Used up", cls: "bg-muted text-muted-foreground" },
+// Labels are admin.status.<key> in web/messages.
+const STATUS: Record<Voucher["status"], string> = {
+  live: "bg-primary text-primary-foreground",
+  off: "bg-muted text-muted-foreground",
+  scheduled: "border-2 border-hairline text-heading",
+  expired: "bg-muted text-muted-foreground",
+  used_up: "bg-muted text-muted-foreground",
 };
 
 function toBody(f: Form) {
@@ -155,6 +158,7 @@ function fromVoucher(v: Voucher, copy = false): Form {
 }
 
 function Codes() {
+  const t = useT();
   const [data, error, load] = useLoad<{ vouchers: Voucher[] }>("/admin/vouchers");
   const [pk] = useLoad<{ packages: SitePackage[] }>("/admin/packages");
   const sold = (pk?.packages ?? []).filter((p) => p.kind !== "free");
@@ -162,7 +166,7 @@ function Codes() {
   const [editing, setEditing] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  const names = (ids: string[]) => (ids.length ? ids.map((i) => sold.find((p) => p.id === i)?.name ?? i).join(", ") : "All packages");
+  const names = (ids: string[]) => (ids.length ? ids.map((i) => sold.find((p) => p.id === i)?.name ?? i).join(t("tracker.listJoin")) : t("admin.allPackages"));
   const set = (k: keyof Form, v: unknown) => setForm((f) => ({ ...f, [k]: v }));
 
   async function save(e: React.FormEvent) {
@@ -173,12 +177,12 @@ function Codes() {
       const v = editing
         ? await put<Voucher>(`/admin/vouchers/${editing}`, toBody(form))
         : await post<Voucher>("/admin/vouchers", toBody(form));
-      setMsg(editing ? `${v.code} saved.` : `${v.code} created. Give it out as it is.`);
+      setMsg(editing ? t("admin.code.saved", { code: v.code }) : t("admin.code.created", { code: v.code }));
       setForm(blank());
       setEditing(null);
       await load();
     } catch (e2) {
-      setErr(e2 instanceof ApiError ? e2.message : "Could not save the code.");
+      setErr(e2 instanceof ApiError ? e2.message : t("admin.code.saveFailed"));
     }
   }
   async function act(fn: () => Promise<unknown>) {
@@ -188,7 +192,7 @@ function Codes() {
       await fn();
       await load();
     } catch (e2) {
-      setErr(e2 instanceof ApiError ? e2.message : "That did not work.");
+      setErr(e2 instanceof ApiError ? e2.message : t("admin.failed"));
     }
   }
 
@@ -196,43 +200,43 @@ function Codes() {
     <div className="flex flex-col gap-5">
       <form onSubmit={save} className={`${panel} flex flex-col gap-4`}>
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-xl font-semibold text-heading">{editing ? `Edit ${form.code}` : "Create a code"}</h2>
+          <h2 className="text-xl font-semibold text-heading">{editing ? t("admin.code.edit", { code: form.code }) : t("admin.code.create")}</h2>
           {editing && (
             <button type="button" onClick={() => { setEditing(null); setForm(blank()); }} className="inline-flex min-h-10 items-center gap-1 rounded-full px-3 text-sm hover:bg-[#333]">
-              <X aria-hidden className="size-4" /> Cancel
+              <X aria-hidden className="size-4" /> {t("admin.cancel")}
             </button>
           )}
         </div>
         <p className="text-sm text-muted-foreground">
-          100% off makes a package free, and the student gets it as soon as they type the code. Leave the code empty for a random one.
+          {t("admin.code.help")}
         </p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <L label="Code">
-            <input value={form.code} disabled={!!editing} onChange={(e) => set("code", e.target.value.toUpperCase())} placeholder="Empty for a random code" maxLength={32} className={`${input} font-mono uppercase placeholder:normal-case`} />
+          <L label={t("codeBox.code")}>
+            <input value={form.code} dir="ltr" disabled={!!editing} onChange={(e) => set("code", e.target.value.toUpperCase())} placeholder={t("admin.code.emptyRandom")} maxLength={32} className={`${input} font-mono uppercase placeholder:normal-case`} />
           </L>
-          <L label="Discount">
+          <L label={t("admin.discount")}>
             <span className="flex gap-2">
               <input type="number" min={1} max={form.kind === "percent" ? 100 : undefined} step={form.kind === "percent" ? 1 : 0.01} required value={form.amount} onChange={(e) => set("amount", e.target.value)} className={input} />
               <select value={form.kind} onChange={(e) => set("kind", e.target.value)} className={`${input} w-auto`}>
-                <option value="percent">% off</option>
-                <option value="amount">USD off</option>
+                <option value="percent">{t("admin.percentOff")}</option>
+                <option value="amount">{t("admin.usdOff")}</option>
               </select>
             </span>
           </L>
-          <L label="Starts">
+          <L label={t("admin.starts")}>
             <input type="date" value={form.starts_on} onChange={(e) => set("starts_on", e.target.value)} className={input} />
           </L>
-          <L label="Ends (optional)">
+          <L label={t("admin.ends")}>
             <input type="date" value={form.ends_on} onChange={(e) => set("ends_on", e.target.value)} className={input} />
           </L>
-          <L label="Total uses (0 = no limit)">
+          <L label={t("admin.totalUses")}>
             <input type="number" min={0} value={form.max_uses} onChange={(e) => set("max_uses", e.target.value)} className={input} />
           </L>
-          <L label="Note (who it is for)">
-            <input value={form.note} maxLength={120} onChange={(e) => set("note", e.target.value)} placeholder="e.g. Riverside School" className={input} />
+          <L label={t("admin.note")}>
+            <input value={form.note} maxLength={120} onChange={(e) => set("note", e.target.value)} placeholder={t("admin.notePlaceholder")} className={input} />
           </L>
           <fieldset className="sm:col-span-2">
-            <legend className="mb-1.5 text-sm font-medium text-heading">Works on (none ticked = all packages)</legend>
+            <legend className="mb-1.5 text-sm font-medium text-heading">{t("admin.worksOnHelp")}</legend>
             <span className="flex flex-wrap gap-2">
               {sold.map((p) => {
                 const on = form.package_ids.includes(p.id);
@@ -248,21 +252,21 @@ function Codes() {
         </div>
         <ErrorNote message={err} />
         {msg && <p role="status" className="rounded-2xl bg-muted px-4 py-3 text-heading">{msg}</p>}
-        <Button type="submit" className="sm:w-fit">{editing ? "Save code" : "Create code"}</Button>
+        <Button type="submit" className="sm:w-fit">{editing ? t("admin.code.save") : t("admin.code.createBtn")}</Button>
       </form>
 
       <p className="text-sm text-muted-foreground">
-        A code that has been used keeps its discount (duplicate it to offer a different one) and can be switched off but not deleted.
+        {t("admin.code.usedHelp")}
       </p>
       {error && <ErrorNote message={error} />}
-      {data && data.vouchers.length === 0 && <p className={panel}>No codes yet.</p>}
+      {data && data.vouchers.length === 0 && <p className={panel}>{t("admin.code.none")}</p>}
       {data && data.vouchers.length > 0 && (
         <div className="overflow-x-auto rounded-[var(--radius-lg)] bg-card">
           <table className="w-full min-w-[52rem] text-start text-sm">
             <thead className="text-muted-foreground">
               <tr className="border-b border-hairline">
-                {["Code", "Discount", "Works on", "Dates", "Used", "Status", ""].map((h) => (
-                  <th key={h} scope="col" className="p-3 font-medium">{h}</th>
+                {[t("codeBox.code"), t("admin.discount"), t("admin.worksOn"), t("admin.dates"), t("admin.usedCol"), t("admin.statusCol"), ""].map((h, i) => (
+                  <th key={i} scope="col" className="p-3 font-medium">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -270,21 +274,21 @@ function Codes() {
               {data.vouchers.map((v) => (
                 <tr key={v.id} className="border-b border-hairline last:border-0 align-top">
                   <th scope="row" className="p-3 font-normal">
-                    <span className="block font-mono font-semibold text-heading">{v.code}</span>
+                    <span dir="ltr" className="block font-mono font-semibold text-heading">{v.code}</span>
                     {v.note && <span className="text-muted-foreground">{v.note}</span>}
                   </th>
-                  <td className="p-3 text-heading">{v.kind === "percent" ? (v.value === 100 ? "Free" : `${v.value}%`) : usd(v.value)}</td>
+                  <td className="p-3 text-heading">{v.kind === "percent" ? (v.value === 100 ? t("admin.free") : `${v.value}%`) : usd(v.value)}</td>
                   <td className="p-3">{names(v.package_ids)}</td>
-                  <td className="p-3">{day(v.starts_on)} – {v.ends_on ? day(v.ends_on) : "no end"}</td>
+                  <td className="p-3">{t("admin.range", { from: day(v.starts_on), to: v.ends_on ? day(v.ends_on) : t("admin.noEnd") })}</td>
                   <td className="p-3 tabular-nums">{v.uses}{v.max_uses ? ` / ${v.max_uses}` : ""}</td>
-                  <td className="p-3"><span className={`eyebrow rounded-full px-2.5 py-1 text-[0.7rem] ${STATUS[v.status].cls}`}>{STATUS[v.status].label}</span></td>
+                  <td className="p-3"><span className={`eyebrow rounded-full px-2.5 py-1 text-[0.7rem] ${STATUS[v.status]}`}>{t(`admin.status.${v.status}`)}</span></td>
                   <td className="p-3">
                     <span className="flex justify-end gap-1">
-                      <IconBtn label={`Edit ${v.code}`} onClick={() => { setEditing(v.id); setForm(fromVoucher(v)); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Pencil /></IconBtn>
-                      <IconBtn label={`Duplicate ${v.code}`} onClick={() => { setEditing(null); setForm(fromVoucher(v, true)); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Copy /></IconBtn>
-                      <IconBtn label={v.active ? `Switch ${v.code} off` : `Switch ${v.code} on`} onClick={() => act(() => put(`/admin/vouchers/${v.id}`, { ...toBody(fromVoucher(v)), active: !v.active }))}><Power /></IconBtn>
+                      <IconBtn label={t("admin.code.edit", { code: v.code })} onClick={() => { setEditing(v.id); setForm(fromVoucher(v)); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Pencil /></IconBtn>
+                      <IconBtn label={t("admin.code.duplicate", { code: v.code })} onClick={() => { setEditing(null); setForm(fromVoucher(v, true)); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Copy /></IconBtn>
+                      <IconBtn label={v.active ? t("admin.code.switchOff", { code: v.code }) : t("admin.code.switchOn", { code: v.code })} onClick={() => act(() => put(`/admin/vouchers/${v.id}`, { ...toBody(fromVoucher(v)), active: !v.active }))}><Power /></IconBtn>
                       {v.uses === 0 && (
-                        <IconBtn label={`Delete ${v.code}`} danger onClick={() => act(() => api("DELETE", `/admin/vouchers/${v.id}`))}><Trash2 /></IconBtn>
+                        <IconBtn label={t("admin.code.delete", { code: v.code })} danger onClick={() => act(() => api("DELETE", `/admin/vouchers/${v.id}`))}><Trash2 /></IconBtn>
                       )}
                     </span>
                   </td>
@@ -302,6 +306,7 @@ function Codes() {
 type Row = Omit<SitePackage, "price_cents" | "access_days" | "bullets"> & { price: string; days: string; bulletText: string; isNew?: boolean };
 
 function Packages() {
+  const t = useT();
   const [data, error, load] = useLoad<{ packages: SitePackage[]; features: Record<string, string> }>("/admin/packages");
   const [rows, setRows] = useState<Row[]>([]);
   const [msg, setMsg] = useState<string | null>(null);
@@ -323,10 +328,10 @@ function Packages() {
           highlight: r.highlight, active: r.active, sort: r.sort,
         })),
       });
-      setMsg("Saved. The Packages page shows the change within a minute. Students keep what they already have.");
+      setMsg(t("admin.pk.saved"));
       await load();
     } catch (e) {
-      setErr(e instanceof ApiError ? e.message : "Could not save.");
+      setErr(e instanceof ApiError ? e.message : t("admin.saveFailed"));
     }
   }
   function add(kind: "plan" | "addon") {
@@ -334,16 +339,15 @@ function Packages() {
     setRows((r) => [...r, { id: `${kind}_${n}`, kind, name: "", label: "", summary: "", price: "0", days: "30", features: [], bulletText: "", highlight: false, active: false, sort: n * 10, isNew: true }]);
   }
 
-  if (!data) return error ? <ErrorNote message={error} /> : <p>Loading…</p>;
+  if (!data) return error ? <ErrorNote message={error} /> : <p>{t("common.loading")}</p>;
   const groups: { title: string; kinds: SitePackage["kind"][] }[] = [
-    { title: "Free and study plans", kinds: ["free", "plan"] },
-    { title: "Add-ons", kinds: ["addon"] },
+    { title: t("admin.pk.plans"), kinds: ["free", "plan"] },
+    { title: t("admin.pk.addons"), kinds: ["addon"] },
   ];
   return (
     <div className="flex flex-col gap-5">
       <p className="text-sm text-muted-foreground">
-        Everything about a package is set here: its name, price in USD, how long it lasts, what it unlocks and the lines students read.
-        A change applies to new codes and purchases from the moment you save. Anything a student already has keeps its own end date.
+        {t("admin.pk.help")}
       </p>
       <SiblingsDiscount />
       {groups.map((g) => (
@@ -352,23 +356,23 @@ function Packages() {
           {rows.map((r, i) =>
             g.kinds.includes(r.kind) ? (
               <div key={r.id} className={`${panel} grid gap-3 md:grid-cols-[1fr_1fr_8rem_8rem]`}>
-                <L label="Name"><input value={r.name} onChange={(e) => set(i, "name", e.target.value)} maxLength={60} className={input} /></L>
-                <L label="Label on the card"><input value={r.label} onChange={(e) => set(i, "label", e.target.value)} maxLength={40} placeholder="e.g. Most popular" className={input} /></L>
-                <L label="Price (USD)">
+                <L label={t("admin.pk.name")}><input value={r.name} onChange={(e) => set(i, "name", e.target.value)} maxLength={60} className={input} /></L>
+                <L label={t("admin.pk.label")}><input value={r.label} onChange={(e) => set(i, "label", e.target.value)} maxLength={40} placeholder={t("admin.pk.labelPlaceholder")} className={input} /></L>
+                <L label={t("admin.pk.price")}>
                   <input type="number" min={0} step={0.01} disabled={r.kind === "free"} value={r.price} onChange={(e) => set(i, "price", e.target.value)} className={input} />
                 </L>
-                <L label="Lasts (days)">
-                  {r.kind === "free" ? <span className="flex min-h-11 items-center text-muted-foreground">Always</span> : (
+                <L label={t("admin.pk.lasts")}>
+                  {r.kind === "free" ? <span className="flex min-h-11 items-center text-muted-foreground">{t("admin.pk.always")}</span> : (
                     <input type="number" min={1} value={r.days} onChange={(e) => set(i, "days", e.target.value)} className={input} />
                   )}
                 </L>
-                <L label="One line under the price"><input value={r.summary} onChange={(e) => set(i, "summary", e.target.value)} maxLength={200} className={input} /></L>
-                <L label="What students read (one per line)">
+                <L label={t("admin.pk.summary")}><input value={r.summary} onChange={(e) => set(i, "summary", e.target.value)} maxLength={200} className={input} /></L>
+                <L label={t("admin.pk.bullets")}>
                   <textarea value={r.bulletText} rows={3} onChange={(e) => set(i, "bulletText", e.target.value)} className={`${input} py-2`} />
                 </L>
                 <fieldset className="md:col-span-2">
-                  <legend className="mb-1.5 text-sm font-medium text-heading">Unlocks</legend>
-                  {r.kind === "free" ? <span className="text-sm text-muted-foreground">Everything free. Nothing to unlock.</span> : (
+                  <legend className="mb-1.5 text-sm font-medium text-heading">{t("admin.pk.unlocks")}</legend>
+                  {r.kind === "free" ? <span className="text-sm text-muted-foreground">{t("admin.pk.nothingToUnlock")}</span> : (
                     <span className="flex flex-wrap gap-2">
                       {Object.entries(data.features).map(([key, label]) => {
                         const on = r.features.includes(key);
@@ -383,24 +387,24 @@ function Packages() {
                   )}
                 </fieldset>
                 <div className="flex flex-wrap items-end gap-4 md:col-span-4">
-                  <Check label="On sale (shown on the Packages page)" checked={r.active} disabled={r.kind === "free"} onChange={(v) => set(i, "active", v)} />
-                  <Check label="Highlight this card" checked={r.highlight} onChange={(v) => set(i, "highlight", v)} />
+                  <Check label={t("admin.pk.onSale")} checked={r.active} disabled={r.kind === "free"} onChange={(v) => set(i, "active", v)} />
+                  <Check label={t("admin.pk.highlight")} checked={r.highlight} onChange={(v) => set(i, "highlight", v)} />
                   <span className="text-xs text-muted-foreground">
-                    {r.kind === "free" ? "Free tier" : `${usd(Math.round(Number(r.price || 0) * 100))} for ${accessLength(r.days ? Number(r.days) : null)}`} · id {r.id}
+                    {r.kind === "free" ? t("admin.pk.freeTier") : t("admin.pk.priceFor", { price: usd(Math.round(Number(r.price || 0) * 100)), length: len(r.days ? Number(r.days) : null, t) })} · <span dir="ltr">id {r.id}</span>
                   </span>
                 </div>
               </div>
             ) : null,
           )}
           <button onClick={() => add(g.kinds.includes("plan") ? "plan" : "addon")} className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border-2 border-dashed border-hairline px-4 text-sm font-medium text-heading hover:border-primary">
-            <Plus aria-hidden className="size-4" /> {g.kinds.includes("plan") ? "Add a plan" : "Add an add-on"}
+            <Plus aria-hidden className="size-4" /> {g.kinds.includes("plan") ? t("admin.pk.addPlan") : t("admin.pk.addAddon")}
           </button>
         </section>
       ))}
       <ErrorNote message={err} />
       {msg && <p role="status" className="rounded-2xl bg-muted px-4 py-3 text-heading">{msg}</p>}
       <div className="pb-safe sticky bottom-24 md:bottom-4">
-        <Button onClick={save} className="w-full">Save packages</Button>
+        <Button onClick={save} className="w-full">{t("admin.pk.save")}</Button>
       </div>
     </div>
   );
@@ -415,6 +419,7 @@ type Account = {
 function Students() {
   const [q, setQ] = useState("");
   const [query, setQuery] = useState("");
+  const t = useT();
   const [data, error, load] = useLoad<{ accounts: Account[] }>(`/admin/students?q=${encodeURIComponent(query)}`);
   const [pk] = useLoad<{ packages: SitePackage[] }>("/admin/packages");
   const sold = (pk?.packages ?? []).filter((p) => p.kind !== "free");
@@ -426,7 +431,7 @@ function Students() {
       await post(`/admin/students/${sid}/packages`, { package_id: pkg }, newKey("give"));
       await load();
     } catch (e) {
-      setErr(e instanceof ApiError ? e.message : "Could not give the package.");
+      setErr(e instanceof ApiError ? e.message : t("admin.st.giveFailed"));
     }
   }
   async function takeBack(gid: string) {
@@ -435,28 +440,28 @@ function Students() {
       await api("DELETE", `/admin/grants/${gid}`);
       await load();
     } catch (e) {
-      setErr(e instanceof ApiError ? e.message : "Could not take it back.");
+      setErr(e instanceof ApiError ? e.message : t("admin.st.takeBackFailed"));
     }
   }
 
   return (
     <div className="flex flex-col gap-4">
       <form onSubmit={(e) => { e.preventDefault(); setQuery(q); }} className="flex gap-2">
-        <label className="sr-only" htmlFor="admin-search">Search by email</label>
-        <input id="admin-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by email" className={`${input} rounded-full px-5`} />
-        <Button type="submit" variant="ghost"><Search aria-hidden className="size-4" /> Search</Button>
+        <label className="sr-only" htmlFor="admin-search">{t("admin.searchEmail")}</label>
+        <input id="admin-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("admin.searchEmail")} className={`${input} rounded-full px-5`} />
+        <Button type="submit" variant="ghost"><Search aria-hidden className="size-4" /> {t("admin.search")}</Button>
       </form>
       <ErrorNote message={err ?? error} />
-      {data?.accounts.length === 0 && <p className={panel}>No accounts found.</p>}
+      {data?.accounts.length === 0 && <p className={panel}>{t("admin.st.none")}</p>}
       {data?.accounts.map((a) => (
         <div key={a.id} className={panel}>
           <p className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="font-semibold text-heading">{a.email}</span>
+            <span dir="ltr" className="font-semibold text-heading">{a.email}</span>
             <span className="text-xs text-muted-foreground">
-              {a.account_type} · {a.status}{a.role === "admin" ? " · admin" : ""} · joined {day(a.created_at)}
+              {a.account_type} · {a.status}{a.role === "admin" ? " · admin" : ""} · {t("admin.st.joined", { date: day(a.created_at) })}
             </span>
           </p>
-          {a.students.length === 0 && <p className="mt-2 text-sm text-muted-foreground">No students yet.</p>}
+          {a.students.length === 0 && <p className="mt-2 text-sm text-muted-foreground">{t("admin.st.noStudents")}</p>}
           <ul className="mt-3 grid gap-2">
             {a.students.map((s) => (
               <li key={s.id} className="flex flex-col gap-2 rounded-2xl bg-background p-3 md:flex-row md:items-center md:justify-between">
@@ -464,11 +469,11 @@ function Students() {
                   <span className="font-medium text-heading">{s.nickname}</span>
                   <span className="text-sm text-muted-foreground"> · {s.age_band}</span>
                   <span className="mt-1 flex flex-wrap gap-1.5">
-                    {s.packages.length === 0 && <span className="text-sm text-muted-foreground">Free package</span>}
+                    {s.packages.length === 0 && <span className="text-sm text-muted-foreground">{t("admin.st.freePackage")}</span>}
                     {s.packages.map((g) => (
                       <span key={g.id} className="inline-flex items-center gap-1 rounded-full bg-muted py-1 ps-3 pe-1 text-xs text-heading">
-                        {g.name}{g.ends_at ? ` until ${day(g.ends_at)}` : ""}
-                        <button onClick={() => takeBack(g.id)} aria-label={`Take back ${g.name} from ${s.nickname}`} className="grid size-6 place-items-center rounded-full hover:bg-[#444]">
+                        {g.ends_at ? t("admin.st.until", { name: g.name, date: day(g.ends_at) }) : g.name}
+                        <button onClick={() => takeBack(g.id)} aria-label={t("admin.st.takeBack", { name: g.name, who: s.nickname })} className="grid size-6 place-items-center rounded-full hover:bg-[#444]">
                           <X aria-hidden className="size-3.5" />
                         </button>
                       </span>
@@ -486,15 +491,16 @@ function Students() {
 }
 
 function GiveMenu({ packages, onGive, who }: { packages: SitePackage[]; onGive: (id: string) => void; who: string }) {
+  const t = useT();
   const [pick, setPick] = useState("");
   return (
     <span className="flex gap-2">
-      <label className="sr-only" htmlFor={`give-${who}`}>Package to give {who}</label>
+      <label className="sr-only" htmlFor={`give-${who}`}>{t("admin.st.packageFor", { who })}</label>
       <select id={`give-${who}`} value={pick} onChange={(e) => setPick(e.target.value)} className={`${input} rounded-full`}>
-        <option value="">Give a package…</option>
+        <option value="">{t("admin.st.givePick")}</option>
         {packages.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
       </select>
-      <Button variant="ghost" disabled={!pick} onClick={() => { onGive(pick); setPick(""); }} className="px-4">Give</Button>
+      <Button variant="ghost" disabled={!pick} onClick={() => { onGive(pick); setPick(""); }} className="px-4">{t("admin.st.give")}</Button>
     </span>
   );
 }
@@ -508,15 +514,14 @@ type OrderRowT = {
   price_cents: number; discount_cents: number; amount_cents: number; refunded_cents: number; created_at: string; paid_at: string | null;
   usage: { percent: number; basis: string; refundable: boolean }; can_fulfil: boolean; can_refund: boolean;
 };
-const ORDER_STATUS: Record<string, string> = {
-  pending: "Waiting for payment", paid: "Paid", paid_unfulfilled: "Paid, needs you", expired: "Expired",
-  failed: "Failed", refunded: "Refunded", disputed: "Disputed",
-};
+// Labels are admin.order.<status> in web/messages.
+const ORDER_STATUS = ["pending", "paid", "paid_unfulfilled", "expired", "failed", "refunded", "disputed"];
 const PAGE = 50;
 
 /** Every order, newest first. Money and access are decided on the server; the buttons here only
  *  ask it to give a package or refund. Refund asks twice and carries an Idempotency-Key. */
 function Orders() {
+  const t = useT();
   const [status, setStatus] = useState("");
   const [q, setQ] = useState("");
   const [query, setQuery] = useState("");
@@ -540,63 +545,63 @@ function Orders() {
       setSure(null);
       await load();
     } catch (e) {
-      setErr(e instanceof ApiError ? e.message : "That did not work. Try again.");
+      setErr(e instanceof ApiError ? e.message : t("admin.failedRetry"));
     }
   }
 
   return (
     <div className="flex flex-col gap-4">
       <form onSubmit={(e) => { e.preventDefault(); setOffset(0); setQuery(q); }} className="flex flex-wrap gap-2">
-        <label className="sr-only" htmlFor="orders-status">Status</label>
+        <label className="sr-only" htmlFor="orders-status">{t("admin.statusCol")}</label>
         <select id="orders-status" value={status} onChange={(e) => { setOffset(0); setStatus(e.target.value); }} className={`${input} w-auto rounded-full px-4`}>
-          <option value="">All orders</option>
-          {Object.entries(ORDER_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          <option value="">{t("admin.or.all")}</option>
+          {ORDER_STATUS.map((k) => <option key={k} value={k}>{t(`admin.order.${k}`)}</option>)}
         </select>
-        <label className="sr-only" htmlFor="orders-search">Search by email</label>
-        <input id="orders-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by email" className={`${input} min-w-48 flex-1 rounded-full px-5`} />
-        <Button type="submit" variant="ghost"><Search aria-hidden className="size-4" /> Search</Button>
+        <label className="sr-only" htmlFor="orders-search">{t("admin.searchEmail")}</label>
+        <input id="orders-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("admin.searchEmail")} className={`${input} min-w-48 flex-1 rounded-full px-5`} />
+        <Button type="submit" variant="ghost"><Search aria-hidden className="size-4" /> {t("admin.search")}</Button>
       </form>
       <ErrorNote message={err ?? error} />
-      {data && data.orders.length === 0 && <p className={panel}>No orders yet.</p>}
+      {data && data.orders.length === 0 && <p className={panel}>{t("admin.or.none")}</p>}
       {data && data.orders.length > 0 && (
         <div className="overflow-x-auto rounded-[var(--radius-lg)] bg-card">
           <table className="w-full min-w-[56rem] text-start text-sm">
-            <caption className="sr-only">Orders, newest first</caption>
+            <caption className="sr-only">{t("admin.or.caption")}</caption>
             <thead className="text-muted-foreground">
               <tr className="border-b border-hairline">
-                {["Order", "Account and student", "Package", "Status", "Paid", "Used", "Actions"].map((h) => <th key={h} scope="col" className="p-3 font-medium">{h}</th>)}
+                {[t("admin.or.order"), t("admin.or.account"), t("pkgs.package"), t("admin.statusCol"), t("admin.order.paid"), t("admin.usedCol"), t("admin.or.actions")].map((h, i) => <th key={i} scope="col" className="p-3 font-medium">{h}</th>)}
               </tr>
             </thead>
             <tbody>
               {data.orders.map((o) => (
                 <tr key={o.id} className="border-b border-hairline align-top last:border-0">
-                  <td className="p-3"><span className="font-mono text-heading">{o.ref}</span><br />{day(o.created_at)}</td>
-                  <td className="p-3">{o.email}<br /><span className="text-muted-foreground">{o.student || "student deleted"}</span></td>
+                  <td className="p-3"><span dir="ltr" className="font-mono text-heading">{o.ref}</span><br />{day(o.created_at)}</td>
+                  <td className="p-3"><span dir="ltr">{o.email}</span><br /><span className="text-muted-foreground">{o.student || t("admin.or.studentDeleted")}</span></td>
                   <td className="p-3">{o.package}</td>
                   <td className="p-3">
-                    <span className={`rounded-full px-2.5 py-1 text-xs ${o.status === "paid_unfulfilled" ? "bg-primary text-primary-foreground" : "bg-muted text-heading"}`}>{ORDER_STATUS[o.status] ?? o.status}</span>
+                    <span className={`rounded-full px-2.5 py-1 text-xs ${o.status === "paid_unfulfilled" ? "bg-primary text-primary-foreground" : "bg-muted text-heading"}`}>{ORDER_STATUS.includes(o.status) ? t(`admin.order.${o.status}`) : o.status}</span>
                     {o.note && <span className="mt-1 block text-xs text-muted-foreground">{o.note}</span>}
                   </td>
                   <td className="p-3 tabular-nums text-heading">
                     {usd(o.amount_cents)}
-                    {o.discount_cents > 0 && <span className="block text-xs text-muted-foreground">{usd(o.discount_cents)} off</span>}
-                    {o.refunded_cents > 0 && <span className="block text-xs text-muted-foreground">{usd(o.refunded_cents)} refunded</span>}
+                    {o.discount_cents > 0 && <span className="block text-xs text-muted-foreground">{t("admin.or.off", { amount: usd(o.discount_cents) })}</span>}
+                    {o.refunded_cents > 0 && <span className="block text-xs text-muted-foreground">{t("admin.or.refunded", { amount: usd(o.refunded_cents) })}</span>}
                   </td>
                   <td className="p-3 tabular-nums">
                     {o.paid_at ? (
-                      <span title="The 20% rule in the Terms" className={o.usage.refundable ? "text-heading" : "text-danger"}>
-                        {o.usage.percent}%{o.usage.refundable ? "" : " (over 20%)"}
+                      <span title={t("admin.or.rule")} className={o.usage.refundable ? "text-heading" : "text-danger"}>
+                        {o.usage.percent}%{o.usage.refundable ? "" : ` ${t("admin.or.over")}`}
                       </span>
                     ) : "–"}
                   </td>
                   <td className="p-3">
                     <span className="flex flex-wrap gap-2">
-                      {o.can_fulfil && <Button variant="ghost" onClick={() => act(o.id, "fulfil")}>Give package</Button>}
-                      {o.can_refund && sure !== o.id && <Button variant="ghost" onClick={() => setSure(o.id)}>Refund</Button>}
+                      {o.can_fulfil && <Button variant="ghost" onClick={() => act(o.id, "fulfil")}>{t("admin.or.give")}</Button>}
+                      {o.can_refund && sure !== o.id && <Button variant="ghost" onClick={() => setSure(o.id)}>{t("admin.or.refund")}</Button>}
                       {o.can_refund && sure === o.id && (
                         <>
-                          <Button onClick={() => act(o.id, "refund")}>Yes, refund {usd(o.amount_cents)}</Button>
-                          <Button variant="ghost" onClick={() => setSure(null)}>Cancel</Button>
+                          <Button onClick={() => act(o.id, "refund")}>{t("admin.or.yesRefund", { amount: usd(o.amount_cents) })}</Button>
+                          <Button variant="ghost" onClick={() => setSure(null)}>{t("admin.cancel")}</Button>
                         </>
                       )}
                     </span>
@@ -609,28 +614,29 @@ function Orders() {
       )}
       {data && data.total > PAGE && (
         <div className="flex items-center justify-between text-sm text-muted-foreground">
-          <Button variant="ghost" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE))}>Newer</Button>
-          <span>{offset + 1} to {Math.min(offset + PAGE, data.total)} of {data.total}</span>
-          <Button variant="ghost" disabled={offset + PAGE >= data.total} onClick={() => setOffset(offset + PAGE)}>Older</Button>
+          <Button variant="ghost" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE))}>{t("admin.or.newer")}</Button>
+          <span>{t("admin.or.page", { from: offset + 1, to: Math.min(offset + PAGE, data.total), total: data.total })}</span>
+          <Button variant="ghost" disabled={offset + PAGE >= data.total} onClick={() => setOffset(offset + PAGE)}>{t("admin.or.older")}</Button>
         </div>
       )}
       <p className="text-sm text-muted-foreground">
-        Refund returns the whole payment through Stripe and takes the package back. The usage figure follows the rule in the Terms (no refund once more than 20% is used); it is a guide, and the decision is yours.
+        {t("admin.or.help")}
       </p>
     </div>
   );
 }
 
 function CodesUsed() {
+  const t = useT();
   const [data, error] = useLoad<{ codes_used: Used[] }>("/admin/codes-used");
-  if (!data) return error ? <ErrorNote message={error} /> : <p>Loading…</p>;
-  if (data.codes_used.length === 0) return <p className={panel}>No codes have been used yet.</p>;
+  if (!data) return error ? <ErrorNote message={error} /> : <p>{t("common.loading")}</p>;
+  if (data.codes_used.length === 0) return <p className={panel}>{t("admin.cu.none")}</p>;
   return (
     <div className="overflow-x-auto rounded-[var(--radius-lg)] bg-card">
       <table className="w-full min-w-[40rem] text-start text-sm">
         <thead className="text-muted-foreground">
           <tr className="border-b border-hairline">
-            {["When", "Code", "Account", "Student", "Package", "Discount"].map((h) => <th key={h} scope="col" className="p-3 font-medium">{h}</th>)}
+            {[t("admin.cu.when"), t("codeBox.code"), t("admin.cu.account"), t("admin.cu.student"), t("pkgs.package"), t("admin.discount")].map((h, i) => <th key={i} scope="col" className="p-3 font-medium">{h}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -638,10 +644,10 @@ function CodesUsed() {
             <tr key={u.id} className="border-b border-hairline last:border-0">
               <td className="p-3">{day(u.at)}</td>
               <td className="p-3 font-mono text-heading">{u.code}</td>
-              <td className="p-3">{u.email}</td>
+              <td className="p-3" dir="ltr">{u.email}</td>
               <td className="p-3">{u.student}</td>
               <td className="p-3">{u.package_id}</td>
-              <td className="p-3 tabular-nums text-heading">{usd(u.discount_cents)} of {usd(u.price_cents)}</td>
+              <td className="p-3 tabular-nums text-heading">{t("admin.cu.of", { off: usd(u.discount_cents), price: usd(u.price_cents) })}</td>
             </tr>
           ))}
         </tbody>
@@ -656,6 +662,7 @@ type Siblings = { percent: number; rule: string; max_percent: number };
 /** The percent the second and later student of a family gets off. The server applies it at
  *  payment (billing/siblings.py); this card only sets the number. */
 function SiblingsDiscount() {
+  const t = useT();
   const [data, error, load] = useLoad<Siblings>("/admin/siblings-discount");
   const [value, setValue] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
@@ -673,23 +680,21 @@ function SiblingsDiscount() {
     setMsg(null);
     try {
       const r = await put<Siblings>("/admin/siblings-discount", { percent: n });
-      setMsg(r.percent === 0 ? "Saved. The siblings discount is switched off." : `Saved. Brothers and sisters now get ${r.percent}% off.`);
+      setMsg(r.percent === 0 ? t("admin.sib.savedOff") : t("admin.sib.saved", { percent: r.percent }));
       await load();
     } catch (e2) {
-      setErr(e2 instanceof ApiError ? e2.message : "Could not save.");
+      setErr(e2 instanceof ApiError ? e2.message : t("admin.saveFailed"));
     }
   }
 
   return (
     <form onSubmit={save} className={`${panel} flex flex-col gap-3`}>
-      <h2 className="font-display text-3xl uppercase leading-none">Siblings discount</h2>
+      <h2 className="font-display text-3xl uppercase leading-none">{t("admin.sib.title")}</h2>
       <p className="text-sm text-muted-foreground">
-        Taken off by itself at payment. The first student of a family to buy a study plan or the AI tutor pays the full price.
-        Every other student on the same parent account gets this percent off any study plan and any AI tutor package.
-        It never adds to a voucher code: the bigger of the two is used. Set 0 to switch it off.
+        {t("admin.sib.help")}
       </p>
       <div className="flex flex-wrap items-end gap-3">
-        <L label="Percent off">
+        <L label={t("admin.sib.percent")}>
           <input
             value={value}
             onChange={(e) => setValue(e.target.value)}
@@ -698,9 +703,9 @@ function SiblingsDiscount() {
             className={`${input} w-28`}
           />
         </L>
-        <Button type="submit" disabled={!valid || n === data.percent}>Save</Button>
+        <Button type="submit" disabled={!valid || n === data.percent}>{t("admin.save")}</Button>
         <span id="siblings-range" className="pb-3 text-sm text-muted-foreground">
-          0 to {data.max_percent}. Now: {data.percent === 0 ? "switched off" : `${data.percent}%`}.
+          {t("admin.sib.range", { max: data.max_percent, now: data.percent === 0 ? t("admin.sib.off") : `${data.percent}%` })}
         </span>
       </div>
       <ErrorNote message={err} />
