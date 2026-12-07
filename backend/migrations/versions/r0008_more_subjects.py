@@ -1,6 +1,7 @@
 """more subjects (Phase 3): standards in English as well as Arabic, a source language per
 framework, the technical stream; the learning loop keeps assignments, sittings and focus per
-subject
+subject, and so do the learner profile's (WS9) mastery snapshots, focus draws and suggestions:
+one focus draw per pupil, subject and week
 
 Existing rows are all Arabic (the only subject before this revision), so the new subject
 columns are filled with 'arabic' and then have no default: new rows must name their subject.
@@ -20,7 +21,12 @@ STREAMS_OLD = "stream is null or stream in ('literary','scientific')"
 STREAMS_NEW = "stream is null or stream in ('literary','scientific','technical')"
 NAMED = "name_ar is not null or name_en is not null"
 WORDED = "text_ar is not null or text_en is not null"
-LOOP_TABLES = ('learning_loop_assignments', 'learning_loop_sittings', 'learning_loop_focus')
+LOOP_TABLES = ('learning_loop_assignments', 'learning_loop_sittings', 'learning_loop_focus',
+               'learner_intelligence_mastery', 'learner_intelligence_focus_draws',
+               'learner_intelligence_suggestions')
+DRAW_UQ = 'uq_learner_intelligence_focus_draws_pupil_week'
+DRAWS = 'learner_intelligence_focus_draws'
+
 
 
 def upgrade() -> None:
@@ -42,9 +48,15 @@ def upgrade() -> None:
         op.add_column(table, sa.Column('subject', sa.String(length=24), server_default='arabic',
                                        nullable=False))
         op.alter_column(table, 'subject', server_default=None)
+    op.drop_constraint(DRAW_UQ, DRAWS, type_='unique')
+    op.create_unique_constraint(DRAW_UQ, DRAWS, ['pupil_id', 'class_id', 'subject', 'week_start',
+                                                 'method_version'])
 
 
 def downgrade() -> None:
+    op.drop_constraint(DRAW_UQ, DRAWS, type_='unique')
+    op.create_unique_constraint(DRAW_UQ, DRAWS, ['pupil_id', 'class_id', 'week_start',
+                                                 'method_version'])
     for table in LOOP_TABLES:
         op.drop_column(table, 'subject')
     op.drop_constraint(op.f('ck_standards_standards_stream'), 'standards_standards',

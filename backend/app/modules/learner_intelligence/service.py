@@ -44,16 +44,17 @@ from app.modules.policy.resolve import resolve
 from app.modules.policy.stamp import effective
 from app.modules.policy.store import ScopeChain, SettingStore
 from app.modules.schools.service import SchoolClass
+from app.modules.standards import subjects
 from app.modules.standards.provenance import Provenance
 from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.query import scoped
 from app.modules.tenancy.scopes import AUTHORITY_LEVELS, Level
 
 STAFF = (Role.TEACHER, Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN)
-# The learner profile is still Arabic-only: every read from the loop names this subject, so
-# English, maths, science and computing work never shapes an Arabic profile. Making the
-# profile per subject is a follow-up (Phase 3).
-SUBJECT = "arabic"
+# The learner profile is per subject: every row (snapshot, focus draw, suggestion) carries its
+# subject and every read from the loop names it, so maths work never shapes an Arabic profile.
+# Callers that name no subject get Arabic, the first loaded subject.
+DEFAULT_SUBJECT = "arabic"
 LOOKBACK_DAYS = 120  # answers older than this do not shape this week's profile
 FORTNIGHT_EPOCH = date(2023, 1, 1)  # a Sunday; fortnights count from here
 STUDY_AID_NOTE = ("A study aid from the pupil's own recent work, including practice. It plans "
@@ -135,13 +136,21 @@ class LearnerProfileService:
                 start -= timedelta(days=7)
         return start
 
+    @staticmethod
+    def _subject(subject: str) -> str:
+        try:
+            return subjects.require_loop(subject).code
+        except (subjects.UnknownSubject, subjects.NotInLoop) as e:
+            raise Refused(str(e)) from None
+
     # ---- the weekly run --------------------------------------------------------------------
 
-    def refresh_class(self, actor_id: UUID | None, class_id: UUID, now: datetime
-                      ) -> dict[str, Any]:
+    def refresh_class(self, actor_id: UUID | None, class_id: UUID, now: datetime,
+                      subject: str = DEFAULT_SUBJECT) -> dict[str, Any]:
         """Build this week's profiles, focus draws and suggestions for a class. `actor_id` is a
         member of staff, or None for the scheduled job. Idempotent: a pupil already drawn this
-        week is left as is."""
+        week is left as is. Each subject has its own draws."""
+        subject = self._subject(subject)
         c = self._class(class_id) if actor_id is None else self._require_staff(actor_id, class_id)
         chain = self.directory.scope_chain(class_id)
         org = c.organisation_id
@@ -155,19 +164,21 @@ class LearnerProfileService:
         pupils = sorted(self.directory.pupils_in(class_id), key=str)
         done = set(self.db.scalars(scoped(
             select(FocusDraw.pupil_id).where(FocusDraw.class_id == class_id,
+                                             FocusDraw.subject == subject,
                                              FocusDraw.week_start == week,
                                              FocusDraw.method_version == focus_rule.METHOD_VERSION),
             FocusDraw.organisation_id, {org})))
         todo = [p for p in pupils if p not in done]
-        evidence = self._evidence(org, todo, now)
-        below = self._below_minimum_latest(self.loop.check_results_for(org, todo, SUBJECT))
+        evidence = self._evidence(org, todo, now, subject)
+        below = self._below_minimum_latest(self.loop.check_results_for(org, todo, subject))
         statuses: dict[str, int] = {}
         for p in todo:
             ev = evidence.get(p, [])
             est = mastery.estimate(ev, profile, now)
             for m in est:
                 self.db.add(MasterySnapshot(
-                    organisation_id=org, pupil_id=p, standard_id=m.standard_id, week_start=week,
+                    organisation_id=org, pupil_id=p, subject=subject,
+                    standard_id=m.standard_id, week_start=week,
                     n=m.n, correct=m.correct, share=m.share, band=m.band, early=m.early,
                     secure=m.secure, review_due=m.review_due, method_version=m.method_version,
                     profile_key=m.profile_key))
@@ -180,35 +191,36 @@ class LearnerProfileService:
                 weights=self.standards.weights(related),
                 dependents=self.standards.dependents(related))
             d = focus_rule.draw(p, week, scored, count, signals.read(ev))
-            current = self.loop.active_focus(org, p, SUBJECT)
+            current = self.loop.active_focus(org, p, subject)
             if any(f.set_by == "teacher" for f in current):
                 status = "teacher_kept"
             elif approve_first:
                 status = "awaiting_teacher"
             else:
                 applied = self.loop.apply_rasikh_focus(
-                    org, p, SUBJECT, [(x.standard_id, x.reason) for x in d.picks],
+                    org, p, subject, [(x.standard_id, x.reason) for x in d.picks],
                     d.method_version, now)
                 status = "applied" if applied else "teacher_kept"
             statuses[status] = statuses.get(status, 0) + 1
             self.db.add(FocusDraw(
-                organisation_id=org, class_id=class_id, pupil_id=p, week_start=week,
-                method_version=d.method_version, mastery_version=mastery.METHOD_VERSION,
+                organisation_id=org, class_id=class_id, pupil_id=p, subject=subject,
+                week_start=week, method_version=d.method_version,
+                mastery_version=mastery.METHOD_VERSION,
                 signals_version=signals.SIGNALS_VERSION, profile_key=profile.key, seed=d.seed,
                 candidates=[_candidate_json(x) for x in d.candidates],
                 picks=[_pick_json(x) for x in d.picks], status=status,
                 settings_fingerprint=fingerprint, notify_at=notify_at))
         self.db.flush()
-        made = self._suggest(c, chain, week, pupils)
-        return {"class_id": str(class_id), "week_start": week.isoformat(),
+        made = self._suggest(c, chain, week, pupils, subject)
+        return {"class_id": str(class_id), "subject": subject, "week_start": week.isoformat(),
                 "drawn": len(todo), "already_drawn": len(done), "statuses": statuses,
                 "suggestions_made": made, "notify_at": notify_at.isoformat()}
 
-    def _evidence(self, org: UUID, pupils: Sequence[UUID], now: datetime
+    def _evidence(self, org: UUID, pupils: Sequence[UUID], now: datetime, subject: str
                   ) -> dict[UUID, list[mastery.Evidence]]:
         out: dict[UUID, list[mastery.Evidence]] = {}
         rows: list[EvidenceRow] = self.loop.evidence_for(
-            org, pupils, now - timedelta(days=LOOKBACK_DAYS), SUBJECT)
+            org, pupils, now - timedelta(days=LOOKBACK_DAYS), subject)
         for r in rows:
             out.setdefault(r.pupil_id, []).append(mastery.Evidence(
                 r.standard_id, r.is_correct, r.at, r.difficulty, r.hints_used, r.rapid_guess,
@@ -227,11 +239,11 @@ class LearnerProfileService:
                 out.setdefault(r.pupil_id, set()).add(r.standard_id)
         return out
 
-    def _focus_map(self, org: UUID, class_id: UUID, week: date, pupils: Sequence[UUID]
-                   ) -> dict[UUID, list[tuple[UUID, str]]]:
+    def _focus_map(self, org: UUID, class_id: UUID, week: date, pupils: Sequence[UUID],
+                   subject: str) -> dict[UUID, list[tuple[UUID, str]]]:
         """Each pupil's focus as the teacher should plan for it: the active focus, or the
         suggestion waiting for the teacher's approval."""
-        waiting = {d.pupil_id: d for d in self._draws(org, class_id, week)
+        waiting = {d.pupil_id: d for d in self._draws(org, class_id, week, subject)
                    if d.status == "awaiting_teacher"}
         out: dict[UUID, list[tuple[UUID, str]]] = {}
         for p in pupils:
@@ -239,45 +251,50 @@ class LearnerProfileService:
                 out[p] = [(UUID(x["standard_id"]), x["reason"]) for x in waiting[p].picks]
             else:
                 out[p] = [(f.standard_id, f.reason)
-                          for f in self.loop.active_focus(org, p, SUBJECT)]
+                          for f in self.loop.active_focus(org, p, subject)]
         return out
 
     def _suggest(self, c: SchoolClass, chain: ScopeChain, week: date,
-                 pupils: Sequence[UUID]) -> int:
+                 pupils: Sequence[UUID], subject: str) -> int:
         existing = self.db.scalar(scoped(
             select(Suggestion.id).where(Suggestion.class_id == c.id,
+                                        Suggestion.subject == subject,
                                         Suggestion.week_start == week),
             Suggestion.organisation_id, {c.organisation_id}).limit(1))
         if existing is not None:
             return 0
-        fmap = self._focus_map(c.organisation_id, c.id, week, pupils)
+        fmap = self._focus_map(c.organisation_id, c.id, week, pupils, subject)
         made = groups.suggest(fmap, len(pupils),
                               small_groups=self._bool("profile.small_groups", chain))
         seq: dict[tuple[str, UUID], int] = {}
         for s in made:
             n = seq[(s.kind, s.standard_id)] = seq.get((s.kind, s.standard_id), -1) + 1
             self.db.add(Suggestion(
-                organisation_id=c.organisation_id, class_id=c.id, week_start=week, kind=s.kind,
+                organisation_id=c.organisation_id, class_id=c.id, subject=subject,
+                week_start=week, kind=s.kind,
                 standard_id=s.standard_id, seq=n, pupils=[str(p) for p in s.pupils],
                 outline=s.outline, method_version=s.method_version))
         self.db.flush()
         return len(made)
 
-    def _draws(self, org: UUID, class_id: UUID, week: date) -> list[FocusDraw]:
+    def _draws(self, org: UUID, class_id: UUID, week: date, subject: str) -> list[FocusDraw]:
         return list(self.db.scalars(scoped(
-            select(FocusDraw).where(FocusDraw.class_id == class_id, FocusDraw.week_start == week),
+            select(FocusDraw).where(FocusDraw.class_id == class_id, FocusDraw.subject == subject,
+                                    FocusDraw.week_start == week),
             FocusDraw.organisation_id, {org}).order_by(FocusDraw.pupil_id)))
 
     # ---- teacher decisions -----------------------------------------------------------------
 
     def decide_focus(self, actor_id: UUID, class_id: UUID, pupil_id: UUID, week: date,
-                     approve: bool, now: datetime) -> FocusDraw:
+                     approve: bool, now: datetime, subject: str = DEFAULT_SUBJECT
+                     ) -> FocusDraw:
         """Approve or decline a focus suggestion that waits for the teacher. Idempotent."""
+        subject = self._subject(subject)
         c = self._require_staff(actor_id, class_id)
         self._require_pupil(pupil_id, class_id)
         d = self.db.scalar(scoped(
             select(FocusDraw).where(FocusDraw.class_id == class_id, FocusDraw.pupil_id == pupil_id,
-                                    FocusDraw.week_start == week),
+                                    FocusDraw.subject == subject, FocusDraw.week_start == week),
             FocusDraw.organisation_id, {c.organisation_id}))
         if d is None:
             raise NotFound("focus suggestion")
@@ -287,7 +304,7 @@ class LearnerProfileService:
             raise Refused("this suggestion does not wait for approval")
         if approve:
             ok = self.loop.apply_rasikh_focus(
-                c.organisation_id, pupil_id, SUBJECT,
+                c.organisation_id, pupil_id, subject,
                 [(UUID(x["standard_id"]), x["reason"]) for x in d.picks], d.method_version, now)
             d.status = "approved" if ok else "teacher_kept"
         else:
@@ -328,17 +345,19 @@ class LearnerProfileService:
                 out.update(self.directory.pupils_in(k.id))
         return sorted(out, key=str)
 
-    def _track(self, org: UUID, pupil: UUID) -> str | None:
-        t = self.loop.current_track(org, pupil, SUBJECT)
+    def _track(self, org: UUID, pupil: UUID, subject: str) -> str | None:
+        if not subjects.get(subject).tracks:
+            return None
+        t = self.loop.current_track(org, pupil, subject)
         return t.track if t else None
 
     def _growth(self, c: SchoolClass, chain: ScopeChain, profile: bands.BandProfile,
-                for_pupils: Sequence[UUID]) -> dict[UUID, growth.Growth]:
+                for_pupils: Sequence[UUID], subject: str) -> dict[UUID, growth.Growth]:
         """Growth for `for_pupils`, each compared only within their own track."""
         org = c.organisation_id
         pool = self._pool(c, chain)
-        tracks = {p: self._track(org, p) for p in set(pool) | set(for_pupils)}
-        results = self.loop.check_results_for(org, sorted(tracks, key=str), SUBJECT)
+        tracks = {p: self._track(org, p, subject) for p in set(pool) | set(for_pupils)}
+        results = self.loop.check_results_for(org, sorted(tracks, key=str), subject)
         lv = growth.levels((r.pupil_id, r.sitting_id, r.window_id, r.ended_at, r.share, r.n)
                            for r in results)
         out: dict[UUID, growth.Growth] = {}
@@ -354,32 +373,35 @@ class LearnerProfileService:
 
     # ---- views -----------------------------------------------------------------------------
 
-    def pupil_view(self, pupil_id: UUID, class_id: UUID, now: datetime) -> dict[str, Any]:
+    def pupil_view(self, pupil_id: UUID, class_id: UUID, now: datetime,
+                   subject: str = DEFAULT_SUBJECT) -> dict[str, Any]:
         """A pupil's own profile. Nothing about any other pupil, except a group middle."""
+        subject = self._subject(subject)
         c = self._require_pupil(pupil_id, class_id)
-        return self._own_view(c, pupil_id, "pupil", now)
+        return self._own_view(c, pupil_id, "pupil", now, subject)
 
     def parent_view(self, parent_id: UUID, pupil_id: UUID, class_id: UUID,
-                    now: datetime) -> dict[str, Any]:
+                    now: datetime, subject: str = DEFAULT_SUBJECT) -> dict[str, Any]:
         """A parent sees their own child's profile, as the pupil does (parent settings apply)."""
+        subject = self._subject(subject)
         c = self._require_pupil(pupil_id, class_id)
         if not self.directory.is_parent_of(parent_id, pupil_id):
             raise Forbidden("not this pupil's parent")
-        return self._own_view(c, pupil_id, "parent", now)
+        return self._own_view(c, pupil_id, "parent", now, subject)
 
     def _own_view(self, c: SchoolClass, pupil_id: UUID, audience: str,
-                  now: datetime) -> dict[str, Any]:
+                  now: datetime, subject: str) -> dict[str, Any]:
         chain = self.directory.scope_chain(c.id)
         profile = self._profile(chain)
-        g = self._growth(c, chain, profile, [pupil_id])[pupil_id]
+        g = self._growth(c, chain, profile, [pupil_id], subject)[pupil_id]
         pct_key = ("profile.pupils_see_percentile" if audience == "pupil"
                    else "profile.parents_see_percentile")
         marker = self._bool("profile.class_middle_marker", chain)
         _, local = self._fingerprint(chain)
         return {
-            "pupil_id": str(pupil_id), "audience": audience,
-            "standards": self._standards(c.organisation_id, pupil_id, profile),
-            "focus": self._focus_view(c, pupil_id),
+            "pupil_id": str(pupil_id), "audience": audience, "subject": subject,
+            "standards": self._standards(c.organisation_id, pupil_id, profile, subject),
+            "focus": self._focus_view(c, pupil_id, subject),
             "growth": {
                 "band_start": g.band_start, "band_now": g.band_now, "checks": g.checks,
                 "growth": _r(g.growth), "compared_with": g.compared_with,
@@ -393,16 +415,18 @@ class LearnerProfileService:
             "locally_configured": list(local),
         }
 
-    def _standards(self, org: UUID, pupil_id: UUID, profile: bands.BandProfile
+    def _standards(self, org: UUID, pupil_id: UUID, profile: bands.BandProfile, subject: str
                    ) -> list[dict[str, Any]]:
         week = self.db.scalar(scoped(
-            select(MasterySnapshot.week_start).where(MasterySnapshot.pupil_id == pupil_id),
+            select(MasterySnapshot.week_start).where(MasterySnapshot.pupil_id == pupil_id,
+                                                     MasterySnapshot.subject == subject),
             MasterySnapshot.organisation_id, {org})
             .order_by(MasterySnapshot.week_start.desc()).limit(1))
         if week is None:
             return []
         rows = self.db.scalars(scoped(
             select(MasterySnapshot).where(MasterySnapshot.pupil_id == pupil_id,
+                                          MasterySnapshot.subject == subject,
                                           MasterySnapshot.week_start == week),
             MasterySnapshot.organisation_id, {org}).order_by(MasterySnapshot.standard_id))
         return [{"standard_id": str(r.standard_id), "band": r.band, "based_on_answers": r.n,
@@ -410,17 +434,18 @@ class LearnerProfileService:
                  "method_version": r.method_version, "profile": r.profile_key,
                  "study_aid": True} for r in rows]
 
-    def _focus_view(self, c: SchoolClass, pupil_id: UUID) -> list[dict[str, Any]]:
+    def _focus_view(self, c: SchoolClass, pupil_id: UUID, subject: str) -> list[dict[str, Any]]:
         """The pupil's active focus with the reason for each. A suggestion still waiting for
         the teacher is not shown (it is not active)."""
         latest = self.db.scalar(scoped(
             select(FocusDraw).where(FocusDraw.pupil_id == pupil_id, FocusDraw.class_id == c.id,
+                                    FocusDraw.subject == subject,
                                     FocusDraw.status.in_(("applied", "approved"))),
             FocusDraw.organisation_id, {c.organisation_id})
             .order_by(FocusDraw.week_start.desc()).limit(1))
         why = {x["standard_id"]: x for x in (latest.picks if latest else [])}
         out = []
-        for f in self.loop.active_focus(c.organisation_id, pupil_id, SUBJECT):
+        for f in self.loop.active_focus(c.organisation_id, pupil_id, subject):
             p = why.get(str(f.standard_id)) if f.set_by == "rasikh" else None
             out.append({"standard_id": str(f.standard_id), "reason": f.reason,
                         "set_by": f.set_by, "practice_kind": p["practice_kind"] if p else None,
@@ -428,37 +453,41 @@ class LearnerProfileService:
                         "plan_version": f.plan_version})
         return out
 
-    def class_view(self, actor_id: UUID, class_id: UUID, now: datetime) -> dict[str, Any]:
+    def class_view(self, actor_id: UUID, class_id: UUID, now: datetime,
+                   subject: str = DEFAULT_SUBJECT) -> dict[str, Any]:
         """The teacher's view: each pupil (by id, never ranked) with growth, percentile within
         the group when large enough, focus and reasons; a heatmap of study bands by standard;
-        this week's suggestions; and who needs a conversation."""
+        this week's suggestions; and who needs a conversation. One subject at a time."""
+        subject = self._subject(subject)
         c = self._require_staff(actor_id, class_id)
         chain = self.directory.scope_chain(class_id)
         org = c.organisation_id
         profile = self._profile(chain)
         week = self.week_start(now, chain)
         pupils = sorted(self.directory.pupils_in(class_id), key=str)
-        gs = self._growth(c, chain, profile, pupils)
-        draws = {d.pupil_id: d for d in self._draws(org, class_id, week)}
+        gs = self._growth(c, chain, profile, pupils, subject)
+        draws = {d.pupil_id: d for d in self._draws(org, class_id, week, subject)}
         heat: dict[str, dict[str, int]] = {}
         for r in self.db.scalars(scoped(
                 select(MasterySnapshot).where(MasterySnapshot.pupil_id.in_(pupils),
+                                              MasterySnapshot.subject == subject,
                                               MasterySnapshot.week_start == week),
                 MasterySnapshot.organisation_id, {org})):
             if r.band is not None:
                 cell = heat.setdefault(str(r.standard_id), {})
                 cell[str(r.band)] = cell.get(str(r.band), 0) + 1
-        fmap = self._focus_map(org, class_id, week, pupils)
-        rechecks = self._recheck_history(org, pupils, profile)
+        fmap = self._focus_map(org, class_id, week, pupils, subject)
+        rechecks = self._recheck_history(org, pupils, profile, subject)
         talk = set(groups.needs_conversation(rechecks, fmap))
         sugg = self.db.scalars(scoped(
             select(Suggestion).where(Suggestion.class_id == class_id,
+                                     Suggestion.subject == subject,
                                      Suggestion.week_start == week),
             Suggestion.organisation_id, {org}).order_by(Suggestion.kind, Suggestion.standard_id,
                                                          Suggestion.seq))
         _, local = self._fingerprint(chain)
         return {
-            "class_id": str(class_id), "week_start": week.isoformat(),
+            "class_id": str(class_id), "subject": subject, "week_start": week.isoformat(),
             "min_group": self.min_group(chain),
             "pupils": [{
                 "pupil_id": str(p),
@@ -481,10 +510,10 @@ class LearnerProfileService:
             "locally_configured": list(local),
         }
 
-    def _recheck_history(self, org: UUID, pupils: Sequence[UUID], profile: bands.BandProfile
-                         ) -> dict[UUID, dict[UUID, list[bool]]]:
+    def _recheck_history(self, org: UUID, pupils: Sequence[UUID], profile: bands.BandProfile,
+                         subject: str) -> dict[UUID, dict[UUID, list[bool]]]:
         out: dict[UUID, dict[UUID, list[bool]]] = {}
-        for r in self.loop.check_results_for(org, pupils, SUBJECT):
+        for r in self.loop.check_results_for(org, pupils, subject):
             if r.kind != "recheck" or r.band is None:
                 continue
             secure = r.band < profile.focus_from_band and not r.low_n
