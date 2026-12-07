@@ -34,7 +34,7 @@ export default function Admin() {
   }
   return (
     // Wider than the student pages: tables need the room.
-    <div className="relative left-1/2 w-[min(72rem,calc(100vw-2rem))] -translate-x-1/2">
+    <div className="relative left-1/2 w-[min(72rem,calc(100vw-2rem))] -translate-x-1/2"> {/* i18n-lint-ignore: centring, not direction */}
       <h1 className="font-display text-6xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">Admin</h1>
       <p className="mt-2 text-muted-foreground">Orders, packages, prices and voucher codes. Only you can see this page.</p>
       <div role="tablist" aria-label="Admin" className="-mx-1 mt-6 flex gap-2 overflow-x-auto px-1 pb-1">

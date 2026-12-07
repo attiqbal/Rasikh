@@ -115,7 +115,7 @@ function PlanToday({ id, exam }: { id: string; exam: string }) {
   );
 }
 
-// Labels: home.level.* (not_started, building, solid, mastered).
+// Labels: home.level.* (notStarted, building, solid, mastered).
 
 /** The skill-map pick: practise it now or read its lesson first. */
 function NextSkill({ id }: { id: string }) {
@@ -147,7 +147,7 @@ function NextSkill({ id }: { id: string }) {
       <p className="eyebrow text-primary">{t("home.workNext")}</p>
       <h2 className="font-display text-3xl leading-[0.95]">{skill.name}</h2>
       <p className="text-sm text-muted-foreground">
-        {skill.domain} · {t(`home.level.${skill.level}`)}
+        {skill.domain} · {t(`home.level.${skill.level === "not_started" ? "notStarted" : skill.level}`)}
         {skill.answered > 0 ? ` · ${t("home.answered", { n: skill.answered })}` : ""}
       </p>
       <ErrorNote message={error} />

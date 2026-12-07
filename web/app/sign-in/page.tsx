@@ -8,6 +8,10 @@ import { GoogleButton } from "@/components/google-button";
 import { ResendConfirmation } from "@/components/resend-confirmation";
 import { useT } from "@/components/i18n-provider";
 
+function focusPassword() {
+  (document.querySelector("input[autocomplete=current-password]") as HTMLInputElement | null)?.focus();
+}
+
 export default function SignIn() {
   const t = useT();
   const [email, setEmail] = useState("");
@@ -42,7 +46,7 @@ export default function SignIn() {
       setFails((n) => n + 1);
       setBusy(false);
       // The button was disabled while busy, so focus fell to the page: bring it back.
-      requestAnimationFrame(() => document.querySelector<HTMLInputElement>("input[autocomplete=current-password]")?.focus());
+      requestAnimationFrame(focusPassword);
     }
   }
 

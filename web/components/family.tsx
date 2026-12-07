@@ -46,7 +46,7 @@ export function StudentCard({ student, onChange }: { student: Student; onChange:
         <div className="min-w-0">
           <h2 className="font-display text-3xl leading-[0.95]">
             {student.nickname}
-            {student.is_self && <span className="ml-2 align-middle text-sm font-sans text-muted-foreground">(you)</span>}
+            {student.is_self && <span className="ms-2 align-middle text-sm font-sans text-muted-foreground">(you)</span>}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Age {ageText(student.age_band)} · {student.exams.map(examName).join(", ") || "No course yet"}

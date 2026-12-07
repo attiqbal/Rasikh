@@ -19,7 +19,7 @@ export function SafetyCard({ card, intro }: { card: TrapCard; intro?: string }) 
       </p>
       <p className="text-sm">{card.one_liner}</p>
       <p className="text-sm font-semibold">Quick check: {card.quick_check}</p>
-      <ol className="ml-5 list-decimal text-sm">
+      <ol className="ms-5 list-decimal text-sm">
         {card.checklist.map((step) => (
           <li key={step}>{step}</li>
         ))}

@@ -256,7 +256,10 @@ function Entry({ q, value, onChange, eliminated, onEliminate, disabled, correct 
     );
   }
   // A disabled fieldset locks every button and box inside it.
-  const wrap = (node: React.ReactNode) => (disabled ? <fieldset disabled className="contents">{node}</fieldset> : node);
+  const wrap = (node: React.ReactNode) => {
+    if (!disabled) return node;
+    return <fieldset disabled className="contents">{node}</fieldset>;
+  };
   if (q.answer_type === "multi_select") return wrap(<MultiSelect q={q} value={value} onChange={onChange} correct={correct} />);
   if (q.answer_type === "table_analysis" || q.blanks || q.columns) {
     return wrap(<Parts q={q} value={value} onChange={onChange} correct={correct} />);

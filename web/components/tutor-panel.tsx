@@ -108,7 +108,7 @@ export function TutorPanel({
             {t.q && <p className="self-end rounded-md bg-muted px-3 py-1 text-sm text-muted-foreground">{t.q}</p>}
             <div className="tutor-reply flex flex-col gap-2">
               {t.a.split("\n").map((line, j) => (
-                <p key={j} className={/^\d+\. /.test(line) ? "pl-4" : undefined}>{line}</p>
+                <p key={j} className={/^\d+\. /.test(line) ? "ps-4" : undefined}>{line}</p>
               ))}
             </div>
           </div>

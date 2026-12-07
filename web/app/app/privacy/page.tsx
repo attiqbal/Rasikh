@@ -59,7 +59,7 @@ export default function PrivacyAndData() {
         <h2 className="flex items-center gap-2 text-xl font-semibold text-heading">
           <ShieldCheck aria-hidden className="size-5 text-primary" /> How long we keep things
         </h2>
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm text-muted-foreground">
+        <ul className="flex list-disc flex-col gap-1.5 ps-5 text-sm text-muted-foreground">
           <li>Answers, results and progress: while the account is open.</li>
           <li>AI tutor conversations: 90 days, then made anonymous (kept up to 24 months to improve the tutor, then deleted).</li>
           <li>A closed account: its data is deleted 14 days after closing.</li>
@@ -308,7 +308,7 @@ function AccountData({ email, hasPassword, childLogin, staff }: { email: string;
           {check && check.active_packages.length > 0 && (
             <div role="note" className="rounded-md border border-energy p-3 text-sm">
               <p className="font-semibold text-heading">You still have access you may have paid for:</p>
-              <ul className="mt-1 list-disc pl-5 text-muted-foreground">
+              <ul className="mt-1 list-disc ps-5 text-muted-foreground">
                 {check.active_packages.map((p, i) => (
                   <li key={i}>
                     {p.name}

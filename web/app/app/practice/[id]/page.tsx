@@ -171,9 +171,10 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
   };
   // Before checking, the button stays in reach at the bottom; once the answer is shown it sits
   // in the page right under the explanation, so it never covers it.
+  const behind = item.answered && frontier > index + 1;
   const actionBar = (
   <div data-action-bar={item.answered ? undefined : ""} className={item.answered ? "py-1" : "sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 md:bottom-0"}>
-    {item.answered && frontier > index + 1 ? (
+    {behind ? (
       <Button className="w-full" onClick={() => go(frontier)}>{t("practice.backToQuestion", { n: frontier + 1 })}</Button>
     ) : item.answered ? (
       <Button className="w-full" onClick={next}>{last ? t("practice.finish") : t("practice.nextQuestion")}</Button>
@@ -379,7 +380,7 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
   const area = student ? `/app/s/${student.id}` : null;
   // The skill in this set that went worst, if any were missed: its lesson is the next step.
   const weakest = Object.entries(summary.by_skill)
-    .filter(([, v]) => v.correct < v.total)
+    .filter(([, v]) => v.total > v.correct)
     .sort(([, a], [, b]) => a.correct / a.total - b.correct / b.total)[0]?.[0];
   return (
     <div className="flex flex-col items-center gap-5 text-center">
