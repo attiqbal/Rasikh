@@ -377,6 +377,28 @@ class LearningLoopService:
                 out[str(pupil)] = [str(s) for s in chosen]
         return out
 
+    def assignments_for_pupil(self, pupil_id: UUID, class_id: UUID,
+                              now: datetime) -> list[dict[str, Any]]:
+        """What a pupil can work on now in a class: open checks (re-checks only if set for this
+        pupil) and open practice, each with the pupil's own sitting if one exists."""
+        c = self._require_pupil(pupil_id, class_id)
+        stmt = scoped(select(Assignment).where(Assignment.class_id == class_id,
+                                               Assignment.opens_at <= now,
+                                               Assignment.closes_at > now),
+                      Assignment.organisation_id, {c.organisation_id})
+        out = []
+        for a in self.db.scalars(stmt.order_by(Assignment.opens_at, Assignment.id)):
+            if a.kind == "recheck" and str(pupil_id) not in a.detail.get("pupils", {}):
+                continue
+            mine = list(self.db.scalars(select(Sitting).where(
+                Sitting.assignment_id == a.id, Sitting.pupil_id == pupil_id)
+                .order_by(Sitting.started_at)))
+            out.append({"assignment_id": str(a.id), "kind": a.kind,
+                        "closes_at": a.closes_at.isoformat(),
+                        "sittings": [{"sitting_id": str(x.id), "status": x.status}
+                                     for x in mine]})
+        return out
+
     # ---- sittings --------------------------------------------------------------------------
 
     def start(self, pupil_id: UUID, assignment_id: UUID, now: datetime,

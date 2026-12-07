@@ -54,5 +54,16 @@ one may start after a 10-minute break. Assignment notices are timed outside quie
   (`Schools.term_on`); WS5 groups results by the term a window opened in.
 - `r0003` revises both `r0001` and `r0002`, joining them into one head.
 
-Next: HTTP endpoints for pupils (sign in with WS3, then start, answer, hint, submit, results)
-and teachers (windows, assignments, class picture, focus, tracks), then the screens.
+## HTTP API (`/api/v1/loop`)
+
+| Who | Calls |
+|---|---|
+| Authority admins, school admins and leaders | `POST /windows`, `DELETE /windows/{id}` |
+| Teachers | `GET /classes/{id}/windows`, `POST /classes/{id}/checks`, `POST /classes/{id}/practice`, `GET /classes/{id}/windows/{wid}/picture`, `PUT /classes/{id}/pupils/{pid}/focus`, `PUT /classes/{id}/pupils/{pid}/track` |
+| Pupils (signed in through WS3) | `GET /classes/{id}/mine`, `POST /assignments/{id}/sittings`, `GET /sittings/{id}`, `PUT /sittings/{id}/answers/{qid}`, `POST /sittings/{id}/questions/{qid}/hint`, `POST /sittings/{id}/submit`, `GET /sittings/{id}/results` |
+
+Creating calls take an `Idempotency-Key`. Anything the caller may not see answers 404. Answers
+carry a client revision; a stale or repeated revision changes nothing.
+
+Next: the pupil and teacher screens (Arabic first, through WS1's `t()`), and a content import that
+builds the grade 5 forms from the blueprint once partner items exist.
