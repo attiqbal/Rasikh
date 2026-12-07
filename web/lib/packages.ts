@@ -104,6 +104,22 @@ export function accessLine(pkg: SitePackage): string {
   return `One payment for ${accessLength(pkg.access_days)} of access. Never renews by itself.`;
 }
 
+type Tr = (key: string, vars?: Record<string, string | number>) => string;
+
+/** accessLine in the reader's language (pkgs.line.* and pkgs.length.* messages). */
+export function accessLineT(pkg: SitePackage, t: Tr): string {
+  const len = (days: number | null, exactDays = false) => {
+    const l = exactDays && days ? { key: "days", n: days } : accessLengthKey(days);
+    return t(`pkgs.length.${l.key}`, { n: l.n });
+  };
+  if (pkg.kind === "free") return t("pkgs.line.free");
+  const plan = planDays(pkg);
+  if (plan && pkg.access_days && pkg.access_days > plan) {
+    return t("pkgs.line.plan", { plan: len(plan, plan === 30), access: len(pkg.access_days) });
+  }
+  return t("pkgs.line.once", { access: len(pkg.access_days) });
+}
+
 /** Card bullets without the "4 months of access" line the access sentence already says. */
 export function cardBullets(pkg: SitePackage): string[] {
   return pkg.bullets

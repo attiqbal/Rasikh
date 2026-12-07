@@ -6,6 +6,9 @@ import { AddOnRows, PackageCards } from "@/components/packages";
 import { CodeBox } from "@/components/code-box";
 import { ClosingCta, SitePage } from "@/components/marketing";
 import { loadOffer, usd } from "@/lib/packages";
+import { getT } from "@/lib/i18n-server";
+import { richT } from "@/components/rich-t";
+import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta("/packages", "Packages and prices", "Start free. Sprint, Prep and Mastery study plans are one payment, never a subscription. Add the AI tutor or use a voucher code.");
 
@@ -13,57 +16,34 @@ export const metadata: Metadata = pageMeta("/packages", "Packages and prices", "
 // codes for gifts and scholarships (docs/product/PRICING.md, approved by Atif 2026-11-05).
 
 // What a free account has and what a plan adds. Only lists what the app does today.
+// label is a message key under pkgs.row.
 const rows: { label: string; free: boolean; plan: boolean }[] = [
-  { label: "Practice questions with explanations", free: true, plan: true },
-  { label: "Lessons and short videos for every skill", free: true, plan: true },
-  { label: "Full mock exams with a results breakdown", free: true, plan: true },
-  { label: "Skill map, streaks and flashcards", free: true, plan: true },
-  { label: "Trap guide and Spot the trap", free: true, plan: true },
-  { label: "A day-by-day schedule to your test date", free: false, plan: true },
-  { label: "Mocks placed at the right moments in your schedule", free: false, plan: true },
-  { label: "Catch-up list when you miss a day", free: false, plan: true },
+  { label: "practice", free: true, plan: true },
+  { label: "lessons", free: true, plan: true },
+  { label: "mocks", free: true, plan: true },
+  { label: "map", free: true, plan: true },
+  { label: "traps", free: true, plan: true },
+  { label: "schedule", free: false, plan: true },
+  { label: "placed", free: false, plan: true },
+  { label: "catchup", free: false, plan: true },
 ];
 
 export default async function Packages() {
   const { packages, siblingsPercent } = await loadOffer();
   const plans = packages.filter((p) => p.kind === "plan");
   const cheapest = plans.length ? Math.min(...plans.map((p) => p.price_cents)) : 0;
+  const t = await getT();
+  const f = (k: string, v: Record<string, string | number> = {}) => ({ q: t(`pkgs.faq.${k}.q`), a: t(`pkgs.faq.${k}.a`, { site: SITE_NAME, ...v }) });
   const faqs = [
-    {
-      q: "Is this a subscription?",
-      a: "No. Each plan is one payment for a set time, and nothing renews by itself. When it ends, your account, progress and everything free stay as they are.",
-    },
-    {
-      q: "What stays free?",
-      a: "Everything that is learning material: every practice question and explanation, all lessons and videos, full mock exams, the skill map, flashcards and the built-in tutor. A plan adds the day-by-day schedule to your test date.",
-    },
-    {
-      q: "How do voucher codes work?",
-      a: "Type the code in the box on this page or under Packages and codes in your account, and pick the student it is for. A code that covers the whole price unlocks the package straight away. A code for part of the price is taken off at checkout.",
-    },
-    {
-      q: "When can I pay?",
-      a: `Now. Plans start from ${usd(cheapest)}. Sign in, open Packages and codes, pick the student and pay by card. Payment is handled by Stripe, so Examutor never sees your card details.`,
-    },
+    f("sub"),
+    f("free"),
+    f("codes"),
+    f("pay", { price: usd(cheapest) }),
     // Only shown while the owner has the siblings discount switched on in Admin.
-    ...(siblingsPercent > 0
-      ? [{
-          q: "Is there a siblings discount?",
-          a: `Yes, and you do not need a code. Once one student on a parent account has bought a study plan or the AI tutor, every other student on the same account gets ${siblingsPercent}% off any study plan and any AI tutor package. The lower price shows when you pick that student under Packages and codes, and it is taken off by itself when you pay. A parent who studies on the same account counts too. It cannot be added to a voucher code: if you use a code, the bigger of the two discounts applies.`,
-        }]
-      : []),
-    {
-      q: "Which courses do the study plans cover?",
-      a: "All three: the Digital SAT, the GRE and the GMAT each have their own Sprint, Prep and Mastery plan. One package covers the plan for the course you are studying, and the lessons, practice sets and mock exams it schedules stay free.",
-    },
-    {
-      q: "Who pays for students under 18?",
-      a: "A parent or guardian buys plans for students aged 13 to 17, from their family account.",
-    },
-    {
-      q: "Can I get a refund?",
-      a: "Yes, if no more than 20% of the package has been used. Write to support@examutor.com from the email on your account and say which package you bought. A package counts as more than 20% used once 20% of its access time has passed or 20% of what it includes has been used (study-plan days or AI tutor replies), and then it cannot be refunded. Access starts as soon as you pay, so at checkout you ask for it to start now, which ends the 14-day right to cancel. Packages never renew, so there is nothing to cancel later. Faulty content is always put right; the details are in our terms of service at examutor.com/legal/terms.",
-    },
+    ...(siblingsPercent > 0 ? [f("siblings", { percent: siblingsPercent })] : []),
+    f("courses"),
+    f("under18"),
+    f("refund", { email: "support@examutor.com", terms: "examutor.com/legal/terms" }),
   ];
 
   return (
@@ -72,20 +52,21 @@ export default async function Packages() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6">
           <div>
             <h1 className="font-display text-[3.4rem] uppercase leading-[0.85] tracking-[-0.04em] sm:text-[6rem]">
-              Packages
+              {t("site.packages")}
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground">
-              Start free. When you want a coach, pick a plan by how long you have until your test. One
-              payment, never a subscription. Not ready? <a href="/#look-inside" className="font-medium text-heading underline underline-offset-4">Try a question first</a>.
+              {richT(t("pkgs.page.intro"), {
+                try: <a href="/#look-inside" className="font-medium text-heading underline underline-offset-4">{t("pkgs.page.tryFirst")}</a>,
+              })}
             </p>
           </div>
-          <p className="eyebrow rounded-full border-2 border-hairline px-4 py-2 text-muted-foreground">Prices in USD</p>
+          <p className="eyebrow rounded-full border-2 border-hairline px-4 py-2 text-muted-foreground">{t("pkgs.page.usd")}</p>
         </div>
       </section>
 
-      <section className="band-dark px-4 pb-16 sm:px-6" aria-label="Packages">
+      <section className="band-dark px-4 pb-16 sm:px-6" aria-label={t("site.packages")}>
         <div className="mx-auto max-w-6xl">
-          <h2 className="sr-only">Free and study plan packages</h2>
+          <h2 className="sr-only">{t("pkgs.page.cardsTitle")}</h2>
           <PackageCards packages={packages} />
         </div>
       </section>
@@ -99,10 +80,10 @@ export default async function Packages() {
       <section className="band-dark px-4 pb-20 sm:px-6" aria-labelledby="addons-title">
         <div className="mx-auto max-w-6xl">
           <h2 id="addons-title" className="font-display text-4xl uppercase leading-[0.9] tracking-[-0.03em] md:text-5xl">
-            Add-ons
+            {t("admin.pk.addons")}
           </h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            The AI tutor answers follow-up questions in your own words. Add it for a month, or for the whole length of a plan.
+            {t("pkgs.page.addonsBody")}
           </p>
           <div className="mt-6">
             <AddOnRows packages={packages} />
@@ -112,26 +93,26 @@ export default async function Packages() {
 
       <section className="band-cream px-4 py-20 sm:px-6 md:py-28" aria-labelledby="compare-title">
         <div className="mx-auto max-w-4xl">
-          <p className="eyebrow text-center text-heading">Free or plan</p>
+          <p className="eyebrow text-center text-heading">{t("pkgs.page.freeOrPlan")}</p>
           <h2 id="compare-title" className="mt-5 text-center font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">
-            What you get
+            {t("pkgs.page.whatYouGet")}
           </h2>
           <div className="mt-12 overflow-hidden rounded-[var(--radius-lg)] bg-[#141414] text-[#e9e5dc]">
             <table className="w-full text-start">
-              <caption className="sr-only">What a free account and a study plan include</caption>
+              <caption className="sr-only">{t("pkgs.page.caption")}</caption>
               <thead>
                 <tr className="border-b border-[#34322f]">
-                  <th scope="col" className="p-4 font-medium md:p-5">Included</th>
-                  <th scope="col" className="w-20 p-4 text-center font-medium md:w-28 md:p-5">Free</th>
-                  <th scope="col" className="w-20 p-4 text-center font-medium md:w-28 md:p-5">Plan</th>
+                  <th scope="col" className="p-4 font-medium md:p-5">{t("pkgs.page.included")}</th>
+                  <th scope="col" className="w-20 p-4 text-center font-medium md:w-28 md:p-5">{t("pkgs.card.free")}</th>
+                  <th scope="col" className="w-20 p-4 text-center font-medium md:w-28 md:p-5">{t("pkgs.page.plan")}</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.label} className="border-b border-[#34322f] last:border-0">
-                    <th scope="row" className="p-4 font-normal md:p-5">{r.label}</th>
-                    <td className="p-4 text-center md:p-5"><Mark on={r.free} /></td>
-                    <td className="p-4 text-center md:p-5"><Mark on={r.plan} /></td>
+                    <th scope="row" className="p-4 font-normal md:p-5">{t(`pkgs.row.${r.label}`)}</th>
+                    <td className="p-4 text-center md:p-5"><Mark on={r.free} yes={t("pkgs.page.yes")} no={t("pkgs.page.no")} /></td>
+                    <td className="p-4 text-center md:p-5"><Mark on={r.plan} yes={t("pkgs.page.yes")} no={t("pkgs.page.no")} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -144,7 +125,7 @@ export default async function Packages() {
         <JsonLd data={faqJsonLd(faqs)} />
         <div className="mx-auto max-w-4xl">
           <h2 id="pk-faq-title" className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">
-            Questions
+            {t("pkgs.page.questions")}
           </h2>
           <div className="mt-8 divide-y divide-hairline rounded-[var(--radius-lg)] bg-card px-5 md:px-7">
             {faqs.map((f) => (
@@ -161,15 +142,15 @@ export default async function Packages() {
           </div>
         </div>
       </section>
-      <ClosingCta title="Not sure which plan? Start with the free check" />
+      <ClosingCta title={t("pkgs.page.cta")} />
     </SitePage>
   );
 }
 
-function Mark({ on }: { on: boolean }) {
+function Mark({ on, yes, no }: { on: boolean; yes: string; no: string }) {
   return on ? (
-    <Check aria-label="Yes" className="mx-auto size-5 text-primary" strokeWidth={2.5} />
+    <Check aria-label={yes} className="mx-auto size-5 text-primary" strokeWidth={2.5} />
   ) : (
-    <Minus aria-label="No" className="mx-auto size-5 text-[#aaa59b]" />
+    <Minus aria-label={no} className="mx-auto size-5 text-[#aaa59b]" />
   );
 }

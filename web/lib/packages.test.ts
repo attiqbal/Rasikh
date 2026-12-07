@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { accessLengthKey, accessLine, cardBullets, type SitePackage } from "./packages.ts";
+import { accessLengthKey, accessLine, accessLineT, cardBullets, type SitePackage } from "./packages.ts";
 import { courseHasVideos } from "./catalogue.ts";
 
 const sprint = {
@@ -28,4 +28,11 @@ test("the access length key matches the English wording", () => {
   assert.deepEqual(accessLengthKey(120), { key: "months", n: 4 });
   assert.deepEqual(accessLengthKey(30), { key: "month", n: 1 });
   assert.deepEqual(accessLengthKey(45), { key: "days", n: 45 });
+});
+
+test("the translated access line uses the same lengths as the English one", () => {
+  const t = (k: string, v?: Record<string, string | number>) => (v ? `${k}${JSON.stringify(v)}` : k);
+  assert.equal(accessLineT({ ...sprint, kind: "free" }, t), "pkgs.line.free");
+  assert.equal(accessLineT(sprint, t), 'pkgs.line.plan{"plan":"pkgs.length.days{\\"n\\":30}","access":"pkgs.length.days{\\"n\\":45}"}');
+  assert.equal(accessLineT({ ...sprint, access_days: 120, features: [] }, t), 'pkgs.line.once{"access":"pkgs.length.months{\\"n\\":4}"}');
 });

@@ -1340,7 +1340,79 @@
     "thisStudentLower": "this student",
     "openingStripe": "Opening Stripe…",
     "getFree": "Get {name} free",
-    "pay": "Pay {price}"
+    "pay": "Pay {price}",
+    "card": {
+      "tryIt": "Try it",
+      "plan": "Study plan",
+      "free": "Free",
+      "usd": "USD",
+      "choose": "Choose {name}"
+    },
+    "line": {
+      "free": "Free for as long as you like",
+      "plan": "One payment. The plan runs {plan}, and you keep access for {access} so you can catch up. Never renews by itself.",
+      "once": "One payment for {access} of access. Never renews by itself."
+    },
+    "faq": {
+      "sub": {
+        "q": "Is this a subscription?",
+        "a": "No. Each plan is one payment for a set time, and nothing renews by itself. When it ends, your account, progress and everything free stay as they are."
+      },
+      "free": {
+        "q": "What stays free?",
+        "a": "Everything that is learning material: every practice question and explanation, all lessons and videos, full mock exams, the skill map, flashcards and the built-in tutor. A plan adds the day-by-day schedule to your test date."
+      },
+      "codes": {
+        "q": "How do voucher codes work?",
+        "a": "Type the code in the box on this page or under Packages and codes in your account, and pick the student it is for. A code that covers the whole price unlocks the package straight away. A code for part of the price is taken off at checkout."
+      },
+      "pay": {
+        "q": "When can I pay?",
+        "a": "Now. Plans start from {price}. Sign in, open Packages and codes, pick the student and pay by card. Payment is handled by Stripe, so {site} never sees your card details."
+      },
+      "siblings": {
+        "q": "Is there a siblings discount?",
+        "a": "Yes, and you do not need a code. Once one student on a parent account has bought a study plan or the AI tutor, every other student on the same account gets {percent}% off any study plan and any AI tutor package. The lower price shows when you pick that student under Packages and codes, and it is taken off by itself when you pay. A parent who studies on the same account counts too. It cannot be added to a voucher code: if you use a code, the bigger of the two discounts applies."
+      },
+      "courses": {
+        "q": "Which courses do the study plans cover?",
+        "a": "All three: the Digital SAT, the GRE and the GMAT each have their own Sprint, Prep and Mastery plan. One package covers the plan for the course you are studying, and the lessons, practice sets and mock exams it schedules stay free."
+      },
+      "under18": {
+        "q": "Who pays for students under 18?",
+        "a": "A parent or guardian buys plans for students aged 13 to 17, from their family account."
+      },
+      "refund": {
+        "q": "Can I get a refund?",
+        "a": "Yes, if no more than 20% of the package has been used. Write to {email} from the email on your account and say which package you bought. A package counts as more than 20% used once 20% of its access time has passed or 20% of what it includes has been used (study-plan days or AI tutor replies), and then it cannot be refunded. Access starts as soon as you pay, so at checkout you ask for it to start now, which ends the 14-day right to cancel. Packages never renew, so there is nothing to cancel later. Faulty content is always put right; the details are in our terms of service at {terms}."
+      }
+    },
+    "row": {
+      "practice": "Practice questions with explanations",
+      "lessons": "Lessons and short videos for every skill",
+      "mocks": "Full mock exams with a results breakdown",
+      "map": "Skill map, streaks and flashcards",
+      "traps": "Trap guide and Spot the trap",
+      "schedule": "A day-by-day schedule to your test date",
+      "placed": "Mocks placed at the right moments in your schedule",
+      "catchup": "Catch-up list when you miss a day"
+    },
+    "page": {
+      "intro": "Start free. When you want a coach, pick a plan by how long you have until your test. One payment, never a subscription. Not ready? {try}.",
+      "tryFirst": "Try a question first",
+      "usd": "Prices in USD",
+      "cardsTitle": "Free and study plan packages",
+      "addonsBody": "The AI tutor answers follow-up questions in your own words. Add it for a month, or for the whole length of a plan.",
+      "freeOrPlan": "Free or plan",
+      "whatYouGet": "What you get",
+      "caption": "What a free account and a study plan include",
+      "included": "Included",
+      "plan": "Plan",
+      "yes": "Yes",
+      "no": "No",
+      "questions": "Questions",
+      "cta": "Not sure which plan? Start with the free check"
+    }
   },
   "verify": {
     "confirmed": "Email confirmed",
@@ -1670,5 +1742,49 @@
       "off": "switched off"
     },
     "save": "Save"
+  },
+  "site": {
+    "courses": "Courses",
+    "tryFree": "Try free",
+    "packages": "Packages",
+    "howItWorks": "How it works",
+    "how": "How",
+    "about": "About",
+    "home": "{site} home",
+    "mainNav": "Main",
+    "siteNav": "Site",
+    "footer": {
+      "courses": "Courses",
+      "allCourses": "All courses",
+      "free": "Free",
+      "tryQuestion": "Try a question",
+      "startFree": "Start free",
+      "finCalc": "Financial calculator",
+      "account": "Account",
+      "packagesPrices": "Packages and prices",
+      "voucher": "Use a voucher code",
+      "signIn": "Sign in",
+      "brand": "{site}",
+      "howItWorks": "How it works",
+      "faq": "FAQ",
+      "guides": "Study guides",
+      "why": "Why {site}",
+      "aboutUs": "About us",
+      "contact": "Contact us",
+      "legal": "Legal",
+      "terms": "Terms of service",
+      "privacy": "Privacy policy",
+      "cookies": "Cookies",
+      "allLegal": "All legal documents"
+    },
+    "tagline": "Online testing and tuition.",
+    "operator": "{site} is a trading name of {name}, a company registered in England and Wales (company number {number}).",
+    "original": "Practice content is original.",
+    "disclaimer": "SAT is a trademark registered by the College Board, GRE is a registered trademark of ETS and GMAT is a trademark of GMAC. None of them is affiliated with or endorses {site}. Mock results are {site} estimates, not official scores.",
+    "cta": {
+      "title": "Find out where you stand today",
+      "body": "Free starting check. No card needed.",
+      "look": "Look inside first"
+    }
   }
 }
