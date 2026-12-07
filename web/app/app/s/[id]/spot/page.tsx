@@ -7,6 +7,7 @@ import { Choices, QuestionBody } from "@/components/question-view";
 import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { DraftNote, SafetyCard } from "@/components/traps";
 import { BackLink } from "@/components/app-nav";
+import { itemLang } from "@/lib/item-lang";
 
 // Spot the trap: answer the question, then name the trap behind each wrong choice. The server
 // marks both steps; the key and trap codes arrive only after each step is answered.
@@ -104,6 +105,7 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
         {round.answered ? "Now name the trap behind each wrong choice." : "Step 1: answer the question."}
       </p>
       <QuestionBody q={q} />
+      <div className="contents" {...itemLang(q)}>
       <Choices
         options={q.options ?? []}
         math={q.section === "math"}
@@ -112,6 +114,7 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
         correct={round.answered ? round.correct_answer : undefined}
         onPick={setPick}
       />
+      </div>
       <ErrorNote message={error} />
       {round.answered && (
         <p className="flex items-center gap-2 font-display text-2xl leading-[0.95]" role="status">
@@ -143,10 +146,10 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
                       aria-checked={chosen}
                       disabled={round.named}
                       onClick={() => setGuesses({ ...guesses, [letter]: o.code })}
-                      className={`min-h-11 rounded-md border-2 px-3 py-2 text-left text-sm font-medium ${chosen ? "border-primary bg-muted" : "border-border bg-card"} ${round.named && isTrue ? "border-success" : ""}`}
+                      className={`min-h-11 rounded-md border-2 px-3 py-2 text-start text-sm font-medium ${chosen ? "border-primary bg-muted" : "border-border bg-card"} ${round.named && isTrue ? "border-success" : ""}`}
                     >
                       {o.name}
-                      {round.named && isTrue && <span className="ml-1 font-semibold"> (the trap)</span>}
+                      {round.named && isTrue && <span className="ms-1 font-semibold"> (the trap)</span>}
                     </button>
                   );
                 })}

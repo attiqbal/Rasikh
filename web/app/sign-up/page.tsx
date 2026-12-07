@@ -63,7 +63,7 @@ export default function SignUp() {
             <li key={p.type}>
               <button
                 onClick={() => setAs(p.type)}
-                className="flex w-full items-start gap-4 rounded-lg bg-card p-5 text-left ring-2 ring-transparent transition-colors hover:ring-primary focus-visible:ring-primary"
+                className="flex w-full items-start gap-4 rounded-lg bg-card p-5 text-start ring-2 ring-transparent transition-colors hover:ring-primary focus-visible:ring-primary"
               >
                 <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-primary text-primary-foreground">
                   <p.icon className="size-6" />

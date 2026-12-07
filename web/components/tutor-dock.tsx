@@ -48,7 +48,7 @@ export function TutorDock() {
   // Never during a mock exam: the tutor is off there.
   if (/\/(mock|exam)(\/|$)/.test(pathname)) return null;
   return (
-    <div className="tutor-dock fixed right-4 z-40 flex flex-col items-end gap-3 md:right-6">
+    <div className="tutor-dock fixed end-4 z-40 flex flex-col items-end gap-3 md:end-6">
       {open && (
         <div role="dialog" aria-label="Ask tutor" className="flex max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] flex-col gap-3 overflow-y-auto rounded-[var(--radius-lg)] border border-border bg-background p-4 shadow-xl">
           <div className="flex items-center justify-between gap-2">

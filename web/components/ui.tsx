@@ -63,14 +63,14 @@ export function PasswordField({
           id={id}
           type={shown ? "text" : "password"}
           aria-describedby={hint ? `${id}-hint` : undefined}
-          className="min-h-12 w-full rounded-sm border border-border bg-background pl-3 pr-12 text-base text-heading placeholder:text-muted-foreground focus:border-primary"
+          className="min-h-12 w-full rounded-sm border border-border bg-background ps-3 pe-12 text-base text-heading placeholder:text-muted-foreground focus:border-primary"
         />
         <button
           type="button"
           onClick={() => setShown((v) => !v)}
           aria-label={shown ? "Hide password" : "Show password"}
           aria-pressed={shown}
-          className="absolute right-0.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:text-heading"
+          className="absolute end-0.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:text-heading"
         >
           {shown ? <EyeOff aria-hidden className="size-5" /> : <Eye aria-hidden className="size-5" />}
         </button>

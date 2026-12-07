@@ -80,13 +80,13 @@ export function FlipCard({ card, flipped, onFlip, footer }: {
   return (
     <div className="[perspective:1400px]">
       <button type="button" onClick={onFlip} aria-label={flipped ? "Show the question side" : "Turn the card over"}
-        className={`relative block min-h-[22rem] w-full text-left ${reduce ? "" : "transition-transform duration-500"} [transform-style:preserve-3d] ${flipped ? "[transform:rotateY(180deg)]" : ""}`}>
+        className={`relative block min-h-[22rem] w-full text-start ${reduce ? "" : "transition-transform duration-500"} [transform-style:preserve-3d] ${flipped ? "[transform:rotateY(180deg)]" : ""}`}>
         <span aria-hidden={flipped} className={`${face} bg-card ring-1 ring-hairline`}>
           <span className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="eyebrow text-primary">{card.deck_title}</span>
             <span aria-hidden>·</span>
             <span className="capitalize">{card.level}</span>
-            {card.stage === "new" && <span className="ml-auto rounded-full bg-heading px-2 py-0.5 text-[10px] font-bold uppercase text-background">New</span>}
+            {card.stage === "new" && <span className="ms-auto rounded-full bg-heading px-2 py-0.5 text-[10px] font-bold uppercase text-background">New</span>}
           </span>
           <span className={`my-auto block text-heading ${card.kind === "vocab" ? "font-display text-5xl leading-[0.95] tracking-[-0.03em]" : "text-2xl font-semibold leading-snug"}`}>
             {card.front}

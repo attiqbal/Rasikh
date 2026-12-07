@@ -63,6 +63,9 @@ OUTCOMES = ("passed", "not_passed", "declined")
 log = logging.getLogger("examutor.identity")
 
 
+LOCALES = ("en", "ar")  # interface languages (Rasikh WS1)
+
+
 class AuthError(Exception):
     """Wrong credentials or an unusable session. Messages never say which part failed."""
 
@@ -462,6 +465,15 @@ class IdentityService:
             profile_id=profile.id)
         audit.record(self.db, guardian.id, "consent_email_resent", "student_profile",
                      str(profile.id))
+
+    def set_locale(self, user: User, locale: str) -> str:
+        """The account's interface language: 'en' or 'ar'."""
+        if locale not in LOCALES:
+            raise InvalidInput("Choose English or Arabic.")
+        if user.locale != locale:
+            user.locale = locale
+            self.db.flush()
+        return user.locale
 
     def update_student(self, user: User, profile_id: UUID, nickname: str | None = None,
                        timing_profile: str | None = None, age_band: str | None = None,

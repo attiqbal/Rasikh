@@ -46,7 +46,7 @@ export function LandingPreview() {
         role="tabpanel"
         id={`preview-panel-${tab}`}
         aria-labelledby={`preview-tab-${tab}`}
-        className="mt-6 rounded-[var(--radius-xl)] bg-card p-5 text-left sm:p-8"
+        className="mt-6 rounded-[var(--radius-xl)] bg-card p-5 text-start sm:p-8"
       >
         {tab === "practice" && <PracticeSample />}
         {tab === "lesson" && <LessonSample />}
@@ -99,8 +99,8 @@ function PracticeSample() {
                 {String.fromCharCode(65 + i)}
               </span>
               <span className="font-mono text-heading">{c}</span>
-              {showRight && <Check aria-hidden className="ml-auto size-5 text-success" />}
-              {showWrong && <X aria-hidden className="ml-auto size-5 text-danger" />}
+              {showRight && <Check aria-hidden className="ms-auto size-5 text-success" />}
+              {showWrong && <X aria-hidden className="ms-auto size-5 text-danger" />}
             </label>
           );
         })}
@@ -194,15 +194,15 @@ function MockSample() {
       <table className="mt-4 w-full max-w-sm border-collapse text-sm">
         <thead>
           <tr>
-            <th scope="col" className="border border-hairline px-3 py-2 text-left font-medium text-heading">Day</th>
-            <th scope="col" className="border border-hairline px-3 py-2 text-right font-medium text-heading">Tickets sold</th>
+            <th scope="col" className="border border-hairline px-3 py-2 text-start font-medium text-heading">Day</th>
+            <th scope="col" className="border border-hairline px-3 py-2 text-end font-medium text-heading">Tickets sold</th>
           </tr>
         </thead>
         <tbody className="tabular-nums text-foreground">
           {[["Monday", 42], ["Tuesday", 57], ["Wednesday", 63]].map(([d, n]) => (
             <tr key={d}>
               <td className="border border-hairline px-3 py-2">{d}</td>
-              <td className="border border-hairline px-3 py-2 text-right">{n}</td>
+              <td className="border border-hairline px-3 py-2 text-end">{n}</td>
             </tr>
           ))}
         </tbody>

@@ -388,7 +388,7 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
         <p className="text-muted-foreground">{summary.total - summary.answered} left unanswered.</p>
       )}
       {summary.pace?.median_seconds != null && summary.pace.target_seconds != null && (
-        <Card className="w-full text-left">
+        <Card className="w-full text-start">
           <p className="eyebrow text-primary">Your pace</p>
           <p className="font-display text-3xl text-heading">
             {summary.pace.median_seconds} s <span className="text-muted-foreground">a question</span>
@@ -402,7 +402,7 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
           </p>
         </Card>
       )}
-      <Card className="w-full text-left">
+      <Card className="w-full text-start">
         <h2 className="mb-3 font-display text-2xl leading-[0.95]">By skill</h2>
         <ul className="flex flex-col gap-3">
           {Object.entries(summary.by_skill).map(([skill, v]) => (
