@@ -7,7 +7,7 @@ and checks it (invariant 7); school-owned rows are read through `tenancy.query.s
 
 import secrets
 import unicodedata
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from enum import StrEnum
@@ -184,6 +184,40 @@ class Schools:
         stmt = scoped(select(models.RosterEntry.pupil_id), models.RosterEntry.organisation_id,
                       {klass.organisation_id}).where(models.RosterEntry.class_id == class_id)
         return list(self.db.scalars(stmt))
+
+    def school_chain(self, organisation_id: UUID) -> ScopeChain:
+        try:
+            return chain_for(self.db, Level.SCHOOL, organisation_id)
+        except UnknownScope as e:
+            raise NotFound from e
+
+    def teachers_of(self, class_id: UUID) -> Sequence[UUID]:
+        """Person ids of the class's assigned teachers (for WS5 reports)."""
+        klass = self._class_row(class_id)
+        stmt = scoped(select(models.MembershipRow.person_id),
+                      models.MembershipRow.organisation_id, {klass.organisation_id}).where(
+            models.MembershipRow.scope_id == class_id,
+            models.MembershipRow.role == Role.TEACHER.value,
+            models.MembershipRow.revoked_at.is_(None))
+        return sorted(set(self.db.scalars(stmt)), key=str)
+
+    def pupil_names(self, organisation_id: UUID, pupil_ids: Iterable[UUID]) -> dict[UUID, str]:
+        """Display names of this school's pupils (for WS5 reports inside the school)."""
+        ids = list(set(pupil_ids))
+        if not ids:
+            return {}
+        stmt = scoped(select(models.Pupil.id, models.Pupil.display_name),
+                      models.Pupil.organisation_id, {organisation_id}).where(
+            models.Pupil.id.in_(ids))
+        return {i: n for i, n in self.db.execute(stmt)}
+
+    def staff_labels(self, person_ids: Iterable[UUID]) -> dict[UUID, str]:
+        """How staff are named on school reports: their sign-in email, until profiles have names."""
+        ids = list(set(person_ids))
+        if not ids:
+            return {}
+        return {i: e for i, e in self.db.execute(select(User.id, User.email)
+                                                 .where(User.id.in_(ids)))}
 
     # ---- Rasikh staff: authorities, schools, first admins --------------------------------
     def _staff_only(self, actor: Actor) -> None:

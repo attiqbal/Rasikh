@@ -7,37 +7,38 @@ shows that real placeholder data never reaches a report or an export.
 """
 
 import uuid
-from collections.abc import Iterable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 
 import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
+from app.core.email import FakeEmailSender
 from app.modules.identity.models import User
+from app.modules.identity.service import IdentityService
 from app.modules.learning_loop import bands
 from app.modules.learning_loop.models import Attainment, Sitting
-from app.modules.learning_loop.ports import StandardsItems
+from app.modules.learning_loop.ports import SchoolsDirectory, StandardsItems
 from app.modules.learning_loop.service import LearningLoopService
 from app.modules.learning_loop.windows import WindowKind
 from app.modules.policy.registry import Value
-from app.modules.policy.resolve import SettingRecord
-from app.modules.policy.store import ScopeChain, SettingChange
 from app.modules.question_bank.models import Question, QuestionVersion
 from app.modules.reports import exports
 from app.modules.reports.models import SnapshotCell, SnapshotPupil, SupportEvent
-from app.modules.reports.ports import SqlStandards
+from app.modules.reports.ports import SchoolsReportsDirectory, SqlStandards
 from app.modules.reports.service import Forbidden, Refused, ReportsService
-from app.modules.schools.service import Organisation, SchoolClass, SchoolType
+from app.modules.schools.calendar import TermIn
+from app.modules.schools.service import Schools
 from app.modules.standards import models as sm
 from app.modules.standards.importer import import_data
 from app.modules.standards.provenance import PlaceholderInEvidence, Provenance
 from app.modules.standards.service import SqlStandardsService
-from app.modules.tenancy.memberships import Membership, Role
+from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.scopes import Level
 
-NATION, SCHOOL, OTHER, C5A, C5B = (uuid.uuid4() for _ in range(5))
+NATION = SCHOOL = C5A = C5B = uuid.UUID(int=0)  # set by the `world` fixture
 S1 = datetime(2026, 9, 6, 6, 0, tzinfo=UTC)  # semester 1 diagnostic opens (09:00 Doha)
 S2 = datetime(2027, 2, 7, 6, 0, tzinfo=UTC)  # semester 2 diagnostic opens
 AFTER_S1 = datetime(2027, 1, 23, 6, 0, tzinfo=UTC)  # semester 1 ended on 22 Jan
@@ -67,69 +68,10 @@ def _framework(code: str, provenance: str) -> dict[str, object]:
 
 
 @dataclass
-class FakeDirectory:
-    memberships: dict[uuid.UUID, list[Membership]] = field(default_factory=dict)
-    classes_: dict[uuid.UUID, SchoolClass] = field(default_factory=dict)
-    rosters: dict[uuid.UUID, list[uuid.UUID]] = field(default_factory=dict)
-    teachers: dict[uuid.UUID, list[uuid.UUID]] = field(default_factory=dict)
-    children: dict[uuid.UUID, list[uuid.UUID]] = field(default_factory=dict)
-    people: dict[uuid.UUID, str] = field(default_factory=dict)
-
-    def memberships_for(self, person_id: uuid.UUID) -> Sequence[Membership]:
-        return self.memberships.get(person_id, [])
-
-    def organisation(self, organisation_id: uuid.UUID) -> Organisation | None:
-        return Organisation(organisation_id, "Test school", None, "national",
-                            SchoolType.PRIVATE, False)
-
-    def classes(self, organisation_id: uuid.UUID) -> Sequence[SchoolClass]:
-        return [c for c in self.classes_.values() if c.organisation_id == organisation_id]
-
-    def school_class(self, class_id: uuid.UUID) -> SchoolClass | None:
-        return self.classes_.get(class_id)
-
-    def scope_chain(self, class_id: uuid.UUID) -> ScopeChain:
-        c = self.classes_[class_id]
-        return ScopeChain(nation=NATION, school=c.organisation_id, klass=class_id)
-
-    def school_chain(self, organisation_id: uuid.UUID) -> ScopeChain:
-        return ScopeChain(nation=NATION, school=organisation_id)
-
-    def pupils_in(self, class_id: uuid.UUID) -> Sequence[uuid.UUID]:
-        return self.rosters.get(class_id, [])
-
-    def teachers_of(self, class_id: uuid.UUID) -> Sequence[uuid.UUID]:
-        return self.teachers.get(class_id, [])
-
-    def children_of(self, parent_id: uuid.UUID) -> Sequence[uuid.UUID]:
-        return self.children.get(parent_id, [])
-
-    def names(self, person_ids: Iterable[uuid.UUID]) -> dict[uuid.UUID, str]:
-        return {p: self.people.get(p, "") for p in person_ids}
-
-
-@dataclass
-class FakeStore:
-    values: dict[tuple[str, Level], Value] = field(default_factory=dict)
-
-    def records(self, key: str, chain: ScopeChain) -> Sequence[SettingRecord]:
-        return [SettingRecord(lvl, sid, value=self.values[(key, lvl)])
-                for lvl, sid in chain.ids().items() if (key, lvl) in self.values]
-
-    def write(self, key: str, level: Level, scope_id: uuid.UUID, value: Value | None, *,
-              locked: bool, actor_id: uuid.UUID, reason: str | None = None) -> SettingChange:
-        raise NotImplementedError
-
-    def history(self, key: str, level: Level, scope_id: uuid.UUID) -> Sequence[SettingChange]:
-        return []
-
-
-@dataclass
 class World:
     loop: LearningLoopService
     rep: ReportsService
-    dirs: FakeDirectory
-    store: FakeStore
+    schools: Schools
     authority: uuid.UUID
     leader: uuid.UUID
     admin: uuid.UUID
@@ -142,11 +84,16 @@ class World:
     set_key: str
 
 
-def _user(db: Session, tag: str) -> uuid.UUID:
-    u = User(email=f"rep-{uuid.uuid4().hex[:8]}-{tag}@example.test", role="student")
+def _user(db: Session, tag: str, role: str = "guardian") -> User:
+    u = User(email=f"{tag}-{uuid.uuid4().hex[:8]}@school.example.com", role=role,
+             status="active")
     db.add(u)
     db.flush()
-    return u.id
+    return u
+
+
+def _set(w: World, key: str, value: Value) -> None:
+    w.schools.store.write(key, Level.SCHOOL, SCHOOL, value, locked=False, actor_id=w.leader)
 
 
 def _item(db: Session, tag: str) -> uuid.UUID:
@@ -165,8 +112,41 @@ def _item(db: Session, tag: str) -> uuid.UUID:
     return qv.id
 
 
-def _build(session: Session, monkeypatch: pytest.MonkeyPatch, *, official: bool) -> World:
+def _build(session: Session, mail: FakeEmailSender, monkeypatch: pytest.MonkeyPatch, *,
+           official: bool) -> World:
+    global NATION, SCHOOL, C5A, C5B
     monkeypatch.setitem(bands.PROFILES, OFFICIAL.key, OFFICIAL)
+    schools = Schools(session, IdentityService(session, mail, get_settings()))
+    sa = schools.actor(_user(session, "staff", role="admin"))
+    nation = schools.create_authority(sa, level=Level.NATION, kind="nation", name="Testland")
+    org = schools.create_organisation(sa, name="School A", nation_id=nation.id, region_id=None,
+                                      curriculum_type="national", voucher=False,
+                                      controller_name="School A LLC")
+    NATION, SCHOOL = nation.id, org.id
+    u = {n: _user(session, n) for n in ("authority", "leader", "admin", "welfare", "zaid",
+                                         "amal", "parent")}
+    schools.grant_authority_admin(sa, u["authority"].email, nation.id)
+    schools.grant_staff(sa, org.id, u["admin"].email, Role.SCHOOL_ADMIN)
+    aa = schools.actor(u["admin"])
+    schools.grant_staff(aa, org.id, u["leader"].email, Role.SCHOOL_LEADER)
+    schools.grant_staff(aa, org.id, u["welfare"].email, Role.WELFARE_TEAM)
+    pupils: dict[uuid.UUID, list[uuid.UUID]] = {}
+    classes = []
+    for name, teacher in (("5A", u["zaid"]), ("5B", u["amal"])):
+        schools.grant_staff(aa, org.id, teacher.email, Role.TEACHER)
+        klass = schools.create_class(aa, org.id, name, 5, "2026-2027")
+        schools.assign_teacher(aa, klass.id, teacher.email)
+        pupils[klass.id] = [p.pupil_id for p in schools.add_generated_pupils(aa, klass.id, 8)]
+        classes.append(klass.id)
+    C5A, C5B = classes
+    schools.link_parent(aa, org.id, u["parent"].email, pupils[C5A][0])
+    schools.set_calendar(schools.actor(u["leader"]), Level.SCHOOL, org.id, "2026-2027",
+                         "two_semesters", [
+                             TermIn("Semester 1", date(2026, 8, 24), date(2027, 1, 22),
+                                    "الفصل الدراسي الأول"),
+                             TermIn("Semester 2", date(2027, 1, 25), date(2027, 6, 25),
+                                    "الفصل الدراسي الثاني")], locked=False)
+
     prov = "official" if official else "placeholder"
     code = f"t{uuid.uuid4().hex[:6]}-{prov}"
     import_data(session, _framework(code, prov), "reports-test")
@@ -174,47 +154,27 @@ def _build(session: Session, monkeypatch: pytest.MonkeyPatch, *, official: bool)
         sm.Framework, sm.Framework.id == sm.Standard.framework_id)
         .where(sm.Framework.code == code).order_by(sm.Standard.code)))
     std_svc = SqlStandardsService(session)
-    names = ["authority", "leader", "admin", "welfare", "t_a", "t_b", "parent"]
-    ids = {n: _user(session, n) for n in names}
-    dirs = FakeDirectory()
-    dirs.people = {ids["t_a"]: "Teacher Zaid", ids["t_b"]: "Teacher Amal"}
-    pupils: dict[uuid.UUID, list[uuid.UUID]] = {}
-    for cid, cname, teacher in ((C5A, "5A", ids["t_a"]), (C5B, "5B", ids["t_b"])):
-        dirs.classes_[cid] = SchoolClass(cid, SCHOOL, cname, 5)
-        pupils[cid] = [_user(session, f"{cname}-{i}") for i in range(8)]
-        dirs.rosters[cid] = pupils[cid]
-        dirs.teachers[cid] = [teacher]
-        dirs.memberships[teacher] = [Membership(teacher, SCHOOL, Role.TEACHER, Level.CLASS, cid)]
-        for i, p in enumerate(pupils[cid]):
-            dirs.people[p] = f"{cname} pupil {i}"
-    dirs.memberships[ids["authority"]] = [Membership(ids["authority"], NATION,
-                                                     Role.AUTHORITY_ADMIN, Level.NATION, NATION)]
-    for role, who in ((Role.SCHOOL_LEADER, "leader"), (Role.SCHOOL_ADMIN, "admin"),
-                      (Role.WELFARE_TEAM, "welfare")):
-        dirs.memberships[ids[who]] = [Membership(ids[who], SCHOOL, role, Level.SCHOOL, SCHOOL)]
-    dirs.memberships[ids["parent"]] = [Membership(ids["parent"], SCHOOL, Role.PARENT,
-                                                  Level.SCHOOL, SCHOOL)]
-    dirs.children[ids["parent"]] = [pupils[C5A][0]]
     pool = {s: [_item(session, f"s{i}-{j}") for j in range(6)] for i, s in enumerate(stds)}
     practice = {s: [_item(session, f"p{i}-{j}") for j in range(4)] for i, s in enumerate(stds)}
     for links in (pool, practice):
         for sid, qs in links.items():
             for q in qs:
                 std_svc.link_item(q, [sid])
-    store = FakeStore()
-    loop = LearningLoopService(session, dirs, store, StandardsItems(std_svc))  # type: ignore[arg-type]
+    loop = LearningLoopService(session, SchoolsDirectory(schools), schools.store,
+                               StandardsItems(std_svc))
     set_key = f"rep-{code}"
     loop.build_forms(set_key, "arabic", 5, None, pool, {}, 3,
                      Provenance.OFFICIAL if official else Provenance.PLACEHOLDER)
-    rep = ReportsService(session, dirs, store, SqlStandards(std_svc))
-    loop.periods_for(ids["t_a"], C5A, 2026)  # generated: two semesters
-    return World(loop, rep, dirs, store, ids["authority"], ids["leader"], ids["admin"],
-                 ids["welfare"], ids["t_a"], ids["t_b"], ids["parent"], pupils, stds, set_key)
+    rep = ReportsService(session, SchoolsReportsDirectory(schools), schools.store,
+                         SqlStandards(std_svc))
+    return World(loop, rep, schools, u["authority"].id, u["leader"].id, u["admin"].id,
+                 u["welfare"].id, u["zaid"].id, u["amal"].id, u["parent"].id, pupils, stds,
+                 set_key)
 
 
 @pytest.fixture
-def world(session: Session, monkeypatch: pytest.MonkeyPatch) -> World:
-    return _build(session, monkeypatch, official=True)
+def world(session: Session, mail: FakeEmailSender, monkeypatch: pytest.MonkeyPatch) -> World:
+    return _build(session, mail, monkeypatch, official=True)
 
 
 def _window(w: World, opens: datetime, key: str, profile: str = OFFICIAL.key) -> uuid.UUID:
@@ -328,7 +288,9 @@ def test_two_semesters_produce_every_report_and_totals_reconcile(world: World,
     # Evidence pack: CSV and print page from a reported snapshot.
     pack = w.rep.evidence_pack(w.t_a, C5A, snap2.id, AFTER_S2)
     page = exports.pack_html(pack)
-    assert "5A" in page and 'dir="rtl"' in page and "pupil 0" not in page  # no names
+    names_a = w.schools.pupil_names(SCHOOL, w.pupils[C5A]).values()
+    assert "5A" in page and 'dir="rtl"' in page
+    assert names_a and not any(n in page for n in names_a)  # no pupil names on the print page
     rows = w.rep.evidence_pack_rows(w.t_a, C5A, snap2.id, AFTER_S2)
     csv_text = exports.pack_csv(rows, pack)
     assert len(rows) == session.scalar(select(func.count()).select_from(SnapshotPupil).where(
@@ -359,7 +321,7 @@ def test_two_semesters_produce_every_report_and_totals_reconcile(world: World,
     assert not {"rank", "percentile", "position"} & set(pr)
     with pytest.raises(Forbidden):
         w.rep.parent_report(w.parent, w.pupils[C5A][1], snap2.id)
-    w.store.values[("reports.parent_report_languages", Level.SCHOOL)] = "ar"
+    _set(w, "reports.parent_report_languages", "ar")
     html = exports.parent_html(w.rep.parent_report(w.parent, child, snap2.id))
     assert 'dir="rtl"' in html and "Report for parents" not in html
 
@@ -372,22 +334,22 @@ def test_teacher_results_are_off_by_default_then_teacher_first_and_never_ranked(
                                period_seq=1, client_key="snap", now=AFTER_S1)
     with pytest.raises(Refused, match="off"):
         w.rep.teacher_results(w.leader, SCHOOL, snap.id, AFTER_S1)
-    w.store.values[("reports.leaders_see_teacher_results", Level.SCHOOL)] = True
-    w.store.values[("reports.teacher_results_min_pupils", Level.SCHOOL)] = 5
+    _set(w, "reports.leaders_see_teacher_results", True)
+    _set(w, "reports.teacher_results_min_pupils", 5)
     with pytest.raises(Forbidden):
         w.rep.teacher_results(w.t_a, SCHOOL, snap.id, AFTER_S1)
     first = w.rep.teacher_results(w.leader, SCHOOL, snap.id, AFTER_S1)
     assert {t["status"] for t in first["teachers"]} == {"waiting_for_teacher"}
     w.rep.class_report(w.t_b, C5B, snap.id, AFTER_S1)  # teacher B sees their pack first
     later = w.rep.teacher_results(w.leader, SCHOOL, snap.id, AFTER_S1)
-    by = {t["name"]: t for t in later["teachers"]}
-    assert by["Teacher Amal"]["status"] == "shown" and by["Teacher Zaid"]["status"] == \
+    by = {t["name"].split("-")[0]: t for t in later["teachers"]}
+    assert by["amal"]["status"] == "shown" and by["zaid"]["status"] == \
         "waiting_for_teacher"
-    assert [t["name"] for t in later["teachers"]] == ["Teacher Amal", "Teacher Zaid"]
+    assert [t["name"].split("-")[0] for t in later["teachers"]] == ["amal", "zaid"]
     assert not any("rank" in k for t in later["teachers"] for k in t)
     week = w.rep.teacher_results(w.leader, SCHOOL, snap.id, AFTER_S1 + timedelta(days=8))
     assert {t["status"] for t in week["teachers"]} == {"shown"}
-    w.store.values[("reports.teacher_results_min_pupils", Level.SCHOOL)] = 10
+    _set(w, "reports.teacher_results_min_pupils", 10)
     few = w.rep.teacher_results(w.leader, SCHOOL, snap.id, AFTER_S1 + timedelta(days=8))
     assert {t["status"] for t in few["teachers"]} == {"too_few_pupils"}
 
@@ -411,9 +373,9 @@ def test_authority_roles_see_no_pupil_level_report(world: World) -> None:
         w.rep.leader_summary(w.t_a, SCHOOL, "arabic", 2026)
 
 
-def test_placeholder_data_never_reaches_a_report_or_export(session: Session,
-                                                          monkeypatch: pytest.MonkeyPatch) -> None:
-    w = _build(session, monkeypatch, official=False)
+def test_placeholder_data_never_reaches_a_report_or_export(
+        session: Session, mail: FakeEmailSender, monkeypatch: pytest.MonkeyPatch) -> None:
+    w = _build(session, mail, monkeypatch, official=False)
     win = _window(w, S1, "s1", profile="placeholder-8-v1")
     a = w.loop.assign_check(w.t_a, C5A, win, opens_at=None, closes_at=None, client_key="s1",
                             now=S1)

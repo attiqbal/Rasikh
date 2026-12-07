@@ -36,6 +36,9 @@ from app.db import Base, created_at_col, uuid_pk
 
 USERS = "identity_users.id"
 STD = "standards_standards.id"
+ORG = "schools_organisations.id"
+CLASS = "schools_classes.id"
+PUPIL = "schools_pupils.id"
 SNAP = "reports_snapshots.id"
 
 
@@ -49,7 +52,7 @@ class Snapshot(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
     client_key: Mapped[str] = mapped_column(String(64))  # idempotency (invariant 6)
     subject: Mapped[str] = mapped_column(String(24))
     school_year: Mapped[int] = mapped_column(SmallInteger)
@@ -90,11 +93,11 @@ class SnapshotCell(Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     snapshot_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey(SNAP, ondelete="CASCADE"), index=True)
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
     level: Mapped[str] = mapped_column(String(8))
     tier_scope: Mapped[str] = mapped_column(String(10))
     grade: Mapped[int | None] = mapped_column(SmallInteger)
-    class_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
+    class_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey(CLASS))
     track: Mapped[str | None] = mapped_column(String(12))  # null: all tracks
     standard_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey(STD))
     roster: Mapped[int] = mapped_column(Integer)
@@ -123,13 +126,13 @@ class SnapshotPupil(Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     snapshot_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey(SNAP, ondelete="CASCADE"), index=True)
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    class_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
+    class_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(CLASS), index=True)
     grade: Mapped[int] = mapped_column(SmallInteger)
     track: Mapped[str | None] = mapped_column(String(12))
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     standard_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(STD))
-    sitting_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    sitting_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey("learning_loop_sittings.id"))
     tier: Mapped[str] = mapped_column(String(16))
     n: Mapped[int] = mapped_column(SmallInteger)
     correct: Mapped[int] = mapped_column(SmallInteger)
@@ -158,10 +161,10 @@ class Exclusion(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
     sitting_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("learning_loop_sittings.id"), index=True)
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL))
     reason: Mapped[str] = mapped_column(String(24))
     excluded_by: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
     excluded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
@@ -178,9 +181,9 @@ class PackView(Base):
 
     id: Mapped[uuid.UUID] = uuid_pk()
     snapshot_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(SNAP, ondelete="CASCADE"))
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
     teacher_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
-    class_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    class_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(CLASS))
     first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
@@ -201,9 +204,9 @@ class SupportPlan(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
-    class_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
+    class_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(CLASS))
     subject: Mapped[str] = mapped_column(String(24))
     level: Mapped[int] = mapped_column(SmallInteger)
     standard_ids: Mapped[list[str]] = mapped_column(JSONB)
@@ -233,7 +236,7 @@ class SupportEvent(Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     plan_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("reports_support_plans.id", ondelete="CASCADE"), index=True)
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
     seq: Mapped[int] = mapped_column(SmallInteger)
     kind: Mapped[str] = mapped_column(String(16))
     detail: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))
@@ -249,7 +252,7 @@ class SelfReviewNote(Base):
     __table_args__ = (UniqueConstraint("organisation_id", "school_year", "criterion"),)
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
     school_year: Mapped[int] = mapped_column(SmallInteger)
     criterion: Mapped[str] = mapped_column(String(8))  # e.g. "3.2"
     judgement: Mapped[str] = mapped_column(String(2000), server_default="")

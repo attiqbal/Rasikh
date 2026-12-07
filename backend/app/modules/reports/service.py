@@ -103,10 +103,10 @@ class ReportsService:
         return c
 
     def _teaches(self, actor_id: UUID, class_id: UUID, org: UUID) -> bool:
-        return any(m.organisation_id == org and m.role is Role.TEACHER and (
-            m.scope_level is Level.SCHOOL or (m.scope_level is Level.CLASS
-                                              and m.scope_id == class_id))
-            for m in self._ms(actor_id))
+        """Assigned to the class (WS3 rule: a teacher sees only the classes they teach)."""
+        return any(m.organisation_id == org and m.role is Role.TEACHER
+                   and m.scope_level is Level.CLASS and m.scope_id == class_id
+                   for m in self._ms(actor_id))
 
     def _require_class_staff(self, actor_id: UUID, class_id: UUID) -> Any:
         """A teacher of the class, or a school leader or admin of its school."""
@@ -144,7 +144,7 @@ class ReportsService:
             Snapshot.organisation_id == organisation_id, Snapshot.client_key == client_key))
         if found:
             return found
-        period = next((p for p in readout.periods(self.db, organisation_id, school_year)
+        period = next((p for p in self.directory.periods(organisation_id, school_year)
                        if p.seq == period_seq), None)
         if period is None:
             raise NotFound("period")
@@ -424,7 +424,7 @@ class ReportsService:
         rows = self._pupil_rows(snap, class_id=class_id)
         labels = self.standards.labels({x.standard_id for x in cells if x.standard_id}
                                        | {r.standard_id for r in rows})
-        names = self.directory.names({r.pupil_id for r in rows})
+        names = self.directory.names(c.organisation_id, {r.pupil_id for r in rows})
         whole = next((x for x in cells if x.standard_id is None), None)
         loop = self._support_loop(c.organisation_id, rows, snap)
         below = loop.pop("_below")
@@ -495,7 +495,7 @@ class ReportsService:
         self._require_exportable(snap)
         rows = self._pupil_rows(snap, class_id=class_id)
         labels = self.standards.labels({r.standard_id for r in rows})
-        names = self.directory.names({r.pupil_id for r in rows})
+        names = self.directory.names(c.organisation_id, {r.pupil_id for r in rows})
         out = [{"pupil": names.get(r.pupil_id, ""), "standard": labels[r.standard_id].code,
                 "band": r.band, "band_range": f"{r.band_best}-{r.band_worst}",
                 "answers_scored": r.n, "correct": r.correct,
@@ -599,7 +599,7 @@ class ReportsService:
         seen = {(v.teacher_id) for v in self.db.scalars(select(PackView).where(
             PackView.snapshot_id == snap.id))}
         waited = now >= snap.created_at + TEACHER_FIRST
-        names = self.directory.names(by_teacher)
+        names = self.directory.names(organisation_id, by_teacher)
         out = []
         for t in sorted(by_teacher, key=lambda t: (names.get(t, ""), str(t))):
             cls = by_teacher[t]
@@ -845,7 +845,7 @@ class ReportsService:
             raise Forbidden("not staff for this class")
         roster = list(self.directory.pupils_in(class_id))
         plans = self._open_plans(c.organisation_id, roster)
-        names = self.directory.names(plans)
+        names = self.directory.names(c.organisation_id, plans)
         return [_plan_view(plans[p], names.get(p, ""))
                 for p in sorted(plans, key=lambda p: (names.get(p, ""), str(p)))]
 
@@ -878,7 +878,7 @@ class ReportsService:
         plans = self._open_plans(organisation_id, pupils)
         since = now - timedelta(days=max(2 * ENGAGEMENT_WINDOW, quiet_days))
         days = readout.practice_days(self.db, organisation_id, pupils, since)
-        names = self.directory.names(pupils)
+        names = self.directory.names(organisation_id, pupils)
         recent_from = today - timedelta(days=ENGAGEMENT_WINDOW)
         prior_from = today - timedelta(days=2 * ENGAGEMENT_WINDOW)
         no_practice, falling = [], []
@@ -945,7 +945,7 @@ class ReportsService:
         labels = self.standards.labels({r.standard_id for r in rows})
         focus = {f.standard_id for f in readout.focus(self.db, org, [pupil_id])
                  if f.status == "active"}
-        names = self.directory.names([pupil_id])
+        names = self.directory.names(org, [pupil_id])
         items = []
         for r in sorted(rows, key=lambda r: self._label(labels, r.standard_id)["code"]):
             prof = bands.PROFILES.get(r.profile_key)

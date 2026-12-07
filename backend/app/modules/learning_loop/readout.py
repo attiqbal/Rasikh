@@ -23,7 +23,6 @@ from app.modules.learning_loop.models import (
     Attainment,
     FocusStandard,
     Form,
-    Period,
     Sitting,
     TrackChange,
     Window,
@@ -79,23 +78,6 @@ class StandardRow:
     profile_key: str
     profile_provenance: str
     settings_fingerprint: str
-
-
-@dataclass(frozen=True)
-class PeriodInfo:
-    school_year: int
-    seq: int
-    name_en: str
-    name_ar: str
-    starts_on: date
-    ends_on: date
-
-
-def periods(db: Session, organisation_id: UUID, school_year: int) -> list[PeriodInfo]:
-    rows = db.scalars(scoped(select(Period).where(Period.school_year == school_year),
-                             Period.organisation_id, {organisation_id}).order_by(Period.seq))
-    return [PeriodInfo(r.school_year, r.seq, r.name_en, r.name_ar, r.starts_on, r.ends_on)
-            for r in rows]
 
 
 def _bounds(starts_on: date, ends_on: date) -> tuple[datetime, datetime]:

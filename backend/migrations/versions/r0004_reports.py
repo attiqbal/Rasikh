@@ -2,9 +2,6 @@
 cells, frozen per-pupil results (school only), exclusions with who and why, teacher pack views
 (teacher sees first), support plans and their history, and self-review notes
 
-Organisation and class ids are plain UUIDs until WS3 (r0002) lands; foreign keys to its tables
-follow on that rebase.
-
 Revision ID: r0004
 Revises: r0003
 """
@@ -29,6 +26,7 @@ def upgrade() -> None:
     sa.Column('updated_by', sa.Uuid(), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('revision', sa.Integer(), server_default='1', nullable=False),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_reports_self_review_notes_organisation_id_schools_organisations')),
     sa.ForeignKeyConstraint(['updated_by'], ['identity_users.id'], name=op.f('fk_reports_self_review_notes_updated_by_identity_users')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_reports_self_review_notes')),
     sa.UniqueConstraint('organisation_id', 'school_year', 'criterion', name=op.f('uq_reports_self_review_notes_organisation_id_school_year_criterion'))
@@ -59,11 +57,27 @@ def upgrade() -> None:
     sa.CheckConstraint("evidence in ('reported','placeholder_preview')", name=op.f('ck_reports_snapshots_evidence')),
     sa.CheckConstraint('ends_on > starts_on', name=op.f('ck_reports_snapshots_ends_after_start')),
     sa.ForeignKeyConstraint(['created_by'], ['identity_users.id'], name=op.f('fk_reports_snapshots_created_by_identity_users')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_reports_snapshots_organisation_id_schools_organisations')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_reports_snapshots')),
     sa.UniqueConstraint('organisation_id', 'client_key', name=op.f('uq_reports_snapshots_organisation_id_client_key')),
     sa.UniqueConstraint('organisation_id', 'subject', 'school_year', 'period_seq', 'version', name=op.f('uq_reports_snapshots_organisation_id_subject_school_year_period_seq_version'))
     )
     op.create_index(op.f('ix_reports_snapshots_organisation_id'), 'reports_snapshots', ['organisation_id'], unique=False)
+    op.create_table('reports_pack_views',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('snapshot_id', sa.Uuid(), nullable=False),
+    sa.Column('organisation_id', sa.Uuid(), nullable=False),
+    sa.Column('teacher_id', sa.Uuid(), nullable=False),
+    sa.Column('class_id', sa.Uuid(), nullable=False),
+    sa.Column('first_seen_at', sa.DateTime(timezone=True), nullable=False),
+    sa.ForeignKeyConstraint(['class_id'], ['schools_classes.id'], name=op.f('fk_reports_pack_views_class_id_schools_classes')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_reports_pack_views_organisation_id_schools_organisations')),
+    sa.ForeignKeyConstraint(['snapshot_id'], ['reports_snapshots.id'], name=op.f('fk_reports_pack_views_snapshot_id_reports_snapshots'), ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['teacher_id'], ['identity_users.id'], name=op.f('fk_reports_pack_views_teacher_id_identity_users')),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_reports_pack_views')),
+    sa.UniqueConstraint('snapshot_id', 'teacher_id', 'class_id', name=op.f('uq_reports_pack_views_snapshot_id_teacher_id_class_id'))
+    )
+    op.create_index(op.f('ix_reports_pack_views_organisation_id'), 'reports_pack_views', ['organisation_id'], unique=False)
     op.create_table('reports_support_plans',
     sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
     sa.Column('organisation_id', sa.Uuid(), nullable=False),
@@ -86,63 +100,15 @@ def upgrade() -> None:
     sa.CheckConstraint("closed_reason is null or closed_reason in ('met','moved_school','escalated','other')", name=op.f('ck_reports_support_plans_closed_reason')),
     sa.CheckConstraint("status in ('open','closed')", name=op.f('ck_reports_support_plans_status')),
     sa.CheckConstraint('level between 1 and 3', name=op.f('ck_reports_support_plans_level')),
+    sa.ForeignKeyConstraint(['class_id'], ['schools_classes.id'], name=op.f('fk_reports_support_plans_class_id_schools_classes')),
     sa.ForeignKeyConstraint(['created_by'], ['identity_users.id'], name=op.f('fk_reports_support_plans_created_by_identity_users')),
-    sa.ForeignKeyConstraint(['pupil_id'], ['identity_users.id'], name=op.f('fk_reports_support_plans_pupil_id_identity_users')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_reports_support_plans_organisation_id_schools_organisations')),
+    sa.ForeignKeyConstraint(['pupil_id'], ['schools_pupils.id'], name=op.f('fk_reports_support_plans_pupil_id_schools_pupils')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_reports_support_plans'))
     )
     op.create_index(op.f('ix_reports_support_plans_organisation_id'), 'reports_support_plans', ['organisation_id'], unique=False)
     op.create_index(op.f('ix_reports_support_plans_pupil_id'), 'reports_support_plans', ['pupil_id'], unique=False)
     op.create_index('uq_reports_support_plans_open', 'reports_support_plans', ['pupil_id', 'subject'], unique=True, postgresql_where=sa.text("status = 'open'"))
-    op.create_table('reports_pack_views',
-    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
-    sa.Column('snapshot_id', sa.Uuid(), nullable=False),
-    sa.Column('organisation_id', sa.Uuid(), nullable=False),
-    sa.Column('teacher_id', sa.Uuid(), nullable=False),
-    sa.Column('class_id', sa.Uuid(), nullable=False),
-    sa.Column('first_seen_at', sa.DateTime(timezone=True), nullable=False),
-    sa.ForeignKeyConstraint(['snapshot_id'], ['reports_snapshots.id'], name=op.f('fk_reports_pack_views_snapshot_id_reports_snapshots'), ondelete='CASCADE'),
-    sa.ForeignKeyConstraint(['teacher_id'], ['identity_users.id'], name=op.f('fk_reports_pack_views_teacher_id_identity_users')),
-    sa.PrimaryKeyConstraint('id', name=op.f('pk_reports_pack_views')),
-    sa.UniqueConstraint('snapshot_id', 'teacher_id', 'class_id', name=op.f('uq_reports_pack_views_snapshot_id_teacher_id_class_id'))
-    )
-    op.create_index(op.f('ix_reports_pack_views_organisation_id'), 'reports_pack_views', ['organisation_id'], unique=False)
-    op.create_table('reports_support_events',
-    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
-    sa.Column('plan_id', sa.Uuid(), nullable=False),
-    sa.Column('organisation_id', sa.Uuid(), nullable=False),
-    sa.Column('seq', sa.SmallInteger(), nullable=False),
-    sa.Column('kind', sa.String(length=16), nullable=False),
-    sa.Column('detail', postgresql.JSONB(astext_type=sa.Text()), server_default=sa.text("'{}'::jsonb"), nullable=False),
-    sa.Column('actor_id', sa.Uuid(), nullable=False),
-    sa.Column('at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint("kind in ('opened','level_changed','reviewed','parent_agreed','closed')", name=op.f('ck_reports_support_events_kind')),
-    sa.ForeignKeyConstraint(['actor_id'], ['identity_users.id'], name=op.f('fk_reports_support_events_actor_id_identity_users')),
-    sa.ForeignKeyConstraint(['plan_id'], ['reports_support_plans.id'], name=op.f('fk_reports_support_events_plan_id_reports_support_plans'), ondelete='CASCADE'),
-    sa.PrimaryKeyConstraint('id', name=op.f('pk_reports_support_events')),
-    sa.UniqueConstraint('plan_id', 'seq', name=op.f('uq_reports_support_events_plan_id_seq'))
-    )
-    op.create_index(op.f('ix_reports_support_events_organisation_id'), 'reports_support_events', ['organisation_id'], unique=False)
-    op.create_index(op.f('ix_reports_support_events_plan_id'), 'reports_support_events', ['plan_id'], unique=False)
-    op.create_table('reports_exclusions',
-    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
-    sa.Column('organisation_id', sa.Uuid(), nullable=False),
-    sa.Column('sitting_id', sa.Uuid(), nullable=False),
-    sa.Column('pupil_id', sa.Uuid(), nullable=False),
-    sa.Column('reason', sa.String(length=24), nullable=False),
-    sa.Column('excluded_by', sa.Uuid(), nullable=False),
-    sa.Column('excluded_at', sa.DateTime(timezone=True), nullable=False),
-    sa.Column('withdrawn_by', sa.Uuid(), nullable=True),
-    sa.Column('withdrawn_at', sa.DateTime(timezone=True), nullable=True),
-    sa.CheckConstraint("reason in ('absent_or_ill','accommodation_not_given','technical_problem','new_arrival','other')", name=op.f('ck_reports_exclusions_reason')),
-    sa.ForeignKeyConstraint(['excluded_by'], ['identity_users.id'], name=op.f('fk_reports_exclusions_excluded_by_identity_users')),
-    sa.ForeignKeyConstraint(['pupil_id'], ['identity_users.id'], name=op.f('fk_reports_exclusions_pupil_id_identity_users')),
-    sa.ForeignKeyConstraint(['sitting_id'], ['learning_loop_sittings.id'], name=op.f('fk_reports_exclusions_sitting_id_learning_loop_sittings')),
-    sa.ForeignKeyConstraint(['withdrawn_by'], ['identity_users.id'], name=op.f('fk_reports_exclusions_withdrawn_by_identity_users')),
-    sa.PrimaryKeyConstraint('id', name=op.f('pk_reports_exclusions'))
-    )
-    op.create_index(op.f('ix_reports_exclusions_organisation_id'), 'reports_exclusions', ['organisation_id'], unique=False)
-    op.create_index(op.f('ix_reports_exclusions_sitting_id'), 'reports_exclusions', ['sitting_id'], unique=False)
-    op.create_index('uq_reports_exclusions_active', 'reports_exclusions', ['sitting_id'], unique=True, postgresql_where=sa.text('withdrawn_at is null'))
     op.create_table('reports_snapshot_cells',
     sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
     sa.Column('snapshot_id', sa.Uuid(), nullable=False),
@@ -172,6 +138,8 @@ def upgrade() -> None:
     sa.CheckConstraint("level in ('school','grade','class')", name=op.f('ck_reports_snapshot_cells_level')),
     sa.CheckConstraint("tier_scope in ('reported','national')", name=op.f('ck_reports_snapshot_cells_tier_scope')),
     sa.CheckConstraint('pupils_with_result <= sat', name=op.f('ck_reports_snapshot_cells_results_within_sat')),
+    sa.ForeignKeyConstraint(['class_id'], ['schools_classes.id'], name=op.f('fk_reports_snapshot_cells_class_id_schools_classes')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_reports_snapshot_cells_organisation_id_schools_organisations')),
     sa.ForeignKeyConstraint(['snapshot_id'], ['reports_snapshots.id'], name=op.f('fk_reports_snapshot_cells_snapshot_id_reports_snapshots'), ondelete='CASCADE'),
     sa.ForeignKeyConstraint(['standard_id'], ['standards_standards.id'], name=op.f('fk_reports_snapshot_cells_standard_id_standards_standards')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_reports_snapshot_cells'))
@@ -179,6 +147,45 @@ def upgrade() -> None:
     op.create_index('ix_reports_snapshot_cells_lookup', 'reports_snapshot_cells', ['snapshot_id', 'level', 'tier_scope'], unique=False)
     op.create_index(op.f('ix_reports_snapshot_cells_organisation_id'), 'reports_snapshot_cells', ['organisation_id'], unique=False)
     op.create_index(op.f('ix_reports_snapshot_cells_snapshot_id'), 'reports_snapshot_cells', ['snapshot_id'], unique=False)
+    op.create_table('reports_support_events',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('plan_id', sa.Uuid(), nullable=False),
+    sa.Column('organisation_id', sa.Uuid(), nullable=False),
+    sa.Column('seq', sa.SmallInteger(), nullable=False),
+    sa.Column('kind', sa.String(length=16), nullable=False),
+    sa.Column('detail', postgresql.JSONB(astext_type=sa.Text()), server_default=sa.text("'{}'::jsonb"), nullable=False),
+    sa.Column('actor_id', sa.Uuid(), nullable=False),
+    sa.Column('at', sa.DateTime(timezone=True), nullable=False),
+    sa.CheckConstraint("kind in ('opened','level_changed','reviewed','parent_agreed','closed')", name=op.f('ck_reports_support_events_kind')),
+    sa.ForeignKeyConstraint(['actor_id'], ['identity_users.id'], name=op.f('fk_reports_support_events_actor_id_identity_users')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_reports_support_events_organisation_id_schools_organisations')),
+    sa.ForeignKeyConstraint(['plan_id'], ['reports_support_plans.id'], name=op.f('fk_reports_support_events_plan_id_reports_support_plans'), ondelete='CASCADE'),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_reports_support_events')),
+    sa.UniqueConstraint('plan_id', 'seq', name=op.f('uq_reports_support_events_plan_id_seq'))
+    )
+    op.create_index(op.f('ix_reports_support_events_organisation_id'), 'reports_support_events', ['organisation_id'], unique=False)
+    op.create_index(op.f('ix_reports_support_events_plan_id'), 'reports_support_events', ['plan_id'], unique=False)
+    op.create_table('reports_exclusions',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('organisation_id', sa.Uuid(), nullable=False),
+    sa.Column('sitting_id', sa.Uuid(), nullable=False),
+    sa.Column('pupil_id', sa.Uuid(), nullable=False),
+    sa.Column('reason', sa.String(length=24), nullable=False),
+    sa.Column('excluded_by', sa.Uuid(), nullable=False),
+    sa.Column('excluded_at', sa.DateTime(timezone=True), nullable=False),
+    sa.Column('withdrawn_by', sa.Uuid(), nullable=True),
+    sa.Column('withdrawn_at', sa.DateTime(timezone=True), nullable=True),
+    sa.CheckConstraint("reason in ('absent_or_ill','accommodation_not_given','technical_problem','new_arrival','other')", name=op.f('ck_reports_exclusions_reason')),
+    sa.ForeignKeyConstraint(['excluded_by'], ['identity_users.id'], name=op.f('fk_reports_exclusions_excluded_by_identity_users')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_reports_exclusions_organisation_id_schools_organisations')),
+    sa.ForeignKeyConstraint(['pupil_id'], ['schools_pupils.id'], name=op.f('fk_reports_exclusions_pupil_id_schools_pupils')),
+    sa.ForeignKeyConstraint(['sitting_id'], ['learning_loop_sittings.id'], name=op.f('fk_reports_exclusions_sitting_id_learning_loop_sittings')),
+    sa.ForeignKeyConstraint(['withdrawn_by'], ['identity_users.id'], name=op.f('fk_reports_exclusions_withdrawn_by_identity_users')),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_reports_exclusions'))
+    )
+    op.create_index(op.f('ix_reports_exclusions_organisation_id'), 'reports_exclusions', ['organisation_id'], unique=False)
+    op.create_index(op.f('ix_reports_exclusions_sitting_id'), 'reports_exclusions', ['sitting_id'], unique=False)
+    op.create_index('uq_reports_exclusions_active', 'reports_exclusions', ['sitting_id'], unique=True, postgresql_where=sa.text('withdrawn_at is null'))
     op.create_table('reports_snapshot_pupils',
     sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
     sa.Column('snapshot_id', sa.Uuid(), nullable=False),
@@ -202,7 +209,10 @@ def upgrade() -> None:
     sa.Column('low_n', sa.Boolean(), nullable=False),
     sa.Column('profile_key', sa.String(length=32), nullable=False),
     sa.Column('method_version', sa.String(length=24), nullable=False),
-    sa.ForeignKeyConstraint(['pupil_id'], ['identity_users.id'], name=op.f('fk_reports_snapshot_pupils_pupil_id_identity_users')),
+    sa.ForeignKeyConstraint(['class_id'], ['schools_classes.id'], name=op.f('fk_reports_snapshot_pupils_class_id_schools_classes')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_reports_snapshot_pupils_organisation_id_schools_organisations')),
+    sa.ForeignKeyConstraint(['pupil_id'], ['schools_pupils.id'], name=op.f('fk_reports_snapshot_pupils_pupil_id_schools_pupils')),
+    sa.ForeignKeyConstraint(['sitting_id'], ['learning_loop_sittings.id'], name=op.f('fk_reports_snapshot_pupils_sitting_id_learning_loop_sittings')),
     sa.ForeignKeyConstraint(['snapshot_id'], ['reports_snapshots.id'], name=op.f('fk_reports_snapshot_pupils_snapshot_id_reports_snapshots'), ondelete='CASCADE'),
     sa.ForeignKeyConstraint(['standard_id'], ['standards_standards.id'], name=op.f('fk_reports_snapshot_pupils_standard_id_standards_standards')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_reports_snapshot_pupils')),
@@ -220,10 +230,6 @@ def downgrade() -> None:
     op.drop_index(op.f('ix_reports_snapshot_pupils_organisation_id'), table_name='reports_snapshot_pupils')
     op.drop_index(op.f('ix_reports_snapshot_pupils_class_id'), table_name='reports_snapshot_pupils')
     op.drop_table('reports_snapshot_pupils')
-    op.drop_index(op.f('ix_reports_snapshot_cells_snapshot_id'), table_name='reports_snapshot_cells')
-    op.drop_index(op.f('ix_reports_snapshot_cells_organisation_id'), table_name='reports_snapshot_cells')
-    op.drop_index('ix_reports_snapshot_cells_lookup', table_name='reports_snapshot_cells')
-    op.drop_table('reports_snapshot_cells')
     op.drop_index('uq_reports_exclusions_active', table_name='reports_exclusions', postgresql_where=sa.text('withdrawn_at is null'))
     op.drop_index(op.f('ix_reports_exclusions_sitting_id'), table_name='reports_exclusions')
     op.drop_index(op.f('ix_reports_exclusions_organisation_id'), table_name='reports_exclusions')
@@ -231,12 +237,16 @@ def downgrade() -> None:
     op.drop_index(op.f('ix_reports_support_events_plan_id'), table_name='reports_support_events')
     op.drop_index(op.f('ix_reports_support_events_organisation_id'), table_name='reports_support_events')
     op.drop_table('reports_support_events')
-    op.drop_index(op.f('ix_reports_pack_views_organisation_id'), table_name='reports_pack_views')
-    op.drop_table('reports_pack_views')
+    op.drop_index(op.f('ix_reports_snapshot_cells_snapshot_id'), table_name='reports_snapshot_cells')
+    op.drop_index(op.f('ix_reports_snapshot_cells_organisation_id'), table_name='reports_snapshot_cells')
+    op.drop_index('ix_reports_snapshot_cells_lookup', table_name='reports_snapshot_cells')
+    op.drop_table('reports_snapshot_cells')
     op.drop_index('uq_reports_support_plans_open', table_name='reports_support_plans', postgresql_where=sa.text("status = 'open'"))
     op.drop_index(op.f('ix_reports_support_plans_pupil_id'), table_name='reports_support_plans')
     op.drop_index(op.f('ix_reports_support_plans_organisation_id'), table_name='reports_support_plans')
     op.drop_table('reports_support_plans')
+    op.drop_index(op.f('ix_reports_pack_views_organisation_id'), table_name='reports_pack_views')
+    op.drop_table('reports_pack_views')
     op.drop_index(op.f('ix_reports_snapshots_organisation_id'), table_name='reports_snapshots')
     op.drop_table('reports_snapshots')
     op.drop_index(op.f('ix_reports_self_review_notes_organisation_id'), table_name='reports_self_review_notes')

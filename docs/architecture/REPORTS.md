@@ -5,7 +5,8 @@ are built on the loop's results and keep its evidence rule.
 
 ## Snapshots, not live queries
 
-Every report reads a **period-end snapshot**. A school leader or admin takes it once the period
+Periods are the school's terms or semesters from its effective calendar (WS3, set at nation,
+region or school). Every report reads a **period-end snapshot**. A school leader or admin takes it once the period
 has ended (a scheduled job can do the same). A snapshot is immutable and versioned: taking it
 again, for example after an exclusion, adds version 2 and keeps version 1, so any past report
 can be explained. Each snapshot stores:
@@ -47,7 +48,7 @@ group yet; the report says so.
 
 | View | Who | Notes |
 |---|---|---|
-| Class report | the class's teacher; leaders, admins | per standard figures, below-minimum list by name (alphabetical), catch-up and re-check progress. Opening it records that the teacher has seen it. |
+| Class report | the class's assigned teacher; leaders, admins | per standard figures, below-minimum list by name (alphabetical), catch-up and re-check progress. Opening it records that the teacher has seen it. |
 | Evidence pack (print page and CSV) | same | print page has class figures only, no names; CSV has the teacher's own pupils. Reported snapshots only. Labelled by class: licence areas wait for an official source. |
 | Leader summary | leaders, admins | school, grade and track figures, coverage of the grade's standards, progress, integrity, support-plan counts |
 | Licence and fee readiness | leaders, admins (setting, on) | compulsory subjects over successive periods, mapped to criterion 3.2; Islamic education and Qatar history shown as not yet in Rasikh. Never a predicted rating. |
@@ -66,8 +67,8 @@ group yet; the report says so.
 
 ## Not built yet
 
-- API endpoints and web screens: they need WS3's directory adapter and WS1's `t()`; a follow-up
-  PR after those land (as WS3 split its pages).
+- API endpoints and web screens: a follow-up PR (the WS3 adapter, `SchoolsReportsDirectory`, is
+  in place; screens use WS1's `t()`).
 - The wellbeing check-in: the setting exists (off, needs authority permission); building it
   changes what Rasikh collects about children, so it waits for Atif's go-ahead.
 - Teacher licence areas: no official source yet.
