@@ -25,9 +25,9 @@ from app.modules.identity.service import IdentityService
 from app.modules.learning_loop.ports import SchoolsDirectory, StandardsItems
 from app.modules.learning_loop.service import Forbidden, LearningLoopService, Refused
 from app.modules.learning_loop.windows import WindowKind
+from app.modules.policy.registry import Value
 from app.modules.readiness.method import ScopeStandard
 from app.modules.readiness.models import Review, StreamChange
-from app.modules.policy.registry import Value
 from app.modules.readiness.ports import SchoolsReadinessDirectory, SqlStandardsScope
 from app.modules.readiness.service import ReadinessService
 from app.modules.schools.service import Schools
