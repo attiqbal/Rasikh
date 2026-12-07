@@ -1,0 +1,24 @@
+# Rasikh migrations
+
+Rasikh migrations are numbered `r0001` upward on the Alembic branch label `rasikh`, chained from
+`r0000` (an empty base that follows `0030`, the last migration inherited from Examutor).
+`backend/tests/test_rasikh_migrations.py` fails CI if there is more than one head or if a
+Rasikh revision is not reserved below.
+
+Rules:
+- Use your reserved number. Need another? Add a row here in the same PR.
+- File name `rNNNN_<slug>.py`, `revision = 'rNNNN'`.
+- If your migration lands out of order, fix only your own `down_revision` when you rebase, so it
+  chains on the latest Rasikh revision on main. Never renumber another thread's file.
+- Prefer a Rasikh table keyed by the original row id over altering an inherited table.
+
+| Revision | Owner | Contents |
+|---|---|---|
+| r0000 | WS0 | Base of the series (no schema change) |
+| r0001 | WS2 | Standards frameworks, standards, competency tags, item-to-standard links, prerequisite links and weights (schema only), textbook references |
+| r0002 | WS3 | Organisations with region, curriculum type, school type and voucher status; memberships with scope; classes, rosters, join codes; parent links; policy setting values, locks and audit |
+| r0003 | WS4 | Assessment windows (supervised flag, measurement profile), class assignments, anchor items, answer-details table keyed by answer id (hints, time, confidence, integrity flags), track history |
+| r0004 | WS5 | Period-end aggregate snapshots and support-loop records |
+| r0005 | WS1 | Language preference on accounts; per-item language and direction |
+| r0006 | WS9 | Learner model (reserved; not built yet) |
+| r0007 | WS10 | National and regional aggregates and suppression records (reserved; after WS5) |

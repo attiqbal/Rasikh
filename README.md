@@ -1,6 +1,12 @@
-# Examutor SAT
+# Rasikh (راسخ)
 
-AI-assisted Digital SAT preparation. Not affiliated with or endorsed by the College Board.
+A learning product for private-school pupils and teachers in Qatar, Arabic first: check, plan,
+practise, feedback, re-check, with school and national views built from what that loop produces.
+Its purpose and rules are in [ADR 0003](docs/architecture/ADR/0003-rasikh.md).
+
+Rasikh started from Examutor's code (AI-assisted exam preparation; not affiliated with or endorsed
+by the College Board) and is now a standalone product. Inherited exam-prep features and names are
+still present and are being renamed or removed workstream by workstream.
 
 ## Layout
 - `backend/` FastAPI modular monolith (`app/modules/*`, one owner per table)
@@ -22,5 +28,5 @@ scripts/dev.sh
 ## Checks (same as CI)
 ```
 cd backend && uv run ruff check . && uv run mypy && uv run lint-imports && uv run pytest
-cd web && npm run typecheck && npm run build
+cd web && npm run typecheck && npm run lint:i18n && npm test && npm run build
 ```
