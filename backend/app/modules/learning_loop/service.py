@@ -9,7 +9,7 @@ API takes from the server (invariant 5).
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import datetime
 from typing import Any
 from uuid import UUID
 
@@ -22,7 +22,6 @@ from app.modules.learning_loop import (
     evidence,
     forms,
     integrity,
-    periods,
     planning,
     tracks,
     wellbeing,
@@ -36,7 +35,6 @@ from app.modules.learning_loop.models import (
     FocusStandard,
     Form,
     FormItem,
-    Period,
     Sitting,
     TrackChange,
     Window,
@@ -164,55 +162,6 @@ class LearningLoopService:
         if not isinstance(v, int) or isinstance(v, bool):
             raise TypeError(f"{key} is not a whole number")
         return v
-
-    # ---- periods ---------------------------------------------------------------------------
-
-    def periods_for(self, actor_id: UUID, class_id: UUID, school_year: int) -> list[Period]:
-        """The class's school periods for a year, generating them from the school's setting the
-        first time unless the school chose custom dates."""
-        c = self._require_staff(actor_id, class_id)
-        rows = self._period_rows(c.organisation_id, school_year)
-        if rows:
-            return rows
-        kind = str(self.setting("loop.assessment_periods", self.directory.scope_chain(class_id)))
-        if kind == "custom":
-            raise Refused("this school uses custom periods: a school admin enters them")
-        for p in periods.generated(kind, school_year):
-            self.db.add(Period(organisation_id=c.organisation_id, school_year=school_year,
-                               seq=p.seq, name_en=p.name_en, name_ar=p.name_ar,
-                               starts_on=p.starts_on, ends_on=p.ends_on, source="generated"))
-        self.db.flush()
-        return self._period_rows(c.organisation_id, school_year)
-
-    def set_custom_periods(self, actor_id: UUID, organisation_id: UUID, school_year: int,
-                           custom: Sequence[periods.Period], today: date) -> list[Period]:
-        self._require_scope_role(actor_id, Level.SCHOOL, organisation_id,
-                                 (Role.SCHOOL_ADMIN, Role.SCHOOL_LEADER))
-        try:
-            periods.validate(custom)
-        except periods.BadPeriods as e:
-            raise Refused(str(e)) from e
-        existing = self._period_rows(organisation_id, school_year)
-        same = [(r.seq, r.name_en, r.name_ar, r.starts_on, r.ends_on) for r in existing] == [
-            (p.seq, p.name_en, p.name_ar, p.starts_on, p.ends_on) for p in custom]
-        if same and all(r.source == "custom" for r in existing):
-            return existing  # idempotent repeat
-        if existing and existing[0].starts_on <= today:
-            raise Refused("periods cannot change once the school year has started")
-        for r in existing:
-            self.db.delete(r)
-        self.db.flush()
-        for p in custom:
-            self.db.add(Period(organisation_id=organisation_id, school_year=school_year,
-                               seq=p.seq, name_en=p.name_en, name_ar=p.name_ar,
-                               starts_on=p.starts_on, ends_on=p.ends_on, source="custom"))
-        self.db.flush()
-        return self._period_rows(organisation_id, school_year)
-
-    def _period_rows(self, organisation_id: UUID, school_year: int) -> list[Period]:
-        stmt = scoped(select(Period).where(Period.school_year == school_year),
-                      Period.organisation_id, {organisation_id}).order_by(Period.seq)
-        return list(self.db.scalars(stmt))
 
     # ---- forms and anchors (content operations) --------------------------------------------
 

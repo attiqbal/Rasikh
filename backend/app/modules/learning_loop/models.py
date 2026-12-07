@@ -1,18 +1,18 @@
 """learning_loop tables (migration r0003). School-owned rows carry `organisation_id` and are read
 through `tenancy.query.scoped()`.
 
-Standard ids reference WS2's `standards_standards`. Organisation and class ids are plain UUIDs
-until WS3 (schools, r0002) lands its tables; foreign keys to them follow on that rebase.
+Standard ids reference WS2's `standards_standards`; organisations, classes and pupils reference
+WS3's `schools_*` tables. A pupil is a `schools_pupils` row (the API maps the signed-in user to
+it with `Schools.pupil_of`); staff and authority admins are identity users.
 """
 
 import uuid
-from datetime import date, datetime
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
-    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -32,26 +32,9 @@ from app.db import Base, created_at_col, uuid_pk
 USERS = "identity_users.id"
 QV = "question_bank_question_versions.id"
 STD = "standards_standards.id"
-
-
-class Period(Base):
-    __tablename__ = "learning_loop_periods"
-    __table_args__ = (
-        UniqueConstraint("organisation_id", "school_year", "seq"),
-        CheckConstraint("source in ('generated','custom')", name="source"),
-        CheckConstraint("ends_on > starts_on", name="ends_after_start"),
-    )
-
-    id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    school_year: Mapped[int] = mapped_column(SmallInteger)  # the year the school year starts
-    seq: Mapped[int] = mapped_column(SmallInteger)
-    name_en: Mapped[str] = mapped_column(String(40))
-    name_ar: Mapped[str] = mapped_column(String(40))
-    starts_on: Mapped[date] = mapped_column(Date)
-    ends_on: Mapped[date] = mapped_column(Date)
-    source: Mapped[str] = mapped_column(String(10))
-    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+ORG = "schools_organisations.id"
+CLASS = "schools_classes.id"
+PUPIL = "schools_pupils.id"
 
 
 class Form(Base):
@@ -135,7 +118,8 @@ class Window(Base):
     grade: Mapped[int] = mapped_column(SmallInteger)
     scope_level: Mapped[int] = mapped_column(SmallInteger)
     scope_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    organisation_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey(ORG),
+                                                              index=True)
     opens_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     closes_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     supervised: Mapped[bool] = mapped_column(Boolean)
@@ -159,8 +143,8 @@ class Assignment(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    class_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
+    class_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(CLASS), index=True)
     window_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid, ForeignKey("learning_loop_windows.id"), index=True)
     kind: Mapped[str] = mapped_column(String(12))
@@ -185,14 +169,14 @@ class Sitting(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    class_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
+    class_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(CLASS), index=True)
     assignment_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("learning_loop_assignments.id"), index=True)
     window_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid, ForeignKey("learning_loop_windows.id"), index=True)
     form_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("learning_loop_forms.id"))
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     kind: Mapped[str] = mapped_column(String(12))
     tier: Mapped[str] = mapped_column(String(16))
     # The items in the order this pupil sees them: [{"q": version id, "s": standard id}, ...]
@@ -213,7 +197,7 @@ class Answer(Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     sitting_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("learning_loop_sittings.id", ondelete="CASCADE"), index=True)
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
     question_version_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(QV))
     standard_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(STD))
     answer: Mapped[str] = mapped_column(String(64))
@@ -241,7 +225,8 @@ class AnswerDetail(Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     answer_source: Mapped[str] = mapped_column(String(10))
     answer_id: Mapped[uuid.UUID] = mapped_column(Uuid)
-    organisation_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey(ORG),
+                                                              index=True)
     hints_used: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
     time_ms: Mapped[int | None] = mapped_column(Integer)
     confidence: Mapped[str | None] = mapped_column(String(5))
@@ -264,8 +249,8 @@ class Attainment(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     sitting_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("learning_loop_sittings.id", ondelete="CASCADE"), index=True)
     window_id: Mapped[uuid.UUID | None] = mapped_column(
@@ -304,8 +289,8 @@ class FocusStandard(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     standard_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(STD))
     from_sitting_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid, ForeignKey("learning_loop_sittings.id"))
@@ -329,8 +314,8 @@ class TrackChange(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     subject: Mapped[str] = mapped_column(String(24))
     track: Mapped[str] = mapped_column(String(12))
     method: Mapped[str] = mapped_column(String(16))

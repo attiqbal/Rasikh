@@ -10,7 +10,6 @@ authority pushed and locked; and never while any input is placeholder data (`evi
 
 - settings.py: WS4's registered policy settings
 - evidence.py: evidence tiers and the "reportable" rule
-- periods.py: assessment periods (two semesters, three terms, or custom dates)
 - windows.py: assessment windows, who may push, lock and edit them
 - bands.py: attainment band profiles (measurement profiles; placeholder until a partner sets them)
 - integrity.py: rapid-guess and implausible-change flags
@@ -20,4 +19,6 @@ authority pushed and locked; and never while any input is placeholder data (`evi
 - wellbeing.py: practice session cap and quiet hours (WS0 wellbeing settings)
 - tracks.py: Arabic track (native or additional language) with who set it, when and why
 - models.py / service.py: storage (migration r0003) and the service other modules call
+
+Semesters and terms come from WS3's calendar (`Schools.term_on`), not from this module.
 """
