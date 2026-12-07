@@ -16,9 +16,11 @@ export function ReviewAnswers({ question: q, yours, correct }: { question: Quest
   const math = q.section === "math" || q.section === "quantitative_reasoning";
   const parts = reviewParts(q, yours, correct);
   if (parts === null) {
+    const yoursShown = <strong>{yours ?? t("review.none")}</strong>;
+    const correctShown = <strong>{correct}</strong>;
     return (
       <p className="text-sm">
-        {richT(t("review.typed"), { yours: <strong>{yours ?? t("review.none")}</strong>, correct: <strong>{correct}</strong> })}
+        {richT(t("review.typed"), { yours: yoursShown, correct: correctShown })}
       </p>
     );
   }

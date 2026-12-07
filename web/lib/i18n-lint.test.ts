@@ -22,3 +22,10 @@ test("flags raw JSX text but not expressions, numbers or ignored lines", () => {
   assert.deepEqual(lintSource(`<p>{count} / 10</p>`, { physical: false }), []);
   assert.deepEqual(lintSource(`<p>Brand</p> {/* i18n-lint-ignore */}`, { physical: false }), []);
 });
+
+test("leaves arrows, comparisons and JSX ternaries alone", () => {
+  assert.deepEqual(lintSource(`const f = (): Promise<void> => go();\nconst g = () => Promise<number>;`, { physical: false }), []);
+  assert.deepEqual(lintSource("{`${delta > 0 ? \"up\" : delta < 0 ? \"down\" : \"\"}`}", { physical: false }), []);
+  assert.deepEqual(lintSource(`{a ? (\n  <b />\n) : ok ? (\n  <i />\n) : null}`, { physical: false }), []);
+  assert.equal(lintSource(`<p>\n  Start practice\n</p>`, { physical: false }).length, 1);
+});

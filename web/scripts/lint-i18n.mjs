@@ -15,7 +15,8 @@ const ROOTS = ["app", "components"];
 // Physical-direction utilities, with optional variant prefixes (md:, hover:, focus:...).
 export const PHYSICAL = /(?<![\w-])(?:[a-z0-9-]+:)*(?:-?(?:ml|mr|pl|pr|left|right|border-l|border-r|rounded-l|rounded-r|rounded-tl|rounded-tr|rounded-bl|rounded-br|scroll-ml|scroll-mr|scroll-pl|scroll-pr)-[\w.[\]/%-]+|text-left|text-right|float-left|float-right|clear-left|clear-right|border-l|border-r|rounded-l|rounded-r)(?![\w-])/g;
 // JSX text: a run of letters between a closing > and the next <, outside {expressions}.
-export const RAW_TEXT = />\s*([^<>{}\n]*[A-Za-z؀-ۿ]{2,}[^<>{}\n]*)\s*</g;
+// The > is not an arrow (=>) or a spaced comparison (a > b), which are code, not markup.
+export const RAW_TEXT = /(?<!=)(?<! )>(?! )\s*([^<>{}\n]*[A-Za-z؀-ۿ]{2,}[^<>{}\n]*)\s*</g;
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -41,6 +42,8 @@ export function lintSource(src, { physical = true, text = true } = {}) {
     for (const m of code.matchAll(RAW_TEXT)) {
       const s = m[1].trim();
       if (!s || /^[\s\d.,:;!?()%&|/+*=-]*$/.test(s) || /=>|&&|\|\||[;=]/.test(s)) continue;
+      // The joint of a JSX ternary, ") : ok ? (", is code too.
+      if (/^\)|\($/.test(s)) continue;
       const line = code.slice(0, m.index).split("\n").length;
       if (!/i18n-lint-ignore/.test(lines[line - 1] ?? "")) problems.push(`${line}: raw interface text "${s.slice(0, 40)}"; move it to web/messages and use t()`);
     }
