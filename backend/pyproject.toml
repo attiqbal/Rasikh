@@ -95,6 +95,7 @@ forbidden_modules = [
   "app.modules.learn",
   "app.modules.learner_intelligence",
   "app.modules.adaptive",
+  "app.modules.learning_loop",
 ]
 
 [[tool.importlinter.contracts]]
@@ -106,8 +107,16 @@ forbidden_modules = [
   "app.modules.schools",
   "app.modules.standards",
   "app.modules.learn",
+  "app.modules.learning_loop",
   "app.modules.billing",
 ]
+
+# Rasikh (WS4) contract: checks, scoring, bands and focus plans are deterministic code.
+[[tool.importlinter.contracts]]
+name = "the learning loop is deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.learning_loop"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
 
 [[tool.importlinter.contracts]]
 name = "tenancy is the base layer: it may not import policy"

@@ -1,0 +1,23 @@
+{
+  "provenance": "placeholder",
+  "note": "Placeholder blueprint for the pilot grade. Domains are the four public domains of the 2018 Arabic standards; the standard codes below are invented until WS2 imports the real framework.",
+  "set_key": "qa-arabic-g5-diag-ph1",
+  "subject": "arabic",
+  "grade": 5,
+  "track": null,
+  "band_profile": "placeholder-8-v1",
+  "forms": "two parallel forms (A and B), shuffled per pupil",
+  "items_per_standard_per_form": 3,
+  "anchor_items_per_standard": 1,
+  "minutes_guide": 25,
+  "standards": [
+    {"code": "PH-AR.G5.WS.1", "domain": "word_and_sentence", "minimum": true},
+    {"code": "PH-AR.G5.WS.2", "domain": "word_and_sentence", "minimum": false},
+    {"code": "PH-AR.G5.LS.1", "domain": "listening_and_speaking", "minimum": true},
+    {"code": "PH-AR.G5.R.1", "domain": "reading", "minimum": true},
+    {"code": "PH-AR.G5.R.2", "domain": "reading", "minimum": false},
+    {"code": "PH-AR.G5.R.3", "domain": "reading", "minimum": false},
+    {"code": "PH-AR.G5.W.1", "domain": "writing", "minimum": true},
+    {"code": "PH-AR.G5.W.2", "domain": "writing", "minimum": false}
+  ]
+}
