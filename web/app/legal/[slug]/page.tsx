@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { SitePage } from "@/components/marketing";
 import { legalDoc, legalDocs, legalHref, type Block, type Span } from "@/lib/legal";
 import { pageMeta } from "@/lib/site";
+import { getLocale, getT } from "@/lib/i18n-server";
+import { richT } from "@/components/rich-t";
 
 // One page per public legal document, generated from docs/legal (scripts/build-legal.mjs).
 // Sign-up, the child invite and the footer link here.
@@ -72,18 +74,21 @@ function BlockView({ block }: { block: Block }) {
 }
 
 export default async function LegalPage({ params }: { params: Promise<{ slug: string }> }) {
+  const t = await getT();
+  const locale = await getLocale();
   const doc = legalDoc((await params).slug);
   if (!doc) notFound();
   const sections = doc.blocks.filter((b): b is Extract<Block, { t: "h2" }> => b.t === "h2");
   return (
     <SitePage current="/legal">
       <article className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6 md:pt-14">
-        <p className="eyebrow text-primary"><a href="/legal" className="underline-offset-4 hover:underline">Legal</a></p>
+        <p className="eyebrow text-primary"><a href="/legal" className="underline-offset-4 hover:underline">{t("site.footer.legal")}</a></p>
         <h1 className="mt-4 break-words font-display text-4xl uppercase leading-[0.9] tracking-[-0.03em] text-heading md:text-6xl">{doc.title}</h1>
         <p className="mt-4 text-muted-foreground">{doc.summary}</p>
+        {locale !== "en" && <p className="mt-3 text-sm text-muted-foreground">{t("legal.englishOnly")}</p>}
         {sections.length > 3 && (
-          <nav aria-label="On this page" className="mt-8 rounded-[var(--radius-md)] bg-card p-4 text-sm">
-            <p className="eyebrow text-heading">On this page</p>
+          <nav aria-label={t("legal.onPage")} className="mt-8 rounded-[var(--radius-md)] bg-card p-4 text-sm">
+            <p className="eyebrow text-heading">{t("legal.onPage")}</p>
             <ol className="mt-2 grid gap-x-6 sm:grid-cols-2">
               {sections.map((s) => (
                 <li key={s.text}>
@@ -96,8 +101,8 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
         <div className="mt-8 flex flex-col gap-4 leading-relaxed text-foreground">
           {doc.blocks.map((b, i) => <BlockView key={i} block={b} />)}
         </div>
-        <nav aria-label="Other legal documents" className="mt-14 border-t border-hairline pt-6">
-          <p className="eyebrow text-heading">Other documents</p>
+        <nav aria-label={t("legal.others")} className="mt-14 border-t border-hairline pt-6">
+          <p className="eyebrow text-heading">{t("legal.othersShort")}</p>
           <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">
             {legalDocs.filter((d) => d.slug !== doc.slug).map((d) => (
               <li key={d.slug}>
@@ -106,8 +111,9 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
             ))}
           </ul>
           <p className="mt-4 text-sm text-muted-foreground">
-            Questions about any of this? Write to{" "}
-            <a href="mailto:support@examutor.com" className="font-medium text-primary underline underline-offset-4">support@examutor.com</a>.
+            {richT(t("legal.aboutThis"), {
+              email: <a href="mailto:support@examutor.com" dir="ltr" className="font-medium text-primary underline underline-offset-4">support@examutor.com</a>,
+            })}
           </p>
         </nav>
       </article>

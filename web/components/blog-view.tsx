@@ -1,4 +1,5 @@
 import { spans, type BlogBlock } from "@/lib/blog";
+import { getT } from "@/lib/i18n-server";
 
 /** Inline text with [links](/path) and **bold**, as plain React nodes. */
 export function Inline({ text }: { text: string }) {
@@ -62,12 +63,13 @@ export function BlockView({ block }: { block: BlogBlock }) {
 }
 
 /** "Study guides" strip for a course page: internal links from the pages that sell to the pages that teach. */
-export function GuidesBand({ posts, title = "Study guides" }: { posts: { slug: string; title: string; description: string }[]; title?: string }) {
+export async function GuidesBand({ posts, title }: { posts: { slug: string; title: string; description: string }[]; title?: string }) {
   if (posts.length === 0) return null;
+  const t = await getT();
   return (
     <section className="band-dark border-t border-hairline px-4 py-16 sm:px-6 md:py-20" aria-labelledby="guides-title">
       <div className="mx-auto max-w-5xl">
-        <h2 id="guides-title" className="eyebrow text-heading">{title}</h2>
+        <h2 id="guides-title" className="eyebrow text-heading">{title ?? t("site.footer.guides")}</h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {posts.slice(0, 4).map((p) => (
             <li key={p.slug} className="rounded-[var(--radius-lg)] bg-card p-5">
@@ -76,7 +78,7 @@ export function GuidesBand({ posts, title = "Study guides" }: { posts: { slug: s
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm"><a href="/blog" className="font-medium text-primary underline underline-offset-4">All study guides</a></p>
+        <p className="mt-6 text-sm"><a href="/blog" className="font-medium text-primary underline underline-offset-4">{t("blog.all")}</a></p>
       </div>
     </section>
   );
