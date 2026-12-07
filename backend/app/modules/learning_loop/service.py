@@ -116,13 +116,17 @@ class LearningLoopService:
 
     def _require_staff(self, actor_id: UUID, class_id: UUID, roles: Sequence[Role] = STAFF
                        ) -> SchoolClass:
-        """A teacher of this class, or staff with a school-wide membership in its school."""
+        """WS3's rule: a teacher sees only the classes they are assigned to (a class-level
+        membership on this class; a teacher's school-level membership opens no class), while
+        school leaders and admins see every class in their school."""
         c = self._class(class_id)
         for m in self._memberships(actor_id):
             if m.organisation_id != c.organisation_id or m.role not in roles:
                 continue
-            if m.scope_level is Level.SCHOOL or (m.scope_level is Level.CLASS
-                                                 and m.scope_id == class_id):
+            if m.role is Role.TEACHER:
+                if m.scope_level is Level.CLASS and m.scope_id == class_id:
+                    return c
+            elif m.scope_level is Level.SCHOOL and m.scope_id == c.organisation_id:
                 return c
         raise Forbidden("not staff for this class")
 
@@ -138,10 +142,6 @@ class LearningLoopService:
             if m.scope_level is level and m.scope_id == scope_id and m.role in roles:
                 return m
         raise Forbidden(f"needs {', '.join(roles)} at this {level.name.lower()}")
-
-    def _staff_orgs(self, actor_id: UUID) -> frozenset[UUID]:
-        return frozenset(m.organisation_id for m in self._memberships(actor_id)
-                         if m.role in STAFF)
 
     # ---- settings --------------------------------------------------------------------------
 

@@ -473,3 +473,25 @@ def test_tracks_record_who_when_and_why(world: World, session: Session) -> None:
     with pytest.raises(Refused):
         w.svc.set_track(w.teacher, CLASS, p, "arabic", Track.ADDITIONAL, "Not offered here",
                     T0 + timedelta(days=3))
+
+
+def test_a_teacher_sees_only_their_assigned_classes(world: World, session: Session) -> None:
+    """WS3's rule: grant_staff gives every teacher a school-level membership, which opens no
+    class; only a class assignment does. School leaders and admins see every class."""
+    w = world
+    aa = w.schools.actor(_need_user(session, w.admin))
+    other_class = w.schools.create_class(aa, SCHOOL, "5B", 5, "2026-2027")
+    win = _diagnostic(w)
+    with pytest.raises(Forbidden):
+        w.svc.windows_for_class(w.teacher, other_class.id)
+    with pytest.raises(Forbidden):
+        w.svc.assign_check(w.teacher, other_class.id, win, opens_at=None, closes_at=None,
+                           client_key="x", now=T0)
+    assert w.svc.windows_for_class(w.teacher, CLASS)  # their own class
+    assert w.svc.windows_for_class(w.admin, other_class.id)  # the school admin sees all
+
+
+def _need_user(session: Session, user_id: uuid.UUID) -> User:
+    u = session.get(User, user_id)
+    assert u is not None
+    return u

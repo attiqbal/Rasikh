@@ -53,7 +53,7 @@ class BandProfile:
 
 
 PLACEHOLDER_8 = BandProfile(
-    key="placeholder-8-v1",
+    key="placeholder-8-v1",  # gitleaks:allow (a profile name, not a secret)
     provenance=Provenance.PLACEHOLDER,
     cuts=(0.90, 0.85, 0.80, 0.75, 0.65, 0.45, 0.20),
     minimum_band=6,
