@@ -1,0 +1,24 @@
+{
+  "provenance": "placeholder",
+  "note": "Placeholder blueprint for the pilot grade. The standard codes are real (2018 MoEHE Arabic framework, grade 5); which standards are on the diagnostic and which count as the minimum are Rasikh's placeholder choices until a partner sets them.",
+  "framework": "qa-arabic-moehe-2018",
+  "set_key": "qa-arabic-g5-diag-ph1",
+  "subject": "arabic",
+  "grade": 5,
+  "track": null,
+  "band_profile": "placeholder-8-v1",
+  "forms": "two parallel forms (A and B), shuffled per pupil",
+  "items_per_standard_per_form": 3,
+  "anchor_items_per_standard": 1,
+  "minutes_guide": 25,
+  "standards": [
+    {"code": "AR.G05.01.01", "domain": "word_sentence", "minimum": true},
+    {"code": "AR.G05.01.02", "domain": "word_sentence", "minimum": false},
+    {"code": "AR.G05.04.01", "domain": "listening_speaking", "minimum": true},
+    {"code": "AR.G05.07.01", "domain": "reading", "minimum": true},
+    {"code": "AR.G05.07.02", "domain": "reading", "minimum": false},
+    {"code": "AR.G05.07.03", "domain": "reading", "minimum": false},
+    {"code": "AR.G05.09.01", "domain": "writing", "minimum": true},
+    {"code": "AR.G05.09.02", "domain": "writing", "minimum": false}
+  ]
+}

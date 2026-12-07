@@ -3,6 +3,7 @@
 import { Fragment, useMemo, type ReactNode } from "react";
 import { mathTokens, parseBlocks, type MathToken, type Run } from "@/lib/rich-text";
 import type { Range } from "./reading-tools";
+import { useT } from "@/components/i18n-provider";
 
 // Lays out question text: paragraphs, real tables, note lists, "Text 1"/"Text 2" labels and, for
 // maths, exponents, roots and symbols. With `ranges` it also shows reading-tool highlights; every
@@ -54,10 +55,11 @@ function innerNodes(tokens: MathToken[]): ReactNode {
 }
 
 function Root({ children }: { children: ReactNode }) {
+  const t = useT();
   return (
     <span className="whitespace-nowrap">
       <span aria-hidden>√</span>
-      <span className="sr-only">square root of </span>
+      <span className="sr-only">{t("question.sqrtOf")} </span>
       <span className="border-t border-current pt-px">{children}</span>
     </span>
   );
@@ -68,11 +70,12 @@ function Atom({ token, marks }: { token: Exclude<MathToken, { kind: "text" }>; m
     token.kind === "symbol" ? token.text : token.kind === "sup" ? <sup>{innerNodes(token.inner)}</sup> : <Root>{innerNodes(token.inner)}</Root>;
   const on = marks && hit(marks.ranges, token.start, token.end);
   return on ? (
-    <mark data-start={token.start} data-end={token.end} onClick={() => marks.onRemove(token.start)} className={markClass}>
+    <mark data-start={token.start} data-end={token.end} dir="ltr" onClick={() => marks.onRemove(token.start)} className={markClass}>
       {body}
     </mark>
   ) : (
-    <span data-start={token.start} data-end={token.end}>{body}</span>
+    // Notation stays left to right inside Arabic text (WS1).
+    <span data-start={token.start} data-end={token.end} dir="ltr">{body}</span>
   );
 }
 
@@ -128,13 +131,13 @@ export function RichText({
         if (b.kind === "heading") return <p key={i} className="font-semibold">{run(b.run)}</p>;
         if (b.kind === "list")
           return (
-            <ul key={i} className="flex list-disc flex-col gap-1.5 pl-6">
+            <ul key={i} className="flex list-disc flex-col gap-1.5 ps-6">
               {b.items.map((it) => <li key={it.start}>{run(it)}</li>)}
             </ul>
           );
         return (
           <div key={i} className="overflow-x-auto">
-            <table className="w-full border-collapse text-left tabular-nums">
+            <table className="w-full border-collapse text-start tabular-nums">
               {b.header && (
                 <thead>
                   <tr>

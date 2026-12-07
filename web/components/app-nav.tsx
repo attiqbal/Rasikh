@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTabTitle } from "@/components/ui";
 import { ArrowLeft, Check, ChevronDown, Home, PlayCircle, Plus, Target, Timer, type LucideIcon } from "lucide-react";
 import { ApiError, csrf, post, put, type Student } from "@/lib/api";
@@ -12,6 +12,11 @@ import { switchCourse, useCourse } from "@/components/course";
 import { Logo } from "@/components/logo";
 import { InstallMenuItem } from "@/components/pwa";
 import { forgetDevice } from "@/lib/offline-sync";
+import { useT } from "@/components/i18n-provider";
+import { SITE_NAME } from "@/lib/site";
+import { schoolsApi, staffSchools } from "@/lib/schools";
+import { RasikhLinks } from "@/components/rasikh-links";
+import { LanguageSwitch } from "@/components/language-switch";
 
 // Signed-in navigation (docs/product/SITEMAP.md): one level only. Four tabs (Home, Learn, Practice,
 // Mock), a bottom bar on phones and in the top header on wider screens. Pages one level down carry
@@ -21,10 +26,10 @@ import { forgetDevice } from "@/lib/offline-sync";
 type Tab = "today" | "learn" | "practice" | "mock";
 
 const TABS: { key: Tab; label: string; icon: LucideIcon; sub: string; chooser: string }[] = [
-  { key: "today", label: "Home", icon: Home, sub: "", chooser: "/app" },
-  { key: "learn", label: "Learn", icon: PlayCircle, sub: "/lessons", chooser: "/app/learn" },
-  { key: "practice", label: "Practice", icon: Target, sub: "/practice", chooser: "/app/practice" },
-  { key: "mock", label: "Mock", icon: Timer, sub: "/mock", chooser: "/app/exam" },
+  { key: "today", label: "nav.home", icon: Home, sub: "", chooser: "/app" },
+  { key: "learn", label: "nav.learn", icon: PlayCircle, sub: "/lessons", chooser: "/app/learn" },
+  { key: "practice", label: "nav.practice", icon: Target, sub: "/practice", chooser: "/app/practice" },
+  { key: "mock", label: "nav.mock", icon: Timer, sub: "/mock", chooser: "/app/exam" },
 ];
 
 /** Which main tab a signed-in path belongs to. */
@@ -53,24 +58,25 @@ async function signOut() {
 export function AppHeader() {
   const path = usePathname();
   const student = useCurrentStudent();
+  const t = useT();
   if (inExam(path)) return null;
   const active = tabFor(path);
   return (
     <header className="sticky top-0 z-30 bg-background/90 px-3 pb-2 pt-3 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-full bg-[#232323] px-2 text-[#fdf9f0]">
-        <a href={studentHref(student, "", "/app")} className="flex items-center gap-2 font-display text-lg" aria-label="Examutor, Home">
+        <a href={studentHref(student, "", "/app")} className="flex items-center gap-2 font-display text-lg" aria-label={t("nav.logoHome", { name: SITE_NAME })}>
           <Logo wordmark="sm" />
         </a>
-        <nav aria-label="Main" className="hidden items-center gap-1 text-sm font-medium md:flex">
-          {TABS.map((t) => (
+        <nav aria-label={t("nav.main")} className="hidden items-center gap-1 text-sm font-medium md:flex">
+          {TABS.map((tab) => (
             <a
-              key={t.key}
-              href={studentHref(student, t.sub, t.chooser)}
-              aria-current={active === t.key ? "page" : undefined}
-              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 ${active === t.key ? "bg-primary text-primary-foreground" : "hover:bg-[#333]"}`}
+              key={tab.key}
+              href={studentHref(student, tab.sub, tab.chooser)}
+              aria-current={active === tab.key ? "page" : undefined}
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 ${active === tab.key ? "bg-primary text-primary-foreground" : "hover:bg-[#333]"}`}
             >
-              <t.icon aria-hidden className="size-4" />
-              {t.label}
+              <tab.icon aria-hidden className="size-4" />
+              {t(tab.label)}
             </a>
           ))}
         </nav>
@@ -80,24 +86,35 @@ export function AppHeader() {
   );
 }
 
+/** Whether the signed-in person works at a school or is a linked parent (Rasikh WS3). */
+function useIsSchoolStaff(): boolean {
+  const [yes, setYes] = useState(false);
+  useEffect(() => {
+    schoolsApi.me().then((m) => setYes(staffSchools(m).size > 0 || m.children.length > 0), () => setYes(false));
+  }, []);
+  return yes;
+}
+
 /** Student switcher, course switcher and account links. <details> keeps it working without extra state. */
 function AccountMenu({ student }: { student: Student | null }) {
   const { me } = useMe();
+  const t = useT();
   const others = me.students.filter((s) => s.consents.guardian_consent && s.id !== student?.id);
   const parent = me.account_type === "parent";
+  const school = useIsSchoolStaff();
   return (
     <details className="group relative [&_summary::-webkit-details-marker]:hidden">
-      <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border-2 border-primary pl-1 pr-3 text-sm font-medium">
+      <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border-2 border-primary ps-1 pe-3 text-sm font-medium">
         <span aria-hidden className="grid size-7 place-items-center rounded-full bg-primary font-display text-xs uppercase text-primary-foreground">
           {(student?.nickname ?? me.email).slice(0, 1)}
         </span>
-        <span className="max-w-28 truncate">{student?.nickname ?? "Account"}</span>
+        <span className="max-w-28 truncate">{student?.nickname ?? t("nav.account")}</span>
         <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
       </summary>
-      <div className="absolute right-0 top-12 z-40 w-64 rounded-[var(--radius-lg)] bg-[#232323] p-2 ring-2 ring-hairline">
+      <div className="absolute end-0 top-12 z-40 w-64 rounded-[var(--radius-lg)] bg-[#232323] p-2 ring-2 ring-hairline">
         {others.length > 0 && (
           <>
-            <p className="eyebrow px-4 pb-1 pt-2 text-muted-foreground">Switch student</p>
+            <p className="eyebrow px-4 pb-1 pt-2 text-muted-foreground">{t("nav.switchStudent")}</p>
             <ul>
               {others.map((s) => (
                 <li key={s.id}>
@@ -109,38 +126,46 @@ function AccountMenu({ student }: { student: Student | null }) {
           </>
         )}
         {student && <CourseSwitcher student={student} />}
+        <LanguageSwitch />
+        <hr className="my-2 border-hairline" />
         <ul>
           {student && (
             <li>
-              <a href={`/app/s/${student.id}/plan`} className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Study plan</a>
+              <a href={`/app/s/${student.id}/plan`} className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.studyPlan")}</a>
             </li>
           )}
           <li>
             <a href="/app" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">
-              {parent ? "Your family" : "Account and settings"}
+              {parent ? t("nav.yourFamily") : t("nav.accountSettings")}
             </a>
           </li>
           <li>
-            <a href="/app/packages" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Packages and codes</a>
+            <a href="/app/packages" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.packages")}</a>
           </li>
           <li>
-            <a href="/app/account" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Sign-in and security</a>
+            <a href="/app/account" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.security")}</a>
           </li>
           <li>
-            <a href="/app/privacy" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Privacy and data</a>
+            <a href="/app/privacy" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.privacy")}</a>
           </li>
+          {school && (
+            <li>
+              <a href="/app/school" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.school")}</a>
+            </li>
+          )}
+          <RasikhLinks />
           {me.role === "admin" && (
             <li>
-              <a href="/app/admin" className="flex min-h-11 items-center rounded-full px-4 font-medium text-primary hover:bg-[#333]">Admin</a>
+              <a href="/app/admin" className="flex min-h-11 items-center rounded-full px-4 font-medium text-primary hover:bg-[#333]">{t("nav.admin")}</a>
             </li>
           )}
           <li>
-            <a href="/how-it-works" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Help: how Examutor works</a>
+            <a href="/how-it-works" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.help", { name: SITE_NAME })}</a>
           </li>
           <InstallMenuItem />
           <li>
-            <button onClick={signOut} className="flex min-h-11 w-full items-center rounded-full px-4 text-left hover:bg-[#333]">
-              Sign out
+            <button onClick={signOut} className="flex min-h-11 w-full items-center rounded-full px-4 text-start hover:bg-[#333]">
+              {t("nav.signOut")}
             </button>
           </li>
         </ul>
@@ -158,6 +183,7 @@ function AccountMenu({ student }: { student: Student | null }) {
 function CourseSwitcher({ student }: { student: Student }) {
   const course = useCourse();
   const { reload } = useMe();
+  const t = useT();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const courses = student.exams.length ? student.exams : ["sat"];
@@ -171,14 +197,14 @@ function CourseSwitcher({ student }: { student: Student }) {
       await reload();
       switchCourse(student.id, exam);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not add the course. Try again.");
+      setError(e instanceof ApiError ? e.message : t("nav.addCourseFailed"));
       setBusy(null);
     }
   }
 
   return (
     <>
-      <p className="eyebrow px-4 pb-1 pt-2 text-muted-foreground">Course</p>
+      <p className="eyebrow px-4 pb-1 pt-2 text-muted-foreground">{t("nav.course")}</p>
       <ul>
         {courses.map((id) => {
           const current = id === course.exam;
@@ -188,10 +214,10 @@ function CourseSwitcher({ student }: { student: Student }) {
                 type="button"
                 onClick={() => !current && switchCourse(student.id, id)}
                 aria-current={current ? "true" : undefined}
-                className={`flex min-h-11 w-full items-center justify-between rounded-full px-4 text-left ${current ? "font-semibold text-heading" : "hover:bg-[#333]"}`}
+                className={`flex min-h-11 w-full items-center justify-between rounded-full px-4 text-start ${current ? "font-semibold text-heading" : "hover:bg-[#333]"}`}
               >
                 {examName(id)}
-                {current && <Check aria-label="Current course" className="size-4 text-primary" />}
+                {current && <Check aria-label={t("nav.currentCourse")} className="size-4 text-primary" />}
               </button>
             </li>
           );
@@ -202,10 +228,10 @@ function CourseSwitcher({ student }: { student: Student }) {
               type="button"
               onClick={() => add(e.id)}
               disabled={busy !== null}
-              className="flex min-h-11 w-full items-center gap-2 rounded-full px-4 text-left text-muted-foreground hover:bg-[#333] hover:text-heading disabled:opacity-50"
+              className="flex min-h-11 w-full items-center gap-2 rounded-full px-4 text-start text-muted-foreground hover:bg-[#333] hover:text-heading disabled:opacity-50"
             >
               <Plus aria-hidden className="size-4" />
-              {busy === e.id ? "Adding…" : `Add ${e.name}`}
+              {busy === e.id ? t("nav.adding") : t("nav.addCourse", { name: e.name })}
             </button>
           </li>
         ))}
@@ -220,11 +246,12 @@ function CourseSwitcher({ student }: { student: Student }) {
 export function TabBar() {
   const path = usePathname();
   const student = useCurrentStudent();
+  const t = useT();
   if (inExam(path)) return null;
   const active = tabFor(path);
   return (
     <nav
-      aria-label="Tabs"
+      aria-label={t("nav.tabs")}
       className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-xl rounded-full bg-[#232323] p-1.5 md:hidden"
     >
       <ul className="flex items-center justify-between gap-0.5">
@@ -236,7 +263,7 @@ export function TabBar() {
               className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[11px] font-medium transition-colors ${active === key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-heading"}`}
             >
               <Icon aria-hidden className="size-5" strokeWidth={2} />
-              {label}
+              {t(label)}
             </a>
           </li>
         ))}
@@ -247,8 +274,9 @@ export function TabBar() {
 
 /** "Learn / Lesson title" style trail for pages one level down. */
 export function Crumbs({ trail }: { trail: { label: string; href?: string }[] }) {
+  const t = useT();
   return (
-    <nav aria-label="Breadcrumb" className="text-sm">
+    <nav aria-label={t("nav.breadcrumb")} className="text-sm">
       <ol className="flex flex-wrap items-center gap-1 text-muted-foreground">
         {trail.map((c, i) => (
           <li key={i} className="flex items-center gap-1">
@@ -288,8 +316,9 @@ export function PageTitle({ eyebrow, back, title, children }: {
 
 /** "← Practice": back to the tab hub a page sits under. */
 export function BackLink({ label, href }: { label: string; href: string }) {
+  const t = useT();
   return (
-    <a href={href} aria-label={`Back to ${label}`} className="-ml-1 inline-flex min-h-10 w-fit items-center gap-1.5 rounded-full pl-1 pr-3 text-sm font-semibold text-primary hover:bg-card">
+    <a href={href} aria-label={t("nav.backTo", { label })} className="-ms-1 inline-flex min-h-10 w-fit items-center gap-1.5 rounded-full ps-1 pe-3 text-sm font-semibold text-primary hover:bg-card">
       <ArrowLeft aria-hidden className="size-4" />
       {label}
     </a>

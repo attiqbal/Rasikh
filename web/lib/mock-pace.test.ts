@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { MockTrendRow } from "./api.ts";
 import { leave, startDwell, total } from "./dwell.ts";
-import { deltaText, noArrowNote, paceAdvice, span, trendDeltas, type SectionPace } from "./mock-pace.ts";
+import { deltaKey, deltaText, noArrowNote, noArrowNoteKey, paceAdvice, paceAdviceKey, span, trendDeltas, type SectionPace } from "./mock-pace.ts";
 
 const pace = (over: Partial<SectionPace>): SectionPace => ({
   target_seconds: 71, questions: 54, timed: 54, median_seconds: 60,
@@ -61,4 +61,21 @@ test("dwell adds up every visit to a question", () => {
   leave(d, 2, 500); // a device clock that jumps back never takes time away
   assert.equal(total(d, 1, 500), 4_000);
   assert.equal(total(d, 2, 500), 5_000);
+});
+
+test("the advice key picks the same case as the English advice", () => {
+  assert.equal(paceAdviceKey(pace({ timed: 0, median_seconds: null })), null);
+  assert.deepEqual(paceAdviceKey(pace({ rushed_misses: 3, slow_misses: 2 })), { key: "rushed", n: 3 });
+  assert.deepEqual(paceAdviceKey(pace({ rushed_misses: 0, slow_misses: 1 })), { key: "slowOne", n: 1 });
+});
+
+test("deltaKey and noArrowNoteKey match the English text", () => {
+  const row = (percent: number, over: Partial<MockTrendRow> = {}) => ({ percent, route: "easier/easier", ...over }) as MockTrendRow;
+  assert.deepEqual(deltaKey(0), { key: "same", n: 0 });
+  assert.deepEqual(deltaKey(1), { key: "upOne", n: 1 });
+  assert.deepEqual(deltaKey(-8), { key: "down", n: 8 });
+  assert.equal(noArrowNoteKey(row(62, { route: "harder/harder" }), row(70)), "differentRoute");
+  assert.equal(noArrowNoteKey(row(22, { incomplete: true }), row(70)), "notCounted");
+  assert.equal(noArrowNoteKey(row(62), undefined), "start");
+  assert.equal(noArrowNoteKey(row(62), row(70)), null);
 });

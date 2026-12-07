@@ -38,7 +38,7 @@ Practice = Annotated[pr.PracticeService, Depends(get_practice)]
 class NewSet(BaseModel):
     section: str | None = Field(default=None, pattern="^[A-Za-z_]{2,24}$")
     domain: str | None = Field(default=None, max_length=48)
-    skill_id: str | None = Field(default=None, max_length=16)
+    skill_id: str | None = Field(default=None, max_length=40)
     count: int = Field(default=10, ge=1, le=pr.MAX_SET_SIZE)
     # The practice set that goes with a lecture video. When given, the server decides the skill,
     # number of questions and difficulty band from the committed exercise file; the other fields

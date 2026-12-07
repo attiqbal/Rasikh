@@ -11,6 +11,8 @@ import { AnswerEntry, QuestionBody } from "@/components/question-view";
 import { Button, ErrorNote, useTabTitle } from "@/components/ui";
 import { GmatModule } from "@/components/exam/gmat-module";
 import { sectionName } from "@/lib/sections";
+import { useT } from "@/components/i18n-provider";
+import { richT } from "@/components/rich-t";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 function clock(ms: number) {
@@ -20,8 +22,9 @@ function clock(ms: number) {
 
 export default function ExamRun({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const t = useT();
   const [state, setState] = useState<ExamState | null>(null);
-  useTabTitle("Mock exam");
+  useTabTitle(t("exam.mockExam"));
   const [error, setError] = useState<string | null>(null);
   const [offset, setOffset] = useState(0); // server time minus browser time, in ms
   const [now, setNow] = useState(() => Date.now());
@@ -37,7 +40,7 @@ export default function ExamRun({ params }: { params: Promise<{ id: string }> })
     } catch (e) {
       // A mock that does not exist (a bad or old link) or is not this account's: say so plainly,
       // not the generic form message the API's 422/404/403 would otherwise show.
-      if (e instanceof ApiError) setError([403, 404, 422].includes(e.status) ? "We could not find this mock exam. It may be an old link, or it belongs to another account." : e.message);
+      if (e instanceof ApiError) setError([403, 404, 422].includes(e.status) ? t("exam.notFound") : e.message);
       else setOnline(false);
     }
   }, [id]);
@@ -96,19 +99,19 @@ export default function ExamRun({ params }: { params: Promise<{ id: string }> })
     return (
       <main id="main" className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 px-4 text-center">
         <ErrorNote message={error} />
-        <a href="/app/exam" className="font-medium text-primary underline underline-offset-4">Back to mock exams</a>
+        <a href="/app/exam" className="font-medium text-primary underline underline-offset-4">{t("exam.backToMockExams")}</a>
       </main>
     );
   }
-  if (!state) return <p className="p-6">Loading…</p>;
+  if (!state) return <p className="p-6">{t("common.loading")}</p>;
   if (state.status === "abandoned") return <Ended state={state} />;
   if (state.status === "break") {
     return <Break state={state} serverNow={serverNow} onChange={setState} id={id} />;
   }
   if (state.status === "interrupted") {
-    return <p className="p-6">This exam was restarted. <a className="underline" href="/app/exam">Back to mocks</a></p>;
+    return <p className="p-6">{t("exam.restarted")} <a className="underline" href="/app/exam">{t("exam.backToMocks")}</a></p>;
   }
-  if (!state.module) return <p className="p-6">Loading…</p>;
+  if (!state.module) return <p className="p-6">{t("common.loading")}</p>;
   if (state.module.adaptive) {
     const ad = state.module.adaptive;
     const left = new Date(state.module.deadline_at).getTime() - serverNow;
@@ -140,41 +143,42 @@ export default function ExamRun({ params }: { params: Promise<{ id: string }> })
 
 function Break({ state, serverNow, onChange, id }: { state: ExamState; serverNow: number; onChange: (s: ExamState) => void; id: string }) {
   const end = new Date(state.break_deadline_at!).getTime();
+  const t = useT();
   const left = end - serverNow;
   const [error, setError] = useState<string | null>(null);
   const mock = state.mode === "mock";
   const upcoming = state.rules?.after_break;
-  const next = upcoming ? sectionName(upcoming) : "the next section";
+  const next = upcoming ? sectionName(upcoming, t) : t("exam.theNextSection");
   if (state.break_optional) return <OptionalBreak state={state} serverNow={serverNow} onChange={onChange} id={id} />;
   async function begin() {
     try {
       onChange(await post<ExamState>(`/exams/${id}/math/begin`));
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : `Could not start ${next} yet.`);
+      setError(e instanceof ApiError ? e.message : t("exam.couldNotStart", { next }));
     }
   }
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-5 px-4 text-center">
-      <h1 className="text-2xl font-bold">Break</h1>
+      <h1 className="text-2xl font-bold">{t("exam.break")}</h1>
       <p className="text-xs text-muted-foreground">{state.label}</p>
       <p className="text-5xl font-bold tabular-nums" aria-live="off">{left > 0 ? clock(left) : "0:00"}</p>
       <p>
         {left > 0
-          ? `Stretch, drink some water, rest your eyes. ${next} starts when the break ends and you press the button.`
-          : `Break is over. Press the button when you are ready. ${next} starts by itself a few minutes after the break ends.`}
+          ? t("exam.breakRest", { next })
+          : t("exam.breakOver", { next })}
       </p>
       <ErrorNote message={error} />
       {(left <= 0 || !mock) && (
-        <Button onClick={begin}>{left > 0 ? `End break early and begin ${next}` : `Begin ${next}`}</Button>
+        <Button onClick={begin}>{left > 0 ? t("exam.endBreakEarly", { next }) : t("exam.begin", { next })}</Button>
       )}
       {!mock && left > 0 && (
         <p className="text-sm text-muted-foreground">
-          On the real {state.rules?.exam ?? "exam"} nobody can end the scheduled break early. This is practice mode.
+          {t("exam.practiceModeBreak", { exam: state.rules?.exam ?? t("exam.exam") })}
         </p>
       )}
       <LeaveButton id={id} onState={onChange} />
       <AskExaminer examId={id} mock={mock} rules={state.rules} />
-      <p className="text-xs text-muted-foreground">Ask examiner is for problems with the test, not for the questions.</p>
+      <p className="text-xs text-muted-foreground">{t("exam.askExaminerNote")}</p>
     </main>
   );
 }
@@ -182,6 +186,7 @@ function Break({ state, serverNow, onChange, id }: { state: ExamState; serverNow
 /** GMAT: the break is optional. Skipping it keeps the offer open after the next section. */
 function OptionalBreak({ state, serverNow, onChange, id }: { state: ExamState; serverNow: number; onChange: (s: ExamState) => void; id: string }) {
   const left = new Date(state.break_deadline_at!).getTime() - serverNow;
+  const t = useT();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const done = state.sections_done ?? [];
@@ -191,23 +196,22 @@ function OptionalBreak({ state, serverNow, onChange, id }: { state: ExamState; s
     try {
       onChange(await post<ExamState>(`/exams/${id}/sections/begin`));
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not start the next section.");
+      setError(e instanceof ApiError ? e.message : t("exam.nextSectionFailed"));
       setBusy(false);
     }
   }
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-5 px-4 text-center">
-      <h1 className="text-2xl font-bold">Optional break</h1>
+      <h1 className="text-2xl font-bold">{t("exam.optionalBreak")}</h1>
       <p className="text-xs text-muted-foreground">{state.label}</p>
       <p className="text-5xl font-bold tabular-nums" aria-live="off">{left > 0 ? clock(left) : "0:00"}</p>
       <p>
-        You may take one 10-minute break during the exam. Take it now, or skip it and keep the option
-        for after the next section.{upcoming ? ` Next: ${sectionName(upcoming)}.` : ""}
+        {t("exam.optionalBreakBody")}{upcoming ? ` ${t("exam.nextIs", { section: sectionName(upcoming, t) })}` : ""}
       </p>
       <ErrorNote message={error} />
-      <Button onClick={begin} disabled={busy}>{left > 0 ? "Continue to the next section" : "Continue"}</Button>
+      <Button onClick={begin} disabled={busy}>{left > 0 ? t("exam.continueToNext") : t("exam.continue")}</Button>
       <p className="text-sm text-muted-foreground">
-        If you do nothing, the next section starts by itself a few minutes after the break ends.
+        {t("exam.autoStart")}
       </p>
       <LeaveButton id={id} onState={onChange} />
     </main>
@@ -219,18 +223,19 @@ function GmatHeader({ id, state, left, online, pending, onState }: {
   id: string; state: ExamState; left: number; online: boolean; pending: number; onState: (s: ExamState) => void;
 }) {
   const [hide, setHide] = useState(false);
+  const t = useT();
   const alert5 = left <= 5 * 60 * 1000 && left > 0;
   const order = state.section_order ?? [];
   const at = order.indexOf(state.module!.section) + 1;
   return (
     <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border bg-card px-3 py-2">
       <div className="min-w-0 flex-1 basis-48">
-        <p className="text-sm font-semibold">{sectionName(state.module!.section)}{at ? ` (section ${at} of ${order.length})` : ""}</p>
+        <p className="text-sm font-semibold">{sectionName(state.module!.section, t)}{at ? ` ${t("exam.sectionOf", { n: at, total: order.length })}` : ""}</p>
         <p className="text-xs text-muted-foreground">{state.label}</p>
       </div>
-      <div className="ml-auto flex shrink-0 items-center gap-1">
-        {!online && <span className="flex items-center gap-1 text-sm text-warning"><WifiOff aria-hidden className="size-4" />Offline{pending ? `: ${pending} saved here` : ""}</span>}
-        <button onClick={() => setHide(!hide)} aria-label={hide ? "Show timer" : "Hide timer"} className="grid min-h-11 min-w-11 place-items-center">
+      <div className="ms-auto flex shrink-0 items-center gap-1">
+        {!online && <span className="flex items-center gap-1 text-sm text-warning"><WifiOff aria-hidden className="size-4" />{t("exam.offline")}{pending ? `: ${t("exam.savedHere", { n: pending })}` : ""}</span>}
+        <button onClick={() => setHide(!hide)} aria-label={hide ? t("exam.showTimer") : t("exam.hideTimer")} className="grid min-h-11 min-w-11 place-items-center">
           {hide && !alert5 ? <Eye aria-hidden /> : <EyeOff aria-hidden />}
         </button>
         {(!hide || alert5) && (
@@ -247,6 +252,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
   onState: (s: ExamState) => void; onQueued: () => Promise<void>;
 }) {
   const mod = state.module!;
+  const t = useT();
   // Changes made while offline (or before a reload) are still in the outbox: show them again.
   const [questions, setQuestions] = useState<ExamQuestion[]>(() => {
     const queued = readQueue(id).filter((p) => p.body.section === mod.section && p.body.module_no === mod.module_no);
@@ -300,7 +306,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
     try {
       onState(await post<ExamState>(`/exams/${id}/modules/finish`, { section: mod.section, module_no: mod.module_no }));
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not finish. Check your connection.");
+      setError(e instanceof ApiError ? e.message : t("exam.finishFailed"));
     }
   }
   async function restart() {
@@ -309,7 +315,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
       const s = await post<ExamState>(`/exams/${id}/restart`);
       window.location.href = `/app/exam/${s.id}`;
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not restart.");
+      setError(e instanceof ApiError ? e.message : t("exam.restartFailed"));
     }
   }
 
@@ -321,13 +327,13 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
       {/* Wraps to two rows on a narrow phone so the title never sits under the buttons. */}
       <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border bg-card px-3 py-2">
         <div className="min-w-0 flex-1 basis-48">
-          <p className="text-sm font-semibold">{sectionName(mod.section)}{mod.section.startsWith("session_") ? "" : `, ${state.rules?.unit ?? "Module"} ${mod.module_no}`}</p>
+          <p className="text-sm font-semibold">{sectionName(mod.section, t)}{mod.section.startsWith("session_") ? "" : `, ${state.rules?.unit ?? t("exam.module")} ${mod.module_no}`}</p>
           <p className="text-xs text-muted-foreground">{state.label}</p>
         </div>
-        <div className="ml-auto flex shrink-0 items-center gap-1">
+        <div className="ms-auto flex shrink-0 items-center gap-1">
           <AskExaminer examId={id} mock={state.mode === "mock"} rules={state.rules} compact />
-          {!online && <span className="flex items-center gap-1 text-sm text-warning"><WifiOff aria-hidden className="size-4" />Offline{pending ? `: ${pending} saved here` : ""}</span>}
-          <button onClick={() => setHideTimer(!hideTimer)} aria-label={hideTimer ? "Show timer" : "Hide timer"} className="grid min-h-11 min-w-11 place-items-center">
+          {!online && <span className="flex items-center gap-1 text-sm text-warning"><WifiOff aria-hidden className="size-4" />{t("exam.offline")}{pending ? `: ${t("exam.savedHere", { n: pending })}` : ""}</span>}
+          <button onClick={() => setHideTimer(!hideTimer)} aria-label={hideTimer ? t("exam.showTimer") : t("exam.hideTimer")} className="grid min-h-11 min-w-11 place-items-center">
             {hideTimer && !alert5 ? <Eye aria-hidden /> : <EyeOff aria-hidden />}
           </button>
           {(!hideTimer || alert5) && (
@@ -337,27 +343,27 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
           )}
           <LeaveButton id={id} onState={onState} compact />
           {mod.calculator && (
-            <button onClick={() => setCalc(!calc)} aria-label="Calculator" aria-pressed={calc} className="grid min-h-11 min-w-11 place-items-center">
+            <button onClick={() => setCalc(!calc)} aria-label={t("exam.calculator")} aria-pressed={calc} className="grid min-h-11 min-w-11 place-items-center">
               <CalculatorIcon aria-hidden />
             </button>
           )}
         </div>
       </header>
-      {alert5 && <p role="status" className="bg-muted px-3 py-1 text-center text-sm">5 minutes remaining.</p>}
+      {alert5 && <p role="status" className="bg-muted px-3 py-1 text-center text-sm">{t("exam.fiveMinutes")}</p>}
       {calc && <Calculator onClose={() => setCalc(false)} desmosAllowed={state.features?.desmos === true} />}
 
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 py-5">
         {view === "question" && q && (
           <div className="flex flex-col gap-5">
             <div className="flex items-center justify-between">
-              <p className="font-semibold">Question {q.position} of {questions.length}</p>
+              <p className="font-semibold">{t("exam.questionOf", { n: q.position, total: questions.length })}</p>
               <button
                 onClick={() => change({ flagged: !q.flagged })}
                 aria-pressed={q.flagged}
                 className="flex min-h-11 items-center gap-1 rounded-md border border-border px-3 text-sm font-semibold"
               >
                 <Bookmark aria-hidden className={`size-4 ${q.flagged ? "fill-current" : ""}`} />
-                {q.flagged ? "Marked for review" : "Mark for review"}
+                {q.flagged ? t("exam.marked") : t("exam.mark")}
               </button>
             </div>
             <QuestionBody q={q.question} tools={{ key: `exam:${id}` }} />
@@ -378,27 +384,27 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
         )}
         {view === "review" && (
           <div className="flex flex-col gap-4">
-            <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Review your answers</h1>
+            <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("exam.reviewAnswers")}</h1>
             <p className={unanswered.length > 0 ? "font-semibold text-warning" : undefined}>
-              {answered} of {questions.length} answered.
-              {unanswered.length > 0 && ` Not answered: ${unanswered.map((x) => x.position).join(", ")}.`}
-              {" "}You cannot come back to this module after you finish it.
+              {t("exam.answeredOf", { n: answered, total: questions.length })}
+              {unanswered.length > 0 && ` ${t("exam.notAnsweredList", { list: unanswered.map((x) => x.position).join(", ") })}`}
+              {" "}{t("exam.noComingBack")}
             </p>
             <Grid questions={questions} current={-1} onPick={go} />
             {!confirm ? (
-              <Button onClick={() => setConfirm(true)}>Finish module</Button>
+              <Button onClick={() => setConfirm(true)}>{t("exam.finishModule")}</Button>
             ) : (
               <div className="flex flex-col gap-3 rounded-md border border-border p-4">
                 <p>
-                  Finish now with {clock(left)} left?
-                  {unanswered.length > 0 ? ` ${unanswered.length} ${unanswered.length === 1 ? "question is" : "questions are"} not answered and will count as wrong.` : ""}
-                  {" "}You will not be able to return.
+                  {t("exam.finishNow", { left: clock(left) })}
+                  {unanswered.length > 0 ? ` ${t(unanswered.length === 1 ? "exam.oneUnanswered" : "exam.nUnanswered", { n: unanswered.length })}` : ""}
+                  {" "}{t("exam.noReturn")}
                 </p>
                 {state.mode === "mock" && state.rules?.finish_note && (
                   <p className="text-sm text-muted-foreground">{state.rules.finish_note}</p>
                 )}
-                <Button onClick={finish}>Yes, finish</Button>
-                <Button variant="ghost" onClick={() => setConfirm(false)}>Keep working</Button>
+                <Button onClick={finish}>{t("exam.yesFinish")}</Button>
+                <Button variant="ghost" onClick={() => setConfirm(false)}>{t("exam.keepWorking")}</Button>
               </div>
             )}
           </div>
@@ -408,31 +414,30 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
 
       {view !== "review" && (
       <footer className="pb-safe sticky bottom-0 flex items-center justify-between gap-2 border-t border-border bg-card px-3 pt-2">
-        <Button variant="ghost" disabled={view !== "question" || index === 0} onClick={() => go(index - 1)}>Back</Button>
+        <Button variant="ghost" disabled={view !== "question" || index === 0} onClick={() => go(index - 1)}>{t("exam.back")}</Button>
         <button onClick={() => setView(view === "menu" ? "question" : "menu")} className="min-h-11 rounded-full bg-muted px-4 font-semibold" aria-expanded={view === "menu"}>
           {q?.position} / {questions.length}
-          <span className="sr-only">Question {q?.position} of {questions.length}. Open the question list.</span>
+          <span className="sr-only">{t("exam.openList", { n: q?.position ?? 0, total: questions.length })}</span>
         </button>
         {index === questions.length - 1 && view === "question" ? (
-          <Button onClick={() => setView("review")}>Review</Button>
+          <Button onClick={() => setView("review")}>{t("exam.review")}</Button>
         ) : (
-          <Button disabled={view !== "question"} onClick={() => go(index + 1)}>Next</Button>
+          <Button disabled={view !== "question"} onClick={() => go(index + 1)}>{t("exam.next")}</Button>
         )}
       </footer>
       )}
       {!confirmRestart ? (
         <button onClick={() => setConfirmRestart(true)} className="mx-auto mb-2 mt-1 min-h-11 px-3 text-sm text-muted-foreground underline">
-          Connection trouble? Start this mock again
+          {t("exam.connectionTrouble")}
         </button>
       ) : (
-        <div role="alertdialog" aria-label="Start this mock again?" className="mx-3 mb-3 flex flex-col gap-2 rounded-md border border-border bg-card p-4">
-          <p className="font-semibold">Start this mock again from the beginning?</p>
+        <div role="alertdialog" aria-label={t("exam.restartQuestion")} className="mx-3 mb-3 flex flex-col gap-2 rounded-md border border-border bg-card p-4">
+          <p className="font-semibold">{t("exam.restartFromStart")}</p>
           <p className="text-sm">
-            This attempt will not count, and you get a new set of questions. You can do this once for each mock,
-            and only when something went wrong on your side or ours.
+            {t("exam.restartBody")}
           </p>
-          <Button variant="danger" onClick={restart}>Yes, start again</Button>
-          <Button variant="ghost" onClick={() => setConfirmRestart(false)}>No, keep going</Button>
+          <Button variant="danger" onClick={restart}>{t("exam.yesRestart")}</Button>
+          <Button variant="ghost" onClick={() => setConfirmRestart(false)}>{t("exam.noKeepGoing")}</Button>
         </div>
       )}
     </div>
@@ -442,6 +447,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
 /** Leave the test: either for now (the server clock keeps running) or for good. */
 function LeaveButton({ id, onState, compact = false }: { id: string; onState: (s: ExamState) => void; compact?: boolean }) {
   const [open, setOpen] = useState(false);
+  const t = useT();
   const [step, setStep] = useState<"choose" | "end">("choose");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -470,7 +476,7 @@ function LeaveButton({ id, onState, compact = false }: { id: string; onState: (s
       onState(await post<ExamState>(`/exams/${id}/abandon`));
       close();
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not end the test. Check your connection.");
+      setError(e instanceof ApiError ? e.message : t("exam.endFailed"));
     } finally {
       setBusy(false);
     }
@@ -481,40 +487,38 @@ function LeaveButton({ id, onState, compact = false }: { id: string; onState: (s
         onClick={() => setOpen(true)}
         className={compact ? "flex min-h-11 items-center gap-1 rounded-md px-2 text-sm font-semibold" : "mx-auto min-h-11 text-sm underline"}
         aria-haspopup="dialog"
-        aria-label="Leave the test"
+        aria-label={t("exam.leaveTheTest")}
       >
         {compact && <LogOut aria-hidden className="size-4" />}
-        {compact ? <span className="hidden min-[420px]:inline">Leave</span> : "Leave the test"}
+        {compact ? <span className="hidden min-[420px]:inline">{t("exam.leave")}</span> : t("exam.leaveTheTest")}
       </button>
       <dialog
         ref={dialog}
         onClose={close}
         aria-labelledby="leave-title"
-        className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-md border border-border bg-card p-5 text-left text-foreground backdrop:bg-black/60"
+        className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-md border border-border bg-card p-5 text-start text-foreground backdrop:bg-black/60"
       >
         {step === "choose" ? (
           <div className="flex flex-col gap-3">
-            <h2 id="leave-title" className="text-xl font-bold">Leave the test?</h2>
+            <h2 id="leave-title" className="text-xl font-bold">{t("exam.leaveQuestion")}</h2>
             <p>
-              <strong>Leave for now:</strong> your answers are saved and you can come back from your home screen.
-              The timer keeps running while you are away, just like on test day, so come back before it runs out.
+              {richT(t("exam.leaveForNowBody"), { b: <strong>{t("exam.leaveForNowLabel")}</strong> })}
             </p>
             <p>
-              <strong>End the test:</strong> stop for good. This attempt will not be scored and will not count
-              toward your progress. You can start a new mock any time.
+              {richT(t("exam.endTestBody"), { b: <strong>{t("exam.endTestLabel")}</strong> })}
             </p>
             <ErrorNote message={error} />
-            <Button onClick={leaveForNow} disabled={busy}>Leave for now</Button>
-            <Button variant="danger" onClick={() => setStep("end")} disabled={busy}>End the test</Button>
-            <Button variant="ghost" onClick={close} disabled={busy}>Keep going</Button>
+            <Button onClick={leaveForNow} disabled={busy}>{t("exam.leaveForNow")}</Button>
+            <Button variant="danger" onClick={() => setStep("end")} disabled={busy}>{t("exam.endTest")}</Button>
+            <Button variant="ghost" onClick={close} disabled={busy}>{t("exam.keepGoing")}</Button>
           </div>
         ) : (
           <div className="flex flex-col gap-3">
-            <h2 id="leave-title" className="text-xl font-bold">End the test for good?</h2>
-            <p>You will not be able to come back to it, and it will not get a score.</p>
+            <h2 id="leave-title" className="text-xl font-bold">{t("exam.endForGood")}</h2>
+            <p>{t("exam.endForGoodBody")}</p>
             <ErrorNote message={error} />
-            <Button variant="danger" onClick={endTest} disabled={busy}>Yes, end the test</Button>
-            <Button variant="ghost" onClick={() => setStep("choose")} disabled={busy}>Go back</Button>
+            <Button variant="danger" onClick={endTest} disabled={busy}>{t("exam.yesEnd")}</Button>
+            <Button variant="ghost" onClick={() => setStep("choose")} disabled={busy}>{t("exam.goBack")}</Button>
           </div>
         )}
       </dialog>
@@ -523,21 +527,20 @@ function LeaveButton({ id, onState, compact = false }: { id: string; onState: (s
 }
 
 function Ended({ state }: { state: ExamState }) {
+  const t = useT();
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 px-4 text-center">
-      <h1 className="text-2xl font-bold">Test ended</h1>
-      <p>
-        You answered {state.answered ?? 0} question{state.answered === 1 ? "" : "s"} before you left. This attempt
-        was not scored and does not count toward your progress.
-      </p>
+      <h1 className="text-2xl font-bold">{t("exam.testEnded")}</h1>
+      <p>{t(state.answered === 1 ? "exam.endedOne" : "exam.endedN", { n: state.answered ?? 0 })}</p>
       <a href="/app/exam" className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
-        Back to mocks
+        {t("exam.backToMocks")}
       </a>
     </main>
   );
 }
 
 function Grid({ questions, current, onPick }: { questions: ExamQuestion[]; current: number; onPick: (i: number) => void }) {
+  const t = useT();
   return (
     <div>
       <ul className="grid grid-cols-6 gap-2 sm:grid-cols-9">
@@ -545,18 +548,18 @@ function Grid({ questions, current, onPick }: { questions: ExamQuestion[]; curre
           <li key={x.position}>
             <button
               onClick={() => onPick(i)}
-              aria-label={`Question ${x.position}, ${x.answer ? "answered" : "not answered"}${x.flagged ? ", marked for review" : ""}`}
+              aria-label={t(x.flagged ? (x.answer ? "exam.cellAnsweredMarked" : "exam.cellOpenMarked") : x.answer ? "exam.cellAnswered" : "exam.cellOpen", { n: x.position })}
               className={`relative grid min-h-11 w-full place-items-center rounded-md border-2 font-semibold ${
                 x.answer ? "border-primary bg-muted" : "border-dashed border-border"
               } ${i === current ? "ring-2 ring-ring" : ""}`}
             >
               {x.position}
-              {x.flagged && <Bookmark aria-hidden className="absolute -right-1 -top-1 size-4 fill-current" />}
+              {x.flagged && <Bookmark aria-hidden className="absolute -end-1 -top-1 size-4 fill-current" />}
             </button>
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-sm text-muted-foreground">Solid border: answered. Dashed: not answered. Bookmark: marked for review.</p>
+      <p className="mt-3 text-sm text-muted-foreground">{t("exam.gridKey")}</p>
     </div>
   );
 }

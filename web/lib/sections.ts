@@ -10,5 +10,9 @@ export const SECTION_NAMES: Record<string, string> = {
   session_1: "Session 1",
   session_2: "Session 2",
 };
-export const sectionName = (s: string) => SECTION_NAMES[s] ?? s;
+const camel = (s: string) => s.replace(/_(\w)/g, (_, c: string) => c.toUpperCase());
+
+/** The section's name; pass the page's `t` to get it in the reader's language (messages: section.*). */
+export const sectionName = (s: string, t?: (key: string) => string) =>
+  s in SECTION_NAMES ? (t ? t(`section.${camel(s)}`) : SECTION_NAMES[s]) : s;
 

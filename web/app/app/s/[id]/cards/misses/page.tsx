@@ -7,6 +7,7 @@ import { rateCard, syncReviews } from "@/lib/offline-sync";
 import { FlashcardStudy } from "@/components/flashcard-study";
 import { Card, ErrorNote } from "@/components/ui";
 import { PageTitle } from "@/components/app-nav";
+import { useT } from "@/components/i18n-provider";
 
 // Flashcards built from the student's own misses, scheduled in five boxes. The student rates
 // their own recall; this is a study aid and never changes any score.
@@ -15,6 +16,7 @@ import { PageTitle } from "@/components/app-nav";
 // student can keep going with no signal; reviews wait on the device and are sent when back online.
 export default function MissCards({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const t = useT();
   const [cards, setCards] = useState<OfflineCard[] | null>(null);
   const [done, setDone] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -36,9 +38,9 @@ export default function MissCards({ params }: { params: Promise<{ id: string }> 
       if (saved) {
         setCards(saved.cards);
         setOffline(true);
-      } else setError("You look to be offline, and no cards are saved on this device yet. Open Flashcards once while online to keep them for later.");
+      } else setError(t("misses.offlineEmpty"));
     }
-  }, [id]);
+  }, [id, t]);
   useEffect(() => {
     void load();
     const back = () => void load();
@@ -56,28 +58,28 @@ export default function MissCards({ params }: { params: Promise<{ id: string }> 
       setCards((c) => (c ?? []).filter((x) => x.id !== card.id));
       setDone((d) => d + 1);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not save that.");
+      setError(e instanceof ApiError ? e.message : t("misses.saveFailed"));
     }
   }
 
   if (error) return <ErrorNote message={error} />;
-  if (!cards) return <p>Loading…</p>;
-  const status = offline ? `Offline: ${waiting} saved on this device, sent when you are back online.` : undefined;
+  if (!cards) return <p>{t("common.loading")}</p>;
+  const status = offline ? t("misses.offline", { n: waiting }) : undefined;
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle back={{ label: "Flashcards", href: `/app/s/${id}/cards` }} title="Your misses">
-        Made from questions you missed. Cards you know come back later; cards you miss come back sooner.
+      <PageTitle back={{ label: t("hub.flashcards"), href: `/app/s/${id}/cards` }} title={t("cards.misses")}>
+        {t("misses.intro")}
       </PageTitle>
       {!cards.length ? (
         <Card>
           <p className="font-display text-2xl leading-[0.95]">
-            {done ? `All done for now: ${done} reviewed.` : "No cards due yet."}
+            {done ? t("misses.allDone", { n: done }) : t("misses.noneDue")}
           </p>
           <p className="mt-1 text-muted-foreground">
-            {status ?? "Missed questions in practice and mocks show up here as cards."}
+            {status ?? t("misses.howFill")}
           </p>
           <a href={`/app/s/${id}/practice`} className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full border-2 border-primary px-5 font-semibold">
-            Do a practice set
+            {t("misses.doSet")}
           </a>
         </Card>
       ) : (

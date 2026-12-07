@@ -79,3 +79,88 @@ name = "essay marking stays out of billing and identity"
 type = "forbidden"
 source_modules = ["app.modules.essay_marking"]
 forbidden_modules = ["app.modules.billing", "app.modules.identity"]
+
+# Rasikh (WS0) contracts.
+[[tool.importlinter.contracts]]
+name = "scoring is pure: it may not read schools"
+type = "forbidden"
+source_modules = ["app.modules.scoring"]
+forbidden_modules = ["app.modules.schools"]
+
+[[tool.importlinter.contracts]]
+name = "ai_gateway stays away from the learner model"
+type = "forbidden"
+source_modules = ["app.modules.ai_gateway"]
+forbidden_modules = [
+  "app.modules.learn",
+  "app.modules.learner_intelligence",
+  "app.modules.adaptive",
+  "app.modules.learning_loop",
+]
+
+[[tool.importlinter.contracts]]
+name = "policy and tenancy are pure rules: no AI, no feature modules"
+type = "forbidden"
+source_modules = ["app.modules.policy", "app.modules.tenancy"]
+forbidden_modules = [
+  "app.modules.ai_gateway",
+  "app.modules.schools",
+  "app.modules.standards",
+  "app.modules.learn",
+  "app.modules.learning_loop",
+  "app.modules.billing",
+]
+
+# Rasikh (WS4) contract: checks, scoring, bands and focus plans are deterministic code.
+[[tool.importlinter.contracts]]
+name = "the learning loop is deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.learning_loop"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+# Rasikh (WS9) contracts: the learner profile is deterministic code, and the loop it reads does
+# not depend on it.
+[[tool.importlinter.contracts]]
+name = "the learner profile is deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.learner_intelligence", "app.modules.adaptive"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "the learning loop does not depend on the learner profile"
+type = "forbidden"
+source_modules = ["app.modules.learning_loop"]
+forbidden_modules = ["app.modules.learner_intelligence"]
+
+# Rasikh (WS12) contracts: thinking skills are deterministic code, reflections never reach an AI,
+# and the loop and learner profile do not depend on this module.
+[[tool.importlinter.contracts]]
+name = "thinking skills are deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.thinking_skills"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "the loop and learner profile do not depend on thinking skills"
+type = "forbidden"
+source_modules = ["app.modules.learning_loop", "app.modules.learner_intelligence"]
+forbidden_modules = ["app.modules.thinking_skills"]
+
+[[tool.importlinter.contracts]]
+name = "tenancy is the base layer: it may not import policy"
+type = "forbidden"
+source_modules = ["app.modules.tenancy"]
+forbidden_modules = ["app.modules.policy"]
+
+# Rasikh (WS2) contract.
+[[tool.importlinter.contracts]]
+name = "standards are reference data: no AI, no feature modules"
+type = "forbidden"
+source_modules = ["app.modules.standards"]
+forbidden_modules = [
+  "app.modules.ai_gateway",
+  "app.modules.question_bank",
+  "app.modules.scoring",
+  "app.modules.schools",
+  "app.modules.billing",
+]
