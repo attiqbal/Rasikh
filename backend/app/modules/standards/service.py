@@ -134,6 +134,25 @@ class SqlStandardsService:
                 .order_by(m.Standard.grade, m.Standard.code))
         return self._rows(stmt)
 
+    def by_ids(self, standard_ids: Iterable[UUID]) -> Sequence[Standard]:
+        """The standards with these ids (unknown ids are skipped), ordered by code."""
+        ids = list(set(standard_ids))
+        if not ids:
+            return []
+        return self._rows(select(m.Standard).where(m.Standard.id.in_(ids))
+                          .order_by(m.Standard.code))
+
+    def dependents_count(self, standard_ids: Iterable[UUID]) -> dict[UUID, int]:
+        """How many standards list each of these as a prerequisite (WS9's importance)."""
+        ids = list(set(standard_ids))
+        if not ids:
+            return {}
+        rows = self.db.execute(
+            select(m.Prerequisite.prerequisite_id, func.count())
+            .where(m.Prerequisite.prerequisite_id.in_(ids))
+            .group_by(m.Prerequisite.prerequisite_id)).all()
+        return {sid: int(n) for sid, n in rows}
+
     def items_for_standard(self, standard_id: UUID, *, published_only: bool = True
                            ) -> Sequence[UUID]:
         """Item versions linked to a standard (published only by default), primary links

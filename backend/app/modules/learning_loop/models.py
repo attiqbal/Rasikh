@@ -295,8 +295,8 @@ class FocusStandard(Base):
 
     __tablename__ = "learning_loop_focus"
     __table_args__ = (
-        CheckConstraint("reason in ('below_minimum','not_yet_secure','prerequisite','teacher')",
-                        name="reason"),
+        CheckConstraint("reason in ('below_minimum','not_yet_secure','prerequisite','teacher',"
+                        "'review')", name="reason"),  # 'review' added by WS9 (r0006)
         CheckConstraint("status in ('active','met','removed')", name="status"),
         CheckConstraint("set_by in ('rasikh','teacher')", name="set_by"),
         Index("uq_learning_loop_focus_active", "pupil_id", "standard_id", unique=True,
