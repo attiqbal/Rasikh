@@ -66,11 +66,12 @@ class World:
 
 @pytest.fixture
 def world(client: TestClient, session: Session) -> World:
-    for email, role in [("staff@rasikh.example.com", "admin"), ("admin.a@a.example.com", "guardian"),
-                        ("admin.b@b.example.com", "guardian"), ("teacher1@a.example.com", "guardian"),
-                        ("teacher2@a.example.com", "guardian"), ("leader@a.example.com", "guardian"),
-                        ("ministry@gov.example.com", "guardian"), ("region@gov.example.com", "guardian"),
-                        ("parent@a.example.com", "guardian")]:
+    people = [("staff@rasikh.example.com", "admin"), ("admin.a@a.example.com", "guardian"),
+              ("admin.b@b.example.com", "guardian"), ("teacher1@a.example.com", "guardian"),
+              ("teacher2@a.example.com", "guardian"), ("leader@a.example.com", "guardian"),
+              ("ministry@gov.example.com", "guardian"), ("region@gov.example.com", "guardian"),
+              ("parent@a.example.com", "guardian")]
+    for email, role in people:
         _user(session, email, role)
     h = login(client, "staff@rasikh.example.com")
     nation = client.post(f"{API}/admin/authorities", headers=idem(h), json={
@@ -95,8 +96,9 @@ def world(client: TestClient, session: Session) -> World:
                json={"email": "region@gov.example.com"})
 
     h = login(client, "admin.a@a.example.com")
-    for email, role in [("teacher1@a.example.com", "teacher"), ("teacher2@a.example.com", "teacher"),
-                        ("leader@a.example.com", "school_leader")]:
+    staff = [("teacher1@a.example.com", "teacher"), ("teacher2@a.example.com", "teacher"),
+             ("leader@a.example.com", "school_leader")]
+    for email, role in staff:
         assert client.put(f"{API}/orgs/{a}/staff", headers=h,
                           json={"email": email, "role": role}).status_code == 200
     a1, a2 = (client.post(f"{API}/orgs/{a}/classes", headers=idem(h), json={
@@ -320,8 +322,9 @@ def test_parents_are_linked_by_the_school_and_see_only_their_children(
     assert client.get(f"{API}/classes/{world.class_a1}").status_code == 404
     # Parents cannot link themselves.
     h = login(client, "parent@a.example.com")
+    other = world.pupils_a1[1]["pupil_id"]
     assert client.put(f"{API}/orgs/{world.a}/parent-links", headers=h, json={
-        "email": "parent@a.example.com", "pupil_id": world.pupils_a1[1]["pupil_id"]}).status_code == 404
+        "email": "parent@a.example.com", "pupil_id": other}).status_code == 404
 
 
 # ---- joining with a class code ---------------------------------------------------------------
