@@ -15,7 +15,9 @@ from app.modules.identity.api import router as identity_router
 from app.modules.learn.api import router as learn_router
 from app.modules.learn.deck_api import router as decks_router
 from app.modules.learn.traps_api import router as traps_router
+from app.modules.learning_loop.api import router as loop_router
 from app.modules.readiness.api import router as readiness_router
+from app.modules.schools.api import router as schools_router
 from app.modules.standards.api import router as standards_router
 from app.modules.study_planner.api import router as study_plan_router
 
@@ -53,6 +55,8 @@ app.include_router(readiness_router)
 app.include_router(billing_router)
 app.include_router(payments_router)
 app.include_router(stripe_webhook_router)
+app.include_router(schools_router)
+app.include_router(loop_router)
 
 
 @app.get("/api/v1/health")

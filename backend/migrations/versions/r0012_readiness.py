@@ -22,6 +22,11 @@ def _fk_user(table: str, column: str) -> sa.ForeignKeyConstraint:
                                    name=op.f(f'fk_{table}_{column}_identity_users'))
 
 
+def _fk(table: str, column: str, target: str) -> sa.ForeignKeyConstraint:
+    return sa.ForeignKeyConstraint([column], [f'{target}.id'],
+                                   name=op.f(f'fk_{table}_{column}_{target}'))
+
+
 def upgrade() -> None:
     t = 'readiness_stream_history'
     op.create_table(t,
@@ -33,7 +38,8 @@ def upgrade() -> None:
     sa.Column('set_by', sa.Uuid(), nullable=False),
     sa.Column('set_at', sa.DateTime(timezone=True), nullable=False),
     sa.CheckConstraint("stream in ('literary','scientific','technical')", name=op.f(f'ck_{t}_stream')),
-    _fk_user(t, 'pupil_id'), _fk_user(t, 'set_by'),
+    _fk(t, 'organisation_id', 'schools_organisations'), _fk(t, 'pupil_id', 'schools_pupils'),
+    _fk_user(t, 'set_by'),
     sa.PrimaryKeyConstraint('id', name=op.f(f'pk_{t}')),
     )
     op.create_index(op.f(f'ix_{t}_organisation_id'), t, ['organisation_id'], unique=False)
@@ -46,7 +52,7 @@ def upgrade() -> None:
     sa.Column('pupil_id', sa.Uuid(), nullable=False),
     sa.Column('pathway_id', sa.String(length=40), nullable=False),
     sa.Column('chosen_at', sa.DateTime(timezone=True), nullable=False),
-    _fk_user(t, 'pupil_id'),
+    _fk(t, 'organisation_id', 'schools_organisations'), _fk(t, 'pupil_id', 'schools_pupils'),
     sa.PrimaryKeyConstraint('id', name=op.f(f'pk_{t}')),
     sa.UniqueConstraint('pupil_id', 'pathway_id', name='uq_readiness_interests_pupil_pathway'),
     )
@@ -73,7 +79,7 @@ def upgrade() -> None:
     sa.Column('computed_at', sa.DateTime(timezone=True), nullable=False),
     sa.CheckConstraint("guidance in ('not_enough_evidence','secure_so_far','mostly_secure',"
                        "'needs_support')", name=op.f(f'ck_{t}_guidance')),
-    _fk_user(t, 'pupil_id'),
+    _fk(t, 'organisation_id', 'schools_organisations'), _fk(t, 'pupil_id', 'schools_pupils'),
     sa.PrimaryKeyConstraint('id', name=op.f(f'pk_{t}')),
     sa.UniqueConstraint('pupil_id', 'subject', 'method_version', 'evidence_key',
                         name='uq_readiness_reviews_evidence'),

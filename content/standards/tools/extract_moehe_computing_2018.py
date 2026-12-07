@@ -178,7 +178,7 @@ def build(src: Path) -> dict[str, Any]:
         st["review"] = list(dict.fromkeys(st["review"]))
         standards.append(st)
     _weights(standards, weights)
-    links = mc.previous_grade_links(standards, "_key", "same-strand-number-previous-grade-v1",
+    links = mc.previous_grade_links(standards, "_key", "same-strand-number-previous-grade-v1",  # gitleaks:allow
                                     limit=1)
     for s in standards:
         for k in ("_col", "_strand", "_key"):

@@ -13,15 +13,6 @@ AS = A | {Level.SCHOOL}
 SC = frozenset({Level.SCHOOL, Level.CLASS})
 ASC = AS | {Level.CLASS}
 
-# The school's own calendar. National comparison never uses it: national figures come only from
-# windows an authority pushes and locks (windows.py), so this stays a display setting.
-ASSESSMENT_PERIODS = register(SettingDef(
-    key="loop.assessment_periods", type=str, default="two_semesters",
-    choices=("two_semesters", "three_terms", "custom"),
-    setting_class=SettingClass.DISPLAY, levels=AS, owner="WS4", effect=Effect.NEXT_PERIOD,
-    description="How the school year is split for diagnostics and re-checks: two semesters, "
-                "three terms, or custom dates entered by the school."))
-
 START_DIAGNOSTIC = register(SettingDef(
     key="loop.start_of_period_diagnostic", type=bool, default=True,
     setting_class=SettingClass.DISPLAY, levels=SC, owner="WS4",

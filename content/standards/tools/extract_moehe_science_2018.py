@@ -198,7 +198,7 @@ def build(src: Path) -> dict[str, Any]:
         st["_key"] = st["strand"]
         standards.append(st)
     mc.equal_weights(standards)
-    links = mc.previous_grade_links(standards, "_key", "same-topic-previous-grade-v1")
+    links = mc.previous_grade_links(standards, "_key", "same-topic-previous-grade-v1")  # gitleaks:allow
     for s in standards:
         del s["_key"]
     return {

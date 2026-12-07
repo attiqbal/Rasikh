@@ -30,6 +30,11 @@ ROW_KEYS = {
 }
 
 
+# The language an item is written in (Rasikh WS1). It lives in the version's content, so it is
+# hashed and frozen with the version like the rest of the item (invariant 4).
+ITEM_LANGS = ("en", "ar")
+
+
 class ImmutableVersionError(RuntimeError):
     pass
 
@@ -60,6 +65,8 @@ def import_items(session: Session, items: list[dict[str, Any]],
                       "skill_id": item["skill_id"]},
             )
         )
+        if item.get("lang", "en") not in ITEM_LANGS:
+            raise ValueError(f"{qid} v{version}: lang must be one of {ITEM_LANGS}")
         content = content_of(item)
         digest = hash_of(content)
         basis = item.get("validation_results", {}).get("difficulty_basis") or "author"

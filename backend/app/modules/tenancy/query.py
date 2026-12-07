@@ -2,6 +2,7 @@
 such rows goes through `scoped()` so school A can never read school B (invariant 7)."""
 
 from collections.abc import Collection
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy import Select, false
@@ -10,7 +11,9 @@ from sqlalchemy.orm import Mapped
 ORG_COLUMN = "organisation_id"  # the column name every school-owned table uses
 
 
-def scoped[T](stmt: Select[T], org_column: Mapped[UUID], allowed: Collection[UUID]) -> Select[T]:
+def scoped[S: Select[*tuple[Any, ...]]](
+    stmt: S, org_column: Mapped[UUID], allowed: Collection[UUID]
+) -> S:
     """Restrict `stmt` to rows whose organisation is in `allowed`. An empty set matches nothing,
     so a caller who forgot to look up memberships sees no data rather than everyone's."""
     if not allowed:

@@ -1,5 +1,5 @@
-"""WS6 readiness against the database, on top of the WS4 learning loop and WS2 standards, with
-in-memory stand-ins for WS3's directory and the settings store (as WS4 and WS9 tests do).
+"""WS6 readiness against the database, on top of the WS4 learning loop and WS2 standards, and
+real WS3 schools, classes, generated pupils, parent links and setting storage.
 
 Done when: a Grade 12 scientific-track class gets per-subject guidance from supervised checks
 only, with next steps; every result is stored with its method version, once per evidence; no
@@ -19,33 +19,30 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.modules.learning_loop.ports import StandardsItems
+from app.config import get_settings
+from app.core.email import FakeEmailSender
+from app.modules.identity.service import IdentityService
+from app.modules.learning_loop.ports import SchoolsDirectory, StandardsItems
 from app.modules.learning_loop.service import Forbidden, LearningLoopService, Refused
 from app.modules.learning_loop.windows import WindowKind
 from app.modules.readiness.method import ScopeStandard
 from app.modules.readiness.models import Review, StreamChange
-from app.modules.readiness.ports import SqlStandardsScope
+from app.modules.policy.registry import Value
+from app.modules.readiness.ports import SchoolsReadinessDirectory, SqlStandardsScope
 from app.modules.readiness.service import ReadinessService
-from app.modules.schools.service import SchoolClass
+from app.modules.schools.service import Schools
 from app.modules.standards import models as sm
 from app.modules.standards.importer import import_data
 from app.modules.standards.provenance import Provenance
 from app.modules.standards.service import SqlStandardsService
-from app.modules.tenancy.memberships import Membership, Role
+from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.scopes import Level
-from tests.test_learner_profile_service import (
-    NATION,
-    OTHER_SCHOOL,
-    SCHOOL,
-    FakeDirectory,
-    FakeStore,
-    _item,
-    _user,
-)
+from tests.test_learner_profile_service import _item, _user
 
 T0 = datetime(2026, 10, 4, 6, 0, tzinfo=UTC)  # a Sunday, 09:00 in Doha
 NOW = T0 + timedelta(days=2)
-G12, G9, G8 = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+# Filled per test by the `world` fixture with real row ids.
+NATION = SCHOOL = G12 = G11 = G9 = G8 = uuid.UUID(int=0)
 PUPILS = 6
 FW = "test-ws6-maths"
 
@@ -87,51 +84,72 @@ class MathsScope(SqlStandardsScope):
 class World:
     loop: LearningLoopService
     svc: ReadinessService
-    dirs: FakeDirectory
-    store: FakeStore
+    schools: Schools
     authority: uuid.UUID
     teacher: uuid.UUID
+    admin: uuid.UUID
     outsider: uuid.UUID
     parent: uuid.UUID
     pupils: list[uuid.UUID]
     young: list[uuid.UUID]
+    eleven: uuid.UUID
+    eighth: uuid.UUID
     std: dict[str, uuid.UUID]
     pool: dict[uuid.UUID, list[uuid.UUID]]
 
 
+def _set(w: World, key: str, value: Value | None) -> None:
+    """Write a school-level setting through WS3's audited store."""
+    w.schools.store.write(key, Level.SCHOOL, SCHOOL, value, locked=False, actor_id=w.admin)
+
+
 @pytest.fixture
-def world(session: Session) -> World:
-    authority, teacher, outsider, parent = (_user(session, t) for t in ("a", "t", "o", "p"))
-    pupils = [_user(session, f"p{i}") for i in range(PUPILS)]
-    young = [_user(session, f"y{i}") for i in range(2)]
+def world(session: Session, mail: FakeEmailSender) -> World:
+    global NATION, SCHOOL, G12, G11, G9, G8
+    schools = Schools(session, IdentityService(session, mail, get_settings()))
+    staff = _user(session, "admin")
+    authority, teacher, admin, outsider, parent = (_user(session) for _ in range(5))
+    sa = schools.actor(staff)
+    nation = schools.create_authority(sa, level=Level.NATION, kind="nation", name="Testland")
+    a = schools.create_organisation(sa, name="School A", nation_id=nation.id, region_id=None,
+                                    curriculum_type="national", voucher=False,
+                                    controller_name="School A LLC")
+    b = schools.create_organisation(sa, name="School B", nation_id=nation.id, region_id=None,
+                                    curriculum_type="national", voucher=False,
+                                    controller_name="School B LLC")
+    schools.grant_authority_admin(sa, authority.email, nation.id)
+    schools.grant_staff(sa, a.id, admin.email, Role.SCHOOL_ADMIN)
+    schools.grant_staff(sa, b.id, outsider.email, Role.SCHOOL_ADMIN)
+    aa = schools.actor(admin)
+    schools.grant_staff(aa, a.id, teacher.email, Role.TEACHER)
+    classes = {}
+    for name, grade in (("12 Sci", 12), ("11 Sci", 11), ("9A", 9), ("8A", 8)):
+        classes[grade] = schools.create_class(aa, a.id, name, grade, "2026-2027")
+        schools.assign_teacher(aa, classes[grade].id, teacher.email)
+    def gen(grade: int, n: int) -> list[uuid.UUID]:
+        return [p.pupil_id for p in schools.add_generated_pupils(aa, classes[grade].id, n)]
+    pupils, young, eleven, eighth = gen(12, PUPILS), gen(9, 2), gen(11, 1), gen(8, 1)
+    schools.link_parent(aa, a.id, parent.email, pupils[0])
+    NATION, SCHOOL = nation.id, a.id
+    G12, G11, G9, G8 = (classes[g].id for g in (12, 11, 9, 8))
+
     import_data(session, FRAMEWORK, "ws6-test")
-    std = dict(session.execute(select(sm.Standard.code, sm.Standard.id).join(
-        sm.Framework, sm.Framework.id == sm.Standard.framework_id)
-        .where(sm.Framework.code == FW)).all())
+    std = {code: sid for code, sid in session.execute(
+        select(sm.Standard.code, sm.Standard.id).join(
+            sm.Framework, sm.Framework.id == sm.Standard.framework_id)
+        .where(sm.Framework.code == FW)).all()}
     standards = SqlStandardsService(session)
     pool = {sid: [_item(session, f"{code} {j}") for j in range(6)]
             for code, sid in std.items()}
     for sid, qs in pool.items():
         for q in qs:
             standards.link_item(q, [sid])
-    dirs = FakeDirectory()
-    dirs.klasses[G12] = SchoolClass(G12, SCHOOL, "12 Sci", 12)
-    dirs.klasses[G9] = SchoolClass(G9, SCHOOL, "9A", 9)
-    dirs.klasses[G8] = SchoolClass(G8, SCHOOL, "8A", 8)
-    dirs.rosters[G12] = pupils
-    dirs.rosters[G9] = young
-    dirs.rosters[G8] = young
-    dirs.memberships[authority] = [Membership(authority, NATION, Role.AUTHORITY_ADMIN,
-                                              Level.NATION, NATION)]
-    dirs.memberships[teacher] = [Membership(teacher, SCHOOL, Role.TEACHER, Level.SCHOOL, SCHOOL)]
-    dirs.memberships[outsider] = [Membership(outsider, OTHER_SCHOOL, Role.TEACHER, Level.SCHOOL,
-                                             OTHER_SCHOOL)]
-    dirs.parents.add((parent, pupils[0]))
-    store = FakeStore()
-    loop = LearningLoopService(session, dirs, store, StandardsItems(standards))
-    svc = ReadinessService(session, dirs, store, loop, MathsScope(standards))
-    return World(loop, svc, dirs, store, authority, teacher, outsider, parent, pupils, young,
-                 std, pool)
+    loop = LearningLoopService(session, SchoolsDirectory(schools), schools.store,
+                               StandardsItems(standards))
+    svc = ReadinessService(session, SchoolsReadinessDirectory(schools), schools.store, loop,
+                           MathsScope(standards))
+    return World(loop, svc, schools, authority.id, teacher.id, admin.id, outsider.id, parent.id,
+                 pupils, young, eleven[0], eighth[0], std, pool)
 
 
 def _check(w: World, key: str, class_id: uuid.UUID, grade: int, codes: Sequence[str],
@@ -216,7 +234,7 @@ def test_practice_never_counts(world: World) -> None:
     w.svc.record_stream(w.teacher, G12, w.pupils[0], "scientific", "Family's choice", T0)
     pa = w.loop.assign_practice(w.teacher, G12, [w.std[SCI[0]]], opens_at=T0,
                                 closes_at=T0 + timedelta(days=3), client_key="pr", now=T0)
-    s = w.loop.start(w.pupils[0], pa.id, T0 + timedelta(hours=1))
+    s = w.loop.start(w.pupils[0], pa.id, T0 + timedelta(hours=1), client_key="ps-1")
     for it in s.items:
         w.loop.answer(w.pupils[0], s.id, uuid.UUID(it["q"]), "A", revision=1,
                       now=T0 + timedelta(hours=1, minutes=1), time_ms=30_000)
@@ -256,7 +274,7 @@ def test_who_sees_what(world: World) -> None:
         w.svc.class_view(w.outsider, G12, NOW)
     with pytest.raises(Forbidden):  # parents: off by default
         w.svc.parent_view(w.parent, w.pupils[0], G12, NOW)
-    w.store.values[("readiness.parents_see", Level.SCHOOL)] = True
+    _set(w, "readiness.parents_see", True)
     assert w.svc.parent_view(w.parent, w.pupils[0], G12, NOW)["audience"] == "parent"
     with pytest.raises(Forbidden):
         w.svc.parent_view(w.parent, me, G12, NOW)  # not this parent's child
@@ -269,7 +287,7 @@ def test_unconfirmed_entry_bars_reach_staff_only(world: World) -> None:
     staff = w.svc.class_view(w.teacher, G12, NOW)["catalogue"]
     assert "qu-maths-placement" not in {b["id"] for b in pupil["entry_bars"]}
     assert "qu-maths-placement" in {b["id"] for b in staff["entry_bars"]}
-    w.store.values[("readiness.show_entry_bars", Level.SCHOOL)] = False
+    _set(w, "readiness.show_entry_bars", False)
     assert w.svc.pupil_view(w.pupils[0], G12, NOW)["catalogue"]["entry_bars"] == []
 
 
@@ -332,12 +350,12 @@ def test_settings_switch_readiness_off_or_move_its_start(world: World) -> None:
     w = world
     with pytest.raises(Refused):
         w.svc.pupil_view(w.young[0], G9, NOW)  # grade 9 is before readiness starts
-    w.store.values[("readiness.from_grade", Level.SCHOOL)] = 12
-    w.dirs.klasses[G12] = SchoolClass(G12, SCHOOL, "11 Sci", 11)
+    assert w.svc.pupil_view(w.eleven, G11, NOW)["grade"] == 11
+    _set(w, "readiness.from_grade", 12)
     with pytest.raises(Refused):
-        w.svc.pupil_view(w.pupils[0], G12, NOW)
-    w.store.values.pop(("readiness.from_grade", Level.SCHOOL))
-    w.store.values[("readiness.enabled", Level.SCHOOL)] = False
+        w.svc.pupil_view(w.eleven, G11, NOW)
+    _set(w, "readiness.from_grade", None)
+    _set(w, "readiness.enabled", False)
     with pytest.raises(Refused):
         w.svc.class_view(w.teacher, G12, NOW)
 
@@ -358,6 +376,6 @@ def test_stem_awareness_shows_every_pupil_the_same_pathways(world: World) -> Non
     for word in ("recommend", "suited", "predict", "rank"):
         assert word not in json.dumps(vb).lower(), word
     with pytest.raises(Refused):
-        w.svc.stem_view(a, G8, NOW)  # before readiness.stem_awareness_from_grade
-    w.store.values[("readiness.stem_awareness_from_grade", Level.SCHOOL)] = 8
-    assert w.svc.stem_view(a, G8, NOW)["grade"] == 8
+        w.svc.stem_view(w.eighth, G8, NOW)  # before readiness.stem_awareness_from_grade
+    _set(w, "readiness.stem_awareness_from_grade", 8)
+    assert w.svc.stem_view(w.eighth, G8, NOW)["grade"] == 8

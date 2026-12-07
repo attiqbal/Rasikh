@@ -24,6 +24,8 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.db import Base, uuid_pk
 
 USERS = "identity_users.id"
+ORG = "schools_organisations.id"
+PUPIL = "schools_pupils.id"
 
 
 class StreamChange(Base):
@@ -37,8 +39,8 @@ class StreamChange(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     stream: Mapped[str] = mapped_column(String(12))
     reason: Mapped[str] = mapped_column(String(300))
     set_by: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
@@ -53,8 +55,8 @@ class Interest(Base):
                                        name="uq_readiness_interests_pupil_pathway"),)
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     pathway_id: Mapped[str] = mapped_column(String(40))
     chosen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
@@ -72,8 +74,8 @@ class Review(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
-    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     subject: Mapped[str] = mapped_column(String(24))
     grade: Mapped[int] = mapped_column(SmallInteger)
     stream: Mapped[str | None] = mapped_column(String(12))
