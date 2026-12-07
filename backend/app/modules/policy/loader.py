@@ -13,6 +13,7 @@ SETTINGS_MODULES = (
     "app.modules.thinking_skills.settings",
     "app.modules.reading_fluency.settings",
     "app.modules.readiness.settings",
+    "app.modules.feedback.settings",
 )
 
 

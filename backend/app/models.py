@@ -5,6 +5,7 @@ from app.modules.admin_audit import models as audit_models
 from app.modules.ai_gateway import models as ai_gateway_models
 from app.modules.assessment import models as assessment_models
 from app.modules.billing import models as billing_models
+from app.modules.feedback import models as feedback_models
 from app.modules.identity import models as identity_models
 from app.modules.learn import models as learn_models
 from app.modules.learner_intelligence import models as learner_intelligence_models
@@ -25,6 +26,7 @@ __all__ = [
     "audit_models",
     "billing_models",
     "core_models",
+    "feedback_models",
     "identity_models",
     "learn_models",
     "learner_intelligence_models",

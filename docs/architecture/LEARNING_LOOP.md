@@ -8,7 +8,7 @@ Tables: migration `r0003`.
 | Check | A short start-of-period diagnostic in a window (one per WS3 term or semester). Two parallel forms (A/B) from the same standards, anchor items on both, order shuffled per pupil. No feedback and no hints during a check. | `windows.py`, `forms.py`, `service.start/answer/submit` |
 | Plan | Per standard: N, share correct, 95% Wilson interval, band and band range (`attainment-v1`). Rasikh suggests up to N focus standards per pupil (below the minimum first, weak prerequisites before) and small groups for the teacher. The teacher can replace any pupil's focus, and Rasikh never overrides a teacher's choice. | `attainment.py`, `planning.py`, `service.set_focus/class_picture` |
 | Practise | Short sessions on the focus standards with up to three hints per item, an optional "how sure are you?" and the item's explanation after each answer. Check items and anchors never appear in practice. | `service.assign_practice/hint/answer` |
-| Feedback | Automatic and immediate in practice; after the check closes for checks. Teacher-released AI feedback comes in Phase 3. | |
+| Feedback | Automatic and immediate in practice; after the check closes for checks. Written work gets teacher-released feedback, optionally drafted by AI ([AI_FEEDBACK.md](AI_FEEDBACK.md)); it never feeds attainment. | `app/modules/feedback` |
 | Re-check | A short re-check on the form the pupil did not take, only on the standards still below the minimum, only for those pupils. A standard re-checked at or above the minimum is marked met. | `service.assign_check` with a `recheck` window |
 
 ## Evidence rule (red-team C1)
