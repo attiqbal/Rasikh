@@ -114,7 +114,7 @@ function Sheet({ examId, faq, onClose }: { examId: string; mock: boolean; faq: {
               <button
                 onClick={() => setOpenFaq(openFaq === i ? null : i)}
                 aria-expanded={openFaq === i}
-                className="flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-left font-semibold"
+                className="flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-start font-semibold"
               >
                 {f.q}
                 <span aria-hidden className="text-primary">{openFaq === i ? "–" : "+"}</span>

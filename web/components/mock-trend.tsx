@@ -40,7 +40,7 @@ export function MockTrendCard({ studentId, exam, short }: { studentId: string; e
               <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <span className="font-semibold text-heading">
                   Mock {number} · {day(m.finished_at)}
-                  {m.mode === "practice" && <span className="ml-2 rounded-full border border-border px-2 py-0.5 text-xs font-normal text-muted-foreground">Practice mode</span>}
+                  {m.mode === "practice" && <span className="ms-2 rounded-full border border-border px-2 py-0.5 text-xs font-normal text-muted-foreground">Practice mode</span>}
                 </span>
                 <span className="tabular-nums text-heading">{m.correct} of {m.scored} right{m.percent !== null ? ` (${m.percent}%)` : ""}</span>
               </span>

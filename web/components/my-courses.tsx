@@ -32,7 +32,7 @@ export function MyCourses() {
                 {many && <span className="text-sm text-muted-foreground">{student.nickname}</span>}
               </span>
               <span className="inline-flex items-center gap-1.5 text-sm font-medium text-heading">
-                Continue <ArrowRight aria-hidden className="size-4 transition group-hover:translate-x-1" />
+                Continue <ArrowRight aria-hidden className="size-4 transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
               </span>
             </a>
           </li>

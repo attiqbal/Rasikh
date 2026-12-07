@@ -31,7 +31,7 @@ export function BlockView({ block }: { block: BlogBlock }) {
     case "ol": {
       const List = block.t;
       return (
-        <List className={`flex flex-col gap-2 pl-5 ${block.t === "ol" ? "list-decimal" : "list-disc"} marker:text-primary`}>
+        <List className={`flex flex-col gap-2 ps-5 ${block.t === "ol" ? "list-decimal" : "list-disc"} marker:text-primary`}>
           {block.items.map((item, i) => <li key={i}><Inline text={item} /></li>)}
         </List>
       );
@@ -42,7 +42,7 @@ export function BlockView({ block }: { block: BlogBlock }) {
       // Wide tables scroll inside their own box on a phone; the page itself never scrolls sideways.
       return (
         <div className="overflow-x-auto rounded-[var(--radius-md)] border border-hairline" tabIndex={0} role="region" aria-label="Table">
-          <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
+          <table className="w-full min-w-[32rem] border-collapse text-start text-sm">
             <thead>
               <tr className="bg-card">
                 {block.head.map((h, i) => <th key={i} scope="col" className="px-3 py-2 font-semibold text-heading">{h}</th>)}

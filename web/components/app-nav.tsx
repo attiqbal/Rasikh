@@ -87,14 +87,14 @@ function AccountMenu({ student }: { student: Student | null }) {
   const parent = me.account_type === "parent";
   return (
     <details className="group relative [&_summary::-webkit-details-marker]:hidden">
-      <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border-2 border-primary pl-1 pr-3 text-sm font-medium">
+      <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border-2 border-primary ps-1 pe-3 text-sm font-medium">
         <span aria-hidden className="grid size-7 place-items-center rounded-full bg-primary font-display text-xs uppercase text-primary-foreground">
           {(student?.nickname ?? me.email).slice(0, 1)}
         </span>
         <span className="max-w-28 truncate">{student?.nickname ?? "Account"}</span>
         <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
       </summary>
-      <div className="absolute right-0 top-12 z-40 w-64 rounded-[var(--radius-lg)] bg-[#232323] p-2 ring-2 ring-hairline">
+      <div className="absolute end-0 top-12 z-40 w-64 rounded-[var(--radius-lg)] bg-[#232323] p-2 ring-2 ring-hairline">
         {others.length > 0 && (
           <>
             <p className="eyebrow px-4 pb-1 pt-2 text-muted-foreground">Switch student</p>
@@ -139,7 +139,7 @@ function AccountMenu({ student }: { student: Student | null }) {
           </li>
           <InstallMenuItem />
           <li>
-            <button onClick={signOut} className="flex min-h-11 w-full items-center rounded-full px-4 text-left hover:bg-[#333]">
+            <button onClick={signOut} className="flex min-h-11 w-full items-center rounded-full px-4 text-start hover:bg-[#333]">
               Sign out
             </button>
           </li>
@@ -188,7 +188,7 @@ function CourseSwitcher({ student }: { student: Student }) {
                 type="button"
                 onClick={() => !current && switchCourse(student.id, id)}
                 aria-current={current ? "true" : undefined}
-                className={`flex min-h-11 w-full items-center justify-between rounded-full px-4 text-left ${current ? "font-semibold text-heading" : "hover:bg-[#333]"}`}
+                className={`flex min-h-11 w-full items-center justify-between rounded-full px-4 text-start ${current ? "font-semibold text-heading" : "hover:bg-[#333]"}`}
               >
                 {examName(id)}
                 {current && <Check aria-label="Current course" className="size-4 text-primary" />}
@@ -202,7 +202,7 @@ function CourseSwitcher({ student }: { student: Student }) {
               type="button"
               onClick={() => add(e.id)}
               disabled={busy !== null}
-              className="flex min-h-11 w-full items-center gap-2 rounded-full px-4 text-left text-muted-foreground hover:bg-[#333] hover:text-heading disabled:opacity-50"
+              className="flex min-h-11 w-full items-center gap-2 rounded-full px-4 text-start text-muted-foreground hover:bg-[#333] hover:text-heading disabled:opacity-50"
             >
               <Plus aria-hidden className="size-4" />
               {busy === e.id ? "Adding…" : `Add ${e.name}`}
@@ -289,7 +289,7 @@ export function PageTitle({ eyebrow, back, title, children }: {
 /** "← Practice": back to the tab hub a page sits under. */
 export function BackLink({ label, href }: { label: string; href: string }) {
   return (
-    <a href={href} aria-label={`Back to ${label}`} className="-ml-1 inline-flex min-h-10 w-fit items-center gap-1.5 rounded-full pl-1 pr-3 text-sm font-semibold text-primary hover:bg-card">
+    <a href={href} aria-label={`Back to ${label}`} className="-ms-1 inline-flex min-h-10 w-fit items-center gap-1.5 rounded-full ps-1 pe-3 text-sm font-semibold text-primary hover:bg-card">
       <ArrowLeft aria-hidden className="size-4" />
       {label}
     </a>

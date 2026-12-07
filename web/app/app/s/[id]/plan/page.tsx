@@ -177,7 +177,7 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
           <Card key={p.plan_id} className="flex flex-col gap-2">
             <h2 className="font-display text-2xl leading-[0.95]">
               {p.title}
-              {p.unreviewed && <span className="ml-2 text-xs font-normal text-muted-foreground">draft</span>}
+              {p.unreviewed && <span className="ms-2 text-xs font-normal text-muted-foreground">draft</span>}
             </h2>
             <p className="text-sm">{p.summary}</p>
             <p className="text-sm text-muted-foreground">{p.best_for}</p>

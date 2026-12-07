@@ -21,7 +21,7 @@ export function ContinueCard({ step, unit, label }: { step: Step; unit?: UnitVie
         <span className="block font-display text-3xl leading-[0.95]">{step.title}</span>
         <span className="mt-1 block text-sm">{step.kind === "video" ? `Video · ${minutes(step.seconds)}` : `Lesson · ${plural(step.videos, "video")} and practice`}</span>
       </span>
-      <ArrowRight aria-hidden className="size-7 shrink-0 transition-transform group-hover:translate-x-1" />
+      <ArrowRight aria-hidden className="size-7 shrink-0 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
     </a>
   );
 }
@@ -65,7 +65,7 @@ export function UnitCard({ unit, number, open, checking, onCheck }: { unit: Unit
         <button
           onClick={onCheck}
           disabled={checking}
-          className="flex min-h-14 items-center gap-3 rounded-full border-2 border-dashed border-border px-5 text-left hover:border-primary disabled:opacity-50"
+          className="flex min-h-14 items-center gap-3 rounded-full border-2 border-dashed border-border px-5 text-start hover:border-primary disabled:opacity-50"
         >
           <ClipboardCheck aria-hidden className="size-6 shrink-0 text-primary" />
           <span className="flex-1">
@@ -109,7 +109,7 @@ export function VideoShelf({ name, blurb, videos, href }: { name: string; blurb:
           <span className="block font-semibold text-heading">{name} ({videos.length})</span>
           <span className="block text-sm text-muted-foreground">{blurb}</span>
         </span>
-        <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform group-open:rotate-90" />
+        <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
       </summary>
       <ul className="grid gap-1 px-3 pb-3 sm:grid-cols-2">
         {videos.map((v) => (
@@ -134,7 +134,7 @@ export function LinkRow({ href, name, blurb }: { href: string; name: string; blu
         <span className="block font-semibold text-heading">{name}</span>
         <span className="block text-sm text-muted-foreground">{blurb}</span>
       </span>
-      <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform group-hover:translate-x-1" />
+      <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
     </a>
   );
 }

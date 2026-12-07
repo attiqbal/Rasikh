@@ -117,7 +117,7 @@ export default async function Packages() {
             What you get
           </h2>
           <div className="mt-12 overflow-hidden rounded-[var(--radius-lg)] bg-[#141414] text-[#e9e5dc]">
-            <table className="w-full text-left">
+            <table className="w-full text-start">
               <caption className="sr-only">What a free account and a study plan include</caption>
               <thead>
                 <tr className="border-b border-[#34322f]">
@@ -155,7 +155,7 @@ export default async function Packages() {
                     <Plus className="size-4" />
                   </span>
                 </summary>
-                <p className="pb-5 pr-10 leading-relaxed text-foreground">{f.a}</p>
+                <p className="pb-5 pe-10 leading-relaxed text-foreground">{f.a}</p>
               </details>
             ))}
           </div>

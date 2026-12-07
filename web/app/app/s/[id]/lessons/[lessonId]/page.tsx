@@ -177,13 +177,13 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
         {(() => {
           const after = stepAfter(path.view, lesson.skill_id);
           return after ? (
-            <a href={after.href} className="w-full rounded-[var(--radius-lg)] bg-card px-5 py-4 text-left ring-2 ring-primary">
+            <a href={after.href} className="w-full rounded-[var(--radius-lg)] bg-card px-5 py-4 text-start ring-2 ring-primary">
               <span className="eyebrow block text-primary">Up next in your path</span>
               <span className="block font-display text-2xl text-heading">{after.title}</span>
             </a>
           ) : null;
         })()}
-        <div className="w-full text-left"><Related id={id} skillId={lesson.skill_id} /></div>
+        <div className="w-full text-start"><Related id={id} skillId={lesson.skill_id} /></div>
         <a href={`/app/s/${id}/lessons`} className="font-semibold text-primary underline">All lessons</a>
       </div>,
     );
@@ -246,7 +246,7 @@ function Reading({ block, math, onReady }: { block: LessonBlock; math: boolean; 
         <RichText key={i} text={p} math={math} className="text-lg leading-relaxed" />
       ))}
       {block.items && (
-        <ul className="list-disc pl-5 text-lg leading-relaxed">
+        <ul className="list-disc ps-5 text-lg leading-relaxed">
           {block.items.map((it, i) => <li key={i}><RichText inline text={it} math={math} /></li>)}
         </ul>
       )}

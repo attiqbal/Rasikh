@@ -5,6 +5,7 @@ import type { Question } from "@/lib/api";
 import { MathReference } from "./math-reference";
 import { RichText } from "./rich-text";
 import { correctParts } from "@/lib/answer-text";
+import { itemLang } from "@/lib/item-lang";
 import { LineReader, highlightSelection, useHasSelection, useHighlights } from "./reading-tools";
 
 // Renders a question and its answer entry. Shared by practice and the exam (the exam passes
@@ -22,7 +23,7 @@ export function QuestionBody({ q, tools }: { q: Question; tools?: { key: string 
   const math = q.section === "math";
   if (tools) return <ToolsBody q={q} storeKey={tools.key} figure={figure || null} />;
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4" {...itemLang(q)}>
       {q.stimulus && (
         <RichText
           text={q.stimulus} math={math}
@@ -67,7 +68,7 @@ function ToolsBody({ q, storeKey, figure }: { q: Question; storeKey: string; fig
       </div>
       {formulas && <MathReference />}
       <LineReader on={reader}>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4" {...itemLang(q)}>
           {q.stimulus && (
             <RichText
               id={ids.stimulus} field="stimulus" text={q.stimulus} math={math}
@@ -124,7 +125,7 @@ export function Choices({
               aria-checked={picked}
               disabled={disabled}
               onClick={() => onPick(letter)}
-              className={`flex min-h-14 flex-1 items-center gap-3 rounded-md border-2 px-4 py-3 text-left text-base ${
+              className={`flex min-h-14 flex-1 items-center gap-3 rounded-md border-2 px-4 py-3 text-start text-base ${
                 picked ? "border-primary bg-muted" : "border-border bg-card"
               } ${crossed ? "line-through opacity-60" : ""} ${isRight ? "border-success" : ""}`}
             >
@@ -191,7 +192,7 @@ function DataTable({ rows }: { rows: string[][] }) {
   const [head, ...body] = rows;
   return (
     <div className="overflow-x-auto rounded-md border border-border">
-      <table className="w-full text-left text-sm tabular-nums">
+      <table className="w-full text-start text-sm tabular-nums">
         <thead className="bg-muted">
           <tr>{head.map((h) => <th key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>)}</tr>
         </thead>
@@ -225,6 +226,16 @@ export function AnswerEntry({ q, value, onChange, eliminated, onEliminate, disab
   /** Marks the right choice(s) once checked. */
   correct?: string;
 }) {
+  // The answer area takes the item's own language and direction (WS1).
+  return (
+    <div className="contents" {...itemLang(q)}>
+      <Entry q={q} value={value} onChange={onChange} eliminated={eliminated} onEliminate={onEliminate}
+        disabled={disabled} correct={correct} />
+    </div>
+  );
+}
+
+function Entry({ q, value, onChange, eliminated, onEliminate, disabled, correct }: Parameters<typeof AnswerEntry>[0]) {
   const math = q.section === "math" || q.section === "quantitative_reasoning";
   if (CHOICE_TYPES.includes(q.answer_type)) {
     return (
@@ -301,9 +312,9 @@ function Parts({ q, value, onChange, correct }: { q: Question; value: string | n
               const isRight = rightCodes[pi] === code;
               return (
                 <button key={oi} role="radio" aria-checked={on} onClick={() => pick(pi, code)}
-                  className={`flex min-h-11 items-center gap-2 rounded-md border-2 px-3 py-2 text-left ${isRight ? "border-success bg-muted" : on ? "border-primary bg-muted" : "border-border bg-card"}`}>
+                  className={`flex min-h-11 items-center gap-2 rounded-md border-2 px-3 py-2 text-start ${isRight ? "border-success bg-muted" : on ? "border-primary bg-muted" : "border-border bg-card"}`}>
                   <RichText text={opt.replace(/^[A-F]\)\s*/, "")} inline />
-                  {isRight && <span className="ml-auto text-sm font-semibold">Correct answer</span>}
+                  {isRight && <span className="ms-auto text-sm font-semibold">Correct answer</span>}
                 </button>
               );
             })}

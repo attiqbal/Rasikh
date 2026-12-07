@@ -96,7 +96,7 @@ function PlanToday({ id, exam }: { id: string; exam: string }) {
                   {t.done && <Check className="size-3" strokeWidth={3} />}
                 </span>
                 <span className={t.done ? "text-muted-foreground line-through" : ""}>{t.title}</span>
-                <span className="ml-auto shrink-0 text-muted-foreground">{t.minutes} min</span>
+                <span className="ms-auto shrink-0 text-muted-foreground">{t.minutes} min</span>
               </li>
             ))}
           </ul>

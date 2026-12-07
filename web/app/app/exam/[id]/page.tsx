@@ -228,7 +228,7 @@ function GmatHeader({ id, state, left, online, pending, onState }: {
         <p className="text-sm font-semibold">{sectionName(state.module!.section)}{at ? ` (section ${at} of ${order.length})` : ""}</p>
         <p className="text-xs text-muted-foreground">{state.label}</p>
       </div>
-      <div className="ml-auto flex shrink-0 items-center gap-1">
+      <div className="ms-auto flex shrink-0 items-center gap-1">
         {!online && <span className="flex items-center gap-1 text-sm text-warning"><WifiOff aria-hidden className="size-4" />Offline{pending ? `: ${pending} saved here` : ""}</span>}
         <button onClick={() => setHide(!hide)} aria-label={hide ? "Show timer" : "Hide timer"} className="grid min-h-11 min-w-11 place-items-center">
           {hide && !alert5 ? <Eye aria-hidden /> : <EyeOff aria-hidden />}
@@ -324,7 +324,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
           <p className="text-sm font-semibold">{sectionName(mod.section)}{mod.section.startsWith("session_") ? "" : `, ${state.rules?.unit ?? "Module"} ${mod.module_no}`}</p>
           <p className="text-xs text-muted-foreground">{state.label}</p>
         </div>
-        <div className="ml-auto flex shrink-0 items-center gap-1">
+        <div className="ms-auto flex shrink-0 items-center gap-1">
           <AskExaminer examId={id} mock={state.mode === "mock"} rules={state.rules} compact />
           {!online && <span className="flex items-center gap-1 text-sm text-warning"><WifiOff aria-hidden className="size-4" />Offline{pending ? `: ${pending} saved here` : ""}</span>}
           <button onClick={() => setHideTimer(!hideTimer)} aria-label={hideTimer ? "Show timer" : "Hide timer"} className="grid min-h-11 min-w-11 place-items-center">
@@ -490,7 +490,7 @@ function LeaveButton({ id, onState, compact = false }: { id: string; onState: (s
         ref={dialog}
         onClose={close}
         aria-labelledby="leave-title"
-        className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-md border border-border bg-card p-5 text-left text-foreground backdrop:bg-black/60"
+        className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-md border border-border bg-card p-5 text-start text-foreground backdrop:bg-black/60"
       >
         {step === "choose" ? (
           <div className="flex flex-col gap-3">
@@ -551,7 +551,7 @@ function Grid({ questions, current, onPick }: { questions: ExamQuestion[]; curre
               } ${i === current ? "ring-2 ring-ring" : ""}`}
             >
               {x.position}
-              {x.flagged && <Bookmark aria-hidden className="absolute -right-1 -top-1 size-4 fill-current" />}
+              {x.flagged && <Bookmark aria-hidden className="absolute -end-1 -top-1 size-4 fill-current" />}
             </button>
           </li>
         ))}

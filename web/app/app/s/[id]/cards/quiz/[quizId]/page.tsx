@@ -91,7 +91,7 @@ export default function DeckQuiz({ params }: { params: Promise<{ id: string; qui
               return (
                 <li key={o.key} role="none">
                   <button type="button" role="radio" onClick={() => choose(o.key)} disabled={!!a || busy} aria-checked={!!isPick}
-                    className={`flex w-full items-start gap-3 rounded-[var(--radius-md)] bg-card px-4 py-3 text-left ring-2 ${ring}`}>
+                    className={`flex w-full items-start gap-3 rounded-[var(--radius-md)] bg-card px-4 py-3 text-start ring-2 ${ring}`}>
                     <span aria-hidden className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${isKey ? "bg-success text-background" : isPick ? "bg-danger text-background" : "border border-border"}`}>
                       {isKey ? <Check className="size-4" /> : isPick ? <X className="size-4" /> : o.key}
                     </span>

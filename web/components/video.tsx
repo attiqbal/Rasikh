@@ -52,7 +52,7 @@ export function VideoCard({ video, studentId }: { video: Video; studentId: strin
         <div className="flex items-baseline justify-between gap-2">
           <p className="text-sm font-semibold text-primary">
             {KIND_LABEL[video.kind]}
-            {video.draft && <span className="ml-2 rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">Draft</span>}
+            {video.draft && <span className="ms-2 rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">Draft</span>}
           </p>
           <p className="text-sm text-muted-foreground">{minutes(video.seconds)}</p>
         </div>
@@ -251,7 +251,7 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
         <button
           onClick={() => prev && onSelect(prev.label)}
           disabled={!prev}
-          className="flex min-h-14 items-center gap-2 rounded-full border-2 border-hairline px-4 text-left text-sm hover:border-primary disabled:opacity-40 disabled:hover:border-hairline"
+          className="flex min-h-14 items-center gap-2 rounded-full border-2 border-hairline px-4 text-start text-sm hover:border-primary disabled:opacity-40 disabled:hover:border-hairline"
         >
           <ChevronLeft aria-hidden className="size-5 shrink-0" />
           <span className="min-w-0"><span className="block text-xs text-muted-foreground">Previous</span><span className="block truncate font-semibold text-heading">{prev ? prev.title : "Start of list"}</span></span>
@@ -259,7 +259,7 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
         <button
           onClick={() => next && onSelect(next.label)}
           disabled={!next}
-          className="flex min-h-14 items-center justify-end gap-2 rounded-full border-2 border-primary px-4 text-right text-sm hover:bg-primary/10 disabled:border-hairline disabled:opacity-40"
+          className="flex min-h-14 items-center justify-end gap-2 rounded-full border-2 border-primary px-4 text-end text-sm hover:bg-primary/10 disabled:border-hairline disabled:opacity-40"
         >
           <span className="min-w-0"><span className="block text-xs text-muted-foreground">Next video</span><span className="block truncate font-semibold text-heading">{next ? next.title : "End of list"}</span></span>
           <ChevronRight aria-hidden className="size-5 shrink-0" />
@@ -275,7 +275,7 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
               <button
                 onClick={() => onSelect(v.label)}
                 aria-current={v.label === video.label ? "true" : undefined}
-                className={`flex min-h-12 w-full items-center gap-3 rounded-full px-3 text-left text-sm ${v.label === video.label ? "bg-primary/15 ring-1 ring-primary" : "hover:bg-muted"}`}
+                className={`flex min-h-12 w-full items-center gap-3 rounded-full px-3 text-start text-sm ${v.label === video.label ? "bg-primary/15 ring-1 ring-primary" : "hover:bg-muted"}`}
               >
                 <span aria-hidden className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold ${v.watched ? "bg-success text-background" : v.label === video.label ? "bg-primary text-primary-foreground" : "bg-muted text-heading"}`}>
                   {v.watched ? "✓" : i + 1}

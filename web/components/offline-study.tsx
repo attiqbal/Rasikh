@@ -129,7 +129,7 @@ function Door({ icon: Icon, title, note, open, onClick }: {
 }) {
   return (
     <button onClick={onClick} aria-expanded={open}
-      className={`flex min-h-16 items-center gap-3 rounded-[var(--radius-lg)] bg-card px-4 py-3 text-left ring-2 ${open ? "ring-primary" : "ring-transparent hover:ring-hairline"}`}>
+      className={`flex min-h-16 items-center gap-3 rounded-[var(--radius-lg)] bg-card px-4 py-3 text-start ring-2 ${open ? "ring-primary" : "ring-transparent hover:ring-hairline"}`}>
       <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
         <Icon aria-hidden className="size-5" />
       </span>

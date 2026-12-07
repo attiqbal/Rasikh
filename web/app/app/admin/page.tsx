@@ -105,7 +105,7 @@ function Overview({ go }: { go: (t: Tab) => void }) {
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map((t) => (
           <li key={t.label}>
-            <button onClick={() => t.tab && go(t.tab)} disabled={!t.tab} className={`${panel} w-full text-left enabled:hover:ring-2 enabled:hover:ring-primary`}>
+            <button onClick={() => t.tab && go(t.tab)} disabled={!t.tab} className={`${panel} w-full text-start enabled:hover:ring-2 enabled:hover:ring-primary`}>
               <span className="eyebrow text-muted-foreground">{t.label}</span>
               <span className="mt-2 block font-display text-5xl leading-none text-heading">{t.value}</span>
               <span className="mt-2 block text-sm text-muted-foreground">{t.note}</span>
@@ -258,7 +258,7 @@ function Codes() {
       {data && data.vouchers.length === 0 && <p className={panel}>No codes yet.</p>}
       {data && data.vouchers.length > 0 && (
         <div className="overflow-x-auto rounded-[var(--radius-lg)] bg-card">
-          <table className="w-full min-w-[52rem] text-left text-sm">
+          <table className="w-full min-w-[52rem] text-start text-sm">
             <thead className="text-muted-foreground">
               <tr className="border-b border-hairline">
                 {["Code", "Discount", "Works on", "Dates", "Used", "Status", ""].map((h) => (
@@ -466,7 +466,7 @@ function Students() {
                   <span className="mt-1 flex flex-wrap gap-1.5">
                     {s.packages.length === 0 && <span className="text-sm text-muted-foreground">Free package</span>}
                     {s.packages.map((g) => (
-                      <span key={g.id} className="inline-flex items-center gap-1 rounded-full bg-muted py-1 pl-3 pr-1 text-xs text-heading">
+                      <span key={g.id} className="inline-flex items-center gap-1 rounded-full bg-muted py-1 ps-3 pe-1 text-xs text-heading">
                         {g.name}{g.ends_at ? ` until ${day(g.ends_at)}` : ""}
                         <button onClick={() => takeBack(g.id)} aria-label={`Take back ${g.name} from ${s.nickname}`} className="grid size-6 place-items-center rounded-full hover:bg-[#444]">
                           <X aria-hidden className="size-3.5" />
@@ -560,7 +560,7 @@ function Orders() {
       {data && data.orders.length === 0 && <p className={panel}>No orders yet.</p>}
       {data && data.orders.length > 0 && (
         <div className="overflow-x-auto rounded-[var(--radius-lg)] bg-card">
-          <table className="w-full min-w-[56rem] text-left text-sm">
+          <table className="w-full min-w-[56rem] text-start text-sm">
             <caption className="sr-only">Orders, newest first</caption>
             <thead className="text-muted-foreground">
               <tr className="border-b border-hairline">
@@ -627,7 +627,7 @@ function CodesUsed() {
   if (data.codes_used.length === 0) return <p className={panel}>No codes have been used yet.</p>;
   return (
     <div className="overflow-x-auto rounded-[var(--radius-lg)] bg-card">
-      <table className="w-full min-w-[40rem] text-left text-sm">
+      <table className="w-full min-w-[40rem] text-start text-sm">
         <thead className="text-muted-foreground">
           <tr className="border-b border-hairline">
             {["When", "Code", "Account", "Student", "Package", "Discount"].map((h) => <th key={h} scope="col" className="p-3 font-medium">{h}</th>)}

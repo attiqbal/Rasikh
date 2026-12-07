@@ -166,7 +166,7 @@ export function GmatModule({ id, state, left, clock, onState, header }: {
                     className="relative grid min-h-11 w-full place-items-center rounded-md border-2 border-primary bg-muted font-semibold"
                   >
                     {x.number ?? i + 1}
-                    {x.flagged && <Bookmark aria-hidden className="absolute -right-1 -top-1 size-4 fill-current" />}
+                    {x.flagged && <Bookmark aria-hidden className="absolute -end-1 -top-1 size-4 fill-current" />}
                   </button>
                 </li>
               ))}
