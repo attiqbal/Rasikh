@@ -22,4 +22,4 @@ Rules:
 | r0005 | WS1 | Language preference on accounts; per-item language and direction |
 | r0006 | WS9 | Learner profile: weekly study-aid mastery snapshots, logged focus draws, class and small-group suggestions; adds the focus reason `review` to `learning_loop_focus` |
 | r0007 | WS10 | National and regional aggregates and suppression records (reserved; after WS5) |
-| r0009 | WS13 | Teacher-approved AI feedback: writing tasks with success criteria, pupil drafts (safeguarding flag), teacher-released feedback with the AI draft and edit share, AI draft request log (no marks) |
+| r0009 | WS13 | Teacher-approved AI feedback: writing tasks with success criteria, pupil drafts (safeguarding flag), teacher-released feedback with the AI draft and edit share, AI draft request log, parents' AI consent (no marks) |

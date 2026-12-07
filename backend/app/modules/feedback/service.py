@@ -5,6 +5,8 @@ AI draft), the pupil revises. Rules kept by code, each with a test:
 - A pupil or parent sees feedback only after a teacher releases it. Drafts are staff-only.
 - AI is optional and teacher-led: off unless the authority permits it and the school or class
   switches it on, and then only when a teacher asks for a draft on one piece of work.
+- Children's data: by default a parent must have said yes for that pupil, and writing goes to a
+  model outside Qatar only once the authority records it holds the PDPPL transfer permission.
 - What is sent to the model is the minimum (see `ai_gateway.feedback_drafts`); every request,
   refusal included, is logged with what kinds of data went and how much, never the text.
 - Writing that may disclose harm is never sent to an AI and is shown to the teacher first.
@@ -29,7 +31,7 @@ from sqlalchemy.orm import Session
 from app.modules.ai_gateway import feedback_drafts as fd
 from app.modules.ai_gateway.provider import AIProvider
 from app.modules.feedback import settings as fs
-from app.modules.feedback.models import AIRequest, Feedback, Submission, WritingTask
+from app.modules.feedback.models import AIConsent, AIRequest, Feedback, Submission, WritingTask
 from app.modules.policy import loader
 from app.modules.policy.registry import REGISTRY, Value
 from app.modules.policy.resolve import resolve
@@ -91,6 +93,9 @@ class FeedbackService:
     directory: Directory
     settings_store: SettingStore
     provider: AIProvider | None  # None when no AI is configured for this deployment
+    # True only when the configured model is hosted in Qatar (deployment config, not a school
+    # setting). Otherwise drafts need the authority's recorded transfer permission.
+    model_in_qatar: bool = False
 
     # ---- authorisation (invariant 7) -------------------------------------------------------
 
@@ -178,11 +183,51 @@ class FeedbackService:
             reason = "not_enabled"
         elif self.provider is None:
             reason = "no_provider"
+        elif not self._transfer_ok(chain):
+            reason = "no_transfer_permission"
         used, cap = self._used_today(c.organisation_id, class_id, now), self._cap(chain)
         if reason is None and used >= cap:
             reason = "daily_cap"
         return {"available": reason is None, "reason": reason, "used_today": used, "cap": cap,
-                "fields_sent": list(FIELDS_SENT)}
+                "fields_sent": list(FIELDS_SENT),
+                "parent_consent_needed": self.setting(fs.PARENT_CONSENT.key, chain) is True}
+
+    def _transfer_ok(self, chain: ScopeChain) -> bool:
+        return self.model_in_qatar or self.setting(fs.TRANSFER_PERMITTED.key, chain) is True
+
+    # ---- parent consent --------------------------------------------------------------------
+
+    def _consent(self, org: UUID, pupil_id: UUID) -> AIConsent | None:
+        return self.db.scalar(scoped(select(AIConsent).where(AIConsent.pupil_id == pupil_id),
+                                     AIConsent.organisation_id, [org])
+                              .order_by(AIConsent.decided_at.desc(), AIConsent.id.desc())
+                              .limit(1))
+
+    def set_ai_consent(self, parent_id: UUID, pupil_id: UUID, class_id: UUID, granted: bool,
+                       now: datetime) -> AIConsent:
+        """A parent says yes or no to AI drafts on their child's writing at this school.
+        Saying the same thing twice records nothing new."""
+        c = self._class(class_id)
+        if not self.directory.is_parent_of(parent_id, pupil_id):
+            raise Forbidden("not this pupil's parent")
+        self._require_pupil(pupil_id, class_id)
+        last = self._consent(c.organisation_id, pupil_id)
+        if last is not None and last.granted is granted:
+            return last
+        row = AIConsent(organisation_id=c.organisation_id, pupil_id=pupil_id,
+                        parent_id=parent_id, granted=granted, decided_at=now)
+        self.db.add(row)
+        self.db.flush()
+        return row
+
+    def ai_consent(self, person_id: UUID, pupil_id: UUID, class_id: UUID) -> bool | None:
+        """The current decision (None if no parent has answered), for the pupil's parent or the
+        class's staff."""
+        c = self._class(class_id)
+        if not self.directory.is_parent_of(person_id, pupil_id):
+            self._require_staff(person_id, class_id)
+        last = self._consent(c.organisation_id, pupil_id)
+        return None if last is None else last.granted
 
     # ---- tasks -----------------------------------------------------------------------------
 
@@ -322,6 +367,12 @@ class FeedbackService:
             return refuse("refused", "not_enabled")
         if self.provider is None:
             return refuse("refused", "no_provider")
+        if not self._transfer_ok(chain):
+            return refuse("refused", "no_transfer_permission")
+        if self.setting(fs.PARENT_CONSENT.key, chain) is True:
+            consent = self._consent(s.organisation_id, s.pupil_id)
+            if consent is None or not consent.granted:
+                return refuse("refused", "no_parent_consent")
         if s.safeguarding_flag:
             return refuse("refused", "safeguarding")
         if self._used_today(c.organisation_id, t.class_id, now) >= self._cap(chain):
@@ -471,8 +522,10 @@ class FeedbackService:
 
 def erase_pupil(db: Session, pupil_id: UUID) -> None:
     """Delete a pupil's writing, feedback and AI request log (right to erasure)."""
+    db.execute(delete(AIConsent).where(AIConsent.pupil_id == pupil_id))
     ids = list(db.scalars(select(Submission.id).where(Submission.pupil_id == pupil_id)))
     if not ids:
+        db.flush()
         return
     db.execute(delete(Feedback).where(Feedback.submission_id.in_(ids)))
     db.execute(delete(AIRequest).where(AIRequest.submission_id.in_(ids)))

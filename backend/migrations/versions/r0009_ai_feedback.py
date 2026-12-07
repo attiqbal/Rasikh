@@ -1,5 +1,5 @@
 """teacher-approved AI feedback (WS13): writing tasks, pupil drafts, teacher-released feedback
-with any AI draft kept beside it, and the log of every AI draft request
+with any AI draft kept beside it, the log of every AI draft request, and parents' AI consent
 
 No column holds a mark, score or band: nothing here is attainment or reported evidence.
 
@@ -109,9 +109,25 @@ def upgrade() -> None:
     sa.UniqueConstraint('submission_id', name='uq_feedback_feedback_submission')
     )
     op.create_index(op.f('ix_feedback_feedback_organisation_id'), 'feedback_feedback', ['organisation_id'], unique=False)
+    op.create_table('feedback_ai_consents',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('organisation_id', sa.Uuid(), nullable=False),
+    sa.Column('pupil_id', sa.Uuid(), nullable=False),
+    sa.Column('parent_id', sa.Uuid(), nullable=False),
+    sa.Column('granted', sa.Boolean(), nullable=False),
+    sa.Column('decided_at', sa.DateTime(timezone=True), nullable=False),
+    sa.ForeignKeyConstraint(['parent_id'], ['identity_users.id'], name=op.f('fk_feedback_ai_consents_parent_id_identity_users')),
+    sa.ForeignKeyConstraint(['pupil_id'], ['identity_users.id'], name=op.f('fk_feedback_ai_consents_pupil_id_identity_users')),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_feedback_ai_consents'))
+    )
+    op.create_index(op.f('ix_feedback_ai_consents_organisation_id'), 'feedback_ai_consents', ['organisation_id'], unique=False)
+    op.create_index(op.f('ix_feedback_ai_consents_pupil_id'), 'feedback_ai_consents', ['pupil_id'], unique=False)
 
 
 def downgrade() -> None:
+    op.drop_index(op.f('ix_feedback_ai_consents_pupil_id'), table_name='feedback_ai_consents')
+    op.drop_index(op.f('ix_feedback_ai_consents_organisation_id'), table_name='feedback_ai_consents')
+    op.drop_table('feedback_ai_consents')
     op.drop_index(op.f('ix_feedback_feedback_organisation_id'), table_name='feedback_feedback')
     op.drop_table('feedback_feedback')
     op.drop_index(op.f('ix_feedback_ai_requests_submission_id'), table_name='feedback_ai_requests')

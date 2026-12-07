@@ -143,3 +143,17 @@ class AIRequest(Base):
     tokens_in: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     tokens_out: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class AIConsent(Base):
+    """A parent's yes or no to AI drafts on their child's writing, at one school. The latest
+    decision counts; earlier ones stay as the record."""
+
+    __tablename__ = "feedback_ai_consents"
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
+    parent_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
+    granted: Mapped[bool] = mapped_column(Boolean)
+    decided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
