@@ -26,6 +26,7 @@ from app.modules.national.service import DEMO_NATION, Forbidden, NationalService
 from app.modules.policy.resolve import SettingRecord
 from app.modules.policy.store import ScopeChain
 from app.modules.reports.models import Snapshot, SnapshotCell
+from app.modules.schools import models as sm
 from app.modules.schools.service import Organisation, SchoolType
 from app.modules.standards.importer import import_data
 from app.modules.standards.service import SqlStandardsService
@@ -140,7 +141,10 @@ def _snapshot(db: Session, org: Organisation, by: uuid.UUID, std: uuid.UUID, *, 
     cell("grade", "national", 5, None, std, pupils, mean, below)
     # Never read: reported-only results, and class cells (nobody above a school sees a class).
     cell("school", "reported", None, None, None, 999, 0.99, 0)
-    cell("class", "national", 5, None, None, pupils, mean, below, klass=uuid.uuid4())
+    klass = sm.SchoolClass(organisation_id=org.id, name="5A", grade=5, academic_year="2026-2027")
+    db.add(klass)
+    db.flush()
+    cell("class", "national", 5, None, None, pupils, mean, below, klass=klass.id)
     db.flush()
     return snap
 
@@ -162,6 +166,17 @@ def world(session: Session) -> World:
                            SchoolType.PRIVATE, i % 3 == 0)
         dirs.orgs[org.id] = org
         orgs.append(org)
+    # WS5 snapshots carry foreign keys to WS3's organisations, so the schools exist in the
+    # database too (the service itself still reads them through FakeDirectory).
+    session.add(sm.Authority(id=NATION, level=1, kind="nation", name="Nation"))
+    session.flush()
+    session.add_all([sm.Authority(id=r, level=2, kind="region", name=n, parent_id=NATION)
+                     for r, n in ((NORTH, "North"), (SOUTH, "South"))])
+    session.flush()
+    session.add_all([sm.Organisation(id=o.id, name=o.name, nation_id=NATION, region_id=o.region_id,
+                                     curriculum_type=o.curriculum_type, voucher=o.voucher,
+                                     controller_name=o.name) for o in orgs])
+    session.flush()
     for i, org in enumerate(orgs[:6]):
         _snapshot(session, org, taker, standards[5][0], mean=0.5 + i * 0.05, pupils=20,
                   below=6 - i)
