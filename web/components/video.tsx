@@ -19,7 +19,11 @@ export const KIND_LABEL: Record<Video["kind"], string> = {
   promo: "About Examutor",
 };
 
-export const minutes = (seconds: number) => `${Math.max(1, Math.round(seconds / 60))} min`;
+/** A running time in whole minutes; pass the page's `t` for the reader's language (common.minutes). */
+export const minutes = (seconds: number, t?: (key: string, vars?: Record<string, string | number>) => string) => {
+  const n = Math.max(1, Math.round(seconds / 60));
+  return t ? t("common.minutes", { n }) : `${n} min`;
+};
 
 // Start the practice set that goes with a video. The server picks the skill, the number of
 // questions and the difficulty from the exercise file; the client only names the set.

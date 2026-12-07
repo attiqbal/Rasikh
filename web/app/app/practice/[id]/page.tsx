@@ -11,7 +11,7 @@ import { SafetyCard } from "@/components/traps";
 import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { learningPath, sectionPace, skillName } from "@/lib/catalogue";
 import { sectionName } from "@/lib/sections";
-import { levelNote, levelTag } from "@/lib/practice-level";
+import { isLevel, levelNoteKey } from "@/lib/practice-level";
 import { useCurrentStudent } from "@/lib/current-student";
 import { correctAnswerText } from "@/lib/answer-text";
 import { useT } from "@/components/i18n-provider";
@@ -203,8 +203,8 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
           <PaceClock key={item.position} since={shownAt} target={testPace(set, q.section)} />
         )}
         <QuestionNav items={set.items} index={index} frontier={frontier} onGo={go} />
-        {levelNote(set.selection, set.items.length) && (
-          <p className="text-xs text-muted-foreground">{levelNote(set.selection, set.items.length)}</p>
+        {levelNoteText(set, t) && (
+          <p className="text-xs text-muted-foreground">{levelNoteText(set, t)}</p>
         )}
       </div>
       {q.unreviewed && (
@@ -293,9 +293,16 @@ function PaceClock({ since, target }: { since: number; target: number }) {
   );
 }
 
+/** Why a set made at one level has questions from other levels, or null. */
+function levelNoteText(set: PracticeSet, t: T): string | null {
+  const note = levelNoteKey(set.selection, set.items.length);
+  return note && t(`practice.levelNote.${note.key}`, { level: t(`practice.levelWord.${note.level}`), n: note.n });
+}
+
 /** What this set is, from the selection the server stored when it was made. */
 function setTitle(set: PracticeSet, t: T): string {
-  const tag = levelTag(set.selection);
+  const level = set.selection?.level;
+  const tag = isLevel(level) ? t(`hub.levels.${level}`) : "";
   return tag ? `${baseTitle(set, t)} · ${tag}` : baseTitle(set, t);
 }
 
