@@ -66,22 +66,29 @@ export default function ClassPage({ params }: { params: Promise<{ id: string }> 
               <span>
                 {p.display_name}
                 {p.generated && <span className="ms-2 rounded-full border border-border px-2 text-xs text-muted-foreground">{t("school.generated")}</span>}
+                {p.consent_status === "pending" && <span className="ms-2 rounded-full border border-danger px-2 text-xs text-danger">{t("school.consentPending")}</span>}
               </span>
               <span className="flex items-center gap-3 text-sm">
                 <span dir="ltr" className="font-mono text-muted-foreground">{p.username}</span>
                 <button type="button" className="min-h-11 underline" onClick={() => run(async () => { setIssued([await schoolsApi.reset(p.id)]); })}>
                   {t("school.resetSignIn")}
                 </button>
+                {klass.can_manage && (
+                  <button type="button" className="min-h-11 underline" onClick={() => run(async () => { await schoolsApi.leave(p.id); })}>
+                    {t("school.leaves")}
+                  </button>
+                )}
               </span>
             </li>
           ))}
         </ul>
-        <div className="mt-5 flex flex-wrap gap-3 border-t border-border pt-5">
+        <AddPupils onAdd={(names) => run(async () => { setIssued((await schoolsApi.addPupils(id, names)).sign_ins); })} />
+        <div className="mt-3 flex flex-wrap gap-3">
           <Button variant="ghost" onClick={() => run(async () => { setIssued((await schoolsApi.generated(id, 5)).sign_ins); })}>
             {t("school.addGenerated")}
           </Button>
         </div>
-        <p className="mt-3 text-sm text-muted-foreground">{t("school.realPupilsLater")}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{t("school.realPupilsRules")}</p>
       </Card>
 
       <Card>
@@ -115,6 +122,26 @@ export default function ClassPage({ params }: { params: Promise<{ id: string }> 
       <Teachers klass={klass} onChange={load} />
       <Link href={`/app/school/settings/class/${id}`} className="w-fit text-sm underline">{t("school.classSettings")}</Link>
     </div>
+  );
+}
+
+function AddPupils({ onAdd }: { onAdd: (names: string[]) => Promise<void> }) {
+  const t = useT();
+  const [text, setText] = useState("");
+  const names = text.split("\n").map((n) => n.trim()).filter(Boolean);
+  return (
+    <form
+      onSubmit={async (e) => { e.preventDefault(); await onAdd(names); setText(""); }}
+      className="mt-5 flex flex-col gap-2 border-t border-border pt-5"
+    >
+      <label className="block">
+        <span className="mb-1.5 block text-sm font-medium text-heading">{t("school.addPupilsLabel")}</span>
+        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3}
+          className="w-full rounded-sm border border-border bg-background px-3 py-2" />
+      </label>
+      <p className="text-sm text-muted-foreground">{t("school.addPupilsHint")}</p>
+      <Button type="submit" className="w-fit" disabled={names.length === 0}>{t("school.addPupils")}</Button>
+    </form>
   );
 }
 

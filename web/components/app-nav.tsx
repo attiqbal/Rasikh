@@ -85,11 +85,11 @@ export function AppHeader() {
   );
 }
 
-/** Whether the signed-in person works at a school (Rasikh WS3), to show the School link. */
+/** Whether the signed-in person works at a school or is a linked parent (Rasikh WS3). */
 function useIsSchoolStaff(): boolean {
   const [yes, setYes] = useState(false);
   useEffect(() => {
-    schoolsApi.me().then((m) => setYes(staffSchools(m).size > 0), () => setYes(false));
+    schoolsApi.me().then((m) => setYes(staffSchools(m).size > 0 || m.children.length > 0), () => setYes(false));
   }, []);
   return yes;
 }

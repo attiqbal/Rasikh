@@ -1878,7 +1878,6 @@
     "generated": "Generated",
     "resetSignIn": "New sign-in",
     "addGenerated": "Add 5 generated pupils",
-    "realPupilsLater": "For now classes hold generated pupils only. Real pupils can join once the decision on under-13 access is made.",
     "joinTitle": "Class code",
     "joinHint": "Pupils type the code with their name. You approve each one, unless you listed their name beforehand.",
     "codeIs": "Class code:",
@@ -1941,6 +1940,18 @@
       "name_ar": "Name (Arabic)",
       "starts_on": "Starts",
       "ends_on": "Ends"
-    }
+    },
+    "consentPending": "Waiting for parent consent",
+    "leaves": "Has left",
+    "realPupilsRules": "Real pupils can be added once your authority permits it and your school switches it on. Each one signs in only after a parent consents.",
+    "addPupilsLabel": "Add pupils (one per line)",
+    "addPupilsHint": "A first name and an initial only, for example Noor K. No numbers.",
+    "addPupils": "Add pupils",
+    "myChildren": "My children",
+    "consentExplain": "Your child's school uses Rasikh for learning practice. Your child can sign in only after you agree. You can withdraw at any time; their data is then deleted.",
+    "gradeShort": "Grade {grade}",
+    "giveConsent": "I agree",
+    "consentGiven": "You agreed",
+    "withdrawConsent": "Withdraw"
   }
 }

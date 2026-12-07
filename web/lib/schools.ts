@@ -9,11 +9,12 @@ export type Membership = {
   scope_level: "nation" | "region" | "school" | "class";
   scope_id: string;
 };
+export type ConsentStatus = "not_needed" | "pending" | "given" | "withdrawn";
 export type SchoolsMe = {
   rasikh_staff: boolean;
   memberships: Membership[];
-  pupil?: { id: string; display_name: string; grade: number; organisation_id: string };
-  children: { id: string; display_name: string; grade: number; organisation_id: string }[];
+  pupil?: { id: string; display_name: string; grade: number; organisation_id: string; ai_help: boolean };
+  children: { id: string; display_name: string; grade: number; organisation_id: string; consent_status: ConsentStatus }[];
 };
 export type School = {
   id: string;
@@ -31,7 +32,7 @@ export type Staff = { membership_id: string; email: string; role: string; scope_
 export type ClassDetail = SchoolClass & {
   can_manage: boolean;
   teachers: { membership_id: string; email: string }[];
-  pupils: { id: string; display_name: string; username: string; generated: boolean }[];
+  pupils: { id: string; display_name: string; username: string; generated: boolean; consent_status: ConsentStatus }[];
   join_requests: { id: string; display_name: string; created_at: string }[];
 };
 export type SignIn = { pupil_id: string; display_name: string; username: string; secret: string };
@@ -71,6 +72,10 @@ export const schoolsApi = {
   unassignTeacher: (id: string, m: string) => api("DELETE", `${S}/classes/${id}/teachers/${m}`),
   generated: (id: string, count: number) =>
     post<{ sign_ins: SignIn[] }>(`${S}/classes/${id}/generated-pupils`, { count }, newKey("gen")),
+  addPupils: (id: string, names: string[]) =>
+    post<{ sign_ins: SignIn[] }>(`${S}/classes/${id}/pupils`, { names }, newKey("pupils")),
+  leave: (pupil: string) => post(`${S}/pupils/${pupil}/leave`),
+  parentConsent: (pupil: string, give: boolean) => put<{ consent_status: ConsentStatus }>(`${S}/children/${pupil}/consent`, { give }),
   joinCode: (id: string) => post<{ code: string; expires_at: string }>(`${S}/classes/${id}/join-codes`, undefined, newKey("code")),
   revokeCodes: (id: string) => api<{ revoked: number }>("DELETE", `${S}/classes/${id}/join-codes`),
   decide: (id: string, req: string, approve: boolean) => put(`${S}/classes/${id}/join-requests/${req}`, { approve }),
