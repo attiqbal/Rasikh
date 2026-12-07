@@ -27,15 +27,15 @@ from app.modules.policy.resolve import ChangeRefused, Resolved
 from app.modules.policy.store import ScopeChain, SettingChange
 from app.modules.schools import calendar, models
 from app.modules.schools.access import SCHOOL_GRANTABLE, Actor
-from app.modules.schools.settings import JOIN_CODE_DAYS
+from app.modules.schools.settings import (
+    CONSENT_METHOD,
+    JOIN_CODE_DAYS,
+    REAL_PUPILS_ENABLED,
+)
 from app.modules.schools.store import DbSettingStore, UnknownScope, chain_for
 from app.modules.tenancy.memberships import Membership, MembershipError, Role
 from app.modules.tenancy.query import scoped
 from app.modules.tenancy.scopes import Level
-
-# Atif's under-13 decision (plan, WS3): until he and legal advice decide, only generated (demo)
-# pupils exist. Real pupils joining with a class code are refused. Not a school setting.
-REAL_PUPILS_ENABLED = False
 
 CURRICULUM_TYPES = ("national", "british", "american", "ib", "indian", "french", "other")
 PUPIL_EMAIL_DOMAIN = "pupils.rasikh.invalid"  # never deliverable; pupils have no email
@@ -95,7 +95,11 @@ class Locked(Invalid):
 
 
 class NotYet(Invalid):
-    """Waiting on a decision outside the product (e.g. under-13 access)."""
+    """Switched off by policy for now (e.g. real pupils before the authority permits them)."""
+
+
+class ConsentPending(Forbidden):
+    """A real pupil whose parent has not consented yet (or has withdrawn consent)."""
 
 
 @dataclass(frozen=True)
@@ -122,6 +126,18 @@ def _clean_name(raw: str, field: str = "name", max_len: int = 60) -> str:
     name = " ".join(raw.split())
     if not name or len(name) > max_len:
         raise Invalid(f"Enter a {field} of 1 to {max_len} characters.")
+    return name
+
+
+PUPIL_NAME_MAX = 30
+
+
+def _pupil_name(raw: str) -> str:
+    """Data minimisation for real pupils: a first name and an initial is enough. Anything that
+    looks like contact details or an id number is refused."""
+    name = _clean_name(raw, max_len=PUPIL_NAME_MAX)
+    if any(c.isdigit() for c in name) or "@" in name:
+        raise Invalid("Use a first name and an initial only, with no numbers.")
     return name
 
 
@@ -464,9 +480,9 @@ class Schools:
 
     def _new_pupil(self, klass: models.SchoolClass, display_name: str, *, generated: bool,
                    ) -> tuple[models.Pupil, str]:
-        if not generated and not REAL_PUPILS_ENABLED:
-            raise NotYet("Real pupils can join once the under-13 decision is made. Use "
-                         "generated pupils for now.")
+        if not generated:
+            self._real_pupils_allowed(klass.organisation_id)
+            display_name = _pupil_name(display_name)
         for _ in range(10):
             username = "r" + _token(7)
             if self.db.scalar(select(models.Pupil.id).where(
@@ -477,12 +493,15 @@ class Schools:
         secret = f"{_token(4)}-{_token(4)}"
         user = User(email=f"{username}@{PUPIL_EMAIL_DOMAIN}",
                     password_hash=security.hash_password(secret), role="student",
-                    account_type="learner", status="active", email_verified_at=_now())
+                    account_type="learner",
+                    # A real pupil cannot sign in until a parent's consent is recorded.
+                    status="active" if generated else "pending", email_verified_at=_now())
         self.db.add(user)
         self.db.flush()
         pupil = models.Pupil(organisation_id=klass.organisation_id, user_id=user.id,
                              username=username, display_name=display_name, grade=klass.grade,
-                             generated=generated)
+                             generated=generated,
+                             consent_status="not_needed" if generated else "pending")
         self.db.add(pupil)
         self.db.flush()
         self.db.add(models.RosterEntry(class_id=klass.id, pupil_id=pupil.id,
@@ -507,6 +526,23 @@ class Schools:
             out.append(IssuedSignIn(pupil.id, pupil.display_name, pupil.username, secret))
         audit.record(self.db, actor.person_id, "generated_pupils_added", "schools_class",
                      str(klass.id), {"count": count})
+        return out
+
+    def add_pupils(self, actor: Actor, class_id: UUID, names: Sequence[str]
+                   ) -> list[IssuedSignIn]:
+        """Real pupils added by their teacher (young pupils rarely type a class code). Each one
+        can sign in only after a parent's consent is recorded."""
+        klass = self.class_for(actor, class_id)
+        if not 1 <= len(names) <= MAX_GENERATED:
+            raise Invalid(f"Add 1 to {MAX_GENERATED} pupils at a time.")
+        self._real_pupils_allowed(klass.organisation_id)
+        clean = [_pupil_name(n) for n in names]
+        out = []
+        for name in clean:
+            pupil, secret = self._new_pupil(klass, name, generated=False)
+            out.append(IssuedSignIn(pupil.id, pupil.display_name, pupil.username, secret))
+        audit.record(self.db, actor.person_id, "real_pupils_added", "schools_class",
+                     str(klass.id), {"count": len(out)})
         return out
 
     def _pupil_for_teacher(self, actor: Actor, pupil_id: UUID) -> models.Pupil:
@@ -547,13 +583,97 @@ class Schools:
         user = self.db.get(User, pupil.user_id) if pupil is not None else None
         ok = security.verify_password(user.password_hash if user else None, secret.strip())
         if not ok or pupil is None or user is None or pupil.left_at is not None \
-                or user.status != "active":
+                or user.status in ("suspended", "closed"):
             raise Forbidden("That username and secret do not match.")
+        if pupil.consent_status not in ("not_needed", "given") or user.status != "active":
+            raise ConsentPending("Your school is waiting for a parent's consent. Ask your "
+                                 "teacher.")
         return user
 
     def pupil_of(self, user_id: UUID) -> models.Pupil | None:
         return self.db.scalar(select(models.Pupil).where(models.Pupil.user_id == user_id,
                                                          models.Pupil.left_at.is_(None)))
+
+    def _real_pupils_allowed(self, org_id: UUID) -> None:
+        chain = chain_for(self.db, Level.SCHOOL, org_id)
+        if self.store.resolve(REAL_PUPILS_ENABLED.key, chain).value is not True:
+            raise NotYet("This school does not enrol real pupils yet. Its authority must permit "
+                         "it and the school must switch it on. Use generated pupils for now.")
+
+    def leave(self, actor: Actor, pupil_id: UUID) -> None:
+        """The pupil has left the school: sign-in stops now, and the data is erased after the
+        school's retention period (`privacy.pupil_retention_days_after_leaving`)."""
+        pupil = self.db.get(models.Pupil, pupil_id)
+        if pupil is None or not actor.leads_school(pupil.organisation_id):
+            raise NotFound
+        if pupil.left_at is not None:
+            return
+        self._stop(pupil)
+        audit.record(self.db, actor.person_id, "pupil_left", "schools_pupil", str(pupil.id), None)
+        self.db.flush()
+
+    def _stop(self, pupil: models.Pupil) -> None:
+        pupil.left_at = _now()
+        user = self._pupil_user(pupil)
+        user.status = "suspended"
+        self.identity.revoke_all_sessions(user.id)
+        for m in self.db.scalars(select(models.MembershipRow).where(
+                models.MembershipRow.person_id == user.id,
+                models.MembershipRow.revoked_at.is_(None))):
+            m.revoked_at = pupil.left_at
+
+    # ---- parental consent for real pupils ----------------------------------------------
+    def _record_consent(self, pupil: models.Pupil, action: str, method: str, actor_id: UUID,
+                        reference: str | None = None) -> str:
+        if pupil.generated:
+            raise Invalid("Generated pupils need no consent.")
+        if pupil.consent_status == action or (action == "given" and pupil.left_at is not None):
+            return str(pupil.consent_status)  # idempotent; a departed pupil cannot be revived
+        self.db.add(models.PupilConsent(pupil_id=pupil.id, organisation_id=pupil.organisation_id,
+                                        action=action, method=method, actor_id=actor_id,
+                                        reference=reference))
+        pupil.consent_status = action
+        if action == "given":
+            self._pupil_user(pupil).status = "active"
+        else:
+            # Withdrawn: sign-in stops now and the data is erased at the next nightly run.
+            self._stop(pupil)
+        audit.record(self.db, actor_id, f"pupil_consent_{action}", "schools_pupil",
+                     str(pupil.id), {"method": method})
+        self.db.flush()
+        return action
+
+    def _linked_child(self, parent_id: UUID, pupil_id: UUID) -> models.Pupil:
+        pupil = self.db.scalar(
+            select(models.Pupil).join(models.ParentLink,
+                                      models.ParentLink.pupil_id == models.Pupil.id)
+            .where(models.Pupil.id == pupil_id, models.ParentLink.parent_user_id == parent_id,
+                   models.ParentLink.revoked_at.is_(None)))
+        if pupil is None:
+            raise NotFound
+        return pupil
+
+    def parent_consent(self, parent_id: UUID, pupil_id: UUID, give: bool) -> str:
+        """A parent the school linked to this pupil gives or withdraws consent in the app."""
+        pupil = self._linked_child(parent_id, pupil_id)
+        return self._record_consent(pupil, "given" if give else "withdrawn", "parent_in_app",
+                                    parent_id)
+
+    def school_consent(self, actor: Actor, pupil_id: UUID, give: bool,
+                       reference: str | None) -> str:
+        """A school admin records consent from a signed form (only where the school's consent
+        method allows forms), or records a withdrawal a parent made to the school."""
+        pupil = self.db.get(models.Pupil, pupil_id)
+        if pupil is None or not actor.manages_school(pupil.organisation_id):
+            raise NotFound
+        if give:
+            chain = chain_for(self.db, Level.SCHOOL, pupil.organisation_id)
+            if self.store.resolve(CONSENT_METHOD.key, chain).value != "school_form":
+                raise Invalid("Consent for this school is given by the parent in the app.")
+            if not reference or not reference.strip():
+                raise Invalid("Enter the reference of the signed consent form.")
+        return self._record_consent(pupil, "given" if give else "withdrawn", "school_form",
+                                    actor.person_id, reference.strip() if reference else None)
 
     # ---- joining with a class code -----------------------------------------------------
     def create_join_code(self, actor: Actor, class_id: UUID) -> tuple[str, datetime]:
@@ -594,13 +714,12 @@ class Schools:
     def request_join(self, code: str, display_name: str) -> tuple[str, str]:
         """A pupil asks to join with a class code. Returns (ticket, status). Approved at once on
         a roster match; otherwise a teacher decides. No email is collected."""
-        if not REAL_PUPILS_ENABLED:
-            raise NotYet("Joining with a class code opens once the under-13 decision is made.")
-        name = _clean_name(display_name)
         row = self.db.scalar(select(models.JoinCode).where(
             models.JoinCode.code_hash == security.token_hash(code.strip().upper())))
         if row is None or row.revoked_at is not None or row.expires_at <= _now():
             raise Forbidden("That class code is not valid. Ask your teacher for a new one.")
+        self._real_pupils_allowed(row.organisation_id)
+        name = _pupil_name(display_name)
         ticket = security.new_token()
         req = models.JoinRequest(organisation_id=row.organisation_id, class_id=row.class_id,
                                  code_id=row.id, display_name=name,

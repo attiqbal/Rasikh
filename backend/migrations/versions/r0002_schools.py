@@ -2,8 +2,8 @@
 
 Authorities (nation, region or group), private schools with region, curriculum type, school type
 and voucher status; memberships with scope; classes, rosters, expected names, join codes and join
-requests; pupils (display name and grade only, signing in with a school-issued username); parent
-links; semester or term calendars at nation, region or school level; policy setting values,
+requests; pupils (display name and grade only, signing in with a school-issued username) and an
+append-only record of parental consent for real pupils; parent links; semester or term calendars at nation, region or school level; policy setting values,
 locks and ranges, and an append-only audit of every change.
 
 Revision ID: r0002
@@ -153,8 +153,10 @@ def upgrade() -> None:
     sa.Column('display_name', sa.String(length=60), nullable=False),
     sa.Column('grade', sa.SmallInteger(), nullable=False),
     sa.Column('generated', sa.Boolean(), nullable=False),
+    sa.Column('consent_status', sa.String(length=10), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.Column('left_at', sa.DateTime(timezone=True), nullable=True),
+    sa.CheckConstraint("consent_status in ('not_needed','pending','given','withdrawn')", name=op.f('ck_schools_pupils_consent_status')),
     sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_schools_pupils_organisation_id_schools_organisations')),
     sa.ForeignKeyConstraint(['user_id'], ['identity_users.id'], name=op.f('fk_schools_pupils_user_id_identity_users'), ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_schools_pupils')),
@@ -239,13 +241,32 @@ def upgrade() -> None:
     )
     op.create_index(op.f('ix_schools_join_requests_class_id'), 'schools_join_requests', ['class_id'], unique=False)
     op.create_index(op.f('ix_schools_join_requests_organisation_id'), 'schools_join_requests', ['organisation_id'], unique=False)
-    # Who changed which setting is never rewritten (append_only_guard comes from 0001).
-    op.execute("CREATE TRIGGER schools_setting_audit_append_only BEFORE UPDATE OR DELETE "
-               "ON schools_setting_audit FOR EACH ROW EXECUTE FUNCTION append_only_guard()")
+    op.create_table('schools_pupil_consents',
+    sa.Column('id', sa.BigInteger(), autoincrement=True, nullable=False),
+    sa.Column('pupil_id', sa.Uuid(), nullable=False),
+    sa.Column('organisation_id', sa.Uuid(), nullable=False),
+    sa.Column('action', sa.String(length=10), nullable=False),
+    sa.Column('method', sa.String(length=14), nullable=False),
+    sa.Column('actor_id', sa.Uuid(), nullable=False),
+    sa.Column('reference', sa.String(length=80), nullable=True),
+    sa.Column('at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.CheckConstraint("action in ('given','withdrawn')", name=op.f('ck_schools_pupil_consents_action')),
+    sa.CheckConstraint("method in ('parent_in_app','school_form')", name=op.f('ck_schools_pupil_consents_method')),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_schools_pupil_consents'))
+    )
+    op.create_index(op.f('ix_schools_pupil_consents_organisation_id'), 'schools_pupil_consents', ['organisation_id'], unique=False)
+    op.create_index(op.f('ix_schools_pupil_consents_pupil_id'), 'schools_pupil_consents', ['pupil_id'], unique=False)
+    # Who changed which setting, and consent given or withdrawn, are never rewritten
+    # (append_only_guard comes from 0001).
+    for table in ('schools_setting_audit', 'schools_pupil_consents'):
+        op.execute(f"CREATE TRIGGER {table}_append_only BEFORE UPDATE OR DELETE "  # noqa: S608
+                   f"ON {table} FOR EACH ROW EXECUTE FUNCTION append_only_guard()")
 
 
 def downgrade() -> None:
-    op.execute("DROP TRIGGER schools_setting_audit_append_only ON schools_setting_audit")
+    for table in ('schools_setting_audit', 'schools_pupil_consents'):
+        op.execute(f"DROP TRIGGER {table}_append_only ON {table}")
+    op.drop_table('schools_pupil_consents')
     op.drop_index(op.f('ix_schools_join_requests_organisation_id'), table_name='schools_join_requests')
     op.drop_index(op.f('ix_schools_join_requests_class_id'), table_name='schools_join_requests')
     op.drop_table('schools_join_requests')

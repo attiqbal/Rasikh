@@ -99,7 +99,8 @@ def my_memberships(who: Me, svc: Svc) -> dict[str, Any]:
         out["pupil"] = {"id": str(pupil.id), "display_name": pupil.display_name,
                         "grade": pupil.grade, "organisation_id": str(pupil.organisation_id)}
     out["children"] = [{"id": str(p.id), "display_name": p.display_name, "grade": p.grade,
-                        "organisation_id": str(p.organisation_id)}
+                        "organisation_id": str(p.organisation_id),
+                        "consent_status": p.consent_status}
                        for p in svc.children_of(who.user.id)]
     return out
 
@@ -304,7 +305,8 @@ def class_detail(class_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
         "can_manage": actor.manages_school(klass.organisation_id),
         "teachers": [{"membership_id": str(i), "email": e} for i, e in teachers],
         "pupils": [{"id": str(p.id), "display_name": p.display_name, "username": p.username,
-                    "generated": p.generated} for p in pupils],
+                    "generated": p.generated, "consent_status": p.consent_status}
+                   for p in pupils],
         "join_requests": [{"id": str(r.id), "display_name": r.display_name,
                            "created_at": r.created_at.isoformat()} for r in requests],
     }
@@ -341,6 +343,22 @@ def add_generated(class_id: UUID, body: GeneratedIn, who: Me, svc: Svc, db: Db, 
         return 201, {"sign_ins": [_sign_in(s) for s in issued]}
     return _once(db, who, key, f"/schools/classes/{class_id}/generated-pupils",
                  body.model_dump(), action, response)
+
+
+class PupilsIn(BaseModel):
+    names: list[str] = Field(min_length=1, max_length=service.MAX_GENERATED)
+
+
+@router.post("/classes/{class_id}/pupils")
+def add_pupils(class_id: UUID, body: PupilsIn, who: Me, svc: Svc, db: Db, key: IdemKey,
+               response: Response) -> dict[str, Any]:
+    """Real pupils, where the school's authority permits them. Sign-ins are shown once; each
+    works only after a parent's consent is recorded."""
+    def action() -> tuple[int, dict[str, Any]]:
+        issued = svc.add_pupils(svc.actor(who.user), class_id, body.names)
+        return 201, {"sign_ins": [_sign_in(s) for s in issued]}
+    return _once(db, who, key, f"/schools/classes/{class_id}/pupils", body.model_dump(),
+                 action, response)
 
 
 @router.post("/classes/{class_id}/join-codes")
@@ -397,6 +415,46 @@ def reset_sign_in(pupil_id: UUID, who: Me, svc: Svc, db: Db, key: IdemKey,
                  response)
 
 
+@router.post("/pupils/{pupil_id}/leave")
+def pupil_leaves(pupil_id: UUID, who: Me, svc: Svc) -> dict[str, str]:
+    """The pupil left the school: sign-in stops now; data is erased after the retention period."""
+    try:
+        svc.leave(svc.actor(who.user), pupil_id)
+    except service.NotFound as exc:
+        raise _errors(exc) from exc
+    return {"status": "left"}
+
+
+class SchoolConsentIn(BaseModel):
+    give: bool
+    reference: str | None = Field(default=None, max_length=80)
+
+
+@router.put("/pupils/{pupil_id}/consent")
+def school_consent(pupil_id: UUID, body: SchoolConsentIn, who: Me, svc: Svc) -> dict[str, str]:
+    """A school admin records a signed consent form (where forms are allowed) or a withdrawal."""
+    try:
+        status = svc.school_consent(svc.actor(who.user), pupil_id, body.give, body.reference)
+    except (service.NotFound, service.Invalid) as exc:
+        raise _errors(exc) from exc
+    return {"consent_status": status}
+
+
+class ParentConsentIn(BaseModel):
+    give: bool
+
+
+@router.put("/children/{pupil_id}/consent")
+def parent_consent(pupil_id: UUID, body: ParentConsentIn, who: Me, svc: Svc) -> dict[str, str]:
+    """A parent the school linked to this pupil gives or withdraws consent. Withdrawing stops
+    the pupil's sign-in at once and erases their data at the next nightly run."""
+    try:
+        status = svc.parent_consent(who.user.id, pupil_id, body.give)
+    except (service.NotFound, service.Invalid) as exc:
+        raise _errors(exc) from exc
+    return {"consent_status": status}
+
+
 # ---- pupils joining and signing in (no account yet) ---------------------------------------
 
 class JoinIn(BaseModel):
@@ -418,7 +476,7 @@ def request_join(body: JoinIn, request: Request, svc: Svc, limiter: Limiter) -> 
     limit(request, limiter, "class-join", client_key(request), 10, 3600)
     try:
         ticket, status = svc.request_join(body.code, body.display_name)
-    except (service.Forbidden, service.Invalid) as exc:
+    except (service.Forbidden, service.Invalid, service.NotYet) as exc:
         raise _errors(exc) from exc
     return {"ticket": ticket, "status": status}
 

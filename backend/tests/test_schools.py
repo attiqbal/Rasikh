@@ -5,7 +5,7 @@ teacher sees only their classes, a pupil only their own work, an authority only 
 
 import uuid
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 import pytest
@@ -17,8 +17,9 @@ from sqlalchemy.orm import Session
 from app.modules.admin_audit.models import AuditEvent
 from app.modules.identity import security
 from app.modules.identity.models import User
+from app.modules.schools import retention
 from app.modules.schools import service as schools_service
-from app.modules.schools.models import SettingAudit
+from app.modules.schools.models import Pupil, PupilConsent, SettingAudit
 
 API = "/api/v1/schools"
 PASSWORD = "correct horse battery staple"  # noqa: S105 - test password
@@ -329,7 +330,7 @@ def test_parents_are_linked_by_the_school_and_see_only_their_children(
 
 # ---- joining with a class code ---------------------------------------------------------------
 
-def test_real_pupils_cannot_join_before_the_under_13_decision(
+def test_real_pupils_cannot_join_until_their_authority_permits_it(
         client: TestClient, world: World) -> None:
     h = login(client, "teacher1@a.example.com")
     code = client.post(f"{API}/classes/{world.class_a1}/join-codes",
@@ -340,8 +341,27 @@ def test_real_pupils_cannot_join_before_the_under_13_decision(
 
 
 @pytest.fixture
-def real_pupils(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(schools_service, "REAL_PUPILS_ENABLED", True)
+def real_pupils(client: TestClient, world: World) -> None:
+    """The ministry permits real pupils (children's-data permission in place) and School A
+    switches them on."""
+    h = login(client, "ministry@gov.example.com")
+    assert client.put(f"{API}/settings/nation/{world.nation}/pupils.real_pupils_permitted",
+                      headers=h, json={"value": True, "reason": "PDPPL permission"}
+                      ).status_code == 200
+    h = login(client, "admin.a@a.example.com")
+    assert client.put(f"{API}/settings/school/{world.a}/pupils.real_pupils_enabled", headers=h,
+                      json={"value": True}).status_code == 200
+    client.cookies.clear()
+
+
+def link_and_consent(client: TestClient, world: World, pupil_id: str) -> None:
+    h = login(client, "admin.a@a.example.com")
+    assert client.put(f"{API}/orgs/{world.a}/parent-links", headers=h, json={
+        "email": "parent@a.example.com", "pupil_id": pupil_id}).status_code == 200
+    h = login(client, "parent@a.example.com")
+    r = client.put(f"{API}/children/{pupil_id}/consent", headers=h, json={"give": True})
+    assert r.json() == {"consent_status": "given"}
+    client.cookies.clear()
 
 
 @pytest.mark.usefixtures("real_pupils")
@@ -372,6 +392,11 @@ def test_join_with_code_waits_for_the_teacher_and_the_sign_in_is_collected_once(
     assert got["status"] == "collected" and got["sign_in"]["display_name"] == "Mariam A."
     again = client.post(f"{API}/join/collect", json={"ticket": ticket}).json()
     assert again == {"status": "collected", "sign_in": None}
+    # No sign-in until a parent consents.
+    r = client.post(f"{API}/pupil-sign-in", json={
+        "username": got["sign_in"]["username"], "secret": got["sign_in"]["secret"]})
+    assert r.status_code == 403 and "consent" in r.json()["detail"]
+    link_and_consent(client, world, got["sign_in"]["pupil_id"])
     pupil_login(client, got["sign_in"]["username"], got["sign_in"]["secret"])
     assert client.get(f"{API}/me").json()["pupil"]["display_name"] == "Mariam A."
 
@@ -599,3 +624,131 @@ def test_a_bad_school_year_is_refused(client: TestClient, world: World) -> None:
                       json=SEMESTERS).status_code == 422
     assert client.post(f"{API}/orgs/{world.a}/classes", headers=idem(h), json={
         "name": "x", "grade": 4, "academic_year": "2026-2028"}).status_code == 422
+
+
+# ---- real pupils, including under-13s: authority permission, parental consent, retention -----
+
+def test_real_pupils_need_the_authority_and_the_school(client: TestClient, world: World) -> None:
+    h = login(client, "teacher1@a.example.com")
+    url = f"{API}/classes/{world.class_a1}/pupils"
+    assert client.post(url, headers=idem(h), json={"names": ["Noor K."]}).status_code == 409
+    # The school switching on alone is not enough: its authority must permit it first.
+    h = login(client, "admin.a@a.example.com")
+    client.put(f"{API}/settings/school/{world.a}/pupils.real_pupils_enabled", headers=h,
+               json={"value": True})
+    h = login(client, "teacher1@a.example.com")
+    assert client.post(url, headers=idem(h), json={"names": ["Noor K."]}).status_code == 409
+    # Schools cannot grant themselves the permission.
+    h = login(client, "admin.a@a.example.com")
+    assert client.put(f"{API}/settings/school/{world.a}/pupils.real_pupils_permitted",
+                      headers=h, json={"value": True}).status_code == 422
+
+
+@pytest.mark.usefixtures("real_pupils")
+def test_real_pupil_names_are_minimal(client: TestClient, world: World) -> None:
+    h = login(client, "teacher1@a.example.com")
+    url = f"{API}/classes/{world.class_a1}/pupils"
+    for bad in ["Noor 55512345", "noor@example.com", "A" * 31]:
+        assert client.post(url, headers=idem(h), json={"names": [bad]}).status_code == 422, bad
+
+
+@pytest.mark.usefixtures("real_pupils")
+def test_a_real_pupil_signs_in_only_after_a_linked_parent_consents(
+        client: TestClient, world: World, session: Session) -> None:
+    h = login(client, "teacher1@a.example.com")
+    r = client.post(f"{API}/classes/{world.class_a1}/pupils", headers=idem(h),
+                    json={"names": ["Noor K."]})
+    assert r.status_code == 201
+    p = r.json()["sign_ins"][0]
+    roster = client.get(f"{API}/classes/{world.class_a1}").json()["pupils"]
+    assert next(x for x in roster if x["id"] == p["pupil_id"])["consent_status"] == "pending"
+    assert client.post(f"{API}/pupil-sign-in", json={
+        "username": p["username"], "secret": p["secret"]}).status_code == 403
+    # A parent the school has not linked cannot consent.
+    h = login(client, "teacher2@a.example.com")
+    assert client.put(f"{API}/children/{p['pupil_id']}/consent", headers=h,
+                      json={"give": True}).status_code == 404
+    # By default the school cannot stand in for the parent.
+    h = login(client, "admin.a@a.example.com")
+    assert client.put(f"{API}/pupils/{p['pupil_id']}/consent", headers=h,
+                      json={"give": True, "reference": "F-1"}).status_code == 422
+    link_and_consent(client, world, p["pupil_id"])
+    pupil_login(client, p["username"], p["secret"])
+    assert session.scalar(select(PupilConsent).where(
+        PupilConsent.pupil_id == uuid.UUID(p["pupil_id"]))).method == "parent_in_app"
+
+    # Withdrawing stops sign-in at once and the data goes at the next nightly run.
+    pupil_cookie = dict(client.cookies)
+    h = login(client, "parent@a.example.com")
+    assert client.put(f"{API}/children/{p['pupil_id']}/consent", headers=h,
+                      json={"give": False}).json() == {"consent_status": "withdrawn"}
+    client.cookies.clear()
+    client.cookies.update(pupil_cookie)
+    assert client.get(f"{API}/me").status_code == 401
+    out = retention.purge_pupils(session, schools_service._now())
+    assert out["consent_withdrawn"] == 1
+    assert session.get(Pupil, uuid.UUID(p["pupil_id"])) is None
+    # The consent evidence is kept (ids only) and cannot be rewritten.
+    assert len(session.scalars(select(PupilConsent).where(
+        PupilConsent.pupil_id == uuid.UUID(p["pupil_id"]))).all()) == 2
+    with pytest.raises(DBAPIError):
+        with session.begin_nested():
+            session.execute(text("delete from schools_pupil_consents"))
+
+
+@pytest.mark.usefixtures("real_pupils")
+def test_a_school_records_a_signed_form_only_where_forms_are_allowed(
+        client: TestClient, world: World) -> None:
+    h = login(client, "teacher1@a.example.com")
+    p = client.post(f"{API}/classes/{world.class_a1}/pupils", headers=idem(h),
+                    json={"names": ["Omar S."]}).json()["sign_ins"][0]
+    h = login(client, "admin.a@a.example.com")
+    client.put(f"{API}/settings/school/{world.a}/pupils.consent_method", headers=h,
+               json={"value": "school_form"})
+    url = f"{API}/pupils/{p['pupil_id']}/consent"
+    assert client.put(url, headers=h, json={"give": True}).status_code == 422  # no reference
+    assert client.put(url, headers=h, json={"give": True, "reference": "Form 2026/014"}
+                      ).json() == {"consent_status": "given"}
+    # A teacher cannot record consent.
+    h = login(client, "teacher1@a.example.com")
+    assert client.put(url, headers=h, json={"give": True, "reference": "x"}).status_code == 404
+    pupil_login(client, p["username"], p["secret"])
+
+
+@pytest.mark.usefixtures("real_pupils")
+def test_departed_and_unconsented_pupils_are_erased_on_time(
+        client: TestClient, world: World, session: Session) -> None:
+    h = login(client, "teacher1@a.example.com")
+    issued = client.post(f"{API}/classes/{world.class_a1}/pupils", headers=idem(h),
+                         json={"names": ["Leaves L.", "Never C."]}).json()["sign_ins"]
+    leaver, never = (uuid.UUID(x["pupil_id"]) for x in issued)
+    link_and_consent(client, world, str(leaver))
+    h = login(client, "admin.a@a.example.com")
+    assert client.post(f"{API}/pupils/{leaver}/leave", headers=h).status_code == 200
+    assert client.post(f"{API}/pupil-sign-in", json={
+        "username": issued[0]["username"], "secret": issued[0]["secret"]}).status_code == 403
+    now = schools_service._now()
+    kept = retention.purge_pupils(session, now + timedelta(days=29))
+    assert kept["left"] == 0 and kept["consent_never_given"] == 0
+    assert session.get(Pupil, leaver) is not None
+    out = retention.purge_pupils(session, now + timedelta(days=31))
+    assert out["consent_never_given"] == 1 and session.get(Pupil, never) is None
+    assert out["left"] == 0  # default 90 days after leaving
+    # An authority can shorten it for its schools.
+    h = login(client, "ministry@gov.example.com")
+    client.put(f"{API}/settings/nation/{world.nation}/privacy.pupil_retention_days_after_leaving",
+               headers=h, json={"value": 30, "locked": True})
+    out = retention.purge_pupils(session, now + timedelta(days=31))
+    assert out["left"] == 1 and session.get(Pupil, leaver) is None
+    # Generated pupils are untouched.
+    assert len(session.scalars(select(Pupil).where(Pupil.generated.is_(True))).all()) == 5
+
+
+def test_retention_default_is_short_and_bounded(client: TestClient, world: World) -> None:
+    login(client, "admin.a@a.example.com")
+    view = {s["key"]: s for s in client.get(f"{API}/settings/school/{world.a}").json()[
+        "settings"]}
+    r = view["privacy.pupil_retention_days_after_leaving"]
+    assert (r["value"], r["minimum"], r["maximum"]) == (90, 30, 730)
+    assert view["pupils.real_pupils_enabled"]["value"] is False
+    assert view["pupils.consent_method"]["value"] == "parent_in_app"

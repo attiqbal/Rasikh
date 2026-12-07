@@ -117,9 +117,14 @@ class SchoolClass(Base):
 
 class Pupil(Base):
     """A pupil of one school. Signs in with a school-issued username and secret (no email).
-    `generated` pupils are demo data; real pupils wait for Atif's under-13 decision."""
+    `generated` pupils are demo data. A real pupil cannot sign in until a parent's consent is
+    recorded (`consent_status` 'given'); generated pupils need none ('not_needed')."""
 
     __tablename__ = "schools_pupils"
+    __table_args__ = (
+        CheckConstraint("consent_status in ('not_needed','pending','given','withdrawn')",
+                        name="consent_status"),
+    )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     organisation_id: Mapped[uuid.UUID] = mapped_column(
@@ -130,8 +135,32 @@ class Pupil(Base):
     display_name: Mapped[str] = mapped_column(String(60))
     grade: Mapped[int] = mapped_column(SmallInteger)
     generated: Mapped[bool] = mapped_column(Boolean)
+    consent_status: Mapped[str] = mapped_column(String(10))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    # Set when the pupil leaves the school or consent is withdrawn; starts the retention clock.
     left_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PupilConsent(Base):
+    """Append-only record of a parent's consent for a real pupil, given or withdrawn (a trigger
+    blocks edits). Method: the linked parent confirmed in the app, or the school attested that it
+    holds a signed form (only where the school's `pupils.consent_method` allows it)."""
+
+    __tablename__ = "schools_pupil_consents"
+    __table_args__ = (
+        CheckConstraint("action in ('given','withdrawn')", name="action"),
+        CheckConstraint("method in ('parent_in_app','school_form')", name="method"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    # No foreign key: the record outlives the pupil row (kept as the consent evidence).
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    action: Mapped[str] = mapped_column(String(10))
+    method: Mapped[str] = mapped_column(String(14))
+    actor_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    reference: Mapped[str | None] = mapped_column(String(80))  # the school's form reference
+    at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
 
 
 class RosterEntry(Base):
