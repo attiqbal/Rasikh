@@ -12,6 +12,7 @@ from app.modules.learning_loop import models as learning_loop_models
 from app.modules.question_bank import models as question_bank_models
 from app.modules.reports import models as reports_models
 from app.modules.reading_fluency import models as reading_fluency_models
+from app.modules.readiness import models as readiness_models
 from app.modules.schools import models as schools_models
 from app.modules.scoring import models as scoring_models
 from app.modules.standards import models as standards_models
@@ -31,6 +32,7 @@ __all__ = [
     "question_bank_models",
     "reports_models",
     "reading_fluency_models",
+    "readiness_models",
     "schools_models",
     "scoring_models",
     "standards_models",
