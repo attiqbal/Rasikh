@@ -6,10 +6,11 @@
 
 import json
 import logging
+import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Protocol
 
 
 @dataclass(frozen=True)
@@ -19,6 +20,8 @@ class ProviderRequest:
     mode: str
     level: int
     max_output_tokens: int = 700
+    # JSON schema the reply must follow; None means the tutor's {"reply", "stated_answer"}.
+    schema: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -43,6 +46,8 @@ class StubProvider:
     model = "stub-1"
 
     def complete(self, request: ProviderRequest) -> ProviderResult:
+        if request.mode == "feedback":
+            return _stub_feedback(request, self.model)
         if request.mode == "hint":
             reply = {1: "What is the question really asking you to find?",
                      2: "Name the method that fits this kind of question, then set it up.",
@@ -65,6 +70,30 @@ class StubProvider:
             body = {"reply": text or "See the written explanation.", "stated_answer": key or None}
         out = json.dumps(body)
         return ProviderResult(out, self.model, len(request.user) // 4, len(out) // 4)
+
+
+def _stub_feedback(request: ProviderRequest, model: str) -> ProviderResult:
+    """A deterministic feedback draft for development and tests: quotes the first sentence of the
+    pupil's writing and turns the first success criterion into a next step. Same language as
+    asked (`LANGUAGE: ar` or `en` in the brief)."""
+    user = request.user
+    arabic = "LANGUAGE: ar" in user
+    work = user.split("<pupil_work>", 1)[-1].split("</pupil_work>", 1)[0].strip()
+    first = re.split(r"[.!?\u061f\n]", work, maxsplit=1)[0].strip()[:80] or work[:80]
+    crit = user.split("<criteria>", 1)[-1].split("</criteria>", 1)[0].strip().splitlines()
+    criterion = crit[0].lstrip("- ").strip() if crit and crit[0].strip() else ""
+    if arabic:
+        body = {"strengths": [{"comment": "بداية واضحة تشدّ القارئ.", "quote": first}],
+                "next_steps": [f"راجع نصّك مرة أخرى في ضوء هذا المعيار: {criterion}".strip()],
+                "question": "ما الجملة التي تريد أن تحسّنها أولًا، ولماذا؟"}
+    else:
+        body = {"strengths": [{"comment": "A clear opening that draws the reader in.",
+                               "quote": first}],
+                "next_steps": [f"Read your work again against this criterion: {criterion}"
+                               .strip()],
+                "question": "Which sentence would you improve first, and why?"}
+    out = json.dumps(body, ensure_ascii=False)
+    return ProviderResult(out, model, len(user) // 4, len(out) // 4)
 
 
 _REPLY_SCHEMA = {
@@ -97,7 +126,8 @@ class AnthropicProvider:
                 system=request.system,
                 messages=[{"role": "user", "content": request.user}],
                 output_config={"effort": "low",
-                               "format": {"type": "json_schema", "schema": _REPLY_SCHEMA}},
+                               "format": {"type": "json_schema",
+                                          "schema": request.schema or _REPLY_SCHEMA}},
             )
         except (a.APIStatusError, a.APIConnectionError) as exc:
             # The gateway falls back to stored text; only the error type is recorded.

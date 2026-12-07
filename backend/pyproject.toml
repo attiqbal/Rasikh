@@ -138,6 +138,37 @@ type = "forbidden"
 source_modules = ["app.modules.tenancy"]
 forbidden_modules = ["app.modules.policy"]
 
+# Rasikh (WS13) contracts: AI feedback is words for the pupil, released by a teacher. It never
+# feeds attainment, scoring, the learning loop or the learner profile, in either direction.
+[[tool.importlinter.contracts]]
+name = "feedback stays out of attainment"
+type = "forbidden"
+source_modules = ["app.modules.feedback"]
+forbidden_modules = [
+  "app.modules.scoring",
+  "app.modules.assessment",
+  "app.modules.learn",
+  "app.modules.learning_loop",
+  "app.modules.learner_intelligence",
+  "app.modules.adaptive",
+  "app.modules.essay_marking",
+  "app.modules.billing",
+]
+
+[[tool.importlinter.contracts]]
+name = "attainment never reads feedback"
+type = "forbidden"
+source_modules = [
+  "app.modules.scoring",
+  "app.modules.assessment",
+  "app.modules.learn",
+  "app.modules.learning_loop",
+  "app.modules.learner_intelligence",
+  "app.modules.adaptive",
+  "app.modules.ai_gateway",
+]
+forbidden_modules = ["app.modules.feedback"]
+
 # Rasikh (WS2) contract.
 [[tool.importlinter.contracts]]
 name = "standards are reference data: no AI, no feature modules"
