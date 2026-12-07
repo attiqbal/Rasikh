@@ -266,7 +266,7 @@ export function PracticeTracker({ studentId, pace, skills }: { studentId: string
                       onClick={() => timed.start(id, { skill_id: id })}
                       disabled={timed.busy !== null}
                       aria-label={`${r?.name ?? id}: start a timed set of 10`}
-                      className="flex min-h-11 w-full items-center gap-2 rounded-full px-3 py-1.5 text-left text-sm hover:bg-muted disabled:opacity-50"
+                      className="flex min-h-11 w-full items-center gap-2 rounded-full px-3 py-1.5 text-start text-sm hover:bg-muted disabled:opacity-50"
                     >
                       <Timer aria-hidden className="size-4 shrink-0 text-muted-foreground" />
                       <span className="min-w-0 flex-1 leading-tight">{timed.busy === id ? "Starting…" : (r?.name ?? id)}</span>
@@ -281,7 +281,7 @@ export function PracticeTracker({ studentId, pace, skills }: { studentId: string
                   <button
                     onClick={() => check.start(u.id)}
                     disabled={check.busy !== null}
-                    className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-full border border-dashed border-border px-3 text-left text-sm hover:border-primary disabled:opacity-50"
+                    className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-full border border-dashed border-border px-3 text-start text-sm hover:border-primary disabled:opacity-50"
                   >
                     <ClipboardCheck aria-hidden className="size-5 shrink-0 text-primary" />
                     <span className="flex-1 font-semibold text-heading">{check.busy === u.id ? "Starting…" : "Unit check"}</span>
@@ -325,7 +325,7 @@ function UnitBlock({ unit, number, current, open, onNavigate, onCheck, checking 
             <button
               onClick={onCheck}
               disabled={checking}
-              className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-full border border-dashed border-border px-3 text-left text-sm hover:border-primary disabled:opacity-50"
+              className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-full border border-dashed border-border px-3 text-start text-sm hover:border-primary disabled:opacity-50"
             >
               <ClipboardCheck aria-hidden className="size-5 shrink-0 text-primary" />
               <span className="flex-1 font-semibold text-heading">{checking ? "Starting…" : "Unit check"}</span>
@@ -410,7 +410,7 @@ export function SideFrame({ title, detail, barTitle, barDetail, done, total, ico
           onClick={() => setOpen(true)}
           aria-expanded={open}
           aria-controls="side-drawer"
-          className="mb-4 flex min-h-12 w-full items-center gap-3 rounded-full bg-card px-4 text-left lg:hidden"
+          className="mb-4 flex min-h-12 w-full items-center gap-3 rounded-full bg-card px-4 text-start lg:hidden"
         >
           <Icon aria-hidden className="size-5 shrink-0 text-primary" />
           <span className="min-w-0 flex-1">
@@ -424,7 +424,7 @@ export function SideFrame({ title, detail, barTitle, barDetail, done, total, ico
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button aria-label="Close" tabIndex={-1} className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
-          <div id="side-drawer" role="dialog" aria-modal="true" aria-label={title} className="animate-rise absolute inset-y-0 left-0 flex w-[min(24rem,92vw)] flex-col bg-card">
+          <div id="side-drawer" role="dialog" aria-modal="true" aria-label={title} className="animate-rise absolute inset-y-0 start-0 flex w-[min(24rem,92vw)] flex-col bg-card">
             <div className="flex items-center justify-between gap-2 p-3 pb-0">
               <div className="flex-1">{heading}</div>
               <button ref={closeRef} onClick={() => setOpen(false)} aria-label="Close" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-muted">

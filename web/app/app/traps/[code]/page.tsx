@@ -53,7 +53,7 @@ export default function TrapDetail({ params }: { params: Promise<{ code: string 
         <h2 className="flex items-center gap-2 font-display text-2xl leading-[0.95]">
           <ShieldCheck aria-hidden className="text-primary" /> Stay safe
         </h2>
-        <ol className="ml-5 list-decimal">
+        <ol className="ms-5 list-decimal">
           {trap.checklist.map((step) => (
             <li key={step} className="py-0.5">{step}</li>
           ))}

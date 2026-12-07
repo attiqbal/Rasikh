@@ -50,7 +50,7 @@ export default function Courses() {
                   <span className="eyebrow text-muted-foreground">{e.audience}</span>
                   <span className="flex items-center justify-between gap-3 font-display text-4xl uppercase leading-[0.9] text-heading md:text-6xl">
                     {e.name}
-                    <ArrowRight aria-hidden className="size-8 shrink-0 text-primary transition group-hover:translate-x-1" />
+                    <ArrowRight aria-hidden className="size-8 shrink-0 text-primary transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                   </span>
                   <span className="text-muted-foreground">{e.tagline} Scored {e.score_label}.</span>
                   <span className="text-sm text-heading">{courseCounts(e.id)}</span>

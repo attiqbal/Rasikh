@@ -109,7 +109,7 @@ export type Student = {
 export type ChildSignIn = { status: "none" | "after_consent" | "invited" | "active"; email: string | null };
 /** "learner" lands on their own study area; "parent" on the family dashboard. */
 export type AccountType = "parent" | "learner";
-export type Me = { id: string; email: string; role: string; account_type: AccountType; has_password?: boolean; students: Student[] };
+export type Me = { id: string; email: string; role: string; account_type: AccountType; locale?: "en" | "ar"; has_password?: boolean; students: Student[] };
 
 export type Question = {
   question_id: string;
@@ -131,6 +131,8 @@ export type Question = {
   section: string;
   unreviewed?: boolean;
   calculator_allowed?: boolean;
+  /** The language the item is written in (WS1); absent means English. See lib/item-lang.ts. */
+  lang?: "en" | "ar";
 };
 export type Feedback = {
   correct_answer: string;

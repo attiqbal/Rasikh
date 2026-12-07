@@ -56,7 +56,7 @@ export function GmatStart({ studentId }: { studentId: string }) {
           </li>
         ))}
       </ol>
-      <ul className="flex list-disc flex-col gap-1 pl-5 text-sm text-muted-foreground">
+      <ul className="flex list-disc flex-col gap-1 ps-5 text-sm text-muted-foreground">
         <li>Questions come one at a time and get harder or easier with your answers. Answer each one to move on.</li>
         <li>After the last question you can review the section and change up to 3 answers, if time is left.</li>
         <li>One optional 10-minute break, after the first or second section.</li>

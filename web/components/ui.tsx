@@ -4,6 +4,9 @@ import { useEffect, useId, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { liveExams } from "@/lib/catalogue";
+import { SITE_NAME } from "@/lib/site";
+import { useLocale, useT } from "@/components/i18n-provider";
+import { rememberLocale } from "@/components/language-switch";
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
 
 export function Button({
@@ -35,6 +38,8 @@ export function Field({
     <label className="block">
       <span className="mb-1.5 block text-sm font-medium text-heading">{label}</span>
       <input
+        // An email address reads left to right on an Arabic page too (WS1).
+        dir={props.type === "email" ? "ltr" : props.dir}
         {...props}
         className="min-h-12 w-full rounded-sm border border-border bg-background px-3 text-base text-heading placeholder:text-muted-foreground focus:border-primary"
       />
@@ -54,6 +59,7 @@ export function PasswordField({
 }: Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & { label: string; hint?: string }) {
   const [shown, setShown] = useState(false);
   const id = useId();
+  const t = useT();
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-heading">{label}</label>
@@ -63,14 +69,14 @@ export function PasswordField({
           id={id}
           type={shown ? "text" : "password"}
           aria-describedby={hint ? `${id}-hint` : undefined}
-          className="min-h-12 w-full rounded-sm border border-border bg-background pl-3 pr-12 text-base text-heading placeholder:text-muted-foreground focus:border-primary"
+          className="min-h-12 w-full rounded-sm border border-border bg-background ps-3 pe-12 text-base text-heading placeholder:text-muted-foreground focus:border-primary"
         />
         <button
           type="button"
           onClick={() => setShown((v) => !v)}
-          aria-label={shown ? "Hide password" : "Show password"}
+          aria-label={shown ? t("common.hidePassword") : t("common.showPassword")}
           aria-pressed={shown}
-          className="absolute right-0.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:text-heading"
+          className="absolute end-0.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:text-heading"
         >
           {shown ? <EyeOff aria-hidden className="size-5" /> : <Eye aria-hidden className="size-5" />}
         </button>
@@ -81,10 +87,11 @@ export function PasswordField({
 }
 
 /** Which course to start with: every live exam. More can be added later from the account menu. */
-export function CourseSelect({ value, onChange, label = "Which test are you preparing for?" }: { value: string; onChange: (exam: string) => void; label?: string }) {
+export function CourseSelect({ value, onChange, label }: { value: string; onChange: (exam: string) => void; label?: string }) {
+  const t = useT();
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-medium text-heading">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium text-heading">{label ?? t("common.whichTest")}</span>
       <select
         className="min-h-12 w-full rounded-sm border border-border bg-background px-3 text-base text-heading focus:border-primary"
         value={value}
@@ -94,7 +101,7 @@ export function CourseSelect({ value, onChange, label = "Which test are you prep
           <option key={e.id} value={e.id}>{e.name}</option>
         ))}
       </select>
-      <span className="mt-1 block text-sm text-muted-foreground">You can add another course later, free, from the account menu.</span>
+      <span className="mt-1 block text-sm text-muted-foreground">{t("common.addCourseLater")}</span>
     </label>
   );
 }
@@ -105,7 +112,7 @@ export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n ==
 /** Names the browser tab for a page ("Practice | Examutor"), so open tabs can be told apart. */
 export function useTabTitle(title: string | null | undefined) {
   useEffect(() => {
-    if (title) document.title = `${title} | Examutor`;
+    if (title) document.title = `${title} | ${SITE_NAME}`;
   }, [title]);
 }
 
@@ -127,16 +134,39 @@ export function ErrorNote({ message }: { message: string | null }) {
 }
 
 export function Shell({ title, children }: { title: string; children: ReactNode }) {
+  const t = useT();
   return (
     <main id="main" className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-5 px-4 py-10">
-      <a href="/" aria-label="Examutor home" className="w-fit text-heading">
-        <Logo />
-      </a>
+      <div className="flex items-center justify-between gap-3">
+        <a href="/" aria-label={t("common.homeOf", { name: SITE_NAME })} className="w-fit text-heading">
+          <Logo />
+        </a>
+        <LanguageToggle />
+      </div>
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{title}</h1>
       {children}
       <a href="/" className="inline-flex min-h-11 w-fit items-center text-sm text-muted-foreground underline">
-        Back to the Examutor website
+        {t("common.backToSite", { name: SITE_NAME })}
       </a>
     </main>
+  );
+}
+
+/**
+ * One tap to the other language, for pages without the account menu (sign-in, sign-up). The
+ * label is the other language's own name, so it can be read by the person who needs it.
+ */
+export function LanguageToggle() {
+  const locale = useLocale();
+  const other = locale === "ar" ? { locale: "en" as const, name: "English" } : { locale: "ar" as const, name: "العربية" };
+  return (
+    <button
+      type="button"
+      lang={other.locale}
+      onClick={() => { rememberLocale(other.locale); window.location.reload(); }}
+      className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-semibold text-heading hover:border-primary"
+    >
+      {other.name}
+    </button>
   );
 }

@@ -39,7 +39,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         <aside aria-labelledby="key-points" className="mt-8 rounded-[var(--radius-lg)] bg-card p-6">
           <h2 id="key-points" className="eyebrow text-heading">The short answer</h2>
-          <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 marker:text-primary">
+          <ul className="mt-3 flex list-disc flex-col gap-2 ps-5 marker:text-primary">
             {post.keyPoints.map((k) => <li key={k}><Inline text={k} /></li>)}
           </ul>
         </aside>
@@ -51,7 +51,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         {post.sources.length > 0 && (
           <section aria-labelledby="sources" className="mt-12">
             <h2 id="sources" className="eyebrow text-heading">Where the facts come from</h2>
-            <ul className="mt-3 flex list-disc flex-col gap-1 pl-5 text-sm marker:text-primary">
+            <ul className="mt-3 flex list-disc flex-col gap-1 ps-5 text-sm marker:text-primary">
               {post.sources.map((s) => (
                 <li key={s.url}><a href={s.url} rel="noopener" className="text-primary underline underline-offset-4">{s.label}</a></li>
               ))}

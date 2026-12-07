@@ -100,7 +100,7 @@ function Inner() {
       </p>
       <section aria-labelledby="agree" className="flex flex-col gap-2 text-sm">
         <h2 id="agree" className="font-semibold text-heading">By confirming you agree, as parent or legal guardian, that:</h2>
-        <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-muted-foreground">
+        <ol className="flex list-decimal flex-col gap-1.5 ps-5 text-muted-foreground">
           <li>You are {info.student}&apos;s parent or legal guardian and can give this consent.</li>
           <li>
             You have read the <a href="/legal/terms" target="_blank" rel="noopener" className={LINK}>Terms of Service</a> and{" "}

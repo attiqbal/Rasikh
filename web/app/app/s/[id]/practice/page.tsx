@@ -98,7 +98,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
           <div className="flex items-center gap-3">
             <span aria-hidden className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground"><Timer className="size-5" /></span>
             <h2 className="font-display text-2xl leading-[0.95]">Quick set</h2>
-            <p className="ml-auto text-xs text-muted-foreground">Build your own</p>
+            <p className="ms-auto text-xs text-muted-foreground">Build your own</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
@@ -161,7 +161,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
                   <button
                     onClick={() => drill.start(s.skill_id, { skill_id: s.skill_id })}
                     disabled={drill.busy !== null}
-                    className="flex min-h-14 w-full items-center gap-3 rounded-[var(--radius-md)] bg-card px-4 py-2 text-left ring-2 ring-transparent hover:ring-primary disabled:opacity-50"
+                    className="flex min-h-14 w-full items-center gap-3 rounded-[var(--radius-md)] bg-card px-4 py-2 text-start ring-2 ring-transparent hover:ring-primary disabled:opacity-50"
                   >
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold text-heading">{drill.busy === s.skill_id ? "Starting…" : s.name}</span>
@@ -209,7 +209,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
                     <button
                       onClick={() => unitCheck.start(u.id)}
                       disabled={unitCheck.busy !== null}
-                      className="flex h-full min-h-16 w-full items-center gap-3 rounded-[var(--radius-md)] bg-card px-4 py-3 text-left ring-2 ring-transparent hover:ring-primary disabled:opacity-50"
+                      className="flex h-full min-h-16 w-full items-center gap-3 rounded-[var(--radius-md)] bg-card px-4 py-3 text-start ring-2 ring-transparent hover:ring-primary disabled:opacity-50"
                     >
                       <ClipboardCheck aria-hidden className="size-6 shrink-0 text-primary" />
                       <span className="min-w-0 flex-1">
@@ -238,7 +238,7 @@ function Tool({ href, icon, title, body, badge = 0 }: { href: string; icon: Reac
       <a href={href} className="flex h-full min-h-16 items-center gap-3 rounded-[var(--radius-md)] bg-card px-3 py-2 ring-2 ring-transparent hover:ring-primary">
         <span aria-hidden className="relative grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground [&>svg]:size-5">
           {icon}
-          {badge > 0 && <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-heading px-1 text-[10px] font-bold text-background">{badge}</span>}
+          {badge > 0 && <span className="absolute -end-1 -top-1 grid min-w-5 place-items-center rounded-full bg-heading px-1 text-[10px] font-bold text-background">{badge}</span>}
         </span>
         <span className="min-w-0">
           <span className="block font-semibold leading-tight text-heading">{title}</span>

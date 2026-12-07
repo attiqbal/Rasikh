@@ -72,7 +72,7 @@ export default function TrapLibrary() {
                       <a href={`/app/traps/${t.code}`} className="flex min-h-14 flex-col justify-center rounded-md border border-border bg-card px-4 py-3">
                         <span className="font-semibold">
                           {t.name}
-                          {t.unreviewed && <span className="ml-2 text-xs font-normal text-muted-foreground">draft</span>}
+                          {t.unreviewed && <span className="ms-2 text-xs font-normal text-muted-foreground">draft</span>}
                         </span>
                         <span className="text-sm text-muted-foreground">{t.one_liner}</span>
                       </a>

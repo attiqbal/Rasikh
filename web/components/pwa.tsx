@@ -97,7 +97,7 @@ export function InstallMenuItem() {
 
   return (
     <li>
-      <button onClick={install} className="flex min-h-11 w-full items-center gap-2 rounded-full px-4 text-left hover:bg-[#333]">
+      <button onClick={install} className="flex min-h-11 w-full items-center gap-2 rounded-full px-4 text-start hover:bg-[#333]">
         <Download aria-hidden className="size-4 text-primary" />
         Install the app
         {canPrompt && <span className="sr-only">(opens your browser&apos;s install dialog)</span>}

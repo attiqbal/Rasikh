@@ -23,8 +23,8 @@ export const SITE_MENU = [
 export function SiteHeader({ current }: { current?: string }) {
   return (
     <header className="sticky top-3 z-30 px-3">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-full bg-[#232323] pl-2 pr-2 text-[#fdf9f0]">
-        <a href="/" aria-label="Examutor home" className="rounded-full pr-2">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-full bg-[#232323] ps-2 pe-2 text-[#fdf9f0]">
+        <a href="/" aria-label="Examutor home" className="rounded-full pe-2">
           <Logo />
         </a>
         <nav aria-label="Main" className="hidden items-center gap-1 text-sm font-medium lg:flex">

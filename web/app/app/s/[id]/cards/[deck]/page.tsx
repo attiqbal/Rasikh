@@ -94,9 +94,9 @@ export default function DeckPage({ params }: { params: Promise<{ id: string; dec
         <h2 id="all-cards" className="flex items-center gap-2 font-display text-3xl"><ListChecks aria-hidden className="size-6 text-primary" />Every card</h2>
         <label className="relative block">
           <span className="sr-only">Search this deck</span>
-          <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search aria-hidden className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input value={find} onChange={(e) => setFind(e.target.value)} placeholder="Search this deck"
-            className="min-h-11 w-full rounded-full border border-border bg-background pl-9 pr-4 text-heading placeholder:text-muted-foreground focus:border-primary" />
+            className="min-h-11 w-full rounded-full border border-border bg-background ps-9 pe-4 text-heading placeholder:text-muted-foreground focus:border-primary" />
         </label>
         <ul className="flex flex-col divide-y divide-hairline rounded-[var(--radius-md)] bg-card">
           {shown.map((c) => (

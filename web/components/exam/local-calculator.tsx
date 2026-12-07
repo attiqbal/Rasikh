@@ -105,7 +105,7 @@ export function LocalCalculator({ note }: { note?: string }) {
         </div>
         <button
           onClick={() => setPad(!pad)} aria-pressed={pad}
-          className="ml-auto min-h-10 rounded-md border border-border px-3 text-sm font-semibold"
+          className="ms-auto min-h-10 rounded-md border border-border px-3 text-sm font-semibold"
         >
           Keypad
         </button>
@@ -203,7 +203,7 @@ function Answer({ r, typed }: { r: Result; typed: boolean }) {
     return (
       <p className="pb-1 text-base font-semibold tabular-nums" aria-live="polite">
         {r.name ? `${r.name} = ` : "= "}{formatNumber(r.value)}
-        {frac && <span className="ml-2 font-normal text-muted-foreground">({formatNumber(frac.n).replace("−", "−")}/{frac.d})</span>}
+        {frac && <span className="ms-2 font-normal text-muted-foreground">({formatNumber(frac.n).replace("−", "−")}/{frac.d})</span>}
       </p>
     );
   }
@@ -401,7 +401,7 @@ function GraphView({ results, view, setView }: { results: Result[]; view: View; 
           onPointerCancel={(e) => { touches.current.delete(e.pointerId); drag.current = null; pinch.current = null; }}
           onWheel={(e) => zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15)}
         />
-        <div className="absolute right-2 top-2 flex flex-col gap-1">
+        <div className="absolute end-2 top-2 flex flex-col gap-1">
           <button aria-label="Zoom in" onClick={() => zoom(1 / 1.4)} className="grid size-10 place-items-center rounded-md border border-border bg-card text-lg font-semibold text-foreground">+</button>
           <button aria-label="Zoom out" onClick={() => zoom(1.4)} className="grid size-10 place-items-center rounded-md border border-border bg-card text-lg font-semibold text-foreground">−</button>
           <button aria-label="Reset the view" onClick={() => setView({ cx: 0, cy: 0, w: 20 })} className="grid h-10 min-w-10 place-items-center rounded-md border border-border bg-card px-2 text-xs font-semibold text-foreground">Reset</button>

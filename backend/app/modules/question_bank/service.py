@@ -21,7 +21,10 @@ SERVABLE = ("approved", "published")
 SHOWN_FIELDS = ("stimulus", "stem", "options", "figure", "section", "domain", "skill_id",
                 "calculator_allowed", "estimated_time_seconds", "passage_id",
                 # Display fields of other exams' formats (never the key).
-                "table", "statements", "statement_options", "columns", "select_count", "tabs")
+                "table", "statements", "statement_options", "columns", "select_count", "tabs",
+                # The language the item is written in, "en" or "ar" (Rasikh WS1); the web app sets
+                # the item's lang and direction from it. Absent means English.
+                "lang")
 
 
 @dataclass(frozen=True)

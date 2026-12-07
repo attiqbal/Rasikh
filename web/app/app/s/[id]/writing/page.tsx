@@ -119,8 +119,8 @@ export default function Writing({ params }: { params: Promise<{ id: string }> })
         <>
           {PromptCard}
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button onClick={start}><Timer aria-hidden className="mr-2 inline size-5" />Start the {task.minutes} minutes</Button>
-            <Button variant="ghost" onClick={another}><Shuffle aria-hidden className="mr-2 inline size-5" />Another prompt</Button>
+            <Button onClick={start}><Timer aria-hidden className="me-2 inline size-5" />Start the {task.minutes} minutes</Button>
+            <Button variant="ghost" onClick={another}><Shuffle aria-hidden className="me-2 inline size-5" />Another prompt</Button>
           </div>
           <Card className="flex flex-col gap-2 text-sm text-muted-foreground">
             <p><span className="font-semibold text-heading">How to use the time.</span> Plan for 5 minutes, write for about 22, and keep 3 to proofread. There is no spell-check on the real test, so none here.</p>
@@ -188,7 +188,7 @@ export default function Writing({ params }: { params: Promise<{ id: string }> })
             <div className="flex flex-col gap-3 sm:flex-row">
               {essay.trim() && (
                 <Button variant="ghost" onClick={copy}>
-                  {copied ? <Check aria-hidden className="mr-2 inline size-5" /> : <Copy aria-hidden className="mr-2 inline size-5" />}
+                  {copied ? <Check aria-hidden className="me-2 inline size-5" /> : <Copy aria-hidden className="me-2 inline size-5" />}
                   {copied ? "Copied" : "Copy my essay"}
                 </Button>
               )}

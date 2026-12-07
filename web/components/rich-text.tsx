@@ -68,11 +68,12 @@ function Atom({ token, marks }: { token: Exclude<MathToken, { kind: "text" }>; m
     token.kind === "symbol" ? token.text : token.kind === "sup" ? <sup>{innerNodes(token.inner)}</sup> : <Root>{innerNodes(token.inner)}</Root>;
   const on = marks && hit(marks.ranges, token.start, token.end);
   return on ? (
-    <mark data-start={token.start} data-end={token.end} onClick={() => marks.onRemove(token.start)} className={markClass}>
+    <mark data-start={token.start} data-end={token.end} dir="ltr" onClick={() => marks.onRemove(token.start)} className={markClass}>
       {body}
     </mark>
   ) : (
-    <span data-start={token.start} data-end={token.end}>{body}</span>
+    // Notation stays left to right inside Arabic text (WS1).
+    <span data-start={token.start} data-end={token.end} dir="ltr">{body}</span>
   );
 }
 
@@ -128,13 +129,13 @@ export function RichText({
         if (b.kind === "heading") return <p key={i} className="font-semibold">{run(b.run)}</p>;
         if (b.kind === "list")
           return (
-            <ul key={i} className="flex list-disc flex-col gap-1.5 pl-6">
+            <ul key={i} className="flex list-disc flex-col gap-1.5 ps-6">
               {b.items.map((it) => <li key={it.start}>{run(it)}</li>)}
             </ul>
           );
         return (
           <div key={i} className="overflow-x-auto">
-            <table className="w-full border-collapse text-left tabular-nums">
+            <table className="w-full border-collapse text-start tabular-nums">
               {b.header && (
                 <thead>
                   <tr>

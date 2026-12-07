@@ -5,6 +5,8 @@ import type { Question } from "@/lib/api";
 import { MathReference } from "./math-reference";
 import { RichText } from "./rich-text";
 import { correctParts } from "@/lib/answer-text";
+import { itemLang, type ItemLang } from "@/lib/item-lang";
+import { useT } from "@/components/i18n-provider";
 import { LineReader, highlightSelection, useHasSelection, useHighlights } from "./reading-tools";
 
 // Renders a question and its answer entry. Shared by practice and the exam (the exam passes
@@ -22,7 +24,7 @@ export function QuestionBody({ q, tools }: { q: Question; tools?: { key: string 
   const math = q.section === "math";
   if (tools) return <ToolsBody q={q} storeKey={tools.key} figure={figure || null} />;
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4" {...itemLang(q)}>
       {q.stimulus && (
         <RichText
           text={q.stimulus} math={math}
@@ -47,27 +49,28 @@ function ToolsBody({ q, storeKey, figure }: { q: Question; storeKey: string; fig
   const remove = (field: string, at: number) =>
     update(field, (cur) => cur.filter((r) => !(at >= r.start && at < r.end)));
   const math = q.section === "math";
+  const t = useT();
   const tool = "min-h-11 rounded-full border border-border px-3 text-sm font-semibold disabled:opacity-50";
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap gap-2" role="toolbar" aria-label="Reading tools">
+      <div className="flex flex-wrap gap-2" role="toolbar" aria-label={t("question.readingTools")}>
         <button
           className={tool}
           disabled={!hasSelection}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => highlightSelection(ids, update)}
         >
-          Highlight selection
+          {t("question.highlight")}
         </button>
-        {any && <button className={tool} onClick={clear}>Clear highlights</button>}
-        <button className={tool} aria-pressed={reader} onClick={() => setReader(!reader)}>Line reader</button>
+        {any && <button className={tool} onClick={clear}>{t("question.clearHighlights")}</button>}
+        <button className={tool} aria-pressed={reader} onClick={() => setReader(!reader)}>{t("question.lineReader")}</button>
         {q.section === "math" && (
-          <button className={tool} aria-pressed={formulas} onClick={() => setFormulas(!formulas)}>Formulas</button>
+          <button className={tool} aria-pressed={formulas} onClick={() => setFormulas(!formulas)}>{t("question.formulas")}</button>
         )}
       </div>
       {formulas && <MathReference />}
       <LineReader on={reader}>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4" {...itemLang(q)}>
           {q.stimulus && (
             <RichText
               id={ids.stimulus} field="stimulus" text={q.stimulus} math={math}
@@ -89,6 +92,10 @@ function ToolsBody({ q, storeKey, figure }: { q: Question; storeKey: string; fig
 }
 
 const LETTERS = "ABCDEF";
+// What an Arabic item shows for choices A to F (أ ب ج د هـ و). Only the label changes: the answer
+// sent and marked is still the Latin letter.
+const AR_LETTERS = ["أ", "ب", "ج", "د", "هـ", "و"];
+const shownLetter = (i: number, lang?: ItemLang) => (lang === "ar" ? AR_LETTERS[i] : LETTERS[i]);
 
 export function Choices({
   options,
@@ -99,9 +106,12 @@ export function Choices({
   onPick,
   onEliminate,
   math,
+  lang,
 }: {
   options: string[];
   math?: boolean;
+  /** The item's language: an Arabic item labels its choices أ ب ج د. */
+  lang?: ItemLang;
   value: string | null;
   eliminated?: string[];
   disabled?: boolean;
@@ -109,14 +119,15 @@ export function Choices({
   onPick: (letter: string) => void;
   onEliminate?: (letter: string) => void;
 }) {
+  const t = useT();
   return (
-    <div className="flex flex-col gap-2" role="radiogroup" aria-label="Answer choices">
+    <div className="flex flex-col gap-2" role="radiogroup" aria-label={t("question.answerChoices")}>
       {options.map((text, i) => {
         const letter = LETTERS[i];
         const picked = value === letter;
         const crossed = eliminated.includes(letter);
         const isRight = correct === letter;
-        const marker = correct ? (isRight ? "Correct answer" : picked ? "Your answer" : "") : "";
+        const marker = correct ? (isRight ? t("question.correctAnswer") : picked ? t("question.yourAnswer") : "") : "";
         return (
           <div key={letter} className="flex items-stretch gap-2">
             <button
@@ -124,19 +135,19 @@ export function Choices({
               aria-checked={picked}
               disabled={disabled}
               onClick={() => onPick(letter)}
-              className={`flex min-h-14 flex-1 items-center gap-3 rounded-md border-2 px-4 py-3 text-left text-base ${
+              className={`flex min-h-14 flex-1 items-center gap-3 rounded-md border-2 px-4 py-3 text-start text-base ${
                 picked ? "border-primary bg-muted" : "border-border bg-card"
               } ${crossed ? "line-through opacity-60" : ""} ${isRight ? "border-success" : ""}`}
             >
               <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border font-semibold">
-                {letter}
+                {shownLetter(i, lang)}
               </span>
               <RichText text={text.replace(/^[A-F]\)\s*/, "")} math={math} inline className="flex-1" />
               {marker && <span className="text-sm font-semibold">{marker}</span>}
             </button>
             {onEliminate && (
               <button
-                aria-label={`${crossed ? "Restore" : "Cross out"} choice ${letter}`}
+                aria-label={t(crossed ? "question.restoreChoice" : "question.crossOutChoice", { letter: shownLetter(i, lang) })}
                 aria-pressed={crossed}
                 onClick={() => onEliminate(letter)}
                 className="min-h-14 w-12 rounded-md border border-border bg-card text-sm font-semibold"
@@ -164,10 +175,12 @@ export function SprInput({
   onChange: (v: string) => void;
 }) {
   const max = value.startsWith("-") ? 6 : 5;
+  const t = useT();
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-medium">Your answer</span>
+      <span className="mb-1 block text-sm font-medium">{t("question.yourAnswer")}</span>
       <input
+        dir="ltr"
         inputMode="decimal"
         autoComplete="off"
         disabled={disabled}
@@ -180,7 +193,7 @@ export function SprInput({
         className="min-h-14 w-48 rounded-md border-2 border-border bg-card px-4 text-xl tabular-nums"
       />
       <span className="mt-1 block text-sm text-muted-foreground">
-        Digits, one . or /, up to {max} characters. Fractions like 3/4 are fine.
+        {t("question.sprHint", { max })}
       </span>
     </label>
   );
@@ -191,7 +204,7 @@ function DataTable({ rows }: { rows: string[][] }) {
   const [head, ...body] = rows;
   return (
     <div className="overflow-x-auto rounded-md border border-border">
-      <table className="w-full text-left text-sm tabular-nums">
+      <table className="w-full text-start text-sm tabular-nums">
         <thead className="bg-muted">
           <tr>{head.map((h) => <th key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>)}</tr>
         </thead>
@@ -225,15 +238,28 @@ export function AnswerEntry({ q, value, onChange, eliminated, onEliminate, disab
   /** Marks the right choice(s) once checked. */
   correct?: string;
 }) {
+  // The answer area takes the item's own language and direction (WS1).
+  return (
+    <div className="contents" {...itemLang(q)}>
+      <Entry q={q} value={value} onChange={onChange} eliminated={eliminated} onEliminate={onEliminate}
+        disabled={disabled} correct={correct} />
+    </div>
+  );
+}
+
+function Entry({ q, value, onChange, eliminated, onEliminate, disabled, correct }: Parameters<typeof AnswerEntry>[0]) {
   const math = q.section === "math" || q.section === "quantitative_reasoning";
   if (CHOICE_TYPES.includes(q.answer_type)) {
     return (
-      <Choices options={q.options ?? []} math={math} value={value} eliminated={eliminated}
+      <Choices options={q.options ?? []} math={math} lang={itemLang(q).lang} value={value} eliminated={eliminated}
         disabled={disabled} correct={correct} onPick={onChange} onEliminate={onEliminate} />
     );
   }
   // A disabled fieldset locks every button and box inside it.
-  const wrap = (node: React.ReactNode) => (disabled ? <fieldset disabled className="contents">{node}</fieldset> : node);
+  const wrap = (node: React.ReactNode) => {
+    if (!disabled) return node;
+    return <fieldset disabled className="contents">{node}</fieldset>;
+  };
   if (q.answer_type === "multi_select") return wrap(<MultiSelect q={q} value={value} onChange={onChange} correct={correct} />);
   if (q.answer_type === "table_analysis" || q.blanks || q.columns) {
     return wrap(<Parts q={q} value={value} onChange={onChange} correct={correct} />);
@@ -242,6 +268,8 @@ export function AnswerEntry({ q, value, onChange, eliminated, onEliminate, disab
 }
 
 function MultiSelect({ q, value, onChange, correct }: { q: Question; value: string | null; onChange: (v: string | null) => void; correct?: string }) {
+  const t = useT();
+  const lang = itemLang(q).lang;
   const right = new Set(correct ? correctParts(q, correct) : []);
   const picked = new Set((value ?? "").split(",").filter(Boolean));
   const toggle = (l: string) => {
@@ -253,16 +281,16 @@ function MultiSelect({ q, value, onChange, correct }: { q: Question; value: stri
   return (
     <fieldset className="flex flex-col gap-2">
       <legend className="mb-1 text-sm font-medium">
-        {Number.isInteger(q.select_count) ? `Select ${q.select_count}.` : "Select all that apply."}
+        {Number.isInteger(q.select_count) ? t("question.selectN", { n: q.select_count ?? 0 }) : t("question.selectAll")}
       </legend>
       {(q.options ?? []).map((text, i) => {
         const l = LETTERS[i];
         return (
           <label key={l} className={`flex min-h-14 items-center gap-3 rounded-md border-2 px-4 py-3 ${right.has(l) ? "border-success bg-muted" : picked.has(l) ? "border-primary bg-muted" : "border-border bg-card"}`}>
             <input type="checkbox" checked={picked.has(l)} onChange={() => toggle(l)} className="size-5" />
-            <span className="font-semibold">{l}</span>
+            <span className="font-semibold">{shownLetter(i, lang)}</span>
             <RichText text={text.replace(/^[A-F]\)\s*/, "")} inline className="flex-1" />
-            {right.has(l) && <span className="text-sm font-semibold">Correct answer</span>}
+            {right.has(l) && <span className="text-sm font-semibold">{t("question.correctAnswer")}</span>}
           </label>
         );
       })}
@@ -272,12 +300,13 @@ function MultiSelect({ q, value, onChange, correct }: { q: Question; value: stri
 
 /** One pick per part: blanks, two-part columns, or Yes/No statements. */
 function Parts({ q, value, onChange, correct }: { q: Question; value: string | null; onChange: (v: string | null) => void; correct?: string }) {
+  const t = useT();
   const rightCodes = correct ? correct.split("|") : [];
   const yesNo = q.answer_type === "table_analysis";
   const parts: { label: string; options: string[] }[] = yesNo
-    ? (q.statements ?? []).map((st) => ({ label: st, options: q.statement_options ?? ["Yes", "No"] }))
+    ? (q.statements ?? []).map((st) => ({ label: st, options: q.statement_options ?? [t("question.yes"), t("question.no")] }))
     : q.blanks
-      ? q.blanks.map((b, i) => ({ label: `Blank (${b.label ?? i + 1})`, options: b.options }))
+      ? q.blanks.map((b, i) => ({ label: t("question.blank", { label: b.label ?? i + 1 }), options: b.options }))
       : (q.columns ?? []).map((c) => ({ label: c, options: q.options ?? [] }));
   const [draft, setDraft] = useState<string[]>(() => {
     const cur = (value ?? "").split("|");
@@ -301,16 +330,16 @@ function Parts({ q, value, onChange, correct }: { q: Question; value: string | n
               const isRight = rightCodes[pi] === code;
               return (
                 <button key={oi} role="radio" aria-checked={on} onClick={() => pick(pi, code)}
-                  className={`flex min-h-11 items-center gap-2 rounded-md border-2 px-3 py-2 text-left ${isRight ? "border-success bg-muted" : on ? "border-primary bg-muted" : "border-border bg-card"}`}>
+                  className={`flex min-h-11 items-center gap-2 rounded-md border-2 px-3 py-2 text-start ${isRight ? "border-success bg-muted" : on ? "border-primary bg-muted" : "border-border bg-card"}`}>
                   <RichText text={opt.replace(/^[A-F]\)\s*/, "")} inline />
-                  {isRight && <span className="ml-auto text-sm font-semibold">Correct answer</span>}
+                  {isRight && <span className="ms-auto text-sm font-semibold">{t("question.correctAnswer")}</span>}
                 </button>
               );
             })}
           </div>
         </fieldset>
       ))}
-      {!draft.every(Boolean) && <p className="text-sm text-muted-foreground">Make one selection for each part.</p>}
+      {!draft.every(Boolean) && <p className="text-sm text-muted-foreground">{t("question.onePerPart")}</p>}
     </div>
   );
 }
