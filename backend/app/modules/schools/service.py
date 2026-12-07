@@ -28,6 +28,7 @@ from app.modules.policy.store import ScopeChain, SettingChange
 from app.modules.schools import calendar, models
 from app.modules.schools.access import SCHOOL_GRANTABLE, Actor
 from app.modules.schools.settings import (
+    AI_HELP,
     CONSENT_METHOD,
     JOIN_CODE_DAYS,
     REAL_PUPILS_ENABLED,
@@ -914,6 +915,16 @@ class Schools:
             return True
         chain = chain_for(self.db, Level.SCHOOL, pupil.organisation_id)
         return self.store.resolve(LANGUAGE_PUPIL_SWITCH.key, chain).value is True
+
+    def ai_help_allowed(self, user_id: UUID) -> bool:
+        """False for a pupil unless their school (or its authority) switched
+        `pupils.ai_help_enabled` on. Any feature that sends a pupil's words to an AI checks
+        this first (the tutor, AI-drafted feedback). Not a pupil: True."""
+        pupil = self.pupil_of(user_id)
+        if pupil is None:
+            return True
+        chain = chain_for(self.db, Level.SCHOOL, pupil.organisation_id)
+        return self.store.resolve(AI_HELP.key, chain).value is True
 
     # ---- calendars --------------------------------------------------------------------
     def set_calendar(self, actor: Actor, level: Level, scope_id: UUID, academic_year: str,

@@ -47,3 +47,12 @@ RETENTION_DAYS = register(SettingDef(
     levels=frozenset({Level.NATION, Level.REGION, Level.SCHOOL}), owner="WS3",
     description="Days a pupil's data is kept after they leave the school (or after a parent "
                 "withdraws consent, it is erased at the next nightly run instead)."))
+
+# No AI on pupils' data unless the school (or its authority) opts in. Pupils are children, many
+# under 13; AI help (tutor chat, AI-drafted feedback) reads what they write. Default off.
+AI_HELP = register(SettingDef(
+    key="pupils.ai_help_enabled", type=bool, default=False,
+    setting_class=SettingClass.DISPLAY,
+    levels=frozenset({Level.NATION, Level.REGION, Level.SCHOOL}), owner="WS3",
+    description="Whether a school's pupils may use AI help (tutor chat, AI-drafted feedback). "
+                "Off by default; deterministic practice and marking work without it."))

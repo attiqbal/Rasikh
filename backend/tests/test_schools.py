@@ -752,3 +752,15 @@ def test_retention_default_is_short_and_bounded(client: TestClient, world: World
     assert (r["value"], r["minimum"], r["maximum"]) == (90, 30, 730)
     assert view["pupils.real_pupils_enabled"]["value"] is False
     assert view["pupils.consent_method"]["value"] == "parent_in_app"
+
+
+def test_pupils_get_no_ai_help_unless_the_school_opts_in(
+        client: TestClient, world: World) -> None:
+    p = world.pupils_a1[0]
+    pupil_login(client, p["username"], p["secret"])
+    assert client.get(f"{API}/me").json()["pupil"]["ai_help"] is False
+    h = login(client, "admin.a@a.example.com")
+    client.put(f"{API}/settings/school/{world.a}/pupils.ai_help_enabled", headers=h,
+               json={"value": True})
+    pupil_login(client, p["username"], p["secret"])
+    assert client.get(f"{API}/me").json()["pupil"]["ai_help"] is True

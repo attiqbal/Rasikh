@@ -49,6 +49,9 @@ A school, class or pupil the caller may not see answers 404, so ids cannot be pr
     the authority). Pupils whose parent never consented are erased after 30 days; refused or
     collected join requests after 30 days (`retention.purge_pupils`, in the nightly job).
   - *Audit:* pupils added, consent, resets, leaving and erasure are all recorded.
+  - *No AI on pupils' words* unless the school or authority switches `pupils.ai_help_enabled`
+    on (default off). Features that send a pupil's text to an AI check
+    `Schools.ai_help_allowed()` first.
   Generated pupils (clearly marked) need none of this and stay available for demos.
 - Joining: a class code (hashed, expires after `schools.join_code_days`, revocable), then either a
   roster match (the teacher listed the name in advance) or the teacher's approval. The joining

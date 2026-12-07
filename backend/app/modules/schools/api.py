@@ -97,7 +97,8 @@ def my_memberships(who: Me, svc: Svc) -> dict[str, Any]:
     pupil = svc.pupil_of(who.user.id)
     if pupil is not None:
         out["pupil"] = {"id": str(pupil.id), "display_name": pupil.display_name,
-                        "grade": pupil.grade, "organisation_id": str(pupil.organisation_id)}
+                        "grade": pupil.grade, "organisation_id": str(pupil.organisation_id),
+                        "ai_help": svc.ai_help_allowed(who.user.id)}
     out["children"] = [{"id": str(p.id), "display_name": p.display_name, "grade": p.grade,
                         "organisation_id": str(p.organisation_id),
                         "consent_status": p.consent_status}
