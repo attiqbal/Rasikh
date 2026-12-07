@@ -4,14 +4,14 @@ small-group suggestions; learning_loop_focus may now hold the reason 'review'
 Nothing here is reported evidence: mastery snapshots have no reportable column.
 
 Revision ID: r0006
-Revises: r0003
+Revises: r0004 (WS5; chained after it so the series keeps one head)
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0006'
-down_revision = 'r0003'
+down_revision = 'r0004'
 branch_labels = None
 depends_on = None
 

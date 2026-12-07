@@ -924,6 +924,26 @@ class ReportsService:
 
     # ---- parents ---------------------------------------------------------------------------
 
+    def parent_reports(self, actor_id: UUID, pupil_id: UUID) -> list[dict[str, Any]]:
+        """The reported periods a parent can open for their own child, newest first. Only
+        snapshots that hold the child's results, and only if the school sends parent reports."""
+        if pupil_id not in set(self.directory.children_of(actor_id)):
+            raise Forbidden("not this pupil's parent")
+        ids = set(self.db.scalars(select(SnapshotPupil.snapshot_id).where(
+            SnapshotPupil.pupil_id == pupil_id).distinct()))
+        snaps = [s for s in (self.db.get(Snapshot, i) for i in ids)
+                 if s is not None and s.evidence == "reported"]
+        latest: dict[tuple[UUID, str, int, int], Snapshot] = {}
+        for s in sorted(snaps, key=lambda s: s.version):
+            latest[(s.organisation_id, s.subject, s.school_year, s.period_seq)] = s
+        out = []
+        for s in latest.values():
+            if self._setting("reports.parent_report",
+                             self.directory.school_chain(s.organisation_id)) != "each_period":
+                continue
+            out.append(self._header(s))
+        return sorted(out, key=lambda h: (h["school_year"], h["period"]["seq"]), reverse=True)
+
     def parent_report(self, actor_id: UUID, pupil_id: UUID, snapshot_id: UUID
                       ) -> dict[str, Any]:
         """A parent's report on their own child for a period, in the school's languages. Bands

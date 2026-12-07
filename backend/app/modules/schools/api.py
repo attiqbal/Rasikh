@@ -86,6 +86,11 @@ def _once(db: Session, who: Principal, key: str, path: str, body: Any,
 
 # ---- me -----------------------------------------------------------------------------------
 
+def _pupil_classes(svc: Schools, pupil_id: UUID) -> list[dict[str, Any]]:
+    return [{"id": str(c.id), "name": c.name, "grade": c.grade}
+            for c in svc.classes_of_pupil(pupil_id)]
+
+
 @router.get("/me")
 def my_memberships(who: Me, svc: Svc) -> dict[str, Any]:
     """The caller's schools, classes, authorities and children, for the home screen."""
@@ -98,10 +103,12 @@ def my_memberships(who: Me, svc: Svc) -> dict[str, Any]:
     if pupil is not None:
         out["pupil"] = {"id": str(pupil.id), "display_name": pupil.display_name,
                         "grade": pupil.grade, "organisation_id": str(pupil.organisation_id),
-                        "ai_help": svc.ai_help_allowed(who.user.id)}
+                        "ai_help": svc.ai_help_allowed(who.user.id),
+                        "classes": _pupil_classes(svc, pupil.id)}
     out["children"] = [{"id": str(p.id), "display_name": p.display_name, "grade": p.grade,
                         "organisation_id": str(p.organisation_id),
-                        "consent_status": p.consent_status}
+                        "consent_status": p.consent_status,
+                        "classes": _pupil_classes(svc, p.id)}
                        for p in svc.children_of(who.user.id)]
     return out
 

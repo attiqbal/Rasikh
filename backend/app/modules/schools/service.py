@@ -218,6 +218,18 @@ class Schools:
             models.MembershipRow.revoked_at.is_(None))
         return sorted(set(self.db.scalars(stmt)), key=str)
 
+    def classes_of_pupil(self, pupil_id: UUID) -> Sequence[SchoolClass]:
+        """The classes a pupil is on the roster of (not archived), for their home screen and
+        their parent's."""
+        pupil = self.db.get(models.Pupil, pupil_id)
+        if pupil is None:
+            return []
+        stmt = scoped(select(models.SchoolClass), models.SchoolClass.organisation_id,
+                      {pupil.organisation_id}).join(
+            models.RosterEntry, models.RosterEntry.class_id == models.SchoolClass.id).where(
+            models.RosterEntry.pupil_id == pupil_id, models.SchoolClass.archived_at.is_(None))
+        return [_class(r) for r in self.db.scalars(stmt.order_by(models.SchoolClass.name))]
+
     def pupil_names(self, organisation_id: UUID, pupil_ids: Iterable[UUID]) -> dict[UUID, str]:
         """Display names of this school's pupils (for WS5 reports inside the school)."""
         ids = list(set(pupil_ids))

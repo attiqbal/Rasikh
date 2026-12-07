@@ -2,7 +2,7 @@
 
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Protocol
 from uuid import UUID
 
 from sqlalchemy import Column, MetaData, Select, String, Table, Uuid, func, select
@@ -117,6 +117,13 @@ class SqlStandardsService:
         fws = {f.id: f for f in self.frameworks()}
         rows = self._rows(select(m.Standard).where(m.Standard.id.in_(wanted)))
         return {s.id: (s, fws[s.framework_id]) for s in rows}
+
+    def labels(self, ids: Iterable[UUID]) -> dict[str, dict[str, Any]]:
+        """What screens show for a standard: code, Arabic and English text, grade, provenance
+        (placeholder text is labelled as such on screen)."""
+        return {str(sid): {"code": s.code, "text_ar": s.title_ar, "text_en": s.title_en,
+                           "grade": s.grade, "provenance": f.provenance.value}
+                for sid, (s, f) in self.standards_by_id(ids).items()}
 
     def outcomes(self, standard_id: UUID) -> Sequence[tuple[str, str]]:
         """(code, Arabic text) of a standard's learning outcomes, in order."""

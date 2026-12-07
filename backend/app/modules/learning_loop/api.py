@@ -171,7 +171,9 @@ def assign_practice(class_id: UUID, body: PracticeIn, who: Me, svc: Svc, key: Id
 
 @router.get("/classes/{class_id}/windows/{window_id}/picture")
 def class_picture(class_id: UUID, window_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
-    return _call(lambda: svc.class_picture(who.user.id, class_id, window_id))
+    pic = _call(lambda: svc.class_picture(who.user.id, class_id, window_id))
+    return pic | {"labels": SqlStandardsService(svc.db).labels(
+        UUID(k) for k in pic["bands_by_standard"])}
 
 
 class FocusIn(BaseModel):
@@ -211,7 +213,8 @@ def my_work(class_id: UUID, who: Me, svc: Svc, schools: SchoolsDep,
     work = _call(lambda: svc.assignments_for_pupil(pupil, class_id, clock()))
     focus = _call(lambda: svc.my_focus(pupil, class_id))
     return {"assignments": work,
-            "focus": [{"standard_id": str(f.standard_id), "reason": f.reason} for f in focus]}
+            "focus": [{"standard_id": str(f.standard_id), "reason": f.reason} for f in focus],
+            "labels": SqlStandardsService(svc.db).labels(f.standard_id for f in focus)}
 
 
 @router.post("/assignments/{assignment_id}/sittings", status_code=201)
@@ -263,4 +266,6 @@ def submit(sitting_id: UUID, who: Me, svc: Svc, schools: SchoolsDep,
 @router.get("/sittings/{sitting_id}/results")
 def results(sitting_id: UUID, who: Me, svc: Svc, schools: SchoolsDep) -> dict[str, Any]:
     pupil = _pupil(who, schools)
-    return _call(lambda: svc.results(pupil, sitting_id))
+    res = _call(lambda: svc.results(pupil, sitting_id))
+    return res | {"labels": SqlStandardsService(svc.db).labels(
+        UUID(r["standard_id"]) for r in res["standards"])}
