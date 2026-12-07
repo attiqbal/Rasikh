@@ -10,11 +10,12 @@ export type Membership = {
   scope_id: string;
 };
 export type ConsentStatus = "not_needed" | "pending" | "given" | "withdrawn";
+export type ClassRef = { id: string; name: string; grade: number };
 export type SchoolsMe = {
   rasikh_staff: boolean;
   memberships: Membership[];
-  pupil?: { id: string; display_name: string; grade: number; organisation_id: string; ai_help: boolean };
-  children: { id: string; display_name: string; grade: number; organisation_id: string; consent_status: ConsentStatus }[];
+  pupil?: { id: string; display_name: string; grade: number; organisation_id: string; ai_help: boolean; classes: ClassRef[] };
+  children: { id: string; display_name: string; grade: number; organisation_id: string; consent_status: ConsentStatus; classes: ClassRef[] }[];
 };
 export type School = {
   id: string;

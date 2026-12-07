@@ -9,6 +9,7 @@ import Link from "next/link";
 import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
+import { camel } from "@/lib/rasikh";
 import { schoolYear, schoolsApi, staffSchools, type School, type SchoolClass, type SchoolsMe, type Staff } from "@/lib/schools";
 
 export default function SchoolHome() {
@@ -92,15 +93,23 @@ function SchoolPanel({ orgId }: { orgId: string }) {
     <section aria-labelledby={`s-${orgId}`} className="flex flex-col gap-4">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 id={`s-${orgId}`} className="text-2xl font-semibold text-heading">{name}</h2>
-        {leads && (
-          <Link href={`/app/school/settings/school/${orgId}`} className="text-sm underline">
-            {t("school.settingsAndCalendar")}
-          </Link>
-        )}
+        <span className="flex flex-wrap gap-4">
+          {leads && (
+            <Link href={`/app/school/reports/${orgId}`} className="text-sm underline">{t("rasikh.reports.schoolTitle")}</Link>
+          )}
+          {(school.my_roles.includes("school_leader") || school.my_roles.includes("welfare_team")) && (
+            <Link href={`/app/school/welfare/${orgId}`} className="text-sm underline">{t("rasikh.welfare.title")}</Link>
+          )}
+          {leads && (
+            <Link href={`/app/school/settings/school/${orgId}`} className="text-sm underline">
+              {t("school.settingsAndCalendar")}
+            </Link>
+          )}
+        </span>
       </div>
       <p className="text-sm text-muted-foreground">
         {t("school.facts", {
-          curriculum: t(`school.curriculum.${school.curriculum_type}`),
+          curriculum: t(`school.curriculum.${camel(school.curriculum_type)}`),
           voucher: school.voucher ? t("school.voucherYes") : t("school.voucherNo"),
           controller: school.data_controller,
         })}
@@ -194,7 +203,7 @@ function StaffPanel({ orgId, canManage }: { orgId: string; canManage: boolean })
           <li key={s.membership_id} className="flex min-h-11 items-center justify-between gap-3">
             <span className="break-all">{s.email}</span>
             <span className="flex items-center gap-3 text-sm text-muted-foreground">
-              {t(`school.role.${s.role}`)}
+              {t(`school.role.${camel(s.role)}`)}
               {canManage && (
                 <button type="button" onClick={() => remove(s.membership_id)} className="min-h-11 underline">
                   {t("school.remove")}
@@ -210,7 +219,7 @@ function StaffPanel({ orgId, canManage }: { orgId: string; canManage: boolean })
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-heading">{t("school.roleLabel")}</span>
             <select value={role} onChange={(e) => setRole(e.target.value)} className="min-h-11 rounded-sm border border-border bg-background px-3">
-              {ROLES.map((r) => <option key={r} value={r}>{t(`school.role.${r}`)}</option>)}
+              {ROLES.map((r) => <option key={r} value={r}>{t(`school.role.${camel(r)}`)}</option>)}
             </select>
           </label>
           <Button type="submit" disabled={!email}>{t("school.addStaff")}</Button>

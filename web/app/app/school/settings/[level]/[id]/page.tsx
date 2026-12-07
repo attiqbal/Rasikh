@@ -10,6 +10,7 @@ import { Lock } from "lucide-react";
 import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
+import { camel } from "@/lib/rasikh";
 import { schoolYear, schoolsApi, type CalendarOut, type Setting } from "@/lib/schools";
 
 type Params = { level: string; id: string };
@@ -130,7 +131,7 @@ function CalendarPanel({ level, id }: { level: string; id: string }) {
       {c ? (
         <>
           <p className="mb-3 text-sm text-muted-foreground">
-            {t(`school.structure.${c.structure}`)} · {t("school.from", { level: t(`school.level.${c.source}`) })}
+            {t(`school.structure.${camel(c.structure)}`)} · {t("school.from", { level: t(`school.level.${camel(c.source)}`) })}
             {c.locked_at && <> · {t("school.lockedAt", { level: t(`school.level.${c.locked_at}`) })}</>}
           </p>
           <ol className="flex flex-col gap-1">
@@ -149,17 +150,17 @@ function CalendarPanel({ level, id }: { level: string; id: string }) {
       {editing && (
         <div className="mt-5 flex flex-col gap-3 border-t border-border pt-5">
           <select value={structure} onChange={(e) => pick(e.target.value)} aria-label={t("school.calendarStructure")} className="min-h-11 w-fit rounded-sm border border-border bg-background px-3">
-            {["two_semesters", "three_terms", "custom"].map((s) => <option key={s} value={s}>{t(`school.structure.${s}`)}</option>)}
+            {["two_semesters", "three_terms", "custom"].map((s) => <option key={s} value={s}>{t(`school.structure.${camel(s)}`)}</option>)}
           </select>
           {rows.map((r, i) => (
             <div key={i} className="grid grid-cols-2 gap-2 md:grid-cols-4">
               {(["name", "name_ar"] as const).map((f) => (
-                <input key={f} aria-label={t(`school.term.${f}`)} placeholder={t(`school.term.${f}`)} value={r[f]} dir={f === "name_ar" ? "rtl" : "ltr"}
+                <input key={f} aria-label={t(`school.term.${camel(f)}`)} placeholder={t(`school.term.${camel(f)}`)} value={r[f]} dir={f === "name_ar" ? "rtl" : "ltr"}
                   onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, [f]: e.target.value } : x)))}
                   className="min-h-11 rounded-sm border border-border bg-background px-3" />
               ))}
               {(["starts_on", "ends_on"] as const).map((f) => (
-                <input key={f} type="date" aria-label={t(`school.term.${f}`)} value={r[f]}
+                <input key={f} type="date" aria-label={t(`school.term.${camel(f)}`)} value={r[f]}
                   onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, [f]: e.target.value } : x)))}
                   className="min-h-11 rounded-sm border border-border bg-background px-3" />
               ))}

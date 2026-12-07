@@ -1,0 +1,186 @@
+"use client";
+
+// One sitting (Rasikh WS4). In a check the pupil answers every question, can change answers
+// until they hand it in, and sees no right or wrong until the end. In practice each answer gets
+// feedback at once, hints are there to ask for, and the school's session cap is respected: when
+// the server says it is time for a break, the screen says so and stops.
+
+import { use, useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { useT } from "@/components/i18n-provider";
+import { Band, Note, StandardName } from "@/components/rasikh";
+import { ApiError } from "@/lib/api";
+import { loopApi, type Results, type Saved, type SittingView, camel } from "@/lib/rasikh";
+
+export default function Sitting({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const t = useT();
+  const [view, setView] = useState<SittingView | null>(null);
+  const [results, setResults] = useState<Results | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [ended, setEnded] = useState<string | null>(null);
+  useTabTitle(view ? t(`rasikh.kind.${camel(view.kind)}`) : null);
+
+  const load = useCallback(async () => {
+    try {
+      const v = await loopApi.sitting(id);
+      setView(v);
+      if (v.status !== "in_progress" && v.kind !== "practice") setResults(await loopApi.results(id));
+    } catch (e) {
+      setError(e instanceof ApiError && e.status === 404 ? t("rasikh.notFound") : t("rasikh.loadFailed"));
+    }
+  }, [id, t]);
+  useEffect(() => { void load(); }, [load]);
+
+  async function handIn() {
+    setError(null);
+    try {
+      await loopApi.submit(id);
+      await load();
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : t("rasikh.saveFailed"));
+    }
+  }
+
+  if (!view) return error ? <ErrorNote message={error} /> : <p className="text-muted-foreground">{t("common.loading")}</p>;
+  const practice = view.kind === "practice";
+  const open = view.status === "in_progress" && !ended;
+  return (
+    <div className="flex flex-col gap-6">
+      <Link href="/app/pupil" className="w-fit text-sm underline">{t("rasikh.pupil.backHome")}</Link>
+      <h1 className="font-display text-4xl uppercase leading-[0.9] tracking-[-0.03em]">{t(`rasikh.kind.${camel(view.kind)}`)}</h1>
+      <Note>{practice ? t("rasikh.sitting.practiceIntro") : t("rasikh.sitting.checkIntro")}</Note>
+      <ErrorNote message={error} />
+      {ended && <Note tone="warn">{ended}</Note>}
+      {results ? (
+        <ResultsCard results={results} />
+      ) : (
+        <>
+          <ol className="flex flex-col gap-4">
+            {view.questions.map((q, i) => (
+              <QuestionCard key={q.question_version_id} sitting={id} n={i + 1} q={q} practice={practice}
+                askConfidence={view.ask_confidence} disabled={!open} onEnded={setEnded} />
+            ))}
+          </ol>
+          {open && (
+            <Button onClick={handIn} className="self-start">{practice ? t("rasikh.sitting.finishPractice") : t("rasikh.sitting.handIn")}</Button>
+          )}
+          {!open && practice && <Link href="/app/pupil" className="underline">{t("rasikh.pupil.backHome")}</Link>}
+        </>
+      )}
+    </div>
+  );
+}
+
+function QuestionCard({ sitting, n, q, practice, askConfidence, disabled, onEnded }: {
+  sitting: string; n: number; q: SittingView["questions"][number]; practice: boolean; askConfidence: boolean;
+  disabled: boolean; onEnded: (msg: string) => void;
+}) {
+  const t = useT();
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [saved, setSaved] = useState<Saved | null>(null);
+  const [hint, setHint] = useState<string | null>(null);
+  const [confidence, setConfidence] = useState<string | undefined>(undefined);
+  const [error, setError] = useState<string | null>(null);
+  const revision = useRef(0);
+  const shownAt = useRef(Date.now());
+  const letters = ["A", "B", "C", "D", "E", "F"];
+
+  async function choose(letter: string) {
+    if (disabled || (practice && saved)) return;
+    setChosen(letter);
+    setError(null);
+    revision.current += 1;
+    try {
+      const s = await loopApi.answer(sitting, q.question_version_id, {
+        answer: letter, revision: revision.current, time_ms: Math.min(Date.now() - shownAt.current, 3_600_000),
+        confidence: practice && askConfidence ? confidence : undefined,
+      });
+      setSaved(s);
+      if (s.suggest_break) onEnded(t("rasikh.sitting.breakSoon"));
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 409) onEnded(t("rasikh.sitting.breakNow"));
+      else setError(e instanceof ApiError ? e.message : t("rasikh.saveFailed"));
+    }
+  }
+
+  async function askHint() {
+    try {
+      const h = await loopApi.hint(sitting, q.question_version_id);
+      setHint(h.hint ?? t("rasikh.sitting.noMoreHints"));
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : t("rasikh.saveFailed"));
+    }
+  }
+
+  return (
+    <li>
+      <Card>
+        <p className="mb-1 text-sm text-muted-foreground">{t("rasikh.sitting.question", { n })}</p>
+        {q.unreviewed && <p className="mb-2 text-xs text-muted-foreground">{t("rasikh.sitting.placeholderItem")}</p>}
+        {q.stimulus && <p className="mb-3 whitespace-pre-line">{q.stimulus}</p>}
+        {q.stem && <p className="mb-3 font-semibold text-heading">{q.stem}</p>}
+        <fieldset disabled={disabled} className="flex flex-col gap-2">
+          <legend className="sr-only">{t("rasikh.sitting.chooseAnswer")}</legend>
+          {(q.options ?? []).map((opt, i) => {
+            const letter = letters[i];
+            const picked = chosen === letter;
+            const right = practice && saved?.feedback?.correct_answer === letter;
+            return (
+              <button key={letter} type="button" onClick={() => choose(letter)} aria-pressed={picked}
+                className={`flex min-h-11 items-center gap-3 rounded-sm border px-3 text-start ${picked ? "border-primary" : "border-border"} ${right ? "bg-[#1f3a1f]" : ""}`}>
+                <span className="font-mono">{t(`rasikh.letter.${letter.toLowerCase()}`)}</span>
+                <span>{opt}</span>
+              </button>
+            );
+          })}
+        </fieldset>
+        {practice && askConfidence && !saved && (
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("rasikh.sitting.howSure")}>
+            {["sure", "think", "guess"].map((c) => (
+              <button key={c} type="button" aria-pressed={confidence === c} onClick={() => setConfidence(c)}
+                className={`min-h-11 rounded-full border px-4 ${confidence === c ? "border-primary" : "border-border"}`}>
+                {t(`rasikh.confidence.${c}`)}
+              </button>
+            ))}
+          </div>
+        )}
+        {practice && !saved && !disabled && (
+          <button type="button" onClick={askHint} className="mt-3 min-h-11 underline">{t("rasikh.sitting.hint")}</button>
+        )}
+        {hint && <p className="mt-2 rounded-sm border border-border p-2 text-sm">{hint}</p>}
+        {practice && saved && saved.is_correct !== null && (
+          <div role="status" className="mt-3">
+            <p className="font-semibold text-heading">{saved.is_correct ? t("rasikh.sitting.right") : t("rasikh.sitting.notYet")}</p>
+            {saved.feedback?.explanation && <p className="text-sm text-muted-foreground">{saved.feedback.explanation}</p>}
+          </div>
+        )}
+        {!practice && saved && <p role="status" className="mt-2 text-sm text-muted-foreground">{t("rasikh.sitting.saved")}</p>}
+        <ErrorNote message={error} />
+      </Card>
+    </li>
+  );
+}
+
+function ResultsCard({ results }: { results: Results }) {
+  const t = useT();
+  return (
+    <Card>
+      <h2 className="mb-3 text-xl font-semibold text-heading">{t("rasikh.sitting.resultsTitle")}</h2>
+      <ul className="flex flex-col gap-3">
+        {results.standards.map((r) => (
+          <li key={r.standard_id} className="flex flex-wrap items-center justify-between gap-2">
+            <StandardName labels={results.labels} id={r.standard_id} />
+            <span className="flex items-center gap-2">
+              <Band band={r.band} range={r.band_range} />
+              {r.too_few_answers && <span className="text-xs text-muted-foreground">{t("rasikh.tooFewAnswers")}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {results.standards.some((r) => r.placeholder_note) && <div className="mt-3"><Note tone="warn">{t("rasikh.placeholderNote")}</Note></div>}
+      <div className="mt-3"><Note>{t("rasikh.profile.bandsExplained")}</Note></div>
+    </Card>
+  );
+}

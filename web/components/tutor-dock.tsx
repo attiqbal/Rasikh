@@ -49,6 +49,9 @@ export function TutorDock() {
 
   // Never during a mock exam: the tutor is off there.
   if (/\/(mock|exam)(\/|$)/.test(pathname)) return null;
+  // Never on Rasikh pupil screens: a pupil's words go to an AI only where their school has
+  // turned AI help on (WS3 pupils.ai_help_enabled), and checks are never helped.
+  if (pathname.startsWith("/app/pupil")) return null;
   return (
     <div className="tutor-dock fixed end-4 z-40 flex flex-col items-end gap-3 md:end-6">
       {open && (

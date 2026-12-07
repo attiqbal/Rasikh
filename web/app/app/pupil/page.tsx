@@ -1,0 +1,111 @@
+"use client";
+
+// A pupil's home (Rasikh WS4 and WS9): for each class, what is open now (checks and practice),
+// this week's focus with the reason for each, and their own study profile. Nothing about any
+// other pupil is shown. Practice is a study aid and never counts as a result.
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { useLocale, useT } from "@/components/i18n-provider";
+import { StandardName, when } from "@/components/rasikh";
+import { OwnProfileCard } from "@/components/own-profile";
+import { ApiError } from "@/lib/api";
+import { loopApi, newSittingKey, profileApi, type MyWork, type OwnProfile, camel } from "@/lib/rasikh";
+import { schoolsApi, type SchoolsMe } from "@/lib/schools";
+
+export default function PupilHome() {
+  const t = useT();
+  useTabTitle(t("rasikh.pupil.homeTitle"));
+  const [me, setMe] = useState<SchoolsMe | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    schoolsApi.me().then(setMe, () => setError(t("rasikh.loadFailed")));
+  }, [t]);
+  if (error) return <ErrorNote message={error} />;
+  if (!me) return <p className="text-muted-foreground">{t("common.loading")}</p>;
+  if (!me.pupil) return <p className="text-muted-foreground">{t("rasikh.pupil.notAPupil")}</p>;
+  return (
+    <div className="flex flex-col gap-8">
+      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">
+        {t("rasikh.pupil.hello", { name: me.pupil.display_name })}
+      </h1>
+      {me.pupil.classes.length === 0 && <p className="text-muted-foreground">{t("rasikh.pupil.noClasses")}</p>}
+      {me.pupil.classes.map((c) => <ClassWork key={c.id} classId={c.id} name={c.name} />)}
+    </div>
+  );
+}
+
+function ClassWork({ classId, name }: { classId: string; name: string }) {
+  const t = useT();
+  const locale = useLocale();
+  const [work, setWork] = useState<MyWork | null>(null);
+  const [profile, setProfile] = useState<OwnProfile | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    loopApi.mine(classId).then(setWork, () => setError(t("rasikh.loadFailed")));
+    profileApi.mine(classId).then(setProfile, () => setProfile(null));
+  }, [classId, t]);
+
+  async function open(assignment: string, sittings: { sitting_id: string; status: string }[]) {
+    const going = sittings.find((s) => s.status === "in_progress");
+    if (going) { window.location.href = `/app/pupil/sitting/${going.sitting_id}`; return; }
+    try {
+      const s = await loopApi.start(assignment, newSittingKey(assignment));
+      window.location.href = `/app/pupil/sitting/${s.id}`;
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : t("rasikh.saveFailed"));
+    }
+  }
+
+  return (
+    <section aria-labelledby={`c-${classId}`} className="flex flex-col gap-4">
+      <h2 id={`c-${classId}`} className="text-2xl font-semibold text-heading">{name}</h2>
+      <ErrorNote message={error} />
+      <Card>
+        <h3 className="mb-3 font-semibold text-heading">{t("rasikh.pupil.openNow")}</h3>
+        {!work ? <p className="text-muted-foreground">{t("common.loading")}</p> : work.assignments.length === 0 ? (
+          <p className="text-muted-foreground">{t("rasikh.pupil.nothingOpen")}</p>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {work.assignments.map((a) => {
+              const done = a.sittings.find((s) => s.status !== "in_progress");
+              const isCheck = a.kind !== "practice";
+              return (
+                <li key={a.assignment_id} className="flex flex-wrap items-center justify-between gap-3">
+                  <span>
+                    <span className="font-semibold text-heading">{t(`rasikh.kind.${camel(a.kind)}`)}</span>{" "}
+                    <span className="text-sm text-muted-foreground">{t("rasikh.closes", { when: when(a.closes_at, locale) })}</span>
+                  </span>
+                  {isCheck && done ? (
+                    <Link href={`/app/pupil/sitting/${done.sitting_id}`} className="underline">{t("rasikh.pupil.seeResults")}</Link>
+                  ) : (
+                    <button type="button" onClick={() => open(a.assignment_id, a.sittings)} className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
+                      {a.sittings.some((s) => s.status === "in_progress") ? t("rasikh.pupil.carryOn") : t("rasikh.pupil.start")}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
+
+      {work && work.focus.length > 0 && (
+        <Card>
+          <h3 className="mb-3 font-semibold text-heading">{t("rasikh.pupil.focusTitle")}</h3>
+          <ul className="flex flex-col gap-2">
+            {work.focus.map((f) => (
+              <li key={f.standard_id} className="flex flex-col">
+                <StandardName labels={work.labels} id={f.standard_id} />
+                <span className="text-sm text-muted-foreground">{t(`rasikh.reason.${camel(f.reason)}`)}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
+      {profile && <OwnProfileCard profile={profile} />}
+    </section>
+  );
+}

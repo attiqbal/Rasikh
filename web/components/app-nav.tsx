@@ -15,6 +15,7 @@ import { forgetDevice } from "@/lib/offline-sync";
 import { useT } from "@/components/i18n-provider";
 import { SITE_NAME } from "@/lib/site";
 import { schoolsApi, staffSchools } from "@/lib/schools";
+import { RasikhLinks } from "@/components/rasikh-links";
 import { LanguageSwitch } from "@/components/language-switch";
 
 // Signed-in navigation (docs/product/SITEMAP.md): one level only. Four tabs (Home, Learn, Practice,
@@ -152,6 +153,7 @@ function AccountMenu({ student }: { student: Student | null }) {
               <a href="/app/school" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.school")}</a>
             </li>
           )}
+          <RasikhLinks />
           {me.role === "admin" && (
             <li>
               <a href="/app/admin" className="flex min-h-11 items-center rounded-full px-4 font-medium text-primary hover:bg-[#333]">{t("nav.admin")}</a>

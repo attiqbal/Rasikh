@@ -234,8 +234,7 @@
       "building": "Building",
       "solid": "Solid",
       "mastered": "Mastered",
-      "notStarted": "Not started yet",
-      "not_started": "Not started yet"
+      "notStarted": "Not started yet"
     },
     "startFailed": "Could not start practice.",
     "workNext": "Work on this next",
@@ -1916,10 +1915,10 @@
       "class": "Class"
     },
     "role": {
-      "school_admin": "School admin",
-      "school_leader": "School leader",
+      "schoolAdmin": "School admin",
+      "schoolLeader": "School leader",
       "teacher": "Teacher",
-      "welfare_team": "Welfare team"
+      "welfareTeam": "Welfare team"
     },
     "curriculum": {
       "national": "National",
@@ -1931,15 +1930,15 @@
       "other": "Other"
     },
     "structure": {
-      "two_semesters": "Two semesters",
-      "three_terms": "Three terms",
+      "twoSemesters": "Two semesters",
+      "threeTerms": "Three terms",
       "custom": "Custom periods"
     },
     "term": {
       "name": "Name (English)",
-      "name_ar": "Name (Arabic)",
-      "starts_on": "Starts",
-      "ends_on": "Ends"
+      "nameAr": "Name (Arabic)",
+      "startsOn": "Starts",
+      "endsOn": "Ends"
     },
     "consentPending": "Waiting for parent consent",
     "leaves": "Has left",
@@ -1953,5 +1952,224 @@
     "giveConsent": "I agree",
     "consentGiven": "You agreed",
     "withdrawConsent": "Withdraw"
+  },
+  "rasikh": {
+    "band": "Band {n}",
+    "bandRange": "somewhere between {best} and {worst}",
+    "closes": "closes {when}",
+    "loadFailed": "Could not load this. Try again.",
+    "saveFailed": "Could not save. Try again.",
+    "notFound": "Not found, or not yours to see.",
+    "locallyConfigured": "Locally configured: not comparable with other schools or earlier periods.",
+    "noBandYet": "No band yet",
+    "placeholderNote": "Built from placeholder questions and bands while partner content is not in place. Not a real result.",
+    "placeholderShort": "placeholder",
+    "setByTeacher": "set by your teacher",
+    "studyAidNote": "This is a study aid from practice and checks. It is not a report and is never used to judge a pupil, a teacher or a school.",
+    "tooFewAnswers": "too few answers to be sure",
+    "unknownStandard": "A standard",
+    "nav": {
+      "child": "{name} at school",
+      "myLearning": "My learning"
+    },
+    "kind": {
+      "diagnostic": "Starting check",
+      "recheck": "Re-check",
+      "checkIn": "Check-in",
+      "practice": "Practice"
+    },
+    "letter": {
+      "a": "A",
+      "b": "B",
+      "c": "C",
+      "d": "D",
+      "e": "E",
+      "f": "F"
+    },
+    "confidence": {
+      "sure": "I'm sure",
+      "think": "I think so",
+      "guess": "Guessing"
+    },
+    "reason": {
+      "belowMinimum": "below the expected level: let's catch up",
+      "notYetSecure": "nearly there: practise to make it secure",
+      "prerequisite": "this one comes first: it unlocks the next",
+      "teacher": "chosen by your teacher",
+      "review": "time to review so you keep it"
+    },
+    "status": {
+      "secure": "Secure",
+      "workingTowards": "Working towards",
+      "needsSupport": "Needs more support"
+    },
+    "suggestionKind": {
+      "class": "Whole class",
+      "smallGroup": "Small group"
+    },
+    "suggestionStatus": {
+      "suggested": "suggested",
+      "approved": "in use",
+      "edited": "edited",
+      "dismissed": "dismissed"
+    },
+    "parent": {
+      "back": "Back to your account",
+      "focusNow": "practising this now",
+      "noReports": "No period reports yet. The school sends one after each term or semester.",
+      "print": "Print",
+      "reports": "Reports from school"
+    },
+    "plans": {
+      "actions": "What we will do",
+      "awaitingParent": "waiting for parent agreement",
+      "choosePupil": "Choose a pupil",
+      "closeMet": "Close: goal met",
+      "level": "Support level {n}",
+      "levelLabel": "Level of support",
+      "levelName1": "1: in class, by the teacher",
+      "levelName2": "2: extra help, with the parent's agreement",
+      "levelName3": "3: specialist, with the welfare team",
+      "none": "No open support plans.",
+      "open": "Open a support plan",
+      "openButton": "Open plan",
+      "reviewDate": "Review on",
+      "reviewOn": "review on {date}",
+      "title": "Support plans"
+    },
+    "profile": {
+      "bandNow": "You are at band {band} overall.",
+      "bandsExplained": "Band 1 is the most secure. Bands show how securely each standard is met. They are not a comparison with other pupils.",
+      "early": "early estimate",
+      "movedBands": "You have moved from band {from} to band {to}.",
+      "myStudy": "My study",
+      "noStudyYet": "Nothing here yet. Do a little practice and it will fill in.",
+      "percentile": "(percentile {p} in the group)",
+      "reviewDue": "time to review"
+    },
+    "pupil": {
+      "backHome": "Back to my learning",
+      "carryOn": "Carry on",
+      "focusTitle": "This week's focus",
+      "hello": "Hello, {name}",
+      "homeTitle": "My learning",
+      "lostSecret": "Lost your secret? Ask your teacher for a new one.",
+      "noClasses": "You are not in a class yet. Ask your teacher.",
+      "notAPupil": "This page is for pupils. Sign in with the username your school gave you.",
+      "nothingOpen": "Nothing to do right now. Well done.",
+      "openNow": "Open now",
+      "secret": "Secret",
+      "seeResults": "See results",
+      "signInFailed": "That username and secret don't match. Check them with your teacher.",
+      "signInIntro": "Use the username and secret your school gave you.",
+      "signInTitle": "Pupil sign-in",
+      "start": "Start",
+      "tooMany": "Too many tries. Wait a few minutes, then try again.",
+      "username": "Username"
+    },
+    "reports": {
+      "allStandards": "All standards",
+      "belowList": "Pupils below the minimum (by name, not ranked)",
+      "belowMinimum": "{n} below the minimum",
+      "classTitle": "Period reports for this class",
+      "csv": "CSV",
+      "grade": "Grade {grade}",
+      "headerLine": "{period} {year} · version {version} · method {method}",
+      "meanShare": "standards met {share} (likely {lo} to {hi})",
+      "noPrediction": "Rasikh does not predict ratings, licence decisions or fee decisions.",
+      "noRasikhEvidence": "Rasikh holds no evidence for this criterion.",
+      "noneYet": "No period reports yet.",
+      "notInRasikh": "not in Rasikh yet",
+      "open": "Open",
+      "ourActions": "Our improvement actions",
+      "ourJudgement": "Our judgement",
+      "previewNote": "Placeholder preview: built from placeholder data, not evidence. Never exported or sent to parents.",
+      "previewShort": "preview",
+      "printPack": "Print evidence pack",
+      "readiness": "Licence and fee readiness",
+      "sat": "{sat} of {roster} sat",
+      "save": "Save",
+      "saved": "Saved",
+      "schoolTitle": "School reports",
+      "schoolYear": "School year",
+      "selfReview": "Self-review",
+      "selfReviewIntro": "The evidence Rasikh holds, set against each rating criterion. The judgement and actions are the school's own words; Rasikh never writes or predicts them.",
+      "smallGroup": "small group: read with care",
+      "snapshotIntro": "Take a period's snapshot once the term or semester has ended. Reports are built from it and never change; a new snapshot makes a new version.",
+      "snapshotLine": "{period}, version {version}",
+      "snapshots": "Period snapshots",
+      "summary": "Summary by grade",
+      "takePeriod": "Take period {n}",
+      "takePreview": "Placeholder preview",
+      "taken": "Snapshot taken.",
+      "teacherResults": "Results by teacher",
+      "teacherResultsOff": "Results by teacher are off for this school (the default).",
+      "unofficialMap": "The link to rating criteria is Rasikh's own mapping, not an official one."
+    },
+    "sitting": {
+      "breakNow": "That's enough for one sitting. Take a break and come back later.",
+      "breakSoon": "Nearly time for a break. Finish this one, then rest.",
+      "checkIntro": "Answer every question. You can change an answer until you hand it in. You will see how you did at the end.",
+      "chooseAnswer": "Choose an answer",
+      "finishPractice": "Finish practice",
+      "handIn": "Hand it in",
+      "hint": "Show a hint",
+      "howSure": "How sure are you?",
+      "noMoreHints": "No more hints for this one.",
+      "notYet": "Not yet. Here's why:",
+      "placeholderItem": "Placeholder question (for trying Rasikh out)",
+      "practiceIntro": "Practice helps you learn. It is never a test result. You get feedback after each answer.",
+      "question": "Question {n}",
+      "resultsTitle": "How you did",
+      "right": "Right!",
+      "saved": "Saved"
+    },
+    "teacher": {
+      "approveFocus": "Use this focus",
+      "backToClass": "Back to the class",
+      "bandCount": "band {band}: {n}",
+      "bandFromTo": "band {from} to {to}",
+      "bands": "Bands",
+      "checkSet": "Check set for the class.",
+      "checks": "Checks",
+      "declineFocus": "Not this week",
+      "dismiss": "Dismiss",
+      "focus": "Focus",
+      "groupNeeds": "Needs this: {names}",
+      "growth": "Growth",
+      "growthBeside": "{growth} beside {n} who started the same (their middle {middle})",
+      "heatmap": "Study bands by standard",
+      "minGroup": "Comparisons need at least {n} pupils who started the same way.",
+      "needsConversation": "worth a conversation",
+      "needsRecheck": "Ready for a re-check: {names}",
+      "noWindows": "No check windows for this class yet. Your school or authority opens them.",
+      "notReportable": "Not reportable: placeholder content, or an unsupervised window. Use it to plan teaching only.",
+      "openLearning": "Learning, checks and reports",
+      "pictureTitle": "Class picture: {sat} of {roster} sat",
+      "practiceSet": "Practice set for a week.",
+      "pupil": "Pupil",
+      "refresh": "Update this week",
+      "seePicture": "Class picture",
+      "setForClass": "Set for my class",
+      "setPractice": "Set a week of practice",
+      "suggestions": "Suggestions for this week",
+      "supervised": "supervised",
+      "thisWeek": "This week",
+      "title": "{name}: learning",
+      "tooFewToCompare": "too few to compare",
+      "useIt": "Use it",
+      "windowDates": "{from} to {to}"
+    },
+    "welfare": {
+      "checkinNotBuilt": "The optional wellbeing check-in is not built yet. It needs the authority's permission and its answers will never leave the school.",
+      "falling": "Practice falling off",
+      "individualPlans": "Pupils on individual plans",
+      "intro": "For the school's welfare team only. Practice here is a reason to check in with a child, never evidence, and nothing on this page leaves the school.",
+      "noPractice": "No practice for {days} days or more",
+      "nobody": "Nobody right now.",
+      "parentAgreed": "parent agreed",
+      "reviewsDue": "Plan reviews due",
+      "title": "Welfare"
+    }
   }
 }
