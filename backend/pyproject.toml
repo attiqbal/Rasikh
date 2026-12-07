@@ -118,6 +118,14 @@ type = "forbidden"
 source_modules = ["app.modules.learning_loop"]
 forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
 
+# Rasikh (P5) contract: fluency readings are timed and scored by deterministic code, and pupils'
+# reading-aloud audio can never reach an AI from this module.
+[[tool.importlinter.contracts]]
+name = "reading fluency is deterministic and never reaches an AI"
+type = "forbidden"
+source_modules = ["app.modules.reading_fluency"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
 # Rasikh (WS9) contracts: the learner profile is deterministic code, and the loop it reads does
 # not depend on it.
 [[tool.importlinter.contracts]]
