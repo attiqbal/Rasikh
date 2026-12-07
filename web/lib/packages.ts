@@ -110,3 +110,11 @@ export function cardBullets(pkg: SitePackage): string[] {
     .filter((b) => !/of access$/i.test(b))
     .map((b) => b.replace(/^(\d+) full mocks at the right moments$/i, "$1 mocks scheduled for you"));
 }
+
+/** accessLength as a message (packages.length.*): which unit, and how many. */
+export function accessLengthKey(days: number | null): { key: "always" | "months" | "month" | "days"; n: number } {
+  if (days === null) return { key: "always", n: 0 };
+  if (days >= 60 && days % 30 === 0) return { key: "months", n: days / 30 };
+  if (days === 30) return { key: "month", n: 1 };
+  return { key: "days", n: days };
+}

@@ -6,7 +6,9 @@ import { ApiError, get, post } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { PageTitle } from "@/components/app-nav";
 import { Button, Card, ErrorNote } from "@/components/ui";
-import { accessLength, usd, type SitePackage } from "@/lib/packages";
+import { accessLengthKey, usd, type SitePackage } from "@/lib/packages";
+import { useT } from "@/components/i18n-provider";
+import { richT } from "@/components/rich-t";
 
 // "Packages and codes": what each student has and until when, and a box to use a voucher code.
 // The server decides whether a code works and what it unlocks (invariant 1); this page only
@@ -17,10 +19,15 @@ type Offer = { percent: number; applies: boolean; prices: Record<string, { disco
 type OrderRow = { id: string; package: string; status: string };
 type Mine = { current: Grant[]; past: Grant[]; features: string[]; siblings_discount?: Offer };
 
-const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+const day = (iso: string) => new Date(iso).toLocaleDateString(typeof document === "undefined" ? undefined : document.documentElement.lang || undefined, { day: "numeric", month: "long", year: "numeric" });
+const len = (days: number | null, t: (k: string, v?: Record<string, string | number>) => string) => {
+  const l = accessLengthKey(days);
+  return t(`pkgs.length.${l.key}`, { n: l.n });
+};
 
 export default function MyPackages() {
   const { me } = useMe();
+  const t = useT();
   const students = me.students.filter((s) => s.consents.guardian_consent);
   const [packages, setPackages] = useState<SitePackage[]>([]);
   const [mine, setMine] = useState<Record<string, Mine>>({});
@@ -52,25 +59,25 @@ export default function MyPackages() {
 
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle eyebrow="Account" title="Packages and codes">
-        What each student has, and until when. Everything that is learning material stays free.
+      <PageTitle eyebrow={t("nav.account")} title={t("nav.packages")}>
+        {t("pkgs.intro")}
       </PageTitle>
 
       {justPaid && (
         <p role="status" className="flex items-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 py-3 font-medium text-primary-foreground">
-          <PartyPopper aria-hidden className="size-5" /> Thank you. Your payment went through. The package shows below in a few seconds, and we email your receipt.
+          <PartyPopper aria-hidden className="size-5" /> {t("pkgs.paid")}
         </p>
       )}
       {stuck.length > 0 && (
         <p role="alert" className="rounded-[var(--radius-md)] border-2 border-primary px-4 py-3 text-heading">
-          We received your payment for {stuck.join(", ")} but the package has not been added yet. You do not need to pay again. We have been told and will sort it out, usually within one working day. Write to support if you want it sooner.
+          {t("pkgs.stuck", { packages: stuck.join(t("tracker.listJoin")) })}
         </p>
       )}
       <PayBox students={students} packages={packages} offers={Object.fromEntries(Object.entries(mine).map(([id, m]) => [id, m.siblings_discount]))} onDone={load} />
       <RedeemBox students={students} packages={packages} onDone={load} />
 
       {students.length === 0 && (
-        <Card>A guardian needs to confirm a student before a package can be added.</Card>
+        <Card>{t("pkgs.needGuardian")}</Card>
       )}
       {students.map((s) => {
         const m = mine[s.id];
@@ -78,25 +85,25 @@ export default function MyPackages() {
           <Card key={s.id} className="flex flex-col gap-4">
             <h2 className="font-display text-3xl leading-[0.9]">{s.nickname}</h2>
             {!m ? (
-              <p className="text-muted-foreground">Loading…</p>
+              <p className="text-muted-foreground">{t("common.loading")}</p>
             ) : m.current.length === 0 ? (
               <p className="text-muted-foreground">
-                On the free package: practice, lessons, videos, mocks and the built-in tutor.{" "}
-                <a href="/packages" className="font-medium text-primary underline underline-offset-4">See what a plan adds</a>
+                {t("pkgs.free")}{" "}
+                <a href="/packages" className="font-medium text-primary underline underline-offset-4">{t("pkgs.whatAdds")}</a>
               </p>
             ) : (
               <ul className="grid gap-3 sm:grid-cols-2">
                 {m.current.map((g) => (
                   <li key={g.id} className="rounded-[var(--radius-md)] bg-background p-4">
-                    <span className="eyebrow text-primary">Active</span>
+                    <span className="eyebrow text-primary">{t("pkgs.active")}</span>
                     <span className="mt-2 block text-lg font-semibold text-heading">{g.name}</span>
                     <span className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
                       <CalendarClock aria-hidden className="size-4" />
-                      {g.ends_at ? `Until ${day(g.ends_at)}` : "No end date"}
+                      {g.ends_at ? t("pkgs.untilDate", { date: day(g.ends_at) }) : t("pkgs.noEnd")}
                     </span>
                     {g.package_id.startsWith("ai_") ? null : (
                       <a href={`/app/s/${s.id}/plan`} className="mt-3 inline-block text-sm font-medium text-primary underline underline-offset-4">
-                        Open the plan
+                        {t("pkgs.openPlan")}
                       </a>
                     )}
                   </li>
@@ -105,14 +112,14 @@ export default function MyPackages() {
             )}
             {m && m.past.length > 0 && (
               <p className="text-sm text-muted-foreground">
-                Ended: {m.past.map((g) => `${g.name} (${g.ends_at ? day(g.ends_at) : ""})`).join(", ")}
+                {t("pkgs.ended", { list: m.past.map((g) => `${g.name} (${g.ends_at ? day(g.ends_at) : ""})`).join(t("tracker.listJoin")) })}
               </p>
             )}
           </Card>
         );
       })}
       <a href="/packages" className="text-center text-sm font-medium text-primary underline underline-offset-4">
-        All packages and prices
+        {t("pkgs.all")}
       </a>
     </div>
   );
@@ -128,6 +135,7 @@ function RedeemBox({ students, packages, onDone }: { students: { id: string; nic
   const [done, setDone] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const chosen = pkg || sold.find((p) => p.highlight)?.id || sold[0]?.id || "";
+  const t = useT();
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -137,11 +145,11 @@ function RedeemBox({ students, packages, onDone }: { students: { id: string; nic
     try {
       const g = await post<{ name: string; ends_at: string | null }>(`/students/${sid}/redeem`, { code, package_id: chosen });
       const who = students.find((s) => s.id === sid)?.nickname ?? "";
-      setDone(`${g.name} is now on ${who}'s account${g.ends_at ? `, until ${day(g.ends_at)}` : ""}.`);
+      setDone(g.ends_at ? t("pkgs.nowOnUntil", { name: g.name, who, date: day(g.ends_at) }) : t("pkgs.nowOn", { name: g.name, who }));
       setCode("");
       await onDone();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not use the code. Try again.");
+      setError(err instanceof ApiError ? err.message : t("pkgs.codeFailed"));
     } finally {
       setBusy(false);
     }
@@ -155,15 +163,16 @@ function RedeemBox({ students, packages, onDone }: { students: { id: string; nic
           <Gift className="size-5" />
         </span>
         <span>
-          <span className="block font-semibold text-heading">Use a voucher code</span>
-          <span className="text-sm text-muted-foreground">A code that covers the whole price unlocks the package straight away.</span>
+          <span className="block font-semibold text-heading">{t("plan.voucher")}</span>
+          <span className="text-sm text-muted-foreground">{t("pkgs.voucherBlurb")}</span>
         </span>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="grid gap-1.5 text-sm font-medium text-heading">
-          Code
+          {t("codeBox.code")}
           <input
             value={code}
+            dir="ltr"
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             required
             maxLength={40}
@@ -173,17 +182,17 @@ function RedeemBox({ students, packages, onDone }: { students: { id: string; nic
           />
         </label>
         <label className="grid gap-1.5 text-sm font-medium text-heading">
-          Package
+          {t("pkgs.package")}
           <select value={chosen} onChange={(e) => setPkg(e.target.value)} className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 text-heading">
             {sold.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.name} ({usd(p.price_cents)}, {accessLength(p.access_days)})
+                {p.name} ({usd(p.price_cents)}, {len(p.access_days, t)})
               </option>
             ))}
           </select>
         </label>
         <label className="grid gap-1.5 text-sm font-medium text-heading">
-          For
+          {t("codeBox.for")}
           <select value={sid} onChange={(e) => setSid(e.target.value)} className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 text-heading">
             {students.map((s) => (
               <option key={s.id} value={s.id}>{s.nickname}</option>
@@ -198,7 +207,7 @@ function RedeemBox({ students, packages, onDone }: { students: { id: string; nic
         </p>
       )}
       <Button type="submit" disabled={busy || !code} className="sm:w-fit">
-        {busy ? "Checking…" : "Use code"}
+        {busy ? t("practice.checking") : t("codeBox.use")}
       </Button>
     </form>
   );
@@ -211,6 +220,7 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
   const sold = packages.filter((p) => p.kind !== "free");
   const params = typeof window === "undefined" ? null : new URLSearchParams(window.location.search);
   const [enabled, setEnabled] = useState(false);
+  const t = useT();
   const [pkg, setPkg] = useState(() => params?.get("package") ?? "");
   const [sid, setSid] = useState(students[0]?.id ?? "");
   const [code, setCode] = useState(() => (params?.get("code") ?? "").toUpperCase());
@@ -244,7 +254,7 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
     try {
       setQuote(await post(`/packages/check-code`, { code: c, package_id: pid }));
     } catch (err) {
-      setCodeNote(err instanceof ApiError ? err.message : "Could not check the code.");
+      setCodeNote(err instanceof ApiError ? err.message : t("pkgs.checkFailed"));
     }
   }
 
@@ -260,11 +270,11 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
         window.location.assign(r.url); // off to Stripe; the page is left on purpose
         return;
       }
-      setDone(`${r.grant?.name ?? chosen.name} is now on the account${r.grant?.ends_at ? `, until ${day(r.grant.ends_at)}` : ""}.`);
+      setDone(r.grant?.ends_at ? t("pkgs.onAccountUntil", { name: r.grant?.name ?? chosen.name, date: day(r.grant.ends_at) }) : t("pkgs.onAccount", { name: r.grant?.name ?? chosen.name }));
       setCode("");
       await onDone();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not start the payment. Try again.");
+      setError(err instanceof ApiError ? err.message : t("pkgs.payFailed"));
     } finally {
       setBusy(false);
     }
@@ -278,23 +288,23 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
           <CreditCard className="size-5" />
         </span>
         <span>
-          <span className="block font-semibold text-heading">Buy a package</span>
-          <span className="text-sm text-muted-foreground">Pay by card on Stripe's secure page. Have a code? Add it and the discount is taken off.</span>
+          <span className="block font-semibold text-heading">{t("pkgs.buy")}</span>
+          <span className="text-sm text-muted-foreground">{t("pkgs.buyBlurb")}</span>
         </span>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="grid gap-1.5 text-sm font-medium text-heading">
-          Package
+          {t("pkgs.package")}
           <select value={chosen.id} onChange={(e) => { setPkg(e.target.value); void checkCode(code, e.target.value); }} className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 text-heading">
             {sold.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.name} ({usd(family(p.id)?.to_pay_cents ?? p.price_cents)}, {accessLength(p.access_days)})
+                {p.name} ({usd(family(p.id)?.to_pay_cents ?? p.price_cents)}, {len(p.access_days, t)})
               </option>
             ))}
           </select>
         </label>
         <label className="grid gap-1.5 text-sm font-medium text-heading">
-          For
+          {t("codeBox.for")}
           <select value={sid} onChange={(e) => setSid(e.target.value)} className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 text-heading">
             {students.map((s) => (
               <option key={s.id} value={s.id}>{s.nickname}</option>
@@ -302,9 +312,10 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
           </select>
         </label>
         <label className="grid gap-1.5 text-sm font-medium text-heading">
-          Code (optional)
+          {t("pkgs.codeOptional")}
           <input
             value={code}
+            dir="ltr"
             onChange={(e) => { setCode(e.target.value.toUpperCase()); setQuote(null); setCodeNote(null); }}
             onBlur={() => void checkCode()}
             maxLength={40}
@@ -317,18 +328,18 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
       {codeNote && <p role="status" className="text-sm text-danger">{codeNote}</p>}
       {quote && code && (
         <p role="status" className="rounded-[var(--radius-md)] bg-background px-4 py-3 text-sm text-heading">
-          Code applied: {chosen.name} is {quote.free ? "free" : usd(quote.to_pay_cents)} instead of {usd(quote.price_cents)}.
+          {t("pkgs.codeApplied", { name: chosen.name, price: quote.free ? t("pkgs.freeWord") : usd(quote.to_pay_cents), was: usd(quote.price_cents) })}
         </p>
       )}
       {offer && (
         <p role="status" className="flex items-start gap-2 rounded-[var(--radius-md)] bg-background px-4 py-3 text-sm text-heading">
           <Users aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
           <span>
-            Siblings discount: {students.find((s) => s.id === sid)?.nickname ?? "This student"} gets {offer.percent}% off study plans and the AI tutor.
+            {t("pkgs.siblings", { who: students.find((s) => s.id === sid)?.nickname ?? t("pkgs.thisStudent"), percent: offer.percent })}{" "}
             {family(chosen.id)
-              ? ` ${chosen.name} is ${usd(toPay)} instead of ${usd(chosen.price_cents)}.`
-              : ` It does not apply to ${chosen.name}.`}
-            {" "}It is taken off by itself. If you add a code, the bigger of the two is used.
+              ? t("pkgs.siblingsPrice", { name: chosen.name, price: usd(toPay), was: usd(chosen.price_cents) })
+              : t("pkgs.siblingsNot", { name: chosen.name })}
+            {" "}{t("pkgs.siblingsAuto")}
           </span>
         </p>
       )}
@@ -347,20 +358,20 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
           className="mt-0.5 size-5 shrink-0"
         />
         <span>
-          Start my access straight away. I understand that once it starts I lose my 14-day right to cancel, and that a
-          package more than 20% used cannot be refunded.{" "}
+          {t("pkgs.startNow")}{" "}
           <a href="/legal/terms#9-payments" className="font-medium text-primary underline underline-offset-4">
-            Refund terms
+            {t("pkgs.refundTerms")}
           </a>
         </span>
       </label>
       <p className="text-sm text-muted-foreground">
-        You are buying <strong className="text-heading">{chosen.name}</strong> for{" "}
-        <strong className="text-heading">{students.find((s) => s.id === sid)?.nickname ?? "this student"}</strong>:{" "}
-        {chosen.access_days === null ? "no end date" : `${accessLength(chosen.access_days)} of access`}, paid once. It never renews by itself and nothing more is charged.
+        {richT(t("pkgs.buying", { access: chosen.access_days === null ? t("pkgs.noEndLower") : t("pkgs.ofAccess", { length: len(chosen.access_days, t) }) }), {
+          name: <strong className="text-heading">{chosen.name}</strong>,
+          who: <strong className="text-heading">{students.find((s) => s.id === sid)?.nickname ?? t("pkgs.thisStudentLower")}</strong>,
+        })}
       </p>
       <Button type="submit" disabled={busy} className="sm:w-fit">
-        {busy ? "Opening Stripe…" : quote?.free && code ? `Get ${chosen.name} free` : `Pay ${usd(toPay)}`}
+        {busy ? t("pkgs.openingStripe") : quote?.free && code ? t("pkgs.getFree", { name: chosen.name }) : t("pkgs.pay", { price: usd(toPay) })}
       </Button>
     </form>
   );

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { accessLine, cardBullets, type SitePackage } from "./packages.ts";
+import { accessLengthKey, accessLine, cardBullets, type SitePackage } from "./packages.ts";
 import { courseHasVideos } from "./catalogue.ts";
 
 const sprint = {
@@ -21,4 +21,11 @@ test("only the SAT promises short videos on public pages", () => {
   assert.equal(courseHasVideos("sat"), true);
   assert.equal(courseHasVideos("gre"), false);
   assert.equal(courseHasVideos("gmat"), false);
+});
+
+test("the access length key matches the English wording", () => {
+  assert.deepEqual(accessLengthKey(null), { key: "always", n: 0 });
+  assert.deepEqual(accessLengthKey(120), { key: "months", n: 4 });
+  assert.deepEqual(accessLengthKey(30), { key: "month", n: 1 });
+  assert.deepEqual(accessLengthKey(45), { key: "days", n: 45 });
 });
