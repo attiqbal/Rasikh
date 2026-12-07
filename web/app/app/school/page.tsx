@@ -25,9 +25,45 @@ export default function SchoolHome() {
   return (
     <div className="flex flex-col gap-8">
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("school.title")}</h1>
-      {schools.length === 0 && <p className="text-muted-foreground">{t("school.noSchool")}</p>}
+      {me.children.length > 0 && <Children me={me} onChange={async () => setMe(await schoolsApi.me())} />}
+      {schools.length === 0 && me.children.length === 0 && <p className="text-muted-foreground">{t("school.noSchool")}</p>}
       {schools.map((id) => <SchoolPanel key={id} orgId={id} />)}
     </div>
+  );
+}
+
+function Children({ me, onChange }: { me: SchoolsMe; onChange: () => Promise<void> }) {
+  const t = useT();
+  const [error, setError] = useState<string | null>(null);
+  async function decide(id: string, give: boolean) {
+    setError(null);
+    try { await schoolsApi.parentConsent(id, give); await onChange(); }
+    catch (e) { setError(e instanceof ApiError ? e.message : t("school.saveFailed")); }
+  }
+  return (
+    <Card>
+      <h2 className="mb-2 text-2xl font-semibold text-heading">{t("school.myChildren")}</h2>
+      <p className="mb-4 text-sm text-muted-foreground">{t("school.consentExplain")}</p>
+      <ul className="flex flex-col gap-3">
+        {me.children.map((c) => (
+          <li key={c.id} className="flex flex-wrap items-center justify-between gap-3">
+            <span>{c.display_name} · {t("school.gradeShort", { grade: c.grade })}</span>
+            {c.consent_status === "pending" && (
+              <span className="flex gap-2">
+                <Button onClick={() => decide(c.id, true)}>{t("school.giveConsent")}</Button>
+              </span>
+            )}
+            {c.consent_status === "given" && (
+              <span className="flex items-center gap-3 text-sm">
+                {t("school.consentGiven")}
+                <Button variant="danger" onClick={() => decide(c.id, false)}>{t("school.withdrawConsent")}</Button>
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <ErrorNote message={error} />
+    </Card>
   );
 }
 
