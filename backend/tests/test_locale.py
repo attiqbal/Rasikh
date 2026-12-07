@@ -13,11 +13,12 @@ from app.modules.question_bank.service import public_view
 from tests.test_accounts import sign_in, signup
 
 
-def test_locale_defaults_to_english_and_is_saved_on_the_account(
+def test_locale_is_unset_until_chosen_then_saved_on_the_account(
         client: TestClient, mail: FakeEmailSender) -> None:
     signup(client, mail)
     csrf = sign_in(client)
-    assert client.get("/api/v1/me").json()["locale"] == "en"
+    assert client.get("/api/v1/me").json()["locale"] is None  # the school default applies
+    assert client.cookies.get("rasikh_locale") is None
 
     r = client.put("/api/v1/me/locale", json={"locale": "ar"}, headers=csrf)
     assert r.status_code == 200 and r.json() == {"locale": "ar"}

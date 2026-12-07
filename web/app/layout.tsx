@@ -3,6 +3,9 @@ import type { ReactNode } from "react";
 import { Archivo_Black, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { PwaSetup } from "@/components/pwa";
+import { I18nProvider } from "@/components/i18n-provider";
+import { dirFor } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n-server";
 import "./globals.css";
 
 // Archivo Black for chunky display type, Inter for UI and body.
@@ -38,9 +41,10 @@ export const viewport: Viewport = {
   themeColor: "#141414",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const locale = await getLocale();
   return (
-    <html lang="en" className={`${archivoBlack.variable} ${inter.variable} ${plexArabic.variable}`}>
+    <html lang={locale} dir={dirFor(locale)} className={`${archivoBlack.variable} ${inter.variable} ${plexArabic.variable}`}>
       <body className="min-h-dvh">
         {/* Keyboard and screen-reader users can jump past the header and menus (WCAG 2.4.1). */}
         <a
@@ -49,7 +53,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        {children}
+        <I18nProvider locale={locale}>{children}</I18nProvider>
         <PwaSetup />
       </body>
     </html>

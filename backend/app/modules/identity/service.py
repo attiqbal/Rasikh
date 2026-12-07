@@ -473,7 +473,7 @@ class IdentityService:
         if user.locale != locale:
             user.locale = locale
             self.db.flush()
-        return user.locale
+        return locale
 
     def update_student(self, user: User, profile_id: UUID, nickname: str | None = None,
                        timing_profile: str | None = None, age_band: str | None = None,

@@ -177,8 +177,9 @@ def _signed_in(response: Response, settings: Settings, issued: IssuedSession) ->
         settings.session_cookie_name, issued.token, httponly=True, secure=settings.cookie_secure,
         samesite="lax", max_age=settings.session_ttl_days * 86400, path="/",
     )
-    # The account's language follows the person to a new device.
-    _locale_cookie(response, settings, issued.user.locale)
+    # The account's language, once chosen, follows the person to a new device.
+    if issued.user.locale:
+        _locale_cookie(response, settings, issued.user.locale)
     user = {"id": str(issued.user.id), "role": issued.user.role, "locale": issued.user.locale}
     return {"csrf_token": issued.csrf, "user": user}
 
@@ -360,7 +361,8 @@ class LocaleIn(BaseModel):
 def set_locale(body: LocaleIn, response: Response, who: Me, identity: Identity,
                settings: Config) -> dict[str, str]:
     """Save the interface language on the account. Setting the same value again changes nothing
-    (invariant 6)."""
+    (invariant 6). TODO(WS3): refuse a pupil's change when the school's resolved
+    language.pupils_can_switch setting is false."""
     locale = identity.set_locale(who.user, body.locale)
     _locale_cookie(response, settings, locale)
     return {"locale": locale}
