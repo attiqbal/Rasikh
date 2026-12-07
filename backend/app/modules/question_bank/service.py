@@ -3,6 +3,7 @@
 import random
 import re
 from collections import Counter
+from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
@@ -246,6 +247,16 @@ def pick_for_practice(db: Session, settings: Settings, sel: Selection, count: in
 
 def get_version(db: Session, version_id: UUID) -> QuestionVersion | None:
     return db.get(QuestionVersion, version_id)
+
+
+def difficulties(db: Session, version_ids: Iterable[UUID]) -> dict[UUID, int]:
+    """Difficulty (1-7) of each question version (Rasikh WS9 mastery weighting)."""
+    ids = list(set(version_ids))
+    if not ids:
+        return {}
+    rows = db.execute(select(QuestionVersion.id, QuestionVersion.difficulty)
+                      .where(QuestionVersion.id.in_(ids))).all()
+    return {vid: int(d) for vid, d in rows}
 
 
 def public_view(qv: QuestionVersion) -> dict[str, Any]:

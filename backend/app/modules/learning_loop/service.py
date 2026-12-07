@@ -87,6 +87,43 @@ class SessionEnded(Refused):
 
 
 @dataclass(frozen=True)
+class EvidenceRow:
+    """One marked answer, for the learner profile (WS9)."""
+
+    pupil_id: UUID
+    standard_id: UUID
+    question_version_id: UUID
+    is_correct: bool
+    tier: str  # evidence.Tier value
+    kind: str  # diagnostic, recheck, check_in or practice
+    at: datetime
+    difficulty: int | None  # 1..7, from the question version
+    hints_used: int
+    time_ms: int | None
+    rapid_guess: bool
+
+
+@dataclass(frozen=True)
+class CheckResult:
+    """One per-standard result of a finished check sitting (WS9 growth comparisons)."""
+
+    pupil_id: UUID
+    sitting_id: UUID
+    window_id: UUID | None
+    kind: str
+    ended_at: datetime
+    standard_id: UUID
+    tier: str
+    n: int
+    share: float | None
+    band: int | None
+    below_minimum: bool
+    low_n: bool
+    profile_key: str
+    method_version: str
+
+
+@dataclass(frozen=True)
 class SavedAnswer:
     question_version_id: UUID
     revision: int
@@ -837,6 +874,78 @@ class LearningLoopService:
             "needs_recheck": [str(p) for p in pupils
                               if any(r.below_minimum for r in rows if r.pupil_id == p)],
         }
+
+    # ---- reads and writes for the learner profile (WS9) ----------------------------------
+    # WS9 (learner_intelligence) builds each pupil's study profile from these. Callers have
+    # already authorised the person; these take an organisation id and stay inside it.
+
+    def evidence_for(self, organisation_id: UUID, pupil_ids: Sequence[UUID],
+                     since: datetime) -> list[EvidenceRow]:
+        """Every marked answer of these pupils since `since`, practice and checks alike, with
+        its tier. Practice rows are study aids only: they may plan practice, never be reported
+        (`evidence.require_reported`)."""
+        if not pupil_ids:
+            return []
+        stmt = scoped(
+            select(Answer, Sitting.pupil_id, Sitting.tier, Sitting.kind, AnswerDetail)
+            .join(Sitting, Sitting.id == Answer.sitting_id)
+            .outerjoin(AnswerDetail, (AnswerDetail.answer_source == "loop")
+                       & (AnswerDetail.answer_id == Answer.id))
+            .where(Sitting.pupil_id.in_(list(pupil_ids)), Answer.is_correct.is_not(None),
+                   Answer.last_changed_at >= since),
+            Answer.organisation_id, {organisation_id})
+        rows = self.db.execute(stmt.order_by(Answer.last_changed_at, Answer.id)).all()
+        difficulty = qb.difficulties(self.db, {r[0].question_version_id for r in rows})
+        return [EvidenceRow(
+            pupil_id=pid, standard_id=a.standard_id, question_version_id=a.question_version_id,
+            is_correct=bool(a.is_correct), tier=tier, kind=kind, at=a.last_changed_at,
+            difficulty=difficulty.get(a.question_version_id), hints_used=d.hints_used if d else 0,
+            time_ms=d.time_ms if d else None, rapid_guess=bool(d and d.rapid_guess))
+            for a, pid, tier, kind, d in rows]
+
+    def check_results_for(self, organisation_id: UUID,
+                          pupil_ids: Sequence[UUID]) -> list[CheckResult]:
+        """Per-standard results of finished check sittings (never practice), oldest first."""
+        if not pupil_ids:
+            return []
+        stmt = scoped(
+            select(Attainment, Sitting.kind, Sitting.ended_at)
+            .join(Sitting, Sitting.id == Attainment.sitting_id)
+            .where(Attainment.pupil_id.in_(list(pupil_ids)),
+                   Attainment.tier.in_([t.value for t in evidence.REPORTED_TIERS]),
+                   Sitting.status != "in_progress"),
+            Attainment.organisation_id, {organisation_id})
+        rows = self.db.execute(stmt.order_by(Sitting.ended_at, Attainment.id)).all()
+        return [CheckResult(r.pupil_id, r.sitting_id, r.window_id, kind, ended, r.standard_id,
+                            r.tier, r.n, r.share, r.band, r.below_minimum, r.low_n,
+                            r.profile_key, r.method_version)
+                for r, kind, ended in rows if ended is not None]
+
+    def active_focus(self, organisation_id: UUID, pupil_id: UUID) -> list[FocusStandard]:
+        return self._active_focus(organisation_id, pupil_id)
+
+    def apply_rasikh_focus(self, organisation_id: UUID, pupil_id: UUID,
+                           picks: Sequence[tuple[UUID, str]], plan_version: str,
+                           now: datetime) -> bool:
+        """Replace Rasikh's suggested focus for a pupil with `picks` (standard id, reason).
+        Never overrides a teacher: returns False and changes nothing if the teacher has set
+        this pupil's focus. Idempotent for the same picks."""
+        current = self._active_focus(organisation_id, pupil_id)
+        if any(f.set_by == "teacher" for f in current):
+            return False
+        if [(f.standard_id, f.reason, f.plan_version) for f in current] == [
+                (sid, reason, plan_version) for sid, reason in picks]:
+            return True
+        for f in current:
+            f.status, f.updated_at = "removed", now
+        self.db.flush()
+        for pos, (sid, reason) in enumerate(picks, start=1):
+            self.db.add(FocusStandard(
+                organisation_id=organisation_id, pupil_id=pupil_id, standard_id=sid,
+                position=pos, reason=reason, set_by="rasikh", plan_version=plan_version,
+                updated_at=now))
+        self.db.flush()
+        return True
 
     # ---- tracks ----------------------------------------------------------------------------
 
