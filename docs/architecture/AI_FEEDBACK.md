@@ -71,8 +71,8 @@ switched off.
 - **Legal.** Chambers 2026: special-category data (children included) needs prior permission
   before it is processed outside Qatar. Confirm with counsel whether sending masked writing to the
   model's region needs NCSA permission or a Qatar-region deployment, and whether parents must
-  consent per pupil (a per-pupil opt-out would be a new setting). Real pupils stay off until
-  Atif's under-13 decision (`REAL_PUPILS_ENABLED`).
+  consent per pupil (a per-pupil opt-out would be a new setting). Atif allowed under-13s
+  (7 Dec 2026, "as safe as possible"), which is why every AI switch here starts off.
 - **Safeguarding words.** The Arabic list in `feedback_drafts._CRISIS_AR` was written by Rasikh,
   not a safeguarding lead; it needs review by an Arabic-speaking safeguarding professional.
 - **Screens.** Teacher queue, draft editor, pupil and parent views and the summary are service
