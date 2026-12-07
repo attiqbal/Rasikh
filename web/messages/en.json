@@ -1341,5 +1341,55 @@
     "openingStripe": "Opening Stripe…",
     "getFree": "Get {name} free",
     "pay": "Pay {price}"
+  },
+  "verify": {
+    "confirmed": "Email confirmed",
+    "newConfirmed": "New email confirmed",
+    "confirmedBody": "Your email is confirmed.",
+    "changedBody": "Your sign-in email is changed. We signed you out everywhere, so sign in again with the new one.",
+    "title": "Confirm your email",
+    "once": "Confirmation links work once and then expire. If you already confirmed, just sign in. If the link has expired, we can send a new one.",
+    "resetMine": "Reset my password",
+    "press": "Press the button to finish.",
+    "confirming": "Confirming…",
+    "confirmMine": "Confirm my email",
+    "missing": "This link is missing its code. Open it again from the email."
+  },
+  "reset": {
+    "unreachable": "We could not reach {name}. Check your connection and try again.",
+    "changed": "Password changed",
+    "checkEmail": "Check your email",
+    "changedBody": "You can sign in with your new password.",
+    "sentBody": "If that address has an account, a reset link is on its way.",
+    "choose": "Choose a new password",
+    "hint": "At least 15 characters.",
+    "askNew": "Ask for a new reset link",
+    "send": "Send reset link",
+    "back": "Back to sign in"
+  },
+  "google": {
+    "cancelled": "Google sign-in was cancelled.",
+    "incomplete": "This sign-in link is incomplete.",
+    "wrong": "Something went wrong. Try again.",
+    "failed": "That did not work",
+    "signingIn": "Signing you in",
+    "moment": "One moment…",
+    "askParent": "Ask a parent to add you"
+  },
+  "join": {
+    "missing": "This link is missing its code.",
+    "failed": "Could not finish. Try again.",
+    "title": "Join {site}",
+    "once": "Invites work once. Ask your parent or guardian to send a new one from their {site} account, or sign in if you have already joined.",
+    "checking": "Checking your link…",
+    "hi": "Hi {name}",
+    "intro": "Your parent or guardian set up {site} for you. Choose how you sign in with {email}. They can still see your progress and settings.",
+    "yourPassword": "Your {site} password",
+    "choosePassword": "Or choose a password",
+    "haveAccount": "You already have an account with this email.",
+    "passwordHint": "At least 15 characters. A few random words work well.",
+    "settingUp": "Setting up…",
+    "signInJoin": "Sign in and join",
+    "create": "Create my sign-in"
   }
 }
