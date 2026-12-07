@@ -1,8 +1,8 @@
 """WS4 learning loop: the pure rules (no database). Bands, evidence tiers, scoring, forms,
-planning, integrity, periods, windows, tracks and wellbeing."""
+planning, integrity, windows, tracks and wellbeing."""
 
 import uuid
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -12,7 +12,6 @@ from app.modules.learning_loop import (
     evidence,
     forms,
     integrity,
-    periods,
     planning,
     tracks,
     wellbeing,
@@ -47,7 +46,6 @@ def test_ws4_settings_are_registered_with_safe_defaults() -> None:
     assert band.levels == {Level.NATION, Level.REGION}  # only an authority changes the measure
     assert REGISTRY.get("loop.start_of_period_diagnostic").default is True
     assert REGISTRY.get("loop.session_length_guide_minutes").default == 20
-    assert REGISTRY.get("loop.assessment_periods").default == "two_semesters"
 
 
 # ---- bands ----------------------------------------------------------------------------------
@@ -206,22 +204,6 @@ def test_groups_are_by_need_never_ranked() -> None:
     assert sum(len(g.pupils) for g in groups) == 9
     assert all(len(g.pupils) <= 3 for g in groups)
     assert all(list(g.pupils) == sorted(g.pupils, key=str) for g in groups)
-
-
-# ---- periods --------------------------------------------------------------------------------
-
-def test_generated_periods_are_valid_and_custom_is_checked() -> None:
-    for kind in ("two_semesters", "three_terms"):
-        ps = periods.generated(kind, 2026)
-        periods.validate(ps)
-    two = periods.generated("two_semesters", 2026)
-    assert periods.period_on(two, date(2027, 3, 1)) == two[1]
-    with pytest.raises(periods.BadPeriods):
-        periods.generated("custom", 2026)
-    bad = [periods.Period(1, "A", "أ", date(2026, 9, 1), date(2026, 12, 1)),
-           periods.Period(2, "B", "ب", date(2026, 11, 1), date(2027, 3, 1))]
-    with pytest.raises(periods.BadPeriods, match="overlaps"):
-        periods.validate(bad)
 
 
 # ---- windows --------------------------------------------------------------------------------

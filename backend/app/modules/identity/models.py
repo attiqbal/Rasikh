@@ -36,6 +36,7 @@ class User(Base):
         CheckConstraint("role in ('guardian','student','reviewer','admin')", name="role"),
         CheckConstraint("status in ('pending','active','suspended','closed')", name="status"),
         CheckConstraint("account_type in ('parent','learner')", name="account_type"),
+        CheckConstraint("locale in ('en','ar')", name="locale"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
@@ -47,6 +48,9 @@ class User(Base):
     account_type: Mapped[str] = mapped_column(String(8), default="parent",
                                               server_default="parent")
     status: Mapped[str] = mapped_column(String(16), default="pending", server_default="pending")
+    # The interface language the account chose (Rasikh WS1), so it follows the person to another
+    # device. Null until they choose; the school's language.default policy setting then applies.
+    locale: Mapped[str | None] = mapped_column(String(2))
     email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
