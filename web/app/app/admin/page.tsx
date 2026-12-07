@@ -77,6 +77,8 @@ function useLoad<D>(path: string): [D | null, string | null, () => Promise<void>
 }
 
 const panel = "rounded-[var(--radius-lg)] bg-card p-5 md:p-6";
+// Message keys are camelCase: "used_up" is admin.status.usedUp.
+const camel = (k: string) => k.replace(/_(\w)/g, (_, c: string) => c.toUpperCase());
 const len = (days: number | null, t: T) => {
   const l = accessLengthKey(days);
   return t(`pkgs.length.${l.key}`, { n: l.n });
@@ -281,7 +283,7 @@ function Codes() {
                   <td className="p-3">{names(v.package_ids)}</td>
                   <td className="p-3">{t("admin.range", { from: day(v.starts_on), to: v.ends_on ? day(v.ends_on) : t("admin.noEnd") })}</td>
                   <td className="p-3 tabular-nums">{v.uses}{v.max_uses ? ` / ${v.max_uses}` : ""}</td>
-                  <td className="p-3"><span className={`eyebrow rounded-full px-2.5 py-1 text-[0.7rem] ${STATUS[v.status]}`}>{t(`admin.status.${v.status}`)}</span></td>
+                  <td className="p-3"><span className={`eyebrow rounded-full px-2.5 py-1 text-[0.7rem] ${STATUS[v.status]}`}>{t(`admin.status.${camel(v.status)}`)}</span></td>
                   <td className="p-3">
                     <span className="flex justify-end gap-1">
                       <IconBtn label={t("admin.code.edit", { code: v.code })} onClick={() => { setEditing(v.id); setForm(fromVoucher(v)); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Pencil /></IconBtn>
@@ -555,7 +557,7 @@ function Orders() {
         <label className="sr-only" htmlFor="orders-status">{t("admin.statusCol")}</label>
         <select id="orders-status" value={status} onChange={(e) => { setOffset(0); setStatus(e.target.value); }} className={`${input} w-auto rounded-full px-4`}>
           <option value="">{t("admin.or.all")}</option>
-          {ORDER_STATUS.map((k) => <option key={k} value={k}>{t(`admin.order.${k}`)}</option>)}
+          {ORDER_STATUS.map((k) => <option key={k} value={k}>{t(`admin.order.${camel(k)}`)}</option>)}
         </select>
         <label className="sr-only" htmlFor="orders-search">{t("admin.searchEmail")}</label>
         <input id="orders-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("admin.searchEmail")} className={`${input} min-w-48 flex-1 rounded-full px-5`} />
@@ -579,7 +581,7 @@ function Orders() {
                   <td className="p-3"><span dir="ltr">{o.email}</span><br /><span className="text-muted-foreground">{o.student || t("admin.or.studentDeleted")}</span></td>
                   <td className="p-3">{o.package}</td>
                   <td className="p-3">
-                    <span className={`rounded-full px-2.5 py-1 text-xs ${o.status === "paid_unfulfilled" ? "bg-primary text-primary-foreground" : "bg-muted text-heading"}`}>{ORDER_STATUS.includes(o.status) ? t(`admin.order.${o.status}`) : o.status}</span>
+                    <span className={`rounded-full px-2.5 py-1 text-xs ${o.status === "paid_unfulfilled" ? "bg-primary text-primary-foreground" : "bg-muted text-heading"}`}>{ORDER_STATUS.includes(o.status) ? t(`admin.order.${camel(o.status)}`) : o.status}</span>
                     {o.note && <span className="mt-1 block text-xs text-muted-foreground">{o.note}</span>}
                   </td>
                   <td className="p-3 tabular-nums text-heading">
