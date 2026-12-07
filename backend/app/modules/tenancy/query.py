@@ -10,7 +10,8 @@ from sqlalchemy.orm import Mapped
 ORG_COLUMN = "organisation_id"  # the column name every school-owned table uses
 
 
-def scoped[T](stmt: Select[T], org_column: Mapped[UUID], allowed: Collection[UUID]) -> Select[T]:
+def scoped[*Ts](stmt: Select[*Ts], org_column: Mapped[UUID],
+              allowed: Collection[UUID]) -> Select[*Ts]:
     """Restrict `stmt` to rows whose organisation is in `allowed`. An empty set matches nothing,
     so a caller who forgot to look up memberships sees no data rather than everyone's."""
     if not allowed:

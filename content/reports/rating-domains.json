@@ -1,0 +1,49 @@
+{
+  "provenance": "unofficial_mapping",
+  "label_en": "Unofficial, mapped by Rasikh. Not a ministry format and not a prediction of any rating.",
+  "label_ar": "ربط غير رسمي أعدّه راسخ. ليس نموذجًا وزاريًا ولا توقعًا لأي تقييم.",
+  "version": "qni-2025-map-v1",
+  "source": {
+    "title": "MoEHE National Identity Promotion Quality Rating, school evaluation report 2025 (areas and criteria, as published by a school)",
+    "url": "https://dohaacademy.sch.qa/wp-content/uploads/2025/05/MOEHE-Report-_-QNI-School-Evaluation-2025-English.pdf",
+    "checked_on": "2026-12-07",
+    "note": "English wording from the published report. Arabic wording is Rasikh's translation until the official Arabic text is checked."
+  },
+  "translation_status": "machine_translated_needs_review",
+  "domains": [
+    {"code": "1", "name_en": "Educational leadership", "name_ar": "القيادة التربوية", "criteria": [
+      {"code": "1.1", "en": "Adherence to the regulations, policies and systems of the Ministry and relevant government agencies", "ar": "الالتزام باللوائح والسياسات والأنظمة الصادرة عن الوزارة والجهات الحكومية ذات العلاقة", "evidence": []},
+      {"code": "1.2", "en": "Monitoring the implementation of school plans to achieve the vision and mission", "ar": "متابعة تنفيذ خطط المدرسة لتحقيق رؤيتها ورسالتها", "evidence": ["self_review_actions"]},
+      {"code": "1.3", "en": "The role of the board in planning and supporting school work", "ar": "دور مجلس الأمناء في التخطيط لعمل المدرسة ودعمه", "evidence": []},
+      {"code": "1.4", "en": "Maintaining security and safety in the school community", "ar": "الحفاظ على الأمن والسلامة في المجتمع المدرسي", "evidence": []}
+    ]},
+    {"code": "2", "name_en": "Educational performance", "name_ar": "الأداء التربوي", "criteria": [
+      {"code": "2.1", "en": "Quality of curriculum implementation (curricular and compulsory subjects)", "ar": "جودة تنفيذ المناهج (المواد الدراسية والمواد الإلزامية)", "evidence": ["coverage"]},
+      {"code": "2.2", "en": "Activities and programmes that promote national identity and Qatari culture", "ar": "الأنشطة والبرامج التي تعزز الهوية الوطنية والثقافة القطرية", "evidence": []},
+      {"code": "2.3", "en": "Activities and programmes that support character, good morals and Islamic values", "ar": "الأنشطة والبرامج التي تدعم بناء الشخصية والأخلاق الحميدة والقيم الإسلامية", "evidence": []}
+    ]},
+    {"code": "3", "name_en": "Student development and care", "name_ar": "تنمية الطالب ورعايته", "criteria": [
+      {"code": "3.1", "en": "Students' performance in external examinations over successive periods", "ar": "أداء الطلبة في الاختبارات الخارجية عبر فترات متتالية", "evidence": []},
+      {"code": "3.2", "en": "Students' performance in compulsory subjects (Arabic, Islamic education, Qatar history) over successive periods", "ar": "أداء الطلبة في المواد الإلزامية (اللغة العربية والتربية الإسلامية وتاريخ قطر) عبر فترات متتالية", "evidence": ["attainment_over_periods", "progress"]},
+      {"code": "3.3", "en": "Academic support services at the school", "ar": "خدمات الدعم الأكاديمي في المدرسة", "evidence": ["support_loop"]},
+      {"code": "3.4", "en": "Academic counselling for middle and secondary school", "ar": "الإرشاد الأكاديمي في المرحلتين الإعدادية والثانوية", "evidence": []}
+    ]},
+    {"code": "4", "name_en": "Family and community communication and partnership", "name_ar": "التواصل والشراكة مع الأسرة والمجتمع", "criteria": [
+      {"code": "4.1", "en": "Behaviour and discipline at school", "ar": "السلوك والانضباط في المدرسة", "evidence": []},
+      {"code": "4.2", "en": "Communicating with students and responding to their views", "ar": "التواصل مع الطلبة والاستجابة لآرائهم", "evidence": []},
+      {"code": "4.3", "en": "Communicating with staff and the school's work environment", "ar": "التواصل مع العاملين وبيئة العمل في المدرسة", "evidence": []},
+      {"code": "4.4", "en": "Communicating with parents and responding to their views", "ar": "التواصل مع أولياء الأمور والاستجابة لآرائهم", "evidence": ["parent_reports"]},
+      {"code": "4.5", "en": "Communicating and partnering with community organisations", "ar": "التواصل والشراكة مع مؤسسات المجتمع", "evidence": []}
+    ]}
+  ],
+  "compulsory_subjects": [
+    {"code": "arabic", "name_en": "Arabic", "name_ar": "اللغة العربية", "in_rasikh": true},
+    {"code": "islamic", "name_en": "Islamic education", "name_ar": "التربية الإسلامية", "in_rasikh": false},
+    {"code": "qatar_history", "name_en": "Qatar history", "name_ar": "تاريخ قطر", "in_rasikh": false}
+  ],
+  "teacher_licence_areas": {
+    "status": "not_confirmed",
+    "note": "Teacher licences assess five areas, including assessment and feedback. The areas are not confirmed from an official source yet, so teacher packs are labelled by class only.",
+    "areas": []
+  }
+}

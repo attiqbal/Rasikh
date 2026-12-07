@@ -108,6 +108,16 @@ class SqlStandardsService:
                                                    m.Standard.code == code))
         return rows[0] if rows else None
 
+    def standards_by_id(self, ids: Iterable[UUID]) -> dict[UUID, tuple[Standard, Framework]]:
+        """Standards with their framework, by id (used by reports, WS5, to label results and to
+        keep placeholder frameworks out of evidence)."""
+        wanted = list(set(ids))
+        if not wanted:
+            return {}
+        fws = {f.id: f for f in self.frameworks()}
+        rows = self._rows(select(m.Standard).where(m.Standard.id.in_(wanted)))
+        return {s.id: (s, fws[s.framework_id]) for s in rows}
+
     def outcomes(self, standard_id: UUID) -> Sequence[tuple[str, str]]:
         """(code, Arabic text) of a standard's learning outcomes, in order."""
         return [(o.code, o.text_ar) for o in self.db.scalars(
