@@ -109,6 +109,7 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
       <Choices
         options={q.options ?? []}
         math={q.section === "math"}
+        lang={itemLang(q).lang}
         value={round.answered ? (round.your_answer ?? null) : pick}
         disabled={round.answered}
         correct={round.answered ? round.correct_answer : undefined}

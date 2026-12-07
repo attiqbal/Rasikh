@@ -14,6 +14,8 @@ import { sectionName } from "@/lib/sections";
 import { levelNote, levelTag } from "@/lib/practice-level";
 import { useCurrentStudent } from "@/lib/current-student";
 import { correctAnswerText } from "@/lib/answer-text";
+import { useT } from "@/components/i18n-provider";
+import type { T } from "@/lib/i18n";
 
 type Summary = {
   total: number;
@@ -29,14 +31,16 @@ const testPace = (set: PracticeSet, section: string) =>
 
 /** Explanation split into short steps the student reveals one at a time. */
 function steps(text: string): string[] {
-  const parts = text.split(/(?<=[.!?])\s+(?=[A-Z0-9(])/).map((p) => p.trim()).filter(Boolean);
+  // Arabic sentences end in . ! or ؟ and start with an Arabic letter (WS1).
+  const parts = text.split(/(?<=[.!?؟])\s+(?=[A-Z0-9(\u0600-\u06FF])/).map((p) => p.trim()).filter(Boolean);
   return parts.length ? parts : [text];
 }
 
 export default function PracticeRun({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [set, setSet] = useState<PracticeSet | null>(null);
-  useTabTitle(set ? setTitle(set) : "Practice");
+  const t = useT();
+  useTabTitle(set ? setTitle(set, t) : t("nav.practice"));
   const [index, setIndex] = useState(0);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -54,7 +58,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
         const firstOpen = s.items.findIndex((i) => !i.answered);
         setIndex(firstOpen === -1 ? 0 : firstOpen);
       })
-      .catch((e) => setError(e instanceof ApiError ? e.message : "Could not load this set."));
+      .catch((e) => setError(e instanceof ApiError ? e.message : t("practice.loadFailed")));
   }, [id]);
 
   const item: PracticeItem | undefined = set?.items[index];
@@ -106,7 +110,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
       });
       setJustChecked(item.position);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not save that answer.");
+      setError(e instanceof ApiError ? e.message : t("practice.saveFailed"));
     } finally {
       setBusy(false);
     }
@@ -131,7 +135,8 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
       const t = e.target as HTMLElement;
       if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey) return;
       if (!item) return;
-      const k = e.key.toUpperCase();
+      // On an Arabic keyboard the letters of choices أ ب ج د pick A to D too (WS1).
+      const k = ({ "ا": "A", "أ": "A", "ب": "B", "ج": "C", "د": "D" } as Record<string, string>)[e.key] ?? e.key.toUpperCase();
       if (isMc && !item.answered && "ABCD".includes(k) && k.length === 1) setDraft(k);
       if (e.key === "Enter") {
         e.preventDefault();
@@ -150,7 +155,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
   );
 
   if (error && !set) return <ErrorNote message={error} />;
-  if (!set || !item) return <p>Loading…</p>;
+  if (!set || !item) return <p>{t("common.loading")}</p>;
   if (summary) return <Done summary={summary} studentSet={set} />;
 
   const q = item.question;
@@ -169,16 +174,16 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
   const actionBar = (
   <div data-action-bar={item.answered ? undefined : ""} className={item.answered ? "py-1" : "sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 md:bottom-0"}>
     {item.answered && frontier > index + 1 ? (
-      <Button className="w-full" onClick={() => go(frontier)}>Back to question {frontier + 1}</Button>
+      <Button className="w-full" onClick={() => go(frontier)}>{t("practice.backToQuestion", { n: frontier + 1 })}</Button>
     ) : item.answered ? (
-      <Button className="w-full" onClick={next}>{last ? "Finish" : "Next question"}</Button>
+      <Button className="w-full" onClick={next}>{last ? t("practice.finish") : t("practice.nextQuestion")}</Button>
     ) : (
       <Button className="w-full" onClick={check} disabled={!draft || busy}>
-        {busy ? "Checking…" : "Check answer"}
+        {busy ? t("practice.checking") : t("practice.checkAnswer")}
       </Button>
     )}
     <p className="mt-1 hidden text-center text-xs text-muted-foreground sm:block">
-      Tip: press A to D to choose and Enter to continue.
+      {t("practice.keyTip")}
     </p>
   </div>
   );
@@ -186,13 +191,13 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-3 rounded-[var(--radius-lg)] bg-card p-4">
         <div className="flex items-baseline justify-between gap-3">
-          <p className="eyebrow text-primary">{setTitle(set)}</p>
-          <p className="text-xs tabular-nums text-muted-foreground">{correctCount} correct of {answeredCount} answered</p>
+          <p className="eyebrow text-primary">{setTitle(set, t)}</p>
+          <p className="text-xs tabular-nums text-muted-foreground">{t("practice.correctOfAnswered", { correct: correctCount, answered: answeredCount })}</p>
         </div>
         <p className="font-display text-2xl text-heading" aria-live="polite">
-          Question {index + 1} <span className="text-muted-foreground">of {set.items.length}</span>
+          {t("practice.question", { n: index + 1 })} <span className="text-muted-foreground">{t("practice.ofTotal", { total: set.items.length })}</span>
         </p>
-        <Bar value={answeredCount} max={set.items.length} label="Questions answered" />
+        <Bar value={answeredCount} max={set.items.length} label={t("practice.questionsAnswered")} />
         {set.selection?.timed === true && !item.answered && (
           <PaceClock key={item.position} since={shownAt} target={testPace(set, q.section)} />
         )}
@@ -203,7 +208,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
       </div>
       {q.unreviewed && (
         <p className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
-          Draft question, not yet approved by a reviewer. Private testing only.
+          {t("practice.draftQuestion")}
         </p>
       )}
       <QuestionBody q={q} tools={{ key: `practice:${id}` }} />
@@ -223,24 +228,23 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
           <p className="flex items-center gap-2 font-display text-2xl leading-[0.95]" role="status">
             {item.correct ? (
               <>
-                <CheckCircle2 aria-hidden className="animate-pop text-success" /> Correct
+                <CheckCircle2 aria-hidden className="animate-pop text-success" /> {t("practice.correct")}
               </>
             ) : (
               <>
-                <XCircle aria-hidden className="text-danger" /> Not quite. The answer is {correctAnswerText(q, item.feedback?.correct_answer)}.
+                <XCircle aria-hidden className="text-danger" /> {t("practice.notQuite", { answer: correctAnswerText(q, item.feedback?.correct_answer) })}
               </>
             )}
           </p>
           {!item.correct && item.confidence === "sure" && (
             <p className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
-              You were sure about this one, so it is worth a second look. Mistakes we feel sure about
-              are the ones that stick best once we see why.
+              {t("practice.wasSure")}
             </p>
           )}
           {!item.correct && safety?.position === item.position && (
             <SafetyCard
               card={safety.card}
-              intro={safety.kind === "trap" ? `You fell for a trap` : "Stay safe next time"}
+              intro={safety.kind === "trap" ? t("practice.fellForTrap") : t("practice.staySafe")}
             />
           )}
           {explanation.slice(0, revealed).map((line, i) => (
@@ -248,9 +252,9 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
           ))}
           {revealed < explanation.length && (
             <div className="flex gap-2">
-              <Button variant="ghost" onClick={() => setRevealed(revealed + 1)}>Show next step</Button>
+              <Button variant="ghost" onClick={() => setRevealed(revealed + 1)}>{t("practice.nextStep")}</Button>
               <button className="min-h-11 px-2 text-sm font-semibold underline" onClick={() => setRevealed(explanation.length)}>
-                Show all
+                {t("practice.showAll")}
               </button>
             </div>
           )}
@@ -267,44 +271,45 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
 /** A clock for timed sets: time on this question against the test's pace. Display only. */
 function PaceClock({ since, target }: { since: number; target: number }) {
   const [now, setNow] = useState(() => Date.now());
+  const t = useT();
   useEffect(() => {
-    const t = window.setInterval(() => setNow(Date.now()), 500);
-    return () => window.clearInterval(t);
+    const timer = window.setInterval(() => setNow(Date.now()), 500);
+    return () => window.clearInterval(timer);
   }, []);
   const secs = Math.max(0, Math.floor((now - since) / 1000));
   const over = secs > target;
   const tone = secs <= target * 0.8 ? "bg-success" : !over ? "bg-warning" : "bg-danger";
   return (
-    <div className="flex items-center gap-3" role="timer" aria-label={`${secs} seconds on this question; test pace is about ${target} seconds`}>
+    <div className="flex items-center gap-3" role="timer" aria-label={t("practice.paceLabel", { secs, target })}>
       <span className={`font-display text-xl tabular-nums ${over ? "text-danger" : "text-heading"}`}>
         {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}
       </span>
       <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
         <span className={`block h-full rounded-full transition-[width] duration-500 ${tone}`} style={{ width: `${Math.min(100, (secs / target) * 100)}%` }} />
       </span>
-      <span className="text-xs text-muted-foreground">{over ? "Over test pace: pick your best answer and move on" : `Test pace ${target} s`}</span>
+      <span className="text-xs text-muted-foreground">{over ? t("practice.overPace") : t("practice.testPace", { target })}</span>
     </div>
   );
 }
 
 /** What this set is, from the selection the server stored when it was made. */
-function setTitle(set: PracticeSet): string {
+function setTitle(set: PracticeSet, t: T): string {
   const tag = levelTag(set.selection);
-  return tag ? `${baseTitle(set)} · ${tag}` : baseTitle(set);
+  return tag ? `${baseTitle(set, t)} · ${tag}` : baseTitle(set, t);
 }
 
-function baseTitle(set: PracticeSet): string {
+function baseTitle(set: PracticeSet, t: T): string {
   const sel = set.selection ?? {};
   if (typeof sel.unit_id === "string") {
     const unit = learningPath.subjects.flatMap((s) => s.units).find((u) => u.id === sel.unit_id);
-    return unit ? `Unit check · ${unit.title}` : "Unit check";
+    return unit ? `${t("practice.unitCheck")} · ${unit.title}` : t("practice.unitCheck");
   }
-  if (typeof sel.exercise_id === "string") return `Video practice · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : ""}`;
-  if (typeof sel.daily === "string") return "Daily set";
-  if (sel.timed === true) return `Timed · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : typeof sel.section === "string" ? sectionName(sel.section) : "Mixed"}`;
+  if (typeof sel.exercise_id === "string") return `${t("practice.videoPractice")} · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : ""}`;
+  if (typeof sel.daily === "string") return t("practice.dailySet");
+  if (sel.timed === true) return `${t("practice.timed")} · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : typeof sel.section === "string" ? sectionName(sel.section) : t("practice.mixed")}`;
   if (typeof sel.skill_id === "string") return skillName(sel.skill_id);
-  if (typeof sel.section === "string") return `${sectionName(sel.section)} practice`;
-  return "Mixed practice";
+  if (typeof sel.section === "string") return t("practice.sectionPractice", { section: sectionName(sel.section) });
+  return t("practice.mixedPractice");
 }
 
 /**
@@ -313,8 +318,9 @@ function baseTitle(set: PracticeSet): string {
  * later ones unlock in order (the first answer to each question is final).
  */
 function QuestionNav({ items, index, frontier, onGo }: { items: PracticeItem[]; index: number; frontier: number; onGo: (i: number) => void }) {
+  const t = useT();
   return (
-    <nav aria-label="Questions in this set">
+    <nav aria-label={t("practice.questionsInSet")}>
       <ol className="flex flex-wrap gap-1.5">
         {items.map((it, i) => {
           const open = it.answered || i === frontier;
@@ -325,7 +331,7 @@ function QuestionNav({ items, index, frontier, onGo }: { items: PracticeItem[]; 
                 onClick={() => onGo(i)}
                 disabled={!open}
                 aria-current={i === index ? "step" : undefined}
-                aria-label={`Question ${i + 1}: ${{ correct: "correct", missed: "missed", next: "not answered yet", locked: "locked" }[state]}`}
+                aria-label={t(`practice.dot.${state}`, { n: i + 1 })}
                 className={`grid size-8 place-items-center rounded-full text-xs font-bold sm:size-9 tabular-nums transition-transform ${
                   state === "correct" ? "bg-success text-background" : state === "missed" ? "bg-danger text-background" : state === "next" ? "border-2 border-primary text-heading" : "bg-muted text-muted-foreground"
                 } ${i === index ? "scale-110 ring-2 ring-heading ring-offset-2 ring-offset-card" : ""} disabled:cursor-not-allowed`}
@@ -341,28 +347,25 @@ function QuestionNav({ items, index, frontier, onGo }: { items: PracticeItem[]; 
 }
 
 type Confidence = "sure" | "think" | "guess";
-const CONFIDENCE: { value: Confidence; label: string }[] = [
-  { value: "sure", label: "Sure" },
-  { value: "think", label: "Think so" },
-  { value: "guess", label: "Guessing" },
-];
+const CONFIDENCE: Confidence[] = ["sure", "think", "guess"]; // labels: practice.confidence.*
 
 // Optional one-tap confidence before checking. A study aid only: it never changes marking.
 function ConfidencePicker({ value, onPick }: { value: Confidence | null; onPick: (c: Confidence | null) => void }) {
+  const t = useT();
   return (
-    <div role="group" aria-label="How sure are you? (optional)" className="flex flex-wrap items-center gap-2">
-      <span className="text-sm text-muted-foreground">How sure are you?</span>
+    <div role="group" aria-label={t("practice.howSureOptional")} className="flex flex-wrap items-center gap-2">
+      <span className="text-sm text-muted-foreground">{t("practice.howSure")}</span>
       {CONFIDENCE.map((c) => (
         <button
-          key={c.value}
+          key={c}
           type="button"
-          aria-pressed={value === c.value}
-          onClick={() => onPick(value === c.value ? null : c.value)}
+          aria-pressed={value === c}
+          onClick={() => onPick(value === c ? null : c)}
           className={`min-h-11 rounded-full border px-4 text-sm font-semibold ${
-            value === c.value ? "border-primary bg-primary text-primary-foreground" : "border-border"
+            value === c ? "border-primary bg-primary text-primary-foreground" : "border-border"
           }`}
         >
-          {c.label}
+          {t(`practice.confidence.${c}`)}
         </button>
       ))}
     </div>
@@ -372,6 +375,7 @@ function ConfidencePicker({ value, onPick }: { value: Confidence | null; onPick:
 function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
   const pct = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
   const student = useCurrentStudent();
+  const t = useT();
   const area = student ? `/app/s/${student.id}` : null;
   // The skill in this set that went worst, if any were missed: its lesson is the next step.
   const weakest = Object.entries(summary.by_skill)
@@ -379,31 +383,31 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
     .sort(([, a], [, b]) => a.correct / a.total - b.correct / b.total)[0]?.[0];
   return (
     <div className="flex flex-col items-center gap-5 text-center">
-      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Set done</h1>
+      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("practice.setDone")}</h1>
       <Ring value={summary.correct} max={summary.total} size={160}>
         <p className="font-display text-4xl font-light tabular-nums">{pct}%</p>
-        <p className="text-sm text-muted-foreground">{summary.correct} of {summary.total}</p>
+        <p className="text-sm text-muted-foreground">{t("practice.nOfTotal", { n: summary.correct, total: summary.total })}</p>
       </Ring>
       {summary.answered < summary.total && (
-        <p className="text-muted-foreground">{summary.total - summary.answered} left unanswered.</p>
+        <p className="text-muted-foreground">{t("practice.leftUnanswered", { n: summary.total - summary.answered })}</p>
       )}
       {summary.pace?.median_seconds != null && summary.pace.target_seconds != null && (
         <Card className="w-full text-start">
-          <p className="eyebrow text-primary">Your pace</p>
+          <p className="eyebrow text-primary">{t("practice.yourPace")}</p>
           <p className="font-display text-3xl text-heading">
-            {summary.pace.median_seconds} s <span className="text-muted-foreground">a question</span>
+            {t("practice.seconds", { s: summary.pace.median_seconds })} <span className="text-muted-foreground">{t("practice.aQuestion")}</span>
           </p>
           <p className="text-sm text-muted-foreground">
             {summary.pace.median_seconds > summary.pace.target_seconds
-              ? `The test allows about ${summary.pace.target_seconds} s. Try a timed set on these skills to close the gap.`
+              ? t("practice.paceSlow", { target: summary.pace.target_seconds })
               : pct >= 70
-                ? `Within the test's pace of about ${summary.pace.target_seconds} s. Keep accuracy up at this speed.`
-                : `The test allows about ${summary.pace.target_seconds} s, so you have time in hand. Slow down, read each question to the end, and aim for accuracy first.`}
+                ? t("practice.paceGood", { target: summary.pace.target_seconds })
+                : t("practice.paceFast", { target: summary.pace.target_seconds })}
           </p>
         </Card>
       )}
       <Card className="w-full text-start">
-        <h2 className="mb-3 font-display text-2xl leading-[0.95]">By skill</h2>
+        <h2 className="mb-3 font-display text-2xl leading-[0.95]">{t("practice.bySkill")}</h2>
         <ul className="flex flex-col gap-3">
           {Object.entries(summary.by_skill).map(([skill, v]) => (
             <li key={skill} className="flex flex-col gap-1">
@@ -411,7 +415,7 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
                 <span>{skillName(skill)}</span>
                 <span className="tabular-nums">{v.correct}/{v.total}</span>
               </div>
-              <Bar value={v.correct} max={v.total} label={`${skillName(skill)} correct`} />
+              <Bar value={v.correct} max={v.total} label={t("practice.skillCorrect", { skill: skillName(skill) })} />
             </li>
           ))}
         </ul>
@@ -419,23 +423,23 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
       <div className="flex w-full flex-col gap-2">
         {summary.correct < summary.answered && (
           <p className="text-sm text-muted-foreground">
-            Questions you missed are now flashcards, so they come back until they stick.
+            {t("practice.missedAreCards")}
           </p>
         )}
         {area && weakest && (
           <a href={`${area}/lessons/LESSON-${weakest}`} className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-primary px-5 font-semibold">
-            Read the lesson: {skillName(weakest)}
+            {t("practice.readLesson", { skill: skillName(weakest) })}
           </a>
         )}
         <a href={area ? `${area}/practice` : "/app/practice"} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
-          Another set
+          {t("practice.anotherSet")}
         </a>
         {area && (
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-1">
-            <a href={`${area}/lessons`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Your learning path</a>
-            <a href={`${area}/cards`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Review flashcards</a>
-            <a href={`${area}/skills`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Skill map</a>
-            <a href={area} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Home</a>
+            <a href={`${area}/lessons`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("practice.learningPath")}</a>
+            <a href={`${area}/cards`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("practice.reviewCards")}</a>
+            <a href={`${area}/skills`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("practice.skillMap")}</a>
+            <a href={area} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("nav.home")}</a>
           </div>
         )}
       </div>
