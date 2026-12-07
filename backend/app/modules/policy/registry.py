@@ -39,6 +39,7 @@ NEVER: dict[str, str] = {
     "practice_as_evidence": "practice signals are never reported evidence (red-team C1)",
     "wellbeing_export": "wellbeing answers never leave the school",
     "legal_privacy": "legal privacy duties are not optional",
+    "certificate_prediction": "Rasikh never predicts a pupil's certificate percentage (WS6)",
 }
 
 KEY_RE = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$")
