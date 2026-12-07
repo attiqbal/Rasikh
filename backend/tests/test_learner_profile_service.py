@@ -345,7 +345,7 @@ def test_teacher_overrides_are_stored_and_respected(world: World, session: Sessi
     assert out["statuses"].get("teacher_kept") == 1
     d = session.scalar(select(FocusDraw).where(FocusDraw.pupil_id == p))
     assert d is not None and d.status == "teacher_kept" and d.picks  # still logged
-    active = w.loop.active_focus(SCHOOL, p)
+    active = w.loop.active_focus(SCHOOL, p, "arabic")
     assert [(f.standard_id, f.set_by) for f in active] == [(w.standards[3], "teacher")]
     assert w.svc.pupil_view(p, CLASS, NOW)["focus"][0]["set_by"] == "teacher"
 

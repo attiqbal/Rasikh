@@ -443,7 +443,7 @@ def test_teacher_decides_focus_and_rasikh_does_not_override(world: World,
     a = w.svc.assign_check(w.teacher, CLASS, win, opens_at=None, closes_at=None,
                            client_key="diag", now=T0)
     _sit(w, p, a.id, right=0, now=T0 + timedelta(hours=1))
-    assert [f.standard_id for f in w.svc.my_focus(p, CLASS)] == [STANDARDS[2]]
+    assert [f.standard_id for f in w.svc.my_focus(p, CLASS, "arabic")] == [STANDARDS[2]]
 
 
 def test_other_schools_and_other_pupils_are_refused(world: World) -> None:

@@ -50,6 +50,9 @@ from app.modules.tenancy.query import scoped
 from app.modules.tenancy.scopes import AUTHORITY_LEVELS, Level
 
 STAFF = (Role.TEACHER, Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN)
+# The learner profile is still Arabic-only: every read from the loop names this subject, so
+# English, maths, science and computing work never shapes an Arabic profile. Making the
+# profile per subject is a follow-up (Phase 3).
 SUBJECT = "arabic"
 LOOKBACK_DAYS = 120  # answers older than this do not shape this week's profile
 FORTNIGHT_EPOCH = date(2023, 1, 1)  # a Sunday; fortnights count from here
@@ -157,7 +160,7 @@ class LearnerProfileService:
             FocusDraw.organisation_id, {org})))
         todo = [p for p in pupils if p not in done]
         evidence = self._evidence(org, todo, now)
-        below = self._below_minimum_latest(self.loop.check_results_for(org, todo))
+        below = self._below_minimum_latest(self.loop.check_results_for(org, todo, SUBJECT))
         statuses: dict[str, int] = {}
         for p in todo:
             ev = evidence.get(p, [])
@@ -177,14 +180,15 @@ class LearnerProfileService:
                 weights=self.standards.weights(related),
                 dependents=self.standards.dependents(related))
             d = focus_rule.draw(p, week, scored, count, signals.read(ev))
-            current = self.loop.active_focus(org, p)
+            current = self.loop.active_focus(org, p, SUBJECT)
             if any(f.set_by == "teacher" for f in current):
                 status = "teacher_kept"
             elif approve_first:
                 status = "awaiting_teacher"
             else:
                 applied = self.loop.apply_rasikh_focus(
-                    org, p, [(x.standard_id, x.reason) for x in d.picks], d.method_version, now)
+                    org, p, SUBJECT, [(x.standard_id, x.reason) for x in d.picks],
+                    d.method_version, now)
                 status = "applied" if applied else "teacher_kept"
             statuses[status] = statuses.get(status, 0) + 1
             self.db.add(FocusDraw(
@@ -203,8 +207,8 @@ class LearnerProfileService:
     def _evidence(self, org: UUID, pupils: Sequence[UUID], now: datetime
                   ) -> dict[UUID, list[mastery.Evidence]]:
         out: dict[UUID, list[mastery.Evidence]] = {}
-        rows: list[EvidenceRow] = self.loop.evidence_for(org, pupils,
-                                                         now - timedelta(days=LOOKBACK_DAYS))
+        rows: list[EvidenceRow] = self.loop.evidence_for(
+            org, pupils, now - timedelta(days=LOOKBACK_DAYS), SUBJECT)
         for r in rows:
             out.setdefault(r.pupil_id, []).append(mastery.Evidence(
                 r.standard_id, r.is_correct, r.at, r.difficulty, r.hints_used, r.rapid_guess,
@@ -234,7 +238,8 @@ class LearnerProfileService:
             if p in waiting:
                 out[p] = [(UUID(x["standard_id"]), x["reason"]) for x in waiting[p].picks]
             else:
-                out[p] = [(f.standard_id, f.reason) for f in self.loop.active_focus(org, p)]
+                out[p] = [(f.standard_id, f.reason)
+                          for f in self.loop.active_focus(org, p, SUBJECT)]
         return out
 
     def _suggest(self, c: SchoolClass, chain: ScopeChain, week: date,
@@ -282,7 +287,7 @@ class LearnerProfileService:
             raise Refused("this suggestion does not wait for approval")
         if approve:
             ok = self.loop.apply_rasikh_focus(
-                c.organisation_id, pupil_id,
+                c.organisation_id, pupil_id, SUBJECT,
                 [(UUID(x["standard_id"]), x["reason"]) for x in d.picks], d.method_version, now)
             d.status = "approved" if ok else "teacher_kept"
         else:
@@ -333,7 +338,7 @@ class LearnerProfileService:
         org = c.organisation_id
         pool = self._pool(c, chain)
         tracks = {p: self._track(org, p) for p in set(pool) | set(for_pupils)}
-        results = self.loop.check_results_for(org, sorted(tracks, key=str))
+        results = self.loop.check_results_for(org, sorted(tracks, key=str), SUBJECT)
         lv = growth.levels((r.pupil_id, r.sitting_id, r.window_id, r.ended_at, r.share, r.n)
                            for r in results)
         out: dict[UUID, growth.Growth] = {}
@@ -415,7 +420,7 @@ class LearnerProfileService:
             .order_by(FocusDraw.week_start.desc()).limit(1))
         why = {x["standard_id"]: x for x in (latest.picks if latest else [])}
         out = []
-        for f in self.loop.active_focus(c.organisation_id, pupil_id):
+        for f in self.loop.active_focus(c.organisation_id, pupil_id, SUBJECT):
             p = why.get(str(f.standard_id)) if f.set_by == "rasikh" else None
             out.append({"standard_id": str(f.standard_id), "reason": f.reason,
                         "set_by": f.set_by, "practice_kind": p["practice_kind"] if p else None,
@@ -479,7 +484,7 @@ class LearnerProfileService:
     def _recheck_history(self, org: UUID, pupils: Sequence[UUID], profile: bands.BandProfile
                          ) -> dict[UUID, dict[UUID, list[bool]]]:
         out: dict[UUID, dict[UUID, list[bool]]] = {}
-        for r in self.loop.check_results_for(org, pupils):
+        for r in self.loop.check_results_for(org, pupils, SUBJECT):
             if r.kind != "recheck" or r.band is None:
                 continue
             secure = r.band < profile.focus_from_band and not r.low_n

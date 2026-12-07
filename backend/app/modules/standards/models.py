@@ -29,6 +29,13 @@ from app.db import Base, created_at_col, uuid_pk
 
 PROVENANCES = "('official','placeholder','unofficial_mapping')"
 TEXT_STATUSES = "('verified','machine_extracted','placeholder')"
+# Grades 11-12 tracks. "literary" is the humanities track in every subject's file.
+STREAMS = "('literary','scientific','technical')"
+LANGUAGES = "('ar','en')"
+# A name or statement needs at least one language: the English, science and computing
+# documents are published in English only.
+NAMED = "name_ar is not null or name_en is not null"
+WORDED = "text_ar is not null or text_en is not null"
 
 
 class Framework(Base):
@@ -37,6 +44,7 @@ class Framework(Base):
         CheckConstraint(f"provenance in {PROVENANCES}", name="provenance"),
         CheckConstraint(f"text_status in {TEXT_STATUSES}", name="text_status"),
         CheckConstraint("track is null or track in ('native','additional')", name="track"),
+        CheckConstraint(f"language in {LANGUAGES}", name="language"),
         # An official framework always cites its source (placeholder guard).
         CheckConstraint("provenance <> 'official' or source is not null", name="official_source"),
     )
@@ -51,6 +59,8 @@ class Framework(Base):
     provenance: Mapped[str] = mapped_column(String(20))
     # Whether the wording has been proof-read against the source (machine_extracted until then).
     text_status: Mapped[str] = mapped_column(String(20))
+    # The language the source is written in, so screens know which wording is official.
+    language: Mapped[str] = mapped_column(String(2), default="ar", server_default="ar")
     source: Mapped[dict[str, Any] | None] = mapped_column(JSONB)  # publisher, url, year, pages
     domain_weights: Mapped[dict[str, Any] | None] = mapped_column(JSONB)  # per band, from source
     content_hash: Mapped[str] = mapped_column(String(64))  # of the imported file
@@ -59,13 +69,14 @@ class Framework(Base):
 
 class Domain(Base):
     __tablename__ = "standards_domains"
-    __table_args__ = (UniqueConstraint("framework_id", "code"),)
+    __table_args__ = (UniqueConstraint("framework_id", "code"),
+                      CheckConstraint(NAMED, name="named"))
 
     id: Mapped[uuid.UUID] = uuid_pk()
     framework_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("standards_frameworks.id", ondelete="CASCADE"), index=True)
     code: Mapped[str] = mapped_column(String(32))  # reading
-    name_ar: Mapped[str] = mapped_column(Text)
+    name_ar: Mapped[str | None] = mapped_column(Text)  # English-only sources may lack one
     name_en: Mapped[str | None] = mapped_column(Text)
     position: Mapped[int] = mapped_column(SmallInteger)
 
@@ -74,7 +85,8 @@ class Strand(Base):
     """A strand (محور) of a domain. Numbering restarts per grade band in the Arabic standards."""
 
     __tablename__ = "standards_strands"
-    __table_args__ = (UniqueConstraint("framework_id", "band", "number"),)
+    __table_args__ = (UniqueConstraint("framework_id", "band", "number"),
+                      CheckConstraint(NAMED, name="named"))
 
     id: Mapped[uuid.UUID] = uuid_pk()
     framework_id: Mapped[uuid.UUID] = mapped_column(
@@ -83,7 +95,7 @@ class Strand(Base):
         Uuid, ForeignKey("standards_domains.id", ondelete="CASCADE"))
     band: Mapped[str] = mapped_column(String(8))  # KG-3, 4-6, 7-12
     number: Mapped[int] = mapped_column(SmallInteger)
-    name_ar: Mapped[str] = mapped_column(Text)
+    name_ar: Mapped[str | None] = mapped_column(Text)
     name_en: Mapped[str | None] = mapped_column(Text)
 
 
@@ -92,7 +104,8 @@ class Standard(Base):
     __table_args__ = (
         UniqueConstraint("framework_id", "code"),
         CheckConstraint("grade between 0 and 12", name="grade"),  # 0 is KG
-        CheckConstraint("stream is null or stream in ('literary','scientific')", name="stream"),
+        CheckConstraint(f"stream is null or stream in {STREAMS}", name="stream"),
+        CheckConstraint(WORDED, name="worded"),
         CheckConstraint("weight is null or (weight >= 0 and weight <= 1)", name="weight"),
         CheckConstraint(f"weight_provenance is null or weight_provenance in {PROVENANCES}",
                         name="weight_provenance"),
@@ -108,7 +121,7 @@ class Standard(Base):
     stream: Mapped[str | None] = mapped_column(String(12))  # grades 11-12 only
     number: Mapped[int] = mapped_column(SmallInteger)
     position: Mapped[int] = mapped_column(Integer)  # order in the source
-    text_ar: Mapped[str] = mapped_column(Text)
+    text_ar: Mapped[str | None] = mapped_column(Text)
     text_en: Mapped[str | None] = mapped_column(Text)
     # Importance within its grade (sums to 1 per grade and stream where set). Feeds WS9's
     # learner model; never a score.
@@ -121,14 +134,15 @@ class Outcome(Base):
     """A learning outcome (نتاج تعلم) under a standard."""
 
     __tablename__ = "standards_outcomes"
-    __table_args__ = (UniqueConstraint("standard_id", "number"),)
+    __table_args__ = (UniqueConstraint("standard_id", "number"),
+                      CheckConstraint(WORDED, name="worded"))
 
     id: Mapped[uuid.UUID] = uuid_pk()
     standard_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("standards_standards.id", ondelete="CASCADE"), index=True)
     code: Mapped[str] = mapped_column(String(40), index=True)  # AR.G03.09.02.01
     number: Mapped[int] = mapped_column(SmallInteger)
-    text_ar: Mapped[str] = mapped_column(Text)
+    text_ar: Mapped[str | None] = mapped_column(Text)
     text_en: Mapped[str | None] = mapped_column(Text)
 
 

@@ -27,6 +27,7 @@ class ItemsByStandard(Protocol):
 
     def practice_items(self, standard_id: UUID) -> Sequence[UUID]: ...
     def prerequisites(self, standard_id: UUID) -> Sequence[UUID]: ...
+    def subjects_of(self, standard_ids: Sequence[UUID]) -> dict[UUID, str]: ...
 
 
 class StandardsItems:
@@ -40,3 +41,6 @@ class StandardsItems:
 
     def prerequisites(self, standard_id: UUID) -> Sequence[UUID]:
         return [s.id for s in self.standards.prerequisites(standard_id)]
+
+    def subjects_of(self, standard_ids: Sequence[UUID]) -> dict[UUID, str]:
+        return self.standards.subjects_of(standard_ids)

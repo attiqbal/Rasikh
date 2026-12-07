@@ -22,3 +22,4 @@ Rules:
 | r0005 | WS1 | Language preference on accounts; per-item language and direction |
 | r0006 | WS9 | Learner profile: weekly study-aid mastery snapshots, logged focus draws, class and small-group suggestions; adds the focus reason `review` to `learning_loop_focus` |
 | r0007 | WS10 | National and regional aggregates and suppression records (reserved; after WS5) |
+| r0008 | Phase 3 subjects | Standards worded in English or Arabic (`language` per framework, Arabic text optional when English is given), the `technical` stream; learning-loop assignments, sittings and focus carry their subject |

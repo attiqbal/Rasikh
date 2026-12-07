@@ -20,6 +20,9 @@ class Framework:
     provenance: Provenance
     source_ref: str | None  # citation for official frameworks
     text_status: str = "verified"  # machine_extracted until proof-read against the source
+    language: str = "ar"  # the language the source is written in
+    title_ar: str | None = None
+    title_en: str | None = None
 
 
 @dataclass(frozen=True)
@@ -28,9 +31,9 @@ class Standard:
     framework_id: UUID
     code: str  # e.g. "AR.G05.08.03"
     grade: int  # 0 is KG
-    title_ar: str
+    title_ar: str | None  # None when the source is English only
     title_en: str | None
-    stream: str | None = None  # grades 11-12: literary or scientific
+    stream: str | None = None  # grades 11-12: literary, scientific or technical
     domain: str | None = None  # domain code, e.g. "reading"
     weight: float | None = None  # importance within the grade; never a score
 
@@ -66,7 +69,7 @@ def _framework(row: m.Framework) -> Framework:
     src = row.source or {}
     ref = ", ".join(str(src[k]) for k in ("publisher", "year", "url") if src.get(k)) or None
     return Framework(row.id, row.code, row.subject, Provenance(row.provenance), ref,
-                     row.text_status)
+                     row.text_status, row.language, row.title_ar, row.title_en)
 
 
 def _standard(row: m.Standard, domain: str | None = None) -> Standard:
@@ -109,8 +112,9 @@ class SqlStandardsService:
         return rows[0] if rows else None
 
     def outcomes(self, standard_id: UUID) -> Sequence[tuple[str, str]]:
-        """(code, Arabic text) of a standard's learning outcomes, in order."""
-        return [(o.code, o.text_ar) for o in self.db.scalars(
+        """(code, text) of a standard's learning outcomes, in order: the Arabic wording where
+        there is one, else the English (English-only sources)."""
+        return [(o.code, o.text_ar or o.text_en or "") for o in self.db.scalars(
             select(m.Outcome).where(m.Outcome.standard_id == standard_id)
             .order_by(m.Outcome.number))]
 
@@ -133,6 +137,21 @@ class SqlStandardsService:
                 .where(m.Prerequisite.standard_id == standard_id)
                 .order_by(m.Standard.grade, m.Standard.code))
         return self._rows(stmt)
+
+    def frameworks_for(self, subject: str) -> Sequence[Framework]:
+        rows = self.db.scalars(select(m.Framework).where(m.Framework.subject == subject)
+                               .order_by(m.Framework.code))
+        return [_framework(r) for r in rows]
+
+    def subjects_of(self, standard_ids: Iterable[UUID]) -> dict[UUID, str]:
+        """Standard id -> the subject of its framework (unknown ids are left out)."""
+        ids = list(set(standard_ids))
+        if not ids:
+            return {}
+        rows = self.db.execute(select(m.Standard.id, m.Framework.subject)
+                               .join(m.Framework, m.Framework.id == m.Standard.framework_id)
+                               .where(m.Standard.id.in_(ids))).all()
+        return {sid: subject for sid, subject in rows}
 
     def by_ids(self, standard_ids: Iterable[UUID]) -> Sequence[Standard]:
         """The standards with these ids (unknown ids are skipped), ordered by code."""
