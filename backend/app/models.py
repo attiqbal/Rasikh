@@ -8,6 +8,7 @@ from app.modules.billing import models as billing_models
 from app.modules.identity import models as identity_models
 from app.modules.learn import models as learn_models
 from app.modules.learning_loop import models as learning_loop_models
+from app.modules.national import models as national_models
 from app.modules.question_bank import models as question_bank_models
 from app.modules.reports import models as reports_models
 from app.modules.scoring import models as scoring_models
@@ -23,6 +24,7 @@ __all__ = [
     "identity_models",
     "learn_models",
     "learning_loop_models",
+    "national_models",
     "question_bank_models",
     "reports_models",
     "scoring_models",

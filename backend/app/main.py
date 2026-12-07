@@ -15,6 +15,7 @@ from app.modules.identity.api import router as identity_router
 from app.modules.learn.api import router as learn_router
 from app.modules.learn.deck_api import router as decks_router
 from app.modules.learn.traps_api import router as traps_router
+from app.modules.national.api import router as national_router
 from app.modules.standards.api import router as standards_router
 from app.modules.study_planner.api import router as study_plan_router
 
@@ -48,6 +49,7 @@ app.include_router(tutor_router)
 app.include_router(privacy_router)
 app.include_router(study_plan_router)
 app.include_router(standards_router)
+app.include_router(national_router)
 app.include_router(billing_router)
 app.include_router(payments_router)
 app.include_router(stripe_webhook_router)

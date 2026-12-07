@@ -21,4 +21,4 @@ Rules:
 | r0004 | WS5 | Reports: period-end snapshots (versioned, settings and integrity), aggregate cells, frozen per-pupil results (school only), exclusions, teacher pack views, support plans and history, self-review notes |
 | r0005 | WS1 | Language preference on accounts; per-item language and direction |
 | r0006 | WS9 | Learner model (reserved; not built yet) |
-| r0007 | WS10 | National and regional aggregates and suppression records (reserved; after WS5) |
+| r0007 | WS10 | National releases (versioned, real or synthetic) and their figures by nation, region, curriculum, voucher, school type and school, with hidden-figure records |

@@ -8,6 +8,7 @@ SETTINGS_MODULES = (
     "app.modules.standards.settings",
     "app.modules.learning_loop.settings",
     "app.modules.reports.settings",
+    "app.modules.national.settings",
 )
 
 

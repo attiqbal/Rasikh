@@ -136,3 +136,15 @@ forbidden_modules = [
   "app.modules.schools",
   "app.modules.billing",
 ]
+
+# Rasikh (WS10) contract: the national view reads school aggregates only. It may not reach the
+# learning loop (pupil sittings and answers, wellbeing) or any AI.
+[[tool.importlinter.contracts]]
+name = "the national view reads aggregates only: no learning loop, no AI"
+type = "forbidden"
+source_modules = ["app.modules.national"]
+forbidden_modules = [
+  "app.modules.learning_loop",
+  "app.modules.ai_gateway",
+  "app.modules.essay_marking",
+]
