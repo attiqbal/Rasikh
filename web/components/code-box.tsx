@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Ticket } from "lucide-react";
 import type { SitePackage } from "@/lib/packages";
+import { useT } from "@/components/i18n-provider";
 
 /**
  * "Have a voucher code?" on the public Packages page. Codes are checked by the server for a
@@ -11,6 +12,7 @@ import type { SitePackage } from "@/lib/packages";
  */
 export function CodeBox({ packages }: { packages: SitePackage[] }) {
   const sold = packages.filter((p) => p.kind !== "free");
+  const t = useT();
   const [code, setCode] = useState("");
   const [pkg, setPkg] = useState(sold.find((p) => p.highlight)?.id ?? sold[0]?.id ?? "");
   return (
@@ -24,12 +26,12 @@ export function CodeBox({ packages }: { packages: SitePackage[] }) {
           <Ticket className="size-5" />
         </span>
         <span>
-          <span id="code-title" className="block font-semibold text-heading">Have a voucher code?</span>
-          <span className="text-sm text-muted-foreground">From a school, a gift or us.</span>
+          <span id="code-title" className="block font-semibold text-heading">{t("codeBox.title")}</span>
+          <span className="text-sm text-muted-foreground">{t("codeBox.from")}</span>
         </span>
       </div>
       <label className="grid flex-1 gap-1.5 text-sm font-medium text-heading">
-        Code
+        {t("codeBox.code")}
         <input
           name="code"
           value={code}
@@ -38,12 +40,13 @@ export function CodeBox({ packages }: { packages: SitePackage[] }) {
           autoComplete="off"
           spellCheck={false}
           maxLength={40}
-          placeholder="e.g. SCHOOL-2026"
+          placeholder={t("codeBox.placeholder")}
+          dir="ltr"
           className="min-h-12 rounded-full border-2 border-border bg-background px-5 font-mono uppercase tracking-wider text-heading placeholder:normal-case placeholder:tracking-normal placeholder:text-muted-foreground"
         />
       </label>
       <label className="grid gap-1.5 text-sm font-medium text-heading md:w-56">
-        For
+        {t("codeBox.for")}
         <select
           name="package"
           value={pkg}
@@ -56,7 +59,7 @@ export function CodeBox({ packages }: { packages: SitePackage[] }) {
         </select>
       </label>
       <button type="submit" className="min-h-12 rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:brightness-105">
-        Use code
+        {t("codeBox.use")}
       </button>
     </form>
   );

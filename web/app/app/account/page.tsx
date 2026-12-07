@@ -5,6 +5,9 @@ import { ApiError, post } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { PageTitle } from "@/components/app-nav";
 import { Button, Card, ErrorNote, Field, PasswordField } from "@/components/ui";
+import { useT } from "@/components/i18n-provider";
+import { richT } from "@/components/rich-t";
+import { SITE_NAME } from "@/lib/site";
 
 // "Sign-in and security": change the password or the sign-in email. Both ask for the current
 // password again, so a phone left unlocked cannot take the account over. A new email must be
@@ -12,11 +15,12 @@ import { Button, Card, ErrorNote, Field, PasswordField } from "@/components/ui";
 
 export default function Account() {
   const { me } = useMe();
+  const t = useT();
   const hasPassword = me.has_password ?? true;
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle eyebrow="Account" title="Sign-in and security">
-        Change your password or the email you sign in with. Students and children are looked after from your family page.
+      <PageTitle eyebrow={t("nav.account")} title={t("nav.security")}>
+        {t("account.intro")}
       </PageTitle>
       {hasPassword ? (
         <>
@@ -25,10 +29,12 @@ export default function Account() {
         </>
       ) : (
         <Card className="flex flex-col gap-2">
-          <h2 className="text-xl font-semibold text-heading">You sign in with Google</h2>
+          <h2 className="text-xl font-semibold text-heading">{t("account.google")}</h2>
           <p className="text-muted-foreground">
-            There is no Examutor password to change, and your sign-in email is the one on your Google account. To set a
-            password too, use <a href="/reset-password" className="font-semibold text-primary underline">Forgot your password</a> with {me.email}.
+            {richT(t("account.googleBody", { name: SITE_NAME }), {
+              forgot: <a href="/reset-password" className="font-semibold text-primary underline">{t("account.forgot")}</a>,
+              email: <span dir="ltr">{me.email}</span>,
+            })}
           </p>
         </Card>
       )}
@@ -38,6 +44,7 @@ export default function Account() {
 
 function ChangePassword() {
   const [current, setCurrent] = useState("");
+  const t = useT();
   const [next, setNext] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -53,7 +60,7 @@ function ChangePassword() {
       setNext("");
       setDone(true);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not change the password. Try again.");
+      setError(err instanceof ApiError ? err.message : t("account.passwordFailed"));
     } finally {
       setBusy(false);
     }
@@ -61,16 +68,16 @@ function ChangePassword() {
   return (
     <Card>
       <form onSubmit={submit} className="flex flex-col gap-4">
-        <h2 className="text-xl font-semibold text-heading">Change your password</h2>
-        <PasswordField label="Current password" autoComplete="current-password" required value={current} onChange={(e) => setCurrent(e.target.value)} />
-        <PasswordField label="New password" autoComplete="new-password" required minLength={15} hint="At least 15 characters. A few random words work well." value={next} onChange={(e) => setNext(e.target.value)} />
+        <h2 className="text-xl font-semibold text-heading">{t("account.changePassword")}</h2>
+        <PasswordField label={t("account.currentPassword")} autoComplete="current-password" required value={current} onChange={(e) => setCurrent(e.target.value)} />
+        <PasswordField label={t("account.newPassword")} autoComplete="new-password" required minLength={15} hint={t("account.passwordHint")} value={next} onChange={(e) => setNext(e.target.value)} />
         <ErrorNote message={error} />
         {done && (
           <p role="status" className="text-sm text-success">
-            Password changed. Your other devices are signed out and we sent you an email to confirm.
+            {t("account.passwordChanged")}
           </p>
         )}
-        <Button disabled={busy} className="sm:w-fit">{busy ? "Saving…" : "Change password"}</Button>
+        <Button disabled={busy} className="sm:w-fit">{busy ? t("account.saving") : t("account.changePasswordButton")}</Button>
       </form>
     </Card>
   );
@@ -78,6 +85,7 @@ function ChangePassword() {
 
 function ChangeEmail({ current }: { current: string }) {
   const [email, setEmail] = useState("");
+  const t = useT();
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState<string | null>(null);
@@ -91,7 +99,7 @@ function ChangeEmail({ current }: { current: string }) {
       setSent(email);
       setPassword("");
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not change the email. Try again.");
+      setError(err instanceof ApiError ? err.message : t("account.emailFailed"));
     } finally {
       setBusy(false);
     }
@@ -99,17 +107,17 @@ function ChangeEmail({ current }: { current: string }) {
   return (
     <Card>
       <form onSubmit={submit} className="flex flex-col gap-4">
-        <h2 className="text-xl font-semibold text-heading">Change your sign-in email</h2>
-        <p className="break-all text-sm text-muted-foreground">Now: {current}</p>
-        <Field label="New email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        <PasswordField label="Your password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+        <h2 className="text-xl font-semibold text-heading">{t("account.changeEmail")}</h2>
+        <p className="break-all text-sm text-muted-foreground">{t("account.now")} <span dir="ltr">{current}</span></p>
+        <Field label={t("account.newEmail")} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        <PasswordField label={t("account.yourPassword")} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         <ErrorNote message={error} />
         {sent && (
           <p role="status" className="text-sm text-success">
-            We sent a link to {sent}. Open it to confirm. Until you do, your old email keeps working. After you confirm you sign in again with the new one.
+            {richT(t("account.emailSent"), { email: <span dir="ltr">{sent}</span> })}
           </p>
         )}
-        <Button disabled={busy} className="sm:w-fit">{busy ? "Sending…" : "Send confirmation link"}</Button>
+        <Button disabled={busy} className="sm:w-fit">{busy ? t("examiner.sending") : t("account.sendLink")}</Button>
       </form>
     </Card>
   );

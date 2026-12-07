@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ApiError, newKey, post } from "@/lib/api";
 import { Button } from "./ui";
+import { useT } from "@/components/i18n-provider";
 
 type Reply = { reply: string; source: string; outcome: string };
 
@@ -27,6 +28,7 @@ export function LessonAsk({
   startOpen?: boolean;
 }) {
   const [open, setOpen] = useState(startOpen);
+  const t = useT();
   const [turns, setTurns] = useState<{ q: string; a: string; stored: boolean }[]>([]);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
@@ -43,10 +45,10 @@ export function LessonAsk({
         { block, message: q },
         newKey("lesson-ask"),
       );
-      setTurns((t) => [...t, { q, a: r.reply, stored: r.source === "stored" }]);
+      setTurns((prev) => [...prev, { q, a: r.reply, stored: r.source === "stored" }]);
       setMsg("");
     } catch (e) {
-      setNote(e instanceof ApiError ? e.message : "The tutor could not answer. Try again.");
+      setNote(e instanceof ApiError ? e.message : t("ask.failed"));
     } finally {
       setBusy(false);
     }
@@ -55,42 +57,42 @@ export function LessonAsk({
   if (!available) {
     return (
       <p className="text-sm text-muted-foreground">
-        {reason ?? "The tutor is not available right now."}
+        {reason ?? t("ask.unavailable")}
       </p>
     );
   }
   if (!open) {
     return (
       <Button variant="ghost" onClick={() => setOpen(true)}>
-        Ask tutor
+        {t("ask.askTutor")}
       </Button>
     );
   }
   return (
-    <section aria-label="Ask the tutor" className={startOpen ? "flex flex-col gap-3" : "flex flex-col gap-3 rounded-md border border-border p-4"}>
-      {!startOpen && <h2 className="font-semibold">Ask about this lesson</h2>}
-      {turns.map((t, i) => (
+    <section aria-label={t("ask.section")} className={startOpen ? "flex flex-col gap-3" : "flex flex-col gap-3 rounded-md border border-border p-4"}>
+      {!startOpen && <h2 className="font-semibold">{t("ask.title")}</h2>}
+      {turns.map((turn, i) => (
         <div key={i} className="flex flex-col gap-1">
-          <p className="text-sm text-muted-foreground">You: {t.q}</p>
-          <p className="whitespace-pre-wrap">{t.a}</p>
-          {t.stored && <p className="text-xs text-muted-foreground">The AI could not answer, so this comes from the lesson text.</p>}
+          <p className="text-sm text-muted-foreground">{t("ask.you", { q: turn.q })}</p>
+          <p className="whitespace-pre-wrap">{turn.a}</p>
+          {turn.stored && <p className="text-xs text-muted-foreground">{t("ask.stored")}</p>}
         </div>
       ))}
       {note && <p role="alert" className="text-sm text-danger">{note}</p>}
       <input
-        aria-label="Your question about this lesson"
+        aria-label={t("ask.input")}
         value={msg}
         maxLength={600}
         onChange={(e) => setMsg(e.target.value)}
         onKeyDown={(e) => { if (e.key === "Enter") void send(); }}
-        placeholder="What part is confusing?"
+        placeholder={t("ask.placeholder")}
         className="min-h-11 rounded-sm border border-border bg-background px-3 text-heading"
       />
-      <Button onClick={send} disabled={busy || !msg.trim()}>{busy ? "Thinking…" : "Ask"}</Button>
+      <Button onClick={send} disabled={busy || !msg.trim()}>{busy ? t("ask.thinking") : t("ask.ask")}</Button>
       <p className="text-xs text-muted-foreground">
         {ai
-          ? "The tutor is an AI and can be wrong. It answers from the lesson so far, and the lesson text above is what counts."
-          : "The tutor answers by finding the parts of this lesson that match your question."}
+          ? t("ask.aiNote")
+          : t("ask.searchNote")}
       </p>
     </section>
   );

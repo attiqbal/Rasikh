@@ -4,6 +4,7 @@ import { examOfId } from "@/lib/courses";
 import { useState } from "react";
 import { ApiError, get, newKey, post, type PracticeSet } from "@/lib/api";
 import { Button } from "./ui";
+import { useT } from "./i18n-provider";
 
 type Suggestion = { label: string; message: string; step: number };
 type Link = { kind: "trap" | "lesson" | "practice"; label: string; href?: string; skill_id?: string; student_id?: string };
@@ -26,6 +27,7 @@ export function TutorPanel({
   answered: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const t = useT();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [chips, setChips] = useState<Suggestion[]>([]);
   const [links, setLinks] = useState<Link[]>([]);
@@ -40,11 +42,11 @@ export function TutorPanel({
     setNote(null);
     try {
       const r = await get<{ text: string; links?: Link[] }>(`/practice-sets/${setId}/items/${position}/hint?level=${level}`);
-      setTurns((t) => [...t, { q: `Hint ${level} of 3`, a: r.text }]);
+      setTurns((prev) => [...prev, { q: t("tutor.hintOf", { n: level }), a: r.text }]);
       setLinks(r.links ?? []);
       setLevel((l) => l + 1);
     } catch (e) {
-      setNote(e instanceof ApiError ? e.message : "Could not get a hint. Try again.");
+      setNote(e instanceof ApiError ? e.message : t("tutor.hintFailed"));
     } finally {
       setBusy(false);
     }
@@ -65,7 +67,7 @@ export function TutorPanel({
       setLinks(r.links ?? []);
       setMsg("");
     } catch (e) {
-      setNote(e instanceof ApiError ? e.message : "The tutor could not answer. Try again.");
+      setNote(e instanceof ApiError ? e.message : t("tutor.answerFailed"));
     } finally {
       setBusy(false);
     }
@@ -78,7 +80,7 @@ export function TutorPanel({
       const set = await post<PracticeSet>(`/students/${link.student_id}/practice-sets`, { skill_id: link.skill_id, count: 3, exam: examOfId(link.skill_id) }, newKey("tutor-more"));
       window.location.href = `/app/practice/${set.id}`;
     } catch (e) {
-      setNote(e instanceof ApiError ? e.message : "Could not start more practice.");
+      setNote(e instanceof ApiError ? e.message : t("tutor.practiceFailed"));
       setBusy(false);
     }
   }
@@ -93,20 +95,20 @@ export function TutorPanel({
           else void ask(""); // the coach's opener shows straight away
         }}
       >
-        {answered ? "Ask tutor" : "Stuck? Get a hint"}
+        {answered ? t("tutor.ask") : t("tutor.getHint")}
       </Button>
     );
   }
   return (
-    <section aria-label="Tutor" className="flex flex-col gap-3 rounded-md border border-border p-4">
-      <h3 className="font-semibold">{answered ? "Tutor" : "Hints"}</h3>
+    <section aria-label={t("tutor.tutor")} className="flex flex-col gap-3 rounded-md border border-border p-4">
+      <h3 className="font-semibold">{answered ? t("tutor.tutor") : t("tutor.hints")}</h3>
       <div className="flex flex-col gap-3" aria-live="polite">
         {turns.map((t, i) => (
           <div key={i} className="flex flex-col gap-1">
             {t.q && <p className="self-end rounded-md bg-muted px-3 py-1 text-sm text-muted-foreground">{t.q}</p>}
             <div className="tutor-reply flex flex-col gap-2">
               {t.a.split("\n").map((line, j) => (
-                <p key={j} className={/^\d+\. /.test(line) ? "pl-4" : undefined}>{line}</p>
+                <p key={j} className={/^\d+\. /.test(line) ? "ps-4" : undefined}>{line}</p>
               ))}
             </div>
           </div>
@@ -114,7 +116,7 @@ export function TutorPanel({
       </div>
       {note && <p role="alert" className="text-sm text-danger">{note}</p>}
       {answered && chips.length > 0 && (
-        <div role="group" aria-label="Ask next" className="flex flex-wrap gap-2">
+        <div role="group" aria-label={t("tutor.askNext")} className="flex flex-wrap gap-2">
           {chips.map((c) => (
             <button
               key={`${c.label}-${c.step}`}
@@ -145,7 +147,7 @@ export function TutorPanel({
       )}
       {answered && (
         <input
-          aria-label="Ask a question about this problem"
+          aria-label={t("tutor.askAbout")}
           value={msg}
           maxLength={600}
           onChange={(e) => setMsg(e.target.value)}
@@ -157,14 +159,14 @@ export function TutorPanel({
         />
       )}
       <Button onClick={() => (answered ? ask(msg) : nextHint())} disabled={busy || (!answered && level > 3) || (answered && !msg.trim())}>
-        {busy ? "Thinking…" : answered ? "Ask" : level > 3 ? "No more hints" : "Next hint"}
+        {busy ? t("tutor.thinking") : answered ? t("tutor.askButton") : level > 3 ? t("tutor.noMore") : t("tutor.nextHint")}
       </Button>
       <p className="text-xs text-muted-foreground">
         {!answered
-          ? "Hints point the way without giving the answer. Try the question after each one."
+          ? t("tutor.hintsNote")
           : turns.some((t) => t.ai)
-            ? "Some answers here come from an AI, which can be wrong. The written explanation above comes with the question."
-            : "Built-in tutor: answers come from notes written for this question and skill, not from an AI."}
+            ? t("tutor.aiNote")
+            : t("tutor.builtInNote")}
       </p>
     </section>
   );

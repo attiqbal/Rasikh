@@ -9,27 +9,22 @@ import { ResendConfirmation } from "@/components/resend-confirmation";
 import { Button, CourseSelect, ErrorNote, Field, PasswordField, Shell } from "@/components/ui";
 import { liveExams } from "@/lib/catalogue";
 import { GoogleButton } from "@/components/google-button";
+import { useT } from "@/components/i18n-provider";
+import { richT } from "@/components/rich-t";
+import { SITE_NAME } from "@/lib/site";
 
 // Two ways in (docs/architecture/ACCOUNTS.md): study for yourself, or sign up as a parent and
 // add your children. `?as=learner` or `?as=parent` skips the first step, and `?course=gre` (from
 // a course page) starts a learner on that course instead of the Digital SAT.
 
-const PATHS: { type: AccountType; icon: LucideIcon; title: string; body: string }[] = [
-  {
-    type: "learner",
-    icon: GraduationCap,
-    title: "I want to study",
-    body: "For learners aged 18 or older. You go straight to lessons, practice and mocks.",
-  },
-  {
-    type: "parent",
-    icon: Users,
-    title: "I'm a parent or guardian",
-    body: "Add your children (13 or older), follow each one's progress and choose their plans.",
-  },
+// Message keys under signUp.paths.
+const PATHS: { type: AccountType; icon: LucideIcon }[] = [
+  { type: "learner", icon: GraduationCap },
+  { type: "parent", icon: Users },
 ];
 
 export default function SignUp() {
+  const t = useT();
   const [as, setAs] = useState<AccountType | null>(null);
   const [under18, setUnder18] = useState(false);
   const [course, setCourse] = useState("sat");
@@ -56,30 +51,30 @@ export default function SignUp() {
   if (under18) return <AskAParent onBack={() => setUnder18(false)} />;
   if (!as) {
     return (
-      <Shell title="Start free">
-        <p className="text-muted-foreground">Who is this account for?</p>
+      <Shell title={t("signUp.startFree")}>
+        <p className="text-muted-foreground">{t("signUp.whoFor")}</p>
         <ul className="flex flex-col gap-3">
           {PATHS.map((p) => (
             <li key={p.type}>
               <button
                 onClick={() => setAs(p.type)}
-                className="flex w-full items-start gap-4 rounded-lg bg-card p-5 text-left ring-2 ring-transparent transition-colors hover:ring-primary focus-visible:ring-primary"
+                className="flex w-full items-start gap-4 rounded-lg bg-card p-5 text-start ring-2 ring-transparent transition-colors hover:ring-primary focus-visible:ring-primary"
               >
                 <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-primary text-primary-foreground">
                   <p.icon className="size-6" />
                 </span>
                 <span>
-                  <span className="block font-display text-2xl leading-[0.95] text-heading">{p.title}</span>
-                  <span className="mt-1 block text-sm text-muted-foreground">{p.body}</span>
+                  <span className="block font-display text-2xl leading-[0.95] text-heading">{t(`signUp.paths.${p.type}.title`)}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">{t(`signUp.paths.${p.type}.body`)}</span>
                 </span>
               </button>
             </li>
           ))}
         </ul>
         <p className="text-sm text-muted-foreground">
-          Under 18?{" "}
+          {t("signUp.under18")}{" "}
           <button onClick={() => setUnder18(true)} className="inline-flex min-h-11 items-center font-semibold text-primary underline">
-            Ask a parent to sign you up
+            {t("signUp.askParentToSignUp")}
           </button>
         </p>
         <SignInLink />
@@ -91,6 +86,7 @@ export default function SignUp() {
 
 function SignUpForm({ as, course, onCourse, onBack }: { as: AccountType; course: string; onCourse: (exam: string) => void; onBack: () => void }) {
   const learner = as === "learner";
+  const t = useT();
   const [nickname, setNickname] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -115,7 +111,7 @@ function SignUpForm({ as, course, onCourse, onBack }: { as: AccountType; course:
       });
       setDone(true);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not sign up. Try again.");
+      setError(err instanceof ApiError ? err.message : t("signUp.failed"));
     } finally {
       setBusy(false);
     }
@@ -123,78 +119,78 @@ function SignUpForm({ as, course, onCourse, onBack }: { as: AccountType; course:
 
   if (done) {
     return (
-      <Shell title="Check your email">
+      <Shell title={t("signUp.checkEmail")}>
         <p>
-          We sent a link to <strong>{email}</strong>. Open it to confirm your address, then sign in.
-          {learner ? " Your study area is ready as soon as you do." : " Then add your first child."}
+          {richT(t("signUp.sentLink"), { email: <strong>{email}</strong> })}{" "}
+          {learner ? t("signUp.studyAreaReady") : t("signUp.thenAddChild")}
         </p>
         <details className="text-sm">
           <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-primary underline">
-            Did not get it?
+            {t("signUp.didNotGetIt")}
           </summary>
           <div className="mt-2 flex flex-col gap-3">
-            <p className="text-muted-foreground">It can take a minute and may be in your spam folder. We can send it again.</p>
+            <p className="text-muted-foreground">{t("signUp.resendHint")}</p>
             <ResendConfirmation initialEmail={email} />
           </div>
         </details>
         <a href="/sign-in" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
-          Go to sign in
+          {t("signUp.goToSignIn")}
         </a>
       </Shell>
     );
   }
   return (
-    <Shell title={learner ? "Create your account" : "Create a parent account"}>
+    <Shell title={learner ? t("signUp.createYours") : t("signUp.createParent")}>
       <p className="text-muted-foreground">
         {learner
-          ? "Your own account to learn, practise and take mocks. It is free to start."
-          : "You hold the account and add each child. We email you to confirm consent for every child aged 13 to 17."}{" "}
+          ? t("signUp.learnerIntro")
+          : t("signUp.parentIntro")}{" "}
         <button onClick={onBack} className="font-semibold text-primary underline">
-          Change
+          {t("signUp.change")}
         </button>
       </p>
       <form onSubmit={submit} className="flex flex-col gap-4">
         {learner && (
           <Field
-            label="What should we call you?"
+            label={t("signUp.nickname")}
             required
             maxLength={40}
             autoComplete="nickname"
-            hint="A first name or nickname is enough."
+            hint={t("signUp.nicknameHint")}
             value={nickname}
             onChange={(e) => setNickname(e.target.value)}
           />
         )}
         {learner && <CourseSelect value={course} onChange={onCourse} />}
-        <Field label="Your email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Field label={t("signUp.yourEmail")} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         <PasswordField
-          label="Password"
+          label={t("auth.password")}
           autoComplete="new-password"
           required
           minLength={15}
-          hint="At least 15 characters. A few random words work well."
+          hint={t("signUp.passwordHint")}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" className="mt-1 size-5" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
-          <span>I am 18 or older.</span>
+          <span>{t("signUp.adult")}</span>
         </label>
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" className="mt-1 size-5" checked={terms} onChange={(e) => setTerms(e.target.checked)} />
           <span>
-            I accept the{" "}
-            <a href="/legal/terms" target="_blank" rel="noopener" className="font-semibold text-primary underline">terms of service</a>{" "}
-            and have read the{" "}
-            <a href="/legal/privacy" target="_blank" rel="noopener" className="font-semibold text-primary underline">privacy policy</a>.
+            {richT(t("signUp.acceptTerms"), {
+              terms: <a href="/legal/terms" target="_blank" rel="noopener" className="font-semibold text-primary underline">{t("signUp.terms")}</a>,
+              privacy: <a href="/legal/privacy" target="_blank" rel="noopener" className="font-semibold text-primary underline">{t("signUp.privacyPolicy")}</a>,
+            })}
           </span>
         </label>
         <ErrorNote message={error} />
-        {(!terms || !adult) && <p className="text-sm text-muted-foreground">Tick both boxes to continue.</p>}
-        <Button disabled={busy || !terms || !adult}>{busy ? "Creating…" : "Create account"}</Button>
+        {(!terms || !adult) && <p className="text-sm text-muted-foreground">{t("signUp.tickBoth")}</p>}
+        <Button disabled={busy || !terms || !adult}>{busy ? t("signUp.creating") : t("signUp.createAccount")}</Button>
       </form>
       <GoogleButton
-        label="Or continue with Google"
+        label={t("signUp.orGoogle")}
         disabled={!terms || !adult || (learner && !nickname.trim())}
         start={{
           intent: "sign_up",
@@ -211,12 +207,13 @@ function SignUpForm({ as, course, onCourse, onBack }: { as: AccountType; course:
 
 /** Learners aged 13 to 17 are added by a parent, who confirms consent by email. */
 function AskAParent({ onBack }: { onBack: () => void }) {
+  const t = useT();
   const [copied, setCopied] = useState(false);
   const link = typeof window === "undefined" ? "/sign-up?as=parent" : `${window.location.origin}/sign-up?as=parent`;
   async function share() {
-    const text = `Can you set me up on Examutor? Sign up as a parent here and add me: ${link}`;
+    const text = t("signUp.askParentMessage", { name: SITE_NAME, link });
     try {
-      if (navigator.share) await navigator.share({ title: "Examutor", text });
+      if (navigator.share) await navigator.share({ title: SITE_NAME, text });
       else {
         await navigator.clipboard.writeText(text);
         setCopied(true);
@@ -226,26 +223,26 @@ function AskAParent({ onBack }: { onBack: () => void }) {
     }
   }
   return (
-    <Shell title="Ask a parent">
+    <Shell title={t("signUp.askParent")}>
       <p>
-        If you are 13 to 17, a parent or guardian creates the account and adds you with your email address. Once they
-        confirm by email, you get your own sign-in link: choose a password or continue with Google.
+        {t("signUp.askParentBody")}
       </p>
-      <Button onClick={share}>{copied ? "Copied, now send it to them" : "Send them the link"}</Button>
-      <p className="text-sm text-muted-foreground">Examutor is for learners aged 13 and older.</p>
+      <Button onClick={share}>{copied ? t("signUp.copied") : t("signUp.sendLink")}</Button>
+      <p className="text-sm text-muted-foreground">{t("signUp.ageLimit", { name: SITE_NAME })}</p>
       <button onClick={onBack} className="w-fit font-semibold text-primary underline">
-        Back
+        {t("signUp.back")}
       </button>
     </Shell>
   );
 }
 
 function SignInLink() {
+  const t = useT();
   return (
     <p className="text-sm">
-      Already have an account?{" "}
+      {t("signUp.haveAccount")}{" "}
       <a href="/sign-in" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
-        Sign in
+        {t("auth.signIn")}
       </a>
     </p>
   );

@@ -6,8 +6,14 @@ import { afterFreshSignIn, afterSignIn } from "@/lib/landing";
 import { Button, ErrorNote, Field, PasswordField, Shell } from "@/components/ui";
 import { GoogleButton } from "@/components/google-button";
 import { ResendConfirmation } from "@/components/resend-confirmation";
+import { useT } from "@/components/i18n-provider";
+
+function focusPassword() {
+  (document.querySelector("input[autocomplete=current-password]") as HTMLInputElement | null)?.focus();
+}
 
 export default function SignIn() {
+  const t = useT();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -35,45 +41,44 @@ export default function SignIn() {
       const next = new URLSearchParams(window.location.search).get("next");
       window.location.href = afterFreshSignIn(next, await get<Me>("/me").catch(() => null));
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not sign in. Check your connection and try again.");
+      setError(err instanceof ApiError ? err.message : t("auth.signInFailed"));
       setUnconfirmed(err instanceof ApiError && err.status === 403);
       setFails((n) => n + 1);
       setBusy(false);
       // The button was disabled while busy, so focus fell to the page: bring it back.
-      requestAnimationFrame(() => document.querySelector<HTMLInputElement>("input[autocomplete=current-password]")?.focus());
+      requestAnimationFrame(focusPassword);
     }
   }
 
   return (
-    <Shell title="Sign in">
+    <Shell title={t("auth.signIn")}>
       <GoogleButton start={{ intent: "sign_in" }} />
       <form onSubmit={submit} className="flex flex-col gap-4">
-        <Field label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        <PasswordField label="Password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+        <Field label={t("auth.email")} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        <PasswordField label={t("auth.password")} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         <ErrorNote message={error} />
         {unconfirmed && (
           <div className="flex flex-col gap-3">
             <p className="text-sm text-muted-foreground">
-              The confirmation email can take a minute and may be in your spam folder. If it never came or the link has expired,
-              we can send a new one.
+              {t("auth.confirmationSlow")}
             </p>
             <ResendConfirmation initialEmail={email} />
           </div>
         )}
         {!unconfirmed && fails >= 2 && (
           <p className="text-sm text-muted-foreground">
-            Still stuck? <a href="/reset-password" className="font-semibold text-primary underline">Reset your password</a>. If you closed your
-            account in the last 14 days, write to support@examutor.com from that email and we can reopen it.
+            {t("auth.stillStuck")} <a href="/reset-password" className="font-semibold text-primary underline">{t("auth.resetYourPassword")}</a>.{" "}
+            {t("auth.reopenClosed", { email: "support@examutor.com" })}
           </p>
         )}
-        <Button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</Button>
+        <Button disabled={busy}>{busy ? t("auth.signingIn") : t("auth.signIn")}</Button>
       </form>
       <p className="flex flex-col text-sm">
         <a href="/reset-password" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
-          Forgot your password?
+          {t("auth.forgotPassword")}
         </a>
         <a href="/sign-up" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
-          Create an account
+          {t("auth.createAccount")}
         </a>
       </p>
     </Shell>
