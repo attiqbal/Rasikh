@@ -237,6 +237,13 @@ class IdentityService:
         self.db.flush()
         return IssuedSession(token, csrf, expires, user)
 
+    def start_session(self, user: User) -> IssuedSession:
+        """A session for a user another module has authenticated (a school pupil signing in with
+        a school-issued username and secret: schools.service). The caller checks credentials."""
+        if user.status != "active":
+            raise AuthError
+        return self._new_session(user)
+
     def resolve_session(self, token: str) -> tuple[User, AuthSession]:
         sess = self.db.scalar(
             select(AuthSession).where(AuthSession.token_hash == security.token_hash(token))

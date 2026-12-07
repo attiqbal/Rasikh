@@ -6,13 +6,13 @@ The language a question is written in is not stored here: it is the item's `lang
 the version's content, so it is hashed and frozen with the version (invariant 4).
 
 Revision ID: r0005
-Revises: 0030 (to become r0000 once the rasikh base revision lands; fix only this line)
+Revises: r0000
 """
 import sqlalchemy as sa
 from alembic import op
 
 revision = 'r0005'
-down_revision = '0030'
+down_revision = 'r0000'
 branch_labels = None
 depends_on = None
 

@@ -41,6 +41,7 @@ from app.modules.identity.service import (
     NotFound,
     NotRegistered,
 )
+from app.modules.schools.service import Schools
 
 router = APIRouter(prefix="/api/v1", tags=["identity"], dependencies=[Depends(check_origin)])
 Identity = Annotated[IdentityService, Depends(get_identity)]
@@ -361,8 +362,11 @@ class LocaleIn(BaseModel):
 def set_locale(body: LocaleIn, response: Response, who: Me, identity: Identity,
                settings: Config) -> dict[str, str]:
     """Save the interface language on the account. Setting the same value again changes nothing
-    (invariant 6). TODO(WS3): refuse a pupil's change when the school's resolved
-    language.pupils_can_switch setting is false."""
+    (invariant 6). A pupil whose school (or authority) has switched language.pupils_can_switch
+    off cannot change it; the school's language.default applies to them."""
+    if body.locale != who.user.locale and not Schools(
+            identity.db, identity).language_switch_allowed(who.user.id):
+        raise HTTPException(403, "Your school sets the language for pupils.")
     locale = identity.set_locale(who.user, body.locale)
     _locale_cookie(response, settings, locale)
     return {"locale": locale}
