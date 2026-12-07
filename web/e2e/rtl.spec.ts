@@ -86,3 +86,38 @@ test("the account menu saves Arabic on the account, and English again", async ({
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
   expect((await (await page.request.get("/api/v1/me")).json()).locale).toBe("en");
 });
+
+// WS1b: the rest of the app and the public pages' interface, in Arabic. Each page's main heading
+// is Arabic, it reads right to left, and nothing scrolls sideways at phone, tablet or desktop width.
+const ARABIC = /[؀-ۿ]/;
+
+async function arabicPage(page: Page, path: string, shot: string) {
+  await page.goto(path);
+  await expect(page.locator("h1").first()).toHaveText(ARABIC);
+  await checkLayout(page, shot);
+}
+
+test.describe("Arabic public pages", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("packages, contact, legal, guides and a missing page", async ({ page }) => {
+    await arabic(page);
+    for (const [path, shot] of [["/packages", "packages"], ["/contact", "contact"], ["/legal", "legal"], ["/blog", "guides"], ["/no-such-page", "not-found"]]) {
+      await arabicPage(page, path, shot);
+    }
+    await expect(page.getByRole("contentinfo").getByText("شروط الخدمة")).toBeVisible();
+  });
+});
+
+test("the rest of the student area in Arabic", async ({ page }) => {
+  const student = await openStudent(page);
+  await arabic(page);
+  for (const [path, shot] of [
+    [`${student}/mock`, "mocks"], [`${student}/lessons`, "lessons"], [`${student}/cards`, "cards"],
+    [`${student}/traps`, "traps"], [`${student}/plan`, "plan"], ["/app", "family"],
+    ["/app/account", "account"], ["/app/privacy", "privacy"], ["/app/packages", "account-packages"],
+  ]) {
+    await arabicPage(page, path, shot);
+  }
+  await accessible(page, "account packages (ar)");
+});

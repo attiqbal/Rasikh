@@ -93,7 +93,7 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
                 </span>
               )}
               <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-md bg-muted px-4 py-3">
-                <span className="font-semibold text-heading">{i + 1}. {s.name}</span>
+                <span className="font-semibold text-heading">{i + 1}. <bdi>{s.name}</bdi></span>
                 <span className="text-muted-foreground">{s.detail}</span>
               </span>
             </li>

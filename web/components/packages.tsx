@@ -27,7 +27,7 @@ function PackageCard({ pkg, href, t }: { pkg: SitePackage; href: string; t: T })
       aria-labelledby={`pkg-${pkg.id}`}
     >
       {pkg.label ? (
-        <span className={`eyebrow w-fit ${hi ? "rounded-full bg-[#141414] px-3 py-1.5 text-primary" : "text-muted-foreground"}`}>{pkg.label}</span>
+        <span dir="auto" className={`eyebrow w-fit ${hi ? "rounded-full bg-[#141414] px-3 py-1.5 text-primary" : "text-muted-foreground"}`}>{pkg.label}</span>
       ) : (
         <span className="eyebrow text-muted-foreground">{pkg.kind === "free" ? t("pkgs.card.tryIt") : t("pkgs.card.plan")}</span>
       )}
@@ -44,10 +44,14 @@ function PackageCard({ pkg, href, t }: { pkg: SitePackage; href: string; t: T })
           </>
         )}
       </p>
-      <p className="mt-3 text-sm text-muted-foreground">{pkg.summary ? `${pkg.summary}. ` : ""}{accessLineT(pkg, t)}</p>
+      <p className="mt-3 text-sm text-muted-foreground">
+        {/* The summary and bullets are admin-written content, often English: each keeps its own direction. */}
+        {pkg.summary && <span dir="auto" className="block">{pkg.summary}.</span>}
+        {accessLineT(pkg, t)}
+      </p>
       <ul className="mt-5 flex flex-1 flex-col items-start gap-2">
         {cardBullets(pkg).map((b) => (
-          <li key={b} className={`rounded-2xl px-3 py-1.5 text-sm ${hi ? "bg-[#141414]/10 text-heading" : "bg-muted text-foreground"}`}>
+          <li key={b} dir="auto" className={`rounded-2xl px-3 py-1.5 text-sm ${hi ? "bg-[#141414]/10 text-heading" : "bg-muted text-foreground"}`}>
             {b}
           </li>
         ))}
@@ -75,7 +79,7 @@ export async function AddOnRows({ packages }: { packages: SitePackage[] }) {
         <li key={a.id} className="flex items-center justify-between gap-4 rounded-[var(--radius-lg)] bg-card px-5 py-4">
           <span className="grid">
             <span className="font-medium text-heading">{a.name}</span>
-            <span className="text-sm text-muted-foreground">
+            <span dir="auto" className="text-sm text-muted-foreground">
               {[a.summary, ...a.bullets].filter(Boolean).join(" · ")}
             </span>
           </span>
