@@ -7,6 +7,7 @@ SETTINGS_MODULES = (
     "app.modules.policy.catalogue",
     "app.modules.standards.settings",
     "app.modules.schools.settings",
+    "app.modules.learning_loop.settings",
 )
 
 
