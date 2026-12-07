@@ -1,8 +1,8 @@
 """learning_loop tables (migration r0003). School-owned rows carry `organisation_id` and are read
 through `tenancy.query.scoped()`.
 
-Standard, organisation and class ids are plain UUIDs until WS2 (standards, r0001) and WS3
-(schools, r0002) land their tables; foreign keys to them are added when this branch rebases.
+Standard ids reference WS2's `standards_standards`. Organisation and class ids are plain UUIDs
+until WS3 (schools, r0002) lands its tables; foreign keys to them follow on that rebase.
 """
 
 import uuid
@@ -31,6 +31,7 @@ from app.db import Base, created_at_col, uuid_pk
 
 USERS = "identity_users.id"
 QV = "question_bank_question_versions.id"
+STD = "standards_standards.id"
 
 
 class Period(Base):
@@ -87,7 +88,7 @@ class FormItem(Base):
         Uuid, ForeignKey("learning_loop_forms.id", ondelete="CASCADE"), index=True)
     position: Mapped[int] = mapped_column(SmallInteger)
     question_version_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(QV), index=True)
-    standard_id: Mapped[uuid.UUID] = mapped_column(Uuid)  # FK to standards after WS2
+    standard_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(STD))
     is_anchor: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
 
 
@@ -105,7 +106,7 @@ class AnchorItem(Base):
 
     id: Mapped[uuid.UUID] = uuid_pk()
     question_version_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(QV), index=True)
-    standard_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    standard_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(STD))
     subject: Mapped[str] = mapped_column(String(24))
     grade: Mapped[int] = mapped_column(SmallInteger)
     scope_level: Mapped[int] = mapped_column(SmallInteger)  # tenancy Level: nation or region
@@ -214,7 +215,7 @@ class Answer(Base):
         Uuid, ForeignKey("learning_loop_sittings.id", ondelete="CASCADE"), index=True)
     organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
     question_version_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(QV))
-    standard_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    standard_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(STD))
     answer: Mapped[str] = mapped_column(String(64))
     # Practice: marked at once. Checks: marked by the server when the sitting closes.
     is_correct: Mapped[bool | None] = mapped_column(Boolean)
@@ -269,7 +270,7 @@ class Attainment(Base):
         Uuid, ForeignKey("learning_loop_sittings.id", ondelete="CASCADE"), index=True)
     window_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid, ForeignKey("learning_loop_windows.id"))
-    standard_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    standard_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(STD))
     tier: Mapped[str] = mapped_column(String(16))
     reportable: Mapped[bool] = mapped_column(Boolean)
     n: Mapped[int] = mapped_column(SmallInteger)
@@ -305,7 +306,7 @@ class FocusStandard(Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
     pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
-    standard_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    standard_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(STD))
     from_sitting_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid, ForeignKey("learning_loop_sittings.id"))
     position: Mapped[int] = mapped_column(SmallInteger)

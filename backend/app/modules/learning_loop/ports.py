@@ -1,5 +1,6 @@
-"""What the loop needs from other modules, as interfaces. WS3 (schools) and WS2 (standards)
-implement these; tests use in-memory fakes. The loop never reads their tables directly."""
+"""What the loop needs from other modules, as interfaces. WS3 (schools) implements `Directory`
+(tests use an in-memory fake until it lands); `StandardsItems` adapts WS2's standards service.
+The loop never reads their tables directly."""
 
 from collections.abc import Sequence
 from typing import Protocol
@@ -7,6 +8,7 @@ from uuid import UUID
 
 from app.modules.policy.store import ScopeChain
 from app.modules.schools.service import SchoolClass
+from app.modules.standards.service import SqlStandardsService
 from app.modules.tenancy.memberships import Membership
 
 
@@ -20,8 +22,21 @@ class Directory(Protocol):
 
 
 class ItemsByStandard(Protocol):
-    """Implemented by WS2's standards service: published practice items linked to a standard,
-    and prerequisite links (schema from WS2; weights and links are placeholder data)."""
+    """Published practice items linked to a standard, and its prerequisites. `StandardsItems`
+    below implements it over WS2's standards service."""
 
     def practice_items(self, standard_id: UUID) -> Sequence[UUID]: ...
     def prerequisites(self, standard_id: UUID) -> Sequence[UUID]: ...
+
+
+class StandardsItems:
+    """`ItemsByStandard` over WS2's standards service."""
+
+    def __init__(self, standards: SqlStandardsService) -> None:
+        self.standards = standards
+
+    def practice_items(self, standard_id: UUID) -> Sequence[UUID]:
+        return self.standards.items_for_standard(standard_id)
+
+    def prerequisites(self, standard_id: UUID) -> Sequence[UUID]:
+        return [s.id for s in self.standards.prerequisites(standard_id)]

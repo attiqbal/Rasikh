@@ -2,18 +2,18 @@
 assignments, sittings, answers, an answer-details table keyed by answer id (hints, time,
 confidence, integrity flags), per-standard attainment, focus standards and track history
 
-Standard, organisation and class ids are plain UUIDs until WS2 (r0001) and WS3 (r0002) land;
-foreign keys to their tables follow when this revision rebases onto them.
+Standard ids reference WS2's standards (r0001). Organisation and class ids are plain UUIDs until
+WS3 (r0002) lands; foreign keys to its tables follow when this revision rebases onto it.
 
 Revision ID: r0003
-Revises: r0000
+Revises: r0001
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0003'
-down_revision = 'r0000'
+down_revision = 'r0001'
 branch_labels = None
 depends_on = None
 
@@ -118,25 +118,6 @@ def upgrade() -> None:
     )
     op.create_index(op.f('ix_learning_loop_windows_organisation_id'), 'learning_loop_windows', ['organisation_id'], unique=False)
     op.create_index(op.f('ix_learning_loop_windows_scope_id'), 'learning_loop_windows', ['scope_id'], unique=False)
-    op.create_table('learning_loop_anchor_items',
-    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
-    sa.Column('question_version_id', sa.Uuid(), nullable=False),
-    sa.Column('standard_id', sa.Uuid(), nullable=False),
-    sa.Column('subject', sa.String(length=24), nullable=False),
-    sa.Column('grade', sa.SmallInteger(), nullable=False),
-    sa.Column('scope_level', sa.SmallInteger(), nullable=False),
-    sa.Column('scope_id', sa.Uuid(), nullable=False),
-    sa.Column('provenance', sa.String(length=20), nullable=False),
-    sa.Column('created_by', sa.Uuid(), nullable=False),
-    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
-    sa.CheckConstraint("provenance in ('official','placeholder','unofficial_mapping')", name=op.f('ck_learning_loop_anchor_items_provenance')),
-    sa.CheckConstraint('scope_level in (1,2)', name=op.f('ck_learning_loop_anchor_items_authority_scope')),
-    sa.ForeignKeyConstraint(['created_by'], ['identity_users.id'], name=op.f('fk_learning_loop_anchor_items_created_by_identity_users')),
-    sa.ForeignKeyConstraint(['question_version_id'], ['question_bank_question_versions.id'], name=op.f('fk_learning_loop_anchor_items_question_version_id_question_bank_question_versions')),
-    sa.PrimaryKeyConstraint('id', name=op.f('pk_learning_loop_anchor_items')),
-    sa.UniqueConstraint('question_version_id', 'scope_id', name=op.f('uq_learning_loop_anchor_items_question_version_id_scope_id'))
-    )
-    op.create_index(op.f('ix_learning_loop_anchor_items_question_version_id'), 'learning_loop_anchor_items', ['question_version_id'], unique=False)
     op.create_table('learning_loop_assignments',
     sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
     sa.Column('organisation_id', sa.Uuid(), nullable=False),
@@ -161,21 +142,6 @@ def upgrade() -> None:
     op.create_index(op.f('ix_learning_loop_assignments_class_id'), 'learning_loop_assignments', ['class_id'], unique=False)
     op.create_index(op.f('ix_learning_loop_assignments_organisation_id'), 'learning_loop_assignments', ['organisation_id'], unique=False)
     op.create_index(op.f('ix_learning_loop_assignments_window_id'), 'learning_loop_assignments', ['window_id'], unique=False)
-    op.create_table('learning_loop_form_items',
-    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
-    sa.Column('form_id', sa.Uuid(), nullable=False),
-    sa.Column('position', sa.SmallInteger(), nullable=False),
-    sa.Column('question_version_id', sa.Uuid(), nullable=False),
-    sa.Column('standard_id', sa.Uuid(), nullable=False),
-    sa.Column('is_anchor', sa.Boolean(), server_default='false', nullable=False),
-    sa.ForeignKeyConstraint(['form_id'], ['learning_loop_forms.id'], name=op.f('fk_learning_loop_form_items_form_id_learning_loop_forms'), ondelete='CASCADE'),
-    sa.ForeignKeyConstraint(['question_version_id'], ['question_bank_question_versions.id'], name=op.f('fk_learning_loop_form_items_question_version_id_question_bank_question_versions')),
-    sa.PrimaryKeyConstraint('id', name=op.f('pk_learning_loop_form_items')),
-    sa.UniqueConstraint('form_id', 'position', name=op.f('uq_learning_loop_form_items_form_id_position')),
-    sa.UniqueConstraint('form_id', 'question_version_id', name=op.f('uq_learning_loop_form_items_form_id_question_version_id'))
-    )
-    op.create_index(op.f('ix_learning_loop_form_items_form_id'), 'learning_loop_form_items', ['form_id'], unique=False)
-    op.create_index(op.f('ix_learning_loop_form_items_question_version_id'), 'learning_loop_form_items', ['question_version_id'], unique=False)
     op.create_table('learning_loop_sittings',
     sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
     sa.Column('organisation_id', sa.Uuid(), nullable=False),
@@ -207,6 +173,26 @@ def upgrade() -> None:
     op.create_index(op.f('ix_learning_loop_sittings_organisation_id'), 'learning_loop_sittings', ['organisation_id'], unique=False)
     op.create_index(op.f('ix_learning_loop_sittings_pupil_id'), 'learning_loop_sittings', ['pupil_id'], unique=False)
     op.create_index(op.f('ix_learning_loop_sittings_window_id'), 'learning_loop_sittings', ['window_id'], unique=False)
+    op.create_table('learning_loop_anchor_items',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('question_version_id', sa.Uuid(), nullable=False),
+    sa.Column('standard_id', sa.Uuid(), nullable=False),
+    sa.Column('subject', sa.String(length=24), nullable=False),
+    sa.Column('grade', sa.SmallInteger(), nullable=False),
+    sa.Column('scope_level', sa.SmallInteger(), nullable=False),
+    sa.Column('scope_id', sa.Uuid(), nullable=False),
+    sa.Column('provenance', sa.String(length=20), nullable=False),
+    sa.Column('created_by', sa.Uuid(), nullable=False),
+    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.CheckConstraint("provenance in ('official','placeholder','unofficial_mapping')", name=op.f('ck_learning_loop_anchor_items_provenance')),
+    sa.CheckConstraint('scope_level in (1,2)', name=op.f('ck_learning_loop_anchor_items_authority_scope')),
+    sa.ForeignKeyConstraint(['created_by'], ['identity_users.id'], name=op.f('fk_learning_loop_anchor_items_created_by_identity_users')),
+    sa.ForeignKeyConstraint(['question_version_id'], ['question_bank_question_versions.id'], name=op.f('fk_learning_loop_anchor_items_question_version_id_question_bank_question_versions')),
+    sa.ForeignKeyConstraint(['standard_id'], ['standards_standards.id'], name=op.f('fk_learning_loop_anchor_items_standard_id_standards_standards')),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_learning_loop_anchor_items')),
+    sa.UniqueConstraint('question_version_id', 'scope_id', name=op.f('uq_learning_loop_anchor_items_question_version_id_scope_id'))
+    )
+    op.create_index(op.f('ix_learning_loop_anchor_items_question_version_id'), 'learning_loop_anchor_items', ['question_version_id'], unique=False)
     op.create_table('learning_loop_answers',
     sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
     sa.Column('sitting_id', sa.Uuid(), nullable=False),
@@ -221,6 +207,7 @@ def upgrade() -> None:
     sa.Column('last_changed_at', sa.DateTime(timezone=True), nullable=False),
     sa.ForeignKeyConstraint(['question_version_id'], ['question_bank_question_versions.id'], name=op.f('fk_learning_loop_answers_question_version_id_question_bank_question_versions')),
     sa.ForeignKeyConstraint(['sitting_id'], ['learning_loop_sittings.id'], name=op.f('fk_learning_loop_answers_sitting_id_learning_loop_sittings'), ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['standard_id'], ['standards_standards.id'], name=op.f('fk_learning_loop_answers_standard_id_standards_standards')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_learning_loop_answers')),
     sa.UniqueConstraint('sitting_id', 'question_version_id', name=op.f('uq_learning_loop_answers_sitting_id_question_version_id'))
     )
@@ -254,6 +241,7 @@ def upgrade() -> None:
     sa.CheckConstraint("tier in ('practice','school_check','national_check')", name=op.f('ck_learning_loop_attainment_tier')),
     sa.ForeignKeyConstraint(['pupil_id'], ['identity_users.id'], name=op.f('fk_learning_loop_attainment_pupil_id_identity_users')),
     sa.ForeignKeyConstraint(['sitting_id'], ['learning_loop_sittings.id'], name=op.f('fk_learning_loop_attainment_sitting_id_learning_loop_sittings'), ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['standard_id'], ['standards_standards.id'], name=op.f('fk_learning_loop_attainment_standard_id_standards_standards')),
     sa.ForeignKeyConstraint(['window_id'], ['learning_loop_windows.id'], name=op.f('fk_learning_loop_attainment_window_id_learning_loop_windows')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_learning_loop_attainment')),
     sa.UniqueConstraint('sitting_id', 'standard_id', 'method_version', name=op.f('uq_learning_loop_attainment_sitting_id_standard_id_method_version'))
@@ -281,14 +269,34 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['from_sitting_id'], ['learning_loop_sittings.id'], name=op.f('fk_learning_loop_focus_from_sitting_id_learning_loop_sittings')),
     sa.ForeignKeyConstraint(['pupil_id'], ['identity_users.id'], name=op.f('fk_learning_loop_focus_pupil_id_identity_users')),
     sa.ForeignKeyConstraint(['set_by_user'], ['identity_users.id'], name=op.f('fk_learning_loop_focus_set_by_user_identity_users')),
+    sa.ForeignKeyConstraint(['standard_id'], ['standards_standards.id'], name=op.f('fk_learning_loop_focus_standard_id_standards_standards')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_learning_loop_focus'))
     )
     op.create_index(op.f('ix_learning_loop_focus_organisation_id'), 'learning_loop_focus', ['organisation_id'], unique=False)
     op.create_index(op.f('ix_learning_loop_focus_pupil_id'), 'learning_loop_focus', ['pupil_id'], unique=False)
     op.create_index('uq_learning_loop_focus_active', 'learning_loop_focus', ['pupil_id', 'standard_id'], unique=True, postgresql_where=sa.text("status = 'active'"))
+    op.create_table('learning_loop_form_items',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('form_id', sa.Uuid(), nullable=False),
+    sa.Column('position', sa.SmallInteger(), nullable=False),
+    sa.Column('question_version_id', sa.Uuid(), nullable=False),
+    sa.Column('standard_id', sa.Uuid(), nullable=False),
+    sa.Column('is_anchor', sa.Boolean(), server_default='false', nullable=False),
+    sa.ForeignKeyConstraint(['form_id'], ['learning_loop_forms.id'], name=op.f('fk_learning_loop_form_items_form_id_learning_loop_forms'), ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['question_version_id'], ['question_bank_question_versions.id'], name=op.f('fk_learning_loop_form_items_question_version_id_question_bank_question_versions')),
+    sa.ForeignKeyConstraint(['standard_id'], ['standards_standards.id'], name=op.f('fk_learning_loop_form_items_standard_id_standards_standards')),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_learning_loop_form_items')),
+    sa.UniqueConstraint('form_id', 'position', name=op.f('uq_learning_loop_form_items_form_id_position')),
+    sa.UniqueConstraint('form_id', 'question_version_id', name=op.f('uq_learning_loop_form_items_form_id_question_version_id'))
+    )
+    op.create_index(op.f('ix_learning_loop_form_items_form_id'), 'learning_loop_form_items', ['form_id'], unique=False)
+    op.create_index(op.f('ix_learning_loop_form_items_question_version_id'), 'learning_loop_form_items', ['question_version_id'], unique=False)
 
 
 def downgrade() -> None:
+    op.drop_index(op.f('ix_learning_loop_form_items_question_version_id'), table_name='learning_loop_form_items')
+    op.drop_index(op.f('ix_learning_loop_form_items_form_id'), table_name='learning_loop_form_items')
+    op.drop_table('learning_loop_form_items')
     op.drop_index('uq_learning_loop_focus_active', table_name='learning_loop_focus', postgresql_where=sa.text("status = 'active'"))
     op.drop_index(op.f('ix_learning_loop_focus_pupil_id'), table_name='learning_loop_focus')
     op.drop_index(op.f('ix_learning_loop_focus_organisation_id'), table_name='learning_loop_focus')
@@ -300,21 +308,18 @@ def downgrade() -> None:
     op.drop_index(op.f('ix_learning_loop_answers_sitting_id'), table_name='learning_loop_answers')
     op.drop_index(op.f('ix_learning_loop_answers_organisation_id'), table_name='learning_loop_answers')
     op.drop_table('learning_loop_answers')
+    op.drop_index(op.f('ix_learning_loop_anchor_items_question_version_id'), table_name='learning_loop_anchor_items')
+    op.drop_table('learning_loop_anchor_items')
     op.drop_index(op.f('ix_learning_loop_sittings_window_id'), table_name='learning_loop_sittings')
     op.drop_index(op.f('ix_learning_loop_sittings_pupil_id'), table_name='learning_loop_sittings')
     op.drop_index(op.f('ix_learning_loop_sittings_organisation_id'), table_name='learning_loop_sittings')
     op.drop_index(op.f('ix_learning_loop_sittings_class_id'), table_name='learning_loop_sittings')
     op.drop_index(op.f('ix_learning_loop_sittings_assignment_id'), table_name='learning_loop_sittings')
     op.drop_table('learning_loop_sittings')
-    op.drop_index(op.f('ix_learning_loop_form_items_question_version_id'), table_name='learning_loop_form_items')
-    op.drop_index(op.f('ix_learning_loop_form_items_form_id'), table_name='learning_loop_form_items')
-    op.drop_table('learning_loop_form_items')
     op.drop_index(op.f('ix_learning_loop_assignments_window_id'), table_name='learning_loop_assignments')
     op.drop_index(op.f('ix_learning_loop_assignments_organisation_id'), table_name='learning_loop_assignments')
     op.drop_index(op.f('ix_learning_loop_assignments_class_id'), table_name='learning_loop_assignments')
     op.drop_table('learning_loop_assignments')
-    op.drop_index(op.f('ix_learning_loop_anchor_items_question_version_id'), table_name='learning_loop_anchor_items')
-    op.drop_table('learning_loop_anchor_items')
     op.drop_index(op.f('ix_learning_loop_windows_scope_id'), table_name='learning_loop_windows')
     op.drop_index(op.f('ix_learning_loop_windows_organisation_id'), table_name='learning_loop_windows')
     op.drop_table('learning_loop_windows')

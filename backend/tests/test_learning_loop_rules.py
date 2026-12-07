@@ -304,8 +304,10 @@ def test_qa_arabic_is_planned_unlisted_and_its_blueprints_are_labelled() -> None
         bp = json.loads(f.read_text())
         assert bp["provenance"] in {p.value for p in Provenance}
         if bp["provenance"] != Provenance.OFFICIAL:
-            assert ".placeholder." in f.name and all(
-                s["code"].startswith("PH-") for s in bp["standards"])
+            assert ".placeholder." in f.name
+        framework = exams.CONTENT / "standards" / f"{bp['framework']}.json"
+        known = {s["code"] for s in json.loads(framework.read_text())["standards"]}
+        assert {s["code"] for s in bp["standards"]} <= known  # real codes, placeholder choice
         assert bp["band_profile"] in bands.PROFILES
         assert len(bp["standards"]) * bp["items_per_standard_per_form"] <= \
             forms.MAX_DIAGNOSTIC_ITEMS
