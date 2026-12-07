@@ -6,19 +6,23 @@ import { examName } from "@/lib/catalogue";
 import { useMe } from "@/lib/session";
 import { PageTitle } from "@/components/app-nav";
 import { Button, Card, ErrorNote } from "@/components/ui";
+import { useT } from "@/components/i18n-provider";
+import { SITE_NAME } from "@/lib/site";
 
 // "How did your exam go?" Opened from the feedback email. Answering is optional and only helps us
 // check whether practice matches real results; it never changes scores or access (invariant 1).
 
 type Outcome = "passed" | "not_passed" | "declined";
-const CHOICES: { value: Outcome; label: string }[] = [
-  { value: "passed", label: "I passed" },
-  { value: "not_passed", label: "I did not pass" },
-  { value: "declined", label: "Prefer not to say" },
+// Labels: results.choice.*
+const CHOICES: { value: Outcome; key: string }[] = [
+  { value: "passed", key: "passed" },
+  { value: "not_passed", key: "notPassed" },
+  { value: "declined", key: "declined" },
 ];
 
 export default function Results() {
   const { me } = useMe();
+  const t = useT();
   const [exam, setExam] = useState("sat");
   const students = me.students.filter((s) => s.consents.guardian_consent && s.exams.includes(exam));
   const [done, setDone] = useState<Record<string, Outcome>>({});
@@ -37,33 +41,32 @@ export default function Results() {
     } catch (err) {
       setError(
         err instanceof ApiError && err.status === 404
-          ? `${examName(exam)} is not one of this student's courses, so there is nothing to answer for it.`
-          : "We could not save that. Please try again.",
+          ? t("results.notCourse", { exam: examName(exam) })
+          : t("results.saveFailed"),
       );
     }
   }
 
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle eyebrow={examName(exam)} title="How did it go?">
-        The {examName(exam)} exam: one tap, optional. It helps us check whether Examutor practice
-        matches real results. It is never shown to anyone else and does not change your practice scores.
+      <PageTitle eyebrow={examName(exam)} title={t("results.title")}>
+        {t("results.intro", { exam: examName(exam), name: SITE_NAME })}
       </PageTitle>
       <ErrorNote message={error} />
       {students.length === 0 && (
-        <Card>There is no student on this account studying for {examName(exam)}, so there is nothing to answer.</Card>
+        <Card>{t("results.noStudent", { exam: examName(exam) })}</Card>
       )}
       {students.map((s) => (
         <Card key={s.id} className="flex flex-col gap-3">
           <h2 className="font-display text-3xl leading-[0.9]">{s.nickname}</h2>
           {done[s.id] ? (
-            <p className="text-muted-foreground">Thank you. You can change your answer below.</p>
+            <p className="text-muted-foreground">{t("results.thanks")}</p>
           ) : null}
           <div className="flex flex-wrap gap-2">
             {CHOICES.map((c) => (
               <Button key={c.value} onClick={() => void answer(s.id, c.value)}
                 variant={done[s.id] === c.value ? "primary" : "ghost"}>
-                {c.label}
+                {t(`results.choice.${c.key}`)}
               </Button>
             ))}
           </div>

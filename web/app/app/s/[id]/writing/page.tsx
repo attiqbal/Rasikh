@@ -5,14 +5,15 @@ import { Check, Copy, PenLine, Shuffle, Timer } from "lucide-react";
 import { ApiError, get } from "@/lib/api";
 import { PageTitle } from "@/components/app-nav";
 import { useCourse } from "@/components/course";
-import { Button, Card, ErrorNote, plural } from "@/components/ui";
+import { Button, Card, ErrorNote } from "@/components/ui";
+import { useT } from "@/components/i18n-provider";
 
 type Prompt = { prompt_id: string; skill_id: string; claim: string; instruction: string; unreviewed: boolean };
 type WritingTask = { exam: string; task: string; minutes: number; prompts: Prompt[]; self_check: string[] };
 type Stage = "choose" | "write" | "check";
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-const words = (t: string) => (t.trim() ? t.trim().split(/\s+/).length : 0);
+const words = (text: string) => (text.trim() ? text.trim().split(/\s+/).length : 0);
 
 /**
  * Timed essay practice (the GRE's Analyze an Issue). The essay never leaves this page: it is not
@@ -22,6 +23,7 @@ const words = (t: string) => (t.trim() ? t.trim().split(/\s+/).length : 0);
  */
 export default function Writing({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const t = useT();
   const course = useCourse();
   const [task, setTask] = useState<WritingTask | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -37,12 +39,12 @@ export default function Writing({ params }: { params: Promise<{ id: string }> })
 
   useEffect(() => {
     get<WritingTask>(`/students/${id}/writing?exam=${exam}`)
-      .then((t) => {
-        setTask(t);
-        setIndex(Math.floor(Math.random() * t.prompts.length));
+      .then((w) => {
+        setTask(w);
+        setIndex(Math.floor(Math.random() * w.prompts.length));
       })
-      .catch((e) => setError(e instanceof ApiError && e.status === 404 ? "There is no essay task for this course." : "Could not load the essay prompts."));
-  }, [id, exam]);
+      .catch((e) => setError(e instanceof ApiError && e.status === 404 ? t("writing.noTask") : t("writing.loadFailed")));
+  }, [id, exam, t]);
 
   useEffect(() => {
     if (stage !== "write") return;
@@ -70,8 +72,8 @@ export default function Writing({ params }: { params: Promise<{ id: string }> })
   if (!task || !prompt) {
     return (
       <div className="flex flex-col gap-5">
-        <PageTitle back={{ label: "Practice", href: `/app/s/${id}/practice` }} title="Essay practice" />
-        {error ? <ErrorNote message={error} /> : <p>Loading…</p>}
+        <PageTitle back={{ label: t("skills.practice"), href: `/app/s/${id}/practice` }} title={t("hub.essay")} />
+        {error ? <ErrorNote message={error} /> : <p>{t("common.loading")}</p>}
       </div>
     );
   }
@@ -102,7 +104,7 @@ export default function Writing({ params }: { params: Promise<{ id: string }> })
 
   const PromptCard = (
     <Card className="flex flex-col gap-3">
-      <p className="eyebrow text-primary">{task.task}{prompt.unreviewed ? " · draft prompt" : ""}</p>
+      <p className="eyebrow text-primary">{task.task}{prompt.unreviewed ? ` · ${t("writing.draftPrompt")}` : ""}</p>
       <p className="font-display text-2xl leading-tight text-heading">{prompt.claim}</p>
       <p className="text-muted-foreground">{prompt.instruction}</p>
     </Card>
@@ -110,8 +112,8 @@ export default function Writing({ params }: { params: Promise<{ id: string }> })
 
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle back={{ label: "Practice", href: `/app/s/${id}/practice?course=${exam}` }} title="Essay practice" eyebrow="GRE Analytical Writing">
-        One {task.minutes}-minute essay, as on test day: a claim, an instruction, and a plain box to type in.
+      <PageTitle back={{ label: t("skills.practice"), href: `/app/s/${id}/practice?course=${exam}` }} title={t("hub.essay")} eyebrow={t("writing.eyebrow")}>
+        {t("writing.intro", { n: task.minutes })}
       </PageTitle>
       <ErrorNote message={error} />
 
@@ -119,13 +121,13 @@ export default function Writing({ params }: { params: Promise<{ id: string }> })
         <>
           {PromptCard}
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button onClick={start}><Timer aria-hidden className="me-2 inline size-5" />Start the {task.minutes} minutes</Button>
-            <Button variant="ghost" onClick={another}><Shuffle aria-hidden className="me-2 inline size-5" />Another prompt</Button>
+            <Button onClick={start}><Timer aria-hidden className="me-2 inline size-5" />{t("writing.start", { n: task.minutes })}</Button>
+            <Button variant="ghost" onClick={another}><Shuffle aria-hidden className="me-2 inline size-5" />{t("writing.another")}</Button>
           </div>
           <Card className="flex flex-col gap-2 text-sm text-muted-foreground">
-            <p><span className="font-semibold text-heading">How to use the time.</span> Plan for 5 minutes, write for about 22, and keep 3 to proofread. There is no spell-check on the real test, so none here.</p>
-            <p>Your essay stays on this device. We do not save it, send it anywhere or mark it. Copy it at the end if you want to keep it.</p>
-            <a className="font-semibold text-primary underline underline-offset-4" href={`/app/s/${id}/lessons/LESSON-GRE-AW-01`}>Read the essay lesson first</a>
+            <p><span className="font-semibold text-heading">{t("writing.howTime")}</span> {t("writing.howTimeBody")}</p>
+            <p>{t("writing.stays")}</p>
+            <a className="font-semibold text-primary underline underline-offset-4" href={`/app/s/${id}/lessons/LESSON-GRE-AW-01`}>{t("writing.lessonFirst")}</a>
           </Card>
         </>
       )}
@@ -134,11 +136,11 @@ export default function Writing({ params }: { params: Promise<{ id: string }> })
         <>
           {PromptCard}
           <div className="sticky top-2 z-10 flex items-center justify-between gap-3 rounded-full bg-heading px-5 py-2 text-background" role="timer" aria-live="off">
-            <span className="flex items-center gap-2 font-semibold tabular-nums"><Timer aria-hidden className="size-5" />{clock(left)} left</span>
-            <span className="text-sm tabular-nums">{plural(count, "word")}</span>
+            <span className="flex items-center gap-2 font-semibold tabular-nums"><Timer aria-hidden className="size-5" />{t("writing.left", { time: clock(left) })}</span>
+            <span className="text-sm tabular-nums">{t(count === 1 ? "writing.wordOne" : "writing.words", { n: count })}</span>
           </div>
           <label className="flex flex-col gap-2">
-            <span className="sr-only">Your essay</span>
+            <span className="sr-only">{t("writing.yourEssay")}</span>
             <textarea
               value={essay}
               onChange={(e) => setEssay(e.target.value)}
@@ -147,11 +149,11 @@ export default function Writing({ params }: { params: Promise<{ id: string }> })
               autoCapitalize="sentences"
               autoFocus
               rows={18}
-              placeholder="Start with your position, then your reasons."
+              placeholder={t("writing.placeholder")}
               className="min-h-[50vh] w-full rounded-[var(--radius-md)] border border-border bg-background p-4 text-lg leading-relaxed text-heading"
             />
           </label>
-          <Button onClick={() => setStage("check")}>I have finished</Button>
+          <Button onClick={() => setStage("check")}>{t("writing.finished")}</Button>
         </>
       )}
 
@@ -159,9 +161,9 @@ export default function Writing({ params }: { params: Promise<{ id: string }> })
         <>
           {PromptCard}
           <Card className="flex flex-col gap-3">
-            <h2 className="flex items-center gap-2 font-display text-2xl leading-[0.95]"><PenLine aria-hidden className="size-6 text-primary" />Check your essay</h2>
+            <h2 className="flex items-center gap-2 font-display text-2xl leading-[0.95]"><PenLine aria-hidden className="size-6 text-primary" />{t("writing.check")}</h2>
             <p className="text-sm text-muted-foreground">
-              {left === 0 ? "Time is up. " : ""}You wrote {plural(count, "word")}. Read your essay once more and tick what is true of it. This is a self-check, not a score.
+              {left === 0 ? `${t("writing.timeUp")} ` : ""}{t("writing.youWrote", { words: t(count === 1 ? "writing.wordOne" : "writing.words", { n: count }) })}
             </p>
             <ul className="flex flex-col gap-2">
               {task.self_check.map((line, i) => (
@@ -174,25 +176,25 @@ export default function Writing({ params }: { params: Promise<{ id: string }> })
               ))}
             </ul>
             <p className="font-semibold text-heading" aria-live="polite">
-              {ticked.size} of {task.self_check.length} ticked.{" "}
+              {t("writing.ticked", { n: ticked.size, total: task.self_check.length })}{" "}
               <span className="font-normal text-muted-foreground">
                 {ticked.size === task.self_check.length
-                  ? "That is the shape readers look for. Try a different instruction type next."
-                  : "Each line you could not tick is the thing to practise in your next essay."}
+                  ? t("writing.allTicked")
+                  : t("writing.notAll")}
               </span>
             </p>
           </Card>
           <Card className="flex flex-col gap-3">
-            <h2 className="font-display text-2xl leading-[0.95]">Your essay</h2>
-            <p className="max-h-80 overflow-y-auto whitespace-pre-wrap rounded-md bg-muted p-4 leading-relaxed">{essay || "You did not write anything this time."}</p>
+            <h2 className="font-display text-2xl leading-[0.95]">{t("writing.yourEssay")}</h2>
+            <p className="max-h-80 overflow-y-auto whitespace-pre-wrap rounded-md bg-muted p-4 leading-relaxed">{essay || t("writing.nothing")}</p>
             <div className="flex flex-col gap-3 sm:flex-row">
               {essay.trim() && (
                 <Button variant="ghost" onClick={copy}>
                   {copied ? <Check aria-hidden className="me-2 inline size-5" /> : <Copy aria-hidden className="me-2 inline size-5" />}
-                  {copied ? "Copied" : "Copy my essay"}
+                  {copied ? t("writing.copied") : t("writing.copy")}
                 </Button>
               )}
-              <Button onClick={() => { another(); setStage("choose"); }}>Try another prompt</Button>
+              <Button onClick={() => { another(); setStage("choose"); }}>{t("writing.tryAnother")}</Button>
             </div>
           </Card>
         </>

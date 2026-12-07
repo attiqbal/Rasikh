@@ -615,7 +615,9 @@
     "trapGuideBlurb": "Every kind of wrong answer the test sets, and how to see it coming.",
     "trapShorts": "Trap shorts",
     "trapShortsBlurb": "75-second films on the tricky answers that catch people, one per trap.",
-    "subjectProgress": "{name} progress"
+    "subjectProgress": "{name} progress",
+    "for": "Learn for",
+    "trapGuideCard": "How tricky answers fool you, and a quick checklist to stay safe from each one."
   },
   "skills": {
     "level": {
@@ -1034,5 +1036,47 @@
     "toCatchUp": "{n} to catch up",
     "catchUp": "Catch up",
     "end": "End this plan"
+  },
+  "writing": {
+    "noTask": "There is no essay task for this course.",
+    "loadFailed": "Could not load the essay prompts.",
+    "draftPrompt": "draft prompt",
+    "eyebrow": "GRE Analytical Writing",
+    "intro": "One {n}-minute essay, as on test day: a claim, an instruction, and a plain box to type in.",
+    "start": "Start the {n} minutes",
+    "another": "Another prompt",
+    "howTime": "How to use the time.",
+    "howTimeBody": "Plan for 5 minutes, write for about 22, and keep 3 to proofread. There is no spell-check on the real test, so none here.",
+    "stays": "Your essay stays on this device. We do not save it, send it anywhere or mark it. Copy it at the end if you want to keep it.",
+    "lessonFirst": "Read the essay lesson first",
+    "left": "{time} left",
+    "wordOne": "1 word",
+    "words": "{n} words",
+    "yourEssay": "Your essay",
+    "placeholder": "Start with your position, then your reasons.",
+    "finished": "I have finished",
+    "check": "Check your essay",
+    "timeUp": "Time is up.",
+    "youWrote": "You wrote {words}. Read your essay once more and tick what is true of it. This is a self-check, not a score.",
+    "ticked": "{n} of {total} ticked.",
+    "allTicked": "That is the shape readers look for. Try a different instruction type next.",
+    "notAll": "Each line you could not tick is the thing to practise in your next essay.",
+    "nothing": "You did not write anything this time.",
+    "copied": "Copied",
+    "copy": "Copy my essay",
+    "tryAnother": "Try another prompt"
+  },
+  "results": {
+    "choice": {
+      "passed": "I passed",
+      "notPassed": "I did not pass",
+      "declined": "Prefer not to say"
+    },
+    "notCourse": "{exam} is not one of this student's courses, so there is nothing to answer for it.",
+    "saveFailed": "We could not save that. Please try again.",
+    "title": "How did it go?",
+    "intro": "The {exam} exam: one tap, optional. It helps us check whether {name} practice matches real results. It is never shown to anyone else and does not change your practice scores.",
+    "noStudent": "There is no student on this account studying for {exam}, so there is nothing to answer.",
+    "thanks": "Thank you. You can change your answer below."
   }
 }

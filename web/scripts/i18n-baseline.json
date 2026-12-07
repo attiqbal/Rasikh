@@ -5,17 +5,9 @@
     "app/about/page.tsx",
     "app/app/account/page.tsx",
     "app/app/admin/page.tsx",
-    "app/app/learn/page.tsx",
     "app/app/packages/page.tsx",
     "app/app/page.tsx",
     "app/app/privacy/page.tsx",
-    "app/app/results/page.tsx",
-    "app/app/s/[id]/plan/page.tsx",
-    "app/app/s/[id]/spot/page.tsx",
-    "app/app/s/[id]/traps/page.tsx",
-    "app/app/s/[id]/writing/page.tsx",
-    "app/app/traps/[code]/page.tsx",
-    "app/app/traps/page.tsx",
     "app/auth/google/page.tsx",
     "app/blog/[slug]/opengraph-image.tsx",
     "app/blog/[slug]/page.tsx",
@@ -52,7 +44,6 @@
     "components/resend-confirmation.tsx",
     "components/returning-visitor.tsx",
     "components/rich-text.tsx",
-    "components/traps.tsx",
     "components/tutor-dock.tsx"
   ]
 }
