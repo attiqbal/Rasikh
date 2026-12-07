@@ -134,6 +134,18 @@ class SqlStandardsService:
                 .order_by(m.Standard.grade, m.Standard.code))
         return self._rows(stmt)
 
+    def items_for_standard(self, standard_id: UUID, *, published_only: bool = True
+                           ) -> Sequence[UUID]:
+        """Item versions linked to a standard (published only by default), primary links
+        first, in a stable order. Used by the learning loop (WS4) to pick practice items."""
+        stmt = (select(m.ItemStandard.question_version_id)
+                .join(_QV, _QV.c.id == m.ItemStandard.question_version_id)
+                .where(m.ItemStandard.standard_id == standard_id))
+        if published_only:
+            stmt = stmt.where(_QV.c.status == "published")
+        stmt = stmt.order_by(m.ItemStandard.primary.desc(), m.ItemStandard.question_version_id)
+        return list(self.db.scalars(stmt))
+
     def link_item(self, question_version_id: UUID, standard_ids: Iterable[UUID], *,
                   primary: UUID | None = None,
                   provenance: Provenance = Provenance.UNOFFICIAL_MAPPING) -> None:

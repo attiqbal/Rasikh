@@ -1,5 +1,5 @@
-"""WS4 learning loop against the database, with in-memory stand-ins for WS3's directory and
-settings store and WS2's item links (until those land).
+"""WS4 learning loop against the database: real WS2 standards and item links, with in-memory
+stand-ins for WS3's directory and settings store (until WS3 lands).
 
 Done when (execution plan): a generated class can take the diagnostic in a window and results are
 stored per standard with the method version. Items and standards here are generated placeholders.
@@ -22,9 +22,11 @@ from app.modules.learning_loop.models import (
     AnswerDetail,
     Attainment,
     FocusStandard,
+    FormItem,
     Sitting,
     TrackChange,
 )
+from app.modules.learning_loop.ports import StandardsItems
 from app.modules.learning_loop.service import (
     Forbidden,
     LearningLoopService,
@@ -39,13 +41,32 @@ from app.modules.policy.resolve import SettingRecord
 from app.modules.policy.store import ScopeChain, SettingChange
 from app.modules.question_bank.models import Question, QuestionVersion
 from app.modules.schools.service import SchoolClass
+from app.modules.standards import models as sm
+from app.modules.standards.importer import import_data
 from app.modules.standards.provenance import Provenance
+from app.modules.standards.service import SqlStandardsService
 from app.modules.tenancy.memberships import Membership, Role
 from app.modules.tenancy.scopes import Level
 
 T0 = datetime(2026, 9, 6, 6, 0, tzinfo=UTC)  # 09:00 in Doha, a Sunday
 NATION, SCHOOL, OTHER_SCHOOL, CLASS = (uuid.uuid4() for _ in range(4))
-STANDARDS = [uuid.uuid4() for _ in range(3)]
+STANDARDS: list[uuid.UUID] = []  # filled per test by the `world` fixture (real standard rows)
+
+# A placeholder framework with three grade 5 standards (fake text), imported through WS2.
+FRAMEWORK = {
+    "provenance": "placeholder",
+    "framework": {"code": "test-loop-placeholder", "subject": "arabic",
+                  "title_ar": "إطار تجريبي (نص وهمي)", "title_en": "Loop test framework",
+                  "version": "0", "track": "native"},
+    "domains": [{"code": "reading", "name_ar": "القراءة", "name_en": "Reading"}],
+    "strands": [{"band": "4-6", "number": 1, "domain": "reading", "name_ar": "محور",
+                 "name_en": "Strand"}],
+    "competencies": [],
+    "standards": [{"code": f"TL.G05.01.0{i}", "grade": 5, "band": "4-6", "strand": 1,
+                   "number": i, "text_ar": f"نص وهمي {i}", "competencies": [], "outcomes": []}
+                  for i in (1, 2, 3)],
+    "prerequisites": [],
+}
 
 
 @dataclass
@@ -85,17 +106,6 @@ class FakeStore:
 
 
 @dataclass
-class FakeItems:
-    practice: dict[uuid.UUID, list[uuid.UUID]] = field(default_factory=dict)
-
-    def practice_items(self, standard_id: uuid.UUID) -> Sequence[uuid.UUID]:
-        return self.practice.get(standard_id, [])
-
-    def prerequisites(self, standard_id: uuid.UUID) -> Sequence[uuid.UUID]:
-        return []
-
-
-@dataclass
 class World:
     svc: LearningLoopService
     dirs: FakeDirectory
@@ -119,8 +129,8 @@ def _user(db: Session, n: int) -> uuid.UUID:
 def _item(db: Session, tag: str) -> uuid.UUID:
     qid = f"QA-AR-PH-{uuid.uuid4().hex[:10]}"
     # Fixture only: WS2 widens the question section list for Arabic.
-    db.add(Question(id=qid, exam_code="qa-arabic", section="reading_writing",
-                    domain="placeholder", skill_id="AR-PH"))
+    db.add(Question(id=qid, exam_code="qa-arabic", section="ar_reading",
+                    domain="reading", skill_id="TL.G05"))
     db.flush()
     qv = QuestionVersion(
         question_id=qid, version=1, status="published", tier="drill", provenance="placeholder",
@@ -138,6 +148,11 @@ def _item(db: Session, tag: str) -> uuid.UUID:
 def world(session: Session) -> World:
     authority, teacher, admin, outsider = (_user(session, i) for i in range(4))
     pupils = [_user(session, 10 + i) for i in range(6)]
+    import_data(session, FRAMEWORK, "loop-test")
+    STANDARDS[:] = list(session.scalars(select(sm.Standard.id).join(
+        sm.Framework, sm.Framework.id == sm.Standard.framework_id)
+        .where(sm.Framework.code == "test-loop-placeholder").order_by(sm.Standard.code)))
+    standards = SqlStandardsService(session)
     dirs = FakeDirectory()
     dirs.classes[CLASS] = SchoolClass(CLASS, SCHOOL, "5A", 5)
     dirs.rosters[CLASS] = pupils
@@ -153,8 +168,14 @@ def world(session: Session) -> World:
                STANDARDS[1]: [_item(session, "anchor 1")]}
     practice = {s: [_item(session, f"practice {i}-{j}") for j in range(6)]
                 for i, s in enumerate(STANDARDS)}
+    # Every item is linked to its standard, anchors and check items included: the loop must
+    # still keep check items and anchors out of practice.
+    for links in (pool, anchors, practice):
+        for sid, qs in links.items():
+            for q in qs:
+                standards.link_item(q, [sid])
     store = FakeStore()
-    svc = LearningLoopService(session, dirs, store, FakeItems(practice))
+    svc = LearningLoopService(session, dirs, store, StandardsItems(standards))
     return World(svc, dirs, store, authority, teacher, admin, pupils, pool, anchors, practice)
 
 
@@ -296,7 +317,8 @@ def test_school_window_is_school_evidence_and_only_admins_create_it(world: World
     assert s.tier == "school_check"
 
 
-def test_anchor_items_are_on_both_forms_and_never_in_practice(world: World) -> None:
+def test_anchor_items_are_on_both_forms_and_never_in_practice(world: World,
+                                                             session: Session) -> None:
     w = world
     win = _diagnostic(w)
     a = w.svc.assign_check(w.teacher, CLASS, win, opens_at=None, closes_at=None,
@@ -311,11 +333,11 @@ def test_anchor_items_are_on_both_forms_and_never_in_practice(world: World) -> N
     with pytest.raises(Refused):
         w.svc.add_anchor(w.admin, Level.SCHOOL, SCHOOL, uuid.uuid4(), STANDARDS[0], "arabic", 5,
                          Provenance.PLACEHOLDER)
-    w.practice[STANDARDS[0]].insert(0, w.anchors[STANDARDS[0]][0])  # a leaked anchor link
     pa = w.svc.assign_practice(w.teacher, CLASS, [STANDARDS[0]], opens_at=T0,
                                closes_at=T0 + timedelta(days=7), client_key="p1", now=T0)
     ps = w.svc.start(w.pupils[0], pa.id, T0 + timedelta(hours=2), client_key="ps1")
-    assert not anchors & {it["q"] for it in ps.items}
+    check_items = {str(q) for q in session.scalars(select(FormItem.question_version_id))}
+    assert ps.items and not (anchors | check_items) & {it["q"] for it in ps.items}
 
 
 def test_practice_gives_feedback_hints_and_is_never_evidence(world: World,

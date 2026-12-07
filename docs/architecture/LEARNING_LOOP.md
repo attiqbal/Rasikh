@@ -41,11 +41,14 @@ longer than the cap), the session ends at `wellbeing.practice_session_cap_minute
 one may start after a 10-minute break. Assignment notices are timed outside quiet hours
 (`wellbeing.quiet_hours_*`, Doha time).
 
-## Waiting on WS2 and WS3
+## Links to WS2 and WS3
 
-The loop talks to them through `learning_loop/ports.py`: `Directory` (memberships, classes,
-rosters, scope chains; WS3) and `ItemsByStandard` (practice items and prerequisites; WS2). Until
-they land, standard, organisation and class ids are plain UUIDs without foreign keys, and tests
-use in-memory fakes. On rebase: add the foreign keys, chain `r0003` on the latest Rasikh revision,
-and wire the real services. HTTP endpoints and pupil and teacher screens follow once WS3's sign-in
-for pupils exists.
+- WS2 (standards) is in: every `standard_id` is a foreign key to `standards_standards`, and
+  practice items come from WS2's item links (`SqlStandardsService.items_for_standard`) through
+  `learning_loop.ports.StandardsItems`. The 2018 Arabic standards text is machine-extracted and
+  unproofed, so screens must not present it as official until it is proof-read.
+- WS3 (schools) is not in yet: the loop reads memberships, classes, rosters and scope chains
+  through `learning_loop.ports.Directory`, and tests use an in-memory fake. Organisation and
+  class ids are plain UUIDs until then. On that rebase: add their foreign keys, chain `r0003` on
+  the latest Rasikh revision, wire WS3's service as the `Directory`, then add the HTTP endpoints
+  and the pupil and teacher screens (they need WS3's pupil sign-in).
