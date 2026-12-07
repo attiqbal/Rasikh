@@ -3,6 +3,7 @@
 import { Fragment, useMemo, type ReactNode } from "react";
 import { mathTokens, parseBlocks, type MathToken, type Run } from "@/lib/rich-text";
 import type { Range } from "./reading-tools";
+import { useT } from "@/components/i18n-provider";
 
 // Lays out question text: paragraphs, real tables, note lists, "Text 1"/"Text 2" labels and, for
 // maths, exponents, roots and symbols. With `ranges` it also shows reading-tool highlights; every
@@ -54,10 +55,11 @@ function innerNodes(tokens: MathToken[]): ReactNode {
 }
 
 function Root({ children }: { children: ReactNode }) {
+  const t = useT();
   return (
     <span className="whitespace-nowrap">
       <span aria-hidden>√</span>
-      <span className="sr-only">square root of </span>
+      <span className="sr-only">{t("question.sqrtOf")} </span>
       <span className="border-t border-current pt-px">{children}</span>
     </span>
   );

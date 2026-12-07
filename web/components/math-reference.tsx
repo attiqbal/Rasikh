@@ -1,22 +1,35 @@
+"use client";
+
+import { useT } from "@/components/i18n-provider";
+
 // A reference of standard formulas, written for Examutor in our own layout. Students may look
 // at one on the real exam's math sections; this is for practice and mock screens only.
-const SHEET: { title: string; lines: string[] }[] = [
-  { title: "Area", lines: ["Rectangle: A = ℓw", "Triangle: A = ½bh", "Circle: A = πr²"] },
-  { title: "Circle", lines: ["Circumference: C = 2πr", "There are 360 degrees, or 2π radians, around a circle."] },
-  { title: "Right triangles", lines: ["a² + b² = c², where c is the longest side", "30-60-90: sides x, x√3, 2x", "45-45-90: sides s, s, s√2"] },
-  { title: "Volume", lines: ["Box: V = ℓwh", "Cylinder: V = πr²h", "Sphere: V = (4/3)πr³", "Cone: V = (1/3)πr²h", "Pyramid: V = (1/3)ℓwh"] },
-  { title: "Angles", lines: ["The angles in a triangle add up to 180 degrees.", "π radians = 180 degrees"] },
+// Words come from messages (formulas.*); each formula itself stays left-to-right.
+type Line = { k?: string; f?: string };
+const SHEET: { title: string; lines: Line[] }[] = [
+  { title: "area", lines: [{ k: "rectangle", f: "A = ℓw" }, { k: "triangle", f: "A = ½bh" }, { k: "circle", f: "A = πr²" }] },
+  { title: "circle", lines: [{ k: "circumference", f: "C = 2πr" }, { k: "degreesAround" }] },
+  { title: "rightTriangles", lines: [{ k: "pythagoras", f: "a² + b² = c²" }, { k: "t306090", f: "x, x√3, 2x" }, { k: "t454590", f: "s, s, s√2" }] },
+  { title: "volume", lines: [{ k: "box", f: "V = ℓwh" }, { k: "cylinder", f: "V = πr²h" }, { k: "sphere", f: "V = (4/3)πr³" }, { k: "cone", f: "V = (1/3)πr²h" }, { k: "pyramid", f: "V = (1/3)ℓwh" }] },
+  { title: "angles", lines: [{ k: "triangleAngles" }, { f: "π radians = 180°" }] },
 ];
 
 export function MathReference() {
+  const t = useT();
   return (
-    <section aria-label="Formula reference" tabIndex={0} className="flex max-h-[38dvh] flex-col gap-3 overflow-y-auto rounded-md border border-border bg-card p-4 md:max-h-none">
-      <h2 className="font-semibold">Formula reference</h2>
+    <section aria-label={t("formulas.title")} tabIndex={0} className="flex max-h-[38dvh] flex-col gap-3 overflow-y-auto rounded-md border border-border bg-card p-4 md:max-h-none">
+      <h2 className="font-semibold">{t("formulas.title")}</h2>
       {SHEET.map((s) => (
         <div key={s.title}>
-          <h3 className="text-sm font-semibold text-muted-foreground">{s.title}</h3>
+          <h3 className="text-sm font-semibold text-muted-foreground">{t(`formulas.${s.title}`)}</h3>
           <ul className="text-base leading-relaxed">
-            {s.lines.map((l) => <li key={l}>{l}</li>)}
+            {s.lines.map((l) => (
+              <li key={`${l.k}-${l.f}`}>
+                {l.k && t(`formulas.${l.k}`)}
+                {l.k && l.f && ": "}
+                {l.f && <span dir="ltr" className="inline-block">{l.f}</span>}
+              </li>
+            ))}
           </ul>
         </div>
       ))}
