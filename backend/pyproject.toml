@@ -118,6 +118,20 @@ type = "forbidden"
 source_modules = ["app.modules.learning_loop"]
 forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
 
+# Rasikh (WS9) contracts: the learner profile is deterministic code, and the loop it reads does
+# not depend on it.
+[[tool.importlinter.contracts]]
+name = "the learner profile is deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.learner_intelligence", "app.modules.adaptive"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "the learning loop does not depend on the learner profile"
+type = "forbidden"
+source_modules = ["app.modules.learning_loop"]
+forbidden_modules = ["app.modules.learner_intelligence"]
+
 [[tool.importlinter.contracts]]
 name = "tenancy is the base layer: it may not import policy"
 type = "forbidden"
