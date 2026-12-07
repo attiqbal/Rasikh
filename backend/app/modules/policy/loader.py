@@ -5,6 +5,7 @@ import importlib
 
 SETTINGS_MODULES = (
     "app.modules.policy.catalogue",
+    "app.modules.standards.settings",
 )
 
 

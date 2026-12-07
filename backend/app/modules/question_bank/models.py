@@ -34,7 +34,9 @@ class Question(Base):
             "section in ('reading_writing','math','verbal_reasoning',"
             "'quantitative_reasoning','data_insights',"
             "'ETH','QM','ECO','FSA','CF','EQ','FI','DER','AI','PC','AA','PM','DRM',"
-            "'PMP','PMK','PWP')", name="section"),
+            "'PMP','PMK','PWP',"
+            "'ar_word_sentence','ar_listening_speaking','ar_reading','ar_writing')",
+            name="section"),
     )
 
     id: Mapped[str] = mapped_column(String(40), primary_key=True)  # for example EX-M-ALG01-0001
@@ -43,7 +45,7 @@ class Question(Base):
                                            index=True)
     section: Mapped[str] = mapped_column(String(24))
     domain: Mapped[str] = mapped_column(String(48))
-    skill_id: Mapped[str] = mapped_column(String(16), index=True)
+    skill_id: Mapped[str] = mapped_column(String(40), index=True)
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
 
 

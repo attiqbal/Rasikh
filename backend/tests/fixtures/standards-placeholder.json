@@ -1,0 +1,22 @@
+{
+ "provenance": "placeholder",
+ "framework": {"code": "test-arabic-placeholder", "subject": "arabic",
+               "title_ar": "إطار تجريبي (نص وهمي)", "title_en": "Test framework (fake text)",
+               "version": "0", "track": "native"},
+ "domains": [{"code": "reading", "name_ar": "القراءة", "name_en": "Reading"},
+             {"code": "writing", "name_ar": "الكتابة", "name_en": "Writing"}],
+ "strands": [{"band": "4-6", "number": 1, "domain": "reading", "name_ar": "محور تجريبي ١", "name_en": "Test strand 1"},
+             {"band": "4-6", "number": 2, "domain": "writing", "name_ar": "محور تجريبي ٢", "name_en": "Test strand 2"}],
+ "competencies": [{"code": "communication", "name_ar": "التواصل", "name_en": "Communication"}],
+ "standards": [
+  {"code": "T.G04.01.01", "grade": 4, "band": "4-6", "strand": 1, "number": 1,
+   "text_ar": "نص وهمي للمعيار الأول", "weight": 0.5, "competencies": ["communication"],
+   "outcomes": [{"code": "T.G04.01.01.01", "number": 1, "text_ar": "نتاج وهمي"}]},
+  {"code": "T.G04.02.01", "grade": 4, "band": "4-6", "strand": 2, "number": 1,
+   "text_ar": "نص وهمي للمعيار الثاني", "weight": 0.5, "competencies": [], "outcomes": []},
+  {"code": "T.G05.01.01", "grade": 5, "band": "4-6", "strand": 1, "number": 1,
+   "text_ar": "نص وهمي للمعيار الثالث", "weight": 1.0, "competencies": [], "outcomes": []}
+ ],
+ "prerequisites": [{"standard": "T.G05.01.01", "prerequisite": "T.G04.01.01",
+                    "method": "same-code-previous-grade-v1"}]
+}

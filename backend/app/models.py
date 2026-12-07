@@ -9,6 +9,7 @@ from app.modules.identity import models as identity_models
 from app.modules.learn import models as learn_models
 from app.modules.question_bank import models as question_bank_models
 from app.modules.scoring import models as scoring_models
+from app.modules.standards import models as standards_models
 from app.modules.study_planner import models as study_planner_models
 
 __all__ = [
@@ -21,5 +22,6 @@ __all__ = [
     "learn_models",
     "question_bank_models",
     "scoring_models",
+    "standards_models",
     "study_planner_models",
 ]

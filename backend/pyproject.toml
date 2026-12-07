@@ -114,3 +114,16 @@ name = "tenancy is the base layer: it may not import policy"
 type = "forbidden"
 source_modules = ["app.modules.tenancy"]
 forbidden_modules = ["app.modules.policy"]
+
+# Rasikh (WS2) contract.
+[[tool.importlinter.contracts]]
+name = "standards are reference data: no AI, no feature modules"
+type = "forbidden"
+source_modules = ["app.modules.standards"]
+forbidden_modules = [
+  "app.modules.ai_gateway",
+  "app.modules.question_bank",
+  "app.modules.scoring",
+  "app.modules.schools",
+  "app.modules.billing",
+]
