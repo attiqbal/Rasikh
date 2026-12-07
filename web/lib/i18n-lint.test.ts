@@ -29,3 +29,9 @@ test("leaves arrows, comparisons and JSX ternaries alone", () => {
   assert.deepEqual(lintSource(`{a ? (\n  <b />\n) : ok ? (\n  <i />\n) : null}`, { physical: false }), []);
   assert.equal(lintSource(`<p>\n  Start practice\n</p>`, { physical: false }).length, 1);
 });
+
+test("leaves bare email addresses and URLs alone", () => {
+  assert.deepEqual(lintSource(`<a href="mailto:help@example.com">help@example.com</a>`, { physical: false }), []);
+  assert.deepEqual(lintSource(`<a href="https://example.com">https://example.com</a>`, { physical: false }), []);
+  assert.equal(lintSource(`<p>Write to help@example.com</p>`, { physical: false }).length, 1);
+});

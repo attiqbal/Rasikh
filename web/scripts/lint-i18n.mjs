@@ -44,6 +44,8 @@ export function lintSource(src, { physical = true, text = true } = {}) {
       if (!s || /^[\s\d.,:;!?()%&|/+*=-]*$/.test(s) || /=>|&&|\|\||[;=]/.test(s)) continue;
       // The joint of a JSX ternary, ") : ok ? (", is code too.
       if (/^\)|\($/.test(s)) continue;
+      // An email address or a URL reads the same in every language.
+      if (/^([\w.+-]+@[\w-]+(\.[\w-]+)+|https?:\/\/\S+)$/.test(s)) continue;
       const line = code.slice(0, m.index).split("\n").length;
       if (!/i18n-lint-ignore/.test(lines[line - 1] ?? "")) problems.push(`${line}: raw interface text "${s.slice(0, 40)}"; move it to web/messages and use t()`);
     }

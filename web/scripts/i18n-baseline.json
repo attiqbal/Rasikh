@@ -4,11 +4,9 @@
   "rawText": [
     "app/about/page.tsx",
     "app/app/admin/page.tsx",
-    "app/app/privacy/page.tsx",
     "app/blog/[slug]/opengraph-image.tsx",
     "app/blog/[slug]/page.tsx",
     "app/blog/page.tsx",
-    "app/consent/[id]/page.tsx",
     "app/contact/page.tsx",
     "app/courses/[exam]/page.tsx",
     "app/courses/page.tsx",
@@ -16,7 +14,6 @@
     "app/how-it-works/page.tsx",
     "app/legal/[slug]/page.tsx",
     "app/legal/page.tsx",
-    "app/not-found.tsx",
     "app/opengraph-image.tsx",
     "app/packages/page.tsx",
     "app/page.tsx",
@@ -26,10 +23,6 @@
     "components/exam/financial-calculator.tsx",
     "components/landing-preview.tsx",
     "components/marketing.tsx",
-    "components/offline-study.tsx",
-    "components/packages.tsx",
-    "components/pwa.tsx",
-    "components/returning-visitor.tsx",
-    "components/tutor-dock.tsx"
+    "components/packages.tsx"
   ]
 }
