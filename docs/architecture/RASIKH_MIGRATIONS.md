@@ -18,7 +18,7 @@ Rules:
 | r0001 | WS2 | Standards frameworks, standards, competency tags, item-to-standard links, prerequisite links and weights (schema only), textbook references |
 | r0002 | WS3 | Organisations with region, curriculum type, school type and voucher status; memberships with scope; classes, rosters, join codes; parent links; policy setting values, locks and audit |
 | r0003 | WS4 | Learning loop (revises r0001 and r0002, joining them): assessment windows (supervised flag, measurement profile, authority lock), parallel forms, anchor items, class assignments, sittings, answers, answer-details table keyed by answer id (hints, time, confidence, integrity flags), per-standard attainment, focus standards, track history |
-| r0004 | WS5 | Period-end aggregate snapshots and support-loop records |
+| r0004 | WS5 | Reports: period-end snapshots (versioned, settings and integrity), aggregate cells, frozen per-pupil results (school only), exclusions, teacher pack views, support plans and history, self-review notes |
 | r0005 | WS1 | Language preference on accounts; per-item language and direction |
 | r0006 | WS9 | Learner model (reserved; not built yet) |
 | r0007 | WS10 | National and regional aggregates and suppression records (reserved; after WS5) |
