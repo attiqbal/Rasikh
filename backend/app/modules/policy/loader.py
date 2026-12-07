@@ -6,6 +6,7 @@ import importlib
 SETTINGS_MODULES = (
     "app.modules.policy.catalogue",
     "app.modules.standards.settings",
+    "app.modules.schools.settings",
 )
 
 
