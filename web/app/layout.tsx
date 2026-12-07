@@ -3,6 +3,9 @@ import type { ReactNode } from "react";
 import { Archivo_Black, Inter } from "next/font/google";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { PwaSetup } from "@/components/pwa";
+import { I18nProvider } from "@/components/i18n-provider";
+import { dirFor, makeT } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n-server";
 import "./globals.css";
 
 // Archivo Black for chunky display type, Inter for UI and body.
@@ -33,18 +36,20 @@ export const viewport: Viewport = {
   themeColor: "#141414",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const locale = await getLocale();
+  const t = makeT(locale);
   return (
-    <html lang="en" className={`${archivoBlack.variable} ${inter.variable}`}>
+    <html lang={locale} dir={dirFor(locale)} className={`${archivoBlack.variable} ${inter.variable}`}>
       <body className="min-h-dvh">
         {/* Keyboard and screen-reader users can jump past the header and menus (WCAG 2.4.1). */}
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:font-semibold focus:text-primary-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:font-semibold focus:text-primary-foreground"
         >
-          Skip to content
+          {t("common.skipToContent")}
         </a>
-        {children}
+        <I18nProvider locale={locale}>{children}</I18nProvider>
         <PwaSetup />
       </body>
     </html>
