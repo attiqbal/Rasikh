@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LocalCalculator } from "./local-calculator";
+import { useT } from "@/components/i18n-provider";
 
 // The calculator panel (Math only). Examutor's own calculator (local-calculator.tsx) is the default
 // and always works. When a Desmos key is configured (NEXT_PUBLIC_DESMOS_API_KEY, a public config
@@ -21,6 +22,7 @@ export type Mode = "desmos" | "local";
 export const desmosConfigured = Boolean(KEY);
 
 export function Calculator({ onClose, desmosAllowed }: { onClose: () => void; desmosAllowed: boolean }) {
+  const t = useT();
   const [mode, setMode] = useState<Mode>("local");
   const [why, setWhy] = useState<string | undefined>(undefined);
   const [upsell, setUpsell] = useState(false);
@@ -29,12 +31,12 @@ export function Calculator({ onClose, desmosAllowed }: { onClose: () => void; de
 
   return (
     <section
-      aria-label="Calculator"
+      aria-label={t("calc.title")}
       data-mode={mode}
       className="fixed inset-x-2 bottom-[calc(5rem+env(safe-area-inset-bottom))] top-24 z-30 flex flex-col rounded-lg border border-border bg-card sm:inset-x-auto sm:end-4 sm:w-[420px]"
     >
       <div className="flex items-center justify-between border-b border-border px-4 py-2">
-        <h2 className="font-semibold">Calculator</h2>
+        <h2 className="font-semibold">{t("calc.title")}</h2>
         <div className="flex items-center">
           {/* Desmos is a paid extra (the server decides, via desmosAllowed); the built-in one is free. */}
           {KEY && desmosAllowed && (
@@ -42,7 +44,7 @@ export function Calculator({ onClose, desmosAllowed }: { onClose: () => void; de
               onClick={() => { setWhy(undefined); setMode(mode === "desmos" ? "local" : "desmos"); }}
               className="min-h-11 px-3 text-sm font-semibold text-muted-foreground"
             >
-              {mode === "desmos" ? "Built-in calculator" : "Try Desmos"}
+              {mode === "desmos" ? t("calc.builtIn") : t("calc.tryDesmos")}
             </button>
           )}
           {KEY && !desmosAllowed && (
@@ -50,17 +52,16 @@ export function Calculator({ onClose, desmosAllowed }: { onClose: () => void; de
               onClick={() => setUpsell(!upsell)} aria-expanded={upsell}
               className="min-h-11 px-3 text-sm font-semibold text-muted-foreground"
             >
-              Desmos (paid)
+              {t("calc.desmosPaid")}
             </button>
           )}
-          <button onClick={onClose} className="min-h-11 px-3 font-semibold">Close</button>
+          <button onClick={onClose} className="min-h-11 px-3 font-semibold">{t("calc.close")}</button>
         </div>
       </div>
       {upsell && !desmosAllowed && (
         <p role="status" className="border-b border-border bg-muted px-3 py-2 text-sm">
-          The Desmos graphing calculator comes with a paid plan. This built-in calculator is free for
-          everyone and works the same way on every Math question.{" "}
-          <a href="/packages" target="_blank" rel="noopener" className="font-semibold underline">See packages</a>
+          {t("calc.upsell")}{" "}
+          <a href="/packages" target="_blank" rel="noopener" className="font-semibold underline">{t("calc.packages")}</a>
         </p>
       )}
       {mode === "desmos" && desmosAllowed ? (
@@ -73,12 +74,13 @@ export function Calculator({ onClose, desmosAllowed }: { onClose: () => void; de
 }
 
 function DesmosPanel({ onFail }: { onFail: (reason: string) => void }) {
+  const t = useT();
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!KEY) { onFail("Using the built-in calculator."); return; }
+    if (!KEY) { onFail(t("calc.why.default")); return; }
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
-      onFail("You look to be offline, so this is the built-in calculator.");
+      onFail(t("calc.why.offline"));
       return;
     }
     let calc: DesmosCalc | undefined;
@@ -88,23 +90,23 @@ function DesmosPanel({ onFail }: { onFail: (reason: string) => void }) {
     const make = () => {
       if (done) return;
       const d = (window as unknown as { Desmos?: DesmosApi }).Desmos;
-      if (!d || !host.current) return fail("Desmos did not load, so this is the built-in calculator.");
+      if (!d || !host.current) return fail(t("calc.why.noLoad"));
       try {
         calc = d.GraphingCalculator(host.current, { keypad: true });
         if (savedState) calc.setState(savedState);
         done = true;
         clearTimeout(timer);
       } catch {
-        fail("Desmos could not start, so this is the built-in calculator.");
+        fail(t("calc.why.noStart"));
       }
     };
     if ((window as unknown as { Desmos?: unknown }).Desmos) make();
     else {
-      timer = setTimeout(() => fail("Desmos is slow to load, so this is the built-in calculator."), LOAD_TIMEOUT_MS);
+      timer = setTimeout(() => fail(t("calc.why.slow")), LOAD_TIMEOUT_MS);
       const s = document.createElement("script");
       s.src = `https://www.desmos.com/api/v1.11/calculator.js?apiKey=${encodeURIComponent(KEY)}`;
       s.onload = make;
-      s.onerror = () => { s.remove(); fail("Desmos is not reachable, so this is the built-in calculator."); };
+      s.onerror = () => { s.remove(); fail(t("calc.why.unreachable")); };
       document.head.appendChild(s);
     }
     return () => {

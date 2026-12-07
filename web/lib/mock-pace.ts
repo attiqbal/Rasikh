@@ -88,3 +88,19 @@ export function deltaText(delta: number | null): string {
   if (delta === 0) return "same as the mock before";
   return `${delta > 0 ? "up" : "down"} ${Math.abs(delta)} percentage ${Math.abs(delta) === 1 ? "point" : "points"}`;
 }
+
+/** noArrowNote as a message key under trend.note.* (for translated pages). */
+export function noArrowNoteKey(m: MockTrendRow, before: MockTrendRow | undefined): "notCounted" | "start" | "differentRoute" | null {
+  if (m.incomplete) return "notCounted";
+  if (!before) return "start";
+  if (before.incomplete || m.percent === null || before.percent === null) return null;
+  if (!comparable(m, before)) return "differentRoute";
+  return null;
+}
+
+/** deltaText as a message key under trend.delta.* and its number (for translated pages). */
+export function deltaKey(delta: number): { key: "same" | "up" | "upOne" | "down" | "downOne"; n: number } {
+  const n = Math.abs(delta);
+  if (delta === 0) return { key: "same", n };
+  return { key: `${delta > 0 ? "up" : "down"}${n === 1 ? "One" : ""}` as "up" | "upOne" | "down" | "downOne", n };
+}

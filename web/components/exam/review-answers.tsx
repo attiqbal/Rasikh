@@ -1,6 +1,10 @@
+"use client";
+
 import type { Question } from "@/lib/api";
 import { RichText } from "@/components/rich-text";
 import { reviewParts } from "@/lib/review-answers";
+import { useT } from "@/components/i18n-provider";
+import { richT } from "@/components/rich-t";
 
 /**
  * The answer choices of a reviewed question with the student's pick and the right one marked.
@@ -8,12 +12,13 @@ import { reviewParts } from "@/lib/review-answers";
  * pick per blank or column, or Yes/No per statement. A typed answer shows both values.
  */
 export function ReviewAnswers({ question: q, yours, correct }: { question: Question; yours: string | null; correct: string }) {
+  const t = useT();
   const math = q.section === "math" || q.section === "quantitative_reasoning";
   const parts = reviewParts(q, yours, correct);
   if (parts === null) {
     return (
       <p className="text-sm">
-        Your answer: <strong>{yours ?? "no answer"}</strong>. Correct answer: <strong>{correct}</strong>.
+        {richT(t("review.typed"), { yours: <strong>{yours ?? t("review.none")}</strong>, correct: <strong>{correct}</strong> })}
       </p>
     );
   }
@@ -29,7 +34,7 @@ export function ReviewAnswers({ question: q, yours, correct }: { question: Quest
                 <RichText text={o.text} math={math} inline className="flex-1" />
                 {(o.yours || o.right) && (
                   <span className="shrink-0 text-xs">
-                    {o.yours && o.right ? "Your answer, correct" : o.yours ? "Your answer" : "Correct"}
+                    {o.yours && o.right ? t("review.yoursRight") : o.yours ? t("review.yours") : t("review.correct")}
                   </span>
                 )}
               </li>
@@ -37,7 +42,7 @@ export function ReviewAnswers({ question: q, yours, correct }: { question: Quest
           </ul>
         </div>
       ))}
-      {!yours && <p className="text-muted-foreground">You did not answer this question.</p>}
+      {!yours && <p className="text-muted-foreground">{t("review.unanswered")}</p>}
     </div>
   );
 }

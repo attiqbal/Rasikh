@@ -47,7 +47,7 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
   // another course's sections from its own blueprint.
   const outline = outlineOf(course.exam);
   const parts: { id: string; name: string; detail: string }[] = outline
-    ? outline.sections.filter((s) => s.questions).map((s) => ({ id: s.id, name: sectionName(s.id), detail: t("mock.partsDetail", { q: s.questions ?? 0, min: s.minutes ?? 0 }) }))
+    ? outline.sections.filter((s) => s.questions).map((s) => ({ id: s.id, name: sectionName(s.id, t), detail: t("mock.partsDetail", { q: s.questions ?? 0, min: s.minutes ?? 0 }) }))
     : catalogue.sections.map((s) => ({ id: s.id, name: s.name, detail: t("mock.modulesDetail", { m: s.modules, q: s.questions, min: s.minutes }) }));
   // The mock holds the question sections; an essay task (GRE Analytical Writing) is practised from its lesson.
   const essay = outline?.sections.find((s) => !s.questions);
@@ -104,7 +104,7 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
           {course.isSat ? t("mock.adaptiveModule") : t("mock.adaptivePart")}
           {course.exam === "gre" && ` ${t("mock.greBreaks")}`}
           {course.isSat && ` ${t("mock.satUnscored")}`}
-          {essay && <>{" "}{richT(t("mock.essay", { section: sectionName(essay.id) }), { link: <a className="font-semibold text-primary underline underline-offset-4" href={`/app/s/${id}/writing`}>{t("mock.essayLink")}</a> })}</>}
+          {essay && <>{" "}{richT(t("mock.essay", { section: sectionName(essay.id, t) }), { link: <a className="font-semibold text-primary underline underline-offset-4" href={`/app/s/${id}/writing`}>{t("mock.essayLink")}</a> })}</>}
         </p>
         <Button onClick={() => start("mock")} disabled={busy !== null}>{busy === "mock" ? t("mock.building") : t("mock.start")}</Button>
         {/* Practice mode only differs from a mock where there is a break to skip (the SAT). */}

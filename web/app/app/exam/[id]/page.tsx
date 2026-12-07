@@ -148,7 +148,7 @@ function Break({ state, serverNow, onChange, id }: { state: ExamState; serverNow
   const [error, setError] = useState<string | null>(null);
   const mock = state.mode === "mock";
   const upcoming = state.rules?.after_break;
-  const next = upcoming ? sectionName(upcoming) : t("exam.theNextSection");
+  const next = upcoming ? sectionName(upcoming, t) : t("exam.theNextSection");
   if (state.break_optional) return <OptionalBreak state={state} serverNow={serverNow} onChange={onChange} id={id} />;
   async function begin() {
     try {
@@ -206,7 +206,7 @@ function OptionalBreak({ state, serverNow, onChange, id }: { state: ExamState; s
       <p className="text-xs text-muted-foreground">{state.label}</p>
       <p className="text-5xl font-bold tabular-nums" aria-live="off">{left > 0 ? clock(left) : "0:00"}</p>
       <p>
-        {t("exam.optionalBreakBody")}{upcoming ? ` ${t("exam.nextIs", { section: sectionName(upcoming) })}` : ""}
+        {t("exam.optionalBreakBody")}{upcoming ? ` ${t("exam.nextIs", { section: sectionName(upcoming, t) })}` : ""}
       </p>
       <ErrorNote message={error} />
       <Button onClick={begin} disabled={busy}>{left > 0 ? t("exam.continueToNext") : t("exam.continue")}</Button>
@@ -230,7 +230,7 @@ function GmatHeader({ id, state, left, online, pending, onState }: {
   return (
     <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border bg-card px-3 py-2">
       <div className="min-w-0 flex-1 basis-48">
-        <p className="text-sm font-semibold">{sectionName(state.module!.section)}{at ? ` ${t("exam.sectionOf", { n: at, total: order.length })}` : ""}</p>
+        <p className="text-sm font-semibold">{sectionName(state.module!.section, t)}{at ? ` ${t("exam.sectionOf", { n: at, total: order.length })}` : ""}</p>
         <p className="text-xs text-muted-foreground">{state.label}</p>
       </div>
       <div className="ms-auto flex shrink-0 items-center gap-1">
@@ -327,7 +327,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
       {/* Wraps to two rows on a narrow phone so the title never sits under the buttons. */}
       <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border bg-card px-3 py-2">
         <div className="min-w-0 flex-1 basis-48">
-          <p className="text-sm font-semibold">{sectionName(mod.section)}{mod.section.startsWith("session_") ? "" : `, ${state.rules?.unit ?? t("exam.module")} ${mod.module_no}`}</p>
+          <p className="text-sm font-semibold">{sectionName(mod.section, t)}{mod.section.startsWith("session_") ? "" : `, ${state.rules?.unit ?? t("exam.module")} ${mod.module_no}`}</p>
           <p className="text-xs text-muted-foreground">{state.label}</p>
         </div>
         <div className="ms-auto flex shrink-0 items-center gap-1">

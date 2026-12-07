@@ -5,6 +5,7 @@ import {
   evaluateAll, formatNumber, formatPoint, gridStep, intersections, keyPoints, toFraction,
   type AngleMode, type Point, type Result,
 } from "@/lib/calc";
+import { useT } from "@/components/i18n-provider";
 
 // Examutor's own calculator. It is the backup for Desmos (see calculator.tsx) and needs no key,
 // no script and no network. Two views over the same list of lines, like Desmos: "Calculator"
@@ -38,6 +39,7 @@ const FUNCS: { label: string; text: string }[] = [
 ];
 
 export function LocalCalculator({ note }: { note?: string }) {
+  const t = useT();
   const [lines, setLines] = useState<string[]>([""]);
   const [angle, setAngle] = useState<AngleMode>("deg");
   const [tab, setTab] = useState<"calc" | "graph">("calc");
@@ -93,13 +95,13 @@ export function LocalCalculator({ note }: { note?: string }) {
     <div className="flex min-h-0 flex-1 flex-col" data-testid="local-calculator">
       {note && <p className="border-b border-border bg-muted px-3 py-1.5 text-xs" role="status">{note}</p>}
       <div className="flex items-center gap-2 border-b border-border px-2 py-1.5">
-        <div role="tablist" aria-label="Calculator view" className="flex gap-1">
-          {(["calc", "graph"] as const).map((t) => (
+        <div role="tablist" aria-label={t("calc.view")} className="flex gap-1">
+          {(["calc", "graph"] as const).map((v) => (
             <button
-              key={t} role="tab" aria-selected={tab === t} onClick={() => { setTab(t); setPad(t === "calc"); }}
-              className={`min-h-10 rounded-md px-3 text-sm font-semibold ${tab === t ? "bg-foreground text-background" : "border border-border"}`}
+              key={v} role="tab" aria-selected={tab === v} onClick={() => { setTab(v); setPad(v === "calc"); }}
+              className={`min-h-10 rounded-md px-3 text-sm font-semibold ${tab === v ? "bg-foreground text-background" : "border border-border"}`}
             >
-              {t === "calc" ? "Calculator" : "Graph"}
+              {v === "calc" ? t("calc.title") : t("calc.graph")}
             </button>
           ))}
         </div>
@@ -107,11 +109,11 @@ export function LocalCalculator({ note }: { note?: string }) {
           onClick={() => setPad(!pad)} aria-pressed={pad}
           className="ms-auto min-h-10 rounded-md border border-border px-3 text-sm font-semibold"
         >
-          Keypad
+          {t("calc.keypad")}
         </button>
         <button
           onClick={() => setAngle(angle === "rad" ? "deg" : "rad")}
-          aria-label={`Angles in ${angle === "rad" ? "radians" : "degrees"}. Tap to change.`}
+          aria-label={angle === "rad" ? t("calc.radians") : t("calc.degrees")}
           className="min-h-10 rounded-md border border-border px-3 text-sm font-semibold"
         >
           {angle === "rad" ? "Rad" : "Deg"}
@@ -120,7 +122,7 @@ export function LocalCalculator({ note }: { note?: string }) {
 
       {tab === "graph" && <GraphView results={results} view={view} setView={setView} />}
 
-      <ul className="min-h-0 flex-1 overflow-y-auto" aria-label="Lines">
+      <ul className="min-h-0 flex-1 overflow-y-auto" aria-label={t("calc.lines")}>
         {lines.map((l, i) => (
           <Row
             key={i} index={i} value={l} result={results[i]} color={COLORS[i % COLORS.length]} graph={tab === "graph"}
@@ -130,29 +132,29 @@ export function LocalCalculator({ note }: { note?: string }) {
           />
         ))}
         <li className="px-3 py-1">
-          <button onClick={addLine} className="min-h-10 text-sm font-semibold text-muted-foreground">+ Add a line</button>
+          <button onClick={addLine} className="min-h-10 text-sm font-semibold text-muted-foreground">{t("calc.addLine")}</button>
         </li>
       </ul>
 
-      {pad && <div className="border-t border-border p-2" aria-label="Keypad" role="group">
+      {pad && <div className="border-t border-border p-2" aria-label={t("calc.keypad")} role="group">
         <div className="mb-1 flex justify-end">
           <button onClick={() => setMore(!more)} aria-pressed={more} className="min-h-9 px-2 text-sm font-semibold">
-            {more ? "Hide functions" : "Functions"}
+            {more ? t("calc.hideFunctions") : t("calc.functions")}
           </button>
         </div>
         {more && (
-          <div className="mb-1 grid grid-cols-4 gap-1">
+          <div className="mb-1 grid grid-cols-4 gap-1" dir="ltr">
             {FUNCS.map((k) => (
               <button key={k.label} className={keyBtn} onMouseDown={(e) => e.preventDefault()} onClick={() => insert(k.text)}>{k.label}</button>
             ))}
           </div>
         )}
-        <div className="grid grid-cols-4 gap-1">
+        <div className="grid grid-cols-4 gap-1" dir="ltr">
           {KEYS.map((k) => (
             <button key={k.label + k.text} aria-label={k.aria} className={keyBtn} onMouseDown={(e) => e.preventDefault()} onClick={() => insert(k.text)}>{k.label}</button>
           ))}
-          <button className={`${keyBtn} col-span-2`} onMouseDown={(e) => e.preventDefault()} onClick={back} aria-label="Delete">⌫</button>
-          <button className={`${keyBtn} col-span-2`} onMouseDown={(e) => e.preventDefault()} onClick={() => set(active, "")}>Clear line</button>
+          <button className={`${keyBtn} col-span-2`} onMouseDown={(e) => e.preventDefault()} onClick={back} aria-label={t("calc.delete")}>⌫</button>
+          <button className={`${keyBtn} col-span-2`} onMouseDown={(e) => e.preventDefault()} onClick={() => set(active, "")}>{t("calc.clearLine")}</button>
         </div>
       </div>}
     </div>
@@ -164,6 +166,7 @@ function Row(p: {
   onFocus: () => void; onChange: (v: string) => void; onEnter: () => void; onRemove?: () => void;
   refFn: (el: HTMLInputElement | null) => void;
 }) {
+  const t = useT();
   const r = p.result;
   const drawn = r.kind === "graph" || r.kind === "implicit";
   return (
@@ -180,40 +183,43 @@ function Row(p: {
           onFocus={p.onFocus}
           onChange={(e) => p.onChange(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); p.onEnter(); } }}
-          aria-label={`Line ${p.index + 1}`}
+          aria-label={t("calc.line", { n: p.index + 1 })}
+          dir="ltr"
           inputMode="text"
           autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off"
-          placeholder={p.index === 0 ? "Type, e.g. 2+3 or y = 2x + 1" : ""}
+          placeholder={p.index === 0 ? t("calc.placeholder") : ""}
           className="min-h-11 w-full bg-transparent text-lg outline-none"
         />
         <Answer r={r} typed={p.value.trim() !== ""} />
       </div>
       {p.onRemove && (
-        <button onClick={p.onRemove} aria-label={`Remove line ${p.index + 1}`} className="grid min-h-11 min-w-9 place-items-center text-muted-foreground">×</button>
+        <button onClick={p.onRemove} aria-label={t("calc.removeLine", { n: p.index + 1 })} className="grid min-h-11 min-w-9 place-items-center text-muted-foreground">×</button>
       )}
     </li>
   );
 }
 
 function Answer({ r, typed }: { r: Result; typed: boolean }) {
+  const t = useT();
   if (!typed || r.kind === "empty") return null;
   if (r.kind === "error") return <p className="pb-1 text-sm text-muted-foreground">{r.message}</p>;
   if (r.kind === "value") {
     const frac = toFraction(r.value);
     return (
-      <p className="pb-1 text-base font-semibold tabular-nums" aria-live="polite">
+      <p className="pb-1 text-base font-semibold tabular-nums" aria-live="polite" dir="ltr">
         {r.name ? `${r.name} = ` : "= "}{formatNumber(r.value)}
         {frac && <span className="ms-2 font-normal text-muted-foreground">({formatNumber(frac.n).replace("−", "−")}/{frac.d})</span>}
       </p>
     );
   }
-  if (r.kind === "truth") return <p className="pb-1 text-base font-semibold">{r.value ? "True" : "False"}</p>;
-  return <p className="pb-1 text-sm text-muted-foreground">Drawn on the Graph tab</p>;
+  if (r.kind === "truth") return <p className="pb-1 text-base font-semibold">{r.value ? t("calc.true") : t("calc.false")}</p>;
+  return <p className="pb-1 text-sm text-muted-foreground">{t("calc.drawn")}</p>;
 }
 
 // ---------- graph ----------
 
 function GraphView({ results, view, setView }: { results: Result[]; view: View; setView: (v: View) => void }) {
+  const t = useT();
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 300, h: 220 });
@@ -374,7 +380,7 @@ function GraphView({ results, view, setView }: { results: Result[]; view: View; 
         <canvas
           ref={canvas}
           role="img"
-          aria-label="Graph of your lines. The points are listed below."
+          aria-label={t("calc.graphLabel")}
           className="size-full cursor-grab text-black"
           style={{ width: "100%", height: "100%" }}
           onPointerDown={(e) => {
@@ -402,14 +408,14 @@ function GraphView({ results, view, setView }: { results: Result[]; view: View; 
           onWheel={(e) => zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15)}
         />
         <div className="absolute end-2 top-2 flex flex-col gap-1">
-          <button aria-label="Zoom in" onClick={() => zoom(1 / 1.4)} className="grid size-10 place-items-center rounded-md border border-border bg-card text-lg font-semibold text-foreground">+</button>
-          <button aria-label="Zoom out" onClick={() => zoom(1.4)} className="grid size-10 place-items-center rounded-md border border-border bg-card text-lg font-semibold text-foreground">−</button>
-          <button aria-label="Reset the view" onClick={() => setView({ cx: 0, cy: 0, w: 20 })} className="grid h-10 min-w-10 place-items-center rounded-md border border-border bg-card px-2 text-xs font-semibold text-foreground">Reset</button>
+          <button aria-label={t("calc.zoomIn")} onClick={() => zoom(1 / 1.4)} className="grid size-10 place-items-center rounded-md border border-border bg-card text-lg font-semibold text-foreground">+</button>
+          <button aria-label={t("calc.zoomOut")} onClick={() => zoom(1.4)} className="grid size-10 place-items-center rounded-md border border-border bg-card text-lg font-semibold text-foreground">−</button>
+          <button aria-label={t("calc.resetView")} onClick={() => setView({ cx: 0, cy: 0, w: 20 })} className="grid h-10 min-w-10 place-items-center rounded-md border border-border bg-card px-2 text-xs font-semibold text-foreground">{t("calc.reset")}</button>
         </div>
       </div>
       {points.length > 0 && (
-        <p className="max-h-14 overflow-y-auto px-3 py-1 text-xs text-muted-foreground" aria-label="Points on the graph">
-          Points: {points.map(({ p }) => formatPoint(p)).join("  ")}
+        <p className="max-h-14 overflow-y-auto px-3 py-1 text-xs text-muted-foreground" aria-label={t("calc.pointsLabel")}>
+          {t("calc.points")} <span dir="ltr">{points.map(({ p }) => formatPoint(p)).join("  ")}</span>
         </p>
       )}
     </div>

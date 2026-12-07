@@ -307,9 +307,9 @@ function baseTitle(set: PracticeSet, t: T): string {
   }
   if (typeof sel.exercise_id === "string") return `${t("practice.videoPractice")} · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : ""}`;
   if (typeof sel.daily === "string") return t("practice.dailySet");
-  if (sel.timed === true) return `${t("practice.timed")} · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : typeof sel.section === "string" ? sectionName(sel.section) : t("practice.mixed")}`;
+  if (sel.timed === true) return `${t("practice.timed")} · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : typeof sel.section === "string" ? sectionName(sel.section, t) : t("practice.mixed")}`;
   if (typeof sel.skill_id === "string") return skillName(sel.skill_id);
-  if (typeof sel.section === "string") return t("practice.sectionPractice", { section: sectionName(sel.section) });
+  if (typeof sel.section === "string") return t("practice.sectionPractice", { section: sectionName(sel.section, t) });
   return t("practice.mixedPractice");
 }
 
