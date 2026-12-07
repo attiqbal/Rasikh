@@ -5,19 +5,10 @@ import { SPEEDS, readSpeed, saveSpeed } from "@/lib/video-speed";
 import { Captions, CheckCircle2, ChevronLeft, ChevronRight, Clapperboard, ListVideo, PlayCircle, Target } from "lucide-react";
 import { ApiError, newKey, post, put, type PracticeSet, type Video } from "@/lib/api";
 import { Button, Card, ErrorNote } from "@/components/ui";
+import { useT } from "@/components/i18n-provider";
 
-export const KIND_LABEL: Record<Video["kind"], string> = {
-  intro: "Getting started",
-  concept: "The idea",
-  words: "Word bank",
-  worked: "Worked examples",
-  hard: "Hard questions",
-  traps: "Traps",
-  basics: "Basics",
-  short: "Trap in 75 seconds",
-  howto: "How to use Examutor",
-  promo: "About Examutor",
-};
+/** The message key of each kind of video (video.kind.*). */
+export const kindKey = (kind: Video["kind"]) => `video.kind.${kind}`;
 
 /** A running time in whole minutes; pass the page's `t` for the reader's language (common.minutes). */
 export const minutes = (seconds: number, t?: (key: string, vars?: Record<string, string | number>) => string) => {
@@ -28,6 +19,7 @@ export const minutes = (seconds: number, t?: (key: string, vars?: Record<string,
 // Start the practice set that goes with a video. The server picks the skill, the number of
 // questions and the difficulty from the exercise file; the client only names the set.
 export function useStartExercise(studentId: string) {
+  const t = useT();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   async function start(exerciseId: string) {
@@ -37,7 +29,7 @@ export function useStartExercise(studentId: string) {
       const set = await post<PracticeSet>(`/students/${studentId}/practice-sets`, { exercise_id: exerciseId }, newKey("video"));
       window.location.href = `/app/practice/${set.id}`;
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not start practice.");
+      setError(e instanceof ApiError ? e.message : t("skills.startFailed"));
       setBusy(null);
     }
   }
@@ -47,6 +39,7 @@ export function useStartExercise(studentId: string) {
 // One lecture video: a player with captions once the file is hosted, otherwise a clear
 // "video coming" card. Its practice set works either way.
 export function VideoCard({ video, studentId }: { video: Video; studentId: string }) {
+  const t = useT();
   const [broken, setBroken] = useState(false);
   const { busy, error, start } = useStartExercise(studentId);
   const playable = video.status === "ready" && video.src && !broken;
@@ -55,10 +48,10 @@ export function VideoCard({ video, studentId }: { video: Video; studentId: strin
       <Card className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between gap-2">
           <p className="text-sm font-semibold text-primary">
-            {KIND_LABEL[video.kind]}
-            {video.draft && <span className="ms-2 rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">Draft</span>}
+            {t(kindKey(video.kind))}
+            {video.draft && <span className="ms-2 rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">{t("video.draft")}</span>}
           </p>
-          <p className="text-sm text-muted-foreground">{minutes(video.seconds)}</p>
+          <p className="text-sm text-muted-foreground">{minutes(video.seconds, t)}</p>
         </div>
         <h3 className="font-display text-2xl leading-[0.95]">{video.title}</h3>
         {playable ? (
@@ -75,9 +68,9 @@ export function VideoCard({ video, studentId }: { video: Video; studentId: strin
         ) : (
           <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border bg-muted p-4 text-center">
             <Clapperboard aria-hidden className="size-8 text-muted-foreground" />
-            <p className="font-semibold">Video coming</p>
+            <p className="font-semibold">{t("video.coming")}</p>
             <p className="text-sm text-muted-foreground">
-              This video is made and being prepared for the app. The practice below is ready now.
+              {t("video.comingBody")}
             </p>
           </div>
         )}
@@ -85,7 +78,7 @@ export function VideoCard({ video, studentId }: { video: Video; studentId: strin
         {video.exercise && (
           <Button variant="ghost" onClick={() => start(video.exercise!.exercise_id)} disabled={busy !== null}>
             <PlayCircle aria-hidden className="size-5" />
-            {busy ? "Starting…" : `${video.exercise.purpose}: ${video.exercise.questions} questions`}
+            {busy ? t("path.starting") : t("video.exercise", { purpose: video.exercise.purpose, n: video.exercise.questions })}
           </Button>
         )}
       </Card>
@@ -137,6 +130,7 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
   onWatched?: (v: Video) => void;
 }) {
   const index = Math.max(0, playlist.findIndex((v) => v.label === current));
+  const t = useT();
   const video = playlist[index];
   const [broken, setBroken] = useState(false);
   const { busy, error, start } = useStartExercise(studentId);
@@ -156,7 +150,7 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
   const prev = playlist[index - 1];
   const next = playlist[index + 1];
   return (
-    <section aria-label="Video" className="flex flex-col gap-4">
+    <section aria-label={t("tracker.video")} className="flex flex-col gap-4">
       <div className="overflow-hidden rounded-[var(--radius-lg)] bg-black ring-1 ring-hairline">
         {playable ? (
           <video
@@ -184,9 +178,9 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
             <span aria-hidden className="grid size-16 place-items-center rounded-full bg-primary/15 text-primary">
               <Clapperboard className="size-8" />
             </span>
-            <p className="font-display text-2xl text-heading sm:text-3xl">Video coming</p>
+            <p className="font-display text-2xl text-heading sm:text-3xl">{t("video.coming")}</p>
             <p className="max-w-sm text-sm text-muted-foreground">
-              This video is made and being prepared for the app. Its practice set below is ready now.
+              {t("video.comingSet")}
             </p>
           </div>
         )}
@@ -194,32 +188,32 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
 
       {endedLabel === video.label && (
         <div role="status" className="flex flex-col gap-2 rounded-[var(--radius-lg)] bg-card p-4 ring-2 ring-success sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex items-center gap-2 font-semibold text-heading"><CheckCircle2 aria-hidden className="size-5 text-success" />Video done and marked watched.</p>
+          <p className="flex items-center gap-2 font-semibold text-heading"><CheckCircle2 aria-hidden className="size-5 text-success" />{t("video.doneWatched")}</p>
           {next ? (
-            <Button onClick={() => onSelect(next.label)}>Play next: {next.title}</Button>
+            <Button onClick={() => onSelect(next.label)}>{t("video.playNext", { title: next.title })}</Button>
           ) : (
-            <p className="text-sm text-muted-foreground">That was the last video in this list.</p>
+            <p className="text-sm text-muted-foreground">{t("video.lastOne")}</p>
           )}
         </div>
       )}
 
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-primary px-3 py-1 text-primary-foreground">{KIND_LABEL[video.kind]}</span>
-          <span className="rounded-full border border-hairline px-3 py-1 text-muted-foreground">{minutes(video.seconds)}</span>
+          <span className="rounded-full bg-primary px-3 py-1 text-primary-foreground">{t(kindKey(video.kind))}</span>
+          <span className="rounded-full border border-hairline px-3 py-1 text-muted-foreground">{minutes(video.seconds, t)}</span>
           {video.captions && playable && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-hairline px-3 py-1 text-muted-foreground"><Captions aria-hidden className="size-3.5" />Captions</span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-hairline px-3 py-1 text-muted-foreground"><Captions aria-hidden className="size-3.5" />{t("video.captions")}</span>
           )}
-          {video.draft && <span className="rounded-full border border-border px-3 py-1 text-muted-foreground">Draft</span>}
+          {video.draft && <span className="rounded-full border border-border px-3 py-1 text-muted-foreground">{t("video.draft")}</span>}
           {video.watched && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-success/15 px-3 py-1 text-success"><CheckCircle2 aria-hidden className="size-3.5" />Watched</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-success/15 px-3 py-1 text-success"><CheckCircle2 aria-hidden className="size-3.5" />{t("video.watched")}</span>
           )}
         </div>
         <h2 className="font-display text-3xl leading-[0.95] sm:text-4xl">{video.title}</h2>
-        <p className="text-sm text-muted-foreground">Video {index + 1} of {playlist.length} · {heading}</p>
+        <p className="text-sm text-muted-foreground">{t("tracker.videoOf", { n: index + 1, total: playlist.length })} · {heading}</p>
         {playable && (
-          <div role="group" aria-label="Playback speed" className="flex flex-wrap items-center gap-2">
-            <span className="text-sm text-muted-foreground">Speed</span>
+          <div role="group" aria-label={t("video.playbackSpeed")} className="flex flex-wrap items-center gap-2">
+            <span className="text-sm text-muted-foreground">{t("video.speed")}</span>
             {SPEEDS.map((s) => (
               <button
                 key={s}
@@ -240,13 +234,13 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
         <Card className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center">
           <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"><Target className="size-5" /></span>
           <div className="flex-1">
-            <p className="eyebrow text-primary">Practice set for this video</p>
+            <p className="eyebrow text-primary">{t("video.setFor")}</p>
             <p className="font-semibold text-heading">{video.exercise.purpose}</p>
-            <p className="text-sm text-muted-foreground">{video.exercise.questions} questions, marked straight away with an explanation.</p>
+            <p className="text-sm text-muted-foreground">{t("video.setBody", { n: video.exercise.questions })}</p>
           </div>
           <Button onClick={() => start(video.exercise!.exercise_id)} disabled={busy !== null} className="sm:shrink-0">
             <PlayCircle aria-hidden className="size-5" />
-            {busy ? "Starting…" : "Start practice"}
+            {busy ? t("path.starting") : t("hub.start")}
           </Button>
         </Card>
       )}
@@ -258,14 +252,14 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
           className="flex min-h-14 items-center gap-2 rounded-full border-2 border-hairline px-4 text-start text-sm hover:border-primary disabled:opacity-40 disabled:hover:border-hairline"
         >
           <ChevronLeft aria-hidden className="size-5 shrink-0" />
-          <span className="min-w-0"><span className="block text-xs text-muted-foreground">Previous</span><span className="block truncate font-semibold text-heading">{prev ? prev.title : "Start of list"}</span></span>
+          <span className="min-w-0"><span className="block text-xs text-muted-foreground">{t("video.previous")}</span><span className="block truncate font-semibold text-heading">{prev ? prev.title : t("video.startOfList")}</span></span>
         </button>
         <button
           onClick={() => next && onSelect(next.label)}
           disabled={!next}
           className="flex min-h-14 items-center justify-end gap-2 rounded-full border-2 border-primary px-4 text-end text-sm hover:bg-primary/10 disabled:border-hairline disabled:opacity-40"
         >
-          <span className="min-w-0"><span className="block text-xs text-muted-foreground">Next video</span><span className="block truncate font-semibold text-heading">{next ? next.title : "End of list"}</span></span>
+          <span className="min-w-0"><span className="block text-xs text-muted-foreground">{t("video.nextVideo")}</span><span className="block truncate font-semibold text-heading">{next ? next.title : t("video.endOfList")}</span></span>
           <ChevronRight aria-hidden className="size-5 shrink-0" />
         </button>
       </div>
@@ -286,9 +280,9 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className={`block truncate ${v.label === video.label ? "font-semibold text-heading" : ""}`}>{v.title}</span>
-                  <span className={`block text-xs ${v.label === video.label ? "text-foreground" : "text-muted-foreground"}`}>{KIND_LABEL[v.kind]} · {minutes(v.seconds)}{v.watched ? " · watched" : (v.seconds_watched ?? 0) > 0 ? " · started" : ""}</span>
+                  <span className={`block text-xs ${v.label === video.label ? "text-foreground" : "text-muted-foreground"}`}>{t(kindKey(v.kind))} · {minutes(v.seconds, t)}{v.watched ? ` · ${t("video.watchedLower")}` : (v.seconds_watched ?? 0) > 0 ? ` · ${t("video.started")}` : ""}</span>
                 </span>
-                {v.exercise && <Target aria-label="Has a practice set" className="size-4 shrink-0 text-muted-foreground" />}
+                {v.exercise && <Target aria-label={t("video.hasSet")} className="size-4 shrink-0 text-muted-foreground" />}
               </button>
             </li>
           ))}

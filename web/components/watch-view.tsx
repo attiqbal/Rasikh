@@ -9,16 +9,17 @@ import { VideoStage } from "@/components/video";
 import { useTutorPage } from "@/components/tutor-dock";
 import { Crumbs } from "@/components/app-nav";
 import { ErrorNote, useTabTitle } from "@/components/ui";
+import { useT } from "@/components/i18n-provider";
 
-const GROUP_NAME: Record<string, string> = {
-  test_day: "Test-day skills", basics: "Basics", trap: "Trap shorts", app: "How to use Examutor", promo: "About Examutor", start: "How the test works",
-};
+// Names of the library groups: watch.group.* (testDay, basics, trap, app, promo, start).
+const GROUP_KEY: Record<string, string> = { test_day: "testDay", basics: "basics", trap: "trap", app: "app", promo: "promo", start: "start" };
 
 // Watch a video that is not part of one lesson. On Learn: a unit's basics videos and trap
 // shorts. On Mock: the exam-guide videos (how the digital SAT works, test-day skills) and the app
 // guides. The playlist is the unit (or library group) the video belongs to.
 export function WatchView({ id, label, area }: { id: string; label: string; area: Area }) {
   const { lessons, view, error, markVideo } = useLearnData(id, examOfLabel(label));
+  const t = useT();
   const [current, setCurrent] = useState(label);
   const [seen, setSeen] = useState<Record<string, Video>>({});
 
@@ -39,7 +40,8 @@ export function WatchView({ id, label, area }: { id: string; label: string; area
   }, [place, all, current]);
   const askLesson = place?.unit.steps.find((s) => s.kind === "lesson");
   useTutorPage(askLesson && askLesson.kind === "lesson" ? { studentId: id, lessonId: askLesson.lessonId } : null);
-  const heading = place ? place.unit.title : GROUP_NAME[all.get(current)?.group ?? ""] ?? "Videos";
+  const group = GROUP_KEY[all.get(current)?.group ?? ""];
+  const heading = place ? place.unit.title : group ? t(`watch.group.${group}`) : t("path.videos");
   useTabTitle(all.get(current)?.title ?? heading);
 
   // Exam-guide videos belong to the Mock tab: old Learn links move there.
@@ -53,14 +55,14 @@ export function WatchView({ id, label, area }: { id: string; label: string; area
   }, [current, label, id, area]);
 
   if (error && !lessons) return <ErrorNote message={error} />;
-  if (!lessons) return <p>Loading…</p>;
-  if (!playlist.length) return <ErrorNote message="That video was not found." />;
+  if (!lessons) return <p>{t("common.loading")}</p>;
+  if (!playlist.length) return <ErrorNote message={t("watch.notFound")} />;
   const lastKey = playlist[playlist.length - 1]?.label;
   const after = place && lastKey ? stepAfter(view, lastKey) : null;
   const content = (
       <div className="flex flex-col gap-4">
         <h1 className="sr-only">{all.get(current)?.title ?? heading}</h1>
-        <Crumbs trail={[area === "mock" ? { label: "Mock", href: `/app/s/${id}/mock` } : { label: "Learn", href: `/app/s/${id}/lessons` }, { label: heading }]} />
+        <Crumbs trail={[area === "mock" ? { label: t("nav.mock"), href: `/app/s/${id}/mock` } : { label: t("nav.learn"), href: `/app/s/${id}/lessons` }, { label: heading }]} />
         <VideoStage
           studentId={id}
           playlist={playlist}
@@ -74,8 +76,8 @@ export function WatchView({ id, label, area }: { id: string; label: string; area
           after={after && (
             <a href={after.href} className="flex min-h-16 items-center gap-3 rounded-[var(--radius-lg)] bg-primary px-5 py-3 text-primary-foreground">
               <span className="flex-1">
-                <span className="block text-xs font-semibold uppercase tracking-wide">{area === "mock" ? "Up next" : "Up next in your topics"}</span>
-                <span className="block font-display text-xl">{after.kind === "lesson" ? `Lesson: ${after.title}` : after.title}</span>
+                <span className="block text-xs font-semibold uppercase tracking-wide">{area === "mock" ? t("path.upNext") : t("watch.upNextTopics")}</span>
+                <span className="block font-display text-xl">{after.kind === "lesson" ? t("watch.lessonTitle", { title: after.title }) : after.title}</span>
               </span>
               <ArrowRight aria-hidden className="size-6" />
             </a>
