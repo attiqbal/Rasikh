@@ -32,9 +32,27 @@ A school, class or pupil the caller may not see answers 404, so ids cannot be pr
 - Sign in with a school-issued username and secret, no email. Only a hash of the secret is kept.
 - Teachers (and school leaders) reset a pupil's secret; every reset is audited and signs the
   pupil out everywhere.
-- **Generated pupils only** until Atif's under-13 decision (`service.REAL_PUPILS_ENABLED`,
-  deliberately not a school setting). Joining with a class code is built and tested but refused
-  until then.
+- **Real pupils, including under-13s** (Atif, 7 Dec 2026: allow them for government use, as
+  safely as possible). Safeguards, all on by default:
+  - *Authority permission:* `pupils.real_pupils_permitted` (nation or region only, default off).
+    Children's data is special-nature data under the PDPPL, which needs the competent
+    department's permission; the authority switches this on once that is in place, with a reason
+    in the audit trail. The school's own `pupils.real_pupils_enabled` works only beneath it.
+  - *Parental consent before any use:* a real pupil's sign-in stays inactive until consent is
+    recorded, by the parent the school linked (in the app, the default) or, where
+    `pupils.consent_method` is `school_form`, by a school admin citing the signed form.
+    Consent given and withdrawn is kept in an append-only table (ids only). Withdrawal stops
+    sign-in at once and erases the pupil at the next nightly run.
+  - *Minimisation:* a first name and an initial (30 characters, no digits or `@`), a grade, a
+    school-issued username. No email, birth date, phone or national id.
+  - *Retention:* `privacy.pupil_retention_days_after_leaving` (default 90, 30 to 730, lockable by
+    the authority). Pupils whose parent never consented are erased after 30 days; refused or
+    collected join requests after 30 days (`retention.purge_pupils`, in the nightly job).
+  - *Audit:* pupils added, consent, resets, leaving and erasure are all recorded.
+  - *No AI on pupils' words* unless the school or authority switches `pupils.ai_help_enabled`
+    on (default off). Features that send a pupil's text to an AI check
+    `Schools.ai_help_allowed()` first.
+  Generated pupils (clearly marked) need none of this and stay available for demos.
 - Joining: a class code (hashed, expires after `schools.join_code_days`, revocable), then either a
   roster match (the teacher listed the name in advance) or the teacher's approval. The joining
   device keeps a ticket and collects its sign-in once; the secret is made at collection, so it
@@ -60,6 +78,6 @@ calendar wins, unless a higher level locked its own, which every school below th
 `Schools.term_on(school, day)` gives the current period for WS4 windows and WS5 snapshots.
 
 ## Not yet
-- School-level data retention: waits for legal advice on the default and the limit.
+- Legal advice on the retention default and the consent wording (defaults are the safe side).
 - Linking pupils to practice and assignments: WS4.
 - Admin screens for nations and regions: WS10.
