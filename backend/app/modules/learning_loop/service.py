@@ -101,6 +101,7 @@ class EvidenceRow:
     hints_used: int
     time_ms: int | None
     rapid_guess: bool
+    confidence: str | None = None  # sure, think or guess (practice only), for WS12 calibration
 
 
 @dataclass(frozen=True)
@@ -900,7 +901,8 @@ class LearningLoopService:
             pupil_id=pid, standard_id=a.standard_id, question_version_id=a.question_version_id,
             is_correct=bool(a.is_correct), tier=tier, kind=kind, at=a.last_changed_at,
             difficulty=difficulty.get(a.question_version_id), hints_used=d.hints_used if d else 0,
-            time_ms=d.time_ms if d else None, rapid_guess=bool(d and d.rapid_guess))
+            time_ms=d.time_ms if d else None, rapid_guess=bool(d and d.rapid_guess),
+            confidence=d.confidence if d else None)
             for a, pid, tier, kind, d in rows]
 
     def check_results_for(self, organisation_id: UUID,

@@ -21,6 +21,7 @@ from app.modules.reports.api import router as reports_router
 from app.modules.schools.api import router as schools_router
 from app.modules.standards.api import router as standards_router
 from app.modules.study_planner.api import router as study_plan_router
+from app.modules.thinking_skills.api import router as thinking_router
 
 _dev = get_settings().env == "development"
 # The interactive docs list every admin and billing endpoint: only in development.
@@ -59,6 +60,7 @@ app.include_router(schools_router)
 app.include_router(loop_router)
 app.include_router(reports_router)
 app.include_router(profile_router)
+app.include_router(thinking_router)
 
 
 @app.get("/api/v1/health")

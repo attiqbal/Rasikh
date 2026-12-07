@@ -10,6 +10,7 @@ SETTINGS_MODULES = (
     "app.modules.learning_loop.settings",
     "app.modules.reports.settings",
     "app.modules.learner_intelligence.settings",
+    "app.modules.thinking_skills.settings",
 )
 
 
