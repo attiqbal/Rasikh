@@ -58,6 +58,7 @@ def test_pupil_and_teacher_flows_over_http(world: World, client: TestClient,  # 
     t = _staff_login(client, session, w.teacher)
     view = client.get(f"{API}/classes/{base.CLASS}/reflections", headers=t).json()
     assert view["strategy_outcomes"] == {"explain_to_myself": {"partly": 1}}
+    assert {c["code"] for c in view["choices"]["strategies"]} >= {"explain_to_myself"}
     r = client.post(f"{API}/classes/{base.CLASS}/routines", headers=_idem(t),
                     json={"routine": "logic_puzzle", "planned_for": "2026-09-09"})
     assert r.status_code == 201, r.text

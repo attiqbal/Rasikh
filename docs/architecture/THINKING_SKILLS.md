@@ -75,10 +75,19 @@ Anything else answers 404. Nothing here is reported evidence, and nothing leaves
   confidence mark), WS2 through `SqlStandardsService` (competencies, standard names), WS3 through
   WS9's `SchoolsProfileDirectory`.
 
+## Screens
+
+- Pupil home (`/app/pupil`): a thinking card per class with the plan or look-back (tap to
+  choose; a note box only where allowed), the sure-or-guess message, and quick recall.
+- Class learning page (`/app/school/class/[id]/learning`): a Thinking section with strategy
+  totals and how often each helped, each pupil's plans by name when allowed, and the routine
+  library with steps, planning and done/skipped logging.
+- Parent child page (`/app/child/[id]`): a one-line summary of the child's plans, only when the
+  school allows it.
+- Strings in `rasikh.thinking.*`; Arabic is AI-drafted and listed in `needs-review.json`.
+
 ## Not built yet
 
-- Pupil and teacher screens (the screens thread builds them; strings come from the framework file
-  and `web/messages`).
 - Feeding recall warm-up standards into WS4 practice sessions automatically (today the pupil page
   lists them; a teacher can assign them as practice).
 - A pilot measure: compare classes using reflections and recall with classes that do not, on WS4

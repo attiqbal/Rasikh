@@ -73,12 +73,16 @@ class ThinkingService:
         return c
 
     def _require_staff(self, actor_id: UUID, class_id: UUID) -> SchoolClass:
+        """WS3's rule, as in the learning loop: a teacher sees only the classes they are
+        assigned to; school leaders and admins see every class in their school."""
         c = self._class(class_id)
         for m in self.directory.memberships_for(actor_id):
             if m.organisation_id != c.organisation_id or m.role not in STAFF:
                 continue
-            if m.scope_level is Level.SCHOOL or (m.scope_level is Level.CLASS
-                                                 and m.scope_id == class_id):
+            if m.role is Role.TEACHER:
+                if m.scope_level is Level.CLASS and m.scope_id == class_id:
+                    return c
+            elif m.scope_level is Level.SCHOOL and m.scope_id == c.organisation_id:
                 return c
         raise Forbidden("not staff for this class")
 
@@ -327,6 +331,10 @@ class ThinkingService:
             "strategies": dict(Counter(p.strategy_code for p in plans.values()
                                        if p.strategy_code)),
             "strategy_outcomes": {k: dict(v) for k, v in helped.items()},
+            "choices": {"goals": choices_json(self.fw.goals),
+                        "strategies": choices_json(self.fw.strategies),
+                        "outcomes": choices_json(self.fw.outcomes),
+                        "next": choices_json(self.fw.next_steps)},
             "pupils": None}
         if self._on("thinking.teacher_sees_reflections", chain):
             by_pupil: dict[str, list[dict[str, Any]]] = {}

@@ -16,6 +16,7 @@ import pytest
 from sqlalchemy.orm import Session
 
 import tests.test_learner_profile_service as base
+from app.modules.identity.models import User
 from app.modules.learner_intelligence.ports import SchoolsProfileDirectory
 from app.modules.learning_loop.service import Forbidden, NotFound, Refused
 from app.modules.policy.resolve import ChangeRefused
@@ -25,6 +26,12 @@ from app.modules.thinking_skills.service import ThinkingService
 from tests.test_learner_profile_service import World, _set, world  # noqa: F401
 
 NOW = datetime(2026, 9, 7, 7, 0, tzinfo=UTC)  # Monday 10:00 in Doha
+
+
+def _actor(w: World, user_id: uuid.UUID):  # type: ignore[no-untyped-def]
+    user = w.schools.db.get(User, user_id)
+    assert user is not None
+    return w.schools.actor(user)
 
 
 def _svc(w: World, session: Session) -> ThinkingService:
@@ -169,6 +176,11 @@ def test_teachers_plan_and_close_routines_for_their_grade(world: World,
                          planned_for=date(2026, 9, 8), client_key="r-3")
     with pytest.raises(Forbidden):
         svc.class_routines(w.pupils[0], base.CLASS)
+    # WS3's rule: a teacher sees only their assigned classes, not every class in the school.
+    other = w.schools.create_class(_actor(w, w.admin), base.SCHOOL, "5B", 5, "2026-2027")
+    with pytest.raises(Forbidden):
+        svc.class_routines(w.teacher, other.id)
+    assert svc.class_routines(w.admin, other.id) == []
     _set(w, "thinking.routines", Level.SCHOOL, base.SCHOOL, False)
     with pytest.raises(Refused):
         svc.plan_routine(w.teacher, base.CLASS, routine="odd_one_out",

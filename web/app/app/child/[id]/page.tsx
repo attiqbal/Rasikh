@@ -10,6 +10,7 @@ import { Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Band, Note } from "@/components/rasikh";
 import { OwnProfileCard } from "@/components/own-profile";
+import { ChildReflections } from "@/components/thinking-card";
 import { StandardTitle } from "@/components/report-bits";
 import { ApiError } from "@/lib/api";
 import { profileApi, reportsApi, type Header, type Json, type OwnProfile, camel } from "@/lib/rasikh";
@@ -45,6 +46,7 @@ function ChildClass({ pupil, classId, name }: { pupil: string; classId: string; 
     <section aria-labelledby={`c-${classId}`} className="flex flex-col gap-3">
       <h2 id={`c-${classId}`} className="text-2xl font-semibold text-heading">{name}</h2>
       {failed ? <p className="text-muted-foreground">{t("rasikh.loadFailed")}</p> : profile ? <OwnProfileCard profile={profile} /> : <p className="text-muted-foreground">{t("common.loading")}</p>}
+      <ChildReflections pupil={pupil} classId={classId} />
     </section>
   );
 }

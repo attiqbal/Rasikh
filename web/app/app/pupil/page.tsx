@@ -2,7 +2,8 @@
 
 // A pupil's home (Rasikh WS4 and WS9): for each class, what is open now (checks and practice),
 // this week's focus with the reason for each, and their own study profile. Nothing about any
-// other pupil is shown. Practice is a study aid and never counts as a result.
+// other pupil is shown. Practice is a study aid and never counts as a result. The thinking card
+// (WS12) offers the plan and review, sure-or-guess feedback and spaced recall.
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -10,6 +11,7 @@ import { Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { StandardName, when } from "@/components/rasikh";
 import { OwnProfileCard } from "@/components/own-profile";
+import { ThinkingCard } from "@/components/thinking-card";
 import { ApiError } from "@/lib/api";
 import { loopApi, newSittingKey, profileApi, type MyWork, type OwnProfile, camel } from "@/lib/rasikh";
 import { schoolsApi, type SchoolsMe } from "@/lib/schools";
@@ -104,6 +106,8 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
           </ul>
         </Card>
       )}
+
+      <ThinkingCard classId={classId} />
 
       {profile && <OwnProfileCard profile={profile} />}
     </section>
