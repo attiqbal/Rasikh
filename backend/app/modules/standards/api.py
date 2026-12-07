@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import Principal, check_origin, current_principal, get_db
 from app.modules.standards.provenance import label_for
 from app.modules.standards.service import Framework, SqlStandardsService
+from app.modules.standards.subjects import SUBJECTS
 
 router = APIRouter(prefix="/api/v1/admin/standards", tags=["standards"],
                    dependencies=[Depends(check_origin)])
@@ -32,8 +33,10 @@ Admin = Annotated[Principal, Depends(admin)]
 
 
 def _fw(f: Framework) -> dict[str, Any]:
+    subject = SUBJECTS.get(f.subject)
     return {"code": f.code, "subject": f.subject, "provenance": f.provenance.value,
-            "source": f.source_ref, "text_status": f.text_status,
+            "source": f.source_ref, "text_status": f.text_status, "language": f.language,
+            "subject_status": subject.status.value if subject else None,
             "label": label_for(f.provenance) or
             (UNVERIFIED_LABEL if f.text_status == "machine_extracted" else None)}
 
@@ -50,6 +53,14 @@ def frameworks(_: Admin, svc: Svc) -> dict[str, Any]:
     return {"frameworks": [_fw(f) for f in svc.frameworks()]}
 
 
+@router.get("/subjects")
+def subjects(_: Admin) -> dict[str, Any]:
+    """Every subject Rasikh knows, and whether official standards are loaded for it."""
+    return {"subjects": [{"code": s.code, "name_ar": s.name_ar, "name_en": s.name_en,
+                          "framework": s.framework, "status": s.status.value,
+                          "tracks": list(s.tracks)} for s in SUBJECTS.values()]}
+
+
 @router.get("/{code}/coverage")
 def coverage(code: str, _: Admin, svc: Svc) -> dict[str, Any]:
     f = _framework_or_404(svc, code)
@@ -60,7 +71,8 @@ def coverage(code: str, _: Admin, svc: Svc) -> dict[str, Any]:
 
 @router.get("/{code}/standards")
 def standards(code: str, _: Admin, svc: Svc, grade: Annotated[int, Query(ge=0, le=12)],
-              stream: Annotated[str | None, Query(pattern="^(literary|scientific)$")] = None,
+              stream: Annotated[str | None,
+                                Query(pattern="^(literary|scientific|technical)$")] = None,
               ) -> dict[str, Any]:
     f = _framework_or_404(svc, code)
     rows = svc.standards_for(f.id, grade, stream)

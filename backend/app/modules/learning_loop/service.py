@@ -56,12 +56,15 @@ from app.modules.policy.store import ScopeChain, SettingStore
 from app.modules.question_bank import service as qb
 from app.modules.schools.service import SchoolClass
 from app.modules.scoring import marking
+from app.modules.standards import subjects
 from app.modules.standards.provenance import Provenance
 from app.modules.tenancy.memberships import Membership, Role
 from app.modules.tenancy.query import scoped
 from app.modules.tenancy.scopes import Level
 
-SUBJECTS = ("arabic",)
+# Subjects with official standards loaded (Phase 3: Arabic, English, maths, science,
+# computing). Islamic education and Qatar history wait for the official standards.
+SUBJECTS = subjects.LOOP_SUBJECTS
 CHECK_KINDS = ("diagnostic", "recheck", "check_in")
 STAFF = (Role.TEACHER, Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN)
 WINDOW_ROLES = {Level.NATION: (Role.AUTHORITY_ADMIN,), Level.REGION: (Role.AUTHORITY_ADMIN,),
@@ -208,8 +211,7 @@ class LearningLoopService:
                     per_standard: int, provenance: Provenance) -> tuple[Form, Form]:
         """Store parallel forms A and B. Run by content import, not by schools. Idempotent: a set
         that exists is returned unchanged (forms are immutable once built, like questions)."""
-        if subject not in SUBJECTS:
-            raise Refused(f"unknown subject {subject}")
+        _require_subject(subject)
         found = list(self.db.scalars(select(Form).where(Form.set_key == set_key)
                                      .order_by(Form.label)))
         if len(found) == 2:
@@ -284,8 +286,7 @@ class LearningLoopService:
         self._require_scope_role(actor_id, level, scope_id, roles)
         if found:
             return found
-        if subject not in SUBJECTS:
-            raise Refused(f"unknown subject {subject}")
+        _require_subject(subject)
         profile = measurement_profile or str(self.setting(
             "loop.band_profile", ScopeChain(**{_chain_field(level): scope_id})))
         rules = WindowRules(kind, level, opens_at, closes_at, supervised, locked, profile)
@@ -362,11 +363,11 @@ class LearningLoopService:
             raise Refused("the assignment must fall inside the window")
         detail: dict[str, Any] = {}
         if w.kind == "recheck":
-            detail = {"pupils": self._recheck_plan(c, class_id)}
+            detail = {"pupils": self._recheck_plan(c, class_id, w.subject)}
             if not detail["pupils"]:
                 raise Refused("no pupil in this class is below the minimum: no re-check needed")
         a = Assignment(organisation_id=c.organisation_id, class_id=class_id, window_id=w.id,
-                       kind=w.kind, detail=detail, opens_at=o, closes_at=cl,
+                       kind=w.kind, subject=w.subject, detail=detail, opens_at=o, closes_at=cl,
                        notify_at=self._notify_at(chain, max(o, now)), client_key=client_key,
                        created_by=actor_id)
         self.db.add(a)
@@ -384,15 +385,29 @@ class LearningLoopService:
             raise Refused("practice covers one to five standards")
         if closes_at <= opens_at:
             raise Refused("closes before it opens")
+        subject = self._subject_of(standard_ids)
         chain = self.directory.scope_chain(class_id)
         a = Assignment(organisation_id=c.organisation_id, class_id=class_id, window_id=None,
-                       kind="practice", detail={"standards": [str(s) for s in standard_ids]},
+                       kind="practice", subject=subject,
+                       detail={"standards": [str(s) for s in standard_ids]},
                        opens_at=opens_at, closes_at=closes_at,
                        notify_at=self._notify_at(chain, max(opens_at, now)),
                        client_key=client_key, created_by=actor_id)
         self.db.add(a)
         self.db.flush()
         return a
+
+    def _subject_of(self, standard_ids: Sequence[UUID]) -> str:
+        """The one subject these standards belong to; practice and focus never mix subjects."""
+        found = self.items.subjects_of(standard_ids)
+        if len(found) != len(set(standard_ids)):
+            raise Refused("unknown standards")
+        names = set(found.values())
+        if len(names) != 1:
+            raise Refused("choose standards from one subject at a time")
+        subject = names.pop()
+        _require_subject(subject)
+        return subject
 
     def _assignment_by_key(self, class_id: UUID, client_key: str) -> Assignment | None:
         return self.db.scalar(select(Assignment).where(Assignment.class_id == class_id,
@@ -402,14 +417,16 @@ class LearningLoopService:
         return wellbeing.next_send_time(when, self._int("wellbeing.quiet_hours_start", chain),
                                         self._int("wellbeing.quiet_hours_end", chain))
 
-    def _recheck_plan(self, c: SchoolClass, class_id: UUID) -> dict[str, list[str]]:
-        """Pupil -> the standards to re-check: active focus standards on which the pupil's
-        latest check result is below the minimum."""
+    def _recheck_plan(self, c: SchoolClass, class_id: UUID,
+                      subject: str) -> dict[str, list[str]]:
+        """Pupil -> the standards to re-check: active focus standards in this subject on which
+        the pupil's latest check result in it is below the minimum."""
         out: dict[str, list[str]] = {}
         for pupil in self.directory.pupils_in(class_id):
-            latest = self._latest_check_results(c.organisation_id, pupil)
+            latest = self._latest_check_results(c.organisation_id, pupil, subject)
             below = {r.standard_id for r in latest if r.below_minimum}
-            focus = [f.standard_id for f in self._active_focus(c.organisation_id, pupil)]
+            focus = [f.standard_id
+                     for f in self._active_focus(c.organisation_id, pupil, subject)]
             chosen = [s for s in focus if s in below] or sorted(below, key=str)
             if chosen:
                 out[str(pupil)] = [str(s) for s in chosen]
@@ -465,13 +482,14 @@ class LearningLoopService:
                                      scope_level=Level(w.scope_level), locked=w.locked)
             s = Sitting(organisation_id=c.organisation_id, class_id=a.class_id,
                         assignment_id=a.id, window_id=w.id, form_id=form.id, pupil_id=pupil_id,
-                        kind=a.kind, tier=tier.value, items=items, client_key=key,
+                        kind=a.kind, subject=a.subject, tier=tier.value, items=items,
+                        client_key=key,
                         settings_fingerprint=fingerprint)
         else:
             self._check_break(c.organisation_id, pupil_id, now)
             s = Sitting(organisation_id=c.organisation_id, class_id=a.class_id,
                         assignment_id=a.id, window_id=None, form_id=None, pupil_id=pupil_id,
-                        kind="practice", tier=evidence.Tier.PRACTICE.value,
+                        kind="practice", subject=a.subject, tier=evidence.Tier.PRACTICE.value,
                         items=self._practice_items(a, pupil_id), client_key=key,
                         settings_fingerprint=fingerprint)
         s.started_at = now
@@ -487,7 +505,7 @@ class LearningLoopService:
             focus = [UUID(s) for s in a.detail.get("pupils", {}).get(str(pupil_id), [])]
             if not focus:
                 raise Refused("this re-check is not set for you")
-            last = self._last_check_form_label(pupil_id)
+            last = self._last_check_form_label(pupil_id, a.subject)
             label = forms.other(last) if last else label
         form = self.db.scalar(select(Form).where(Form.set_key == w.form_set_key,
                                                  Form.label == label))
@@ -501,10 +519,11 @@ class LearningLoopService:
         ordered = forms.order_for(items, pupil_id, w.id)
         return form, [{"q": str(i.question_version_id), "s": str(i.standard_id)} for i in ordered]
 
-    def _last_check_form_label(self, pupil_id: UUID) -> str | None:
+    def _last_check_form_label(self, pupil_id: UUID, subject: str) -> str | None:
         return self.db.scalar(
             select(Form.label).join(Sitting, Sitting.form_id == Form.id)
-            .where(Sitting.pupil_id == pupil_id, Sitting.kind == "diagnostic")
+            .where(Sitting.pupil_id == pupil_id, Sitting.kind == "diagnostic",
+                   Sitting.subject == subject)
             .order_by(Sitting.started_at.desc()).limit(1))
 
     def _practice_items(self, a: Assignment, pupil_id: UUID) -> list[dict[str, str]]:
@@ -769,7 +788,7 @@ class LearningLoopService:
         count = self._int("loop.focus_standards_per_pupil", chain)
         prereq = {r.standard_id: list(self.items.prerequisites(r.standard_id)) for r in results}
         chosen = planning.focus_for(results, profile, count, prereq)
-        current = self._active_focus(s.organisation_id, s.pupil_id)
+        current = self._active_focus(s.organisation_id, s.pupil_id, s.subject)
         if any(f.set_by == "teacher" for f in current):
             return  # the teacher has set this pupil's focus: Rasikh does not override it
         for f in current:
@@ -778,7 +797,8 @@ class LearningLoopService:
         for pos, fo in enumerate(chosen, start=1):
             self.db.add(FocusStandard(
                 organisation_id=s.organisation_id, pupil_id=s.pupil_id,
-                standard_id=fo.standard_id, from_sitting_id=s.id, position=pos, reason=fo.reason,
+                standard_id=fo.standard_id, subject=s.subject, from_sitting_id=s.id,
+                position=pos, reason=fo.reason,
                 set_by="rasikh", plan_version=planning.PLAN_VERSION, updated_at=now))
 
     def _update_focus_after_recheck(self, s: Sitting,
@@ -786,20 +806,22 @@ class LearningLoopService:
                                     now: datetime) -> None:
         met = {r.standard_id for r in results if r.band is not None and not r.below_minimum
                and not r.low_n}
-        for f in self._active_focus(s.organisation_id, s.pupil_id):
+        for f in self._active_focus(s.organisation_id, s.pupil_id, s.subject):
             if f.standard_id in met:
                 f.status, f.updated_at = "met", now
 
-    def _active_focus(self, organisation_id: UUID, pupil_id: UUID) -> list[FocusStandard]:
+    def _active_focus(self, organisation_id: UUID, pupil_id: UUID,
+                      subject: str) -> list[FocusStandard]:
         stmt = scoped(select(FocusStandard).where(FocusStandard.pupil_id == pupil_id,
+                                                  FocusStandard.subject == subject,
                                                   FocusStandard.status == "active"),
                       FocusStandard.organisation_id, {organisation_id})
         return list(self.db.scalars(stmt.order_by(FocusStandard.position)))
 
-    def _latest_check_results(self, organisation_id: UUID,
-                              pupil_id: UUID) -> list[attainment.StandardResult]:
+    def _latest_check_results(self, organisation_id: UUID, pupil_id: UUID,
+                              subject: str) -> list[attainment.StandardResult]:
         latest = self.db.scalar(scoped(
-            select(Sitting.id).where(Sitting.pupil_id == pupil_id,
+            select(Sitting.id).where(Sitting.pupil_id == pupil_id, Sitting.subject == subject,
                                      Sitting.kind.in_(("diagnostic", "recheck")),
                                      Sitting.status != "in_progress"),
             Sitting.organisation_id, {organisation_id}).order_by(Sitting.ended_at.desc()).limit(1))
@@ -808,18 +830,31 @@ class LearningLoopService:
         rows = self.db.scalars(select(Attainment).where(Attainment.sitting_id == latest))
         return [_result(r) for r in rows]
 
-    def my_focus(self, pupil_id: UUID, class_id: UUID) -> list[FocusStandard]:
+    def my_focus(self, pupil_id: UUID, class_id: UUID,
+                 subject: str) -> list[FocusStandard]:
         c = self._require_pupil(pupil_id, class_id)
-        return self._active_focus(c.organisation_id, pupil_id)
+        return self._active_focus(c.organisation_id, pupil_id, subject)
 
     def set_focus(self, actor_id: UUID, class_id: UUID, pupil_id: UUID,
-                  standard_ids: Sequence[UUID], now: datetime) -> list[FocusStandard]:
-        """The teacher decides: replace the pupil's focus. Idempotent for the same list."""
+                  standard_ids: Sequence[UUID], now: datetime,
+                  subject: str | None = None) -> list[FocusStandard]:
+        """The teacher decides: replace the pupil's focus in one subject (the standards'
+        subject; name it to clear a subject's focus with an empty list). Other subjects'
+        focus is left alone. Idempotent for the same list."""
         c = self._require_staff(actor_id, class_id)
         self._require_pupil(pupil_id, class_id)
         if not 0 <= len(standard_ids) <= 5 or len(set(standard_ids)) != len(standard_ids):
             raise Refused("up to five different standards")
-        current = self._active_focus(c.organisation_id, pupil_id)
+        if standard_ids:
+            found = self._subject_of(standard_ids)
+            if subject is not None and subject != found:
+                raise Refused(f"these standards are {found}, not {subject}")
+            subject = found
+        elif subject is None:
+            raise Refused("name the subject whose focus to clear")
+        else:
+            _require_subject(subject)
+        current = self._active_focus(c.organisation_id, pupil_id, subject)
         if [f.standard_id for f in current] == list(standard_ids) and all(
                 f.set_by == "teacher" for f in current):
             return current
@@ -829,10 +864,10 @@ class LearningLoopService:
         for pos, sid in enumerate(standard_ids, start=1):
             self.db.add(FocusStandard(
                 organisation_id=c.organisation_id, pupil_id=pupil_id, standard_id=sid,
-                position=pos, reason="teacher", set_by="teacher", set_by_user=actor_id,
-                plan_version=planning.PLAN_VERSION, updated_at=now))
+                subject=subject, position=pos, reason="teacher", set_by="teacher",
+                set_by_user=actor_id, plan_version=planning.PLAN_VERSION, updated_at=now))
         self.db.flush()
-        return self._active_focus(c.organisation_id, pupil_id)
+        return self._active_focus(c.organisation_id, pupil_id, subject)
 
     def results(self, pupil_id: UUID, sitting_id: UUID) -> dict[str, Any]:
         """A pupil's own results after a check: band and range per standard, never a rank."""
@@ -857,9 +892,11 @@ class LearningLoopService:
                 cell = by_std.setdefault(r.standard_id, {})
                 cell[r.band] = cell.get(r.band, 0) + 1
         pupils = sorted({r.pupil_id for r in rows}, key=str)
-        focus = {p: [planning.Focus(f.standard_id, f.reason)
-                     for f in self._active_focus(c.organisation_id, p)] for p in pupils}
         w = self.db.get(Window, window_id)
+        subject = w.subject if w else "arabic"
+        focus = {p: [planning.Focus(f.standard_id, f.reason)
+                     for f in self._active_focus(c.organisation_id, p, subject)]
+                 for p in pupils}
         profile = bands.profile(w.measurement_profile) if w else None
         return {
             "class_id": str(class_id), "window_id": str(window_id), "sat": len(pupils),
@@ -881,7 +918,7 @@ class LearningLoopService:
     # already authorised the person; these take an organisation id and stay inside it.
 
     def evidence_for(self, organisation_id: UUID, pupil_ids: Sequence[UUID],
-                     since: datetime) -> list[EvidenceRow]:
+                     since: datetime, subject: str | None = None) -> list[EvidenceRow]:
         """Every marked answer of these pupils since `since`, practice and checks alike, with
         its tier. Practice rows are study aids only: they may plan practice, never be reported
         (`evidence.require_reported`)."""
@@ -893,7 +930,8 @@ class LearningLoopService:
             .outerjoin(AnswerDetail, (AnswerDetail.answer_source == "loop")
                        & (AnswerDetail.answer_id == Answer.id))
             .where(Sitting.pupil_id.in_(list(pupil_ids)), Answer.is_correct.is_not(None),
-                   Answer.last_changed_at >= since),
+                   Answer.last_changed_at >= since,
+                   *([Sitting.subject == subject] if subject else [])),
             Answer.organisation_id, {organisation_id})
         rows = self.db.execute(stmt.order_by(Answer.last_changed_at, Answer.id)).all()
         difficulty = qb.difficulties(self.db, {r[0].question_version_id for r in rows})
@@ -905,8 +943,8 @@ class LearningLoopService:
             confidence=d.confidence if d else None)
             for a, pid, tier, kind, d in rows]
 
-    def check_results_for(self, organisation_id: UUID,
-                          pupil_ids: Sequence[UUID]) -> list[CheckResult]:
+    def check_results_for(self, organisation_id: UUID, pupil_ids: Sequence[UUID],
+                          subject: str | None = None) -> list[CheckResult]:
         """Per-standard results of finished check sittings (never practice), oldest first."""
         if not pupil_ids:
             return []
@@ -915,7 +953,8 @@ class LearningLoopService:
             .join(Sitting, Sitting.id == Attainment.sitting_id)
             .where(Attainment.pupil_id.in_(list(pupil_ids)),
                    Attainment.tier.in_([t.value for t in evidence.REPORTED_TIERS]),
-                   Sitting.status != "in_progress"),
+                   Sitting.status != "in_progress",
+                   *([Sitting.subject == subject] if subject else [])),
             Attainment.organisation_id, {organisation_id})
         rows = self.db.execute(stmt.order_by(Sitting.ended_at, Attainment.id)).all()
         return [CheckResult(r.pupil_id, r.sitting_id, r.window_id, kind, ended, r.standard_id,
@@ -923,16 +962,19 @@ class LearningLoopService:
                             r.profile_key, r.method_version)
                 for r, kind, ended in rows if ended is not None]
 
-    def active_focus(self, organisation_id: UUID, pupil_id: UUID) -> list[FocusStandard]:
-        return self._active_focus(organisation_id, pupil_id)
+    def active_focus(self, organisation_id: UUID, pupil_id: UUID,
+                     subject: str) -> list[FocusStandard]:
+        return self._active_focus(organisation_id, pupil_id, subject)
 
-    def apply_rasikh_focus(self, organisation_id: UUID, pupil_id: UUID,
+    def apply_rasikh_focus(self, organisation_id: UUID, pupil_id: UUID, subject: str,
                            picks: Sequence[tuple[UUID, str]], plan_version: str,
                            now: datetime) -> bool:
-        """Replace Rasikh's suggested focus for a pupil with `picks` (standard id, reason).
-        Never overrides a teacher: returns False and changes nothing if the teacher has set
-        this pupil's focus. Idempotent for the same picks."""
-        current = self._active_focus(organisation_id, pupil_id)
+        """Replace Rasikh's suggested focus for a pupil in one subject with `picks` (standard
+        id, reason). Never overrides a teacher: returns False and changes nothing if the
+        teacher has set this pupil's focus in the subject. Idempotent for the same picks."""
+        if picks and self._subject_of([sid for sid, _ in picks]) != subject:
+            raise Refused(f"focus picks must all be {subject} standards")
+        current = self._active_focus(organisation_id, pupil_id, subject)
         if any(f.set_by == "teacher" for f in current):
             return False
         if [(f.standard_id, f.reason, f.plan_version) for f in current] == [
@@ -944,7 +986,8 @@ class LearningLoopService:
         for pos, (sid, reason) in enumerate(picks, start=1):
             self.db.add(FocusStandard(
                 organisation_id=organisation_id, pupil_id=pupil_id, standard_id=sid,
-                position=pos, reason=reason, set_by="rasikh", plan_version=plan_version,
+                subject=subject, position=pos, reason=reason, set_by="rasikh",
+                plan_version=plan_version,
                 updated_at=now))
         self.db.flush()
         return True
@@ -955,6 +998,9 @@ class LearningLoopService:
                   track: tracks.Track, reason: str, now: datetime) -> TrackChange:
         c = self._require_staff(actor_id, class_id)
         self._require_pupil(pupil_id, class_id)
+        _require_subject(subject)
+        if track.value not in subjects.get(subject).tracks:
+            raise Refused(f"{subject} has no {track.value} track: only Arabic has tracks")
         offered = str(self.setting("loop.arabic_tracks_offered",
                                    self.directory.scope_chain(class_id)))
         try:
@@ -982,6 +1028,13 @@ class LearningLoopService:
 
 
 # ---- helpers ---------------------------------------------------------------------------------
+
+def _require_subject(subject: str) -> None:
+    try:
+        subjects.require_loop(subject)
+    except (subjects.UnknownSubject, subjects.NotInLoop) as e:
+        raise Refused(str(e)) from None
+
 
 def _need[T](x: T | None, what: str) -> T:
     if x is None:

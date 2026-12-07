@@ -1,4 +1,12 @@
-"""learning_loop module (Rasikh WS4): the five-step learning loop, Arabic first.
+"""learning_loop module (Rasikh WS4): the five-step learning loop, in every subject that has
+official standards loaded (Arabic first; English, maths, science and computing from Phase 3).
+Islamic education and Qatar history are refused until their official standards are found
+(`standards.subjects`).
+
+Assignments, sittings and focus standards carry their subject (r0008): a diagnostic in one
+subject suggests focus in that subject only, and a teacher's focus in one subject never blocks
+Rasikh's suggestions in another. The practice session cap and the break after it count all
+subjects together, because they protect the pupil, not the subject.
 
 Check (a short start-of-period diagnostic), plan (a few focus standards per pupil, small-group
 suggestions for the teacher), practise (short sessions with hints and feedback), feedback, and

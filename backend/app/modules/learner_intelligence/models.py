@@ -46,6 +46,7 @@ class MasterySnapshot(Base):
     organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
     pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     standard_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(STD))
+    subject: Mapped[str] = mapped_column(String(24))  # the standard's subject (r0008)
     week_start: Mapped[date] = mapped_column(Date)
     n: Mapped[int] = mapped_column(SmallInteger)
     correct: Mapped[int] = mapped_column(SmallInteger)
@@ -65,7 +66,7 @@ class FocusDraw(Base):
 
     __tablename__ = "learner_intelligence_focus_draws"
     __table_args__ = (
-        UniqueConstraint("pupil_id", "class_id", "week_start", "method_version",
+        UniqueConstraint("pupil_id", "class_id", "subject", "week_start", "method_version",
                          name="uq_learner_intelligence_focus_draws_pupil_week"),
         CheckConstraint("status in ('applied','awaiting_teacher','approved','declined',"
                         "'teacher_kept')", name="status"),
@@ -75,6 +76,7 @@ class FocusDraw(Base):
     organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
     class_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(CLASS), index=True)
     pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
+    subject: Mapped[str] = mapped_column(String(24))  # one draw per subject a week (r0008)
     week_start: Mapped[date] = mapped_column(Date)
     method_version: Mapped[str] = mapped_column(String(24))
     mastery_version: Mapped[str] = mapped_column(String(24))
@@ -106,6 +108,7 @@ class Suggestion(Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
     class_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(CLASS), index=True)
+    subject: Mapped[str] = mapped_column(String(24))  # r0008
     week_start: Mapped[date] = mapped_column(Date)
     kind: Mapped[str] = mapped_column(String(12))
     standard_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(STD))

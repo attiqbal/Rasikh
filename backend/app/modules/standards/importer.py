@@ -2,6 +2,11 @@
 
     uv run python -m app.modules.standards.importer ../content/standards/qa-arabic-moehe-2018.json
 
+Every subject's file has the same shape. A file whose `framework.language` is "en" (English,
+science, computing) needs `text_en` on each standard; Arabic files need `text_ar`. A placeholder
+framework (Islamic education, Qatar history until the official standards are found) holds no
+standards.
+
 Idempotent: re-importing the same file changes nothing. A changed file updates rows in place by
 code (standard ids stay stable, so item links survive), adds new ones, and removes standards,
 outcomes and links that the file no longer has. Item-to-standard links are not in these files.
@@ -29,6 +34,7 @@ from app.modules.standards.models import (
     Strand,
 )
 from app.modules.standards.provenance import Provenance
+from app.modules.standards.subjects import SUBJECTS
 
 
 class StandardsImportError(ValueError):
@@ -58,6 +64,17 @@ def validate(data: dict[str, Any]) -> None:
     for key in ("code", "subject", "title_ar", "version"):
         if not fw.get(key):
             raise StandardsImportError(f"framework.{key} is missing")
+    language = fw.get("language", "ar")
+    if language not in ("ar", "en"):
+        raise StandardsImportError("framework.language must be ar or en")
+    if fw["subject"] not in SUBJECTS:
+        raise StandardsImportError(f"unknown subject {fw['subject']}")
+    if not SUBJECTS[fw["subject"]].in_loop and data.get("standards"):
+        raise StandardsImportError(f"{fw['subject']} awaits the official standards: Rasikh does "
+                                   "not draft its own; load the official ones when found")
+    for row in [*data.get("domains", []), *data.get("strands", [])]:
+        if not (row.get("name_ar") or row.get("name_en")):
+            raise StandardsImportError(f"{row}: needs an Arabic or English name")
     domains = {d["code"] for d in data.get("domains", [])}
     strands = {(s["band"], s["number"]) for s in data.get("strands", [])}
     for s in data.get("strands", []):
@@ -73,8 +90,11 @@ def validate(data: dict[str, Any]) -> None:
             raise StandardsImportError(f"{st['code']}: unknown strand {st['band']}/{st['strand']}")
         if not 0 <= st["grade"] <= 12:
             raise StandardsImportError(f"{st['code']}: grade {st['grade']} is outside KG-12")
-        if not st.get("text_ar"):
-            raise StandardsImportError(f"{st['code']}: no Arabic text")
+        if not st.get(f"text_{language}"):
+            raise StandardsImportError(f"{st['code']}: no text in the source language")
+        for o in st.get("outcomes", []):
+            if o.get("text_ar") is None and o.get("text_en") is None:
+                raise StandardsImportError(f"{o['code']}: an outcome needs wording")
     for link in data.get("prerequisites", []):
         if link["standard"] not in codes or link["prerequisite"] not in codes:
             raise StandardsImportError(f"prerequisite link to an unknown standard: {link}")
@@ -109,6 +129,7 @@ def import_data(db: Session, data: dict[str, Any], content_hash: str) -> ImportR
     fw.track = fw_in.get("track")
     fw.provenance = provenance
     fw.text_status = text_status
+    fw.language = fw_in.get("language", "ar")
     fw.source = data.get("source")
     fw.domain_weights = fw_in.get("domain_weights")
     fw.content_hash = content_hash
@@ -129,7 +150,7 @@ def import_data(db: Session, data: dict[str, Any], content_hash: str) -> ImportR
         if drow is None:
             drow = domains[d["code"]] = Domain(framework_id=fw.id, code=d["code"])
             db.add(drow)
-        drow.name_ar, drow.name_en, drow.position = d["name_ar"], d.get("name_en"), i
+        drow.name_ar, drow.name_en, drow.position = d.get("name_ar"), d.get("name_en"), i
     db.flush()
 
     strands = {(s.band, s.number): s
@@ -142,7 +163,7 @@ def import_data(db: Session, data: dict[str, Any], content_hash: str) -> ImportR
                                          domain_id=domains[s["domain"]].id)
             db.add(trow)
         trow.domain_id = domains[s["domain"]].id
-        trow.name_ar, trow.name_en = s["name_ar"], s.get("name_en")
+        trow.name_ar, trow.name_en = s.get("name_ar"), s.get("name_en")
     db.flush()
 
     existing = {s.code: s
@@ -161,7 +182,7 @@ def import_data(db: Session, data: dict[str, Any], content_hash: str) -> ImportR
         row.strand_id = strands[(s["band"], s["strand"])].id
         row.grade, row.stream, row.number, row.position = (
             s["grade"], s.get("stream"), s["number"], pos)
-        row.text_ar, row.text_en = s["text_ar"], s.get("text_en")
+        row.text_ar, row.text_en = s.get("text_ar"), s.get("text_en")
         row.weight = s.get("weight")
         row.weight_provenance = weight_prov if row.weight is not None else None
         pages = s.get("source_pages")
@@ -191,7 +212,7 @@ def _sync_outcomes(db: Session, data: dict[str, Any], by_code: dict[str, Standar
             if row is None:
                 row = Outcome(standard_id=sid, number=o["number"])
                 db.add(row)
-            row.code, row.text_ar, row.text_en = o["code"], o["text_ar"], o.get("text_en")
+            row.code, row.text_ar, row.text_en = o["code"], o.get("text_ar"), o.get("text_en")
     for key, row in have.items():
         if key not in keep:
             db.delete(row)

@@ -11,6 +11,7 @@ SETTINGS_MODULES = (
     "app.modules.reports.settings",
     "app.modules.learner_intelligence.settings",
     "app.modules.thinking_skills.settings",
+    "app.modules.reading_fluency.settings",
 )
 
 

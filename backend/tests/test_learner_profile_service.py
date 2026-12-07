@@ -336,7 +336,7 @@ def test_teacher_overrides_are_stored_and_respected(world: World, session: Sessi
     assert out["statuses"].get("teacher_kept") == 1
     d = session.scalar(select(FocusDraw).where(FocusDraw.pupil_id == p))
     assert d is not None and d.status == "teacher_kept" and d.picks  # still logged
-    active = w.loop.active_focus(SCHOOL, p)
+    active = w.loop.active_focus(SCHOOL, p, "arabic")
     assert [(f.standard_id, f.set_by) for f in active] == [(w.standards[3], "teacher")]
     assert w.svc.pupil_view(p, CLASS, NOW)["focus"][0]["set_by"] == "teacher"
 
@@ -405,3 +405,57 @@ def test_new_focus_is_announced_outside_quiet_hours(world: World, session: Sessi
     assert out["notify_at"] == "2027-01-05T04:00:00+00:00"  # 07:00 in Doha
     d = session.scalars(select(FocusDraw)).first()
     assert d is not None and d.notify_at == datetime(2027, 1, 5, 4, 0, tzinfo=UTC)
+
+
+EN_FRAMEWORK = {
+    "provenance": "placeholder",
+    "framework": {"code": "test-ws9-english", "subject": "english", "language": "en",
+                  "title_ar": "إطار تجريبي", "title_en": "WS9 English test framework",
+                  "version": "0",
+                  "track": "additional"},
+    "domains": [{"code": "reading", "name_en": "Reading"}],
+    "strands": [{"band": "4-6", "number": 1, "domain": "reading", "name_en": "Strand"}],
+    "competencies": [],
+    "standards": [{"code": f"EN.G05.R1.{i}", "grade": 5, "band": "4-6", "strand": 1,
+                   "number": i, "text_en": f"Placeholder {i}", "competencies": [],
+                   "outcomes": []} for i in (1, 2)],
+    "prerequisites": [],
+}
+
+
+def test_the_profile_is_kept_per_subject(world: World, session: Session) -> None:
+    """English work builds an English profile and never touches the Arabic one."""
+    w = world
+    _two_periods(w)
+    import_data(session, EN_FRAMEWORK, "ws9-test-en")
+    en = list(session.scalars(select(sm.Standard.id).join(
+        sm.Framework, sm.Framework.id == sm.Standard.framework_id)
+        .where(sm.Framework.code == "test-ws9-english").order_by(sm.Standard.code)))
+    standards = SqlStandardsService(session)
+    for i, sid in enumerate(en):
+        for j in range(8):
+            standards.link_item(_item(session, f"english {i}-{j}"), [sid])
+    _practise(w, w.pupils[0], en[0], "wwwwrw", T1 + timedelta(hours=5))
+    ar = w.svc.refresh_class(w.teacher, CLASS, NOW)
+    assert ar["subject"] == "arabic" and ar["drawn"] == PUPILS
+    out = w.svc.refresh_class(w.teacher, CLASS, NOW, subject="english")
+    assert out["subject"] == "english" and out["drawn"] == PUPILS  # its own draws this week
+    draws = list(session.scalars(select(FocusDraw).where(FocusDraw.pupil_id == w.pupils[0])))
+    assert sorted(d.subject for d in draws) == ["arabic", "english"]
+    snaps = list(session.scalars(select(MasterySnapshot).where(
+        MasterySnapshot.pupil_id == w.pupils[0])))
+    assert {s.standard_id for s in snaps if s.subject == "english"} == {en[0]}
+    assert not {s.standard_id for s in snaps if s.subject == "arabic"} & set(en)
+    mine = w.svc.pupil_view(w.pupils[0], CLASS, NOW, subject="english")
+    assert mine["subject"] == "english"
+    assert {s["standard_id"] for s in mine["standards"]} == {str(en[0])}
+    assert {f["standard_id"] for f in mine["focus"]} <= {str(s) for s in en}
+    arabic = w.svc.pupil_view(w.pupils[0], CLASS, NOW)
+    assert not {s["standard_id"] for s in arabic["standards"]} & {str(s) for s in en}
+    assert all(s.subject == "arabic" for s in session.scalars(
+        select(Suggestion).where(Suggestion.standard_id.in_(w.standards))))
+    view = w.svc.class_view(w.teacher, CLASS, NOW, subject="english")
+    assert set(view["heatmap"]) <= {str(s) for s in en}
+    for bad in ("islamic", "qatar_history", "french"):
+        with pytest.raises(Refused):
+            w.svc.refresh_class(w.teacher, CLASS, NOW, subject=bad)

@@ -148,6 +148,8 @@ class Assignment(Base):
     window_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid, ForeignKey("learning_loop_windows.id"), index=True)
     kind: Mapped[str] = mapped_column(String(12))
+    # The window's subject for a check; the standards' subject for practice (r0008).
+    subject: Mapped[str] = mapped_column(String(24))
     # Practice: the standards to practise. Re-check: pupil id -> that pupil's focus standards.
     detail: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))
     opens_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
@@ -178,6 +180,7 @@ class Sitting(Base):
     form_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("learning_loop_forms.id"))
     pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     kind: Mapped[str] = mapped_column(String(12))
+    subject: Mapped[str] = mapped_column(String(24))  # copied from the assignment (r0008)
     tier: Mapped[str] = mapped_column(String(16))
     # The items in the order this pupil sees them: [{"q": version id, "s": standard id}, ...]
     items: Mapped[list[dict[str, str]]] = mapped_column(JSONB)
@@ -276,7 +279,8 @@ class Attainment(Base):
 
 
 class FocusStandard(Base):
-    """A pupil's focus standard after a check. Rasikh suggests; the teacher changes freely."""
+    """A pupil's focus standard after a check. Rasikh suggests; the teacher changes freely.
+    Focus is kept per subject (r0008): a teacher's choice in one subject leaves the others."""
 
     __tablename__ = "learning_loop_focus"
     __table_args__ = (
@@ -292,6 +296,7 @@ class FocusStandard(Base):
     organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
     pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
     standard_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(STD))
+    subject: Mapped[str] = mapped_column(String(24))
     from_sitting_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid, ForeignKey("learning_loop_sittings.id"))
     position: Mapped[int] = mapped_column(SmallInteger)

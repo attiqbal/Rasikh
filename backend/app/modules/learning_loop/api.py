@@ -27,6 +27,10 @@ from app.modules.schools.service import Schools
 from app.modules.standards.service import SqlStandardsService
 from app.modules.tenancy.scopes import Level
 
+# The subjects the loop runs in (app.modules.standards.subjects.LOOP_SUBJECTS); a test keeps
+# the two lists the same.
+Subject = Literal["arabic", "english", "maths", "science", "computing"]
+
 router = APIRouter(prefix="/api/v1/loop", tags=["learning loop"],
                    dependencies=[Depends(check_origin)])
 
@@ -108,7 +112,7 @@ class WindowIn(BaseModel):
     level: Literal["nation", "region", "school"]
     scope_id: UUID
     kind: Literal["diagnostic", "recheck", "check_in"]
-    subject: Literal["arabic"] = "arabic"
+    subject: Subject = "arabic"
     grade: int = Field(ge=0, le=12)
     opens_at: datetime
     closes_at: datetime
@@ -178,13 +182,14 @@ def class_picture(class_id: UUID, window_id: UUID, who: Me, svc: Svc) -> dict[st
 
 class FocusIn(BaseModel):
     standard_ids: list[UUID] = Field(max_length=5)
+    subject: Subject | None = None  # taken from the standards; name it to clear a subject
 
 
 @router.put("/classes/{class_id}/pupils/{pupil_id}/focus")
 def set_focus(class_id: UUID, pupil_id: UUID, body: FocusIn, who: Me, svc: Svc,
               clock: Clock) -> list[dict[str, Any]]:
     rows = _call(lambda: svc.set_focus(who.user.id, class_id, pupil_id, body.standard_ids,
-                                       clock()))
+                                       clock(), body.subject))
     return [{"standard_id": str(f.standard_id), "reason": f.reason, "set_by": f.set_by}
             for f in rows]
 
@@ -208,11 +213,11 @@ def set_track(class_id: UUID, pupil_id: UUID, body: TrackIn, who: Me, svc: Svc,
 
 @router.get("/classes/{class_id}/mine")
 def my_work(class_id: UUID, who: Me, svc: Svc, schools: SchoolsDep,
-            clock: Clock) -> dict[str, Any]:
+            clock: Clock, subject: Subject = "arabic") -> dict[str, Any]:
     pupil = _pupil(who, schools)
     work = _call(lambda: svc.assignments_for_pupil(pupil, class_id, clock()))
-    focus = _call(lambda: svc.my_focus(pupil, class_id))
-    return {"assignments": work,
+    focus = _call(lambda: svc.my_focus(pupil, class_id, subject))
+    return {"assignments": work, "subject": subject,
             "focus": [{"standard_id": str(f.standard_id), "reason": f.reason} for f in focus],
             "labels": SqlStandardsService(svc.db).labels(f.standard_id for f in focus)}
 
