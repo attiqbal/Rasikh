@@ -96,6 +96,11 @@ const LETTERS = "ABCDEF";
 // sent and marked is still the Latin letter.
 const AR_LETTERS = ["أ", "ب", "ج", "د", "هـ", "و"];
 const shownLetter = (i: number, lang?: ItemLang) => (lang === "ar" ? AR_LETTERS[i] : LETTERS[i]);
+/** A choice code ("A") as the item shows it: an Arabic letter when the item is in Arabic. */
+export const choiceLetter = (code: string, lang?: ItemLang) => {
+  const i = LETTERS.indexOf(code);
+  return i >= 0 ? shownLetter(i, lang) : code;
+};
 
 export function Choices({
   options,

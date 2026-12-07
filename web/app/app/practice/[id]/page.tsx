@@ -246,6 +246,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
             <SafetyCard
               card={safety.card}
               intro={safety.kind === "trap" ? t("practice.fellForTrap") : t("practice.staySafe")}
+              routine={safety.kind !== "trap"}
             />
           )}
           {explanation.slice(0, revealed).map((line, i) => (

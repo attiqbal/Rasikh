@@ -3,18 +3,20 @@
 import { use, useCallback, useEffect, useRef, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { ApiError, get, newKey, post, put, type SpotRound } from "@/lib/api";
-import { Choices, QuestionBody } from "@/components/question-view";
+import { choiceLetter, Choices, QuestionBody } from "@/components/question-view";
 import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { DraftNote, SafetyCard } from "@/components/traps";
 import { BackLink } from "@/components/app-nav";
 import { itemLang } from "@/lib/item-lang";
+import { useT } from "@/components/i18n-provider";
 
 // Spot the trap: answer the question, then name the trap behind each wrong choice. The server
 // marks both steps; the key and trap codes arrive only after each step is answered.
 export default function SpotTheTrap({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const t = useT();
   const [round, setRound] = useState<SpotRound | null>(null);
-  useTabTitle("Spot the trap");
+  useTabTitle(t("hub.spot"));
   const [pick, setPick] = useState<string | null>(null);
   const [guesses, setGuesses] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
@@ -40,11 +42,11 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
       }
       setRound(r.answered ? await get<SpotRound>(`/spot-trap/${r.id}`) : r);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not start a round.");
+      setError(e instanceof ApiError ? e.message : t("spot.startFailed"));
     } finally {
       starting.current = false;
     }
-  }, [id]);
+  }, [id, t]);
 
   useEffect(() => {
     void start();
@@ -57,7 +59,7 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
     try {
       setRound(await put<SpotRound>(`/spot-trap/${round.id}/answer`, { answer: pick }));
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not save that answer.");
+      setError(e instanceof ApiError ? e.message : t("practice.saveFailed"));
     } finally {
       setBusy(false);
     }
@@ -72,7 +74,7 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
       setRound(r);
       setScore((s) => ({ spotted: s.spotted + (r.spotted ?? 0), out_of: s.out_of + (r.out_of ?? 0), rounds: s.rounds + 1 }));
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not save your picks.");
+      setError(e instanceof ApiError ? e.message : t("spot.picksFailed"));
     } finally {
       setBusy(false);
     }
@@ -85,31 +87,33 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
   }
 
   if (error && !round) return <ErrorNote message={error} />;
-  if (!round) return <p role="status">Finding a question to spot the trap in…</p>;
+  if (!round) return <p role="status">{t("spot.finding")}</p>;
   const q = round.question;
   const menus = round.menus ?? {};
   const allNamed = Object.keys(menus).every((l) => guesses[l]);
+  const lang = itemLang(q).lang;
+  const letter = (code: string | null | undefined) => (code ? choiceLetter(code, lang) : "");
   return (
     <div className="flex flex-col gap-5">
-      <BackLink label="Practice" href={`/app/s/${id}/practice`} />
+      <BackLink label={t("skills.practice")} href={`/app/s/${id}/practice`} />
       <div className="flex items-baseline justify-between">
-        <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Spot the trap</h1>
+        <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("hub.spot")}</h1>
         {score.rounds > 0 && (
           <p className="text-sm font-semibold tabular-nums" aria-live="polite">
-            {score.spotted}/{score.out_of} traps spotted
+            {t("spot.score", { n: score.spotted, of: score.out_of })}
           </p>
         )}
       </div>
       {q.unreviewed && <DraftNote what="question" />}
       <p className="text-sm text-muted-foreground">
-        {round.answered ? "Now name the trap behind each wrong choice." : "Step 1: answer the question."}
+        {round.answered ? t("spot.nameNow") : t("spot.step1")}
       </p>
       <QuestionBody q={q} />
       <div className="contents" {...itemLang(q)}>
       <Choices
         options={q.options ?? []}
         math={q.section === "math"}
-        lang={itemLang(q).lang}
+        lang={lang}
         value={round.answered ? (round.your_answer ?? null) : pick}
         disabled={round.answered}
         correct={round.answered ? round.correct_answer : undefined}
@@ -121,24 +125,24 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
         <p className="flex items-center gap-2 font-display text-2xl leading-[0.95]" role="status">
           {round.correct ? (
             <>
-              <CheckCircle2 aria-hidden className="text-success" /> Correct. Now, why are the others wrong?
+              <CheckCircle2 aria-hidden className="text-success" /> {t("spot.correctWhy")}
             </>
           ) : (
             <>
-              <XCircle aria-hidden className="text-danger" /> The answer is {round.correct_answer}. Why are the others wrong?
+              <XCircle aria-hidden className="text-danger" /> {t("spot.answerWhy", { answer: letter(round.correct_answer) })}
             </>
           )}
         </p>
       )}
       {round.answered &&
-        Object.entries(menus).map(([letter, options]) => {
-          const result = round.results?.[letter];
+        Object.entries(menus).map(([code, options]) => {
+          const result = round.results?.[code];
           return (
-            <Card key={letter} className="flex flex-col gap-2">
-              <p className="font-semibold">Choice {letter}: which trap is it?</p>
-              <div role="radiogroup" aria-label={`Trap for choice ${letter}`} className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <Card key={code} className="flex flex-col gap-2">
+              <p className="font-semibold">{t("spot.whichTrap", { letter: letter(code) })}</p>
+              <div role="radiogroup" aria-label={t("spot.trapFor", { letter: letter(code) })} className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {options.map((o) => {
-                  const chosen = (result?.guess ?? guesses[letter]) === o.code;
+                  const chosen = (result?.guess ?? guesses[code]) === o.code;
                   const isTrue = result?.code === o.code;
                   return (
                     <button
@@ -146,18 +150,18 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
                       role="radio"
                       aria-checked={chosen}
                       disabled={round.named}
-                      onClick={() => setGuesses({ ...guesses, [letter]: o.code })}
+                      onClick={() => setGuesses({ ...guesses, [code]: o.code })}
                       className={`min-h-11 rounded-md border-2 px-3 py-2 text-start text-sm font-medium ${chosen ? "border-primary bg-muted" : "border-border bg-card"} ${round.named && isTrue ? "border-success" : ""}`}
                     >
                       {o.name}
-                      {round.named && isTrue && <span className="ms-1 font-semibold"> (the trap)</span>}
+                      {round.named && isTrue && <span className="ms-1 font-semibold"> {t("spot.theTrap")}</span>}
                     </button>
                   );
                 })}
               </div>
               {result && (
                 <p className={`text-sm font-semibold ${result.right ? "text-success" : "text-danger"}`}>
-                  {result.right ? "Spotted it." : `Not quite: this one is "${result.trap?.name ?? result.code}".`}
+                  {result.right ? t("spot.spotted") : t("spot.notQuite", { name: result.trap?.name ?? result.code })}
                 </p>
               )}
               {result?.trap && !result.right && <SafetyCard card={result.trap} />}
@@ -166,20 +170,20 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
         })}
       {round.named && round.feedback?.explanation && (
         <Card>
-          <p className="font-semibold">Why {round.correct_answer} works</p>
+          <p className="font-semibold">{t("spot.whyWorks", { answer: letter(round.correct_answer) })}</p>
           <p>{round.feedback.explanation}</p>
         </Card>
       )}
       <div data-action-bar="" className="sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 md:bottom-0">
         {!round.answered ? (
-          <Button className="w-full" onClick={answer} disabled={!pick || busy}>Check answer</Button>
+          <Button className="w-full" onClick={answer} disabled={!pick || busy}>{t("practice.checkAnswer")}</Button>
         ) : !round.named ? (
-          <Button className="w-full" onClick={name} disabled={!allNamed || busy}>Check my traps</Button>
+          <Button className="w-full" onClick={name} disabled={!allNamed || busy}>{t("spot.checkTraps")}</Button>
         ) : (
-          <Button className="w-full" onClick={next}>Next round</Button>
+          <Button className="w-full" onClick={next}>{t("spot.nextRound")}</Button>
         )}
       </div>
-      <a href={`/app/s/${id}/traps`} className="text-center font-semibold text-primary underline">My traps</a>
+      <a href={`/app/s/${id}/traps`} className="text-center font-semibold text-primary underline">{t("hub.myTraps")}</a>
     </div>
   );
 }
