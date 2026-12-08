@@ -36,8 +36,9 @@ fingerprint and an evidence key; a repeat view with the same evidence stores not
 ## Views (`service.py`)
 
 - `pupil_view` / `parent_view`: guidance per subject, the pupil's chosen pathways (at most five)
-  with their subjects' guidance, entry bars and bridges, and the catalogue. Parents only with
-  `readiness.parents_see` (off by default) and only their own child.
+  with their subjects' guidance, entry bars and bridges, and the catalogue. Parents do not see
+  readiness (Atif, 8 Dec 2026): `readiness.parents_see` is off and only the education authority
+  can change it; even then, only their own child.
 - `class_view` (staff of the class or school): each pupil by id, never ranked; the standards most
   pupils are still working towards; pupils with no track recorded; the staff catalogue.
 - `stem_view` (from `readiness.stem_awareness_from_grade`, 9): STEM pathways, which tracks
@@ -57,8 +58,8 @@ review.
 ## Settings
 
 `readiness.enabled` (on), `readiness.from_grade` (11), `readiness.min_checked_percent` (30),
-`readiness.parents_see` (off), `readiness.show_entry_bars` (on),
-`readiness.stem_awareness_from_grade` (9). All display settings at authority or school level.
+`readiness.parents_see` (off, authority only), `readiness.show_entry_bars` (on),
+`readiness.stem_awareness_from_grade` (9). All display settings at authority or school level, except `parents_see` (authority only).
 
 ## Consolidation notes
 

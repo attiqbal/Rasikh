@@ -30,12 +30,14 @@ MIN_CHECKED = register(SettingDef(
     description="Below this share of a subject's in-scope standards with a clear supervised "
                 "result, guidance says 'not enough evidence yet' instead of a label."))
 
+# Atif, 8 Dec 2026: parents do not see readiness guidance. Off, and only the education
+# authority can change it: a school cannot switch it on for its parents.
 PARENTS = register(SettingDef(
     key="readiness.parents_see", type=bool, default=False,
-    setting_class=SettingClass.DISPLAY, levels=AS, owner="WS6",
-    description="Parents see their own child's readiness guidance, as the pupil does. Off by "
-                "default so guidance supports the pupil and teacher before it adds pressure "
-                "at home; the school decides."))
+    setting_class=SettingClass.DISPLAY, levels=A, owner="WS6",
+    description="Parents see their own child's readiness guidance, as the pupil does. Off: "
+                "readiness supports the pupil and teacher in school and is not sent home. "
+                "Only the education authority may change it; schools cannot."))
 
 ENTRY_BARS = register(SettingDef(
     key="readiness.show_entry_bars", type=bool, default=True,

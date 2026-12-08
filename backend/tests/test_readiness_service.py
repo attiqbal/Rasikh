@@ -26,6 +26,7 @@ from app.modules.learning_loop.ports import SchoolsDirectory, StandardsItems
 from app.modules.learning_loop.service import Forbidden, LearningLoopService, Refused
 from app.modules.learning_loop.windows import WindowKind
 from app.modules.policy.registry import Value
+from app.modules.policy.resolve import ChangeRefused
 from app.modules.readiness.method import ScopeStandard
 from app.modules.readiness.models import Review, StreamChange
 from app.modules.readiness.ports import SchoolsReadinessDirectory, SqlStandardsScope
@@ -272,9 +273,13 @@ def test_who_sees_what(world: World) -> None:
         w.svc.class_view(me, G12, NOW)
     with pytest.raises(Forbidden):
         w.svc.class_view(w.outsider, G12, NOW)
-    with pytest.raises(Forbidden):  # parents: off by default
+    with pytest.raises(Forbidden):  # parents do not see readiness (Atif, 8 Dec 2026)
         w.svc.parent_view(w.parent, w.pupils[0], G12, NOW)
-    _set(w, "readiness.parents_see", True)
+    with pytest.raises(ChangeRefused):  # and a school cannot switch it on for them
+        _set(w, "readiness.parents_see", True)
+    # Only the education authority may change it.
+    w.schools.store.write("readiness.parents_see", Level.NATION, NATION, True, locked=False,
+                          actor_id=w.authority)
     assert w.svc.parent_view(w.parent, w.pupils[0], G12, NOW)["audience"] == "parent"
     with pytest.raises(Forbidden):
         w.svc.parent_view(w.parent, me, G12, NOW)  # not this parent's child

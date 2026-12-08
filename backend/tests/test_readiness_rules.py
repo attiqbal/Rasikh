@@ -145,6 +145,7 @@ def test_readiness_settings_are_registered_with_safe_defaults() -> None:
                          "readiness.min_checked_percent", "readiness.parents_see",
                          "readiness.show_entry_bars", "readiness.stem_awareness_from_grade"}
     assert keys["readiness.parents_see"].default is False
+    assert Level.SCHOOL not in keys["readiness.parents_see"].levels  # authority only
     assert keys["readiness.from_grade"].default == 11
     assert all(d.owner == "WS6" for d in keys.values())
 

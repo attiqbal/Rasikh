@@ -1,15 +1,17 @@
 # Grade 12 certificate readiness: scoping (WS8)
 
-Status: scoping, 7 Dec 2026. Decision needed from Atif: fund the content partner for a Grade 12
-readiness track, or keep it as the free guidance built in WS6 only.
+Status: decided by Atif, 8 Dec 2026 (section 6). The partner is the government education
+authority (an education board that sets the standards), the track is sold to schools only, and
+parents do not see readiness guidance.
 Catalogue entry: `qa-g12-certificate` in `content/exams.json` (planned, unlisted).
 
 ## Recommendation
 
-Fund it, as a **standards-mastery track for Grades 11 and 12 sold to private national-curriculum
-schools**, not as a cramming product for parents. WS6 already gives every Grade 11-12 pupil
-guidance from supervised checks on their track's standards. What a paid track would add is
-content: original check forms and practice items for each track, written by a partner. Keep the
+Build it as a **standards-mastery track for Grades 11 and 12 sold to schools only**, never to
+families and never as a cramming product. WS6 already gives every Grade 11-12 pupil guidance from
+supervised checks on their track's standards. What the track adds is content: check forms and
+practice items for each track, written with **the education authority as partner** (the board
+that sets the standards, not a commercial content vendor). Keep the
 rule WS6 enforces: Rasikh never predicts a certificate percentage and never compares a pupil's
 work with the 75% bar.
 
@@ -71,12 +73,18 @@ standards (unofficial_mapping until confirmed), never a score formula.
 
 ## 4. Content and partner needed
 
+The partner is the government education authority that sets the standards (for example an
+education board). Working with it, rather than a commercial vendor, means the standards, the
+specification tables and the certificate subject list come from their owner, and its content can
+be marked `official` in Rasikh instead of `unofficial_mapping`. Until an agreement is signed,
+everything stays placeholder and is never reported.
+
 | Need | Size (first year) | Who |
 |---|---|---|
-| Check forms for Grades 11-12, per track, per subject | about 10 subject-track pairs x 2 grades x 2 forms; 3 items per standard per form on the most-weighted standards | content partner (Qatari curriculum teachers) |
-| Practice items | 8+ per standard on the standards checks show are weakest | partner, two-reviewer workflow |
-| Proof-reading | maths Arabic source (scrambled numbers), science Arabic edition | partner |
-| Certificate subject list and weights per track | one document | ministry or partner school |
+| Check forms for Grades 11-12, per track, per subject | about 10 subject-track pairs x 2 grades x 2 forms; 3 items per standard per form on the most-weighted standards | education authority (its curriculum and assessment specialists), two-reviewer workflow |
+| Practice items | 8+ per standard on the standards checks show are weakest | education authority, two-reviewer workflow |
+| Proof-reading | maths Arabic source (scrambled numbers), science Arabic edition | education authority |
+| Certificate subject list, weights and specification tables per track | one document | education authority |
 | Islamic education and Qatar history standards | official documents | ministry |
 | Pilot | 2 private national-curriculum schools, one Grade 11 and one Grade 12 class each | Atif |
 
@@ -94,12 +102,13 @@ with English where the subject is taught in English; every item reviewed by two 
   from the Examutor plan) reach staff only.
 - Public read-only `GET /api/v1/readiness/pathways` for the `/qa` page.
 
-## 6. Open questions for Atif
+## 6. Decisions (Atif, 8 Dec 2026)
 
-1. Fund a content partner for Grade 11-12 checks and practice (section 4)?
-2. Sell per school (recommended) or also to families? Family sales raise pressure and risk
-   turning Rasikh into a cramming product.
-3. Should parents see readiness guidance by default? WS6 ships with it **off**; schools decide.
+1. **Partner:** the government education authority that sets the standards (an education
+   board), not a paid commercial content partner.
+2. **Who buys:** schools only. No family or parent sales.
+3. **Parents:** do not see readiness guidance. `readiness.parents_see` is off and only the
+   education authority can change it; a school cannot switch it on.
 
 ## Sources
 
