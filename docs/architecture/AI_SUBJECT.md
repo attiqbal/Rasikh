@@ -41,7 +41,7 @@ So B11 drafts a framework from public international frameworks and labels it hon
 | `content/curriculum/ai/activities.json` | 68 hands-on activities, each tied to standards, with the lab it uses, who may use generative AI, inputs, minutes and an Arabic and English title and summary. |
 | `content/curriculum/ai/scope_sequence.json` | 38 units (2-3 a grade) with big questions and suggested hours (6 a year in KG rising to 30 in Grade 12). AI is not a timetabled ministry subject, so a school runs it as a short course or teaches the units inside computing, science or life skills, tagged with B2's cross-subject tags. |
 | `content/curriculum/ai/labs.json` | The AI lab tools: three built, eight specified (data studio, truth detective, bias lens, energy meter, Python notebook, prompt studio, agent sandbox, robot kit). |
-| `web/lib/ai-lab/` and `web/app/app/ai-lab/` | The AI lab page: **Teach the machine** (draw examples with a pencil, finger or mouse, train a classifier that shows which of your own drawings it compared with, test it on held-back drawings, see what it mixes up) and the **Next-word machine** (a tiny Arabic or English language model from the class's sentences, with next-word probabilities). `perceptron.ts` is the logic for the neuron explorer. |
+| `web/lib/ai-lab/` and `web/app/app/ai-lab/` | The AI lab page: **Teach the machine** (draw examples with a pencil, finger or mouse, train a classifier that shows which of your own drawings it compared with, test it on held-back drawings, see what it mixes up) and the **Next-word machine** (a tiny Arabic or English language model from the class's sentences, with next-word probabilities). Built on B12's ink canvas and components; reachable from the command bar ("AI lab"). `perceptron.ts` is the logic for the neuron explorer. |
 | `backend/tests/test_ai_subject.py`, `web/lib/ai-lab.test.ts` | The checks below. |
 
 Arabic wording is a first draft: every standard carries `review: ["arabic_needs_review"]` until a
@@ -78,7 +78,7 @@ warnings), and it costs teachers no set-up: everything runs in the browser.
 
 - Arabic proof-reading by a Qatari teacher; then drop `arabic_needs_review`.
 - Build the specified labs (truth detective and data studio first, as Grades 3-9 rely on them),
-  on B12's components and ink canvas once they land.
+  on B12's components and ink canvas.
 - Prompt studio and agent sandbox need B9's gateway and logs; the AI-subject call log will be
   B11's own table with a read function for the teacher's AI log (B9 asked for that shape).
 - Whether AI joins the learning loop (practice checks) is Atif's call.

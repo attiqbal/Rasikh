@@ -132,3 +132,9 @@ export function commonestMistake(e: Evaluation): { actual: string; predicted: st
   }));
   return best;
 }
+
+/** Strokes from a Rasikh ink document (B12's format), skipping erased strokes. */
+export function strokesFromInk(doc: { strokes: { id: string; points: Point[] }[]; erased: string[] }): Stroke[] {
+  const gone = new Set(doc.erased);
+  return doc.strokes.filter((s) => !gone.has(s.id)).map((s) => s.points.map((p) => ({ x: p.x, y: p.y })));
+}

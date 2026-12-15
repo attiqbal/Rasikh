@@ -93,3 +93,10 @@ test("a neuron learns a line that separates points, and cannot separate XOR", ()
   ];
   assert.equal(learn({ w1: 0, w2: 0, bias: 0 }, xor, 0.1, 50).separated, false);
 });
+
+test("strokes come from B12 ink documents, without erased strokes", async () => {
+  const { strokesFromInk } = await import("./ai-lab/sketch.ts");
+  const pt = (x: number, y: number) => ({ x, y, p: 0.5, t: 0 });
+  const doc = { strokes: [{ id: "a", points: [pt(1, 2), pt(3, 4)] }, { id: "b", points: [pt(5, 6)] }], erased: ["b"] };
+  assert.deepEqual(strokesFromInk(doc), [[{ x: 1, y: 2 }, { x: 3, y: 4 }]]);
+});

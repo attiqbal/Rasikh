@@ -1,0 +1,281 @@
+/*
+ * Rasikh 2031 design tokens (B12). See docs/product/DESIGN_SYSTEM_2031.md.
+ *
+ * Builds on the poster palette in app/globals.css (acid lime stays the only filled action
+ * colour) and adds what a fully digital school needs on every device:
+ * - themes: dark (default, unchanged), light, system, and a more-contrast mode;
+ * - input modes set by components/ui/input-mode.tsx on <html data-input>: pen, touch, mouse,
+ *   keyboard. Touch and pen get larger targets; keyboard gets stronger focus;
+ * - large-type mode for KG to Grade 2 and anyone who wants it (<html data-size="large">);
+ * - motion tokens that collapse to zero when the person asks for less motion;
+ * - ink colours as tokens, so handwriting stays legible in every theme;
+ * - "depth": layered surfaces and one aurora gradient, used sparingly for the future feel.
+ * Every colour pair used for text is checked for WCAG 2.2 AA contrast in lib/tokens.test.ts.
+ */
+
+:root {
+  /* Space, radius and size */
+  --target-min: 44px; /* WCAG 2.5.8 asks 24px; Rasikh uses 44px everywhere, 48px for touch and pen */
+  --gutter: clamp(1rem, 2.5vw, 2rem);
+  --pane-gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  --measure: 68ch; /* comfortable reading line */
+
+  /* Motion */
+  --motion-instant: 80ms;
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --motion-slow: 360ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* Depth (dark) */
+  --surface-1: #1b1b1a;
+  --surface-2: #232323;
+  --surface-3: #2c2c2b;
+  --glass: rgb(35 35 35 / 0.72);
+  --glass-border: rgb(253 249 240 / 0.12);
+  --scrim: rgb(0 0 0 / 0.55);
+  --aurora: linear-gradient(120deg, #c7ff69 0%, #7affd6 35%, #7a78ff 70%, #ff6d38 100%);
+  --glow: 0 0 0 1px rgb(199 255 105 / 0.35), 0 8px 32px -8px rgb(199 255 105 / 0.35);
+
+  /* Ink (dark paper) */
+  --ink-ink: #f4f0e6;
+  --ink-blue: #8fb6ff;
+  --ink-red: #ff9a8f;
+  --ink-green: #7fe0a3;
+  --ink-highlight: rgb(255 196 18 / 0.38);
+  --paper: #1e1e1d;
+  --paper-rule: #3a3936;
+
+  /* Focus: 3px, offset, 3:1 against both the page and the control (WCAG 2.4.13) */
+  --focus-width: 3px;
+}
+
+/* Light theme: warm paper, near-black ink. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #fbf8f1;
+  --foreground: #2a2824;
+  --heading: #141414;
+  --card: #ffffff;
+  --card-foreground: #2a2824;
+  --muted: #efebe2;
+  --muted-foreground: #57534b;
+  --primary: #c7ff69;
+  --primary-foreground: #141414;
+  --accent: #b83d0f;
+  --accent-foreground: #ffffff;
+  --energy: #ff6d38;
+  --energy-foreground: #141414;
+  --pulse: #3f6b00;
+  --success: #17703b;
+  --danger: #b3261e;
+  --warning: #8a5a00;
+  --border: #85807a;
+  --hairline: #e2ddd2;
+  --ring: #3f6b00;
+
+  --surface-1: #ffffff;
+  --surface-2: #f6f2ea;
+  --surface-3: #eeeae0;
+  --glass: rgb(255 255 255 / 0.78);
+  --glass-border: rgb(20 20 20 / 0.1);
+  --scrim: rgb(20 20 20 / 0.35);
+  --glow: 0 0 0 1px rgb(63 107 0 / 0.3), 0 8px 32px -8px rgb(63 107 0 / 0.25);
+
+  --ink-ink: #1b1a18;
+  --ink-blue: #1f4fbf;
+  --ink-red: #b3261e;
+  --ink-green: #17703b;
+  --ink-highlight: rgb(255 196 18 / 0.45);
+  --paper: #fffdf8;
+  --paper-rule: #d9d3c6;
+}
+
+/* System: follow the device. */
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    color-scheme: light;
+    --background: #fbf8f1;
+    --foreground: #2a2824;
+    --heading: #141414;
+    --card: #ffffff;
+    --card-foreground: #2a2824;
+    --muted: #efebe2;
+    --muted-foreground: #57534b;
+    --accent: #b83d0f;
+    --accent-foreground: #ffffff;
+    --pulse: #3f6b00;
+    --success: #17703b;
+    --danger: #b3261e;
+    --warning: #8a5a00;
+    --border: #85807a;
+    --hairline: #e2ddd2;
+    --ring: #3f6b00;
+    --surface-1: #ffffff;
+    --surface-2: #f6f2ea;
+    --surface-3: #eeeae0;
+    --glass: rgb(255 255 255 / 0.78);
+    --glass-border: rgb(20 20 20 / 0.1);
+    --scrim: rgb(20 20 20 / 0.35);
+    --ink-ink: #1b1a18;
+    --ink-blue: #1f4fbf;
+    --ink-red: #b3261e;
+    --ink-green: #17703b;
+    --paper: #fffdf8;
+    --paper-rule: #d9d3c6;
+  }
+}
+
+/* More contrast: for low vision and bright classrooms. Also follows the OS request. */
+:root[data-contrast="more"] {
+  --muted-foreground: var(--foreground);
+  --border: var(--heading);
+  --hairline: var(--border);
+  --glass: var(--card);
+  --focus-width: 4px;
+}
+@media (prefers-contrast: more) {
+  :root {
+    --muted-foreground: var(--foreground);
+    --border: var(--heading);
+    --glass: var(--card);
+    --focus-width: 4px;
+  }
+}
+
+/* Large type (KG to Grade 2, or by choice): everything scales from the root size. */
+:root[data-size="large"] {
+  font-size: 125%;
+  --target-min: 56px;
+}
+
+/* Input modes. Touch and pen need bigger, further-apart targets; keyboard needs a stronger ring. */
+:root[data-input="touch"],
+:root[data-input="pen"] {
+  --target-min: 48px;
+}
+:root[data-size="large"][data-input="touch"],
+:root[data-size="large"][data-input="pen"] {
+  --target-min: 60px;
+}
+:root[data-input="keyboard"] {
+  --focus-width: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-instant: 0ms;
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+  }
+}
+
+@theme inline {
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --color-scrim: var(--scrim);
+  --color-paper: var(--paper);
+  --color-paper-rule: var(--paper-rule);
+}
+
+@layer base {
+  :focus-visible {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Arabic first: Arabic is read with taller letters and dots, so give it room everywhere. */
+  :lang(ar) body {
+    line-height: 1.75;
+  }
+}
+
+/* Utilities for B12 components. Prefer these over raw values in stream code. */
+@utility target {
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+}
+@utility glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+@utility aurora-text {
+  background: var(--aurora);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility aurora-edge {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    var(--aurora) border-box;
+}
+@utility measure {
+  max-width: var(--measure);
+}
+@utility ease-motion {
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--ease-out);
+}
+
+/* No gradient text where people asked for more contrast: plain heading colour instead. */
+@media (prefers-contrast: more) {
+  .aurora-text { background: none; color: var(--heading); }
+}
+:root[data-contrast="more"] .aurora-text { background: none; color: var(--heading); }
+
+@keyframes b12-enter {
+  from { opacity: 0; transform: translateY(6px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+.b12-enter { animation: b12-enter var(--motion-base) var(--ease-out) both; }
+
+@keyframes b12-listen {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.18); opacity: 0.15; }
+}
+.b12-listening::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid var(--ring);
+  animation: b12-listen 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Ink paper backgrounds. Arabic lines leave room above the baseline for dots and diacritics. */
+.ink-paper { background-color: var(--paper); }
+.ink-paper[data-background="lines"] {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 39px, var(--paper-rule) 39px 40px);
+}
+.ink-paper[data-background="arabicLines"] {
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 55px, var(--paper-rule) 55px 56px),
+    repeating-linear-gradient(to bottom, transparent 0 39px, color-mix(in srgb, var(--paper-rule) 45%, transparent) 39px 40px, transparent 40px 56px);
+}
+.ink-paper[data-background="grid"] {
+  background-image:
+    linear-gradient(to bottom, var(--paper-rule) 1px, transparent 1px),
+    linear-gradient(to right, var(--paper-rule) 1px, transparent 1px); /* i18n-lint-ignore: a grid is symmetric */
+  background-size: 28px 28px;
+}
+.ink-paper[data-background="dots"] {
+  background-image: radial-gradient(circle, var(--paper-rule) 1.2px, transparent 1.4px);
+  background-size: 24px 24px;
+}
+
+/* The ink surface takes every pointer itself: no scrolling, zoom or text selection under a pen. */
+.ink-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
