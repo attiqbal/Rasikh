@@ -19,8 +19,9 @@ once next to its model (DATA-6):
 
     classify("b3_submissions", Classification.C3, "pupil: erased with the pupil; else 2 years")
 
-A test (tests/test_privacy_registry.py) fails if any table is unclassified, and if a table has a pupil column and is neither
-registered nor listed in `EXEMPT` with a reason, so a new stream cannot forget.
+A test (tests/test_privacy_registry.py) fails if any table is unclassified, and if a table has
+a pupil column and is neither registered nor listed in `EXEMPT` with a reason, so a new stream
+cannot forget.
 Erase runs before the pupil row is deleted, in the same transaction, in registration order
 reversed (children before parents when a module registers parents first).
 """
