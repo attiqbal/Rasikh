@@ -310,3 +310,52 @@ def test_timetable_over_http(w: W, client: TestClient, session: Session) -> None
     assert client.get(f"{API}/me?year={YEAR}", headers=t).json()["role"] == "teacher"
     o = _staff_login(client, session, w.outsider.id)
     assert client.get(f"{API}/schools/{w.school}?year={YEAR}", headers=o).status_code == 404
+
+
+def test_solver_builds_a_clash_free_week_deterministically(w: W) -> None:
+    from app.modules.timetable import solver
+
+    leader = w.actor(w.leader)
+    days = (7, 1, 2, 3, 4)
+    w.svc.set_periods(leader, w.school, YEAR, [
+        PeriodIn(d, s, f"P{s}", time(7 + s), time(7 + s, 45)) for d in days for s in (1, 2, 3)])
+    a_ar = _alloc(w, w.class_a, w.teacher, "arabic", 6)
+    a_ma = _alloc(w, w.class_a, w.teacher2, "maths", 5)
+    b_ar = _alloc(w, w.class_b, w.teacher, "arabic", 6)
+    b_ma = _alloc(w, w.class_b, w.teacher2, "maths", 5)
+    preview = w.svc.solve(leader, w.school, YEAR, apply=False)
+    assert preview["unplaced"] == [] and len(preview["placed"]) == 22
+    assert not w.svc.db.scalars(select(Slot)).all()  # a preview changes nothing
+    again = w.svc.solve(leader, w.school, YEAR, apply=False)
+    assert again["placed"] == preview["placed"]  # deterministic
+    w.svc.solve(leader, w.school, YEAR, apply=True)
+    slots = list(w.svc.db.scalars(select(Slot)))
+    assert len(slots) == 22
+    assert len({(s.period_id, s.class_id) for s in slots}) == 22
+    assert len({(s.period_id, s.teacher_id) for s in slots}) == 22
+    # Spread: Arabic for 2A falls on every school day.
+    periods = {p.id: p.weekday for p in w.svc.periods(leader, w.school, YEAR)}
+    assert {periods[s.period_id] for s in slots if s.allocation_id == a_ar} == set(days)
+    assert w.svc.solve(leader, w.school, YEAR, apply=True)["placed"] == []  # idempotent
+    counts = {r["id"]: r["scheduled"] for r in w.svc.allocations(leader, w.class_b)}
+    assert counts == {str(b_ar): 6, str(b_ma): 5}
+    assert a_ma
+    # Too much demand is reported, never forced.
+    over = solver.solve([solver.P(uuid.uuid4(), 7, 1)],
+                        [solver.Need(uuid.uuid4(), uuid.uuid4(), uuid.uuid4(), 2)], [], days)
+    assert len(over.placed) == 1 and list(over.unplaced.values()) == [1]
+    with pytest.raises(NotFound):
+        w.svc.solve(w.actor(w.teacher), w.school, YEAR, apply=False)
+
+
+def test_solver_repairs_by_moving_its_own_lesson() -> None:
+    from app.modules.timetable import solver
+
+    p1, p2 = solver.P(uuid.UUID(int=1), 7, 1), solver.P(uuid.UUID(int=2), 7, 2)
+    t, c1, c2 = uuid.UUID(int=10), uuid.UUID(int=11), uuid.UUID(int=12)
+    # Class 2 is busy in p2, so its lesson with teacher t must go in p1; class 1 can take either.
+    res = solver.solve([p1, p2], [solver.Need(uuid.UUID(int=20), c1, t, 1),
+                                  solver.Need(uuid.UUID(int=21), c2, t, 1)],
+                       [(p2.id, c2)], (7,))
+    assert res.unplaced == {} and sorted(res.placed) == sorted(
+        [(uuid.UUID(int=20), p2.id), (uuid.UUID(int=21), p1.id)])

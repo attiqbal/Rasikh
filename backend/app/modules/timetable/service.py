@@ -41,7 +41,7 @@ from app.modules.schools.service import SchoolClass, Schools
 from app.modules.standards.subjects import SUBJECTS
 from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.query import scoped
-from app.modules.timetable import minutes
+from app.modules.timetable import minutes, solver
 from app.modules.timetable.models import (
     PERIOD_KINDS,
     WEEKS,
@@ -550,6 +550,43 @@ class TimetableService:
         return {"pupil_id": str(child.id), "display_name": child.display_name,
                 **self._week_view(org, year, slots,
                                   with_teacher=self._families_see_teacher(org))}
+
+    # ---- the solver -------------------------------------------------------------------------
+
+    def solve(self, actor: Actor, org_id: UUID, year: str, *, apply: bool) -> dict[str, Any]:
+        """Places every allocation's remaining lessons clash-free (solver-v1). A preview
+        (apply=False) changes nothing; applying adds the proposed lessons, each checked again
+        like a hand-placed one. Solving again after applying adds nothing (idempotent)."""
+        self._school(actor, org_id, lead=True)
+        classes = {c.id: c for c in self.schools.classes(org_id) if c.academic_year == year}
+        allocs = self._active_allocations(org_id, list(classes))
+        done = self._scheduled_counts([a.id for a in allocs])
+        needs = [solver.Need(a.id, a.class_id, a.teacher_id,
+                             max(0, a.periods_per_week - done.get(a.id, 0))) for a in allocs]
+        periods = [solver.P(p.id, p.weekday, p.seq) for p in self._periods(org_id, year)
+                   if p.kind == "lesson"]
+        busy: list[tuple[UUID, UUID]] = []
+        for s in self._slots(org_id, year):
+            busy += [(s.period_id, s.class_id), (s.period_id, s.teacher_id)]
+        result = solver.solve(periods, needs, busy, self._school_days(org_id))
+        if apply:
+            for aid, pid in result.placed:
+                self.add_slot(actor, org_id, allocation_id=aid, period_id=pid)
+        by_alloc = {a.id: a for a in allocs}
+        subjects = self._subjects_by_id(org_id, {a.subject_id for a in allocs})
+        plabel = {p.id: p for p in self._periods(org_id, year)}
+        return {
+            "method": result.method, "applied": apply,
+            "placed": [{"allocation_id": str(aid), "period_id": str(pid),
+                        "weekday": plabel[pid].weekday, "seq": plabel[pid].seq,
+                        "class_name": classes[by_alloc[aid].class_id].name,
+                        "subject": subject_json(subjects[by_alloc[aid].subject_id])}
+                       for aid, pid in result.placed],
+            "unplaced": [{"allocation_id": str(aid), "lessons": n,
+                          "class_name": classes[by_alloc[aid].class_id].name,
+                          "subject": subject_json(subjects[by_alloc[aid].subject_id])}
+                         for aid, n in sorted(result.unplaced.items(), key=lambda x: str(x[0]))],
+        }
 
     # ---- weekly minutes against the ministry's rules (MOE-4) --------------------------------
 

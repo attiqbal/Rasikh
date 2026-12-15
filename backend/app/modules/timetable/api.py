@@ -216,6 +216,17 @@ def remove_lesson(slot_id: UUID, who: Me, svc: Svc) -> None:
     _call(lambda: svc.remove_slot(actor, slot_id))
 
 
+class SolveIn(BaseModel):
+    apply: bool = False
+
+
+@router.post("/schools/{org_id}/solve")
+def solve(org_id: UUID, body: SolveIn, who: Me, svc: Svc, year: Year = None) -> dict[str, Any]:
+    """Preview or apply the solver. Applying twice adds nothing the second time."""
+    actor = svc.schools.actor(who.user)
+    return _call(lambda: svc.solve(actor, org_id, _year(year), apply=body.apply))
+
+
 @router.get("/schools/{org_id}/minutes")
 def minutes_report(org_id: UUID, who: Me, svc: Svc, year: Year = None) -> dict[str, Any]:
     actor = svc.schools.actor(who.user)

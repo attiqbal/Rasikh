@@ -1,3 +1,4 @@
+# ruff: noqa: F811  (the `w` fixture is imported from the timetable tests)
 """B1 attendance (Rasikh 2031): off by default; when a school switches it on, the register and
 the Law 25 absence-notice workflow (LIC-6): guardian notice in the app, ministry notice logged as
 due, nothing sent twice, excused days cancel a ministry notice still due."""
