@@ -146,7 +146,9 @@ class AssignmentIn(BaseModel):
     estimated_minutes: int = Field(ge=1, le=240)
     rubric_id: UUID | None = None
     max_points: int | None = Field(default=None, ge=1, le=1000)
-    response_types: list[Literal["text", "file"]] = Field(default=["text"], max_length=2)
+    response_types: list[Literal["text", "ink", "file"]] = Field(default=["text", "ink"],
+                                                                 max_length=3)
+    required_input: Literal["text", "ink", "file"] | None = None
     late_until: datetime | None = None
     supervised: bool = False
     task_tags: list[Literal["pisa_style"]] = Field(default=[], max_length=3)
@@ -166,7 +168,8 @@ def create(class_id: UUID, body: AssignmentIn, who: Me, b3: B3Dep,
         standard_ids=body.standard_ids, opens_at=body.opens_at, due_at=body.due_at,
         estimated_minutes=body.estimated_minutes, client_key=key, rubric_id=body.rubric_id,
         max_points=body.max_points, response_types=body.response_types,
-        late_until=body.late_until, supervised=body.supervised, task_tags=body.task_tags)))
+        late_until=body.late_until, supervised=body.supervised, task_tags=body.task_tags,
+        required_input=body.required_input)))
 
 
 @router.delete("/{assignment_id}", status_code=204)
@@ -236,6 +239,14 @@ async def attach_voice(feedback_id: UUID, who: Me, b3: B3Dep,
     return feedback_json(f, [], show_points=True)
 
 
+@router.post("/feedback/{feedback_id}/ink")
+async def attach_feedback_ink(feedback_id: UUID, who: Me, b3: B3Dep,
+                              request: Request) -> dict[str, Any]:
+    data, _ = await _body(request)
+    f = call(lambda: b3.assignments.attach_ink(who.user.id, feedback_id, data=data))
+    return feedback_json(f, [], show_points=True)
+
+
 @router.post("/feedback/{feedback_id}/release")
 def release(feedback_id: UUID, who: Me, b3: B3Dep, clock: Clock) -> dict[str, Any]:
     f = call(lambda: b3.assignments.release(who.user.id, feedback_id, clock()))
@@ -264,11 +275,12 @@ def file_link(assignment_id: UUID, pupil_id: UUID, file_id: UUID, who: Me, b3: B
         pupil_id=pupil_id, file_id=file_id))}
 
 
-@router.get("/feedback/{feedback_id}/voice")
-def voice_link(feedback_id: UUID, who: Me, b3: B3Dep, schools: SchoolsDep) -> dict[str, str]:
+@router.get("/feedback/{feedback_id}/{media}")
+def media_link(feedback_id: UUID, media: Literal["voice", "ink"], who: Me, b3: B3Dep,
+               schools: SchoolsDep) -> dict[str, str]:
     me = schools.pupil_of(who.user.id)
     return {"url": call(lambda: b3.assignments.voice_link(
-        who.user.id, feedback_id, pupil_id=me.id if me else None))}
+        who.user.id, feedback_id, pupil_id=me.id if me else None, media=media))}
 
 
 # ---- pupil ----------------------------------------------------------------------------------
@@ -302,6 +314,19 @@ async def attach_file(assignment_id: UUID, who: Me, b3: B3Dep, schools: SchoolsD
     return submission_json(call(lambda: b3.assignments.attach_file(
         pupil, who.user.id, assignment_id, filename=name, content_type=ctype, data=data,
         now=clock())))
+
+
+@router.post("/{assignment_id}/me/ink", status_code=201)
+async def save_ink(assignment_id: UUID, who: Me, b3: B3Dep, schools: SchoolsDep, clock: Clock,
+                   request: Request,
+                   confirmed_text: Annotated[str | None, Query(max_length=TEXT_MAX)] = None,
+                   replaces: UUID | None = None) -> dict[str, Any]:
+    """One page of ink strokes as the body; the recognised text the pupil confirmed, if any."""
+    pupil = pupil_of(who, schools)
+    data, _ = await _body(request)
+    return submission_json(call(lambda: b3.assignments.save_ink(
+        pupil, who.user.id, assignment_id, data=data, confirmed_text=confirmed_text,
+        replaces=replaces, now=clock())))
 
 
 @router.delete("/{assignment_id}/me/files/{file_id}")

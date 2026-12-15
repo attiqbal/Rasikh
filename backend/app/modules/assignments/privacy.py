@@ -7,7 +7,8 @@ Data classification (NCSA C0-C3) and retention:
 - assignments_submissions, assignments_feedback, assignments_next_step_responses: C3 (a child's
   work and marks, PDPPL Article 16 special nature). Kept while the pupil is at the school, then
   erased with the pupil (`privacy.pupil_retention_days_after_leaving`) or on consent withdrawal.
-  Submission files and spoken-feedback recordings are deleted from the Doha-region store.
+  Submission files, ink pages, spoken feedback and teachers' pen marks are deleted from the
+  Doha-region store.
 """
 
 from collections.abc import Sequence
@@ -26,7 +27,7 @@ def export_submissions(db: Session, pupil_id: UUID) -> Sequence[dict[str, Any]]:
     rows = db.scalars(select(Submission).where(Submission.pupil_id == pupil_id)
                       .order_by(Submission.created_at))
     return [{"assignment_id": str(s.assignment_id), "status": s.status, "round": s.round,
-             "text": s.text, "file_ids": s.file_ids, "late": s.late,
+             "text": s.text, "file_ids": s.file_ids, "ink_ids": s.ink_ids, "late": s.late,
              "submitted_at": s.submitted_at.isoformat() if s.submitted_at else None}
             for s in rows]
 
@@ -34,10 +35,10 @@ def export_submissions(db: Session, pupil_id: UUID) -> Sequence[dict[str, Any]]:
 def erase_submissions(db: Session, pupil_id: UUID) -> int:
     """Delete the pupil's submission files from the store, then the rows."""
     rows = list(db.scalars(select(Submission).where(Submission.pupil_id == pupil_id)))
-    if any(s.file_ids for s in rows):
+    if any(s.file_ids or s.ink_ids for s in rows):
         store = cfiles.file_store(db)
         for s in rows:
-            for fid in s.file_ids:
+            for fid in [*s.file_ids, *s.ink_ids]:
                     store.delete(UUID(fid), organisation_id=s.organisation_id, actor_id=None)
     db.execute(delete(Submission).where(Submission.pupil_id == pupil_id))
     return len(rows)
@@ -58,11 +59,12 @@ register_personal_data("assignments_submissions", "pupil_id", export_submissions
 def erase_feedback(db: Session, pupil_id: UUID) -> int:
     """Delete spoken-feedback recordings from the store, then the rows (and their responses)."""
     rows = list(db.scalars(select(Feedback).where(Feedback.pupil_id == pupil_id)))
-    if any(f.voice_file_id for f in rows):
+    if any(f.voice_file_id or f.ink_file_id for f in rows):
         store = cfiles.file_store(db)
         for f in rows:
-            if f.voice_file_id is not None:
-                store.delete(f.voice_file_id, organisation_id=f.organisation_id, actor_id=None)
+            for fid in (f.voice_file_id, f.ink_file_id):
+                if fid is not None:
+                    store.delete(fid, organisation_id=f.organisation_id, actor_id=None)
     ids = [f.id for f in rows]
     if ids:
         db.execute(delete(NextStepResponse).where(NextStepResponse.feedback_id.in_(ids)))

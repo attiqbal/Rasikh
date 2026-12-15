@@ -89,6 +89,8 @@ class Assignment(Base):
         CheckConstraint("estimated_minutes between 1 and 240", name="minutes"),
         CheckConstraint("jsonb_array_length(standard_ids) between 1 and 5", name="tagged"),
         CheckConstraint("not (supervised and kind = 'homework')", name="supervised_in_class"),
+        CheckConstraint("required_input is null or required_input in ('text','ink','file')",
+                        name="required_input"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
@@ -107,7 +109,12 @@ class Assignment(Base):
     rubric_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey(Rubric.id))
     # Without a rubric: marked out of max_points, or not marked at all when null.
     max_points: Mapped[int | None] = mapped_column(Integer)
+    # How pupils may answer: any of "text", "ink" (pen strokes on B12's canvas), "file" (a
+    # photo of paper work, a document). Empty: marked in class, nothing to hand in.
     response_types: Mapped[list[str]] = mapped_column(JSONB)
+    # The teacher may require one of them (e.g. handwriting for letter formation); otherwise
+    # the pupil chooses.
+    required_input: Mapped[str | None] = mapped_column(String(8))
     estimated_minutes: Mapped[int] = mapped_column(SmallInteger)
     # Assessed in class under the teacher's eye: no AI tutor, counts as supervised evidence.
     supervised: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
@@ -142,6 +149,9 @@ class Submission(Base):
     round: Mapped[int] = mapped_column(SmallInteger, default=1, server_default="1")
     text: Mapped[str | None] = mapped_column(Text)
     file_ids: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default="[]")
+    # Ink answers: stroke files (B12's vector format) in B0's store. Their recognised text, once
+    # the pupil confirms it, is kept in `text`.
+    ink_ids: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default="[]")
     # Machine readings of photographed or handwritten files, for the teacher only:
     # {file_id: {"text": str, "method": str, "at": iso}}. Never used for a mark.
     transcripts: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict,
@@ -179,6 +189,8 @@ class Feedback(Base):
     comment: Mapped[str | None] = mapped_column(String(COMMENT_MAX))
     # Spoken feedback recorded by the teacher (a file in B0's store).
     voice_file_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
+    # The teacher's pen marks over the pupil's work (strokes in B0's store).
+    ink_file_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
     # [{"text": str, "standard_id": str|None}], one to three steps.
     next_steps: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
     method_version: Mapped[str] = mapped_column(String(16))

@@ -445,3 +445,39 @@ def test_role_checks(b3: B3) -> None:
                       estimated_minutes=5, client_key="p-1")
     with pytest.raises(NotFound):
         b3.asg.my_assignments(w.pupils[0], uuid.uuid4(), NOW)
+
+
+def test_ink_answers_required_inputs_and_teacher_pen_marks(b3: B3, session: Session) -> None:
+    w = b3.w
+    me = w.pupils[0]
+    user = session.scalar(text("select user_id from schools_pupils where id = :p"), {"p": me})
+    with pytest.raises(Refused):  # the required input must be allowed
+        b3.asg.create(w.teacher, base.CLASS, kind="classwork", title="t", instructions="i",
+                      standard_ids=w.standards[:1], opens_at=NOW, due_at=DUE,
+                      estimated_minutes=5, client_key="i-0", response_types=["text"],
+                      required_input="ink")
+    a = b3.asg.create(w.teacher, base.CLASS, kind="classwork", title="Write the letter ب",
+                      instructions="Write it three times.", standard_ids=w.standards[:1],
+                      opens_at=NOW, due_at=DUE, estimated_minutes=5, client_key="i-1",
+                      response_types=["text", "ink"], required_input="ink", max_points=3)
+    b3.asg.publish(w.teacher, a.id, NOW)
+    b3.asg.save_draft(me, a.id, text="ب ب ب", now=NOW)
+    with pytest.raises(Refused, match="ink"):  # typed is not enough for this task
+        b3.asg.submit(me, a.id, NOW)
+    s = b3.asg.save_ink(me, user, a.id, data=b'{"strokes":[]}', confirmed_text="ب ب ب",
+                        now=NOW)
+    first = uuid.UUID(s.ink_ids[0])
+    s = b3.asg.save_ink(me, user, a.id, data=b'{"strokes":[1]}', confirmed_text=None,
+                        replaces=first, now=NOW)
+    assert len(s.ink_ids) == 1 and s.ink_ids[0] != str(first) and s.text == "ب ب ب"
+    assert b3.files.files[uuid.UUID(s.ink_ids[0])].version == 2
+    b3.asg.submit(me, a.id, NOW)
+    f = b3.asg.give_feedback(w.teacher, a.id, me, next_steps=STEPS[:1], points=2, now=NOW)
+    f = b3.asg.attach_ink(w.teacher, f.id, data=b'{"strokes":["circle"]}')
+    assert b3.asg.submissions(w.teacher, a.id)["pupils"][0]["submission"]["ink_ids"]
+    b3.asg.release(w.teacher, f.id, NOW)
+    assert b3.asg.my_feedback(me, a.id)[0]["has_ink"] is True
+    assert b3.asg.voice_link(user, f.id, pupil_id=me, media="ink").startswith("https://")
+    erase_feedback(session, me)
+    erase_submissions(session, me)
+    assert not [x for x in b3.files.files.values() if x.pupil_id == me]

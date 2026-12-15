@@ -63,7 +63,11 @@ from app.modules.policy.store import ScopeChain
 from app.modules.tenancy.query import scoped
 
 KINDS = ("classwork", "homework")
-RESPONSE_TYPES = ("text", "file")
+RESPONSE_TYPES = ("text", "ink", "file")
+# B12 owns the stroke format; B3 stores it as an opaque file of this type.
+INK_TYPE = "application/vnd.rasikh.ink+json"
+INK_MAX_BYTES = 2 * 1024 * 1024
+MAX_INK_PAGES = 10
 MAX_FILES = 5
 FILE_TYPES = ("image/jpeg", "image/png", "image/heic", "application/pdf",
               "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -111,6 +115,7 @@ def assignment_json(a: Assignment) -> dict[str, Any]:
             "title": a.title, "instructions": a.instructions, "standard_ids": a.standard_ids,
             "task_tags": a.task_tags, "rubric_id": str(a.rubric_id) if a.rubric_id else None,
             "max_points": a.max_points, "response_types": a.response_types,
+            "required_input": a.required_input,
             "estimated_minutes": a.estimated_minutes, "supervised": a.supervised,
             "opens_at": a.opens_at.isoformat(), "due_at": a.due_at.isoformat(),
             "late_until": a.late_until.isoformat() if a.late_until else None,
@@ -120,7 +125,7 @@ def assignment_json(a: Assignment) -> dict[str, Any]:
 def submission_json(s: Submission) -> dict[str, Any]:
     return {"id": str(s.id), "assignment_id": str(s.assignment_id), "pupil_id": str(s.pupil_id),
             "status": s.status, "round": s.round, "text": s.text, "file_ids": s.file_ids,
-            "late": s.late,
+            "ink_ids": s.ink_ids, "late": s.late,
             "submitted_at": s.submitted_at.isoformat() if s.submitted_at else None}
 
 
@@ -129,6 +134,7 @@ def feedback_json(f: Feedback, responses: Sequence[NextStepResponse], *,
     answered = {r.step: r.response for r in responses}
     return {"id": str(f.id), "submission_id": str(f.submission_id), "round": f.round,
             "comment": f.comment, "has_voice": f.voice_file_id is not None,
+            "has_ink": f.ink_file_id is not None,
             "next_steps": [{"step": i, **s, "response": answered.get(i)}
                            for i, s in enumerate(f.next_steps)],
             "levels": f.levels if show_points else None,
@@ -285,7 +291,8 @@ class AssignmentsService:
                due_at: datetime, estimated_minutes: int, client_key: str,
                rubric_id: UUID | None = None, max_points: int | None = None,
                response_types: Sequence[str] = ("text",), late_until: datetime | None = None,
-               supervised: bool = False, task_tags: Sequence[str] = ()) -> Assignment:
+               supervised: bool = False, task_tags: Sequence[str] = (),
+               required_input: str | None = None) -> Assignment:
         """A draft assignment. Nothing reaches pupils until it is published."""
         c = require_staff(self.directory, actor_id, class_id)
         done = self.db.scalar(select(Assignment).where(Assignment.class_id == class_id,
@@ -314,7 +321,9 @@ class AssignmentsService:
             raise Refused("estimated minutes are 1 to 240")
         types = list(dict.fromkeys(response_types))
         if any(t not in RESPONSE_TYPES for t in types):
-            raise Refused("responses are text or file")
+            raise Refused("responses are text, ink or file")
+        if required_input is not None and required_input not in types:
+            raise Refused("the required input must be one of the ways pupils may answer")
         tags = list(dict.fromkeys(task_tags))
         if any(t not in TASK_TAGS for t in tags):
             raise Refused("unknown task tag")
@@ -341,7 +350,8 @@ class AssignmentsService:
                        instructions=_text(instructions, "instructions", INSTRUCTIONS_MAX),
                        standard_ids=[str(s) for s in stds], task_tags=tags, rubric_id=rubric_id,
                        max_points=max_points, response_types=types,
-                       estimated_minutes=estimated_minutes, supervised=supervised,
+                       required_input=required_input, estimated_minutes=estimated_minutes,
+                       supervised=supervised,
                        opens_at=opens_at, due_at=due_at, late_until=late_until, status="draft",
                        client_key=client_key, created_by=actor_id)
         self.db.add(a)
@@ -537,15 +547,51 @@ class AssignmentsService:
         self.db.flush()
         return s
 
+    def save_ink(self, pupil_id: UUID, user_id: UUID, assignment_id: UUID, *, data: bytes,
+                 confirmed_text: str | None, replaces: UUID | None = None,
+                 now: datetime) -> Submission:
+        """A page of pen strokes (B12's canvas). Recognition runs on the device; the text the
+        pupil confirmed is kept as their written answer. Recognition never marks anything."""
+        a = self._pupil_assignment(pupil_id, assignment_id)
+        if "ink" not in a.response_types:
+            raise Refused("this assignment does not take handwriting")
+        if len(data) > INK_MAX_BYTES:
+            raise Refused("this page of ink is too large; start a new page")
+        s = self._open_submission(a, pupil_id, now)
+        if replaces is not None and str(replaces) not in s.ink_ids:
+            raise NotFound("ink page")
+        if replaces is None and len(s.ink_ids) >= MAX_INK_PAGES:
+            raise Refused(f"at most {MAX_INK_PAGES} pages")
+        try:
+            stored = cfiles.file_store(self.db).put(
+                organisation_id=a.organisation_id, owner_id=user_id, filename="ink",
+                content_type=INK_TYPE, data=data, scope=cfiles.FileScope.PRIVATE,
+                purpose="b3.ink", pupil_id=pupil_id, replaces=replaces)
+        except cfiles.FileError as exc:
+            raise Refused(str(exc)) from exc
+        if replaces is not None:  # keep only the latest page; old strokes are not kept
+            cfiles.file_store(self.db).delete(replaces, organisation_id=a.organisation_id,
+                                              actor_id=None)
+        s.ink_ids = ([str(stored.id) if i == str(replaces) else i for i in s.ink_ids]
+                     if replaces is not None else [*s.ink_ids, str(stored.id)])
+        if confirmed_text is not None:
+            s.text = _text(confirmed_text, "answer", TEXT_MAX, required=False)
+        s.updated_at = now
+        self.db.flush()
+        return s
+
     def remove_file(self, pupil_id: UUID, assignment_id: UUID, file_id: UUID,
                     now: datetime) -> Submission:
+        """Remove an attached file or an ink page from the pupil's draft."""
         a = self._pupil_assignment(pupil_id, assignment_id)
         s = self._open_submission(a, pupil_id, now)
-        if str(file_id) not in s.file_ids:
+        fid = str(file_id)
+        if fid not in s.file_ids and fid not in s.ink_ids:
             raise NotFound("file")
         cfiles.file_store(self.db).delete(file_id, organisation_id=a.organisation_id,
                                           actor_id=None)
-        s.file_ids = [f for f in s.file_ids if f != str(file_id)]
+        s.file_ids = [f for f in s.file_ids if f != fid]
+        s.ink_ids = [f for f in s.ink_ids if f != fid]
         s.updated_at = now
         self.db.flush()
         return s
@@ -562,8 +608,12 @@ class AssignmentsService:
         if not accepting:
             raise Refused("this assignment is not taking work now")
         s = self._open_submission(a, pupil_id, now)
-        if not (s.text or s.file_ids):
+        if not (s.text or s.file_ids or s.ink_ids):
             raise Refused("add your answer before handing in")
+        need = a.required_input
+        if need is not None and not {"text": s.text, "ink": s.ink_ids,
+                                     "file": s.file_ids}[need]:
+            raise Refused(f"this task asks for a {need} answer")
         s.status, s.submitted_at, s.late, s.updated_at = "submitted", now, late, now
         self.db.flush()
         return s
@@ -585,7 +635,7 @@ class AssignmentsService:
             except Forbidden:
                 require_parent(self.directory, viewer_id, pupil_id, a.class_id)
         s = self._submission(a.id, pupil_id)
-        if s is None or str(file_id) not in s.file_ids:
+        if s is None or (str(file_id) not in s.file_ids and str(file_id) not in s.ink_ids):
             raise NotFound("file")
         return cfiles.file_store(self.db).get_signed_url(file_id,
                                                          organisation_id=a.organisation_id)
@@ -665,12 +715,39 @@ class AssignmentsService:
         self.db.flush()
         return f
 
-    def voice_link(self, viewer_id: UUID, feedback_id: UUID, *,
-                   pupil_id: UUID | None) -> str:
-        """A short-lived link to spoken feedback: for the pupil once released, their teacher, or
-        their linked parent once released."""
+    def attach_ink(self, actor_id: UUID, feedback_id: UUID, *, data: bytes) -> Feedback:
+        """The teacher's pen marks over the pupil's work, before release. Replaces earlier
+        marks."""
         f = self.db.get(Feedback, feedback_id)
-        if f is None or f.voice_file_id is None:
+        if f is None:
+            raise NotFound("feedback")
+        a = self._staff_assignment(actor_id, f.assignment_id)
+        if f.released_at is not None:
+            raise Refused("feedback for this round is already released")
+        if len(data) > INK_MAX_BYTES:
+            raise Refused("these pen marks are too large")
+        store = cfiles.file_store(self.db)
+        try:
+            stored = store.put(organisation_id=a.organisation_id, owner_id=actor_id,
+                               filename="feedback-ink", content_type=INK_TYPE, data=data,
+                               scope=cfiles.FileScope.PRIVATE, purpose="b3.feedback_ink",
+                               pupil_id=f.pupil_id)
+        except cfiles.FileError as exc:
+            raise Refused(str(exc)) from exc
+        if f.ink_file_id is not None:
+            store.delete(f.ink_file_id, organisation_id=a.organisation_id, actor_id=actor_id)
+        f.ink_file_id = stored.id
+        self.db.flush()
+        return f
+
+    def voice_link(self, viewer_id: UUID, feedback_id: UUID, *,
+                   pupil_id: UUID | None, media: str = "voice") -> str:
+        """A short-lived link to spoken feedback or the teacher's pen marks: for the pupil once
+        released, their teacher, or their linked parent once released."""
+        f = self.db.get(Feedback, feedback_id)
+        target = f.voice_file_id if f is not None and media == "voice" else (
+            f.ink_file_id if f is not None and media == "ink" else None)
+        if f is None or target is None:
             raise NotFound("feedback")
         a = self._assignment(f.assignment_id)
         if pupil_id is not None:
@@ -684,7 +761,7 @@ class AssignmentsService:
                 require_parent(self.directory, viewer_id, f.pupil_id, a.class_id)
                 if f.released_at is None:
                     raise NotFound("feedback") from None
-        return cfiles.file_store(self.db).get_signed_url(f.voice_file_id,
+        return cfiles.file_store(self.db).get_signed_url(target,
                                                          organisation_id=a.organisation_id)
 
     def _feedback(self, submission_id: UUID, round_: int) -> Feedback | None:
