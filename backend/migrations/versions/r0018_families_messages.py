@@ -7,14 +7,14 @@ No marks or scores. Written against r0012 per BUILD_2031.md; only this file's do
 changes when rasikh-2031 moves on.
 
 Revision ID: r0018
-Revises: r0012
+Revises: r0013
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0018'
-down_revision = 'r0012'
+down_revision = 'r0013'
 branch_labels = None
 depends_on = None
 
