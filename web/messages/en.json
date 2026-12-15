@@ -2394,5 +2394,164 @@
       "retentionDays": "Set in the school's settings; 90 days by default.",
       "breachesOpen": "Open incidents affecting your school, if any. Rasikh tells you at once."
     }
+  },
+  "b12": {
+    "common": {
+      "close": "Close",
+      "cancel": "Cancel",
+      "loading": "Loading…"
+    },
+    "answer": {
+      "how": "How do you want to answer?",
+      "write": "Write",
+      "type": "Type",
+      "read": "Read my writing",
+      "reading": "Reading…",
+      "checkReading": "Is this what you wrote? Fix it if not.",
+      "couldNotRead": "Rasikh could not read that. Type what you wrote.",
+      "whatYouWrote": "What you wrote",
+      "confirm": "Yes, that's it",
+      "confirmed": "You confirmed:"
+    },
+    "command": {
+      "open": "Open the command bar",
+      "ask": "Ask Rasikh",
+      "title": "What do you want to do?",
+      "placeholder": "Type or say where you want to go",
+      "placeholderStaff": "Type or say a task, for example: retrieval quiz on fractions for 7B Thursday",
+      "results": "Suggestions",
+      "nothing": "Nothing matches yet. Try a page name, or a task such as a retrieval quiz.",
+      "example": "Try: “retrieval quiz on fractions for 7B Thursday” or “اختبار استرجاع عن الكسور لصف 7B يوم الخميس”.",
+      "preview": "Preview",
+      "missing": "Not given yet",
+      "nothingYet": "Nothing has happened yet. Check the details, then press the button.",
+      "addMissing": "Add what is missing to your request, then check again.",
+      "comingSoon": "This preview is ready; the action itself arrives with the assignments update.",
+      "doIt": "Do it",
+      "edit": "Change my request",
+      "failed": "That did not work. Nothing was changed. Try again.",
+      "field": {
+        "topic": "Topic",
+        "class": "Class",
+        "date": "Day"
+      },
+      "label": {
+        "assign": {
+          "retrievalQuiz": "Set a retrieval quiz"
+        },
+        "go": "Go to"
+      }
+    },
+    "example": {
+      "lessonFractions": "Maths with 7B: adding fractions",
+      "markInk": "Look at 7B's handwritten working",
+      "parentReply": "Reply to a parent's message",
+      "planTomorrow": "Check tomorrow's lesson draft",
+      "weekSummary": "Mariam's week: what she learned",
+      "teacherNote": "A note from the Arabic teacher",
+      "lessonArabic": "Arabic: writing the letter ع",
+      "retrieval": "Quick recall: last week's fractions",
+      "reading": "Read aloud: today's short story"
+    },
+    "ink": {
+      "tools": "Writing tools",
+      "pen": "Pen (P)",
+      "highlighter": "Highlighter (H)",
+      "eraser": "Eraser (E)",
+      "lasso": "Select and move (L)",
+      "colour": {
+        "ink": "Black ink",
+        "blue": "Blue ink",
+        "red": "Red ink",
+        "green": "Green ink"
+      },
+      "undo": "Undo",
+      "redo": "Redo",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "zoomReset": "Reset zoom",
+      "clear": "Clear the page",
+      "deleteSelection": "Delete what is selected",
+      "canvasLabel": "{label}: writing area with {n} strokes",
+      "erased": "Erased {n}",
+      "selected": "Selected {n}. Drag to move, or press Delete.",
+      "cleared": "Page cleared. Undo brings it back."
+    },
+    "keys": {
+      "title": "Keyboard shortcuts and display",
+      "group": {
+        "global": "Everywhere",
+        "ink": "When writing"
+      },
+      "commandBar": "Open the command bar",
+      "voice": "Speak instead of typing",
+      "help": "Show this list",
+      "today": "Go to Today",
+      "inkPen": "Pen",
+      "inkHighlighter": "Highlighter",
+      "inkEraser": "Eraser",
+      "inkLasso": "Select and move",
+      "inkUndo": "Undo",
+      "inkRedo": "Redo",
+      "letters": "Use single-letter shortcuts"
+    },
+    "notebook": {
+      "title": "My notebook",
+      "hint": "Write with your pencil, finger or mouse",
+      "saved": "Saved on this device"
+    },
+    "places": {
+      "today": "Today",
+      "school": "My school and classes",
+      "myWork": "My work",
+      "privacy": "Privacy and my data",
+      "account": "Account and settings"
+    },
+    "prefs": {
+      "theme": "Theme",
+      "dark": "Dark",
+      "light": "Light",
+      "system": "Like my device",
+      "size": "Text size",
+      "normal": "Normal",
+      "large": "Large",
+      "contrast": "Contrast",
+      "more": "More"
+    },
+    "today": {
+      "greeting": {
+        "morning": "Good morning",
+        "afternoon": "Good afternoon",
+        "evening": "Good evening"
+      },
+      "comma": ", ",
+      "summary": "{n} things today, about {minutes} minutes.",
+      "clear": "Nothing needs you right now.",
+      "quiet": "It's quiet hours. Rest now; your work will be here in the morning.",
+      "examples": "Examples for design review",
+      "listTitle": "What matters today",
+      "now": "Now",
+      "later": "Later today ({n})",
+      "nothing": "You're all caught up.",
+      "commandHint": "Tell Rasikh what to do:",
+      "due": "Due {time}",
+      "minutes": "About {n} min",
+      "inputs": "Answer by {list}",
+      "listSep": ", ",
+      "input": {
+        "ink": "writing",
+        "keyboard": "typing",
+        "voice": "speaking",
+        "photo": "photo"
+      }
+    },
+    "voice": {
+      "start": "Speak",
+      "stop": "Stop listening",
+      "listening": "Listening…",
+      "stopped": "Stopped listening",
+      "denied": "The microphone is blocked. You can allow it in your browser settings, or type instead.",
+      "failed": "Could not hear that. Try again, or type instead."
+    }
   }
 }

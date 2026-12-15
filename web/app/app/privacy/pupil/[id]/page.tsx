@@ -6,7 +6,8 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { ErrorNote, useTabTitle } from "@/components/ui";
+import { Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { when } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
@@ -31,15 +32,15 @@ export default function PupilPrivacy({ params }: { params: Promise<{ id: string 
         {t("b0.view.heading", { name: data.pupil.display_name })}
       </h1>
 
-      <Card>
+      <Surface className="p-5">
         <h2 className="mb-2 text-xl font-semibold text-heading">{t("b0.view.whereTitle")}</h2>
         <p>{locale === "ar" ? data.stored_in.ar : data.stored_in.en}</p>
         <p className="mt-2 text-sm text-muted-foreground">
           {t("b0.view.roles", { controller: data.controller ?? "", processor: data.processor })}
         </p>
-      </Card>
+      </Surface>
 
-      <Card>
+      <Surface className="p-5">
         <h2 className="mb-2 text-xl font-semibold text-heading">{t("b0.view.heldTitle")}</h2>
         <ul className="flex flex-col gap-1">
           {Object.entries(kinds).map(([kind, n]) => (
@@ -49,9 +50,9 @@ export default function PupilPrivacy({ params }: { params: Promise<{ id: string 
         <a href={privacyApi.exportUrl(id)} download className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary px-5 font-semibold text-primary-foreground underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
           {t("b0.view.download")}
         </a>
-      </Card>
+      </Surface>
 
-      <Card>
+      <Surface className="p-5">
         <h2 className="mb-2 text-xl font-semibold text-heading">{t("b0.view.seenTitle", { days: data.seen_window_days })}</h2>
         {data.seen_by.length === 0 ? <p className="text-muted-foreground">{t("b0.view.seenNobody")}</p> : (
           <table className="w-full text-start text-sm">
@@ -74,7 +75,7 @@ export default function PupilPrivacy({ params }: { params: Promise<{ id: string 
             </tbody>
           </table>
         )}
-      </Card>
+      </Surface>
 
       <p className="text-sm text-muted-foreground">{t("b0.view.rights")}</p>
     </div>

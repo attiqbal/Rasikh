@@ -6,7 +6,8 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { ErrorNote, useTabTitle } from "@/components/ui";
+import { Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { when } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
@@ -30,7 +31,7 @@ export default function SchoolPrivacy({ params }: { params: Promise<{ org: strin
       <Link href="/app/school" className="w-fit text-sm underline">{t("school.backToSchool")}</Link>
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("b0.status.title")}</h1>
       <p className="text-muted-foreground">{t("b0.status.intro", { controller: data.controller })}</p>
-      <Card>
+      <Surface className="p-5">
         <ul className="flex flex-col gap-3">
           {data.checks.map((c) => (
             <li key={c.key} className="flex items-start gap-3">
@@ -43,7 +44,7 @@ export default function SchoolPrivacy({ params }: { params: Promise<{ org: strin
             </li>
           ))}
         </ul>
-      </Card>
+      </Surface>
       <p className="text-sm text-muted-foreground">{t("b0.status.updated", { at: when(data.at, locale) })}</p>
     </div>
   );
