@@ -8,6 +8,7 @@ from app.config import get_settings
 from app.modules.assessment.api import router as practice_router
 from app.modules.assessment.exam_api import router as exam_router
 from app.modules.assessment.exam_help_api import router as exam_help_router
+from app.modules.attendance.api import router as attendance_router  # B1
 from app.modules.billing.api import router as billing_router
 from app.modules.billing.payments_api import router as payments_router
 from app.modules.billing.payments_api import webhook_router as stripe_webhook_router
@@ -24,9 +25,7 @@ from app.modules.schools.api import router as schools_router
 from app.modules.standards.api import router as standards_router
 from app.modules.study_planner.api import router as study_plan_router
 from app.modules.thinking_skills.api import router as thinking_router
-
-# ---- Rasikh 2031 stream routers (append only, one line per stream) ----
-from app.modules.timetable.api import router as timetable_router  # B1  # noqa: E402
+from app.modules.timetable.api import router as timetable_router  # B1
 
 _dev = get_settings().env == "development"
 # The interactive docs list every admin and billing endpoint: only in development.
@@ -70,6 +69,7 @@ app.include_router(profile_router)
 app.include_router(thinking_router)
 # ---- Rasikh 2031 stream routers (append only) ----
 app.include_router(timetable_router)  # B1
+app.include_router(attendance_router)  # B1
 
 
 @app.get("/api/v1/health")

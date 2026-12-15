@@ -1016,3 +1016,14 @@ class Schools:
             if term is not None:
                 return term
         return None
+
+    # ---- Rasikh 2031 additions (append only; one marked block per stream) ----------------
+    # B1: parents to notify about a pupil (attendance notices). Internal read, no actor.
+    def parents_of(self, pupil_id: UUID) -> Sequence[UUID]:
+        pupil = self.db.get(models.Pupil, pupil_id)
+        if pupil is None:
+            return []
+        stmt = scoped(select(models.ParentLink.parent_user_id),
+                      models.ParentLink.organisation_id, {pupil.organisation_id}).where(
+            models.ParentLink.pupil_id == pupil_id, models.ParentLink.revoked_at.is_(None))
+        return sorted(set(self.db.scalars(stmt)), key=str)

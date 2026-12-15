@@ -1,7 +1,9 @@
-"""timetable (Rasikh 2031 B1): subjects, teacher allocations, periods, lesson slots and staff
-import records
+"""timetable (Rasikh 2031 B1): subjects, teacher allocations, periods, lesson slots, staff
+import records, and the attendance register and absence notices (used only where a school
+switches attendance on)
 
-No pupil data. Import records keep row numbers and problem codes only, never emails.
+Import records keep row numbers and problem codes only, never emails. Attendance rows hold a
+pupil id and a short reason code, never health detail.
 
 Revision ID: r0014
 Revises: r0012
@@ -142,8 +144,60 @@ def upgrade() -> None:
     )
     _org_index(t)
 
+    t = 'attendance_marks'
+    op.create_table(t,
+    _id(),
+    sa.Column('organisation_id', sa.Uuid(), nullable=False),
+    sa.Column('class_id', sa.Uuid(), nullable=False),
+    sa.Column('pupil_id', sa.Uuid(), nullable=False),
+    sa.Column('day', sa.Date(), nullable=False),
+    sa.Column('status', sa.String(length=8), nullable=False),
+    sa.Column('reason', sa.String(length=12), nullable=True),
+    sa.Column('recorded_by', sa.Uuid(), nullable=False),
+    sa.Column('recorded_at', sa.DateTime(timezone=True), server_default=sa.text('now()'),
+              nullable=False),
+    sa.CheckConstraint("status in ('present','late','absent','excused')",
+                       name=op.f(f'ck_{t}_status')),
+    sa.CheckConstraint("reason is null or reason in "
+                       "('illness','appointment','family','travel','other')",
+                       name=op.f(f'ck_{t}_reason')),
+    _fk(t, 'organisation_id', 'schools_organisations'),
+    _fk(t, 'class_id', 'schools_classes', 'CASCADE'),
+    _fk(t, 'pupil_id', 'schools_pupils', 'CASCADE'),
+    sa.PrimaryKeyConstraint('id', name=op.f(f'pk_{t}')),
+    sa.UniqueConstraint('class_id', 'pupil_id', 'day', name=op.f(f'uq_{t}_class_id_pupil_id_day')),
+    )
+    _org_index(t)
+    for c in ('class_id', 'pupil_id'):
+        op.create_index(op.f(f'ix_{t}_{c}'), t, [c], unique=False)
+
+    t = 'attendance_notices'
+    op.create_table(t,
+    _id(),
+    sa.Column('organisation_id', sa.Uuid(), nullable=False),
+    sa.Column('pupil_id', sa.Uuid(), nullable=False),
+    sa.Column('kind', sa.String(length=8), nullable=False),
+    sa.Column('absence_from', sa.Date(), nullable=False),
+    sa.Column('days', sa.SmallInteger(), nullable=False),
+    sa.Column('status', sa.String(length=9), nullable=False),
+    sa.Column('channel', sa.String(length=16), nullable=True),
+    sa.Column('reference', sa.String(length=80), nullable=True),
+    _created(),
+    sa.Column('sent_at', sa.DateTime(timezone=True), nullable=True),
+    sa.Column('sent_by', sa.Uuid(), nullable=True),
+    sa.CheckConstraint("kind in ('guardian','ministry')", name=op.f(f'ck_{t}_kind')),
+    sa.CheckConstraint("status in ('due','sent','cancelled')", name=op.f(f'ck_{t}_status')),
+    _fk(t, 'organisation_id', 'schools_organisations'),
+    _fk(t, 'pupil_id', 'schools_pupils', 'CASCADE'),
+    sa.PrimaryKeyConstraint('id', name=op.f(f'pk_{t}')),
+    sa.UniqueConstraint('pupil_id', 'kind', 'absence_from',
+                        name=op.f(f'uq_{t}_pupil_id_kind_absence_from')),
+    )
+    _org_index(t)
+    op.create_index(op.f(f'ix_{t}_pupil_id'), t, ['pupil_id'], unique=False)
+
 
 def downgrade() -> None:
-    for t in ('timetable_staff_imports', 'timetable_slots', 'timetable_periods',
+    for t in ('attendance_notices', 'attendance_marks', 'timetable_staff_imports', 'timetable_slots', 'timetable_periods',
               'timetable_allocations', 'timetable_subjects'):
         op.drop_table(t)

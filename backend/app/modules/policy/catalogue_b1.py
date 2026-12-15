@@ -34,3 +34,34 @@ FAMILIES_SEE_TEACHER = register(SettingDef(
     setting_class=SettingClass.DISPLAY, levels=AS, owner="B1",
     description="Whether pupils and parents see which teacher takes each lesson (their sign-in "
                 "name). Off by default."))
+
+# The ministry's weekly-minutes rules (MOE-4). A national rule, so only authorities choose it.
+MINUTES_RULES = register(SettingDef(
+    key="timetable.minutes_rules", type=str, default="moehe_2027",
+    choices=("moehe_2027", "none"), setting_class=SettingClass.DISPLAY,
+    levels=frozenset({Level.NATION, Level.REGION}), owner="B1",
+    description="Which weekly teaching-minutes rules the timetable is checked against: the "
+                "ministry's 2027-28 rules (Arabic 120/300/270/240, Qatar History 45), or none."))
+
+# ---- attendance (LIC-6, Law 25 of 2001 on compulsory education) ----
+# Off by default: many schools keep the register in their own information system, and Rasikh must
+# not hold half a register. A school that switches it on gets the legal absence-notice workflow:
+# the guardian is told when a child is absent without excuse, and, if it continues, a ministry
+# notice is logged as due for the school to send. Day counts pending a Qatar lawyer's reading.
+ATTENDANCE = register(SettingDef(
+    key="attendance.enabled", type=bool, default=False, setting_class=SettingClass.DISPLAY,
+    levels=AS, owner="B1",
+    description="Whether the school takes the register in Rasikh (with guardian and ministry "
+                "absence notices). Off by default."))
+
+GUARDIAN_NOTICE_DAYS = register(SettingDef(
+    key="attendance.guardian_notice_after_days", type=int, default=1, minimum=1, maximum=3,
+    setting_class=SettingClass.DISPLAY, levels=AS, owner="B1",
+    description="School days of absence without excuse, in a row, before the guardian is "
+                "notified."))
+
+MINISTRY_NOTICE_DAYS = register(SettingDef(
+    key="attendance.ministry_notice_after_days", type=int, default=5, minimum=1, maximum=5,
+    setting_class=SettingClass.DISPLAY, levels=AS, owner="B1",
+    description="School days the absence continues after the guardian notice before a "
+                "ministry notice is due (the law asks for it within a week)."))

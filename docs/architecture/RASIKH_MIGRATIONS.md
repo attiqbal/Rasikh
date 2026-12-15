@@ -28,7 +28,7 @@ Rules:
 | r0011 | P5 reading fluency | KG-3 reading fluency: readings (teacher-marked counts and error positions, server-timed, tier, benchmark band, method and profile keys), reading weeks, parents' audio consents (append-only), recording references with delete-after times. |
 | r0012 | WS6 readiness | Pupils' secondary tracks (append-only history), pathway interests, stored readiness-v1 reviews (counts by status, guidance, next steps; no percentage or predicted score). |
 | r0013 | B0 base (2031 design) | Files: stored objects in a Doha-region bucket (metadata, versions, owner, access scope, retention); privacy export and erase job log |
-| r0014 | B1 timetable | Subjects, teacher allocations, timetable periods and lesson slots, staff import batches |
+| r0014 | B1 timetable | Subjects, teacher allocations, timetable periods and lesson slots, staff import records; attendance register and absence notices (only used where a school switches attendance on) |
 | r0015 | B2 lessons and library | Lessons (Rosenshine template sections, standard tags, versions, publish state), resource library folders, items and versions (refs to files) |
 | r0016 | B3 assignments | Assignments (standard tags, homework flag), submissions and drafts, rubrics, next-step feedback, gradebook entries and audit, retrieval sets, mastery bar and catch-up groups |
 | r0017 | B4 identity | Staff SSO links (Microsoft, Google), MFA factors, OneRoster import runs |

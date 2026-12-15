@@ -41,6 +41,7 @@ from app.modules.schools.service import SchoolClass, Schools
 from app.modules.standards.subjects import SUBJECTS
 from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.query import scoped
+from app.modules.timetable import minutes
 from app.modules.timetable.models import (
     PERIOD_KINDS,
     WEEKS,
@@ -550,6 +551,44 @@ class TimetableService:
                 **self._week_view(org, year, slots,
                                   with_teacher=self._families_see_teacher(org))}
 
+    # ---- weekly minutes against the ministry's rules (MOE-4) --------------------------------
+
+    def _minutes_rows(self, org_id: UUID, classes: Sequence[SchoolClass], year: str
+                      ) -> list[dict[str, Any]]:
+        rule_set = str(self._setting("timetable.minutes_rules",
+                                     self.schools.school_chain(org_id)))
+        slots = self._slots(org_id, year, class_ids=[c.id for c in classes])
+        periods = {p.id: p for p in self._periods(org_id, year)}
+        allocs = {a.id: a for a in self.db.scalars(select(Allocation).where(
+            Allocation.id.in_({s.allocation_id for s in slots})))} if slots else {}
+        subjects = self._subjects_by_id(org_id, {a.subject_id for a in allocs.values()})
+        out = []
+        for c in classes:
+            lessons = []
+            for s in slots:
+                if s.class_id != c.id:
+                    continue
+                p = periods[s.period_id]
+                length = ((p.ends_at.hour * 60 + p.ends_at.minute)
+                          - (p.starts_at.hour * 60 + p.starts_at.minute))
+                subj = subjects[allocs[s.allocation_id].subject_id]
+                lessons.append((subj.standards_subject, length, s.week))
+            planned = minutes.weekly_minutes(lessons)
+            out.append({"class_id": str(c.id), "class_name": c.name, "grade": c.grade,
+                        "minutes": planned, "rule_set": rule_set,
+                        "checks": minutes.check(rule_set, c.grade, year, planned)})
+        return out
+
+    def minutes_report(self, actor: Actor, org_id: UUID, year: str) -> dict[str, Any]:
+        """The school's report: each class's planned weekly minutes per subject, checked
+        against the ministry's rules. For leaders; a planning aid, not a judgement."""
+        self._school(actor, org_id, lead=True)
+        classes = [c for c in self.schools.classes(org_id) if c.academic_year == year]
+        rows = self._minutes_rows(org_id, classes, year)
+        short = sum(1 for r in rows for ch in r["checks"] if ch["status"] == "short")
+        return {"academic_year": year, "method": minutes.METHOD, "classes": rows,
+                "short": short}
+
     def class_overview(self, actor: Actor, class_id: UUID) -> dict[str, Any]:
         """The class page's overview tab, for staff who see the class: who teaches what, how
         many lessons are placed against the periods agreed, and the class's week."""
@@ -563,6 +602,7 @@ class TimetableService:
                 "subjects": self._allocations_out(org, allocs),
                 "can_allocate": actor.manages_school(org),
                 "can_edit_timetable": actor.leads_school(org),
+                "minutes": self._minutes_rows(org, [klass], klass.academic_year)[0],
                 "timetable": self._week_view(org, klass.academic_year, slots,
                                              with_teacher=True)}
 

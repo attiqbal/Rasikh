@@ -216,6 +216,12 @@ def remove_lesson(slot_id: UUID, who: Me, svc: Svc) -> None:
     _call(lambda: svc.remove_slot(actor, slot_id))
 
 
+@router.get("/schools/{org_id}/minutes")
+def minutes_report(org_id: UUID, who: Me, svc: Svc, year: Year = None) -> dict[str, Any]:
+    actor = svc.schools.actor(who.user)
+    return _call(lambda: svc.minutes_report(actor, org_id, _year(year)))
+
+
 @router.get("/classes/{class_id}")
 def class_timetable(class_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
     actor = svc.schools.actor(who.user)
