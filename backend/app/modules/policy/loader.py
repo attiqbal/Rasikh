@@ -15,6 +15,9 @@ SETTINGS_MODULES = (
     "app.modules.readiness.settings",
     "app.modules.feedback.settings",
     "app.modules.national.settings",
+    # --- B5 families and messages (Rasikh 2031) ---
+    "app.modules.policy.catalogue_b5",
+    # --- end B5 ---
 )
 
 

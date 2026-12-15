@@ -5,12 +5,14 @@ from app.modules.admin_audit import models as audit_models
 from app.modules.ai_gateway import models as ai_gateway_models
 from app.modules.assessment import models as assessment_models
 from app.modules.billing import models as billing_models
+from app.modules.comms import models as comms_models
 from app.modules.feedback import models as feedback_models
 from app.modules.identity import models as identity_models
 from app.modules.learn import models as learn_models
 from app.modules.learner_intelligence import models as learner_intelligence_models
 from app.modules.learning_loop import models as learning_loop_models
 from app.modules.national import models as national_models
+from app.modules.portfolio import models as portfolio_models
 from app.modules.question_bank import models as question_bank_models
 from app.modules.readiness import models as readiness_models
 from app.modules.reading_fluency import models as reading_fluency_models
@@ -26,6 +28,7 @@ __all__ = [
     "assessment_models",
     "audit_models",
     "billing_models",
+    "comms_models",
     "core_models",
     "feedback_models",
     "identity_models",
@@ -33,6 +36,7 @@ __all__ = [
     "learner_intelligence_models",
     "learning_loop_models",
     "national_models",
+    "portfolio_models",
     "question_bank_models",
     "reports_models",
     "reading_fluency_models",

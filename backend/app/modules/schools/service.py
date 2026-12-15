@@ -1016,3 +1016,31 @@ class Schools:
             if term is not None:
                 return term
         return None
+
+    # --- B5 families and messages (Rasikh 2031): read used by comms and portfolio ---
+    def parents_of(self, pupil_ids: Iterable[UUID]) -> dict[UUID, list[UUID]]:
+        """Active verified parent links of these pupils (the school created them), as parent
+        user ids per pupil. Pupils who have left have none."""
+        ids = list(set(pupil_ids))
+        out: dict[UUID, list[UUID]] = {p: [] for p in ids}
+        if not ids:
+            return out
+        rows = self.db.execute(
+            select(models.ParentLink.pupil_id, models.ParentLink.parent_user_id)
+            .join(models.Pupil, models.Pupil.id == models.ParentLink.pupil_id)
+            .where(models.ParentLink.pupil_id.in_(ids), models.ParentLink.revoked_at.is_(None),
+                   models.Pupil.left_at.is_(None))
+            .order_by(models.ParentLink.created_at))
+        for pupil, parent in rows:
+            out[pupil].append(parent)
+        return out
+    # --- end B5 ---
+
+
+# --- B5 families and messages (Rasikh 2031): read for the notifier, which has only a session ---
+def pupil_by_user(db: Session, user_id: UUID) -> tuple[UUID, UUID] | None:
+    """(pupil id, organisation id) of the pupil signing in as `user_id`, if any."""
+    row = db.execute(select(models.Pupil.id, models.Pupil.organisation_id).where(
+        models.Pupil.user_id == user_id, models.Pupil.left_at.is_(None))).first()
+    return None if row is None else (row[0], row[1])
+# --- end B5 ---
