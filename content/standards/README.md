@@ -68,3 +68,10 @@ Islamic education is compulsory for Muslim pupils in private schools, KG to Grad
 
 `qa-qatar-history-placeholder.json` stays a placeholder with no standards. See
 `SOURCE_GAPS.md`.
+
+## qa-ai-rasikh-2031.json (B11, AI subject)
+
+No ministry AI standards exist yet, so this framework is drafted by Rasikh from UNESCO, OECD/EC
+AILit, PISA 2029 MAIL and AI4K12 and labelled `placeholder` (subject status `rasikh_authored`:
+importable, not in the learning loop). Built by `tools/build_ai_subject.py`. See
+`docs/architecture/AI_SUBJECT.md`.

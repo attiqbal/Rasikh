@@ -192,3 +192,5 @@ export async function runConfirmed(draft: Draft, confirmed: boolean): Promise<{ 
 registerPlace({ id: "b1.myWeek", href: "/app/timetable", words: ["timetable", "my week", "schedule", "الجدول", "جدولي", "اسبوعي"], audience: "staff", label: "b1.places.myWeek" });
 registerPlace({ id: "b1.myTimetable", href: "/app/timetable", words: ["timetable", "my timetable", "schedule", "الجدول", "جدولي", "حصصي"], audience: "pupil", label: "b1.places.myTimetable" });
 // --- end B1 block ----------------------------------------------------------------------------
+// ---- B11 (AI subject): the AI lab, open to pupils and staff. ------------------------------
+registerPlace({ id: "ai-lab", href: "/app/ai-lab", words: ["ai lab", "ai", "مختبر الذكاء الاصطناعي", "الذكاء الاصطناعي"], audience: "all", label: "b11.title" });

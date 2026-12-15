@@ -17,6 +17,10 @@ from enum import StrEnum
 class Status(StrEnum):
     LOADED = "loaded"  # official standards loaded (wording may still need proof-reading)
     AWAITING_OFFICIAL = "awaiting_official"  # placeholder framework only, no standards
+    # Standards drafted by Rasikh where no ministry standards exist (the AI subject). Loaded with
+    # provenance "placeholder", so every screen labels them and they never feed reported
+    # evidence; not in the learning loop until a decision puts them there.
+    RASIKH_AUTHORED = "rasikh_authored"
 
 
 @dataclass(frozen=True)
@@ -37,6 +41,11 @@ class Subject:
     def in_loop(self) -> bool:
         return self.status is Status.LOADED
 
+    @property
+    def accepts_standards(self) -> bool:
+        """Whether a standards file for this subject may carry standards."""
+        return self.status in (Status.LOADED, Status.RASIKH_AUTHORED)
+
 
 SUBJECTS: dict[str, Subject] = {s.code: s for s in (
     Subject("arabic", "اللغة العربية", "Arabic", "qa-arabic-moehe-2018", "AR.", Status.LOADED,
@@ -52,6 +61,10 @@ SUBJECTS: dict[str, Subject] = {s.code: s for s in (
     Subject("qatar_history", "تاريخ قطر والمواطنة", "Qatar History and Citizenship",
             "qa-qatar-history-placeholder",
             "QH.", Status.AWAITING_OFFICIAL),
+    # B11 (Rasikh 2031): AI as a KG-12 subject, drafted from UNESCO/OECD frameworks until the
+    # ministry publishes AI standards (docs/architecture/AI_SUBJECT.md).
+    Subject("ai", "الذكاء الاصطناعي", "Artificial intelligence", "qa-ai-rasikh-2031", "AI.",
+            Status.RASIKH_AUTHORED),
 )}
 
 LOOP_SUBJECTS: tuple[str, ...] = tuple(c for c, s in SUBJECTS.items() if s.in_loop)
