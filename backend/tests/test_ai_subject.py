@@ -58,7 +58,7 @@ def test_ai_is_a_rasikh_authored_subject_outside_the_loop() -> None:
     assert ai.accepts_standards and not ai.in_loop
     assert "ai" not in subjects.LOOP_SUBJECTS
     # Placeholder subjects still refuse standards.
-    assert not subjects.get("islamic").accepts_standards
+    assert not subjects.get("qatar_history").accepts_standards  # Islamic is loaded since B2
 
 
 def test_the_standards_are_labelled_drafts_that_cite_their_frameworks(data: dict[str, Any]) -> None:
@@ -121,7 +121,7 @@ def test_import_and_reimport(session: Session) -> None:
 
 def test_awaiting_subjects_still_refuse_drafted_standards(data: dict[str, Any]) -> None:
     fake = json.loads(json.dumps(data))
-    fake["framework"]["subject"] = "islamic"
+    fake["framework"]["subject"] = "qatar_history"  # awaiting official data
     with pytest.raises(StandardsImportError):
         validate(fake)
     with pytest.raises(StandardsImportError):
