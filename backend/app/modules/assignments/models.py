@@ -44,6 +44,7 @@ TEXT_MAX = 20000
 COMMENT_MAX = 1000
 STEP_MAX = 300
 RESPONSE_MAX = 1000
+TASK_TAGS = ("pisa_style",)
 
 
 class Rubric(Base):
@@ -100,6 +101,9 @@ class Assignment(Base):
     # WS2 standard ids (strings). Also passed to B0's tag_object; kept here so retrieval and the
     # gradebook can read them without another module's tables.
     standard_ids: Mapped[list[str]] = mapped_column(JSONB)
+    # Task tags beyond standards (TASK_TAGS), e.g. "pisa_style": an applied, real-world task in
+    # the style of PISA items (NDS-1). Never a predicted PISA score.
+    task_tags: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default="[]")
     rubric_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey(Rubric.id))
     # Without a rubric: marked out of max_points, or not marked at all when null.
     max_points: Mapped[int | None] = mapped_column(Integer)

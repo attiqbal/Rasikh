@@ -3,8 +3,9 @@ through `tenancy.query.scoped()`.
 
 - Entry: one mark per pupil per assignment (or missing / excused). Every change writes an
   AuditRow; audit rows are never updated.
-- CatchUpGroup: pupils below the class's mastery bar on a standard, suggested by code and
-  confirmed by the teacher. A group is a teaching plan, never a label shown to pupils.
+- Group: a remedial (catch-up) group of pupils below the class's mastery bar on a standard, or
+  an enrichment group of pupils well above it (MOE-8). Suggested by code, confirmed by the
+  teacher. A group is a teaching plan, never a label shown to pupils or parents.
 
 Marks here are teacher evidence for the school. They are never practice signals and never feed
 national figures; only B7's supervised checks and the loop's locked check-ins do that.
@@ -87,10 +88,11 @@ class AuditRow(Base):
     at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
 
 
-class CatchUpGroup(Base):
-    __tablename__ = "gradebook_catch_up_groups"
+class Group(Base):
+    __tablename__ = "gradebook_groups"
     __table_args__ = (
-        UniqueConstraint("class_id", "client_key", name="uq_gradebook_catch_up_groups_key"),
+        UniqueConstraint("class_id", "client_key", name="uq_gradebook_groups_key"),
+        CheckConstraint("kind in ('catch_up','enrichment')", name="kind"),
         CheckConstraint("status in ('open','done')", name="status"),
         CheckConstraint("bar_percent between 50 and 100", name="bar"),
         CheckConstraint("jsonb_array_length(pupil_ids) >= 1", name="members"),
@@ -99,6 +101,7 @@ class CatchUpGroup(Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
     class_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(CLASS), index=True)
+    kind: Mapped[str] = mapped_column(String(10))
     standard_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(STD))
     bar_percent: Mapped[int] = mapped_column(SmallInteger)
     pupil_ids: Mapped[list[str]] = mapped_column(JSONB)
