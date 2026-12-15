@@ -6,7 +6,10 @@
 // diacritics toggle. Nothing here ranks anyone; the server decides what each person may see.
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { Card, ErrorNote } from "@/components/ui";
+import { ErrorNote } from "@/components/ui";
+import { Btn, LiveStatus, Surface } from "@/components/ui/primitives";
+import { InkCanvas, useInkDraft } from "@/components/ui/ink-canvas";
+import { newInkDocument } from "@/lib/ink";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import {
@@ -16,7 +19,6 @@ import {
 
 const camel = (code: string) => code.replace(/_(\w)/g, (_m, c: string) => c.toUpperCase());
 
-const BTN = "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold";
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
@@ -57,8 +59,8 @@ export function ClassLessonsSection({ classId, orgId }: { classId: string; orgId
       <h2 id="b2-lessons" className="text-2xl font-semibold text-heading">{t("b2.teacher.title")}</h2>
       <p className="text-sm text-muted-foreground">{t("b2.teacher.templateNote")}</p>
       <ErrorNote message={error} />
-      {done && <p role="status" className="text-sm">{done}</p>}
-      <Card>
+      <LiveStatus>{done}</LiveStatus>
+      <Surface className="rounded-2xl p-5">
         {!plans ? <p className="text-muted-foreground">{t("common.loading")}</p> : plans.length === 0 ? (
           <p className="text-muted-foreground">{t("b2.teacher.noPlans")}</p>
         ) : (
@@ -73,40 +75,38 @@ export function ClassLessonsSection({ classId, orgId }: { classId: string; orgId
                   </span>
                 </span>
                 <span className="flex flex-wrap gap-2">
-                  <button type="button" className={BTN} aria-pressed={p.released_to_pupils}
+                  <Btn tone="outline" aria-pressed={p.released_to_pupils}
                     onClick={() => run(() => lessonsApi.setPlan(classId, p.id, { released_to_pupils: !p.released_to_pupils }), t("b2.saved"))}>
                     {p.released_to_pupils ? t("b2.teacher.hideFromPupils") : t("b2.teacher.showToPupils")}
-                  </button>
+                  </Btn>
                   {p.status !== "taught" && (
-                    <button type="button" className={BTN}
+                    <Btn tone="outline"
                       onClick={() => run(() => lessonsApi.setPlan(classId, p.id, { status: "taught" }), t("b2.saved"))}>
                       {t("b2.teacher.markTaught")}
-                    </button>
+                    </Btn>
                   )}
                 </span>
               </li>
             ))}
           </ul>
         )}
-      </Card>
-      <Card>
+      </Surface>
+      <Surface className="rounded-2xl p-5">
         <form onSubmit={submit} className="flex flex-wrap items-end gap-3">
           <label className="flex flex-col gap-1 text-sm">
             <span>{t("b2.teacher.lesson")}</span>
-            <select value={chosen} onChange={(e) => setChosen(e.target.value)} className="min-h-11 rounded-md border px-3">
+            <select value={chosen} onChange={(e) => setChosen(e.target.value)} className="target rounded-md border px-3">
               <option value="">{t("b2.teacher.choose")}</option>
               {lessons.map((l) => <option key={l.id} value={l.id}>{l.title}</option>)}
             </select>
           </label>
           <label className="flex flex-col gap-1 text-sm">
             <span>{t("b2.teacher.day")}</span>
-            <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="min-h-11 rounded-md border px-3" />
+            <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="target rounded-md border px-3" />
           </label>
-          <button type="submit" disabled={!chosen} className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 font-semibold text-primary-foreground disabled:opacity-50">
-            {t("b2.teacher.plan")}
-          </button>
+          <Btn type="submit" disabled={!chosen}>{t("b2.teacher.plan")}</Btn>
         </form>
-      </Card>
+      </Surface>
     </section>
   );
 }
@@ -127,13 +127,13 @@ export function PupilLessonsCard({ classId }: { classId: string }) {
   }
 
   return (
-    <Card>
+    <Surface className="rounded-2xl p-5">
       <h3 className="mb-3 font-semibold text-heading">{t("b2.pupil.title")}</h3>
       <ErrorNote message={error} />
       <ul className="flex flex-col gap-2">
         {items.map((l) => (
           <li key={l.id}>
-            <button type="button" className="min-h-11 text-start underline" aria-expanded={open?.plan_id === l.id}
+            <button type="button" className="target text-start underline" aria-expanded={open?.plan_id === l.id}
               onClick={() => (open?.plan_id === l.id ? setOpen(null) : show(l.id))}>
               {l.title}
             </button>
@@ -141,7 +141,7 @@ export function PupilLessonsCard({ classId }: { classId: string }) {
         ))}
       </ul>
       {open && <LessonReader classId={classId} lesson={open} />}
-    </Card>
+    </Surface>
   );
 }
 
@@ -149,6 +149,7 @@ function LessonReader({ classId, lesson }: { classId: string; lesson: PupilLesso
   const t = useT();
   const locale = useLocale();
   const [marks, setMarks] = useState(true);
+  const [writing, setWriting] = useState(false);
   const [content, setContent] = useState<Record<string, Content>>({});
   const titles = new Map(lesson.resources.map((r) => [r.id, r.title]));
 
@@ -162,10 +163,14 @@ function LessonReader({ classId, lesson }: { classId: string; lesson: PupilLesso
   return (
     <article aria-label={lesson.title} className="mt-4 flex flex-col gap-4 border-t pt-4">
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={BTN} aria-pressed={!marks} onClick={() => setMarks((m) => !m)}>
+        <Btn tone="outline" aria-pressed={!marks} onClick={() => setMarks((m) => !m)}>
           {marks ? t("b2.pupil.hideMarks") : t("b2.pupil.showMarks")}
-        </button>
+        </Btn>
+        <Btn tone="outline" aria-pressed={writing} onClick={() => setWriting((w) => !w)}>
+          {writing ? t("b2.pupil.closeNotes") : t("b2.pupil.writeNotes")}
+        </Btn>
       </div>
+      {writing && <LessonNotes planId={lesson.plan_id} lang={locale} />}
       {lesson.sections.map((s) => {
         const text = pick(s.pupil_text, locale);
         if (!text && s.resource_ids.length === 0) return null;
@@ -181,7 +186,7 @@ function LessonReader({ classId, lesson }: { classId: string; lesson: PupilLesso
             )}
             {s.resource_ids.map((rid) => (
               <div key={rid} className="flex flex-col gap-1">
-                <button type="button" className="min-h-11 w-fit text-start underline" onClick={() => openResource(rid)}>
+                <button type="button" className="target w-fit text-start underline" onClick={() => openResource(rid)}>
                   {titles.get(rid) ?? t("b2.pupil.resource")}
                 </button>
                 <ContentView content={content[rid]} />
@@ -226,8 +231,24 @@ function ReadAloud({ text, lang }: { text: string; lang: "ar" | "en" }) {
     setSpeaking(true);
   }
   return (
-    <button type="button" className={`${BTN} w-fit`} aria-pressed={speaking} onClick={toggle}>
+    <Btn tone="outline" className="w-fit" aria-pressed={speaking} onClick={toggle}>
       {speaking ? t("b2.pupil.stopReading") : t("b2.pupil.readAloud")}
-    </button>
+    </Btn>
+  );
+}
+
+/** The pupil's own ink notes on this lesson. Kept on this device only (B12 offline draft); the
+ * pupil's handwriting is personal data and is not sent to the server by this screen. */
+function LessonNotes({ planId, lang }: { planId: string; lang: "ar" | "en" }) {
+  const t = useT();
+  const [doc, setDoc] = useInkDraft(`b2.lesson.${planId}`, () => newInkDocument({
+    id: `b2-notes-${planId}`, width: 1024, height: 1400, dir: lang === "ar" ? "rtl" : "ltr",
+    lang, background: lang === "ar" ? "arabicLines" : "lines",
+  }));
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-sm text-muted-foreground">{t("b2.pupil.notesPrivate")}</p>
+      <InkCanvas value={doc} onChange={setDoc} label={t("b2.pupil.notesLabel")} height={360} />
+    </div>
   );
 }
