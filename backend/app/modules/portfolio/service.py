@@ -321,7 +321,7 @@ class PortfolioService:
         c, _ = self._staff_pupil(actor_id, class_id, pupil_id)
         rows = self.db.scalars(scoped(select(Item).where(Item.pupil_id == pupil_id),
                                       Item.organisation_id, {c.organisation_id})
-                               .order_by(Item.created_at.desc()))
+                               .order_by(Item.created_at.desc(), Item.id))
         return {"pupil_id": str(pupil_id), "media_consent": self.media_consent(pupil_id),
                 "items": [self._json(i, staff=True) for i in rows]}
 
@@ -340,7 +340,7 @@ class PortfolioService:
             raise NotFound("pupil")
         rows = self.db.scalars(select(Item).where(
             Item.pupil_id == pupil_id, Item.status == "published",
-            Item.share_with_family.is_(True)).order_by(Item.created_at.desc()))
+            Item.share_with_family.is_(True)).order_by(Item.created_at.desc(), Item.id))
         return {"pupil_id": str(pupil_id), "media_consent": self.media_consent(pupil_id),
                 "items": [self._json(i, staff=False) for i in rows]}
 
@@ -348,7 +348,7 @@ class PortfolioService:
         self._open_class(class_id, pupil_id)
         rows = self.db.scalars(select(Item).where(
             Item.pupil_id == pupil_id, Item.status.in_(("published", "pending")))
-            .order_by(Item.created_at.desc()))
+            .order_by(Item.created_at.desc(), Item.id))
         return {"items": [{**self._json(i, staff=False), "waiting": i.status == "pending"}
                           for i in rows]}
 

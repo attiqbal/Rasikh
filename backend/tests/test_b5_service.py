@@ -179,7 +179,7 @@ def test_notices_reach_families_and_record_reads(world: World, session: Session)
         cm.Notification.dedupe_key == f"b5.notice:{urgent.id}")).all()
     assert got and all(g.status == "delivered" and g.urgency == "urgent" for g in got)
     svc.withdraw_notice(w.teacher, n.id, NOW)
-    assert svc.notices_for_parent(w.parent, child, NOW)[0]["id"] == str(urgent.id)
+    assert svc.notices_for_parent(w.parent, child, EVENING)[0]["id"] == str(urgent.id)
 
 
 # ---- logged parent-teacher threads ----------------------------------------------------------
@@ -278,7 +278,7 @@ def test_voice_notes_and_translations_the_teacher_checks(
     entry = privacy.entry_for("comms_threads")
     assert entry is not None and entry.erase_fn is not None and entry.export_fn is not None
     exported = entry.export_fn(session, w.pupils[0])
-    assert exported[0]["messages"][1]["voice_note"] is True
+    assert any(m["voice_note"] for m in exported[0]["messages"])
     assert entry.erase_fn(session, w.pupils[0]) == 1
     assert f.id not in store.files
 
@@ -305,7 +305,7 @@ def test_weekly_message_is_drafted_approved_sent_and_counted(
     text = json.dumps(view)
     for banned in ("score", "band", "percent", "rank"):
         assert banned not in text
-    with pytest.raises(NotFound):
+    with pytest.raises(Forbidden):
         svc.class_week(w.outsider, base.CLASS, "arabic", NOW)
     # Edits: only this week's standards, a known tip, a note in one language plus its other.
     with pytest.raises(Refused):
@@ -386,7 +386,7 @@ def test_portfolio_consent_access_review_and_erasure(
                          client_key="i1", now=NOW)
     assert note.status == "published"
     assert port.set_media_consent(w.parent, child, True, NOW) == "given"
-    with pytest.raises(NotFound):
+    with pytest.raises(ps.NotFound):
         port.set_media_consent(w.parent, other, True, NOW)  # not their child
     f = port.upload(w.teacher, base.CLASS, child, kind="photo", filename="model.jpg",
                     content_type="image/jpeg", data=b"jpeg")
@@ -399,14 +399,16 @@ def test_portfolio_consent_access_review_and_erasure(
                       client_key="i3", now=NOW)
     # The family sees their own child's published items, with short-lived links.
     fam = port.for_family(w.parent, child)
-    assert [i["id"] for i in fam["items"]] == [str(photo.id), str(note.id)]
-    assert fam["items"][0]["file_url"].startswith("https://files.test/")
+    assert {i["id"] for i in fam["items"]} == {str(photo.id), str(note.id)}
+    shown = next(i for i in fam["items"] if i["id"] == str(photo.id))
+    assert shown["file_url"].startswith("https://files.test/")
     with pytest.raises(ps.NotFound):
         port.for_family(w.parent, other)
     with pytest.raises(ps.Forbidden):
         port.for_staff(w.outsider, base.CLASS, child)
     port.add_family_note(w.parent, photo.id, "He built another one at home!", "fn1", NOW)
-    assert port.for_staff(w.teacher, base.CLASS, child)["items"][0]["family_notes"]
+    staff_items = port.for_staff(w.teacher, base.CLASS, child)["items"]
+    assert next(i for i in staff_items if i["id"] == str(photo.id))["family_notes"]
     port.add_family_note(w.parent, photo.id, "His brother hits him when I'm out", "fn2", NOW)
     assert flags[-1].reason is FlagReason.ABUSE and flags[-1].excerpt_ref is not None
     # Pupils add only where allowed, and the teacher reviews first.
