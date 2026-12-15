@@ -92,7 +92,6 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
                           // An essay skill has a lesson and prompts but no question sets: it opens the essay page.
                           onClick={() => (s.questions === 0 ? (window.location.href = `/app/s/${id}/writing`) : practise(s))}
                           disabled={busy !== null}
-                          aria-label={s.questions === 0 ? t("skills.openEssay", { name: s.name }) : t("skills.practiseSkill", { name: s.name, level })}
                           className="flex w-full flex-1 flex-col items-center gap-2 rounded-lg border border-border bg-card p-3 text-center"
                         >
                           <Ring value={lv.fill} max={3} size={64} thickness={6} stroke={lv.stroke}>
@@ -100,6 +99,8 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
                           </Ring>
                           <span className="text-sm font-semibold leading-tight">{s.name}</span>
                           <span className="text-xs text-muted-foreground">{s.questions === 0 ? t("skills.essayPrompts") : t("skills.levelQuestions", { level, n: s.questions })}</span>
+                          {/* Spoken after the visible text, so the button's name starts with what is on screen (WCAG 2.5.3). */}
+                          <span className="sr-only">{s.questions === 0 ? t("skills.openEssay") : t("skills.practiseSkill")}</span>
                           {s.questions > 0 && <PaceChip seconds={pace?.skills[s.skill_id]?.median_seconds} target={pace?.targets[s.section] ?? (s.section === "math" ? 95 : 71)} />}
                         </button>
                         {s.lesson_id && (

@@ -7,14 +7,14 @@ Standard tags live in B0's shared tag table (r0013), so this migration has no ta
 When merging rasikh-2031, change only `down_revision` to the current head.
 
 Revision ID: r0015
-Revises: r0012
+Revises: r0013
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0015'
-down_revision = 'r0012'
+down_revision = 'r0013'
 branch_labels = None
 depends_on = None
 
