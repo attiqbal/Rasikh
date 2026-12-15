@@ -76,7 +76,7 @@ export default function ClassSignInSetup({ params }: { params: Promise<{ id: str
                 <span className="font-medium text-heading">{d.label}</span>{" "}
                 <span className="text-sm text-muted-foreground">{t("b4.class.deviceUntil", { date: day(d.expires_at) })}</span>
               </span>
-              <Btn tone="danger" onClick={() => run(async () => { await api("DELETE", `/schools/classes/${id}/picture-sign-in/devices/${d.id}`); })}>{t("b4.remove")}</Btn>
+              <Btn tone="danger" onClick={() => run(async () => { await api("DELETE", `/schools/classes/${id}/picture-sign-in/devices/${d.id}`); })}>{t("b4.removeItem")}</Btn>
             </li>
           ))}
         </ul>

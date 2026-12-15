@@ -2428,7 +2428,6 @@
     "passkeyAdd": "Add a passkey on this device",
     "passkeyAdded": "Passkey added.",
     "passkeyRemoved": "Passkey removed.",
-    "passkeyRemove": "Remove passkey {name}",
     "passkeyUsed": "last used {date}",
     "passkeyAddedOn": "added {date}",
     "passkeyFresh": "For safety, sign out and sign in again, then add the passkey within 15 minutes.",
@@ -2476,7 +2475,7 @@
       "makeDevice": "Make this the class sign-in device",
       "deviceDone": "This device is set up.",
       "pupilsTitle": "Pupils",
-      "issueAll": "Give pictures to {n} pupils without them",
+      "issueAll": "Give pictures to everyone without them ({n})",
       "isLocked": "locked after five wrong tries",
       "hasPictures": "has pictures",
       "noPictures": "no pictures yet",
@@ -2486,7 +2485,8 @@
       "cardsTitle": "Sign-in cards",
       "cardsOnce": "Print these now: they are shown only once. New pictures replace the old ones.",
       "qrLabel": "Sign-in QR code for {name}"
-    }
+    },
+    "removeItem": "Remove"
   },
   "b12": {
     "common": {

@@ -20,9 +20,14 @@ from tests.test_b4_sso_mfa import (
     API,
     World,
     _set,
+    build_world,
     plain_login,
-    world,  # noqa: F401 - fixture
 )
+
+
+@pytest.fixture
+def world(client: TestClient, session: Session) -> World:
+    return build_world(client, session)
 
 S = f"{API}/schools"
 _n = iter(range(10_000))

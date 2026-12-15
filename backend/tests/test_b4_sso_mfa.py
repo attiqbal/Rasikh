@@ -134,6 +134,11 @@ class World:
 
 @pytest.fixture
 def world(client: TestClient, session: Session) -> World:
+    return build_world(client, session)
+
+
+def build_world(client: TestClient, session: Session) -> World:
+    """Two schools (A, B), their admins, a teacher of A, a teacher of both, and a parent."""
     _user(session, "staff@rasikh.example.com", "admin")
     for email in ("admin.a@a.example.com", "admin.b@b.example.com", "t1@a.example.com",
                   "both@a.example.com", "parent@home.example.com"):
@@ -346,7 +351,8 @@ def sso(client: TestClient, ms: FakeSso, email: str, oid: str = "o1", tenant: st
 @pytest.mark.usefixtures("enforced")
 def test_school_sso_only_for_connected_tenants_and_that_schools_staff(
         client: TestClient, world: World, ms: FakeSso) -> None:
-    assert client.get(f"{API}/auth/sso").json() == {"microsoft": True, "google": False}
+    assert client.get(f"{API}/auth/sso").json() == {"microsoft": True, "google": False,
+                                                     "national_id": False}
     code, body = sso(client, ms, "t1@a.example.com")
     assert code == 403 and body["detail"]["error"] == "not_linked"  # type: ignore[index]
 

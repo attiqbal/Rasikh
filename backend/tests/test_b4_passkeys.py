@@ -36,11 +36,16 @@ from tests.test_b4_sso_mfa import (
     World,
     _set,
     admin_with_mfa,
+    build_world,
     enrol,
     first_factor,
     plain_login,
-    world,  # noqa: F401 - fixture
 )
+
+
+@pytest.fixture
+def world(client: TestClient, session: Session) -> World:
+    return build_world(client, session)
 
 ORIGIN = "http://localhost:3000"
 RP_ID = "localhost"

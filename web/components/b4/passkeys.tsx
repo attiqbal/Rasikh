@@ -159,7 +159,7 @@ export function PasskeyCard({ needsCode }: { needsCode: boolean }) {
                   {p.last_used_at ? t("b4.passkeyUsed", { date: day(p.last_used_at) }) : t("b4.passkeyAddedOn", { date: day(p.added_at) })}
                 </span>
               </span>
-              <Btn tone="danger" onClick={() => remove(p.id)} aria-label={t("b4.passkeyRemove", { name: p.name })}>{t("b4.remove")}</Btn>
+              <Btn tone="danger" onClick={() => remove(p.id)}>{t("b4.removeItem")}<span className="sr-only">{` ${p.name}`}</span></Btn>
             </li>
           ))}
         </ul>
