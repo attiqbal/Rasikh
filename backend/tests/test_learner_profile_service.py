@@ -456,6 +456,6 @@ def test_the_profile_is_kept_per_subject(world: World, session: Session) -> None
         select(Suggestion).where(Suggestion.standard_id.in_(w.standards))))
     view = w.svc.class_view(w.teacher, CLASS, NOW, subject="english")
     assert set(view["heatmap"]) <= {str(s) for s in en}
-    for bad in ("islamic", "qatar_history", "french"):
+    for bad in ("qatar_history", "french"):
         with pytest.raises(Refused):
             w.svc.refresh_class(w.teacher, CLASS, NOW, subject=bad)

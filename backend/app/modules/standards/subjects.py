@@ -1,8 +1,9 @@
 """The subjects Rasikh knows, and which of them the learning loop can run.
 
 A subject is ready for the loop when official standards for it are loaded (a framework file in
-content/standards/ marked official). Islamic education and Qatar history are registered with
-placeholder frameworks until the ministry's standards are found: they appear in lists, marked
+content/standards/ marked official). Islamic education is loaded from the SEC 2012 edition (B2;
+confirm with MoEHE that it is still in force). Qatar history is registered with a placeholder
+framework until the ministry's standards are found: it appears in lists, marked
 "awaiting official standards", and the loop refuses checks and practice in them. Rasikh never
 drafts its own standards for those subjects.
 
@@ -46,8 +47,8 @@ SUBJECTS: dict[str, Subject] = {s.code: s for s in (
     Subject("science", "العلوم", "Science", "qa-science-moehe-2018", "SC.", Status.LOADED),
     Subject("computing", "الحوسبة وتكنولوجيا المعلومات", "Computing and IT",
             "qa-computing-moehe-2018", "CS.", Status.LOADED),
-    Subject("islamic", "التربية الإسلامية", "Islamic education", "qa-islamic-placeholder",
-            "IS.", Status.AWAITING_OFFICIAL),
+    Subject("islamic", "التربية الإسلامية", "Islamic education", "qa-islamic-moehe-2012",
+            "IS.", Status.LOADED),
     Subject("qatar_history", "تاريخ قطر والمواطنة", "Qatar History and Citizenship",
             "qa-qatar-history-placeholder",
             "QH.", Status.AWAITING_OFFICIAL),

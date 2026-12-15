@@ -43,8 +43,7 @@ OFFICIAL = {
     "computing": ("qa-computing-moehe-2018.json",
                   r"^CS\.G(1[0-2]|[1-9])[HST]?\.[A-Z]{2,3}\.[A-Z]{2,3}\.\d+$", "en", 220),
 }
-PLACEHOLDERS = {"islamic": "qa-islamic-placeholder.json",
-                "qatar_history": "qa-qatar-history-placeholder.json"}
+PLACEHOLDERS = {"qatar_history": "qa-qatar-history-placeholder.json"}
 
 
 def _load(name: str) -> dict[str, Any]:
@@ -163,7 +162,7 @@ def test_all_subject_files_import_and_reimport_unchanged(session: Session) -> No
     assert en is not None and en.text_ar is None and en.text_en.startswith("Can ")
     n = session.scalar(select(func.count()).select_from(sm.Standard)
                        .join(sm.Framework, sm.Framework.id == sm.Standard.framework_id)
-                       .where(sm.Framework.subject == "islamic"))
+                       .where(sm.Framework.subject == "qatar_history"))
     assert n == 0
     tech = session.scalar(select(sm.Standard).where(sm.Standard.stream == "technical"))
     assert tech is not None and tech.code.startswith("CS.G1")
@@ -253,7 +252,7 @@ def test_checks_carry_their_window_subject(world: World, session: Session) -> No
     assert w.svc.check_results_for(s.organisation_id, [w.pupils[0]], "arabic")
 
 
-@pytest.mark.parametrize("subject", ["islamic", "qatar_history", "history_of_art"])
+@pytest.mark.parametrize("subject", ["qatar_history", "history_of_art"])
 def test_the_loop_refuses_subjects_without_official_standards(world: World,  # noqa: F811
                                                               subject: str) -> None:
     w = world
@@ -278,3 +277,28 @@ def test_the_loop_api_accepts_exactly_the_loop_subjects() -> None:
 
     from app.modules.learning_loop.api import Subject
     assert set(get_args(Subject)) == set(subjects.LOOP_SUBJECTS)
+
+
+# ---- B2: Islamic education, SEC 2012 edition --------------------------------------------------
+
+def test_islamic_education_is_the_official_2012_edition_flagged_for_review(
+        session: Session) -> None:
+    """Loaded from the latest official document found (SEC 2012, UNESDOC pf0000231885); the
+    wording is machine-extracted and the edition in force must be confirmed with MoEHE."""
+    data = _load("qa-islamic-moehe-2012.json")
+    validate(data)
+    fw = data["framework"]
+    assert data["provenance"] == Provenance.OFFICIAL and data["source"]["year"] == 2012
+    assert "pf0000231885" in data["source"]["url"] and len(data["source"]["text_copy_sha256"]) == 64
+    assert "MoEHE" in data["source"]["notes"]  # confirm the edition in force
+    assert fw["subject"] == "islamic" and fw["code"] == subjects.get("islamic").framework
+    assert fw["text_status"] == "machine_extracted" and fw["language"] == "ar"
+    pattern = re.compile(r"^IS\.(KG|G\d\d)\.\d\d\.\d\d$")
+    assert len(data["standards"]) >= 340
+    assert all(pattern.match(s["code"]) for s in data["standards"])
+    assert sum(1 for s in data["standards"] if s.get("review")) >= 1  # proof-read these first
+    assert all(p["provenance"] == "unofficial_mapping" for p in data["prerequisites"])
+    first = import_file(session, CONTENT / "qa-islamic-moehe-2012.json")
+    assert first.changed
+    assert import_file(session, CONTENT / "qa-islamic-moehe-2012.json").changed is False
+    assert subjects.get("islamic").in_loop

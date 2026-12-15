@@ -4,7 +4,7 @@
 
 Every subject's file has the same shape. A file whose `framework.language` is "en" (English,
 science, computing) needs `text_en` on each standard; Arabic files need `text_ar`. A placeholder
-framework (Islamic education, Qatar history until the official standards are found) holds no
+framework (Qatar history, until the official standards are found) holds no
 standards.
 
 Idempotent: re-importing the same file changes nothing. A changed file updates rows in place by

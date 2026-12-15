@@ -106,8 +106,8 @@ def test_standards_are_required_where_official_standards_exist(b2: B2) -> None:
     lid = _lesson(b2, "s-1", tags=False)
     with pytest.raises(Refused, match="Qatar standard"):
         svc.publish(w.teacher, lid, NOW)
-    # Islamic education awaits official standards: publish untagged, labelled.
-    isl = _lesson(b2, "s-2", subject="islamic", tags=False)
+    # Qatar history awaits official standards: publish untagged, labelled.
+    isl = _lesson(b2, "s-2", subject="qatar_history", tags=False)
     v = svc.publish(w.teacher, isl, NOW)
     row, _ = svc.view(w.teacher, isl)
     assert svc.version_json(row, v)["standards_status"] == "awaiting_official"
@@ -187,11 +187,11 @@ def test_plans_and_what_pupils_see(b2: B2) -> None:
 
 def test_exempt_pupils_do_not_see_that_subjects_lessons(b2: B2) -> None:
     svc, w = b2.lessons, b2.w
-    lid = _lesson(b2, "ex-1", subject="islamic", tags=False)
+    lid = _lesson(b2, "ex-1", subject="qatar_history", tags=False)
     svc.publish(w.teacher, lid, NOW)
     svc.plan(w.teacher, base.CLASS, lid, planned_for=TODAY, client_key="ex-p", now=NOW)
     me, other = w.pupils[0], w.pupils[1]
-    b2.exemptions.record(w.admin, me, subject="islamic", academic_year="2026-2027",
+    b2.exemptions.record(w.admin, me, subject="qatar_history", academic_year="2026-2027",
                          client_key="e-1", ministry_reference="MOEHE/2026/123")
     assert svc.pupil_lessons(me, base.CLASS, TODAY) == []
     assert len(svc.pupil_lessons(other, base.CLASS, TODAY)) == 1

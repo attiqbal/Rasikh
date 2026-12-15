@@ -44,3 +44,27 @@ official, starting with the standards that carry `review` reasons.
 
 Per-standard weights and prerequisite links in all four files are Rasikh's derivations
 (`unofficial_mapping`), for planning only, never a score.
+
+## qa-islamic-moehe-2012.json (B2)
+
+Islamic education, KG to Grade 12, from "Curriculum standards for the State of Qatar, Islam:
+grades K to 12" (Supreme Education Council, Education Institute, 1st edition 1433/2012; UNESDOC
+pf0000231885). This is the latest full official standards document found online. MoEHE set up a
+committee to review the Islamic standards in November 2018 and signed an agreement with Qatar
+University to redevelop the books in November 2023; no newer standards document is public.
+**Confirm with MoEHE which edition is in force before quoting it as current.** Built by
+`tools/extract_islamic_sec_2012.py` from a text copy of the PDF (SHA-256 in `source`).
+
+| What | Provenance | Notes |
+|---|---|---|
+| 6 domains, 29 general standards (strands), 352 grade standards | official, `machine_extracted` | Codes `IS.<KG\|G01..G12>.<strand>.<n>`, strand = domain*10 + number (11 = 1.1 tajweed); `source_number` keeps the document's number. |
+| Outcomes | official | The document's "مثل" performance-indicator examples (2,944). |
+| `review` reasons | — | 22 standards where the Quran-verse font came out garbled or the two printed copies differ: proof-read these first. The text layer scrambles word order in places. |
+| `prerequisites` | unofficial_mapping | Rasikh's derivation; never a score. |
+
+Islamic education is compulsory for Muslim pupils in private schools, KG to Grade 12.
+
+## Qatar History and Citizenship: tracked source gap (B2)
+
+`qa-qatar-history-placeholder.json` stays a placeholder with no standards. See
+`SOURCE_GAPS.md`.
