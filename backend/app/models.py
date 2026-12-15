@@ -21,6 +21,12 @@ from app.modules.standards import models as standards_models
 from app.modules.study_planner import models as study_planner_models
 from app.modules.thinking_skills import models as thinking_skills_models
 
+# --- b2031 B3 (assignments, gradebook, retrieval) ---
+from app.modules.assignments import models as assignments_models  # noqa: E402,I001
+from app.modules.gradebook import models as gradebook_models  # noqa: E402
+from app.modules.retrieval import models as retrieval_models  # noqa: E402
+# --- end B3 ---
+
 __all__ = [
     "ai_gateway_models",
     "assessment_models",
@@ -42,4 +48,9 @@ __all__ = [
     "standards_models",
     "study_planner_models",
     "thinking_skills_models",
+    # --- b2031 B3 ---
+    "assignments_models",
+    "gradebook_models",
+    "retrieval_models",
+    # --- end B3 ---
 ]
