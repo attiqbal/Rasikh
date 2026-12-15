@@ -20,7 +20,7 @@ Rules this service keeps (each has a test):
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID
 
@@ -29,8 +29,14 @@ from sqlalchemy.orm import Session
 
 from app.modules.evidence_pack import pack as pack_rules
 from app.modules.evidence_pack import sections
-from app.modules.evidence_pack.events import EvidenceEvent
-from app.modules.evidence_pack.models import Check, CheckResult, Pack
+from app.modules.evidence_pack import sink as profile_sink
+from app.modules.evidence_pack.events import (
+    EvidenceEvent,
+    EvidenceSource,
+    is_reported_evidence,
+    record_evidence,
+)
+from app.modules.evidence_pack.models import Check, CheckResult, Pack, ProfileEvent, SchoolEntry
 from app.modules.evidence_pack.outcomes import (
     MAX_STANDARDS,
     METHOD_VERSION,
@@ -48,7 +54,6 @@ from app.modules.evidence_pack.outcomes import (
 )
 from app.modules.evidence_pack.ports import (
     Directory,
-    EvidenceSink,
     PupilConsent,
     SelfReview,
     StandardInfo,
@@ -60,6 +65,7 @@ from app.modules.policy.resolve import resolve
 from app.modules.policy.stamp import effective
 from app.modules.policy.store import ScopeChain, SettingStore
 from app.modules.schools.service import SchoolClass
+from app.modules.standards import subjects as subject_codes
 from app.modules.standards.provenance import Provenance
 from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.query import scoped
@@ -67,6 +73,7 @@ from app.modules.tenancy.query import scoped
 LEADERS = (Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN)
 CORRECTION_WINDOW = timedelta(days=14)
 WEEK = timedelta(days=7)
+ORIGIN = "b7.result"  # origin_kind of the evidence events B7 hands on
 WORK_REF_KINDS = ("assignment_submission", "writing_draft", "portfolio_item", "project",
                   "other")
 
@@ -102,7 +109,6 @@ class EvidenceService:
     settings_store: SettingStore
     consent: PupilConsent
     standards: StandardsLookup
-    sink: EvidenceSink
     self_review: SelfReview | None = None
     _std_cache: dict[UUID, StandardInfo] = field(default_factory=dict)
 
@@ -137,7 +143,8 @@ class EvidenceService:
 
     def _int(self, key: str, chain: ScopeChain) -> int:
         v = self._setting(key, chain)
-        assert isinstance(v, int) and not isinstance(v, bool)
+        if not isinstance(v, int) or isinstance(v, bool):
+            raise TypeError(f"{key} is not a whole number")
         return v
 
     def _fingerprint(self, chain: ScopeChain) -> str:
@@ -261,10 +268,14 @@ class EvidenceService:
                           explained=r.explained.value if r.explained else None,
                           recorded_by=actor_id, recorded_at=now, supersedes_id=supersedes)
         self.db.add(row)
+        self.db.flush()
         s = score(r.outcome)
         if s is not None and check.voided_at is None:
-            self.sink.publish(EvidenceEvent(r.pupil_id, info[r.standard_id].code,
-                                            SOURCE_FOR[Kind(check.kind)].value, s, now))
+            record_evidence(self.db, [EvidenceEvent(
+                r.pupil_id, info[r.standard_id].code,
+                EvidenceSource(SOURCE_FOR[Kind(check.kind)].value), s, now,
+                organisation_id=check.organisation_id, origin_kind=ORIGIN, origin_id=row.id,
+                method=METHOD_VERSION)])
         return row
 
     def _check(self, check_id: UUID) -> Check:
@@ -297,6 +308,7 @@ class EvidenceService:
             return self._result_view(old)  # idempotent
         old.superseded_at = now
         self.db.flush()
+        profile_sink.retract(self.db, ORIGIN, [old.id])
         row = self._add_result(check, new, actor_id, now, self._std([old.standard_id]),
                                supersedes=old.id)
         self.db.flush()
@@ -313,6 +325,8 @@ class EvidenceService:
         if check.voided_at is None:
             check.voided_at, check.void_reason = now, reason
             self.db.flush()
+            profile_sink.retract(self.db, ORIGIN, self.db.scalars(
+                select(CheckResult.id).where(CheckResult.check_id == check.id)))
         return self._check_view(check)
 
     # ---- views -----------------------------------------------------------------------------
@@ -393,8 +407,10 @@ class EvidenceService:
 
     def profile_entries(self, org: UUID, class_id: UUID, pupil_id: UUID, subject: str,
                         audience: str) -> list[dict[str, Any]] | None:
-        """Teacher evidence for the learner profile: the latest judgement per standard, with
-        the teacher's next step. None when the audience may not see it. Never staff notes."""
+        """Reported evidence for the learner profile, from every stream (supervised and oral
+        checks, teacher marks, projects): the latest per standard, with the teacher's next step
+        where B7 holds one. None when the audience may not see it. Never staff notes, never
+        practice."""
         chain = self.directory.scope_chain(class_id)
         if audience == "pupil" and not self._setting("evidence.pupils_see_teacher_evidence",
                                                      chain):
@@ -402,14 +418,44 @@ class EvidenceService:
         if audience == "parent" and not self._setting("evidence.parents_see_teacher_evidence",
                                                       chain):
             return None
-        latest: dict[UUID, tuple[CheckResult, Check]] = {}
-        for r, ch in self._live(org, CheckResult.pupil_id == pupil_id, Check.subject == subject):
-            if r.outcome != Outcome.ABSENT.value:
-                latest[r.standard_id] = (r, ch)
-        return [{"standard_id": str(s), "outcome": r.outcome, "kind": ch.kind,
-                 "at": ch.held_at.isoformat(), "next_step": r.next_step,
-                 "source": "teacher", "method_version": ch.method_version}
-                for s, (r, ch) in sorted(latest.items(), key=lambda x: str(x[0]))]
+        latest: dict[str, ProfileEvent] = {}
+        for e in self.db.scalars(scoped(
+                select(ProfileEvent).where(ProfileEvent.pupil_id == pupil_id),
+                ProfileEvent.organisation_id, {org}).order_by(ProfileEvent.at, ProfileEvent.id)):
+            subj = subject_codes.subject_of_code(e.standard_code)
+            if is_reported_evidence(e.source) and subj is not None and subj.code == subject:
+                latest[e.standard_code] = e
+        steps: dict[UUID, CheckResult] = {}
+        ids = [e.origin_id for e in latest.values() if e.origin_kind == ORIGIN and e.origin_id]
+        if ids:
+            steps = {r.id: r for r in self.db.scalars(
+                select(CheckResult).where(CheckResult.id.in_(ids)))}
+        out = []
+        for code, e in sorted(latest.items()):
+            r = steps.get(e.origin_id) if e.origin_id else None
+            out.append({"standard_code": code, "source": e.source, "score": e.score,
+                        "at": e.at.isoformat(), "method": e.method,
+                        "outcome": r.outcome if r else None,
+                        "next_step": r.next_step if r else None})
+        return out
+
+    def class_profile_evidence(self, actor_id: UUID, class_id: UUID, subject: str
+                               ) -> dict[str, list[dict[str, Any]]]:
+        """For the teacher's profile view: each pupil's reported evidence (all streams)."""
+        c = self._require_teacher(actor_id, class_id)
+        return {str(p): self._staff_entries(c.organisation_id, p, subject)
+                for p in sorted(self.directory.pupils_in(class_id), key=str)}
+
+    def _staff_entries(self, org: UUID, pupil: UUID, subject: str) -> list[dict[str, Any]]:
+        latest: dict[str, ProfileEvent] = {}
+        for e in self.db.scalars(scoped(
+                select(ProfileEvent).where(ProfileEvent.pupil_id == pupil),
+                ProfileEvent.organisation_id, {org}).order_by(ProfileEvent.at, ProfileEvent.id)):
+            subj = subject_codes.subject_of_code(e.standard_code)
+            if is_reported_evidence(e.source) and subj is not None and subj.code == subject:
+                latest[e.standard_code] = e
+        return [{"standard_code": k, "source": e.source, "score": e.score,
+                 "at": e.at.isoformat()} for k, e in sorted(latest.items())]
 
     # ---- school evidence pack --------------------------------------------------------------
 
@@ -446,6 +492,8 @@ class EvidenceService:
         chain = self.directory.school_chain(organisation_id)
         min_n = self._int("evidence.pack_min_pupils", chain)
         rows, roster, std_counts = self._pack_rows(organisation_id, school_year)
+        events = self._pack_events(organisation_id, school_year)
+        entries = self._entries(organisation_id, school_year)
         review = (self.self_review.self_review_pack(actor_id, organisation_id, school_year)
                   if self.self_review is not None else {"domains": [], "unavailable": True})
         cmap = pack_rules.load_map()
@@ -459,7 +507,12 @@ class EvidenceService:
             rows, roster=roster, standards_in_grade=std_counts, min_n=min_n,
             self_review=review,
             connected=sections.build_all(self.db, organisation_id, school_year, min_n),
-            header=header, cmap=cmap)
+            header=header, cmap=cmap, events=events,
+            levels={e.code: int(e.level) for e in entries if e.kind == "criterion_level"
+                    and e.level is not None},
+            plan_text={e.code: e.text or "" for e in entries if e.kind == "plan_section"},
+            checklist={e.code: (e.status or "not_started", e.text or "") for e in entries
+                       if e.kind == "checklist"})
         p = Pack(client_key=client_key, organisation_id=organisation_id,
                  school_year=school_year, seq=seq, pack_version=PACK_VERSION,
                  map_version=cmap.version, settings_fingerprint=fp, content=content,
@@ -468,6 +521,91 @@ class EvidenceService:
         self.db.add(p)
         self.db.flush()
         return self._pack_view(p)
+
+    def _pack_events(self, org: UUID, school_year: int) -> list[pack_rules.Event]:
+        """Every evidence event of the school year (1 Aug to 31 Jul) on pupils of the school's
+        classes that year. The pack filters reported sources itself."""
+        start = datetime(school_year, 8, 1, tzinfo=UTC)
+        end = datetime(school_year + 1, 8, 1, tzinfo=UTC)
+        out = []
+        for e in self.db.scalars(scoped(
+                select(ProfileEvent).where(ProfileEvent.at >= start, ProfileEvent.at < end),
+                ProfileEvent.organisation_id, {org})):
+            subj = subject_codes.subject_of_code(e.standard_code)
+            out.append(pack_rules.Event(e.pupil_id, subj.code if subj else None, e.source))
+        return out
+
+    def _entries(self, org: UUID, school_year: int) -> list[SchoolEntry]:
+        return list(self.db.scalars(scoped(
+            select(SchoolEntry).where(SchoolEntry.school_year == school_year),
+            SchoolEntry.organisation_id, {org}).order_by(SchoolEntry.kind, SchoolEntry.code)))
+
+    def school_entries(self, actor_id: UUID, organisation_id: UUID, school_year: int
+                       ) -> dict[str, Any]:
+        """The school's levels, plan text and checklist answers, with their revisions, and the
+        lists of codes each kind accepts."""
+        self._require_leader(actor_id, organisation_id)
+        review = (self.self_review.self_review_pack(actor_id, organisation_id, school_year)
+                  if self.self_review is not None else {"domains": []})
+        return {"school_year": school_year,
+                "criteria": [{"code": c["code"], "en": c["en"], "ar": c["ar"]}
+                             for d in review.get("domains", ()) for c in d["criteria"]],
+                "scale": pack_rules.load_map().scale,
+                "plan_sections": pack_rules.load_plan()["sections"],
+                "checklist": pack_rules.load_checklist()["areas"],
+                "entries": [{"kind": e.kind, "code": e.code, "level": e.level,
+                             "status": e.status, "text": e.text, "revision": e.revision}
+                            for e in self._entries(organisation_id, school_year)]}
+
+    def save_entry(self, actor_id: UUID, organisation_id: UUID, school_year: int, *,
+                   kind: str, code: str, level: int | None, status: str | None,
+                   text: str | None, revision: int, now: datetime) -> dict[str, Any]:
+        """Save the school's own level, plan text or checklist answer. School leaders only.
+        `revision` is the one the writer started from, so two leaders cannot silently
+        overwrite each other."""
+        if not any(m.organisation_id == organisation_id and m.role is Role.SCHOOL_LEADER
+                   for m in self.directory.memberships_for(actor_id)):
+            raise Forbidden("school leaders only")
+        text = (text or "").strip() or None
+        if text is not None and len(text) > 4000:
+            raise Refused("at most 4,000 characters")
+        if kind == "criterion_level":
+            if level is None or not 1 <= level <= 4 or status is not None:
+                raise Refused("a criterion level is 1 to 4")
+            if self.self_review is not None and code not in {
+                    c["code"] for d in self.self_review.self_review_pack(
+                        actor_id, organisation_id, school_year).get("domains", ())
+                    for c in d["criteria"]}:
+                raise NotFound("criterion")
+        elif kind == "plan_section":
+            if code not in pack_rules.plan_codes() or level is not None or status is not None:
+                raise Refused("unknown plan section")
+        elif kind == "checklist":
+            if code not in pack_rules.checklist_codes() or level is not None or status not in (
+                    "in_place", "in_progress", "not_started", "not_applicable"):
+                raise Refused("unknown checklist item or status")
+        else:
+            raise Refused("unknown kind")
+        e = self.db.scalar(scoped(select(SchoolEntry).where(
+            SchoolEntry.school_year == school_year, SchoolEntry.kind == kind,
+            SchoolEntry.code == code), SchoolEntry.organisation_id, {organisation_id}))
+        if e is None:
+            if revision != 0:
+                raise Refused("someone else changed this: reload it")
+            e = SchoolEntry(organisation_id=organisation_id, school_year=school_year, kind=kind,
+                            code=code, level=level, status=status, text=text, revision=1,
+                            updated_by=actor_id, updated_at=now)
+            self.db.add(e)
+        elif (e.level, e.status, e.text) == (level, status, text):
+            pass  # idempotent
+        elif e.revision != revision:
+            raise Refused("someone else changed this: reload it")
+        else:
+            e.level, e.status, e.text = level, status, text
+            e.updated_by, e.updated_at, e.revision = actor_id, now, e.revision + 1
+        self.db.flush()
+        return {"kind": e.kind, "code": e.code, "level": e.level, "status": e.status,
+                "text": e.text, "revision": e.revision}
 
     @staticmethod
     def _pack_view(p: Pack, *, full: bool = True) -> dict[str, Any]:

@@ -1,7 +1,9 @@
-"""Supervised in-class and oral evidence, and the school evidence pack (Rasikh 2031, B7).
+"""Supervised in-class and oral evidence, the learner-profile evidence store, and the school
+evidence pack (Rasikh 2031, B7). See docs/architecture/EVIDENCE_PACK.md.
 
-Teachers record short supervised checks (in class, or an oral "explain your thinking" check)
-against Qatar standards. Each result feeds the pupil's learner profile as teacher evidence and,
-aggregated, the one-click school evidence pack for quality ratings. See
-docs/architecture/EVIDENCE_PACK.md.
+Importing the package binds B0's evidence sink to B7's store and registers B7's tables for
+PDPPL export and erase.
 """
+
+from app.modules.evidence_pack import privacy_hooks as _privacy  # noqa: F401
+from app.modules.evidence_pack import sink as _sink  # noqa: F401

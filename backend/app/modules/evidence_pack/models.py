@@ -79,7 +79,8 @@ class CheckResult(Base):
                         name="explained"),
         CheckConstraint("(outcome = 'absent') = (score is null)", name="absent_has_no_score"),
         CheckConstraint("(work_ref_kind is null) = (work_ref_id is null)", name="work_ref_pair"),
-        CheckConstraint("explained is null or work_ref_id is not null", name="explained_needs_work"),
+        CheckConstraint("explained is null or work_ref_id is not null",
+                        name="explained_needs_work"),
         Index("ix_evidence_check_results_pupil_standard", "pupil_id", "standard_id"),
         Index("uq_evidence_check_results_live", "check_id", "pupil_id", "standard_id",
               unique=True, postgresql_where="superseded_at is null"),
@@ -128,3 +129,61 @@ class Pack(Base):
     built_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+
+
+class ProfileEvent(Base):
+    """Every `contracts.evidence` event any stream hands on, kept for the learner profile and
+    the school evidence pack (B7 binds the contract's sink to this table). Practice events are
+    kept for the pupil's own study aids and are never reported (`is_reported_evidence`)."""
+
+    __tablename__ = "evidence_profile_events"
+    __table_args__ = (
+        CheckConstraint("source in ('practice','teacher','supervised','oral','project')",
+                        name="source"),
+        CheckConstraint("score between 0 and 1", name="score"),
+        Index("ix_evidence_profile_events_pupil_code", "pupil_id", "standard_code", "at"),
+        Index("uq_evidence_profile_events_origin", "origin_kind", "origin_id", "pupil_id",
+              "standard_code", unique=True, postgresql_where="origin_id is not null"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORGS), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL, ondelete="CASCADE"))
+    standard_code: Mapped[str] = mapped_column(String(48))
+    framework_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
+    source: Mapped[str] = mapped_column(String(12))
+    score: Mapped[float] = mapped_column(Float)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    origin_kind: Mapped[str | None] = mapped_column(String(32))
+    origin_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
+    method: Mapped[str | None] = mapped_column(String(32))
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+
+
+class SchoolEntry(Base):
+    """The school's own words and levels: its self-assessed level (1-4) per rating criterion,
+    its edits to drafted school educational plan sections, and its regulatory checklist
+    answers. Rasikh drafts; the school decides and submits (LIC-8)."""
+
+    __tablename__ = "evidence_school_entries"
+    __table_args__ = (
+        UniqueConstraint("organisation_id", "school_year", "kind", "code"),
+        CheckConstraint("kind in ('criterion_level','plan_section','checklist')", name="kind"),
+        CheckConstraint("level is null or level between 1 and 4", name="level"),
+        CheckConstraint("(kind = 'criterion_level') = (level is not null)",
+                        name="level_only_for_criteria"),
+        CheckConstraint("status is null or status in ('in_place','in_progress','not_started',"
+                        "'not_applicable')", name="status"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORGS), index=True)
+    school_year: Mapped[int] = mapped_column(SmallInteger)
+    kind: Mapped[str] = mapped_column(String(16))
+    code: Mapped[str] = mapped_column(String(16))
+    level: Mapped[int | None] = mapped_column(SmallInteger)
+    status: Mapped[str | None] = mapped_column(String(16))
+    text: Mapped[str | None] = mapped_column(String(4000))
+    revision: Mapped[int] = mapped_column(SmallInteger)
+    updated_by: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
