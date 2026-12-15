@@ -37,20 +37,24 @@ def test_evidence_score_is_a_share() -> None:
 
 
 def test_ai_is_refused_until_b9_binds_its_gate() -> None:
-    decision = ai_access.ai_allowed(None, uuid.uuid4(), uuid.uuid4(), "task_tutor")  # type: ignore[arg-type]
-    assert not decision
-    assert decision.reason is ai_access.AiRefusal.NOT_AVAILABLE
+    # B9 binds its gate when its module is imported; check the placeholder itself here.
+    with ai_access.ACCESS.override(ai_access._NotYetBound()):
+        decision = ai_access.ai_allowed(None, uuid.uuid4(), uuid.uuid4(), "task_tutor")  # type: ignore[arg-type]
+        assert not decision
+        assert decision.reason is ai_access.AiRefusal.NOT_AVAILABLE
+        assert "ai_access" in contracts.unbound()
     with testing.fake_ai_access(allow=True) as fake:
         assert ai_access.ai_allowed(None, None, None, ai_access.AiFeature.COPILOT)  # type: ignore[arg-type]
         assert fake.asked[0][2] is ai_access.AiFeature.COPILOT
-    assert "ai_access" in contracts.unbound()
 
 
 def test_safeguarding_flags_are_never_silently_dropped() -> None:
-    with pytest.raises(NotBound):
-        safeguarding.raise_flag(None, safeguarding.FlagSource.TEACHER, [uuid.uuid4()],  # type: ignore[arg-type]
-                                safeguarding.FlagReason.DISTRESS, None, organisation_id=ORG)
-    assert "safeguarding" in contracts.unbound()
+    # B6 binds the real queue when app.modules.safeguarding is imported; unbind it here.
+    with safeguarding.QUEUE.override(None):  # type: ignore[arg-type]
+        with pytest.raises(NotBound):
+            safeguarding.raise_flag(None, safeguarding.FlagSource.TEACHER, [uuid.uuid4()],  # type: ignore[arg-type]
+                                    safeguarding.FlagReason.DISTRESS, None, organisation_id=ORG)
+        assert "safeguarding" in contracts.unbound()
     ref = safeguarding.ExcerptRef("b5.message", uuid.uuid4())
     with testing.fake_safeguarding() as raised:
         first = safeguarding.raise_flag(None, "message", [uuid.uuid4()], "bullying", ref,  # type: ignore[arg-type]
@@ -61,8 +65,10 @@ def test_safeguarding_flags_are_never_silently_dropped() -> None:
 
 
 def test_notifications_dedupe_and_placeholder_drops() -> None:
-    receipt = notify.notifier(None).send(uuid.uuid4(), "b3.assignment_set", {"n": 1})  # type: ignore[arg-type]
-    assert receipt.id is None
+    # B5 binds the real notifier when its module is imported; check the placeholder here.
+    with notify.NOTIFIER.override(notify._NotYetBound):
+        receipt = notify.notifier(None).send(uuid.uuid4(), "b3.assignment_set", {"n": 1})  # type: ignore[arg-type]
+        assert receipt.id is None
     who = uuid.uuid4()
     with testing.fake_notifier() as sent:
         n = notify.notifier(None)  # type: ignore[arg-type]
