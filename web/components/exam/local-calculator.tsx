@@ -113,10 +113,11 @@ export function LocalCalculator({ note }: { note?: string }) {
         </button>
         <button
           onClick={() => setAngle(angle === "rad" ? "deg" : "rad")}
-          aria-label={angle === "rad" ? t("calc.radians") : t("calc.degrees")}
           className="min-h-10 rounded-md border border-border px-3 text-sm font-semibold"
         >
           {angle === "rad" ? "Rad" : "Deg"}
+          {/* After the visible text, so the name starts with what is on screen (WCAG 2.5.3). */}
+          <span className="sr-only"> {angle === "rad" ? t("calc.radians") : t("calc.degrees")}</span>
         </button>
       </div>
 
