@@ -40,6 +40,8 @@ CAPTION_MAX = 500
 COMMENT_MAX = 500
 FAMILY_NOTE_MAX = 300
 KINDS = ("photo", "audio", "video", "document", "note")
+# What the work is from: class learning, or life beyond lessons (QNV-6, NDS-11).
+AREAS = ("learning", "activity", "sport", "community_service", "arts")
 MEDIA = ("photo", "audio", "video")  # recordings or images of the child: need parent consent
 
 
@@ -49,6 +51,8 @@ class Item(Base):
         UniqueConstraint("pupil_id", "client_key", name="uq_portfolio_items_key"),
         CheckConstraint("kind in ('photo','audio','video','document','note')", name="kind"),
         CheckConstraint("status in ('pending','published','hidden')", name="status"),
+        CheckConstraint("area in ('learning','activity','sport','community_service','arts')",
+                        name="area"),
         CheckConstraint("added_by_role in ('teacher','pupil')", name="added_by_role"),
         CheckConstraint("caption_language is null or caption_language in ('ar','en')",
                         name="caption_language"),
@@ -62,6 +66,7 @@ class Item(Base):
     pupil_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey(PUPIL, ondelete="CASCADE"), index=True)
     kind: Mapped[str] = mapped_column(String(8))
+    area: Mapped[str] = mapped_column(String(20), default="learning", server_default="learning")
     file_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)  # contracts.files StoredFile.id
     caption: Mapped[str | None] = mapped_column(String(CAPTION_MAX))
     caption_language: Mapped[str | None] = mapped_column(String(2))
@@ -118,7 +123,8 @@ def _export_items(db: "Session", pupil_id: uuid.UUID) -> list[dict[str, Any]]:
     for it in db.scalars(select(Item).where(Item.pupil_id == pupil_id)
                          .order_by(Item.created_at)):
         notes = db.scalars(select(FamilyNote.body).where(FamilyNote.item_id == it.id))
-        out.append({"id": str(it.id), "kind": it.kind, "caption": it.caption,
+        out.append({"id": str(it.id), "kind": it.kind, "area": it.area,
+                    "caption": it.caption,
                     "standards": it.standard_ids, "teacher_comment": it.teacher_comment,
                     "status": it.status, "file_id": str(it.file_id) if it.file_id else None,
                     "created_at": it.created_at.isoformat(), "family_notes": list(notes)})

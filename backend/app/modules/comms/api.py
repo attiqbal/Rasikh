@@ -405,6 +405,7 @@ async def upload_portfolio_file(class_id: UUID, pupil_id: UUID, kind: Kind, requ
 
 class ItemIn(BaseModel):
     kind: Kind
+    area: Literal["learning", "activity", "sport", "community_service", "arts"] = "learning"
     file_id: UUID | None = None
     caption: str | None = Field(default=None, max_length=CAPTION_MAX)
     caption_language: Literal["ar", "en"] | None = None
@@ -419,7 +420,7 @@ def add_item(class_id: UUID, pupil_id: UUID, body: ItemIn, who: Me, port: Port,
         who.user.id, class_id, pupil_id, kind=body.kind, file_id=body.file_id,
         caption=body.caption, caption_language=body.caption_language,
         standard_ids=body.standard_ids, share_with_family=body.share_with_family,
-        client_key=key, now=clock()))
+        client_key=key, now=clock(), area=body.area))
     return {"id": str(it.id), "status": it.status}
 
 
@@ -471,6 +472,6 @@ def pupil_add(class_id: UUID, body: ItemIn, who: Me, port: Port, schools: School
         who.user.id, class_id, pupil, kind=body.kind, file_id=body.file_id,
         caption=body.caption, caption_language=body.caption_language,
         standard_ids=body.standard_ids, share_with_family=body.share_with_family,
-        client_key=key, now=clock(), as_pupil=True))
+        client_key=key, now=clock(), as_pupil=True, area=body.area))
     return {"id": str(it.id), "status": it.status}
 

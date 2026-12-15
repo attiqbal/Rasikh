@@ -387,7 +387,16 @@ def test_portfolio_consent_access_review_and_erasure(
                          caption="Built a strong bridge from straws", caption_language="en",
                          standard_ids=[w.standards[0]], share_with_family=True,
                          client_key="i1", now=NOW)
-    assert note.status == "published"
+    assert note.status == "published" and note.area == "learning"
+    service = port.add_item(w.teacher, base.CLASS, child, kind="note", file_id=None,
+                            caption="Helped at the Ramadan food drive", caption_language="en",
+                            standard_ids=[], share_with_family=True, client_key="i0",
+                            now=NOW, area="community_service")
+    assert service.area == "community_service"  # life beyond lessons counts too (QNV-6)
+    with pytest.raises(ps.Refused):
+        port.add_item(w.teacher, base.CLASS, child, kind="note", file_id=None, caption="x",
+                      caption_language="en", standard_ids=[], share_with_family=True,
+                      client_key="i9", now=NOW, area="ranking")
     assert port.set_media_consent(w.parent, child, True, NOW) == "given"
     with pytest.raises(ps.NotFound):
         port.set_media_consent(w.parent, other, True, NOW)  # not their child
@@ -402,7 +411,7 @@ def test_portfolio_consent_access_review_and_erasure(
                       client_key="i3", now=NOW)
     # The family sees their own child's published items, with short-lived links.
     fam = port.for_family(w.parent, child)
-    assert {i["id"] for i in fam["items"]} == {str(photo.id), str(note.id)}
+    assert {i["id"] for i in fam["items"]} == {str(photo.id), str(note.id), str(service.id)}
     shown = next(i for i in fam["items"] if i["id"] == str(photo.id))
     assert shown["file_url"].startswith("https://files.test/")
     with pytest.raises(ps.NotFound):
@@ -447,8 +456,8 @@ def test_portfolio_consent_access_review_and_erasure(
                   client_key="i4", now=NOW)
     entry = privacy.entry_for("portfolio_items")
     assert entry is not None and entry.export_fn and entry.erase_fn
-    assert len(entry.export_fn(session, child)) == 4
-    assert entry.erase_fn(session, child) == 4 and f2.id not in store.files
+    assert len(entry.export_fn(session, child)) == 5
+    assert entry.erase_fn(session, child) == 5 and f2.id not in store.files
 
 
 def test_every_b5_table_is_classified_and_pupil_tables_registered() -> None:

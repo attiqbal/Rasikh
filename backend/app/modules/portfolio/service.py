@@ -36,6 +36,7 @@ from app.modules.policy.registry import REGISTRY, Value
 from app.modules.policy.resolve import resolve
 from app.modules.policy.store import ScopeChain, SettingStore
 from app.modules.portfolio.models import (
+    AREAS,
     CAPTION_MAX,
     COMMENT_MAX,
     FAMILY_NOTE_MAX,
@@ -222,7 +223,7 @@ class PortfolioService:
     def add_item(self, actor_id: UUID, class_id: UUID, pupil_id: UUID, *, kind: str,
                  file_id: UUID | None, caption: str | None, caption_language: str | None,
                  standard_ids: Sequence[UUID], share_with_family: bool, client_key: str,
-                 now: datetime, as_pupil: bool = False) -> Item:
+                 now: datetime, as_pupil: bool = False, area: str = "learning") -> Item:
         """`as_pupil`: the pupil `pupil_id` (signed in as `actor_id`) adds their own work; it
         waits for the teacher. Otherwise a teacher adds it and the family sees it at once."""
         c, _ = self._adder(actor_id, class_id, pupil_id, as_pupil)
@@ -232,6 +233,8 @@ class PortfolioService:
             return existing
         if kind not in KINDS:
             raise Refused(f"kind must be one of {KINDS}")
+        if area not in AREAS:
+            raise Refused(f"area must be one of {AREAS}")
         text = _text(caption, "caption", CAPTION_MAX)
         if text is not None and caption_language not in ("ar", "en"):
             raise Refused("say which language the caption is in")
@@ -252,7 +255,7 @@ class PortfolioService:
         if len(standard_ids) > MAX_STANDARDS:
             raise Refused(f"tag at most {MAX_STANDARDS} standards")
         it = Item(organisation_id=c.organisation_id, class_id=class_id, pupil_id=pupil_id,
-                  kind=kind, file_id=file_id, caption=text,
+                  kind=kind, area=area, file_id=file_id, caption=text,
                   caption_language=caption_language if text else None,
                   standard_ids=[str(s) for s in dict.fromkeys(standard_ids)], added_by=actor_id,
                   added_by_role="pupil" if as_pupil else "teacher",
@@ -307,7 +310,7 @@ class PortfolioService:
         url = (self.store.get_signed_url(it.file_id, organisation_id=it.organisation_id)
                if it.file_id is not None else None)
         out: dict[str, Any] = {
-            "id": str(it.id), "kind": it.kind, "caption": it.caption,
+            "id": str(it.id), "kind": it.kind, "area": it.area, "caption": it.caption,
             "caption_language": it.caption_language, "standard_ids": it.standard_ids,
             "teacher_comment": it.teacher_comment, "file_url": url,
             "added_by": it.added_by_role, "created_at": it.created_at.isoformat()}
