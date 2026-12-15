@@ -11,3 +11,5 @@
 7885a09e7f463441b53d251df3c16de2468d798f:backend/app/modules/reading_fluency/benchmarks.py:generic-api-key:72
 7885a09e7f463441b53d251df3c16de2468d798f:content/reading_fluency/tools/build_placeholder_probes.py:generic-api-key:122
 7885a09e7f463441b53d251df3c16de2468d798f:content/reading_fluency/probes-placeholder-v1.json:generic-api-key:2
+# B12 (PR 35): a localStorage entry name ("rasikh.prefs.v1"), not a secret; renamed in the next commit.
+c5925ca2d309b1a0f3e15d4474b3c10dafe5ae2d:web/lib/preferences.ts:generic-api-key:14
