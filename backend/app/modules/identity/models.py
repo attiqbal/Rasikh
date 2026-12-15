@@ -189,7 +189,7 @@ class ConsentRecord(Base):
             "kind in ('terms','privacy','guardian_consent','ai_tutor','research','marketing')",
             name="kind",
         ),
-        CheckConstraint("method in ('email_link','in_app','support')", name="method"),
+        CheckConstraint("method in ('email_link','in_app','support','school')", name="method"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()

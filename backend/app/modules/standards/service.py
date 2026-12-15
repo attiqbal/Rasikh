@@ -254,3 +254,61 @@ class SqlStandardsService:
                 .order_by(m.Standard.grade, m.Standard.stream.nulls_first()))
         return [GradeCoverage(g, s, n, k) for g, s, n, k in self.db.execute(stmt).all()]
 
+
+
+# ---- B10 (Rasikh 2031): one read of a whole framework, for the CASE export ------------------
+
+@dataclass(frozen=True)
+class FrameworkExport:
+    """Everything a standards exchange format needs about one framework, read in a few queries.
+    Rows are plain tuples so the exporter does not depend on this module's models."""
+
+    framework: Framework
+    content_hash: str
+    loaded_at: str  # ISO time the file was first loaded
+    version: str
+    source: dict[str, Any]
+    domains: Sequence[tuple[str, str | None, str | None]]  # code, name_ar, name_en
+    strands: Sequence[tuple[str, int, str, str | None, str | None]]  # band, no, domain, ar, en
+    # code, grade, stream, band, strand number, text_ar, text_en
+    standards: Sequence[tuple[str, int, str | None, str, int, str | None, str | None]]
+    outcomes: Sequence[tuple[str, str, str | None, str | None]]  # standard, code, ar, en
+    prerequisites: Sequence[tuple[str, str]]  # (standard code, prerequisite code)
+
+
+def framework_export(db: Session, code: str) -> FrameworkExport | None:
+    fw = db.scalar(select(m.Framework).where(m.Framework.code == code))
+    if fw is None:
+        return None
+    domains = db.execute(select(m.Domain.code, m.Domain.name_ar, m.Domain.name_en)
+                         .where(m.Domain.framework_id == fw.id)
+                         .order_by(m.Domain.position)).all()
+    strands = db.execute(select(m.Strand.band, m.Strand.number, m.Domain.code, m.Strand.name_ar,
+                                m.Strand.name_en)
+                         .join(m.Domain, m.Domain.id == m.Strand.domain_id)
+                         .where(m.Strand.framework_id == fw.id)
+                         .order_by(m.Strand.band, m.Strand.number)).all()
+    standards = db.execute(select(m.Standard.code, m.Standard.grade, m.Standard.stream,
+                                  m.Strand.band, m.Strand.number, m.Standard.text_ar,
+                                  m.Standard.text_en)
+                           .join(m.Strand, m.Strand.id == m.Standard.strand_id)
+                           .where(m.Standard.framework_id == fw.id)
+                           .order_by(m.Standard.position)).all()
+    outcomes = db.execute(select(m.Standard.code, m.Outcome.code, m.Outcome.text_ar,
+                                 m.Outcome.text_en)
+                          .join(m.Standard, m.Standard.id == m.Outcome.standard_id)
+                          .where(m.Standard.framework_id == fw.id)
+                          .order_by(m.Standard.position, m.Outcome.number)).all()
+    pre_std = m.Standard.__table__.alias("pre_std")
+    prerequisites = db.execute(select(m.Standard.code, pre_std.c.code)
+                               .join(m.Prerequisite, m.Prerequisite.standard_id == m.Standard.id)
+                               .join(pre_std, pre_std.c.id == m.Prerequisite.prerequisite_id)
+                               .where(m.Standard.framework_id == fw.id)
+                               .order_by(m.Standard.code, pre_std.c.code)).all()
+    return FrameworkExport(
+        _framework(fw), fw.content_hash, fw.created_at.isoformat(), fw.version, fw.source or {},
+        [(r[0], r[1], r[2]) for r in domains],
+        [(r[0], r[1], r[2], r[3], r[4]) for r in strands],
+        [(r[0], r[1], r[2], r[3], r[4], r[5], r[6]) for r in standards],
+        [(r[0], r[1], r[2], r[3]) for r in outcomes],
+        [(r[0], r[1]) for r in prerequisites])

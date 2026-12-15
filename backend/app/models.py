@@ -5,8 +5,10 @@ from app.modules.admin_audit import models as audit_models
 from app.modules.ai_gateway import models as ai_gateway_models
 from app.modules.assessment import models as assessment_models
 from app.modules.billing import models as billing_models
+from app.modules.exam_prep import models as exam_prep_models
 from app.modules.feedback import models as feedback_models
 from app.modules.identity import models as identity_models
+from app.modules.interop import models as interop_models
 from app.modules.learn import models as learn_models
 from app.modules.learner_intelligence import models as learner_intelligence_models
 from app.modules.learning_loop import models as learning_loop_models
@@ -27,8 +29,10 @@ __all__ = [
     "audit_models",
     "billing_models",
     "core_models",
+    "exam_prep_models",
     "feedback_models",
     "identity_models",
+    "interop_models",
     "learn_models",
     "learner_intelligence_models",
     "learning_loop_models",
