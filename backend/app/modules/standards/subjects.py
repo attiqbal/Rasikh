@@ -48,7 +48,8 @@ SUBJECTS: dict[str, Subject] = {s.code: s for s in (
             "qa-computing-moehe-2018", "CS.", Status.LOADED),
     Subject("islamic", "التربية الإسلامية", "Islamic education", "qa-islamic-placeholder",
             "IS.", Status.AWAITING_OFFICIAL),
-    Subject("qatar_history", "تاريخ قطر", "Qatar history", "qa-qatar-history-placeholder",
+    Subject("qatar_history", "تاريخ قطر والمواطنة", "Qatar History and Citizenship",
+            "qa-qatar-history-placeholder",
             "QH.", Status.AWAITING_OFFICIAL),
 )}
 

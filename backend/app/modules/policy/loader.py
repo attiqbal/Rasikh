@@ -15,6 +15,9 @@ SETTINGS_MODULES = (
     "app.modules.readiness.settings",
     "app.modules.feedback.settings",
     "app.modules.national.settings",
+    # --- B2 (lessons and library) ---
+    "app.modules.policy.catalogue_b2",
+    # --- end B2 ---
 )
 
 

@@ -1,0 +1,73 @@
+{
+  "version": "rosenshine-v1",
+  "source": "Rosenshine, B. (2012). Principles of Instruction: Research-based strategies that all teachers should know. American Educator 36(1), 12-19, 39. EEF (2021) guidance on explicit instruction and modelling.",
+  "text_status": "draft_for_review",
+  "sections": [
+    {
+      "code": "review",
+      "core": true,
+      "suggested_minutes": 7,
+      "check_prompts": false,
+      "title": {"ar": "مراجعة يومية", "en": "Daily review"},
+      "guide": {
+        "ar": "ابدأ بخمس إلى ثماني دقائق لاسترجاع التعلّم السابق: أسئلة قصيرة يجيب عنها الجميع دون الرجوع إلى الكتاب.",
+        "en": "Start with five to eight minutes of recall of earlier learning: short questions everyone answers without looking at notes."
+      }
+    },
+    {
+      "code": "small_steps",
+      "core": true,
+      "suggested_minutes": 10,
+      "check_prompts": false,
+      "title": {"ar": "المادة الجديدة بخطوات صغيرة", "en": "New material in small steps"},
+      "guide": {
+        "ar": "قدّم المادة الجديدة بخطوات صغيرة مع تدريب قصير بعد كل خطوة، وقلّل ما يجب على الطلاب تذكّره في وقت واحد.",
+        "en": "Present new material in small steps, with a short practice after each one, and limit what pupils must hold in mind at once."
+      }
+    },
+    {
+      "code": "worked_example",
+      "core": true,
+      "suggested_minutes": 8,
+      "check_prompts": false,
+      "title": {"ar": "النمذجة بمثال محلول", "en": "Model with a worked example"},
+      "guide": {
+        "ar": "فكّر بصوت عالٍ وأنت تحلّ مثالاً كاملاً، ثم قدّم مثالاً محلولاً جزئياً يكمله الطلاب.",
+        "en": "Think aloud as you solve a full example, then give a partly solved one for pupils to finish."
+      }
+    },
+    {
+      "code": "check_everyone",
+      "core": true,
+      "suggested_minutes": 5,
+      "check_prompts": true,
+      "title": {"ar": "التحقق من فهم الجميع", "en": "Check everyone's understanding"},
+      "guide": {
+        "ar": "اطرح أسئلة يجيب عنها كل الطلاب في الوقت نفسه (سبورات صغيرة أو بطاقات، دون رفع الأيدي). أعد الشرح إذا أخطأ كثير منهم؛ الهدف أن يجيب نحو ثمانين في المئة إجابة صحيحة.",
+        "en": "Ask questions every pupil answers at the same time (mini whiteboards or cards, no hands up). Reteach if many are wrong; aim for about eight in ten correct."
+      }
+    },
+    {
+      "code": "guided_practice",
+      "core": false,
+      "suggested_minutes": 10,
+      "check_prompts": false,
+      "title": {"ar": "التدريب الموجَّه", "en": "Guided practice"},
+      "guide": {
+        "ar": "يتدرّب الطلاب بدعمك وتلميحاتك حتى تصبح إجاباتهم دقيقة، ثم يُسحب الدعم تدريجياً.",
+        "en": "Pupils practise with your support and prompts until they are accurate, then the support is taken away step by step."
+      }
+    },
+    {
+      "code": "independent_practice",
+      "core": true,
+      "suggested_minutes": 10,
+      "check_prompts": false,
+      "title": {"ar": "التدريب المستقل", "en": "Independent practice"},
+      "guide": {
+        "ar": "يتدرّب الطلاب وحدهم حتى يتقنوا. من هذا الجزء تُبنى الواجبات وتمارين الاسترجاع اللاحقة.",
+        "en": "Pupils practise on their own until fluent. Homework and later recall practice are built from this part."
+      }
+    }
+  ]
+}
