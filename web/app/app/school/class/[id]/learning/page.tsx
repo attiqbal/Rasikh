@@ -12,6 +12,7 @@ import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Note, StandardName, StudyAidNotes, day, when } from "@/components/rasikh";
 import { ThinkingSection } from "@/components/thinking-teacher";
+import { ClassLessonsSection } from "@/components/b2-lessons";
 import { FiguresRow, ReportHeader, StandardTitle, type Figures } from "@/components/report-bits";
 import { ApiError } from "@/lib/api";
 import {
@@ -34,6 +35,7 @@ export default function ClassLearning({ params }: { params: Promise<{ id: string
     <div className="flex flex-col gap-8">
       <Link href={`/app/school/class/${id}`} className="w-fit text-sm underline">{t("rasikh.teacher.backToClass")}</Link>
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("rasikh.teacher.title", { name: klass.name })}</h1>
+      <ClassLessonsSection classId={id} orgId={klass.organisation_id} />
       <Checks classId={id} names={names} />
       <ProfileSection classId={id} />
       <ThinkingSection classId={id} names={names} />
