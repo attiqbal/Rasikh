@@ -87,3 +87,29 @@ Common to all screens (B12): a Today view that shows each person only what matte
 | B9 | Class pulse: during a lesson, the teacher sees which misconceptions are appearing from pupils' answers; a Socratic tutor that speaks Arabic and never gives the answer first; copilot that carries out multi-step jobs after the teacher signs off |
 | B10 | Learner passport: a portable wallet of verified achievements (Open Badges); a scoped agent API so approved AI assistants can work with Rasikh under school control |
 | B11 | AI lab: safe, age-appropriate sandboxes where pupils train small models and test AI critically, inside the under-13 rules |
+
+## Fully digital, any device; ink is a first-class input (Atif, 15 Dec)
+
+Atif's picture: going to school should feel fully digital, the way a pupil with a tablet and pencil would experience it. That is an illustration, not a device rule. A laptop, a tablet with a stylus, a touch screen and a phone are all first-class, and printable packs keep paper possible. Each screen adapts to the device and input in hand: keyboard and mouse, touch, pen or voice. Pen ink is one first-class input among these, and where a pupil has a pencil it works everywhere. Writing by hand helps young pupils learn letters and remember content, so ink matters for learning, not only for looks.
+
+Rules for every pupil-facing screen:
+
+- **Every input works everywhere.** Keyboard, touch, voice and pen each work on every pupil task. Where a pen is present, any answer box, worksheet, maths step, diagram or Arabic letter can be written with the pencil. The teacher can require a particular input for a task (for example handwriting for letter formation); otherwise the pupil chooses.
+- **Handwriting in Arabic and English**, including Arabic letter forms, diacritics and right-to-left lines, and maths notation. Recognition runs on the device where possible. Recognised text is shown back to the pupil to confirm; recognition never marks anything by itself (invariant 1).
+- **Ink is the record.** Strokes are kept as vector data (format owned by B12, stored through `contracts.files`) so teachers see the working, not only the final answer. Handwriting is personal data: covered by the privacy hook and erase.
+- **Pen behaviour:** pressure and tilt where available, palm rejection, undo, lasso, eraser on the pen's back where the device supports it, zoom, low latency. Full keyboard use on laptops; touch targets at least 44 by 44 pixels; large-type mode for KG to Grade 2.
+- **Offline first.** Ink work saves locally and syncs later without loss; conflicts are shown, never overwritten silently.
+- **Wellbeing still applies:** time caps, quiet hours and no streak pressure; tasks can be printed and photographed back.
+
+Who builds what:
+
+| Stream | Device and ink work |
+|---|---|
+| B12 | The ink canvas component and stroke format, handwriting-recognition adapter, pen and touch design tokens, responsive layouts for laptop, tablet (portrait and landscape) and phone, keyboard shortcuts, large-type mode |
+| B2 | Lessons and worksheets as pages pupils can write on; teacher annotates slides live with the pencil |
+| B3 | Typed, ink and file submissions; ink or typed marking by teachers, working shown in the gradebook, photo-of-paper submission as fallback |
+| B7 | Supervised in-class checks answered on any device, typed or in ink, with recognition confirmed by the teacher |
+| B8 | Offline lesson packs with ink work that syncs on reconnect |
+| B9 | Tutor and class pulse read pupils' handwritten working (only where AI is allowed for that class and age) |
+| B11 | AI lab activities that pupils draw and write into, for example training a small model on their own handwritten digits, on device |
+| B2 (with the existing reading-fluency module) | Arabic letter-formation practice with stroke order for KG to Grade 3, teacher-confirmed |
