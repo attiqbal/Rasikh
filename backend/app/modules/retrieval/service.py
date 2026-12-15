@@ -45,7 +45,7 @@ class AssignmentsTaught:
         self.catalog = catalog
 
     def taught(self, class_id: UUID, since: date, until: date) -> Sequence[method.Taught]:
-        out = []
+        out: list[method.Taught] = []
         for a in self.catalog.for_class(class_id):
             if a.status == "draft":
                 continue
@@ -90,7 +90,8 @@ class RetrievalService:
             taught.extend(src.taught(class_id, start - timedelta(days=LOOKBACK_DAYS), start))
         chain = self.directory.scope_chain(class_id)
         size = self.loop.setting("retrieval.standards_per_set", chain)
-        assert isinstance(size, int)
+        if not isinstance(size, int) or isinstance(size, bool):
+            raise TypeError("retrieval.standards_per_set is not a whole number")
         weak = self.gradebook.weak_shares(class_id, self.catalog)
         return method.choose(taught, start, size, weak,
                              lambda sid: bool(self.standards.practice_items(sid)))

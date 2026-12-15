@@ -33,6 +33,7 @@ from app.modules.assignments.access import (
     require_staff,
 )
 from app.modules.assignments.ports import Directory, Standards
+from app.modules.contracts.privacy import log_access
 from app.modules.gradebook.models import REASON_MAX, AuditRow, Entry, Group
 from app.modules.learning_loop.service import LearningLoopService
 from app.modules.learning_loop.wellbeing import SCHOOL_TZ
@@ -115,8 +116,8 @@ def mastery(entries: Iterable[Entry],
         if a is None:
             continue
         if e.by_standard:
-            for sid, (pts, mx) in e.by_standard.items():
-                cell = out[e.pupil_id][UUID(sid)]
+            for key, (pts, mx) in e.by_standard.items():
+                cell = out[e.pupil_id][UUID(key)]
                 cell[0] += pts
                 cell[1] += mx
         else:
@@ -284,6 +285,8 @@ class GradebookService:
                                if e.assignment_id == a.id and e.status == "missing"),
                 "mean_percent": (round(sum(_pct(e.points, e.max_points) or 0 for e in marked)
                                        / len(marked)) if marked else None)}
+        log_access(self.db, viewer_id=actor_id, pupil_ids=pupils, what="b3.gradebook",
+                   organisation_id=c.organisation_id, object_id=class_id)
         return {"class_id": str(class_id), "bar_percent": bar,
                 "method_version": MASTERY_VERSION,
                 "assignments": [{"id": str(a.id), "title": a.title, "kind": a.kind,
@@ -300,6 +303,8 @@ class GradebookService:
                                   Entry.organisation_id, {c.organisation_id}))
         if e is None:
             raise NotFound("mark")
+        log_access(self.db, viewer_id=actor_id, pupil_ids=[e.pupil_id], what="b3.mark_history",
+                   organisation_id=c.organisation_id, object_id=entry_id)
         rows = self.db.scalars(scoped(select(AuditRow).where(AuditRow.entry_id == entry_id),
                                       AuditRow.organisation_id, {c.organisation_id})
                                .order_by(AuditRow.at, AuditRow.id))
@@ -332,6 +337,41 @@ class GradebookService:
         if self.loop.setting("gradebook.parents_see_marks", self._chain(class_id)) is not True:
             raise Forbidden("marks are not shown to parents at this school")
         return self._own_marks(c.organisation_id, class_id, pupil_id, catalog)
+
+    def _map(self, organisation_id: UUID, class_id: UUID, pupil_id: UUID,
+             catalog: AssignmentCatalog) -> dict[str, Any]:
+        infos = [a for a in catalog.for_class(class_id) if a.status != "draft"]
+        by_id = {a.id: a for a in infos}
+        mine = mastery(self._entries(organisation_id, class_id, [pupil_id]), by_id).get(
+            pupil_id, {})
+        bar = self.bar(class_id)
+        taught: dict[UUID, str] = {}
+        for a in infos:
+            for sid in a.standard_ids:
+                taught.setdefault(sid, a.subject)
+        nodes = []
+        for sid, subject in sorted(taught.items(), key=lambda kv: (kv[1], str(kv[0]))):
+            v = mine.get(sid)
+            state = ("not_yet" if v is None
+                     else "secure" if (_pct(*v) or 0) >= bar else "growing")
+            nodes.append({"standard_id": str(sid), "subject": subject, "state": state})
+        return {"method_version": MASTERY_VERSION, "standards": nodes,
+                "secure": sum(1 for n in nodes if n["state"] == "secure")}
+
+    def my_map(self, pupil_id: UUID, class_id: UUID,
+               catalog: AssignmentCatalog) -> dict[str, Any]:
+        """The pupil's knowledge map: every standard the class has worked on, as not yet,
+        growing or secure, from their own marked work. A map of their own growth: no numbers,
+        no other pupils, never a ranking."""
+        c = require_pupil(self.directory, pupil_id, class_id)
+        return self._map(c.organisation_id, class_id, pupil_id, catalog)
+
+    def child_map(self, parent_id: UUID, class_id: UUID, pupil_id: UUID,
+                  catalog: AssignmentCatalog) -> dict[str, Any]:
+        c = require_parent(self.directory, parent_id, pupil_id, class_id)
+        if self.loop.setting("gradebook.parents_see_marks", self._chain(class_id)) is not True:
+            raise Forbidden("marks are not shown to parents at this school")
+        return self._map(c.organisation_id, class_id, pupil_id, catalog)
 
     # ---- mastery, groups and competencies --------------------------------------------------
 

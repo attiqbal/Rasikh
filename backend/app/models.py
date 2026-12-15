@@ -4,8 +4,10 @@ from app.core import models as core_models
 from app.modules.admin_audit import models as audit_models
 from app.modules.ai_gateway import models as ai_gateway_models
 from app.modules.assessment import models as assessment_models
+from app.modules.assignments import models as assignments_models  # b2031 B3
 from app.modules.billing import models as billing_models
 from app.modules.feedback import models as feedback_models
+from app.modules.gradebook import models as gradebook_models  # b2031 B3
 from app.modules.identity import models as identity_models
 from app.modules.learn import models as learn_models
 from app.modules.learner_intelligence import models as learner_intelligence_models
@@ -15,17 +17,12 @@ from app.modules.question_bank import models as question_bank_models
 from app.modules.readiness import models as readiness_models
 from app.modules.reading_fluency import models as reading_fluency_models
 from app.modules.reports import models as reports_models
+from app.modules.retrieval import models as retrieval_models  # b2031 B3
 from app.modules.schools import models as schools_models
 from app.modules.scoring import models as scoring_models
 from app.modules.standards import models as standards_models
 from app.modules.study_planner import models as study_planner_models
 from app.modules.thinking_skills import models as thinking_skills_models
-
-# --- b2031 B3 (assignments, gradebook, retrieval) ---
-from app.modules.assignments import models as assignments_models  # noqa: E402,I001
-from app.modules.gradebook import models as gradebook_models  # noqa: E402
-from app.modules.retrieval import models as retrieval_models  # noqa: E402
-# --- end B3 ---
 
 __all__ = [
     "ai_gateway_models",

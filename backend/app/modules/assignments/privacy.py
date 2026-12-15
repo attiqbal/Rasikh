@@ -22,7 +22,6 @@ from app.modules.contracts import files as cfiles
 from app.modules.contracts.privacy import Classification, classify, register_personal_data
 
 
-
 def export_submissions(db: Session, pupil_id: UUID) -> Sequence[dict[str, Any]]:
     rows = db.scalars(select(Submission).where(Submission.pupil_id == pupil_id)
                       .order_by(Submission.created_at))
@@ -35,11 +34,11 @@ def export_submissions(db: Session, pupil_id: UUID) -> Sequence[dict[str, Any]]:
 def erase_submissions(db: Session, pupil_id: UUID) -> int:
     """Delete the pupil's submission files from the store, then the rows."""
     rows = list(db.scalars(select(Submission).where(Submission.pupil_id == pupil_id)))
-    store = cfiles.file_store(db) if any(s.file_ids for s in rows) else None
-    for s in rows:
-        for fid in s.file_ids:
-            assert store is not None
-            store.delete(UUID(fid), organisation_id=s.organisation_id, actor_id=None)
+    if any(s.file_ids for s in rows):
+        store = cfiles.file_store(db)
+        for s in rows:
+            for fid in s.file_ids:
+                    store.delete(UUID(fid), organisation_id=s.organisation_id, actor_id=None)
     db.execute(delete(Submission).where(Submission.pupil_id == pupil_id))
     return len(rows)
 
@@ -74,8 +73,18 @@ def erase_feedback(db: Session, pupil_id: UUID) -> int:
 register_personal_data("assignments_feedback", "pupil_id", export_feedback, erase_feedback)
 register_personal_data("assignments_next_step_responses", "pupil_id")
 
-classify("assignments_rubrics", Classification.C1, "kept while the school is a customer; no pupil data")
-classify("assignments_assignments", Classification.C1, "kept while the school is a customer; no pupil data")
-classify("assignments_submissions", Classification.C3, "kept while the pupil is at the school; erased with the pupil after privacy.pupil_retention_days_after_leaving or on consent withdrawal; files deleted from the store")
-classify("assignments_feedback", Classification.C3, "kept while the pupil is at the school; erased with the pupil after privacy.pupil_retention_days_after_leaving or on consent withdrawal")
-classify("assignments_next_step_responses", Classification.C3, "kept while the pupil is at the school; erased with the pupil after privacy.pupil_retention_days_after_leaving or on consent withdrawal")
+
+SCHOOL_KEEP = "kept while the school is a customer; no pupil data"
+PUPIL_KEEP = ("kept while the pupil is at the school; erased with the pupil after "
+              "privacy.pupil_retention_days_after_leaving or on consent withdrawal")
+
+classify("assignments_rubrics", Classification.C1,
+         SCHOOL_KEEP)
+classify("assignments_assignments", Classification.C1,
+         SCHOOL_KEEP)
+classify("assignments_submissions", Classification.C3,
+         PUPIL_KEEP + "; files deleted from the store")
+classify("assignments_feedback", Classification.C3,
+         PUPIL_KEEP)
+classify("assignments_next_step_responses", Classification.C3,
+         PUPIL_KEEP)

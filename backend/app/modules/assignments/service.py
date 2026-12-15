@@ -52,9 +52,10 @@ from app.modules.assignments.models import (
 )
 from app.modules.assignments.ports import READER, Directory, Standards
 from app.modules.contracts import files as cfiles
-from app.modules.contracts.ai_access import ai_allowed
+from app.modules.contracts.ai_access import AiFeature, ai_allowed
 from app.modules.contracts.evidence import EvidenceEvent, EvidenceSource, record_evidence
 from app.modules.contracts.notify import Urgency, notifier
+from app.modules.contracts.privacy import log_access
 from app.modules.contracts.standards_tags import tag_object
 from app.modules.gradebook.service import AssignmentInfo, GradebookService, Mark
 from app.modules.learning_loop.service import LearningLoopService
@@ -70,7 +71,6 @@ FILE_TYPES = ("image/jpeg", "image/png", "image/heic", "application/pdf",
 VOICE_TYPES = ("audio/mpeg", "audio/mp4", "audio/webm", "audio/ogg")
 VOICE_MAX_BYTES = 5 * 1024 * 1024  # about five minutes of speech
 READABLE_TYPES = ("image/jpeg", "image/png", "image/heic", "application/pdf")
-HANDWRITING_FEATURE = "handwriting_read"
 TAG_KIND = "b3.assignment"
 EVIDENCE_METHOD = "b3.mark-v1"
 
@@ -444,6 +444,11 @@ class AssignmentsService:
                         "submission": submission_json(s) if s else None})
         return out
 
+    def assignment_class(self, assignment_id: UUID) -> UUID | None:
+        """The class an assignment belongs to (for B9; no actor, the caller authorises)."""
+        a = self.db.get(Assignment, assignment_id)
+        return a.class_id if a is not None else None
+
     def task_for_pupil(self, assignment_id: UUID, pupil_id: UUID,
                        now: datetime) -> TaskText | None:
         """B9's read of a set task for the in-task tutor. None if the pupil cannot see it."""
@@ -574,6 +579,9 @@ class AssignmentsService:
         else:
             try:
                 require_staff(self.directory, viewer_id, a.class_id)
+                log_access(self.db, viewer_id=viewer_id, pupil_ids=[pupil_id],
+                           what="b3.submission_file", organisation_id=a.organisation_id,
+                           object_id=file_id)
             except Forbidden:
                 require_parent(self.directory, viewer_id, pupil_id, a.class_id)
         s = self._submission(a.id, pupil_id)
@@ -595,6 +603,9 @@ class AssignmentsService:
                                         if s else None),
                          "feedback": (feedback_json(f, self._responses(f.id), show_points=True)
                                       if f else None)})
+        log_access(self.db, viewer_id=actor_id, pupil_ids=list(self.directory.pupils_in(
+            a.class_id)), what="b3.submissions", organisation_id=a.organisation_id,
+            object_id=a.id)
         return {"assignment": assignment_json(a), "pupils": rows}
 
     def read_handwriting(self, actor_id: UUID, assignment_id: UUID, pupil_id: UUID,
@@ -608,10 +619,7 @@ class AssignmentsService:
             raise NotFound("file")
         if str(file_id) in s.transcripts:
             return {"file_id": str(file_id), **s.transcripts[str(file_id)]}
-        try:
-            decision = ai_allowed(self.db, a.class_id, pupil_id, HANDWRITING_FEATURE)
-        except ValueError:  # the feature is not in the AI gate yet: not available
-            raise Refused("reading handwriting is not available yet") from None
+        decision = ai_allowed(self.db, a.class_id, pupil_id, AiFeature.HANDWRITING_READ)
         if not decision:
             raise Refused(f"reading handwriting is not allowed here ({decision.reason})")
         stored = cfiles.file_store(self.db).get(file_id, organisation_id=a.organisation_id)
@@ -757,7 +765,8 @@ class AssignmentsService:
         if f.released_at is not None:
             return f
         s = self.db.get(Submission, f.submission_id)
-        assert s is not None
+        if s is None:
+            raise NotFound("submission")
         marked = marking.Marked(f.points, f.max_points,
                                 self._by_standard(a, f), dict(f.levels), f.method_version)
         self._release(actor_id, a, s, f, marked, now)
@@ -865,7 +874,8 @@ class AssignmentsService:
                                                                           parent=True)))
         return out
 
-    def respond(self, pupil_id: UUID, feedback_id: UUID, step: int, response: str) -> NextStepResponse:
+    def respond(self, pupil_id: UUID, feedback_id: UUID, step: int,
+                response: str) -> NextStepResponse:
         """The pupil says what they did about one next step. One answer per step; answering
         again returns the first answer (idempotent)."""
         f = self.db.get(Feedback, feedback_id)

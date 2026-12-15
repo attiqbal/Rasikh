@@ -51,6 +51,7 @@ def upgrade() -> None:
     sa.Column('title', sa.String(length=200), nullable=False),
     sa.Column('instructions', sa.Text(), nullable=False),
     sa.Column('standard_ids', postgresql.JSONB(astext_type=sa.Text()), nullable=False),
+    sa.Column('task_tags', postgresql.JSONB(astext_type=sa.Text()), server_default='[]', nullable=False),
     sa.Column('rubric_id', sa.Uuid(), nullable=True),
     sa.Column('max_points', sa.Integer(), nullable=True),
     sa.Column('response_types', postgresql.JSONB(astext_type=sa.Text()), nullable=False),
@@ -91,6 +92,7 @@ def upgrade() -> None:
     sa.Column('round', sa.SmallInteger(), server_default='1', nullable=False),
     sa.Column('text', sa.Text(), nullable=True),
     sa.Column('file_ids', postgresql.JSONB(astext_type=sa.Text()), server_default='[]', nullable=False),
+    sa.Column('transcripts', postgresql.JSONB(astext_type=sa.Text()), server_default='{}', nullable=False),
     sa.Column('late', sa.Boolean(), server_default='false', nullable=False),
     sa.Column('submitted_at', sa.DateTime(timezone=True), nullable=True),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
@@ -107,31 +109,6 @@ def upgrade() -> None:
     op.create_index(op.f('ix_assignments_submissions_assignment_id'), 'assignments_submissions', ['assignment_id'], unique=False)
     op.create_index(op.f('ix_assignments_submissions_organisation_id'), 'assignments_submissions', ['organisation_id'], unique=False)
     op.create_index(op.f('ix_assignments_submissions_pupil_id'), 'assignments_submissions', ['pupil_id'], unique=False)
-    op.create_table('gradebook_catch_up_groups',
-    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
-    sa.Column('organisation_id', sa.Uuid(), nullable=False),
-    sa.Column('class_id', sa.Uuid(), nullable=False),
-    sa.Column('standard_id', sa.Uuid(), nullable=False),
-    sa.Column('bar_percent', sa.SmallInteger(), nullable=False),
-    sa.Column('pupil_ids', postgresql.JSONB(astext_type=sa.Text()), nullable=False),
-    sa.Column('status', sa.String(length=6), nullable=False),
-    sa.Column('method_version', sa.String(length=16), nullable=False),
-    sa.Column('client_key', sa.String(length=64), nullable=False),
-    sa.Column('created_by', sa.Uuid(), nullable=False),
-    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
-    sa.Column('done_at', sa.DateTime(timezone=True), nullable=True),
-    sa.CheckConstraint("status in ('open','done')", name=op.f('ck_gradebook_catch_up_groups_status')),
-    sa.CheckConstraint('bar_percent between 50 and 100', name=op.f('ck_gradebook_catch_up_groups_bar')),
-    sa.CheckConstraint('jsonb_array_length(pupil_ids) >= 1', name=op.f('ck_gradebook_catch_up_groups_members')),
-    sa.ForeignKeyConstraint(['class_id'], ['schools_classes.id'], name=op.f('fk_gradebook_catch_up_groups_class_id_schools_classes')),
-    sa.ForeignKeyConstraint(['created_by'], ['identity_users.id'], name=op.f('fk_gradebook_catch_up_groups_created_by_identity_users')),
-    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_gradebook_catch_up_groups_organisation_id_schools_organisations')),
-    sa.ForeignKeyConstraint(['standard_id'], ['standards_standards.id'], name=op.f('fk_gradebook_catch_up_groups_standard_id_standards_standards')),
-    sa.PrimaryKeyConstraint('id', name=op.f('pk_gradebook_catch_up_groups')),
-    sa.UniqueConstraint('class_id', 'client_key', name='uq_gradebook_catch_up_groups_key')
-    )
-    op.create_index(op.f('ix_gradebook_catch_up_groups_class_id'), 'gradebook_catch_up_groups', ['class_id'], unique=False)
-    op.create_index(op.f('ix_gradebook_catch_up_groups_organisation_id'), 'gradebook_catch_up_groups', ['organisation_id'], unique=False)
     op.create_table('gradebook_entries',
     sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
     sa.Column('organisation_id', sa.Uuid(), nullable=False),
@@ -163,6 +140,33 @@ def upgrade() -> None:
     op.create_index(op.f('ix_gradebook_entries_class_id'), 'gradebook_entries', ['class_id'], unique=False)
     op.create_index(op.f('ix_gradebook_entries_organisation_id'), 'gradebook_entries', ['organisation_id'], unique=False)
     op.create_index(op.f('ix_gradebook_entries_pupil_id'), 'gradebook_entries', ['pupil_id'], unique=False)
+    op.create_table('gradebook_groups',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('organisation_id', sa.Uuid(), nullable=False),
+    sa.Column('class_id', sa.Uuid(), nullable=False),
+    sa.Column('kind', sa.String(length=10), nullable=False),
+    sa.Column('standard_id', sa.Uuid(), nullable=False),
+    sa.Column('bar_percent', sa.SmallInteger(), nullable=False),
+    sa.Column('pupil_ids', postgresql.JSONB(astext_type=sa.Text()), nullable=False),
+    sa.Column('status', sa.String(length=6), nullable=False),
+    sa.Column('method_version', sa.String(length=16), nullable=False),
+    sa.Column('client_key', sa.String(length=64), nullable=False),
+    sa.Column('created_by', sa.Uuid(), nullable=False),
+    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.Column('done_at', sa.DateTime(timezone=True), nullable=True),
+    sa.CheckConstraint("kind in ('catch_up','enrichment')", name=op.f('ck_gradebook_groups_kind')),
+    sa.CheckConstraint("status in ('open','done')", name=op.f('ck_gradebook_groups_status')),
+    sa.CheckConstraint('bar_percent between 50 and 100', name=op.f('ck_gradebook_groups_bar')),
+    sa.CheckConstraint('jsonb_array_length(pupil_ids) >= 1', name=op.f('ck_gradebook_groups_members')),
+    sa.ForeignKeyConstraint(['class_id'], ['schools_classes.id'], name=op.f('fk_gradebook_groups_class_id_schools_classes')),
+    sa.ForeignKeyConstraint(['created_by'], ['identity_users.id'], name=op.f('fk_gradebook_groups_created_by_identity_users')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_gradebook_groups_organisation_id_schools_organisations')),
+    sa.ForeignKeyConstraint(['standard_id'], ['standards_standards.id'], name=op.f('fk_gradebook_groups_standard_id_standards_standards')),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_gradebook_groups')),
+    sa.UniqueConstraint('class_id', 'client_key', name='uq_gradebook_groups_key')
+    )
+    op.create_index(op.f('ix_gradebook_groups_class_id'), 'gradebook_groups', ['class_id'], unique=False)
+    op.create_index(op.f('ix_gradebook_groups_organisation_id'), 'gradebook_groups', ['organisation_id'], unique=False)
     op.create_table('retrieval_sets',
     sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
     sa.Column('organisation_id', sa.Uuid(), nullable=False),
@@ -200,6 +204,7 @@ def upgrade() -> None:
     sa.Column('points', sa.Integer(), nullable=True),
     sa.Column('max_points', sa.Integer(), nullable=True),
     sa.Column('comment', sa.String(length=1000), nullable=True),
+    sa.Column('voice_file_id', sa.Uuid(), nullable=True),
     sa.Column('next_steps', postgresql.JSONB(astext_type=sa.Text()), nullable=False),
     sa.Column('method_version', sa.String(length=16), nullable=False),
     sa.Column('released_at', sa.DateTime(timezone=True), nullable=True),
@@ -281,14 +286,14 @@ def downgrade() -> None:
     op.drop_index(op.f('ix_retrieval_sets_organisation_id'), table_name='retrieval_sets')
     op.drop_index(op.f('ix_retrieval_sets_class_id'), table_name='retrieval_sets')
     op.drop_table('retrieval_sets')
+    op.drop_index(op.f('ix_gradebook_groups_organisation_id'), table_name='gradebook_groups')
+    op.drop_index(op.f('ix_gradebook_groups_class_id'), table_name='gradebook_groups')
+    op.drop_table('gradebook_groups')
     op.drop_index(op.f('ix_gradebook_entries_pupil_id'), table_name='gradebook_entries')
     op.drop_index(op.f('ix_gradebook_entries_organisation_id'), table_name='gradebook_entries')
     op.drop_index(op.f('ix_gradebook_entries_class_id'), table_name='gradebook_entries')
     op.drop_index(op.f('ix_gradebook_entries_assignment_id'), table_name='gradebook_entries')
     op.drop_table('gradebook_entries')
-    op.drop_index(op.f('ix_gradebook_catch_up_groups_organisation_id'), table_name='gradebook_catch_up_groups')
-    op.drop_index(op.f('ix_gradebook_catch_up_groups_class_id'), table_name='gradebook_catch_up_groups')
-    op.drop_table('gradebook_catch_up_groups')
     op.drop_index(op.f('ix_assignments_submissions_pupil_id'), table_name='assignments_submissions')
     op.drop_index(op.f('ix_assignments_submissions_organisation_id'), table_name='assignments_submissions')
     op.drop_index(op.f('ix_assignments_submissions_assignment_id'), table_name='assignments_submissions')

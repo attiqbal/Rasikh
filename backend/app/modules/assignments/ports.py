@@ -11,10 +11,10 @@ reads their tables.
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from typing import Protocol
+from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from uuid import UUID
 
 from app.modules.contracts._binding import Slot
 from app.modules.contracts.standards_tags import StandardTag
