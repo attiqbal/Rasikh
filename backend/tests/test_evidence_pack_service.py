@@ -378,3 +378,13 @@ def test_staff_views_of_pupil_evidence_are_access_logged(world: World) -> None:
         w.svc.check(w.teacher, uuid.UUID(str(out["check_id"])))
     assert [s.what for s in seen] == ["b7.class_evidence", "b7.check"]
     assert all(s.pupil_ids == (w.pupils[0],) for s in seen)
+
+
+def test_a_teacher_sees_the_grade_standards_with_placeholders_labelled(world: World) -> None:
+    w = world
+    out = w.svc.class_standards(w.teacher, w.klass, "arabic")
+    official = [s for s in out if not s["placeholder"]]
+    assert [s["standard_id"] for s in official][:4] == [str(i) for i in w.official]
+    assert {s["standard_id"] for s in out if s["placeholder"]} >= {str(i) for i in w.placeholder}
+    with pytest.raises(Forbidden):
+        w.svc.class_standards(w.other_teacher, w.klass, "arabic")

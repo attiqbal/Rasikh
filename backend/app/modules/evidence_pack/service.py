@@ -402,6 +402,15 @@ class EvidenceService:
                 "note": "Teacher judgements from supervised checks. Pupils are listed by id, "
                         "never ranked."}
 
+    def class_standards(self, actor_id: UUID, class_id: UUID, subject: str
+                        ) -> list[dict[str, Any]]:
+        """The standards a teacher can pick for a check: the class's grade in one subject.
+        Placeholder standards are labelled; their results are never reported."""
+        c = self._require_teacher(actor_id, class_id)
+        return [{"standard_id": str(s.id), "code": s.code, "title_ar": s.title_ar,
+                 "title_en": s.title_en, "placeholder": s.provenance is not Provenance.OFFICIAL}
+                for s in self.standards.for_grade(subject, c.grade)]
+
     def check(self, actor_id: UUID, check_id: UUID) -> dict[str, Any]:
         c = self._check(check_id)
         self._require_teacher(actor_id, c.class_id)

@@ -98,6 +98,13 @@ def class_evidence(class_id: UUID, who: Me, svc: Svc,
     return _call(lambda: svc.class_evidence(who.user.id, class_id, subject))
 
 
+@router.get("/classes/{class_id}/standards")
+def class_standards(class_id: UUID, who: Me, svc: Svc,
+                    subject: Annotated[str, Query(max_length=24)] = "arabic"
+                    ) -> list[dict[str, Any]]:
+    return _call(lambda: svc.class_standards(who.user.id, class_id, subject))
+
+
 @router.get("/checks/{check_id}")
 def get_check(check_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
     return _call(lambda: svc.check(who.user.id, check_id))

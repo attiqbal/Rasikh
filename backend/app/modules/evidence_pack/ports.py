@@ -4,8 +4,6 @@ another module's tables.
 - `Directory`: WS3's schools service (memberships, classes, rosters, teachers, parent links).
 - `PupilConsent`: WS3's pupil rows: a pupil's data is kept only while the school may hold it.
 - `StandardsLookup`: WS2's standards (code, grade, subject, provenance).
-- `EvidenceSink`: B0's `contracts.evidence` (see `events.py`): every live result is published
-  as an `EvidenceEvent` so the learner profile and later streams read one shape.
 - `SelfReview`: WS5's self-review pack (rating criteria, the school's own words).
 """
 
@@ -16,7 +14,6 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
-from app.modules.evidence_pack.events import EvidenceEvent
 from app.modules.policy.store import ScopeChain
 from app.modules.schools import models as schools_models
 from app.modules.schools.service import NotFound as SchoolNotFound
@@ -57,10 +54,7 @@ class StandardInfo:
 class StandardsLookup(Protocol):
     def info(self, ids: Iterable[UUID]) -> dict[UUID, StandardInfo]: ...
     def count_for_grade(self, subject: str, grade: int) -> int: ...
-
-
-class EvidenceSink(Protocol):
-    def publish(self, event: EvidenceEvent) -> None: ...
+    def for_grade(self, subject: str, grade: int) -> list[StandardInfo]: ...
 
 
 class SelfReview(Protocol):
@@ -147,12 +141,16 @@ class SqlStandardsLookup:
                    if f.provenance is Provenance.OFFICIAL)
 
 
-class NoSink:
-    """Until B0's evidence contract lands, events are kept in memory per request (tests read
-    them). After B0 merges, the API wires B0's sink instead."""
-
-    def __init__(self) -> None:
-        self.events: list[EvidenceEvent] = []
-
-    def publish(self, event: EvidenceEvent) -> None:
-        self.events.append(event)
+    def for_grade(self, subject: str, grade: int) -> list[StandardInfo]:
+        """Every standard of a subject and grade, official frameworks first."""
+        try:
+            subj = subjects.get(subject)
+        except subjects.UnknownSubject:
+            return []
+        out = []
+        for f in sorted(self.standards.frameworks_for(subj.code),
+                        key=lambda f: (f.provenance is not Provenance.OFFICIAL, f.code)):
+            for st in self.standards.standards_for(f.id, grade):
+                out.append(StandardInfo(st.id, st.code, st.grade, subj.code, f.provenance,
+                                        st.title_ar, st.title_en))
+        return out
