@@ -489,6 +489,21 @@ class EvidenceService:
                                          Pack.organisation_id, {organisation_id}))
         if existing is not None:
             return self._pack_view(existing)
+        seq = (self.db.scalar(scoped(select(func.max(Pack.seq)).where(
+            Pack.school_year == school_year), Pack.organisation_id, {organisation_id})) or 0) + 1
+        content, fp, map_version = self._assemble(actor_id, organisation_id, school_year, now,
+                                                  version=seq)
+        p = Pack(client_key=client_key, organisation_id=organisation_id,
+                 school_year=school_year, seq=seq, pack_version=PACK_VERSION,
+                 map_version=map_version, settings_fingerprint=fp, content=content,
+                 sha256=pack_rules.digest(content), status="built", built_by=actor_id,
+                 built_at=now)
+        self.db.add(p)
+        self.db.flush()
+        return self._pack_view(p)
+
+    def _assemble(self, actor_id: UUID, organisation_id: UUID, school_year: int,
+                  now: datetime, *, version: int | None) -> tuple[dict[str, Any], str, str]:
         chain = self.directory.school_chain(organisation_id)
         min_n = self._int("evidence.pack_min_pupils", chain)
         rows, roster, std_counts = self._pack_rows(organisation_id, school_year)
@@ -498,11 +513,9 @@ class EvidenceService:
                   if self.self_review is not None else {"domains": [], "unavailable": True})
         cmap = pack_rules.load_map()
         org = self.directory.organisation(organisation_id)
-        seq = (self.db.scalar(scoped(select(func.max(Pack.seq)).where(
-            Pack.school_year == school_year), Pack.organisation_id, {organisation_id})) or 0) + 1
         fp = self._fingerprint(chain)
         header = {"school": org.name if org else "", "school_year": school_year,
-                  "version": seq, "built_at": now.isoformat(), "settings_fingerprint": fp}
+                  "version": version, "built_at": now.isoformat(), "settings_fingerprint": fp}
         content = pack_rules.build(
             rows, roster=roster, standards_in_grade=std_counts, min_n=min_n,
             self_review=review,
@@ -513,14 +526,22 @@ class EvidenceService:
             plan_text={e.code: e.text or "" for e in entries if e.kind == "plan_section"},
             checklist={e.code: (e.status or "not_started", e.text or "") for e in entries
                        if e.kind == "checklist"})
-        p = Pack(client_key=client_key, organisation_id=organisation_id,
-                 school_year=school_year, seq=seq, pack_version=PACK_VERSION,
-                 map_version=cmap.version, settings_fingerprint=fp, content=content,
-                 sha256=pack_rules.digest(content), status="built", built_by=actor_id,
-                 built_at=now)
-        self.db.add(p)
-        self.db.flush()
-        return self._pack_view(p)
+        return content, fp, cmap.version
+
+    def readiness_tracker(self, actor_id: UUID, organisation_id: UUID, school_year: int,
+                          now: datetime) -> dict[str, Any]:
+        """The live rating-readiness tracker: the pack as it would be built now, not stored.
+        Per criterion: evidence held, gaps, the school's own level. Never a predicted rating."""
+        self._require_leader(actor_id, organisation_id)
+        content, _, _ = self._assemble(actor_id, organisation_id, school_year, now,
+                                       version=None)
+        return {"live": True, "school_year": school_year, "built_at": now.isoformat(),
+                "criteria": content["criteria"], "criteria_count": content["criteria_count"],
+                "gaps": content["gaps"], "school_rating": content["school_rating"],
+                "criteria_map": content["criteria_map"],
+                "regulatory_checklist": content["regulatory_checklist"],
+                "connected_sections": {k: v.get("status") for k, v in
+                                       content["connected_sections"].items()}}
 
     def _pack_events(self, org: UUID, school_year: int) -> list[pack_rules.Event]:
         """Every evidence event of the school year (1 Aug to 31 Jul) on pupils of the school's

@@ -185,3 +185,10 @@ def save_entry(org_id: UUID, kind: Literal["criterion_level", "plan_section", "c
     return _call(lambda: svc.save_entry(
         who.user.id, org_id, body.school_year, kind=kind, code=code, level=body.level,
         status=body.status, text=body.text, revision=body.revision, now=clock()))
+
+
+@router.get("/orgs/{org_id}/tracker")
+def readiness_tracker(org_id: UUID, school_year: SchoolYear, who: Me, svc: Svc, clock: Clock
+                      ) -> dict[str, Any]:
+    """Live rating-readiness tracker against the 16 national identity criteria."""
+    return _call(lambda: svc.readiness_tracker(who.user.id, org_id, school_year, clock()))

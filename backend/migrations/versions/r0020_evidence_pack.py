@@ -68,7 +68,7 @@ def upgrade() -> None:
     sa.CheckConstraint('cardinality(standard_ids) between 1 and 5', name=op.f(f'ck_{t}_standards_count')),
     _fk(t, 'organisation_id', 'schools_organisations'), _fk(t, 'teacher_id', 'identity_users'),
     _pk(t),
-    sa.UniqueConstraint('organisation_id', 'client_key', name=op.f(f'uq_{t}_organisation_id')),
+    sa.UniqueConstraint('organisation_id', 'client_key', name=op.f(f'uq_{t}_organisation_id_client_key')),
     )
     op.create_index(op.f(f'ix_{t}_organisation_id'), t, ['organisation_id'])
     op.create_index(op.f(f'ix_{t}_class_id'), t, ['class_id'])
@@ -126,8 +126,8 @@ def upgrade() -> None:
     sa.CheckConstraint("status in ('built','withdrawn')", name=op.f(f'ck_{t}_status')),
     _fk(t, 'organisation_id', 'schools_organisations'), _fk(t, 'built_by', 'identity_users'),
     _pk(t),
-    sa.UniqueConstraint('organisation_id', 'client_key', name=op.f(f'uq_{t}_organisation_id')),
-    sa.UniqueConstraint('organisation_id', 'school_year', 'seq', name=op.f(f'uq_{t}_organisation_id_school_year')),
+    sa.UniqueConstraint('organisation_id', 'client_key', name=op.f(f'uq_{t}_organisation_id_client_key')),
+    sa.UniqueConstraint('organisation_id', 'school_year', 'seq', name=op.f(f'uq_{t}_organisation_id_school_year_seq')),
     )
     op.create_index(op.f(f'ix_{t}_organisation_id'), t, ['organisation_id'])
 
@@ -173,7 +173,7 @@ def upgrade() -> None:
     sa.CheckConstraint("status is null or status in ('in_place','in_progress','not_started','not_applicable')", name=op.f(f'ck_{t}_status')),
     _fk(t, 'organisation_id', 'schools_organisations'), _fk(t, 'updated_by', 'identity_users'),
     _pk(t),
-    sa.UniqueConstraint('organisation_id', 'school_year', 'kind', 'code', name=op.f(f'uq_{t}_organisation_id_school_year')),
+    sa.UniqueConstraint('organisation_id', 'school_year', 'kind', 'code', name=op.f(f'uq_{t}_organisation_id_school_year_kind_code')),
     )
     op.create_index(op.f(f'ix_{t}_organisation_id'), t, ['organisation_id'])
 
