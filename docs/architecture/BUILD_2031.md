@@ -11,11 +11,14 @@ Design: "Rasikh 2031: target design" (https://claude.ai/artifact/NoFhrTUQdC2pQi2
 ## Merge plan (to avoid rework)
 
 1. **Contracts first (B0, within the first hours).** B0 lands `app/modules/contracts` with the shared interfaces below, as a small PR merged into `rasikh-2031` before anything else. Other streams code against these signatures from the start; they never import another stream's module internals.
-2. **Merge order into `rasikh-2031`:** B0, B1, B4, B2, B3, B6, B5, B7, B8, B9, B10. A stream may merge out of order only if it depends on nothing unmerged.
+2. **Merge order into `rasikh-2031`:** B0, B1, B4, B2, B11, B3, B6, B5, B7, B8, B9, B10. A stream may merge out of order only if it depends on nothing unmerged.
 3. **Integration cadence:** the integration thread merges each green draft PR into `rasikh-2031` as soon as its turn comes (merge commit, never squash or rebase of other people's commits). After each merge, every open stream runs `git merge origin/rasikh-2031` into its own branch within a few hours, not only at the end. No rebasing of shared branches.
 4. **Migrations:** each stream owns exactly the number reserved in `RASIKH_MIGRATIONS.md` (r0013-r0023). Write it with `down_revision = "r0012"`. When merging `rasikh-2031` into your branch, change only your own `down_revision` to the current head. Single-head CI must pass before merge.
 5. **Shared files** (edit only by appending, in your own clearly marked block, and expect merge conflicts there to be trivial): `backend/app/main.py` router list, `backend/pyproject.toml` import-linter contracts, `web/messages/{en,ar}.json` (keys prefixed with your stream id, for example `b3.`), `app/modules/policy` setting registry (one file per stream: `policy/catalogue_<id>.py`, imported from the registry).
 6. **Done means:** backend and web checks from CLAUDE.md pass, i18n lint passes, WCAG 2.2 AA checked on new screens in Arabic and English, PDPPL export and erase cover your new tables (register with the B0 privacy hook).
+   - **Every new table, in its models file:** `classify("<table>", Classification.C0|C1|C2|C3, "<retention rule in words>")` from `app.modules.contracts.privacy` (NCSA levels: C3 children's data, welfare, health, credentials; C2 staff personal data and school operations; C1 configuration, reference data, aggregates; C0 public). DATA-6.
+   - **Every table holding a pupil's or a person's data:** `register_personal_data("<table>", "<column>", export_fn=None, erase_fn=None, keyed_by="pupil"|"user")`. Give `erase_fn` when erasing must also remove files from the store or keep an anonymised aggregate. DATA-2.
+   - `tests/test_privacy_registry.py` (B0) fails for any unclassified table and for any table with a `pupil_id` column or a foreign key to `schools_pupils` that is not registered. Test against fakes in `app.modules.contracts.testing`.
 7. When all streams are in, one PR `rasikh-2031` into `claude/rasikh-consolidated` (or main, if PR 31 has merged by then) goes to Atif for review.
 
 ## Shared contracts (B0 owns; others consume)
@@ -44,6 +47,7 @@ Design: "Rasikh 2031: target design" (https://claude.ai/artifact/NoFhrTUQdC2pQi2
 | B8 | L3 | Closure mode workflow, meeting-provider adapters (Zoom, Microsoft Teams, Google Meet, plus manual link), attendance reconciliation, printable and offline lesson packs | `continuity`, `meetings` | r0021 |
 | B9 | L4 | Teacher copilot drafts, class-level AI allow/restrict (D4), tutor mode inside set tasks with logs, ask-this-lesson with citations, Arabic quality tests, explained early-warning flags | `ai_gateway` additions, `copilot`, `early_warning` | r0022 |
 | B10 | L5 | AI-literacy standards strand, LTI 1.3, QTI 3 import/export, CASE export, Open Badges 3.0, qualifying-exam preparation on Examutor's engine (D3), scoped agent API | `interop`, `exam_prep` | r0023 |
+| B11 | L1 | AI as a KG-12 subject (Atif, 15 Dec): standards framework, scope and sequence, hands-on activities within the under-13 AI rules. Owns the AI-literacy standards; B2's cross-subject AI tags map to B11 codes, and B10 no longer builds an AI-literacy strand | `content/standards/qa-ai-*.json`, `content/curriculum/ai/`, `docs/architecture/AI_SUBJECT.md`, one append-only line for subject `ai` (prefix `AI.`) in `standards/subjects.py` | none |
 
 Streams that need another stream's feature before it merges use the contract and a fake in tests; they never wait.
 
