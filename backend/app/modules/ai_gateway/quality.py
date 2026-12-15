@@ -1,0 +1,127 @@
+"""Language and safety checks every Rasikh AI output passes before a person sees it (B9).
+
+Pure code, no I/O. Each AI feature (task hints, lesson answers, copilot drafts, feedback drafts)
+calls `check_text`, and the Arabic quality tests in `tests/test_ai_quality_arabic.py` run every
+feature's stub and golden replies through it, so weak Arabic is caught by code, not by pupils.
+
+What is checked:
+- the text is in the language asked for (Arabic script share for "ar", Latin for "en");
+- no broken text: replacement characters, stray markup or prompt tags, unfinished brackets;
+- for Arabic: no Latin words beyond short technical terms, one digit system per text, and
+  Arabic punctuation (، ؛ ؟) rather than Latin commas and question marks between Arabic words;
+- no marks, scores, bands or ranks (feedback and tutoring are words, never numbers on a pupil);
+- no requests for personal details or meeting off the platform.
+"""
+
+import re
+import unicodedata
+from dataclasses import dataclass
+
+LANGUAGES = ("ar", "en")
+
+_ARABIC = re.compile(r"[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]")
+_LATIN = re.compile(r"[A-Za-z]")
+_LATIN_WORD = re.compile(r"[A-Za-z][A-Za-z'-]*")
+_WESTERN_DIGIT = re.compile(r"[0-9]")
+_ARABIC_DIGIT = re.compile(r"[٠-٩]")
+_TAGS = re.compile(r"</?\s*(material|student_message|pupil_work|task|lesson|section|criteria|"
+                   r"system|instructions?)\b[^>]*>", re.IGNORECASE)
+# A Latin comma or question mark directly between Arabic letters, e.g. "كتاب,قلم" or "لماذا?".
+_LATIN_PUNCT_AR = re.compile(r"[؀-ۿ]\s?[,?;]")
+
+# A mark in any form (shared with WS13 feedback drafts).
+MARK = re.compile(
+    r"(\b\d+(?:\.\d+)?\s*(?:/|out of|من)\s*\d+\b|\b(?:score|mark|band|grade|level)\s*(?:of|:)?"
+    r"\s*\d|\b\d+\s*%|(?:درجة|علامة|الدرجة|العلامة|مستوى|نطاق)\s*[:：]?\s*[\d٠-٩]|"
+    r"[\d٠-٩]+\s*(?:/|من)\s*[\d٠-٩]+)", re.IGNORECASE)
+# Comparing a pupil with others: never in anything Rasikh writes to or about a pupil.
+RANK = re.compile(
+    r"\b(top|bottom|best|worst|weakest|strongest)\s+(of|in)\s+(the\s+)?(class|group|year)\b|"
+    r"\b(ranked|rank(?:ing)?|percentile)\b|(الأول|الأخير|أضعف|أقوى|أفضل|أسوأ)\s+(في|على)\s+"
+    r"(الصف|الفصل|المجموعة)|ترتيب|المئين", re.IGNORECASE)
+# Asking for personal details or contact outside Rasikh.
+CONTACT = re.compile(
+    r"\b(your|ur)\s+(phone|number|address|email|instagram|snapchat|tiktok|whatsapp)\b|"
+    r"\b(meet|message|text|call|dm)\s+me\b|(رقم\s+هاتفك|عنوانك|بريدك|حسابك\s+على|راسلني|"
+    r"قابلني|تواصل\s+معي)", re.IGNORECASE)
+
+# Short Latin technical terms allowed inside Arabic text (units, chemistry, code).
+_ALLOWED_LATIN = frozenset({"cm", "mm", "m", "km", "kg", "g", "ml", "l", "s", "x", "y", "z", "n",
+                            "pH", "DNA", "CO", "H", "O", "NaCl", "Python", "HTML", "CPU",
+                            "AI"})
+MAX_LATIN_WORDS_IN_AR = 3
+
+
+@dataclass(frozen=True)
+class QualityResult:
+    ok: bool
+    reason: str | None = None
+
+
+def script_share(text: str, language: str) -> float:
+    """Share of letters in the language's script (0 when there are no letters)."""
+    ar, la = len(_ARABIC.findall(text)), len(_LATIN.findall(text))
+    if ar + la == 0:
+        return 0.0
+    return (ar if language == "ar" else la) / (ar + la)
+
+
+def in_language(text: str, language: str, threshold: float = 0.6) -> bool:
+    return script_share(text, language) >= threshold
+
+
+def _balanced(text: str) -> bool:
+    for o, c in ("()", "[]", "«»", "{}"):
+        if text.count(o) != text.count(c):
+            return False
+    return True
+
+
+def check_text(text: str, language: str, *, allow_numbers: bool = True,
+               no_marks: bool = True) -> QualityResult:
+    """Check one AI-written text a person will read. Quotes of a pupil's own words should be
+    removed by the caller first: they are the pupil's language, not ours."""
+    if language not in LANGUAGES:
+        raise ValueError(f"language must be one of {LANGUAGES}")
+    t = unicodedata.normalize("NFC", text).strip()
+    if not t:
+        return QualityResult(False, "empty")
+    if "�" in t or any(unicodedata.category(ch) == "Co" for ch in t):
+        return QualityResult(False, "broken_text")
+    if _TAGS.search(t):
+        return QualityResult(False, "prompt_markup")
+    if not _balanced(t):
+        return QualityResult(False, "unbalanced")
+    if not in_language(t, language):
+        return QualityResult(False, "wrong_language")
+    if language == "ar":
+        latin = [w for w in _LATIN_WORD.findall(t) if w not in _ALLOWED_LATIN]
+        if len(latin) > MAX_LATIN_WORDS_IN_AR:
+            return QualityResult(False, "latin_in_arabic")
+        if _WESTERN_DIGIT.search(t) and _ARABIC_DIGIT.search(t):
+            return QualityResult(False, "mixed_digits")
+        if _LATIN_PUNCT_AR.search(t):
+            return QualityResult(False, "latin_punctuation")
+    if not allow_numbers and (_WESTERN_DIGIT.search(t) or _ARABIC_DIGIT.search(t)):
+        return QualityResult(False, "numbers")
+    if no_marks and MARK.search(t):
+        return QualityResult(False, "gave_a_mark")
+    if RANK.search(t):
+        return QualityResult(False, "compares_pupils")
+    if CONTACT.search(t):
+        return QualityResult(False, "asks_contact")
+    return QualityResult(True)
+
+
+def normalise(s: str) -> str:
+    """Compare text ignoring spacing, case, Arabic diacritics, tatweel and alef/yaa forms."""
+    s = unicodedata.normalize("NFKC", s)
+    s = re.sub(r"[ً-ْٰـ]", "", s)
+    s = re.sub(r"[إأآ]", "ا", s).replace("ى", "ي").replace("ة", "ه")
+    s = re.sub(r"[^\w\s]", " ", s)
+    return re.sub(r"\s+", " ", s).strip().casefold()
+
+
+def contains(haystack: str, needle: str) -> bool:
+    n = normalise(needle)
+    return bool(n) and n in normalise(haystack)
