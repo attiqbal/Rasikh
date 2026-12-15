@@ -126,6 +126,25 @@ class Settings(BaseSettings):
     # Rate limiting: "memory" (single process, dev/tests) or "redis".
     rate_limit_backend: str = "memory"
 
+    # ---- B0 (Rasikh 2031) files: begin ----
+    # Uploaded files (lessons, submissions, portfolios). "local" keeps bytes on disk under
+    # files_local_dir (development and tests). "s3" talks to an S3-compatible bucket: in
+    # production a bucket in the Doha region (Google Cloud me-central1 through its
+    # S3-compatible XML API, with HMAC keys), because pupils' data is special-nature data under
+    # PDPPL Art. 16 and stays in Qatar. Outside development the region must be in
+    # files_allowed_regions, or the store refuses to start (docs/compliance/DATA_RESIDENCY.md).
+    files_backend: str = "local"
+    files_local_dir: str = "var/files"
+    files_endpoint: str = "https://storage.googleapis.com"
+    files_bucket: str = ""
+    files_region: str = "me-central1"
+    files_allowed_regions: list[str] = ["me-central1"]
+    files_access_key: str = ""  # secret: set only through the environment, never committed
+    files_secret_key: str = ""  # secret: set only through the environment, never committed
+    # Signs download links for the local backend. Must be set outside development.
+    files_url_signing_key: str = ""  # secret: set only through the environment
+    # ---- B0 (Rasikh 2031) files: end ----
+
     @property
     def cookie_secure(self) -> bool:
         return self.env != "development"
