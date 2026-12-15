@@ -28,6 +28,7 @@ from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base, created_at_col, uuid_pk
+from app.modules.contracts.privacy import Classification, classify, register_personal_data
 
 USERS = "identity_users.id"
 ORGS = "schools_organisations.id"
@@ -187,3 +188,19 @@ class SchoolEntry(Base):
     revision: Mapped[int] = mapped_column(SmallInteger)
     updated_by: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+# ---- data classification and PDPPL export/erase (B0 contracts.privacy) ---------------------
+classify("evidence_checks", Classification.C2,
+         "school operations: kept while the school uses Rasikh; deleted with the school")
+classify("evidence_check_results", Classification.C3,
+         "children's data: kept while the pupil is on roll; erased on consent withdrawal, "
+         "leaving, or the school's retention end")
+classify("evidence_profile_events", Classification.C3,
+         "children's data: kept while the pupil is on roll; erased with the pupil")
+classify("evidence_school_entries", Classification.C2,
+         "school's own self-review text: kept for the licence cycle (5 years)")
+classify("evidence_packs", Classification.C2,
+         "aggregates only, no pupil data: kept for the licence cycle (5 years)")
+register_personal_data("evidence_check_results", "pupil_id")
+register_personal_data("evidence_profile_events", "pupil_id")
