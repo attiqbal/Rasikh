@@ -30,7 +30,9 @@ import uuid
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import TYPE_CHECKING, Any, Literal
+from typing import TYPE_CHECKING, Any, Literal, Protocol
+
+from app.modules.contracts._binding import Slot
 
 if TYPE_CHECKING:
     from sqlalchemy.orm import Session
@@ -112,3 +114,34 @@ def classification_of(table: str) -> TableClass | None:
 
 def classified() -> list[TableClass]:
     return list(_CLASSES.values())
+
+
+# ---- who saw this child's data (the parent and pupil privacy view, B0 signature feature) ----
+# Any screen or export that shows a member of staff (or anyone but the pupil and their linked
+# parents) a pupil's personal data logs it once per view, with the pupils shown:
+#
+#     log_access(db, viewer_id=teacher, pupil_ids=[p.id for p in shown], what="b3.gradebook",
+#                organisation_id=org)
+#
+# `what` is "<stream>.<screen or export>" in plain words the privacy view can translate. A list
+# view of a whole class logs the class's pupils once. Repeated views of the same thing by the
+# same person within an hour are folded into one entry by the implementation. Never pass names.
+
+
+class AccessLog(Protocol):
+    def log_access(self, db: "Session", *, viewer_id: uuid.UUID,
+                   pupil_ids: Sequence[uuid.UUID], what: str,
+                   organisation_id: uuid.UUID | None = None,
+                   object_id: uuid.UUID | None = None) -> None: ...
+
+
+ACCESS_LOG: Slot[AccessLog] = Slot("privacy_access_log",
+                                   default="app.modules.privacy.access:DB_ACCESS_LOG")
+
+
+def log_access(db: "Session", *, viewer_id: uuid.UUID, pupil_ids: Sequence[uuid.UUID],
+               what: str, organisation_id: uuid.UUID | None = None,
+               object_id: uuid.UUID | None = None) -> None:
+    if pupil_ids:
+        ACCESS_LOG.get().log_access(db, viewer_id=viewer_id, pupil_ids=pupil_ids, what=what,
+                                    organisation_id=organisation_id, object_id=object_id)
