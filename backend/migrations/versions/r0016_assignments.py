@@ -235,7 +235,7 @@ def upgrade() -> None:
     sa.Column('after', postgresql.JSONB(astext_type=sa.Text()), nullable=False),
     sa.Column('reason', sa.String(length=300), nullable=True),
     sa.Column('actor_id', sa.Uuid(), nullable=False),
-    sa.Column('at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.Column('at', sa.DateTime(timezone=True), server_default=sa.text('clock_timestamp()'), nullable=False),
     sa.CheckConstraint("action in ('create','change')", name=op.f('ck_gradebook_audit_action')),
     sa.ForeignKeyConstraint(['actor_id'], ['identity_users.id'], name=op.f('fk_gradebook_audit_actor_id_identity_users')),
     sa.ForeignKeyConstraint(['entry_id'], ['gradebook_entries.id'], name=op.f('fk_gradebook_audit_entry_id_gradebook_entries')),

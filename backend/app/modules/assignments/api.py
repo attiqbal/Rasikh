@@ -12,7 +12,7 @@ from datetime import datetime
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -216,12 +216,23 @@ def give_feedback(assignment_id: UUID, pupil_id: UUID, body: FeedbackIn, who: Me
     return feedback_json(f, [], show_points=True)
 
 
+async def _body(request: Request) -> tuple[bytes, str]:
+    """Uploads are the raw bytes of one file, with its type in Content-Type (no multipart)."""
+    data = bytearray()
+    async for chunk in request.stream():
+        data.extend(chunk)
+        if len(data) > MAX_UPLOAD:
+            raise HTTPException(413, "File too large")
+    ctype = request.headers.get("content-type", "").split(";")[0].strip().lower()
+    return bytes(data), ctype
+
+
 @router.post("/feedback/{feedback_id}/voice")
 async def attach_voice(feedback_id: UUID, who: Me, b3: B3Dep,
-                       file: Annotated[UploadFile, File()]) -> dict[str, Any]:
-    data = await file.read(MAX_UPLOAD + 1)
-    f = call(lambda: b3.assignments.attach_voice(
-        who.user.id, feedback_id, content_type=file.content_type or "", data=data))
+                       request: Request) -> dict[str, Any]:
+    data, ctype = await _body(request)
+    f = call(lambda: b3.assignments.attach_voice(who.user.id, feedback_id, content_type=ctype,
+                                                 data=data))
     return feedback_json(f, [], show_points=True)
 
 
@@ -283,16 +294,14 @@ def save_draft(assignment_id: UUID, body: DraftIn, who: Me, b3: B3Dep, schools: 
 
 @router.post("/{assignment_id}/me/files", status_code=201)
 async def attach_file(assignment_id: UUID, who: Me, b3: B3Dep, schools: SchoolsDep,
-                      clock: Clock, file: Annotated[UploadFile, File()],
-                      name: Annotated[str | None, Form(max_length=120)] = None
+                      clock: Clock, request: Request,
+                      name: Annotated[str, Query(min_length=1, max_length=120)] = "file"
                       ) -> dict[str, Any]:
     pupil = pupil_of(who, schools)
-    data = await file.read(MAX_UPLOAD + 1)
-    if len(data) > MAX_UPLOAD:
-        raise HTTPException(413, "File too large")
+    data, ctype = await _body(request)
     return submission_json(call(lambda: b3.assignments.attach_file(
-        pupil, who.user.id, assignment_id, filename=name or file.filename or "file",
-        content_type=file.content_type or "", data=data, now=clock())))
+        pupil, who.user.id, assignment_id, filename=name, content_type=ctype, data=data,
+        now=clock())))
 
 
 @router.delete("/{assignment_id}/me/files/{file_id}")

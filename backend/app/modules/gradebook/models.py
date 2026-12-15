@@ -24,6 +24,7 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     Uuid,
+    func,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
@@ -85,7 +86,9 @@ class AuditRow(Base):
     after: Mapped[dict[str, Any]] = mapped_column(JSONB)
     reason: Mapped[str | None] = mapped_column(String(REASON_MAX))
     actor_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
-    at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    # clock_timestamp(), not now(): several changes in one transaction keep their order.
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True),
+                                         server_default=func.clock_timestamp())
 
 
 class Group(Base):
