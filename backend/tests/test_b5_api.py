@@ -107,8 +107,8 @@ def test_surveys_over_http(world: World, client: TestClient, session: Session,
     from app.modules.tenancy.scopes import Level
     from tests.test_learner_profile_service import _set
     w, child = world, world.pupils[0]
-    _set(w, "feedback.surveys_allowed", Level.NATION, base.NATION, True)
-    _set(w, "feedback.surveys", Level.SCHOOL, base.SCHOOL, True)
+    _set(w, "surveys.allowed", Level.NATION, base.NATION, True)
+    _set(w, "surveys.enabled", Level.SCHOOL, base.SCHOOL, True)
     a = _staff_login(client, session, w.admin)
     r = client.post(f"{API}/schools/{base.SCHOOL}/surveys", headers=_idem(a), json={
         "audience": "parents", "opens_at": NOW.isoformat(),

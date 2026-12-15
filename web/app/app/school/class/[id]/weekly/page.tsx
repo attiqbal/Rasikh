@@ -5,7 +5,8 @@
 
 import { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Button, Card, ErrorNote } from "@/components/ui";
+import { ErrorNote } from "@/components/ui";
+import { Btn, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import { familyApi, SUBJECTS, type ClassWeek, type LabelledStandard } from "@/lib/family";
@@ -34,20 +35,20 @@ export default function ClassWeekly({ params }: { params: Promise<{ id: string }
         </select>
       </label>
       <ErrorNote message={error} />
-      {done && <p role="status">{done}</p>}
+      {done && <p role="status" aria-live="polite">{done}</p>}
       <div className="flex flex-wrap gap-3">
-        <Button variant="ghost" onClick={() => familyApi.build(id, subject).then(setWeek, fail)}>{t("b5.weekly.draft")}</Button>
-        <Button disabled={drafts.length === 0} onClick={() => familyApi.approve(id, drafts.map((m) => m.id)).then((r) => {
+        <Btn tone="outline" onClick={() => familyApi.build(id, subject).then(setWeek, fail)}>{t("b5.weekly.draft")}</Btn>
+        <Btn disabled={drafts.length === 0} onClick={() => familyApi.approve(id, drafts.map((m) => m.id)).then((r) => {
           setDone(t("b5.weekly.approved", { n: r.approved }));
           return familyApi.classWeek(id, subject).then(setWeek);
-        }, fail)}>{t("b5.weekly.approveAll", { n: drafts.length })}</Button>
+        }, fail)}>{t("b5.weekly.approveAll", { n: drafts.length })}</Btn>
       </div>
       {!week ? <p className="text-muted-foreground">{t("common.loading")}</p> : week.messages.length === 0 ? (
         <p className="text-muted-foreground">{t("b5.weekly.none")}</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {week.messages.map((m) => (
-            <li key={m.id}><Card>
+            <li key={m.id}><Surface className="p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold text-heading">{m.pupil_name}</h2>
                 <span className="text-sm">{t(`b5.status.${m.status ?? "draft"}`)}</span>
@@ -56,9 +57,9 @@ export default function ClassWeekly({ params }: { params: Promise<{ id: string }
               <p className="text-sm">{t("b5.week.nextSteps")} {m.next_steps.map(label).join("، ") || "—"}</p>
               {m.tip && <p className="text-sm">{t("b5.week.atHome")} {locale === "ar" ? m.tip.ar : m.tip.en}</p>}
               {m.status === "draft" && (
-                <Button variant="accent" className="mt-2" onClick={() => familyApi.skip(m.id).then(() => familyApi.classWeek(id, subject).then(setWeek), fail)}>{t("b5.weekly.skip")}</Button>
+                <Btn tone="quiet" className="mt-2" onClick={() => familyApi.skip(m.id).then(() => familyApi.classWeek(id, subject).then(setWeek), fail)}>{t("b5.weekly.skip")}</Btn>
               )}
-            </Card></li>
+            </Surface></li>
           ))}
         </ul>
       )}

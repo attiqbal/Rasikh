@@ -41,11 +41,11 @@ def test_surveys_are_off_until_authority_and_school_both_turn_them_on(
     w, svc = world, _svc(world, session)
     with pytest.raises(sv.Refused):
         _open(w, svc, "parents", "s0")
-    _set(w, "feedback.surveys", Level.SCHOOL, base.SCHOOL, True)
+    _set(w, "surveys.enabled", Level.SCHOOL, base.SCHOOL, True)
     assert not svc.enabled(base.SCHOOL)  # the school alone cannot turn them on
     with pytest.raises(sv.Refused):
         _open(w, svc, "parents", "s0")
-    _set(w, "feedback.surveys_allowed", Level.NATION, base.NATION, True)
+    _set(w, "surveys.allowed", Level.NATION, base.NATION, True)
     assert svc.enabled(base.SCHOOL)
     with pytest.raises(sv.NotFound):  # leaders only
         svc.open_survey(w.teacher, base.SCHOOL, audience="parents", opens_at=NOW,
@@ -61,9 +61,9 @@ def test_surveys_are_off_until_authority_and_school_both_turn_them_on(
 def test_parent_answers_are_counts_only_and_hidden_below_the_minimum_group(
         world: World, session: Session) -> None:
     w, svc = world, _svc(world, session)
-    _set(w, "feedback.surveys_allowed", Level.NATION, base.NATION, True)
-    _set(w, "feedback.min_group", Level.NATION, base.NATION, 5)
-    _set(w, "feedback.surveys", Level.SCHOOL, base.SCHOOL, True)
+    _set(w, "surveys.allowed", Level.NATION, base.NATION, True)
+    _set(w, "surveys.min_group", Level.NATION, base.NATION, 5)
+    _set(w, "surveys.enabled", Level.SCHOOL, base.SCHOOL, True)
     s = _open(w, svc, "parents", "p1")
     todo = svc.for_parent(w.parent, [base.SCHOOL], NOW)
     assert [t["id"] for t in todo] == [str(s.id)]
@@ -116,8 +116,8 @@ def test_parent_answers_are_counts_only_and_hidden_below_the_minimum_group(
 
 def test_pupils_under_13_need_a_parents_survey_consent(world: World, session: Session) -> None:
     w, svc = world, _svc(world, session)
-    _set(w, "feedback.surveys_allowed", Level.NATION, base.NATION, True)
-    _set(w, "feedback.surveys", Level.SCHOOL, base.SCHOOL, True)
+    _set(w, "surveys.allowed", Level.NATION, base.NATION, True)
+    _set(w, "surveys.enabled", Level.SCHOOL, base.SCHOOL, True)
     s = _open(w, svc, "pupils", "u1")
     assert s.criterion == "4.2"
     child = w.pupils[0]  # grade 5, linked to w.parent

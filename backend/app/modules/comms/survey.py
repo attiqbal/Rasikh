@@ -2,11 +2,11 @@
 4.2 (communicating with pupils and responding to their views) and 4.4 (the same for parents).
 
 Safety rules kept by code (each tested):
-- off unless the authority allows surveys (`feedback.surveys_allowed`) and the school turns them
-  on (`feedback.surveys`);
+- off unless the authority allows surveys (`surveys.allowed`) and the school turns them
+  on (`surveys.enabled`);
 - answers become counts per item and value straight away; no row links a person to an answer;
 - no free text;
-- results stay hidden until `feedback.min_group` people have answered;
+- results stay hidden until `surveys.min_group` people have answered;
 - pupils in grade 7 or below (treated as under 13) answer only with a parent's survey consent;
 - only school leaders see results, and only as aggregates.
 """
@@ -96,11 +96,11 @@ class SurveyService:
             key, self.directory.school_chain(org))).value
 
     def enabled(self, org: UUID) -> bool:
-        return (self._setting("feedback.surveys_allowed", org) is True
-                and self._setting("feedback.surveys", org) is True)
+        return (self._setting("surveys.allowed", org) is True
+                and self._setting("surveys.enabled", org) is True)
 
     def _min_group(self, org: UUID) -> int:
-        v = self._setting("feedback.min_group", org)
+        v = self._setting("surveys.min_group", org)
         return max(5, v if isinstance(v, int) else 10)
 
     def _leader(self, actor_id: UUID, org: UUID) -> None:
@@ -179,7 +179,7 @@ class SurveyService:
                                       for s in self._open(o, "parents", now)])
 
     def pupil_may_answer(self, pupil_id: UUID, org: UUID, grade: int) -> bool:
-        floor = self._setting("feedback.pupil_min_grade", org)
+        floor = self._setting("surveys.pupil_min_grade", org)
         if grade < (floor if isinstance(floor, int) else 4):
             return False
         return grade > UNDER_13_MAX_GRADE or self.consent(pupil_id) == "give"

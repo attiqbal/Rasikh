@@ -6,7 +6,8 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { ErrorNote, useTabTitle } from "@/components/ui";
+import { Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { familyApi, type FamilyWeek, type LabelledStandard } from "@/lib/family";
 
@@ -28,7 +29,7 @@ export default function ChildWeek({ params }: { params: Promise<{ id: string }> 
     <div className="flex flex-col gap-6">
       <Link href={`/app/child/${id}`} className="w-fit text-sm underline">{t("b5.week.back")}</Link>
       <h1 className="font-display text-4xl leading-tight">{t("b5.week.heading", { name: week.pupil_name ?? "" })}</h1>
-      <Card>
+      <Surface className="p-5">
         <h2 className="text-xl font-semibold text-heading">{t("b5.week.fromTeacher")}</h2>
         {!msg ? <p className="mt-2 text-muted-foreground">{t("b5.week.noMessage")}</p> : (
           <div className="mt-3 flex flex-col gap-3">
@@ -48,15 +49,15 @@ export default function ChildWeek({ params }: { params: Promise<{ id: string }> 
             {msg.note_translated_by_ai && <p className="text-sm text-muted-foreground">{t("b5.week.aiTranslated")}</p>}
           </div>
         )}
-      </Card>
-      <Card>
+      </Surface>
+      <Surface className="p-5">
         <ul className="flex flex-col gap-2">
           <li>{t("b5.week.portfolioAdded", { n: week.portfolio.added_this_week })}</li>
           <li>{t("b5.week.noticesUnread", { n: week.notices_unread })}</li>
           {week.notices_to_acknowledge > 0 && <li className="font-semibold">{t("b5.week.noticesToAck", { n: week.notices_to_acknowledge })}</li>}
           <li>{t("b5.week.messagesUnread", { n: week.messages_unread })}</li>
         </ul>
-      </Card>
+      </Surface>
     </div>
   );
 }
