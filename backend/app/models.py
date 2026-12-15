@@ -11,8 +11,8 @@ from app.modules.comms import models as comms_models
 from app.modules.comms import survey_models as comms_survey_models
 from app.modules.continuity import models as continuity_models
 from app.modules.evidence_pack import models as evidence_pack_models
-from app.modules.exemptions import models as exemptions_models
 from app.modules.exam_prep import models as exam_prep_models
+from app.modules.exemptions import models as exemptions_models
 from app.modules.feedback import models as feedback_models
 from app.modules.files import models as files_models
 from app.modules.gradebook import models as gradebook_models  # b2031 B3
