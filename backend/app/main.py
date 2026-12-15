@@ -33,6 +33,14 @@ from app.modules.study_planner.api import router as study_plan_router
 from app.modules.thinking_skills.api import router as thinking_router
 from app.modules.timetable.api import router as timetable_router  # B1
 
+# --- b2031 B3 ---
+# isort: split
+from app.modules.assignments.api import router as assignments_router
+from app.modules.gradebook.api import router as gradebook_router
+from app.modules.retrieval.api import router as retrieval_router
+
+# --- end B3 ---
+
 _dev = get_settings().env == "development"
 # The interactive docs list every admin and billing endpoint: only in development.
 app = FastAPI(title="Examutor API", version="0.1.0",
@@ -102,6 +110,11 @@ def _include_b2() -> None:
 
 _include_b2()
 # --- B2 lessons and library (end) ---
+# --- b2031 B3 ---
+app.include_router(assignments_router)
+app.include_router(gradebook_router)
+app.include_router(retrieval_router)
+# --- end B3 ---
 
 
 @app.get("/api/v1/health")

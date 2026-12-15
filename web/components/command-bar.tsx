@@ -12,6 +12,7 @@ import { useLocale, useT } from "@/components/i18n-provider";
 import { Btn, Kbd, Sheet } from "@/components/ui/primitives";
 import { usePreferences, useShortcut } from "@/components/ui/preferences";
 import { VoiceButton } from "@/components/voice-input";
+import "@/lib/b3-commands"; // b2031 B3: places and runners
 
 type Audience = "staff" | "pupil" | "parent";
 

@@ -298,3 +298,19 @@ forbidden_modules = [
   "app.modules.billing",
 ]
 # ---- B2 (Rasikh 2031) lessons and library: end ----
+# ---- B3 (Rasikh 2031) assignments, gradebook, retrieval: start ----
+# Marks, mastery and retrieval choices are deterministic code: no AI module is imported (the
+# handwriting reader is a port B9 binds, behind contracts.ai_access). The loop and the learner
+# profile do not depend on B3.
+[[tool.importlinter.contracts]]
+name = "B3 marks, mastery and retrieval are deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.assignments", "app.modules.gradebook", "app.modules.retrieval"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "the loop and the learner profile do not depend on B3"
+type = "forbidden"
+source_modules = ["app.modules.learning_loop", "app.modules.learner_intelligence"]
+forbidden_modules = ["app.modules.assignments", "app.modules.gradebook", "app.modules.retrieval"]
+# ---- B3 (Rasikh 2031) assignments, gradebook, retrieval: end ----

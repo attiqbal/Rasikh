@@ -3015,5 +3015,151 @@
       "generate": "Make a sentence",
       "question": "Is the sentence true, or just likely? How can you tell?"
     }
+  },
+  "b3": {
+    "open": "Assignments and grades",
+    "title": "{name}: assignments and grades",
+    "backToClass": "Back to the class",
+    "loadFailed": "This could not be loaded. Try again.",
+    "saveFailed": "That did not save. Try again.",
+    "notFound": "This class was not found.",
+    "unknownPupil": "A pupil",
+    "kind": {
+      "homework": "Homework",
+      "classwork": "Classwork"
+    },
+    "status": {
+      "draft": "Draft",
+      "published": "Set",
+      "closed": "Closed"
+    },
+    "input": {
+      "text": "Typing",
+      "ink": "Writing with a pen",
+      "file": "Photo or file"
+    },
+    "set": {
+      "title": "Set work",
+      "kind": "Kind of work",
+      "name": "Title",
+      "instructions": "What pupils do",
+      "standards": "Standards (one to five, one subject)",
+      "standardsHint": "Every task is tagged to the Qatar standards it practises, so marks feed the knowledge map.",
+      "noStandards": "No standards are loaded for this grade yet.",
+      "opens": "Opens",
+      "due": "Due",
+      "minutes": "Expected minutes",
+      "points": "Points (optional)",
+      "pointsHint": "Leave empty for feedback without points.",
+      "inputs": "Ways to answer",
+      "required": "Ask for one way only",
+      "pupilChooses": "Pupil chooses",
+      "pisa": "PISA-style task (reasoning about a real situation)",
+      "save": "Save as draft",
+      "saved": "Saved as a draft. Set it for the class when ready."
+    },
+    "work": {
+      "title": "Work for this class",
+      "none": "Nothing set yet.",
+      "due": "due {when}",
+      "publish": "Set for the class",
+      "published": "Set for the class.",
+      "overLimit": "Set. {n} pupils are over today's homework time; the school chose to warn rather than block.",
+      "delete": "Delete draft",
+      "close": "Close",
+      "closed": "Closed.",
+      "handIns": "Hand-ins and feedback"
+    },
+    "handIns": {
+      "count": "{n} of {of} handed in",
+      "notYet": "Not handed in yet.",
+      "late": "Handed in late.",
+      "attachments": "{n} pages or files attached"
+    },
+    "feedback": {
+      "steps": "Next steps (one to three)",
+      "step": "Next step {n}",
+      "addStep": "Add a next step",
+      "comment": "Comment (optional)",
+      "points": "Points out of {max}",
+      "save": "Save, not released",
+      "release": "Release to the pupil",
+      "saved": "Feedback saved. The pupil cannot see it yet.",
+      "released": "Feedback released.",
+      "releasedOn": "Released feedback",
+      "answer": "Pupil's answer: {text}"
+    },
+    "grades": {
+      "title": "Gradebook",
+      "none": "No marks yet.",
+      "bar": "Mastery bar: {bar}% (the school's setting, changeable within its range).",
+      "caption": "Marks by pupil and task. Pupils are listed by name, not ranked.",
+      "pupil": "Pupil",
+      "marked": "Marked",
+      "missing": "Missing",
+      "excused": "Excused"
+    },
+    "groups": {
+      "title": "Catch-up and enrichment groups",
+      "bars": "Below {bar}% suggests catch-up; {high}% or more suggests enrichment.",
+      "noneSuggested": "No groups suggested yet. Suggestions come from released marks.",
+      "catchUp": "Catch-up: {names}",
+      "enrichment": "Enrichment: {names}",
+      "make": "Make this group",
+      "made": "Group made.",
+      "open": "Open groups",
+      "done": "Done",
+      "kind": {
+        "catchUp": "Catch-up",
+        "enrichment": "Enrichment"
+      }
+    },
+    "retrieval": {
+      "title": "This week's retrieval quiz",
+      "off": "Weekly retrieval quizzes are turned off for this school.",
+      "nothing": "Nothing to revisit yet. Quizzes build from standards taught one, two, four and eight weeks ago.",
+      "week": "Week of {when}",
+      "weeksAgo": "(taught {n} weeks ago)",
+      "status": {
+        "proposed": "Suggested",
+        "published": "Set as practice",
+        "skipped": "Skipped"
+      },
+      "publish": "Set as practice",
+      "published": "Set as practice for the week.",
+      "skip": "Skip this week"
+    },
+    "pupil": {
+      "title": "Assignments",
+      "none": "Nothing set for you here yet.",
+      "minutes": "about {n} minutes",
+      "required": "Your teacher asked for: {input}",
+      "answer": "Your answer",
+      "addFile": "Add a photo or file",
+      "fileAdded": "Added.",
+      "files": "{n} files added",
+      "lateNow": "The due time has passed. Your teacher still accepts late work.",
+      "save": "Save draft",
+      "saved": "Draft saved.",
+      "handIn": "Hand in",
+      "submitted": "Handed in.",
+      "handedIn": "Handed in.",
+      "handedInLate": "Handed in late.",
+      "closed": "This is closed.",
+      "feedback": "Your teacher's feedback",
+      "voice": "Your teacher left a voice note.",
+      "stepAnswer": "Your answer to next step {n}",
+      "send": "Send",
+      "pointsAfterSteps": "Your points show once you have answered the next steps."
+    },
+    "map": {
+      "title": "My knowledge map",
+      "secure": "Secure so far: {n}",
+      "state": {
+        "notYet": "Not yet",
+        "growing": "Growing",
+        "secure": "Secure"
+      }
+    }
   }
 }

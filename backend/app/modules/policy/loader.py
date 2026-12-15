@@ -24,6 +24,7 @@ SETTINGS_MODULES = (
     # --- B2 (lessons and library) ---
     "app.modules.policy.catalogue_b2",
     # --- end B2 ---
+    "app.modules.policy.catalogue_b3",
 )
 
 
