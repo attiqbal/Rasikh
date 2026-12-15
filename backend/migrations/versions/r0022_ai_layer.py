@@ -6,14 +6,14 @@ No column holds a mark, score, band or rank. Class, lesson and assignment ids ar
 (their tables belong to other streams). Pupils' words are masked and kept until `expires_at`.
 
 Revision ID: r0022
-Revises: r0012
+Revises: r0013
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0022'
-down_revision = 'r0012'
+down_revision = 'r0013'
 branch_labels = None
 depends_on = None
 
