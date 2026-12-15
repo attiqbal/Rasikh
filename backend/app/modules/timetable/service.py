@@ -634,7 +634,8 @@ class TimetableService:
         allocs = self._active_allocations(org, [klass.id])
         slots = self._slots(org, klass.academic_year, class_ids=[klass.id])
         return {"class": {"id": str(klass.id), "name": klass.name, "grade": klass.grade,
-                          "academic_year": klass.academic_year},
+                          "academic_year": klass.academic_year,
+                          "organisation_id": str(org)},
                 "pupils": len(self.schools.pupils_in(klass.id)),
                 "subjects": self._allocations_out(org, allocs),
                 "can_allocate": actor.manages_school(org),

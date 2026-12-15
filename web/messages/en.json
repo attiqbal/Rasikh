@@ -2331,5 +2331,225 @@
     "sinceLast": "Since last period",
     "regionLevers": "Levers for a region",
     "trackInGrade": "{track}, grade {n}"
+  },
+  "b1": {
+    "tabs": {
+      "label": "Class sections",
+      "coming": "Coming",
+      "overview": "Overview",
+      "lessons": "Lessons",
+      "resources": "Resources",
+      "assignments": "Assignments",
+      "grades": "Grades",
+      "learning": "Learning",
+      "pupils": "Pupils"
+    },
+    "day": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "week": {
+      "period": "Period",
+      "break": "Break",
+      "noPeriods": "The school has not set its bell schedule yet.",
+      "weekX": "Week {w}"
+    },
+    "overview": {
+      "pupils": "{count} pupils",
+      "schoolTimetable": "School timetable",
+      "subjects": "Subjects and teachers",
+      "noSubjects": "No teacher is allocated to this class yet.",
+      "placed": "{placed} of {wanted} lessons a week placed",
+      "end": "End",
+      "noSchoolSubjects": "Add the school's subjects first:",
+      "subject": "Subject",
+      "choose": "Choose a subject",
+      "teacherEmail": "Teacher's email",
+      "periodsPerWeek": "Lessons a week",
+      "allocate": "Allocate",
+      "week": "This class's week",
+      "weekCaption": "Weekly timetable of {name}"
+    },
+    "minutes": {
+      "title": "Weekly minutes against the ministry's rules",
+      "intro": "Planned teaching minutes a week, from the timetable, checked against the Ministry of Education's rules for private schools. A planning aid, not a rating.",
+      "noRules": "No ministry minutes rule applies to this grade.",
+      "planned": "{planned} of {required} minutes a week",
+      "upcomingMet": "Meets the rule from {year}",
+      "upcomingShort": "Short of the rule from {year}",
+      "status": {
+        "met": "Meets the rule",
+        "short": "Short"
+      },
+      "subject": {
+        "arabic": "Arabic",
+        "qatarHistory": "Qatar History"
+      }
+    },
+    "school": {
+      "title": "Timetable",
+      "year": "School year {year}",
+      "subjects": "Subjects",
+      "noSubjects": "No subjects yet. Add Rasikh's subjects, linked to the national standards, or your own.",
+      "archive": "Archive",
+      "archiveSubject": "Archive {name}",
+      "addStandard": "Add Rasikh's subjects",
+      "code": "Code",
+      "codeHint": "Lower-case letters, digits and _, e.g. music",
+      "nameEn": "Name in English",
+      "nameAr": "Name in Arabic",
+      "addSubject": "Add subject"
+    },
+    "bells": {
+      "title": "Bell schedule",
+      "hint": "The same periods apply to every school day. Lessons stay in their period when you change its times.",
+      "label": "Name",
+      "starts": "Starts",
+      "ends": "Ends",
+      "kind": "Type",
+      "lesson": "Lesson",
+      "remove": "Remove",
+      "add": "Add a period",
+      "save": "Save the bell schedule"
+    },
+    "grid": {
+      "title": "Week by class",
+      "class": "Class",
+      "room": "Room (optional)",
+      "which": "Which week",
+      "everyWeek": "Every week",
+      "noClasses": "No classes for this school year yet.",
+      "noAllocations": "Allocate teachers to this class first (on the class page).",
+      "add": "Add a lesson",
+      "addLesson": "Add a lesson on {day}, {period}",
+      "remove": "Remove",
+      "removeLesson": "Remove {subject} on {day}, {period}"
+    },
+    "solver": {
+      "title": "Build the timetable",
+      "hint": "Rasikh places every allocation's remaining lessons so no class, teacher or room is in two places at once, and spreads each subject across the week. Lessons you placed yourself stay. Preview first; nothing changes until you apply.",
+      "preview": "Preview",
+      "apply": "Apply {count} lessons",
+      "result": "{placed} lessons can be placed.",
+      "unplacedTitle": "These could not be placed. Add periods or change allocations:",
+      "unplaced": "{cls}, {subject}: {count} lessons"
+    },
+    "import": {
+      "title": "Import staff from a CSV",
+      "back": "Back to the timetable",
+      "intro": "One row per person: email and role (teacher, school_leader, school_admin or welfare_team). A teacher row may also give a class, a subject code and lessons a week to allocate them. Each person needs a Rasikh account first.",
+      "file": "Choose a CSV file",
+      "paste": "Or paste the CSV",
+      "preview": "Check the file",
+      "apply": "Import",
+      "previewed": "{ok} of {total} rows are ready. Nothing has changed yet.",
+      "applied": "{ok} of {total} rows imported.",
+      "problem": "Row {row}: {problem}",
+      "code": {
+        "missingHeader": "the first row must name the columns email and role",
+        "tooManyRows": "too many rows (2,000 at most)",
+        "badEmail": "not a valid email",
+        "badRole": "unknown role",
+        "noAccount": "no active Rasikh account uses this email",
+        "pupilAccount": "a pupil sign-in cannot be staff",
+        "allocationNeedsTeacher": "only a teacher can be allocated to a class",
+        "classAndSubjectTogether": "give both a class and a subject, or neither",
+        "classUnknown": "no class has this name",
+        "classAmbiguous": "two classes have this name",
+        "subjectUnknown": "unknown subject code",
+        "badPeriods": "lessons a week must be 0 to 40",
+        "duplicateRow": "the same row appears twice",
+        "notApplied": "could not be applied"
+      }
+    },
+    "register": {
+      "open": "Take the register",
+      "title": "Register",
+      "back": "Back to the class",
+      "day": "Day",
+      "hint": "Everyone starts as present. Mark who is late or absent; excused means the school accepts the reason.",
+      "statusFor": "Attendance of {name}",
+      "reasonFor": "Reason for {name}",
+      "noReason": "No reason given",
+      "save": "Save the register",
+      "saved": "Register saved.",
+      "guardiansTold": "Parents of {count} pupils were told of an absence without excuse.",
+      "noticesDue": "{count} notices are due for the school to send.",
+      "status": {
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent",
+        "excused": "Excused"
+      },
+      "reason": {
+        "illness": "Illness",
+        "appointment": "Appointment",
+        "family": "Family",
+        "travel": "Travel",
+        "other": "Other"
+      }
+    },
+    "notices": {
+      "title": "Absence notices",
+      "intro": "When a child is absent without excuse, the law asks the school to tell the guardian, and the ministry if it continues. Rasikh tells linked parents in the app; record here what the school sent itself.",
+      "showAll": "Show sent and cancelled notices too",
+      "none": "No notices are due.",
+      "run": "absent from {from}, {days} school days",
+      "reference": "Reference (optional)",
+      "recordMinistry": "Record as sent to the ministry",
+      "recordLetter": "Record as sent by letter",
+      "kind": {
+        "guardian": "Guardian notice",
+        "ministry": "Ministry notice"
+      },
+      "status": {
+        "due": "Due",
+        "sent": "Sent",
+        "cancelled": "Cancelled (days excused)"
+      }
+    },
+    "me": {
+      "title": "My week",
+      "none": "No timetable for you yet.",
+      "pupilLink": "My timetable"
+    },
+    "child": {
+      "title": "{name}'s week",
+      "link": "Weekly timetable"
+    },
+    "err": {
+      "badCode": "Use lower-case letters, digits and _ for the code.",
+      "unknownStandardsSubject": "That standards subject is not known.",
+      "badName": "A name is 1 to 80 characters.",
+      "subjectInUse": "End this subject's allocations first.",
+      "badPeriods": "Lessons a week must be 0 to 40.",
+      "notATeacher": "Add them as a teacher of the school first.",
+      "tooManyPeriods": "At most 20 periods a day.",
+      "notASchoolDay": "That day is not one of the school's days.",
+      "badSeq": "Each period needs its own place in the day.",
+      "badTimes": "A period must end after it starts.",
+      "badKind": "A period is a lesson or a break.",
+      "badLabel": "Give each period a name.",
+      "overlap": "Two periods overlap.",
+      "periodInUse": "A period you removed or made a break still has lessons. Move them first.",
+      "wrongYear": "That period belongs to another school year.",
+      "notALessonPeriod": "Lessons go in lesson periods, not breaks.",
+      "badWeek": "Week A and B are only for a two-week timetable.",
+      "badRoom": "A room name is at most 40 characters.",
+      "clashClass": "This class already has a lesson then.",
+      "clashTeacher": "This teacher already teaches then.",
+      "clashRoom": "This room is already in use then.",
+      "attendanceOff": "This school does not take the register in Rasikh.",
+      "futureDay": "The register cannot be taken for a day to come.",
+      "badStatus": "Unknown attendance status.",
+      "badReason": "A reason goes with an absence or lateness.",
+      "badChannel": "Unknown channel.",
+      "cancelled": "This notice was cancelled when the days were excused."
+    }
   }
 }
