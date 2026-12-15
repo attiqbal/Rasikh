@@ -111,6 +111,9 @@ function SchoolPanel({ orgId }: { orgId: string }) {
               {t("school.settingsAndCalendar")}
             </Link>
           )}
+          {/* B1 timetable */}
+          <Link href={`/app/school/timetable/${orgId}`} className="text-sm underline">{t("b1.school.title")}</Link>
+          <Link href="/app/timetable" className="text-sm underline">{t("b1.me.title")}</Link>
         </span>
       </div>
       <p className="text-sm text-muted-foreground">

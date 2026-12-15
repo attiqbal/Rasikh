@@ -4,6 +4,7 @@ from app.core import models as core_models
 from app.modules.admin_audit import models as audit_models
 from app.modules.ai_gateway import models as ai_gateway_models
 from app.modules.assessment import models as assessment_models
+from app.modules.attendance import models as attendance_models  # B1
 from app.modules.billing import models as billing_models
 from app.modules.feedback import models as feedback_models
 from app.modules.files import models as files_models
@@ -25,10 +26,12 @@ from app.modules.standards import models as standards_models
 from app.modules.standards import object_tags as standards_object_tags
 from app.modules.study_planner import models as study_planner_models
 from app.modules.thinking_skills import models as thinking_skills_models
+from app.modules.timetable import models as timetable_models
 
 __all__ = [
     "ai_gateway_models",
     "assessment_models",
+    "attendance_models",  # B1
     "audit_models",
     "billing_models",
     "core_models",
@@ -53,4 +56,5 @@ __all__ = [
     "privacy_existing",
     "privacy_models",
     "standards_object_tags",
+    "timetable_models",  # B1
 ]

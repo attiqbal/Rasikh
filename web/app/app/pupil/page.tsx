@@ -32,6 +32,7 @@ export default function PupilHome() {
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">
         {t("rasikh.pupil.hello", { name: me.pupil.display_name })}
       </h1>
+      <Link href="/app/timetable" className="w-fit underline">{t("b1.me.pupilLink")}</Link>
       {me.pupil.classes.length === 0 && <p className="text-muted-foreground">{t("rasikh.pupil.noClasses")}</p>}
       {me.pupil.classes.map((c) => <ClassWork key={c.id} classId={c.id} name={c.name} />)}
     </div>

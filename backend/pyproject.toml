@@ -270,3 +270,11 @@ forbidden_modules = [
   "app.api",
 ]
 # ---- B0 (Rasikh 2031) contracts: end ----
+
+# ---- B1 (Rasikh 2031) timetable and attendance: start ----
+[[tool.importlinter.contracts]]
+name = "timetable and attendance are deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.timetable", "app.modules.attendance"]
+forbidden_modules = ["app.modules.ai_gateway"]
+# ---- B1 (Rasikh 2031) timetable and attendance: end ----
