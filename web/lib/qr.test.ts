@@ -15,8 +15,8 @@ test("matches a reference encoder, version 2, mask 5", () => {
 });
 
 test("a card token fits, with a quiet zone; too long is refused", () => {
-  const token = "HzBPfomkEp8RzQ2QQv33K6Nyna53eCUe0Pq7goU1_a8";
-  assert.equal(qrMatrix(token).length, 33); // version 4 (33 modules): 43 bytes at level M
-  assert.equal(qrPath(token).size, 33 + 8);
+  const card = "c".repeat(43); // as long as a card token (32 random bytes, base64url)
+  assert.equal(qrMatrix(card).length, 33); // version 4 (33 modules): 43 bytes at level M
+  assert.equal(qrPath(card).size, 33 + 8);
   assert.throws(() => qrMatrix("x".repeat(200)));
 });
