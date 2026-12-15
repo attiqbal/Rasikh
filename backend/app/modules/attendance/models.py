@@ -5,11 +5,9 @@ Only used where a school switches `attendance.enabled` on. Rows are school-owned
 erase. No health detail is stored: a reason is a short code (illness is just "illness"), never a
 diagnosis, so nothing here is special-nature data beyond the child's own record.
 
-Data classification and retention (DATA-1, DATA-6):
-- attendance_marks: internal, personal data of a child; erased with the pupil (consent withdrawn
-  or the retention days after leaving, `privacy.pupil_retention_days_after_leaving`).
-- attendance_notices: internal, personal data of a child; the school's legal record lives in its
-  own system, so Rasikh's copy is erased with the pupil as well.
+Both tables are C3 (children's data). Rasikh's copy is erased with the pupil (consent withdrawn,
+or `privacy.pupil_retention_days_after_leaving` after leaving); the school's legal record of
+attendance lives in its own information system.
 """
 
 import uuid
@@ -28,18 +26,12 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base, created_at_col, uuid_pk
-from app.modules.contracts.privacy import register_personal_data
+from app.modules.contracts.privacy import Classification, classify, register_personal_data
 
 STATUSES = ("present", "late", "absent", "excused")
 REASONS = ("illness", "appointment", "family", "travel", "other")
 NOTICE_KINDS = ("guardian", "ministry")
 NOTICE_STATUSES = ("due", "sent", "cancelled")
-
-DATA_CLASSIFICATION = {
-    "attendance_marks": ("internal", "child personal data", "erased with the pupil"),
-    "attendance_notices": ("internal", "child personal data", "erased with the pupil"),
-}
-
 
 class Mark(Base):
     """One pupil's attendance in one class on one school day. `excused` is an absence with a
@@ -97,3 +89,7 @@ class Notice(Base):
 
 register_personal_data("attendance_marks", "pupil_id")
 register_personal_data("attendance_notices", "pupil_id")
+classify("attendance_marks", Classification.C3,
+         "erased with the pupil: consent withdrawn, or the school's retention days after leaving")
+classify("attendance_notices", Classification.C3,
+         "erased with the pupil: consent withdrawn, or the school's retention days after leaving")

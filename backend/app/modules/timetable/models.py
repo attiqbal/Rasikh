@@ -28,6 +28,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base, created_at_col, uuid_pk
+from app.modules.contracts.privacy import Classification, classify, register_personal_data
 
 WEEKS = ("all", "A", "B")
 PERIOD_KINDS = ("lesson", "break")
@@ -145,3 +146,21 @@ class StaffImport(Base):
     rows_total: Mapped[int] = mapped_column(SmallInteger)
     rows_ok: Mapped[int] = mapped_column(SmallInteger)
     problems: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+
+
+# ---- data classification and personal data (B0 contracts; DATA-2, DATA-6) -----------------
+classify("timetable_subjects", Classification.C1,
+         "school reference data: kept while the school uses Rasikh, archived not deleted")
+classify("timetable_periods", Classification.C1,
+         "school configuration: kept per academic year while the school uses Rasikh")
+classify("timetable_allocations", Classification.C2,
+         "school operations naming staff: kept while the school uses Rasikh; erased with the "
+         "staff member's account")
+classify("timetable_slots", Classification.C2,
+         "school operations naming staff: kept per academic year; erased with the staff "
+         "member's account")
+classify("timetable_staff_imports", Classification.C2,
+         "import log without emails: the last runs are kept for the school's audit, erased with "
+         "the school")
+register_personal_data("timetable_allocations", "teacher_id", keyed_by="user")
+register_personal_data("timetable_slots", "teacher_id", keyed_by="user")
