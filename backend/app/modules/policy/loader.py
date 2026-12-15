@@ -15,6 +15,9 @@ SETTINGS_MODULES = (
     "app.modules.readiness.settings",
     "app.modules.feedback.settings",
     "app.modules.national.settings",
+    # --- b2031/B4 (staff sign-in, MFA, roster import) ---
+    "app.modules.policy.catalogue_b4",
+    # --- end B4 ---
 )
 
 

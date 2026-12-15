@@ -1,0 +1,144 @@
+"""identity tables for staff sign-in (Rasikh 2031, stream B4, migration r0017).
+
+- `identity_sso_connections`: a school says "our staff sign in with this Microsoft Entra tenant
+  (or Google Workspace domain)". Only these tenants are accepted for that school's staff.
+- `identity_sso_links`: one Entra or Google account linked to one Rasikh user. Microsoft is keyed
+  by tenant id + object id (`tid`, `oid`), Google by `sub`; never by the email, which can change.
+- `identity_sso_states`: one sign-in round trip (state, nonce, PKCE verifier). Single use.
+- `identity_mfa_factors`: an authenticator app (TOTP, RFC 6238). The secret is stored encrypted.
+- `identity_mfa_recovery_codes`: one-time recovery codes, stored as hashes only.
+- `identity_mfa_challenges`: the step between "password or SSO was right" and "signed in": a
+  short-lived ticket that only the second factor (or a first enrolment) can turn into a session.
+"""
+
+import uuid
+from datetime import datetime
+
+from sqlalchemy import (
+    BigInteger,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    LargeBinary,
+    SmallInteger,
+    String,
+    UniqueConstraint,
+    Uuid,
+    text,
+)
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.db import Base, created_at_col, uuid_pk
+
+PROVIDERS = "('microsoft','google')"
+
+
+class SsoConnection(Base):
+    __tablename__ = "identity_sso_connections"
+    __table_args__ = (
+        CheckConstraint(f"provider in {PROVIDERS}", name="provider"),
+        Index("uq_identity_sso_connections_active", "organisation_id", "provider", "tenant",
+              unique=True, postgresql_where=text("disabled_at is null")),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    organisation_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("schools_organisations.id"), index=True)
+    provider: Mapped[str] = mapped_column(String(16))
+    # Microsoft: the Entra tenant id (a GUID, `tid`). Google: the Workspace domain (`hd`).
+    tenant: Mapped[str] = mapped_column(String(255))
+    created_by: Mapped[uuid.UUID] = mapped_column(Uuid)
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    disabled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    disabled_by: Mapped[uuid.UUID | None] = mapped_column(Uuid)
+
+
+class SsoLink(Base):
+    __tablename__ = "identity_sso_links"
+    __table_args__ = (
+        CheckConstraint(f"provider in {PROVIDERS}", name="provider"),
+        UniqueConstraint("provider", "tenant", "subject", name="uq_identity_sso_links_subject"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("identity_users.id", ondelete="CASCADE"), index=True)
+    provider: Mapped[str] = mapped_column(String(16))
+    tenant: Mapped[str] = mapped_column(String(255))  # Entra tid, or Google hd ("" if none)
+    subject: Mapped[str] = mapped_column(String(255))  # Entra oid, or Google sub
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class SsoState(Base):
+    __tablename__ = "identity_sso_states"
+    __table_args__ = (
+        CheckConstraint(f"provider in {PROVIDERS}", name="provider"),
+        CheckConstraint("intent in ('sign_in','link')", name="intent"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    state_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    nonce: Mapped[str] = mapped_column(String(64))
+    code_verifier: Mapped[str] = mapped_column(String(128))
+    provider: Mapped[str] = mapped_column(String(16))
+    intent: Mapped[str] = mapped_column(String(8))
+    # For intent "link": the signed-in user who asked to link this account.
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("identity_users.id", ondelete="CASCADE"))
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class MfaFactor(Base):
+    __tablename__ = "identity_mfa_factors"
+    __table_args__ = (
+        CheckConstraint("kind in ('totp')", name="kind"),
+        Index("uq_identity_mfa_factors_active", "user_id", "kind", unique=True,
+              postgresql_where=text("revoked_at is null")),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("identity_users.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(8), default="totp", server_default="totp")
+    # AES-256-GCM: 12-byte nonce + ciphertext + tag, keyed by settings.mfa_encryption_key.
+    secret_encrypted: Mapped[bytes] = mapped_column(LargeBinary)
+    key_id: Mapped[str] = mapped_column(String(16))  # which key encrypted it (rotation)
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # The last 30-second step accepted: a code is never accepted twice (replay).
+    last_step: Mapped[int | None] = mapped_column(BigInteger)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class MfaRecoveryCode(Base):
+    __tablename__ = "identity_mfa_recovery_codes"
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("identity_users.id", ondelete="CASCADE"), index=True)
+    code_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class MfaChallenge(Base):
+    __tablename__ = "identity_mfa_challenges"
+    __table_args__ = (
+        CheckConstraint("purpose in ('verify','enrol')", name="purpose"),
+        CheckConstraint("via in ('password','microsoft','google')", name="via"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("identity_users.id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    purpose: Mapped[str] = mapped_column(String(8))
+    via: Mapped[str] = mapped_column(String(12))
+    attempts: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

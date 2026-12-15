@@ -112,6 +112,17 @@ class Settings(BaseSettings):
     google_client_secret: str = ""  # secret: set only through the environment, never committed
     google_ask_birthday: bool = False
 
+    # --- b2031/B4: staff sign-in with Microsoft Entra / Google Workspace, and MFA ---
+    # Empty Microsoft client id = the "Sign in with Microsoft" button is hidden (404). Staff
+    # Google sign-in uses the Google client above. mfa_encryption_key encrypts authenticator
+    # secrets: "<key id>:<base64 of 32 random bytes>"; required outside development and tests.
+    # staff_mfa_enforced is the rollout switch for the identity.staff_mfa_required setting.
+    microsoft_client_id: str = ""
+    microsoft_client_secret: str = ""  # secret: set only through the environment, never committed
+    mfa_encryption_key: str = ""  # secret: set only through the environment, never committed
+    staff_mfa_enforced: bool = True
+    # --- end B4 ---
+
     # Rate limiting: "memory" (single process, dev/tests) or "redis".
     rate_limit_backend: str = "memory"
 
