@@ -6,14 +6,14 @@ The chronology, escalations, access log and plan events are never edited (no_upd
 0001); rows are deleted only with their case by the retention purge.
 
 Revision ID: r0019
-Revises: r0012
+Revises: r0013
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0019'
-down_revision = 'r0012'
+down_revision = 'r0013'
 branch_labels = None
 depends_on = None
 

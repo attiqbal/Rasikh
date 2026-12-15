@@ -9,8 +9,9 @@ export const PASSWORD = "correct horse battery staple 42"; // seeded by backend/
  * accessible, only catch the common failures (contrast, missing names, bad roles).
  */
 export async function accessible(page: Page, name: string) {
-  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   const bad = result.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  if (process.env.AXE_DEBUG) for (const v of bad) for (const n of v.nodes.slice(0, 4)) console.log("AXE", name, v.id, n.target.join(" "), n.html.slice(0, 200));
   expect(bad.map((v) => `${name}: ${v.id} (${v.nodes.length}) ${v.help}`)).toEqual([]);
 }
 
