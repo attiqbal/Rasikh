@@ -3,10 +3,15 @@
 // A pupil's assignments for one class (Rasikh B3): what is set, a typed answer saved as a draft
 // and handed in, feedback with next steps to act on (points show only after the next steps are
 // answered, where the school chose that), and their own knowledge map: states, never numbers,
-// never compared with anyone. Writing with a pen uses B12's ink canvas when it lands.
+// never compared with anyone. Answers come by pen (B12's ink canvas, read on the device and
+// confirmed by the pupil, never marked by it), keyboard or voice, as the teacher allows.
 
 import { useCallback, useEffect, useState } from "react";
-import { Button, Card, ErrorNote } from "@/components/ui";
+import { ErrorNote } from "@/components/ui";
+import { Btn, Surface } from "@/components/ui/primitives";
+import { InkAnswer, type InkAnswerValue } from "@/components/ui/ink-answer";
+import { useInkDraft } from "@/components/ui/ink-canvas";
+import { INK_CONTENT_TYPE, newInkDocument, serialiseInk, visibleStrokes } from "@/lib/ink";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { StandardName, when } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
@@ -33,7 +38,7 @@ export function PupilAssignments({ classId }: { classId: string }) {
 
   return (
     <>
-      <Card>
+      <Surface className="p-5">
         <h3 className="mb-3 font-semibold text-heading">{t("b3.pupil.title")}</h3>
         <ErrorNote message={error} />
         {!list ? <p className="text-muted-foreground">{t("common.loading")}</p> : list.length === 0 ? (
@@ -43,9 +48,9 @@ export function PupilAssignments({ classId }: { classId: string }) {
             {list.map((a) => <Task key={a.id} task={a} labels={labels} onChange={load} />)}
           </ul>
         )}
-      </Card>
+      </Surface>
       {map && map.standards.length > 0 && (
-        <Card>
+        <Surface className="p-5">
           <h3 className="mb-1 font-semibold text-heading">{t("b3.map.title")}</h3>
           <p className="mb-3 text-sm text-muted-foreground">{t("b3.map.secure", { n: map.secure })}</p>
           <ul className="flex flex-col gap-2">
@@ -56,7 +61,7 @@ export function PupilAssignments({ classId }: { classId: string }) {
               </li>
             ))}
           </ul>
-        </Card>
+        </Surface>
       )}
     </>
   );
@@ -65,12 +70,31 @@ export function PupilAssignments({ classId }: { classId: string }) {
 function Task({ task, labels, onChange }: { task: MyAssignment; labels: Labels; onChange: () => Promise<void> }) {
   const t = useT();
   const locale = useLocale();
-  const [text, setText] = useState(task.submission?.text ?? "");
+  const lang = locale === "en" ? "en" : "ar";
+  const [ink, setInk] = useInkDraft(`b3.${task.id}`, () => newInkDocument({
+    id: crypto.randomUUID(), width: 1000, height: 1400, dir: lang === "ar" ? "rtl" : "ltr", lang,
+    background: lang === "ar" ? "arabicLines" : "lines" }));
+  const [answer, setAnswer] = useState<Omit<InkAnswerValue, "ink">>({ text: task.submission?.text ?? "", transcript: null });
+  const value: InkAnswerValue = { ...answer, ink };
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Feedback[] | null>(null);
   const handedIn = task.submission?.status === "submitted" || task.submission?.status === "returned";
-  const canType = task.response_types.includes("text");
+  const only = task.required_input;
+  const inputs = {
+    ink: task.response_types.includes("ink") && (!only || only === "ink"),
+    keyboard: task.response_types.includes("text") && (!only || only === "text"),
+    voice: task.response_types.includes("text") && (!only || only === "text"),
+  };
+  const canAnswer = inputs.ink || inputs.keyboard;
+
+  async function save() {
+    if (inputs.ink && visibleStrokes(ink).length > 0) {
+      await b3Api.saveInk(task.id, serialiseInk(ink), INK_CONTENT_TYPE, {
+        confirmedText: answer.transcript?.text, replaces: task.submission?.ink_ids.at(-1) });
+    }
+    if (inputs.keyboard || answer.transcript) await b3Api.saveDraft(task.id, answer.text);
+  }
 
   const loadFeedback = useCallback(() => b3Api.myFeedback(task.id).then(setFeedback, () => setFeedback([])), [task.id]);
   useEffect(() => { if (handedIn) void loadFeedback(); }, [handedIn, loadFeedback]);
@@ -106,19 +130,27 @@ function Task({ task, labels, onChange }: { task: MyAssignment; labels: Labels; 
         <p className="text-sm text-muted-foreground">{t("b3.pupil.closed")}</p>
       ) : (
         <>
-          {canType && (
+          {canAnswer && (
+            <InkAnswer label={t("b3.pupil.answer")} value={value} lang={lang} inputs={inputs}
+              onChange={(v) => { setInk(v.ink); setAnswer({ text: v.text, transcript: v.transcript }); }} />
+          )}
+          {task.response_types.includes("file") && (!only || only === "file") && (
             <label className="block">
-              <span className="mb-1.5 block text-sm font-medium text-heading">{t("b3.pupil.answer")}</span>
-              <textarea value={text} onChange={(e) => setText(e.target.value)} rows={5} className="w-full rounded-sm border border-border bg-background p-3 text-base" />
+              <span className="mb-1.5 block text-sm font-medium text-heading">{t("b3.pupil.addFile")}</span>
+              <input type="file" accept="image/jpeg,image/png,image/heic,application/pdf,.docx"
+                className="block min-h-11 text-sm"
+                onChange={(e) => { const f = e.target.files?.[0]; if (f) void act(() => b3Api.attachFile(task.id, f), t("b3.pupil.fileAdded")); e.target.value = ""; }} />
+              {(task.submission?.file_ids.length ?? 0) > 0 && (
+                <span className="mt-1 block text-sm text-muted-foreground">{t("b3.pupil.files", { n: task.submission?.file_ids.length ?? 0 })}</span>
+              )}
             </label>
           )}
-          {task.response_types.includes("ink") && <p className="text-sm text-muted-foreground">{t("b3.pupil.inkSoon")}</p>}
           {task.late_now && <p className="text-sm text-muted-foreground">{t("b3.pupil.lateNow")}</p>}
           <span className="flex flex-wrap gap-2">
-            {canType && <Button variant="ghost" onClick={() => act(() => b3Api.saveDraft(task.id, text), t("b3.pupil.saved"))}>{t("b3.pupil.save")}</Button>}
-            <Button onClick={() => act(async () => { if (canType) await b3Api.saveDraft(task.id, text); await b3Api.submit(task.id); }, t("b3.pupil.submitted"))}>
+            {canAnswer && <Btn tone="outline" onClick={() => act(save, t("b3.pupil.saved"))}>{t("b3.pupil.save")}</Btn>}
+            <Btn onClick={() => act(async () => { await save(); await b3Api.submit(task.id); }, t("b3.pupil.submitted"))}>
               {t("b3.pupil.handIn")}
-            </Button>
+            </Btn>
           </span>
         </>
       )}
@@ -151,7 +183,7 @@ function FeedbackView({ feedback, onAnswered }: { feedback: Feedback; onAnswered
                 <input aria-label={t("b3.pupil.stepAnswer", { n: s.step + 1 })} value={drafts[s.step] ?? ""} maxLength={2000}
                   onChange={(e) => setDrafts({ ...drafts, [s.step]: e.target.value })}
                   className="min-h-11 flex-1 rounded-sm border border-border bg-background px-3" />
-                <Button variant="ghost" disabled={!(drafts[s.step] ?? "").trim()} onClick={() => answer(s.step)}>{t("b3.pupil.send")}</Button>
+                <Btn tone="outline" disabled={!(drafts[s.step] ?? "").trim()} onClick={() => answer(s.step)}>{t("b3.pupil.send")}</Btn>
               </span>
             )}
           </li>

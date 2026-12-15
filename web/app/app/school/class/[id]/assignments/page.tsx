@@ -8,8 +8,9 @@
 
 import { use, useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
+import { ErrorNote, Field, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
+import { Btn, Surface } from "@/components/ui/primitives";
 import { StandardName, when } from "@/components/rasikh";
 import { ApiError, newKey } from "@/lib/api";
 import {
@@ -114,7 +115,7 @@ function SetWork({ classId, picker, onMade }: { classId: string; picker: PickSta
   return (
     <section aria-labelledby="set-work" className="flex flex-col gap-3">
       <h2 id="set-work" className="text-2xl font-semibold text-heading">{t("b3.set.title")}</h2>
-      <Card>
+      <Surface className="p-5">
         <form onSubmit={submit} className="flex flex-col gap-4">
           <fieldset className="flex flex-wrap gap-4">
             <legend className="mb-1 text-sm font-medium text-heading">{t("b3.set.kind")}</legend>
@@ -180,9 +181,9 @@ function SetWork({ classId, picker, onMade }: { classId: string; picker: PickSta
           </label>
           <ErrorNote message={error} />
           {done && <p role="status" className="text-sm">{done}</p>}
-          <Button type="submit" className="w-fit" disabled={chosen.length === 0}>{t("b3.set.save")}</Button>
+          <Btn type="submit" className="w-fit" disabled={chosen.length === 0}>{t("b3.set.save")}</Btn>
         </form>
-      </Card>
+      </Surface>
     </section>
   );
 }
@@ -210,7 +211,7 @@ function WorkList({ list, labels, names, onChange }: { list: Assignment[] | null
       <h2 id="work" className="text-2xl font-semibold text-heading">{t("b3.work.title")}</h2>
       <ErrorNote message={error} />
       {done && <p role="status" className="text-sm">{done}</p>}
-      <Card>
+      <Surface className="p-5">
         {!list ? <p className="text-muted-foreground">{t("common.loading")}</p> : list.length === 0 ? (
           <p className="text-muted-foreground">{t("b3.work.none")}</p>
         ) : (
@@ -226,14 +227,14 @@ function WorkList({ list, labels, names, onChange }: { list: Assignment[] | null
                   </span>
                   <span className="flex flex-wrap gap-2">
                     {a.status === "draft" && <>
-                      <Button variant="accent" onClick={() => publish(a)}>{t("b3.work.publish")}</Button>
-                      <Button variant="danger" onClick={() => run(() => b3Api.remove(a.id)).then((ok) => { if (ok) void onChange(); })}>{t("b3.work.delete")}</Button>
+                      <Btn tone="primary" onClick={() => publish(a)}>{t("b3.work.publish")}</Btn>
+                      <Btn tone="danger" onClick={() => run(() => b3Api.remove(a.id)).then((ok) => { if (ok) void onChange(); })}>{t("b3.work.delete")}</Btn>
                     </>}
                     {a.status === "published" && (
-                      <Button variant="ghost" onClick={() => run(() => b3Api.close(a.id), t("b3.work.closed")).then((ok) => { if (ok) void onChange(); })}>{t("b3.work.close")}</Button>
+                      <Btn tone="outline" onClick={() => run(() => b3Api.close(a.id), t("b3.work.closed")).then((ok) => { if (ok) void onChange(); })}>{t("b3.work.close")}</Btn>
                     )}
                     {a.status !== "draft" && (
-                      <Button variant="ghost" aria-expanded={open === a.id} onClick={() => setOpen(open === a.id ? null : a.id)}>{t("b3.work.handIns")}</Button>
+                      <Btn tone="outline" aria-expanded={open === a.id} onClick={() => setOpen(open === a.id ? null : a.id)}>{t("b3.work.handIns")}</Btn>
                     )}
                   </span>
                 </div>
@@ -245,7 +246,7 @@ function WorkList({ list, labels, names, onChange }: { list: Assignment[] | null
             ))}
           </ul>
         )}
-      </Card>
+      </Surface>
     </section>
   );
 }
@@ -343,8 +344,8 @@ function FeedbackForm({ assignment, pupilId, current, onSaved, onError }: {
         <Field label={t("b3.feedback.points", { max: assignment.max_points })} name="points" type="number" min={0} max={assignment.max_points} defaultValue={current?.points ?? undefined} />
       )}
       <span className="flex flex-wrap gap-2">
-        <Button type="submit" variant="ghost" value="save" disabled={!steps.some((s) => s.trim())}>{t("b3.feedback.save")}</Button>
-        <Button type="submit" value="release" disabled={!steps.some((s) => s.trim())}>{t("b3.feedback.release")}</Button>
+        <Btn type="submit" tone="outline" value="save" disabled={!steps.some((s) => s.trim())}>{t("b3.feedback.save")}</Btn>
+        <Btn type="submit" value="release" disabled={!steps.some((s) => s.trim())}>{t("b3.feedback.release")}</Btn>
       </span>
     </form>
   );
@@ -364,7 +365,7 @@ function Gradebook({ classId, names }: { classId: string; names: Names }) {
     <section aria-labelledby="gradebook" className="flex flex-col gap-3">
       <h2 id="gradebook" className="text-2xl font-semibold text-heading">{t("b3.grades.title")}</h2>
       <ErrorNote message={error} />
-      <Card>
+      <Surface className="p-5">
         {!grid ? <p className="text-muted-foreground">{t("common.loading")}</p> : grid.assignments.length === 0 ? (
           <p className="text-muted-foreground">{t("b3.grades.none")}</p>
         ) : (
@@ -396,7 +397,7 @@ function Gradebook({ classId, names }: { classId: string; names: Names }) {
             </div>
           </>
         )}
-      </Card>
+      </Surface>
     </section>
   );
 }
@@ -424,7 +425,7 @@ function Groups({ classId, names, labels, addLabels }: { classId: string; names:
       <h2 id="groups" className="text-2xl font-semibold text-heading">{t("b3.groups.title")}</h2>
       <ErrorNote message={error} />
       {done && <p role="status" className="text-sm">{done}</p>}
-      <Card>
+      <Surface className="p-5">
         {!suggested ? <p className="text-muted-foreground">{t("common.loading")}</p> : (
           <>
             <p className="mb-3 text-sm text-muted-foreground">{t("b3.groups.bars", { bar: suggested.bar_percent, high: suggested.enrichment_bar_percent })}</p>
@@ -453,7 +454,7 @@ function Groups({ classId, names, labels, addLabels }: { classId: string; names:
                   {groups.filter((g) => g.status === "open").map((g) => (
                     <li key={g.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
                       <span><StandardName labels={labels} id={g.standard_id} /> · {t(`b3.groups.kind.${camel(g.kind)}`)} · {who(g.pupil_ids)}</span>
-                      <Button variant="ghost" onClick={() => run(() => b3Api.groupDone(classId, g.id)).then((ok) => { if (ok) void load(); })}>{t("b3.groups.done")}</Button>
+                      <Btn tone="outline" onClick={() => run(() => b3Api.groupDone(classId, g.id)).then((ok) => { if (ok) void load(); })}>{t("b3.groups.done")}</Btn>
                     </li>
                   ))}
                 </ul>
@@ -461,7 +462,7 @@ function Groups({ classId, names, labels, addLabels }: { classId: string; names:
             )}
           </>
         )}
-      </Card>
+      </Surface>
     </section>
   );
 }
@@ -486,7 +487,7 @@ function Retrieval({ classId, labels, addLabels }: { classId: string; labels: La
       <h2 id="retrieval" className="text-2xl font-semibold text-heading">{t("b3.retrieval.title")}</h2>
       <ErrorNote message={error} />
       {done && <p role="status" className="text-sm">{done}</p>}
-      <Card>
+      <Surface className="p-5">
         {!week ? <p className="text-muted-foreground">{t("common.loading")}</p> : !week.enabled ? (
           <p className="text-muted-foreground">{t("b3.retrieval.off")}</p>
         ) : week.sets.length === 0 ? (
@@ -506,15 +507,15 @@ function Retrieval({ classId, labels, addLabels }: { classId: string; labels: La
                 </ul>
                 {s.status === "proposed" && (
                   <span className="flex flex-wrap gap-2">
-                    <Button onClick={() => run(() => b3Api.publishSet(s.id), t("b3.retrieval.published")).then((ok) => { if (ok) void load(); })}>{t("b3.retrieval.publish")}</Button>
-                    <Button variant="ghost" onClick={() => run(() => b3Api.skipSet(s.id)).then((ok) => { if (ok) void load(); })}>{t("b3.retrieval.skip")}</Button>
+                    <Btn onClick={() => run(() => b3Api.publishSet(s.id), t("b3.retrieval.published")).then((ok) => { if (ok) void load(); })}>{t("b3.retrieval.publish")}</Btn>
+                    <Btn tone="outline" onClick={() => run(() => b3Api.skipSet(s.id)).then((ok) => { if (ok) void load(); })}>{t("b3.retrieval.skip")}</Btn>
                   </span>
                 )}
               </li>
             ))}
           </ul>
         )}
-      </Card>
+      </Surface>
     </section>
   );
 }

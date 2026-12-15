@@ -2,7 +2,7 @@
 // authorises every call (anything not visible is a 404) and decides every mark; these pages only
 // choose what to show. Pupils are never ranked; the knowledge map shows states, not numbers.
 
-import { get, newKey, post, put, api } from "@/lib/api";
+import { ApiError, csrf, get, newKey, post, put, api } from "@/lib/api";
 import type { Labels } from "@/lib/rasikh";
 
 export type InputKind = "text" | "ink" | "file";
@@ -83,6 +83,13 @@ export const b3Api = {
   // pupil
   mine: (cls: string) => get<MyAssignment[]>(`${A}/classes/${cls}/me`),
   saveDraft: (id: string, text: string) => put<Submission>(`${A}/${id}/me`, { text }),
+  saveInk: (id: string, body: string, contentType: string, opts: { confirmedText?: string; replaces?: string }) => {
+    const q = new URLSearchParams();
+    if (opts.confirmedText) q.set("confirmed_text", opts.confirmedText);
+    if (opts.replaces) q.set("replaces", opts.replaces);
+    return upload<Submission>(`${A}/${id}/me/ink${q.size ? `?${q}` : ""}`, body, contentType);
+  },
+  attachFile: (id: string, file: File) => upload<Submission>(`${A}/${id}/me/files`, file, file.type || "application/octet-stream"),
   submit: (id: string) => post<Submission>(`${A}/${id}/me/submit`),
   myFeedback: (id: string) => get<Feedback[]>(`${A}/${id}/me/feedback`),
   respond: (feedback: string, step: number, response: string) =>
@@ -100,6 +107,18 @@ export const b3Api = {
   publishSet: (id: string) => post<RetrievalSet>(`/retrieval/sets/${id}/publish`),
   skipSet: (id: string) => post<RetrievalSet>(`/retrieval/sets/${id}/skip`),
 };
+
+/** One raw upload (an ink page, photo or voice note): the bytes are the body, the type is
+ * Content-Type. The server takes no multipart. */
+async function upload<T>(path: string, body: BodyInit, contentType: string): Promise<T> {
+  const headers: Record<string, string> = { "Content-Type": contentType };
+  const token = csrf.get();
+  if (token) headers["X-CSRF-Token"] = token;
+  const res = await fetch(`/api/v1${path}`, { method: "POST", headers, credentials: "same-origin", body });
+  const data = await res.json().catch(() => undefined);
+  if (!res.ok) throw new ApiError(res.status, data?.detail ?? "Something went wrong.");
+  return data as T;
+}
 
 /** A local date and time (from a datetime-local box) as an ISO instant. */
 export function isoFrom(local: string): string {
