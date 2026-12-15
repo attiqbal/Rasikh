@@ -4,7 +4,8 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { ErrorNote, useTabTitle } from "@/components/ui";
+import { Surface } from "@/components/ui/primitives";
 import { useT } from "@/components/i18n-provider";
 import { TimetableWeek } from "@/components/timetable-week";
 import { schoolYear } from "@/lib/schools";
@@ -23,7 +24,7 @@ export default function ChildWeek({ params }: { params: Promise<{ id: string }> 
     <div className="flex flex-col gap-6">
       <Link href={`/app/child/${id}`} className="w-fit text-sm underline">{t("rasikh.parent.back")}</Link>
       <h1 className="font-display text-4xl uppercase leading-[0.9] tracking-[-0.03em]">{t("b1.child.title", { name: week.display_name })}</h1>
-      <Card><TimetableWeek week={week} caption={t("b1.child.title", { name: week.display_name })} show="subject" /></Card>
+      <Surface className="p-6"><TimetableWeek week={week} caption={t("b1.child.title", { name: week.display_name })} show="subject" /></Surface>
     </div>
   );
 }

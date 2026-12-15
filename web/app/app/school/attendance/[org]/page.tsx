@@ -6,7 +6,8 @@
 
 import { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
+import { ErrorNote, Field, useTabTitle } from "@/components/ui";
+import { Btn, Surface } from "@/components/ui/primitives";
 import { useT } from "@/components/i18n-provider";
 import { attendanceApi, b1Code, type Notice } from "@/lib/timetable";
 
@@ -44,7 +45,7 @@ function NoticeCard({ n, onDone, onError }: { n: Notice; onDone: () => Promise<v
   const [ref, setRef] = useState("");
   const channel = n.kind === "ministry" ? "ministry_system" : "letter";
   return (
-    <Card>
+    <Surface className="p-6">
       <h2 className="font-semibold text-heading">{n.display_name}</h2>
       <p>{t(`b1.notices.kind.${n.kind}`)} · {t("b1.notices.run", { from: n.absence_from, days: n.days })}</p>
       <p className="text-sm text-muted-foreground">{t(`b1.notices.status.${n.status}`)}{n.reference ? ` · ${n.reference}` : ""}</p>
@@ -56,9 +57,9 @@ function NoticeCard({ n, onDone, onError }: { n: Notice; onDone: () => Promise<v
           catch (err) { const c = b1Code(err); onError(c ? t(`b1.err.${c}`) : t("school.saveFailed")); }
         }}>
           <Field label={t("b1.notices.reference")} value={ref} onChange={(e) => setRef(e.target.value)} dir="ltr" />
-          <Button type="submit">{t(n.kind === "ministry" ? "b1.notices.recordMinistry" : "b1.notices.recordLetter")}</Button>
+          <Btn type="submit">{t(n.kind === "ministry" ? "b1.notices.recordMinistry" : "b1.notices.recordLetter")}</Btn>
         </form>
       )}
-    </Card>
+    </Surface>
   );
 }

@@ -6,7 +6,8 @@
 
 import { use, useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
+import { ErrorNote, Field, useTabTitle } from "@/components/ui";
+import { Btn, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { MinutesChecks } from "@/components/minutes-checks";
 import { TimetableWeek, subjectName } from "@/components/timetable-week";
@@ -50,7 +51,7 @@ export default function ClassOverview({ params }: { params: Promise<{ id: string
       </div>
       <ErrorNote message={error} />
 
-      <Card>
+      <Surface className="p-6">
         <h2 className="mb-3 font-semibold text-heading">{t("b1.overview.subjects")}</h2>
         {data.subjects.length === 0 && <p className="text-muted-foreground">{t("b1.overview.noSubjects")}</p>}
         <ul className="flex flex-col gap-1">
@@ -65,28 +66,28 @@ export default function ClassOverview({ params }: { params: Promise<{ id: string
                   {t("b1.overview.placed", { placed: a.scheduled, wanted: a.periods_per_week })}
                 </span>
                 {data.can_allocate && (
-                  <button type="button" className="min-h-11 underline" onClick={async () => {
+                  <Btn tone="quiet" className="px-2 underline" onClick={async () => {
                     setError(null);
                     try { await timetableApi.endAllocation(a.id); await load(); } catch { setError(t("school.saveFailed")); }
-                  }}>{t("b1.overview.end")}</button>
+                  }}>{t("b1.overview.end")}</Btn>
                 )}
               </span>
             </li>
           ))}
         </ul>
         {data.can_allocate && <Allocate classId={id} orgId={k.organisation_id} onDone={load} onError={setError} />}
-      </Card>
+      </Surface>
 
-      <Card>
+      <Surface className="p-6">
         <h2 className="mb-1 font-semibold text-heading">{t("b1.minutes.title")}</h2>
         <p className="mb-3 text-sm text-muted-foreground">{t("b1.minutes.intro")}</p>
         <MinutesChecks row={data.minutes} />
-      </Card>
+      </Surface>
 
-      <Card>
+      <Surface className="p-6">
         <h2 className="mb-3 font-semibold text-heading">{t("b1.overview.week")}</h2>
         <TimetableWeek week={data.timetable} caption={t("b1.overview.weekCaption", { name: k.name })} show="subject" />
-      </Card>
+      </Surface>
     </div>
   );
 }
@@ -133,7 +134,7 @@ function Allocate({ classId, orgId, onDone, onError }: {
       </label>
       <Field label={t("b1.overview.teacherEmail")} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} dir="ltr" />
       <Field label={t("b1.overview.periodsPerWeek")} type="number" min={0} max={40} required value={periods} onChange={(e) => setPeriods(e.target.value)} />
-      <Button type="submit">{t("b1.overview.allocate")}</Button>
+      <Btn type="submit">{t("b1.overview.allocate")}</Btn>
     </form>
   );
 }

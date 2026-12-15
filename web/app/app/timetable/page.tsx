@@ -4,7 +4,8 @@
 // names only where their school chose to show them.
 
 import { useEffect, useState } from "react";
-import { ErrorNote, Card, useTabTitle } from "@/components/ui";
+import { ErrorNote, useTabTitle } from "@/components/ui";
+import { Surface } from "@/components/ui/primitives";
 import { useT } from "@/components/i18n-provider";
 import { TimetableWeek } from "@/components/timetable-week";
 import { schoolYear } from "@/lib/schools";
@@ -21,9 +22,9 @@ export default function MyWeek() {
   return (
     <div className="flex flex-col gap-6">
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("b1.me.title")}</h1>
-      <Card>
+      <Surface className="p-6">
         <TimetableWeek week={week} caption={t("b1.me.title")} show={week.role === "teacher" ? "both" : "subject"} />
-      </Card>
+      </Surface>
     </div>
   );
 }

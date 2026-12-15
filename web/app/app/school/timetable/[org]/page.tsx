@@ -6,7 +6,8 @@
 
 import { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
+import { ErrorNote, Field, useTabTitle } from "@/components/ui";
+import { Btn, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { MinutesChecks } from "@/components/minutes-checks";
 import { TimetableWeek, subjectName } from "@/components/timetable-week";
@@ -64,7 +65,7 @@ export default function SchoolTimetable({ params }: { params: Promise<{ org: str
       <Grid week={week} org={org} run={run} />
       {week.can_edit && <Solver org={org} year={year} run={run} onError={fail} />}
       {week.can_edit && minutes.length > 0 && (
-        <Card>
+        <Surface className="p-6">
           <h2 className="mb-1 font-semibold text-heading">{t("b1.minutes.title")}</h2>
           <p className="mb-3 text-sm text-muted-foreground">{t("b1.minutes.intro")}</p>
           <div className="flex flex-col gap-4">
@@ -75,7 +76,7 @@ export default function SchoolTimetable({ params }: { params: Promise<{ org: str
               </section>
             ))}
           </div>
-        </Card>
+        </Surface>
       )}
     </div>
   );
@@ -90,27 +91,27 @@ function Subjects({ subjects, org, run }: { subjects: Subject[]; org: string; ru
   const [name, setName] = useState("");
   const [nameAr, setNameAr] = useState("");
   return (
-    <Card>
+    <Surface className="p-6">
       <h2 className="mb-3 font-semibold text-heading">{t("b1.school.subjects")}</h2>
       {subjects.length === 0 && <p className="mb-3 text-muted-foreground">{t("b1.school.noSubjects")}</p>}
       <ul className="mb-4 flex flex-wrap gap-2">
         {subjects.map((s) => (
           <li key={s.id} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-3">
             {subjectName(s, locale)}
-            <button type="button" className="min-h-11 text-sm underline" aria-label={t("b1.school.archiveSubject", { name: subjectName(s, locale) })}
-              onClick={() => run(() => timetableApi.archiveSubject(s.id))}>{t("b1.school.archive")}</button>
+            <Btn tone="quiet" className="px-2 text-sm underline" aria-label={t("b1.school.archiveSubject", { name: subjectName(s, locale) })}
+              onClick={() => run(() => timetableApi.archiveSubject(s.id))}>{t("b1.school.archive")}</Btn>
           </li>
         ))}
       </ul>
-      <Button variant="ghost" onClick={() => run(() => timetableApi.addStandardSubjects(org))}>{t("b1.school.addStandard")}</Button>
+      <Btn tone="outline" onClick={() => run(() => timetableApi.addStandardSubjects(org))}>{t("b1.school.addStandard")}</Btn>
       <form className="mt-5 grid gap-3 border-t border-border pt-5 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end"
         onSubmit={(e) => { e.preventDefault(); void run(async () => { await timetableApi.addSubject(org, { code, name, name_ar: nameAr || undefined }); setCode(""); setName(""); setNameAr(""); }); }}>
         <Field label={t("b1.school.code")} hint={t("b1.school.codeHint")} required value={code} onChange={(e) => setCode(e.target.value)} dir="ltr" />
         <Field label={t("b1.school.nameEn")} required value={name} onChange={(e) => setName(e.target.value)} dir="ltr" />
         <Field label={t("b1.school.nameAr")} value={nameAr} onChange={(e) => setNameAr(e.target.value)} dir="rtl" />
-        <Button type="submit">{t("b1.school.addSubject")}</Button>
+        <Btn type="submit">{t("b1.school.addSubject")}</Btn>
       </form>
-    </Card>
+    </Surface>
   );
 }
 
@@ -129,7 +130,7 @@ function Bells({ week, org, year, run }: { week: SchoolWeek; org: string; year: 
     void run(() => timetableApi.setPeriods(org, year, periods));
   }
   return (
-    <Card>
+    <Surface className="p-6">
       <h2 className="mb-1 font-semibold text-heading">{t("b1.bells.title")}</h2>
       <p className="mb-3 text-sm text-muted-foreground">{t("b1.bells.hint")}</p>
       <ol className="flex flex-col gap-2">
@@ -145,18 +146,18 @@ function Bells({ week, org, year, run }: { week: SchoolWeek; org: string; year: 
                 <option value="break">{t("b1.week.break")}</option>
               </select>
             </label>
-            <button type="button" className="min-h-11 underline" onClick={() => setRows(rows.filter((_, j) => j !== i))}>{t("b1.bells.remove")}</button>
+            <Btn tone="quiet" className="px-2 underline" onClick={() => setRows(rows.filter((_, j) => j !== i))}>{t("b1.bells.remove")}</Btn>
           </li>
         ))}
       </ol>
       <div className="mt-4 flex flex-wrap gap-3">
-        <Button variant="ghost" onClick={() => {
+        <Btn tone="outline" onClick={() => {
           const last = rows[rows.length - 1];
           setRows([...rows, { label: String(rows.length + 1), starts_at: last?.ends_at ?? "07:30", ends_at: last?.ends_at ?? "08:15", kind: "lesson" }]);
-        }}>{t("b1.bells.add")}</Button>
-        <Button onClick={save}>{t("b1.bells.save")}</Button>
+        }}>{t("b1.bells.add")}</Btn>
+        <Btn onClick={save}>{t("b1.bells.save")}</Btn>
       </div>
-    </Card>
+    </Surface>
   );
 }
 
@@ -180,9 +181,9 @@ function Grid({ week, org, run }: { week: SchoolWeek; org: string; run: Run }) {
             {l.week !== "all" && <span className="text-xs">{t("b1.week.weekX", { w: l.week })}</span>}
             {l.room && <span className="text-xs text-muted-foreground">{l.room}</span>}
             {week.can_edit && (
-              <button type="button" className="min-h-11 min-w-11 text-xs underline"
+              <Btn tone="quiet" className="px-2 text-xs underline"
                 aria-label={t("b1.grid.removeLesson", { subject: subjectName(l.subject, locale), day: t(`b1.day.${WEEKDAY_KEYS[weekday]}`), period: period?.label ?? "" })}
-                onClick={() => run(() => timetableApi.removeLesson(l.id))}>{t("b1.grid.remove")}</button>
+                onClick={() => run(() => timetableApi.removeLesson(l.id))}>{t("b1.grid.remove")}</Btn>
             )}
           </span>
         ))}
@@ -199,7 +200,7 @@ function Grid({ week, org, run }: { week: SchoolWeek; org: string; run: Run }) {
   }
 
   return (
-    <Card>
+    <Surface className="p-6">
       <h2 className="mb-3 font-semibold text-heading">{t("b1.grid.title")}</h2>
       {week.classes.length === 0 ? <p className="text-muted-foreground">{t("b1.grid.noClasses")}</p> : (
         <>
@@ -226,7 +227,7 @@ function Grid({ week, org, run }: { week: SchoolWeek; org: string; run: Run }) {
           <TimetableWeek week={shown} caption={t("b1.overview.weekCaption", { name: className })} cell={cell} />
         </>
       )}
-    </Card>
+    </Surface>
   );
 }
 
@@ -235,13 +236,13 @@ function Solver({ org, year, run, onError }: { org: string; year: string; run: R
   const locale = useLocale();
   const [preview, setPreview] = useState<SolveOut | null>(null);
   return (
-    <Card>
+    <Surface className="p-6">
       <h2 className="mb-1 font-semibold text-heading">{t("b1.solver.title")}</h2>
       <p className="mb-3 text-sm text-muted-foreground">{t("b1.solver.hint")}</p>
       <div className="flex flex-wrap gap-3">
-        <Button variant="ghost" onClick={async () => { try { setPreview(await timetableApi.solve(org, year, false)); } catch (e) { onError(e); } }}>{t("b1.solver.preview")}</Button>
+        <Btn tone="outline" onClick={async () => { try { setPreview(await timetableApi.solve(org, year, false)); } catch (e) { onError(e); } }}>{t("b1.solver.preview")}</Btn>
         {preview && preview.placed.length > 0 && (
-          <Button onClick={() => run(async () => { await timetableApi.solve(org, year, true); setPreview(null); })}>{t("b1.solver.apply", { count: preview.placed.length })}</Button>
+          <Btn onClick={() => run(async () => { await timetableApi.solve(org, year, true); setPreview(null); })}>{t("b1.solver.apply", { count: preview.placed.length })}</Btn>
         )}
       </div>
       {preview && (
@@ -257,6 +258,6 @@ function Solver({ org, year, run, onError }: { org: string; year: string; run: R
           )}
         </div>
       )}
-    </Card>
+    </Surface>
   );
 }

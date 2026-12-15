@@ -5,7 +5,8 @@
 
 import { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { ErrorNote, useTabTitle } from "@/components/ui";
+import { Btn, Surface } from "@/components/ui/primitives";
 import { useT } from "@/components/i18n-provider";
 import { attendanceApi, b1Code, type AttendanceStatus, type Register } from "@/lib/timetable";
 
@@ -66,7 +67,7 @@ export default function RegisterPage({ params }: { params: Promise<{ id: string 
       <ErrorNote message={error} />
       {saved && <p role="status" className="text-heading">{saved}</p>}
       {reg && (
-        <Card>
+        <Surface className="p-6">
           <p className="mb-3 text-sm text-muted-foreground">{t("b1.register.hint")}</p>
           <ul className="flex flex-col divide-y divide-border">
             {reg.pupils.map((p) => {
@@ -96,8 +97,8 @@ export default function RegisterPage({ params }: { params: Promise<{ id: string 
               );
             })}
           </ul>
-          <Button className="mt-4" onClick={save}>{t("b1.register.save")}</Button>
-        </Card>
+          <Btn className="mt-4" onClick={save}>{t("b1.register.save")}</Btn>
+        </Surface>
       )}
     </div>
   );
