@@ -81,6 +81,10 @@ jobs:
       EXAMUTOR_DATABASE_URL: postgresql+psycopg://examutor:examutor@localhost:5432/examutor
       EXAMUTOR_SERVE_UNREVIEWED_ITEMS: "true"
       EXAMUTOR_AI_TUTOR_ACCESS: all
+      # b2031/B4: the seeded e2e account is a Rasikh admin, who always needs a second factor.
+      # The journeys here test learning screens, so they sign in with a password only (as the
+      # backend suite does in conftest); staff MFA has its own tests in test_b4_*.py.
+      EXAMUTOR_STAFF_MFA_ENFORCED: "false"
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5

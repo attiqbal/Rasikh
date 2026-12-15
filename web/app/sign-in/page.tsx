@@ -75,7 +75,6 @@ export default function SignIn() {
 
   return (
     <Shell title={t("auth.signIn")}>
-      <PasskeySignIn onSignedIn={signedIn} />
       <SchoolSignIn />
       <GoogleButton start={{ intent: "sign_in" }} />
       <form onSubmit={submit} className="flex flex-col gap-4">
@@ -98,6 +97,8 @@ export default function SignIn() {
         )}
         <Button disabled={busy}>{busy ? t("auth.signingIn") : t("auth.signIn")}</Button>
       </form>
+      {/* b2031/B4: after the form, so "Sign in" stays the first button */}
+      <PasskeySignIn onSignedIn={signedIn} />
       <p className="flex flex-col text-sm">
         <a href="/reset-password" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
           {t("auth.forgotPassword")}
