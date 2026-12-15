@@ -115,3 +115,33 @@ def test_slot_without_binding_raises_and_override_restores() -> None:
     with slot.override(1):
         assert slot.get() == 1
     assert not slot.is_bound()
+
+
+def test_fake_tag_store_replaces_the_set() -> None:
+    from app.modules.contracts.standards_tags import (
+        StandardTag,
+        UnknownStandard,
+        tag_object,
+        tag_store,
+    )
+
+    fw = uuid.uuid4()
+    a, b = StandardTag(fw, "AR.G03.09.02"), StandardTag(fw, "AR.G03.09.03")
+    oid = uuid.uuid4()
+    with testing.fake_tag_store(known={a, b}):
+        tag_object(None, "b2.lesson", oid, [b, a, a], organisation_id=ORG)  # type: ignore[arg-type]
+        assert tag_store(None).tags_for("b2.lesson", oid) == [a, b]  # type: ignore[arg-type]
+        tag_object(None, "b2.lesson", oid, [b])  # type: ignore[arg-type]
+        assert tag_store(None).objects_tagged("b2.lesson", a) == []  # type: ignore[arg-type]
+        with pytest.raises(UnknownStandard):
+            tag_object(None, "b2.lesson", oid, [StandardTag(fw, "NOPE")])  # type: ignore[arg-type]
+
+
+def test_classification_needs_a_retention_rule() -> None:
+    privacy.classify("b0_test_c", privacy.Classification.C3, "erased with the pupil")
+    assert privacy.classification_of("b0_test_c").level == "C3"  # type: ignore[union-attr]
+    with pytest.raises(ValueError):
+        privacy.classify("b0_test_c", privacy.Classification.C1, "erased with the pupil")
+    with pytest.raises(ValueError):
+        privacy.classify("b0_test_d", privacy.Classification.C1, " ")
+    privacy._CLASSES.pop("b0_test_c")
