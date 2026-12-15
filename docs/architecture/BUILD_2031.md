@@ -11,7 +11,7 @@ Design: "Rasikh 2031: target design" (https://claude.ai/artifact/NoFhrTUQdC2pQi2
 ## Merge plan (to avoid rework)
 
 1. **Contracts first (B0, within the first hours).** B0 lands `app/modules/contracts` with the shared interfaces below, as a small PR merged into `rasikh-2031` before anything else. Other streams code against these signatures from the start; they never import another stream's module internals.
-2. **Merge order into `rasikh-2031`:** B0, B1, B4, B2, B3, B6, B5, B7, B8, B9, B10. A stream may merge out of order only if it depends on nothing unmerged.
+2. **Merge order into `rasikh-2031`:** B0, B1, B4, B2, B11, B3, B6, B5, B7, B8, B9, B10. A stream may merge out of order only if it depends on nothing unmerged.
 3. **Integration cadence:** the integration thread merges each green draft PR into `rasikh-2031` as soon as its turn comes (merge commit, never squash or rebase of other people's commits). After each merge, every open stream runs `git merge origin/rasikh-2031` into its own branch within a few hours, not only at the end. No rebasing of shared branches.
 4. **Migrations:** each stream owns exactly the number reserved in `RASIKH_MIGRATIONS.md` (r0013-r0023). Write it with `down_revision = "r0012"`. When merging `rasikh-2031` into your branch, change only your own `down_revision` to the current head. Single-head CI must pass before merge.
 5. **Shared files** (edit only by appending, in your own clearly marked block, and expect merge conflicts there to be trivial): `backend/app/main.py` router list, `backend/pyproject.toml` import-linter contracts, `web/messages/{en,ar}.json` (keys prefixed with your stream id, for example `b3.`), `app/modules/policy` setting registry (one file per stream: `policy/catalogue_<id>.py`, imported from the registry).
@@ -44,5 +44,20 @@ Design: "Rasikh 2031: target design" (https://claude.ai/artifact/NoFhrTUQdC2pQi2
 | B8 | L3 | Closure mode workflow, meeting-provider adapters (Zoom, Microsoft Teams, Google Meet, plus manual link), attendance reconciliation, printable and offline lesson packs | `continuity`, `meetings` | r0021 |
 | B9 | L4 | Teacher copilot drafts, class-level AI allow/restrict (D4), tutor mode inside set tasks with logs, ask-this-lesson with citations, Arabic quality tests, explained early-warning flags | `ai_gateway` additions, `copilot`, `early_warning` | r0022 |
 | B10 | L5 | AI-literacy standards strand, LTI 1.3, QTI 3 import/export, CASE export, Open Badges 3.0, qualifying-exam preparation on Examutor's engine (D3), scoped agent API | `interop`, `exam_prep` | r0023 |
+| B11 | L1 | AI as a KG-12 subject (Atif, 15 Dec): standards framework, scope and sequence, hands-on activities within the under-13 AI rules. Owns the AI-literacy standards; B2's cross-subject AI tags map to B11 codes, and B10 no longer builds an AI-literacy strand | `content/standards/qa-ai-*.json`, `content/curriculum/ai/`, `docs/architecture/AI_SUBJECT.md`, one append-only line for subject `ai` (prefix `AI.`) in `standards/subjects.py` | none |
 
 Streams that need another stream's feature before it merges use the contract and a fake in tests; they never wait.
+
+## Qatar national requirements (acceptance criteria)
+
+Atif asked (15 Dec) that everything built meets or exceeds Qatar's national requirements: QNV 2030, NDS3, MoEHE strategy and curriculum, private-school licensing and quality rating, PDPPL, NCSA and MCIT AI rules. The traceability doc is https://claude.ai/artifact/Udvypu3Bf5AnZddrALcGXM. Its last section, "Acceptance checklist per build stream", lists the requirement IDs for each stream and for every stream. **A PR is done only when it meets those lines, or states in the PR description which line it cannot meet and why.**
+
+Scope added by that review (no new stages):
+
+- **B0:** PDPPL Article 16 makes children's, health and religion data "special nature". Real pupils need the NCSA permit first: add a hard gate setting (off until the permit is recorded). Also a 72-hour breach runbook, DPIA, record of processing, privacy notices, a processor agreement template, data classification per table, and an NIA gap assessment (needed for the ministry link, D2).
+- **B1:** Weekly-minutes check against the 2027-28 rule (Arabic 300/270/120 by stage, Qatar History 45). Attendance stays a setting, off by default; when on, it includes the Law 25/2001 absence-notice workflow.
+- **B2:** Add Islamic Education and Qatar History and Citizenship standards (placeholders labelled until official data) and an exemption record. Tag QNCF's 7 competencies and the AI-literacy and data-science strand from L1, not L5 (the ministry adds AI across stages from 2026-27). B10 keeps only the CASE export.
+- **B7:** Map the evidence pack to the national identity rating's 16 criteria and 1-4 scale, and draft the data sections of the school educational plan used in licensing.
+- **B9:** MCIT AI principles as release tests: bias checks, compute reporting, AI-use notices to users, a named owner per AI feature.
+
+Open decisions for Atif (do not build either way yet; keep both behind settings): teacher-level results visible to school leaders, and the attendance default.
