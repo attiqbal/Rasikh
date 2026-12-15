@@ -6,6 +6,7 @@ from app.modules.ai_gateway import models as ai_gateway_models
 from app.modules.assessment import models as assessment_models
 from app.modules.attendance import models as attendance_models  # B1
 from app.modules.billing import models as billing_models
+from app.modules.exemptions import models as exemptions_models
 from app.modules.feedback import models as feedback_models
 from app.modules.files import models as files_models
 from app.modules.identity import class_sign_in_models as identity_class_sign_in_models
@@ -15,6 +16,8 @@ from app.modules.identity import sso_models as identity_sso_models
 from app.modules.learn import models as learn_models
 from app.modules.learner_intelligence import models as learner_intelligence_models
 from app.modules.learning_loop import models as learning_loop_models
+from app.modules.lessons import models as lessons_models
+from app.modules.library import models as library_models
 from app.modules.national import models as national_models
 from app.modules.privacy import access as privacy_access_models
 from app.modules.privacy import existing as privacy_existing
@@ -65,4 +68,9 @@ __all__ = [
     "privacy_models",
     "standards_object_tags",
     "timetable_models",  # B1
+    # --- B2 ---
+    "exemptions_models",
+    "lessons_models",
+    "library_models",
+    # --- end B2 ---
 ]

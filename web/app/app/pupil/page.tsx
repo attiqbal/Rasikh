@@ -12,6 +12,7 @@ import { useLocale, useT } from "@/components/i18n-provider";
 import { StandardName, when } from "@/components/rasikh";
 import { OwnProfileCard } from "@/components/own-profile";
 import { ThinkingCard } from "@/components/thinking-card";
+import { PupilLessonsCard } from "@/components/b2-lessons";
 import { ApiError } from "@/lib/api";
 import { loopApi, newSittingKey, profileApi, type MyWork, type OwnProfile, camel } from "@/lib/rasikh";
 import { schoolsApi, type SchoolsMe } from "@/lib/schools";
@@ -107,6 +108,8 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
           </ul>
         </Card>
       )}
+
+      <PupilLessonsCard classId={classId} />
 
       <ThinkingCard classId={classId} />
 

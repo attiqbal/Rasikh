@@ -21,6 +21,9 @@ SETTINGS_MODULES = (
     # --- b2031/B4 (staff sign-in, MFA, roster import) ---
     "app.modules.policy.catalogue_b4",
     # --- end B4 ---
+    # --- B2 (lessons and library) ---
+    "app.modules.policy.catalogue_b2",
+    # --- end B2 ---
 )
 
 

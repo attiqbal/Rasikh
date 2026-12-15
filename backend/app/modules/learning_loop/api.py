@@ -29,7 +29,7 @@ from app.modules.tenancy.scopes import Level
 
 # The subjects the loop runs in (app.modules.standards.subjects.LOOP_SUBJECTS); a test keeps
 # the two lists the same.
-Subject = Literal["arabic", "english", "maths", "science", "computing"]
+Subject = Literal["arabic", "english", "maths", "science", "computing", "islamic"]
 
 router = APIRouter(prefix="/api/v1/loop", tags=["learning loop"],
                    dependencies=[Depends(check_origin)])

@@ -2937,5 +2937,51 @@
       "qrLabel": "رمز QR لدخول {name}"
     },
     "removeItem": "إزالة"
+  },
+  "b2": {
+    "saved": "تم الحفظ",
+    "status": {
+      "planned": "مخطط",
+      "taught": "تم تدريسه",
+      "skipped": "لم يُدرَّس"
+    },
+    "section": {
+      "review": "مراجعة",
+      "smallSteps": "تعلّم جديد خطوة بخطوة",
+      "workedExample": "مثال محلول",
+      "checkEveryone": "التحقق من الفهم",
+      "guidedPractice": "تدرّب معاً",
+      "independentPractice": "تدرّب وحدك",
+      "plan": "الدرس"
+    },
+    "teacher": {
+      "title": "الدروس",
+      "templateNote": "قالب الدرس اقتراح فقط، وتحتفظ مدرستك بطريقتها في التدريس.",
+      "noPlans": "لا توجد دروس مخططة للأسابيع الثلاثة القادمة.",
+      "planLine": "{day} · {status}",
+      "newerVersion": "نُشرت نسخة أحدث",
+      "showToPupils": "إظهار للطلبة",
+      "hideFromPupils": "إخفاء عن الطلبة",
+      "markTaught": "تحديد كدرس تم تدريسه",
+      "lesson": "الدرس",
+      "choose": "اختر درساً منشوراً",
+      "day": "اليوم",
+      "plan": "خطط لهذا الصف",
+      "planned": "تم تخطيط الدرس"
+    },
+    "pupil": {
+      "title": "الدروس",
+      "hideMarks": "إخفاء التشكيل",
+      "showMarks": "إظهار التشكيل",
+      "readAloud": "اقرأ بصوت عالٍ",
+      "stopReading": "أوقف القراءة",
+      "resource": "مصدر",
+      "openFile": "افتح {name}",
+      "openLink": "افتح الرابط",
+      "writeNotes": "اكتب ملاحظات",
+      "closeNotes": "أغلق الملاحظات",
+      "notesLabel": "ملاحظاتك على هذا الدرس",
+      "notesPrivate": "تبقى ملاحظاتك على هذا الجهاز، ولا يراها معلمك."
+    }
   }
 }

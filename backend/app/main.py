@@ -88,6 +88,22 @@ national_id.bind_from_settings(get_settings())
 # --- end B4 ---
 
 
+# --- B2 lessons and library (begin) ---
+def _include_b2() -> None:
+    """B2 routers, kept in one block so parallel streams append without conflicts."""
+    from app.modules.lessons.api import router as lessons_router
+    from app.modules.library.api import exemptions_router
+    from app.modules.library.api import router as library_router
+
+    app.include_router(library_router)
+    app.include_router(exemptions_router)
+    app.include_router(lessons_router)
+
+
+_include_b2()
+# --- B2 lessons and library (end) ---
+
+
 @app.get("/api/v1/health")
 def health() -> dict[str, str]:
     """Liveness probe. Contains no secrets or environment values."""
