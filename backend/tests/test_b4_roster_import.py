@@ -129,6 +129,12 @@ def files() -> Iterator[testing.FakeFileStore]:
 
 
 @pytest.fixture
+def seen() -> Iterator[list[testing.LoggedAccess]]:
+    with testing.fake_access_log() as log:
+        yield log
+
+
+@pytest.fixture
 def school(client: TestClient, session: Session) -> tuple[str, str]:
     for email, role in [("staff@rasikh.example.com", "admin"), ("ministry@gov.example.com",
                                                                  "guardian"),
@@ -169,7 +175,8 @@ def upload(client: TestClient, h: dict[str, str], org: str, data: bytes,
 
 @pytest.mark.usefixtures("files")
 def test_preview_then_apply_creates_classes_staff_pupils_and_guardian_links(
-        client: TestClient, session: Session, school: tuple[str, str]) -> None:
+        client: TestClient, session: Session, school: tuple[str, str],
+        seen: list[testing.LoggedAccess]) -> None:
     a, b = school
     hb = login(client, "admin.b@b.example.com")
     assert client.post(f"{S}/orgs/{a}/roster-imports?year=2026-2027&school=S1", headers={
@@ -200,6 +207,7 @@ def test_preview_then_apply_creates_classes_staff_pupils_and_guardian_links(
     assert out["counts"]["teacher_accounts_created"] == 1
     assert out["counts"]["guardian_links_confirmed"] == 2
     assert {s["display_name"] for s in out["sign_ins"]} == {"Maryam A.", "Omar H."}
+    assert len(seen) == 1 and len(seen[0].pupil_ids) == 2  # access to pupil data is logged
 
     pupils = session.scalars(select(Pupil).where(Pupil.organisation_id == a)).all()
     assert {p.consent_status for p in pupils} == {"pending"}  # no sign-in before consent
@@ -235,6 +243,7 @@ def test_preview_then_apply_creates_classes_staff_pupils_and_guardian_links(
 
 
 @pytest.mark.usefixtures("files")
+@pytest.mark.usefixtures("seen")
 def test_pupil_erase_removes_their_import_links(
         client: TestClient, session: Session, school: tuple[str, str]) -> None:
     a, _ = school

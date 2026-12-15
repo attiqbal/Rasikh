@@ -24,6 +24,7 @@ from sqlalchemy.orm import Session
 from app.config import Settings
 from app.modules.admin_audit import service as audit
 from app.modules.contracts.files import FileError, FileNotFound, FileScope, file_store
+from app.modules.contracts.privacy import log_access
 from app.modules.identity.models import User
 from app.modules.identity.service import IdentityService, InvalidInput
 from app.modules.identity.sso_service import StaffSignIn
@@ -162,6 +163,10 @@ class RosterImport:
             raise Invalid("This school does not enrol real pupils yet. Its authority must "
                           "permit it and the school must switch it on.")
         result = _Apply(self, actor, user, run).go(plan)
+        # The answer shows the new pupils' names and sign-in slips to this admin.
+        log_access(self.db, viewer_id=user.id, organisation_id=org_id, object_id=run.id,
+                   what="b4.roster_import_sign_in_slips",
+                   pupil_ids=[UUID(s["pupil_id"]) for s in result["sign_ins"]])
         store.delete(run.file_id, organisation_id=org_id, actor_id=user.id)
         run.file_id, run.status, run.applied_at, run.applied_by = None, "applied", now(), user.id
         run.result = {k: v for k, v in result.items() if k != "sign_ins"}
