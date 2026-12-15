@@ -108,4 +108,4 @@ Who builds what:
 | B8 | Offline lesson packs with ink work that syncs on reconnect |
 | B9 | Tutor and class pulse read pupils' handwritten working (only where AI is allowed for that class and age) |
 | B11 | AI lab activities that pupils draw and write into, for example training a small model on their own handwritten digits, on device |
-| Reading fluency (existing module) | Arabic letter-formation practice with stroke order for KG to Grade 3, teacher-confirmed |
+| B2 (with the existing reading-fluency module) | Arabic letter-formation practice with stroke order for KG to Grade 3, teacher-confirmed |
