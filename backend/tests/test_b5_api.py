@@ -100,3 +100,33 @@ def test_family_flows_over_http(world: World, client: TestClient, session: Sessi
     assert client.get(f"{API}/threads/{thread}", headers=o).status_code == 404
     assert client.get(f"{API}/classes/{base.CLASS}/weekly", headers=o).status_code == 404
     assert client.get(f"{API}/notices/{uuid.uuid4()}/reach", headers=o).status_code == 404
+
+
+def test_surveys_over_http(world: World, client: TestClient, session: Session,
+                           at: list[datetime]) -> None:
+    from app.modules.tenancy.scopes import Level
+    from tests.test_learner_profile_service import _set
+    w, child = world, world.pupils[0]
+    _set(w, "feedback.surveys_allowed", Level.NATION, base.NATION, True)
+    _set(w, "feedback.surveys", Level.SCHOOL, base.SCHOOL, True)
+    a = _staff_login(client, session, w.admin)
+    r = client.post(f"{API}/schools/{base.SCHOOL}/surveys", headers=_idem(a), json={
+        "audience": "parents", "opens_at": NOW.isoformat(),
+        "closes_at": (NOW + timedelta(days=14)).isoformat()})
+    assert r.status_code == 201, r.text
+    survey = r.json()["id"]
+    p = _staff_login(client, session, w.parent)
+    assert [s["id"] for s in client.get(f"{API}/me/surveys", headers=p).json()] == [survey]
+    r = client.post(f"{API}/me/surveys/{survey}/answers", headers=p,
+                    json={"answers": {"f_informed": 4}})
+    assert r.json() == {"recorded": True}
+    assert client.get(f"{API}/me/surveys", headers=p).json() == []
+    r = client.post(f"{API}/children/{child}/survey-consent", headers=p, json={"give": True})
+    assert r.json() == {"consent": "give"}
+    a = _staff_login(client, session, w.admin)  # the client holds one signed-in session
+    res = client.get(f"{API}/schools/{base.SCHOOL}/surveys", headers=a).json()
+    assert res[0]["answered"] == 1 and res[0]["items"] is None  # hidden below the minimum
+    t = _staff_login(client, session, w.teacher)
+    assert client.get(f"{API}/schools/{base.SCHOOL}/surveys", headers=t).status_code == 404
+    pupil = _pupil_login(client, w, child)
+    assert client.get(f"{API}/me/surveys", headers=pupil).json() == []  # no pupil survey open

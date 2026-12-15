@@ -288,9 +288,78 @@ def upgrade() -> None:
     )
     op.create_index(op.f('ix_portfolio_family_notes_item_id'), 'portfolio_family_notes', ['item_id'], unique=False)
     op.create_index(op.f('ix_portfolio_family_notes_organisation_id'), 'portfolio_family_notes', ['organisation_id'], unique=False)
+    # anonymous surveys (rating criteria 4.2 and 4.4)
+    op.create_table('comms_surveys',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('organisation_id', sa.Uuid(), nullable=False),
+    sa.Column('audience', sa.String(length=8), nullable=False),
+    sa.Column('criterion', sa.String(length=8), nullable=False),
+    sa.Column('item_set', sa.String(length=32), nullable=False),
+    sa.Column('opens_at', sa.DateTime(timezone=True), nullable=False),
+    sa.Column('closes_at', sa.DateTime(timezone=True), nullable=False),
+    sa.Column('created_by', sa.Uuid(), nullable=False),
+    sa.Column('client_key', sa.String(length=64), nullable=False),
+    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.CheckConstraint("audience in ('pupils','parents')", name=op.f('ck_comms_surveys_audience')),
+    sa.CheckConstraint('closes_at > opens_at', name=op.f('ck_comms_surveys_window')),
+    sa.ForeignKeyConstraint(['created_by'], ['identity_users.id'], name=op.f('fk_comms_surveys_created_by_identity_users')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_comms_surveys_organisation_id_schools_organisations')),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_comms_surveys')),
+    sa.UniqueConstraint('organisation_id', 'client_key', name='uq_comms_surveys_key')
+    )
+    op.create_index(op.f('ix_comms_surveys_organisation_id'), 'comms_surveys', ['organisation_id'], unique=False)
+    op.create_table('comms_survey_completions',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('survey_id', sa.Uuid(), nullable=False),
+    sa.Column('respondent_id', sa.Uuid(), nullable=False),
+    sa.ForeignKeyConstraint(['respondent_id'], ['identity_users.id'], name=op.f('fk_comms_survey_completions_respondent_id_identity_users'), ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['survey_id'], ['comms_surveys.id'], name=op.f('fk_comms_survey_completions_survey_id_comms_surveys'), ondelete='CASCADE'),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_comms_survey_completions')),
+    sa.UniqueConstraint('survey_id', 'respondent_id', name='uq_comms_survey_completions')
+    )
+    op.create_index(op.f('ix_comms_survey_completions_respondent_id'), 'comms_survey_completions', ['respondent_id'], unique=False)
+    op.create_index(op.f('ix_comms_survey_completions_survey_id'), 'comms_survey_completions', ['survey_id'], unique=False)
+    op.create_table('comms_survey_consents',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('organisation_id', sa.Uuid(), nullable=False),
+    sa.Column('pupil_id', sa.Uuid(), nullable=False),
+    sa.Column('parent_id', sa.Uuid(), nullable=False),
+    sa.Column('action', sa.String(length=8), nullable=False),
+    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.CheckConstraint("action in ('give','withdraw')", name=op.f('ck_comms_survey_consents_action')),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_comms_survey_consents_organisation_id_schools_organisations')),
+    sa.ForeignKeyConstraint(['parent_id'], ['identity_users.id'], name=op.f('fk_comms_survey_consents_parent_id_identity_users')),
+    sa.ForeignKeyConstraint(['pupil_id'], ['schools_pupils.id'], name=op.f('fk_comms_survey_consents_pupil_id_schools_pupils'), ondelete='CASCADE'),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_comms_survey_consents'))
+    )
+    op.create_index(op.f('ix_comms_survey_consents_organisation_id'), 'comms_survey_consents', ['organisation_id'], unique=False)
+    op.create_index(op.f('ix_comms_survey_consents_pupil_id'), 'comms_survey_consents', ['pupil_id'], unique=False)
+    op.create_table('comms_survey_tallies',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('survey_id', sa.Uuid(), nullable=False),
+    sa.Column('item', sa.String(length=16), nullable=False),
+    sa.Column('value', sa.SmallInteger(), nullable=False),
+    sa.Column('count', sa.Integer(), nullable=False),
+    sa.CheckConstraint('count >= 0', name=op.f('ck_comms_survey_tallies_count')),
+    sa.CheckConstraint('value between 1 and 4', name=op.f('ck_comms_survey_tallies_value')),
+    sa.ForeignKeyConstraint(['survey_id'], ['comms_surveys.id'], name=op.f('fk_comms_survey_tallies_survey_id_comms_surveys'), ondelete='CASCADE'),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_comms_survey_tallies')),
+    sa.UniqueConstraint('survey_id', 'item', 'value', name='uq_comms_survey_tallies')
+    )
+    op.create_index(op.f('ix_comms_survey_tallies_survey_id'), 'comms_survey_tallies', ['survey_id'], unique=False)
 
 
 def downgrade() -> None:
+    op.drop_index(op.f('ix_comms_survey_tallies_survey_id'), table_name='comms_survey_tallies')
+    op.drop_table('comms_survey_tallies')
+    op.drop_index(op.f('ix_comms_survey_consents_pupil_id'), table_name='comms_survey_consents')
+    op.drop_index(op.f('ix_comms_survey_consents_organisation_id'), table_name='comms_survey_consents')
+    op.drop_table('comms_survey_consents')
+    op.drop_index(op.f('ix_comms_survey_completions_survey_id'), table_name='comms_survey_completions')
+    op.drop_index(op.f('ix_comms_survey_completions_respondent_id'), table_name='comms_survey_completions')
+    op.drop_table('comms_survey_completions')
+    op.drop_index(op.f('ix_comms_surveys_organisation_id'), table_name='comms_surveys')
+    op.drop_table('comms_surveys')
     op.drop_index(op.f('ix_portfolio_family_notes_organisation_id'), table_name='portfolio_family_notes')
     op.drop_index(op.f('ix_portfolio_family_notes_item_id'), table_name='portfolio_family_notes')
     op.drop_table('portfolio_family_notes')

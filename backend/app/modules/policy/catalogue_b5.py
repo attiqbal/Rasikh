@@ -104,3 +104,31 @@ PORTFOLIO_FAMILY_NOTES = register(SettingDef(
     setting_class=SettingClass.DISPLAY, levels=AS, owner="B5",
     description="Parents can add a short note to an item (for example what their child did at "
                 "home). Teachers of the class see it."))
+
+# ---- anonymous surveys for rating criteria 4.2 and 4.4 -----------------------------------------
+# Off by default. The authority must allow them before a school can turn them on. Answers are
+# counts only, never rows about a person; no free text; results hidden below a minimum group.
+
+SURVEYS_ALLOWED = register(SettingDef(
+    key="feedback.surveys_allowed", type=bool, default=False,
+    setting_class=SettingClass.DISPLAY, levels=A, owner="B5",
+    description="The authority allows its schools to run anonymous parent and pupil surveys "
+                "(evidence for rating criteria 4.2 and 4.4). Off until the authority decides."))
+
+SURVEYS = register(SettingDef(
+    key="feedback.surveys", type=bool, default=False,
+    setting_class=SettingClass.DISPLAY, levels=AS, owner="B5",
+    description="This school runs anonymous parent and pupil surveys. Works only where the "
+                "authority allows them."))
+
+SURVEY_MIN_GROUP = register(SettingDef(
+    key="feedback.min_group", type=int, default=10, minimum=5, maximum=50,
+    setting_class=SettingClass.DISPLAY, levels=A, owner="B5",
+    description="Survey results stay hidden until at least this many people have answered, so "
+                "no answer can be traced to a person."))
+
+SURVEY_PUPIL_MIN_GRADE = register(SettingDef(
+    key="feedback.pupil_min_grade", type=int, default=4, minimum=3, maximum=12,
+    setting_class=SettingClass.DISPLAY, levels=AS, owner="B5",
+    description="The youngest grade asked to answer pupil surveys. Pupils in grade 7 or below "
+                "also need a parent's consent (fixed, not a setting)."))

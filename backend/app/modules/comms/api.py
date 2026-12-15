@@ -8,7 +8,7 @@ notifications, send approved weekly messages) are jobs, not endpoints.
 """
 
 from collections.abc import Callable
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
@@ -21,6 +21,7 @@ from app.config import Settings, get_settings
 from app.modules.ai_gateway.provider import AIProvider, build_provider
 from app.modules.comms import notifier as nmod
 from app.modules.comms import service as cs
+from app.modules.comms import survey as sv
 from app.modules.comms.family import family_week
 from app.modules.comms.models import (
     MESSAGE_MAX,
@@ -74,7 +75,7 @@ def _call[T](fn: Callable[[], T]) -> T:
     except (cs.NotFound, cs.Forbidden, ps.NotFound, ps.Forbidden, LookupError,
             PermissionError) as exc:
         raise HTTPException(404, "Not found") from exc
-    except (cs.Refused, ps.Refused, nmod.NotifyRefused) as exc:
+    except (cs.Refused, ps.Refused, sv.Refused, nmod.NotifyRefused) as exc:
         raise HTTPException(422, str(exc)) from exc
 
 
@@ -475,3 +476,83 @@ def pupil_add(class_id: UUID, body: ItemIn, who: Me, port: Port, schools: School
         client_key=key, now=clock(), as_pupil=True, area=body.area))
     return {"id": str(it.id), "status": it.status}
 
+
+
+# ---- anonymous surveys (rating criteria 4.2 and 4.4) -------------------------------------------
+
+def get_surveys(db: Db, schools: SchoolsDep) -> sv.SurveyService:
+    return sv.SurveyService(db, SchoolsCommsDirectory(schools), schools.store)
+
+
+Surveys = Annotated[sv.SurveyService, Depends(get_surveys)]
+
+
+class SurveyIn(BaseModel):
+    audience: Literal["pupils", "parents"]
+    opens_at: datetime
+    closes_at: datetime
+
+
+@router.post("/schools/{organisation_id}/surveys", status_code=201)
+def open_survey(organisation_id: UUID, body: SurveyIn, who: Me, svc: Surveys,
+                key: IdemKey) -> dict[str, Any]:
+    s = _call(lambda: svc.open_survey(who.user.id, organisation_id, audience=body.audience,
+                                      opens_at=body.opens_at, closes_at=body.closes_at,
+                                      client_key=key))
+    return sv.survey_json(s)
+
+
+@router.get("/schools/{organisation_id}/surveys")
+def survey_results(organisation_id: UUID, who: Me, svc: Surveys) -> list[dict[str, Any]]:
+    return _call(lambda: svc.results(who.user.id, organisation_id))
+
+
+@router.get("/me/surveys")
+def my_surveys(who: Me, svc: Surveys, schools: SchoolsDep,
+               clock: Clock) -> list[dict[str, Any]]:
+    now = clock()
+    p = schools.pupil_of(who.user.id)
+    if p is not None:
+        return svc.for_pupil(who.user.id, p.id, p.organisation_id, p.grade, now)
+    orgs = [c.organisation_id for c in schools.children_of(who.user.id)]
+    return svc.for_parent(who.user.id, orgs, now)
+
+
+class AnswersIn(BaseModel):
+    answers: dict[str, int] = Field(min_length=1, max_length=10)
+
+
+@router.post("/me/surveys/{survey_id}/answers")
+def answer_survey(survey_id: UUID, body: AnswersIn, who: Me, svc: Surveys,
+                  schools: SchoolsDep, clock: Clock) -> dict[str, bool]:
+    now = clock()
+    p = schools.pupil_of(who.user.id)
+    if p is not None:
+        if not svc.pupil_may_answer(p.id, p.organisation_id, p.grade):
+            raise HTTPException(404, "Not found")
+        orgs, audience = [p.organisation_id], "pupils"
+    else:
+        orgs, audience = [c.organisation_id for c in schools.children_of(who.user.id)], "parents"
+    for org in dict.fromkeys(orgs):
+        try:
+            return {"recorded": svc.answer(who.user.id, survey_id, body.answers, org=org,
+                                           audience=audience, now=now)}
+        except sv.NotFound:
+            continue
+        except sv.Refused as e:
+            raise HTTPException(422, str(e)) from e
+    raise HTTPException(404, "Not found")
+
+
+class SurveyConsentIn(BaseModel):
+    give: bool
+
+
+@router.post("/children/{pupil_id}/survey-consent")
+def survey_consent(pupil_id: UUID, body: SurveyConsentIn, who: Me, svc: Surveys,
+                   schools: SchoolsDep, clock: Clock) -> dict[str, str]:
+    child = next((c for c in schools.children_of(who.user.id) if c.id == pupil_id), None)
+    if child is None:
+        raise HTTPException(404, "Not found")
+    return {"consent": svc.set_consent(who.user.id, pupil_id, child.organisation_id, body.give,
+                                       clock())}
