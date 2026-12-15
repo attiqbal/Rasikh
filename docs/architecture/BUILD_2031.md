@@ -46,3 +46,17 @@ Design: "Rasikh 2031: target design" (https://claude.ai/artifact/NoFhrTUQdC2pQi2
 | B10 | L5 | AI-literacy standards strand, LTI 1.3, QTI 3 import/export, CASE export, Open Badges 3.0, qualifying-exam preparation on Examutor's engine (D3), scoped agent API | `interop`, `exam_prep` | r0023 |
 
 Streams that need another stream's feature before it merges use the contract and a fake in tests; they never wait.
+
+## Qatar national requirements (acceptance criteria)
+
+Atif asked (15 Dec) that everything built meets or exceeds Qatar's national requirements: QNV 2030, NDS3, MoEHE strategy and curriculum, private-school licensing and quality rating, PDPPL, NCSA and MCIT AI rules. The traceability doc is https://claude.ai/artifact/Udvypu3Bf5AnZddrALcGXM. Its last section, "Acceptance checklist per build stream", lists the requirement IDs for each stream and for every stream. **A PR is done only when it meets those lines, or states in the PR description which line it cannot meet and why.**
+
+Scope added by that review (no new stages):
+
+- **B0:** PDPPL Article 16 makes children's, health and religion data "special nature". Real pupils need the NCSA permit first: add a hard gate setting (off until the permit is recorded). Also a 72-hour breach runbook, DPIA, record of processing, privacy notices, a processor agreement template, data classification per table, and an NIA gap assessment (needed for the ministry link, D2).
+- **B1:** Weekly-minutes check against the 2027-28 rule (Arabic 300/270/120 by stage, Qatar History 45). Attendance stays a setting, off by default; when on, it includes the Law 25/2001 absence-notice workflow.
+- **B2:** Add Islamic Education and Qatar History and Citizenship standards (placeholders labelled until official data) and an exemption record. Tag QNCF's 7 competencies and the AI-literacy and data-science strand from L1, not L5 (the ministry adds AI across stages from 2026-27). B10 keeps only the CASE export.
+- **B7:** Map the evidence pack to the national identity rating's 16 criteria and 1-4 scale, and draft the data sections of the school educational plan used in licensing.
+- **B9:** MCIT AI principles as release tests: bias checks, compute reporting, AI-use notices to users, a named owner per AI feature.
+
+Open decisions for Atif (do not build either way yet; keep both behind settings): teacher-level results visible to school leaders, and the attendance default.
