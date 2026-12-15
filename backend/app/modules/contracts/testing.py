@@ -17,7 +17,15 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 
-from app.modules.contracts import ai_access, evidence, files, notify, safeguarding, standards_tags
+from app.modules.contracts import (
+    ai_access,
+    evidence,
+    files,
+    notify,
+    privacy,
+    safeguarding,
+    standards_tags,
+)
 
 if TYPE_CHECKING:
     from sqlalchemy.orm import Session
@@ -248,3 +256,29 @@ def fake_tag_store(known: set[standards_tags.StandardTag] | None = None
     store = FakeTagStore(known)
     with standards_tags.STORE.override(store):
         yield store
+
+
+@dataclass(frozen=True)
+class LoggedAccess:
+    viewer_id: uuid.UUID
+    pupil_ids: tuple[uuid.UUID, ...]
+    what: str
+    organisation_id: uuid.UUID | None
+
+
+class _FakeAccessLog:
+    def __init__(self, seen: list[LoggedAccess]) -> None:
+        self.seen = seen
+
+    def log_access(self, db: "Session", *, viewer_id: uuid.UUID,
+                   pupil_ids: Sequence[uuid.UUID], what: str,
+                   organisation_id: uuid.UUID | None = None,
+                   object_id: uuid.UUID | None = None) -> None:
+        self.seen.append(LoggedAccess(viewer_id, tuple(pupil_ids), what, organisation_id))
+
+
+@contextmanager
+def fake_access_log() -> Iterator[list[LoggedAccess]]:
+    seen: list[LoggedAccess] = []
+    with privacy.ACCESS_LOG.override(_FakeAccessLog(seen)):
+        yield seen
