@@ -2,11 +2,12 @@
 
 // The pupil's learner passport and exam preparation (Rasikh 2031, B10). Badges record Qatar
 // curriculum standards a teacher checked; they are never qualifications. Exam preparation shows
-// guidance only, never a predicted grade. Thin screen: B12's design system replaces the parts.
+// guidance only, never a predicted grade. Built on B12's design-system surfaces.
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { ErrorNote, useTabTitle } from "@/components/ui";
+import { Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import { b10Api, type MyPrep, type PassportBadge } from "@/lib/b10";
@@ -57,7 +58,7 @@ export default function PassportPage() {
         <ul className="grid gap-3 sm:grid-cols-2">
           {badges?.map((b) => (
             <li key={b.id}>
-              <Card>
+              <Surface className="p-4">
                 <p className="text-lg font-semibold text-heading">{name(b.name_ar, b.name_en)}</p>
                 <p className="text-sm text-muted-foreground" dir="ltr">{b.standard_code}</p>
                 <p className="mt-2 text-sm">
@@ -66,7 +67,7 @@ export default function PassportPage() {
                 <a href={b10Api.credentialUrl(b.id)} className="mt-3 inline-flex min-h-11 items-center text-sm underline" download>
                   {t("b10.passport.download")}
                 </a>
-              </Card>
+              </Surface>
             </li>
           ))}
         </ul>
