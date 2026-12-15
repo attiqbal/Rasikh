@@ -27,6 +27,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.modules.contracts.privacy import log_access
 from app.modules.evidence_pack import pack as pack_rules
 from app.modules.evidence_pack import sections
 from app.modules.evidence_pack import sink as profile_sink
@@ -388,6 +389,9 @@ class EvidenceService:
         checks = self.db.scalars(scoped(
             select(Check).where(*where), Check.organisation_id, {c.organisation_id})
             .order_by(Check.held_at.desc()).limit(20))
+        log_access(self.db, viewer_id=actor_id, pupil_ids=sorted({p for p, _ in latest}, key=str),
+                   what="b7.class_evidence", organisation_id=c.organisation_id,
+                   object_id=class_id)
         return {"class_id": str(class_id), "subject": subject,
                 "checks": [{"check_id": str(x.id), "title": x.title, "kind": x.kind,
                             "held_at": x.held_at.isoformat(), "voided": x.voided_at is not None,
@@ -401,7 +405,11 @@ class EvidenceService:
     def check(self, actor_id: UUID, check_id: UUID) -> dict[str, Any]:
         c = self._check(check_id)
         self._require_teacher(actor_id, c.class_id)
-        return self._check_view(c)
+        view = self._check_view(c)
+        log_access(self.db, viewer_id=actor_id,
+                   pupil_ids=sorted({UUID(r["pupil_id"]) for r in view["results"]}, key=str),
+                   what="b7.check", organisation_id=c.organisation_id, object_id=c.id)
+        return view
 
     # ---- learner profile -------------------------------------------------------------------
 
@@ -443,8 +451,10 @@ class EvidenceService:
                                ) -> dict[str, list[dict[str, Any]]]:
         """For the teacher's profile view: each pupil's reported evidence (all streams)."""
         c = self._require_teacher(actor_id, class_id)
-        return {str(p): self._staff_entries(c.organisation_id, p, subject)
-                for p in sorted(self.directory.pupils_in(class_id), key=str)}
+        pupils = sorted(self.directory.pupils_in(class_id), key=str)
+        log_access(self.db, viewer_id=actor_id, pupil_ids=pupils, what="b7.profile_evidence",
+                   organisation_id=c.organisation_id, object_id=class_id)
+        return {str(p): self._staff_entries(c.organisation_id, p, subject) for p in pupils}
 
     def _staff_entries(self, org: UUID, pupil: UUID, subject: str) -> list[dict[str, Any]]:
         latest: dict[str, ProfileEvent] = {}

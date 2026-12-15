@@ -9,6 +9,7 @@ national identity criteria with the school's own levels, plan text and checklist
 """
 
 import uuid
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
@@ -98,6 +99,15 @@ def _ids(db: Session, code: str) -> list[uuid.UUID]:
     return list(db.scalars(select(sm.Standard.id).join(
         sm.Framework, sm.Framework.id == sm.Standard.framework_id)
         .where(sm.Framework.code == code).order_by(sm.Standard.code)))
+
+
+@pytest.fixture(autouse=True)
+def _access_log() -> Iterator[None]:
+    """B0's database access log lands in B0 part 2; until then the contract's fake stands in."""
+    from app.modules.contracts.testing import fake_access_log
+
+    with fake_access_log():
+        yield
 
 
 @pytest.fixture
@@ -356,3 +366,15 @@ def test_pupil_tables_are_registered_for_export_and_erase() -> None:
               "evidence_school_entries", "evidence_packs"):
         assert privacy.classification_of(t) is not None
     assert privacy.classification_of("evidence_check_results").level == "C3"  # type: ignore[union-attr]
+
+
+def test_staff_views_of_pupil_evidence_are_access_logged(world: World) -> None:
+    from app.modules.contracts.testing import fake_access_log
+
+    w = world
+    out = _check(w, {w.pupils[0]: Outcome.SECURE})
+    with fake_access_log() as seen:
+        w.svc.class_evidence(w.teacher, w.klass)
+        w.svc.check(w.teacher, uuid.UUID(str(out["check_id"])))
+    assert [s.what for s in seen] == ["b7.class_evidence", "b7.check"]
+    assert all(s.pupil_ids == (w.pupils[0],) for s in seen)
