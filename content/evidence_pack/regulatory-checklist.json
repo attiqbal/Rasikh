@@ -1,0 +1,31 @@
+{
+  "version": "reg-guide-checklist-v1",
+  "provenance": "unofficial_mapping",
+  "source": {
+    "title": "MoEHE first regulatory guide for private schools (Nov 2026), as summarised in Rasikh's national requirements review (LIC-5)",
+    "status": "source_gap",
+    "note": "The guide's full text is not in Rasikh's library yet. Items follow its published themes: strict on pupil safety, individual rights, financial transparency and national identity; schools free in teaching methods; regular internal reviews encouraged. Check against the guide before relying on it."
+  },
+  "translation_status": "machine_translated_needs_review",
+  "label_en": "A self-review checklist for the school's own use. Not the ministry's checklist and not an inspection result.",
+  "label_ar": "قائمة مراجعة ذاتية لاستخدام المدرسة. ليست قائمة الوزارة ولا نتيجة تفتيش.",
+  "areas": [
+    {"code": "safety", "en": "Pupil safety", "ar": "سلامة الطلاب", "items": [
+      {"code": "S1", "en": "A named welfare lead and a concern queue that every member of staff can use", "ar": "مسؤول رعاية محدد وقائمة مخاوف يستخدمها جميع الموظفين"},
+      {"code": "S2", "en": "Staff messaging with pupils and parents is logged and visible to leaders", "ar": "مراسلات الموظفين مع الطلاب وأولياء الأمور مسجلة ومتاحة للقيادة"},
+      {"code": "S3", "en": "Health and safety procedures reviewed this school year", "ar": "مراجعة إجراءات الصحة والسلامة خلال هذا العام الدراسي"}]},
+    {"code": "rights", "en": "Individual rights", "ar": "الحقوق الفردية", "items": [
+      {"code": "R1", "en": "Parents' consent recorded for every pupil whose data the school holds", "ar": "تسجيل موافقة ولي الأمر لكل طالب تحتفظ المدرسة ببياناته"},
+      {"code": "R2", "en": "Parents can get a copy of their child's data and ask for it to be erased", "ar": "يمكن لأولياء الأمور الحصول على نسخة من بيانات أبنائهم وطلب حذفها"},
+      {"code": "R3", "en": "Pupils with additional needs have a support plan reviewed on time", "ar": "لدى الطلاب ذوي الاحتياجات الإضافية خطة دعم تُراجع في موعدها"}]},
+    {"code": "finance", "en": "Financial transparency", "ar": "الشفافية المالية", "items": [
+      {"code": "F1", "en": "Approved fees published to parents for the school year", "ar": "نشر الرسوم المعتمدة لأولياء الأمور للعام الدراسي"},
+      {"code": "F2", "en": "No charge outside the approved fees without ministry approval", "ar": "عدم فرض رسوم خارج الرسوم المعتمدة دون موافقة الوزارة"}]},
+    {"code": "identity", "en": "National identity", "ar": "الهوية الوطنية", "items": [
+      {"code": "N1", "en": "Arabic, Islamic education and Qatar history taught to the required time", "ar": "تدريس اللغة العربية والتربية الإسلامية وتاريخ قطر وفق الزمن المطلوب"},
+      {"code": "N2", "en": "Activities that promote national identity and Qatari culture are planned and recorded", "ar": "التخطيط لأنشطة تعزز الهوية الوطنية والثقافة القطرية وتسجيلها"}]},
+    {"code": "review", "en": "Internal review", "ar": "المراجعة الداخلية", "items": [
+      {"code": "Q1", "en": "The school reviewed its own performance against the rating criteria this year", "ar": "راجعت المدرسة أداءها ذاتيًا وفق معايير التقييم هذا العام"},
+      {"code": "Q2", "en": "Improvement actions have owners and dates", "ar": "لإجراءات التحسين مسؤولون ومواعيد"}]}
+  ]
+}

@@ -9,6 +9,7 @@ from app.modules.attendance import models as attendance_models  # B1
 from app.modules.billing import models as billing_models
 from app.modules.comms import models as comms_models
 from app.modules.comms import survey_models as comms_survey_models
+from app.modules.evidence_pack import models as evidence_pack_models
 from app.modules.exemptions import models as exemptions_models
 from app.modules.feedback import models as feedback_models
 from app.modules.files import models as files_models
@@ -51,6 +52,7 @@ __all__ = [
     "comms_models",
     "comms_survey_models",
     "core_models",
+    "evidence_pack_models",
     "feedback_models",
     "identity_models",
     "identity_sso_models",  # b2031/B4

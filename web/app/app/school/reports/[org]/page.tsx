@@ -55,6 +55,7 @@ export default function SchoolReports({ params }: { params: Promise<{ org: strin
     <div className="flex flex-col gap-8">
       <Link href="/app/school" className="w-fit text-sm underline">{t("school.backToSchool")}</Link>
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("rasikh.reports.schoolTitle")}</h1>
+      {/* B7 */}<Link href={`/app/school/reports/${org}/evidence`} className="w-fit min-h-11 font-semibold text-primary underline">{t("b7.pack.link")}</Link>
       <label className="flex items-center gap-3">
         <span className="text-sm font-medium text-heading">{t("rasikh.reports.schoolYear")}</span>
         <select value={year} onChange={(e) => setYear(Number(e.target.value))} className="min-h-11 rounded-sm border border-border bg-background px-3">

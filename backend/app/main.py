@@ -123,6 +123,11 @@ app.include_router(safeguarding_router)
 # --- B5 families and messages (Rasikh 2031) ---
 app.include_router(family_router)
 # --- end B5 ---
+# --- B7 (evidence pack) ---
+from app.modules.evidence_pack.api import router as evidence_router  # noqa: E402
+
+app.include_router(evidence_router)
+# --- end B7 ---
 
 
 @app.get("/api/v1/health")

@@ -3305,5 +3305,123 @@
       "science": "Science",
       "computing": "Computing"
     }
+  },
+  "b7": {
+    "subject": "Subject",
+    "subjects": {
+      "arabic": "Arabic",
+      "islamic": "Islamic education",
+      "qatarHistory": "Qatar history",
+      "english": "English",
+      "maths": "Mathematics",
+      "science": "Science",
+      "computing": "Computing and IT"
+    },
+    "kind": {
+      "inClass": "In-class check",
+      "oral": "Oral check"
+    },
+    "mode": {
+      "written": "Written",
+      "practical": "Practical",
+      "observed": "Observed",
+      "spoken": "Spoken"
+    },
+    "outcome": {
+      "none": "Not recorded",
+      "secure": "Secure",
+      "developing": "Developing",
+      "notYet": "Not yet",
+      "absent": "Absent"
+    },
+    "class": {
+      "title": "Supervised checks: {name}",
+      "intro": "Record what you saw in a supervised check or an oral check. Only supervised checks on official standards count as evidence; practice never does. Pupils are listed in class order, never ranked.",
+      "link": "Supervised checks"
+    },
+    "record": {
+      "title": "Record a check",
+      "kind": "Kind of check",
+      "mode": "How pupils showed it",
+      "name": "Check name",
+      "standards": "Standards checked",
+      "noStandards": "No standards are loaded for this subject and grade yet.",
+      "placeholder": "Not official yet: kept, not reported",
+      "maxStandards": "Up to 5 standards per check.",
+      "outcomeFor": "Judgement for {pupil} on {code}",
+      "nextStep": "Next step (optional)",
+      "nextStepFor": "Next step for {pupil}",
+      "supervised": "I supervised this check myself, in class or one to one.",
+      "save": "Save check",
+      "saved": "Saved {n} judgements.",
+      "incomplete": "Add a name, at least one standard and at least one judgement.",
+      "mustSupervise": "Only supervised checks can be recorded here. Tick the box to confirm."
+    },
+    "follow": {
+      "title": "Follow up",
+      "intro": "Pupils whose latest judgement on a standard is 'not yet'.",
+      "none": "No one needs a follow-up right now.",
+      "leftClass": "A pupil who has left the class",
+      "otherSubject": "a standard in another subject"
+    },
+    "recent": {
+      "title": "Recent checks",
+      "none": "No checks recorded yet.",
+      "notReported": "not reported",
+      "voided": "Withdrawn"
+    },
+    "pack": {
+      "title": "School evidence pack",
+      "back": "Back to school reports",
+      "intro": "A live tracker against the 16 national identity rating criteria, and evidence packs you can download. Rasikh prepares; the school reviews and submits. Nothing is sent to the ministry.",
+      "tracker": "Rating readiness",
+      "held": "Rasikh holds evidence for {held} of {total} criteria",
+      "ownRating": "Your own levels average {average}: {band}",
+      "needLevels": "Set your own level for every criterion to see the average ({n} still to set).",
+      "notPrediction": "This is the school's own judgement averaged, never a predicted rating.",
+      "tableCaption": "The 16 criteria, the evidence Rasikh holds for each, and the school's own level",
+      "criterion": "Criterion",
+      "evidence": "Evidence in Rasikh",
+      "level": "Your level",
+      "levelFor": "Your level for criterion {code}",
+      "noLevel": "Not set",
+      "gap": "Gap: bring your own evidence",
+      "levelSaved": "Level saved for {code}.",
+      "packs": "Evidence packs",
+      "submission": "Each pack is a frozen copy you can download and check before you submit it yourself.",
+      "build": "Build a pack now",
+      "built": "Pack version {version} built.",
+      "none": "No packs built for this year yet.",
+      "line": "Version {version}, {date}",
+      "json": "Download JSON",
+      "csv": "Download CSV",
+      "link": "School evidence pack",
+      "status": {
+        "built": "built",
+        "withdrawn": "withdrawn"
+      }
+    },
+    "levels": {
+      "l1": "1 Ineffective",
+      "l2": "2 Somewhat effective",
+      "l3": "3 Effective",
+      "l4": "4 Very effective"
+    },
+    "sections": {
+      "coverage": "Coverage",
+      "attainmentOverPeriods": "Attainment over periods",
+      "progress": "Progress",
+      "supportLoop": "Support plans",
+      "parentReports": "Parent reports",
+      "selfReviewActions": "Self-review actions",
+      "supervisedCoverage": "Supervised coverage",
+      "supervisedOutcomes": "Supervised outcomes",
+      "followUp": "Follow-up",
+      "oralExplanations": "Oral explanations",
+      "reportedBySource": "Reported evidence by source",
+      "b2Lessons": "Lessons",
+      "b3Gradebook": "Gradebook",
+      "b5ParentMessages": "Parent messages"
+    }
   }
 }
