@@ -233,3 +233,41 @@ forbidden_modules = [
 ]
 # The demo seed CLI loads every table (app.models) so foreign keys resolve; the service never does.
 ignore_imports = ["app.modules.national.seed -> app.models"]
+
+# ---- B0 (Rasikh 2031) contracts: begin ----
+# The shared contracts import no feature module at import time, so every stream can import them
+# without cycles; implementations are bound lazily (app/modules/contracts/_binding.py).
+[[tool.importlinter.contracts]]
+name = "B0 contracts are leaf interfaces: no feature modules"
+type = "forbidden"
+source_modules = ["app.modules.contracts"]
+forbidden_modules = [
+  "app.modules.__pycache__",
+  "app.modules.adaptive",
+  "app.modules.admin_audit",
+  "app.modules.ai_gateway",
+  "app.modules.assessment",
+  "app.modules.billing",
+  "app.modules.curriculum",
+  "app.modules.essay_marking",
+  "app.modules.feedback",
+  "app.modules.identity",
+  "app.modules.learn",
+  "app.modules.learner_intelligence",
+  "app.modules.learning_loop",
+  "app.modules.national",
+  "app.modules.policy",
+  "app.modules.question_bank",
+  "app.modules.readiness",
+  "app.modules.reading_fluency",
+  "app.modules.reports",
+  "app.modules.schools",
+  "app.modules.scoring",
+  "app.modules.standards",
+  "app.modules.study_planner",
+  "app.modules.tenancy",
+  "app.modules.thinking_skills",
+  "app.privacy",
+  "app.api",
+]
+# ---- B0 (Rasikh 2031) contracts: end ----
