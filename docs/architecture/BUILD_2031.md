@@ -11,7 +11,7 @@ Design: "Rasikh 2031: target design" (https://claude.ai/artifact/NoFhrTUQdC2pQi2
 ## Merge plan (to avoid rework)
 
 1. **Contracts first (B0, within the first hours).** B0 lands `app/modules/contracts` with the shared interfaces below, as a small PR merged into `rasikh-2031` before anything else. Other streams code against these signatures from the start; they never import another stream's module internals.
-2. **Merge order into `rasikh-2031`:** B0, B1, B4, B2, B3, B6, B5, B7, B8, B9, B10. A stream may merge out of order only if it depends on nothing unmerged.
+2. **Merge order into `rasikh-2031`:** B0, B12, B1, B4, B2, B11, B3, B6, B5, B7, B8, B9, B10. A stream may merge out of order only if it depends on nothing unmerged.
 3. **Integration cadence:** the integration thread merges each green draft PR into `rasikh-2031` as soon as its turn comes (merge commit, never squash or rebase of other people's commits). After each merge, every open stream runs `git merge origin/rasikh-2031` into its own branch within a few hours, not only at the end. No rebasing of shared branches.
 4. **Migrations:** each stream owns exactly the number reserved in `RASIKH_MIGRATIONS.md` (r0013-r0023). Write it with `down_revision = "r0012"`. When merging `rasikh-2031` into your branch, change only your own `down_revision` to the current head. Single-head CI must pass before merge.
 5. **Shared files** (edit only by appending, in your own clearly marked block, and expect merge conflicts there to be trivial): `backend/app/main.py` router list, `backend/pyproject.toml` import-linter contracts, `web/messages/{en,ar}.json` (keys prefixed with your stream id, for example `b3.`), `app/modules/policy` setting registry (one file per stream: `policy/catalogue_<id>.py`, imported from the registry).
@@ -44,6 +44,8 @@ Design: "Rasikh 2031: target design" (https://claude.ai/artifact/NoFhrTUQdC2pQi2
 | B8 | L3 | Closure mode workflow, meeting-provider adapters (Zoom, Microsoft Teams, Google Meet, plus manual link), attendance reconciliation, printable and offline lesson packs | `continuity`, `meetings` | r0021 |
 | B9 | L4 | Teacher copilot drafts, class-level AI allow/restrict (D4), tutor mode inside set tasks with logs, ask-this-lesson with citations, Arabic quality tests, explained early-warning flags | `ai_gateway` additions, `copilot`, `early_warning` | r0022 |
 | B10 | L5 | AI-literacy standards strand, LTI 1.3, QTI 3 import/export, CASE export, Open Badges 3.0, qualifying-exam preparation on Examutor's engine (D3), scoped agent API | `interop`, `exam_prep` | r0023 |
+| B11 | L1 | AI as a KG-12 subject (Atif, 15 Dec): standards framework, scope and sequence, hands-on activities within the under-13 AI rules. Owns the AI-literacy standards; B2's cross-subject AI tags map to B11 codes, and B10 no longer builds an AI-literacy strand | `content/standards/qa-ai-*.json`, `content/curriculum/ai/`, `docs/architecture/AI_SUBJECT.md`, one append-only line for subject `ai` (prefix `AI.`) in `standards/subjects.py` | none |
+| B12 | L0-L1 | Rasikh 2031 experience and design system (see "Features from the future"): design tokens, Arabic-first typography, light and dark, motion with reduced-motion respect, the Today view shell, command bar, voice input shell, accessible component library every stream uses | `web/components/ui/`, `web/styles/tokens*`, `web/app/app/today/`, `web/components/command-bar*`, `web/components/voice*` | none |
 
 Streams that need another stream's feature before it merges use the contract and a fake in tests; they never wait.
 
@@ -60,3 +62,24 @@ Scope added by that review (no new stages):
 - **B9:** MCIT AI principles as release tests: bias checks, compute reporting, AI-use notices to users, a named owner per AI feature.
 
 Open decisions for Atif (do not build either way yet; keep both behind settings): teacher-level results visible to school leaders, and the attendance default.
+
+## Features from the future (Atif, 15 Dec)
+
+Atif wants the whole platform to feel like it comes from the future. Every stream ships at least its signature features below, built on B12's design system. The rule that decides between two options: **the future-feeling one wins only if it also saves teacher time or deepens learning**. Never through more screen time, rankings, streak pressure, emotion or face analysis, or AI that decides marks; the safety, evidence and Qatar rules above still apply.
+
+Common to all screens (B12): a Today view that shows each person only what matters now; a command bar where a teacher types or says in Arabic or English "set retrieval quiz on fractions for 7B Thursday" and sees a preview before anything happens; voice input everywhere; instant, offline-first screens; Arabic-first typography; full accessibility.
+
+| Stream | Signature features |
+|---|---|
+| B0 | Parent and pupil privacy view: who saw this child's data and when, where it is stored (Doha), one-tap export; live compliance status for the school |
+| B1 | Timetable solver: a deterministic engine that builds a clash-free timetable meeting the weekly-minutes rules in seconds, with drag to adjust and instant rule checks |
+| B2 | Lesson studio: pick a standard, get a Rosenshine lesson draft in Arabic and English with worked examples and checks for understanding, ready for the teacher to edit and approve; living versions; read-aloud with a diacritics toggle; interactive simulations and 3D models embedded from approved sources |
+| B3 | Knowledge map: each pupil's standards shown as a growing map, never a ranking; photo or handwriting submission read by OCR; voice feedback; retrieval quizzes that build themselves from what was taught |
+| B4 | Passkeys for staff, picture or QR sign-in for KG to Grade 2, ready for national digital ID |
+| B5 | Every message in the parent's own language, drafted by AI and approved by the teacher; a one-tap "how is my child doing this week" summary; voice notes; quiet hours honoured automatically |
+| B6 | Pattern alerts that connect small signals across staff into one concern for the welfare lead, always to a person, never an automated judgement |
+| B7 | Live rating-readiness tracker against the 16 national criteria; oral checks with transcription that the teacher confirms |
+| B8 | One-tap closure that converts the timetable, sends notices and opens remote lessons in minutes; live Arabic and English captions; AI recap of a lesson from the teacher's notes, approved by the teacher |
+| B9 | Class pulse: during a lesson, the teacher sees which misconceptions are appearing from pupils' answers; a Socratic tutor that speaks Arabic and never gives the answer first; copilot that carries out multi-step jobs after the teacher signs off |
+| B10 | Learner passport: a portable wallet of verified achievements (Open Badges); a scoped agent API so approved AI assistants can work with Rasikh under school control |
+| B11 | AI lab: safe, age-appropriate sandboxes where pupils train small models and test AI critically, inside the under-13 rules |
