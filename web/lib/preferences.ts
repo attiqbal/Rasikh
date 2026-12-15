@@ -11,7 +11,7 @@ export type InputMode = "pen" | "touch" | "mouse" | "keyboard";
 export type Preferences = { theme: Theme; size: Size; contrast: Contrast; shortcuts: boolean };
 
 export const DEFAULT_PREFERENCES: Preferences = { theme: "dark", size: "normal", contrast: "normal", shortcuts: true };
-export const PREFERENCES_KEY = "rasikh.prefs.v1";
+export const PREFERENCES_STORAGE_NAME = "rasikh.prefs.v1";
 
 export function readPreferences(raw: string | null): Preferences {
   if (!raw) return { ...DEFAULT_PREFERENCES };

@@ -3,7 +3,7 @@
 // keyboard shortcuts. Mounted once in the signed-in layout.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
-  DEFAULT_PREFERENCES, PREFERENCES_KEY, htmlAttributes, inputModeFrom, readPreferences,
+  DEFAULT_PREFERENCES, PREFERENCES_STORAGE_NAME, htmlAttributes, inputModeFrom, readPreferences,
   type InputMode, type Preferences,
 } from "@/lib/preferences";
 import { SHORTCUTS, displayCombo, isCharacterShortcut, isTypingTarget, matches, shortcut } from "@/lib/shortcuts";
@@ -35,7 +35,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [help, setHelp] = useState(false);
 
   useEffect(() => {
-    const raw = localStorage.getItem(PREFERENCES_KEY);
+    const raw = localStorage.getItem(PREFERENCES_STORAGE_NAME);
     setState(readPreferences(raw));
     setSizeChosen(Boolean(raw && /"size"/.test(raw)));
     setApple(/Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent));
@@ -65,7 +65,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const setPrefs = useCallback((p: Partial<Preferences>) => {
     setState((cur) => {
       const next = { ...cur, ...p };
-      localStorage.setItem(PREFERENCES_KEY, JSON.stringify(next));
+      localStorage.setItem(PREFERENCES_STORAGE_NAME, JSON.stringify(next));
       return next;
     });
     if (p.size) setSizeChosen(true);
