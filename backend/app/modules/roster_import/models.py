@@ -15,7 +15,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.db import Base, created_at_col, uuid_pk
-from app.modules.contracts.privacy import register_personal_data
+from app.modules.contracts.privacy import Classification, classify, register_personal_data
 
 
 class ImportRun(Base):
@@ -78,3 +78,9 @@ def _erase_pupil_links(db: Session, pupil_id: uuid.UUID) -> int:
 
 
 register_personal_data("roster_import_links", "target_id", _pupil_links, _erase_pupil_links)
+classify("roster_import_runs", Classification.C1,
+         "counts and problem codes only, no personal data; kept as the school's audit record "
+         "(the uploaded zip itself: file store, at most 7 days, deleted when applied)")
+classify("roster_import_links", Classification.C3,
+         "maps a school system's ids to pupils and staff; pupil links erased with the pupil, "
+         "the rest kept while the school uses Rasikh")

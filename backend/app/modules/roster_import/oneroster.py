@@ -201,9 +201,9 @@ def plan_for(data: bytes, school_sourced_id: str, default_year: str) -> Plan:
     plan = Plan(schools[school_sourced_id])
     issue = plan.issues.append
     present = {i.filename.rsplit("/", 1)[-1].lower() for i in z.infolist()}
-    for name in NEVER_READ:
-        if name in present:
-            issue(Issue(name, 0, "not_read_by_design"))
+    for skipped in NEVER_READ:
+        if skipped in present:
+            issue(Issue(skipped, 0, "not_read_by_design"))
 
     years = {r["sourcedId"]: _year_of(r) for _, r in _rows(z, "academicsessions.csv")
              if r.get("sourcedId")}

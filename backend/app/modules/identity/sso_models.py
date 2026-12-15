@@ -32,7 +32,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.db import Base, created_at_col, uuid_pk
-from app.modules.contracts.privacy import register_personal_data
+from app.modules.contracts.privacy import Classification, classify, register_personal_data
 
 PROVIDERS = "('microsoft','google')"
 
@@ -172,3 +172,17 @@ register_personal_data("identity_mfa_recovery_codes", "user_id", _export_nothing
                        keyed_by="user")
 register_personal_data("identity_mfa_challenges", "user_id", _export_nothing, keyed_by="user")
 register_personal_data("identity_sso_states", "user_id", _export_nothing, keyed_by="user")
+
+# NCSA classification and retention (B0 contract; the same rules are in migration r0017).
+classify("identity_sso_connections", Classification.C1,
+         "kept while the school uses it; disabled rows kept for the audit trail")
+classify("identity_sso_links", Classification.C3,
+         "credential link; erased with the account or when the person unlinks it")
+classify("identity_sso_states", Classification.C3,
+         "sign-in round trip; deleted a day after it expires (daily job)")
+classify("identity_mfa_factors", Classification.C3,
+         "encrypted credential; deleted 30 days after removal, erased with the account")
+classify("identity_mfa_recovery_codes", Classification.C3,
+         "hashed credential; deleted 30 days after use or replacement")
+classify("identity_mfa_challenges", Classification.C3,
+         "sign-in ticket; deleted a day after it expires (daily job)")
