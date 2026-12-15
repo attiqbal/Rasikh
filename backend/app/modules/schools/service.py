@@ -1084,8 +1084,9 @@ class Schools:
                       models.ParentLink.organisation_id, {pupil.organisation_id}).where(
             models.ParentLink.pupil_id == pupil_id, models.ParentLink.revoked_at.is_(None))
         return sorted(set(self.db.scalars(stmt)), key=str)
+
     # --- B5 families and messages (Rasikh 2031): read used by comms and portfolio ---
-    def parents_of(self, pupil_ids: Iterable[UUID]) -> dict[UUID, list[UUID]]:
+    def parents_of_many(self, pupil_ids: Iterable[UUID]) -> dict[UUID, list[UUID]]:
         """Active verified parent links of these pupils (the school created them), as parent
         user ids per pupil. Pupils who have left have none."""
         ids = list(set(pupil_ids))

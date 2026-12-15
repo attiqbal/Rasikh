@@ -85,7 +85,7 @@ class SchoolsCommsDirectory:
         return any(c.id == pupil_id for c in self.schools.children_of(parent_id))
 
     def parents_of(self, pupil_ids: Iterable[UUID]) -> Mapping[UUID, Sequence[UUID]]:
-        return self.schools.parents_of(pupil_ids)
+        return self.schools.parents_of_many(pupil_ids)
 
     def pupil_names(self, organisation_id: UUID, pupil_ids: Iterable[UUID]) -> dict[UUID, str]:
         return self.schools.pupil_names(organisation_id, pupil_ids)
