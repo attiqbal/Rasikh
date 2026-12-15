@@ -32,6 +32,7 @@ from sqlalchemy.orm import Session
 
 from app.modules.attendance.models import REASONS, STATUSES, Mark, Notice
 from app.modules.contracts.notify import Urgency, notifier
+from app.modules.contracts.privacy import log_access
 from app.modules.policy import loader
 from app.modules.policy.registry import Value
 from app.modules.schools import service as schools_service
@@ -115,12 +116,15 @@ class AttendanceService:
         marks = {m.pupil_id: m for m in self.db.scalars(
             scoped(select(Mark), Mark.organisation_id, {org})
             .where(Mark.class_id == cid, Mark.day == day))}
+        shown = [p for p in pupils if p.left_at is None]
+        log_access(self.db, viewer_id=actor.person_id, pupil_ids=[p.id for p in shown],
+                   what="b1.register", organisation_id=org, object_id=cid)
         return {"class_id": str(cid), "day": day.isoformat(), "taken": bool(marks),
                 "statuses": list(STATUSES), "reasons": list(REASONS),
                 "pupils": [{"pupil_id": str(p.id), "display_name": p.display_name,
                             "status": marks[p.id].status if p.id in marks else None,
                             "reason": marks[p.id].reason if p.id in marks else None}
-                           for p in pupils if p.left_at is None]}
+                           for p in shown]}
 
     def take_register(self, actor: Actor, class_id: UUID, day: date, marks: Sequence[MarkIn],
                       now: datetime) -> dict[str, Any]:
@@ -241,6 +245,9 @@ class AttendanceService:
             stmt = stmt.where(Notice.status == "due")
         rows = list(self.db.scalars(stmt.order_by(Notice.created_at.desc()).limit(200)))
         names = self.schools.pupil_names(org_id, (r.pupil_id for r in rows))
+        log_access(self.db, viewer_id=actor.person_id,
+                   pupil_ids=sorted({r.pupil_id for r in rows}, key=str),
+                   what="b1.absence_notices", organisation_id=org_id)
         return [notice_json(r, names) for r in rows]
 
     def record_sent(self, actor: Actor, notice_id: UUID, *, channel: str, reference: str | None,

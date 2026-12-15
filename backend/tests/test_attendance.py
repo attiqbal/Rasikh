@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from app.modules.attendance.models import Mark, Notice
 from app.modules.attendance.service import AttendanceService, MarkIn, NotFound, Refused
 from app.modules.contracts.privacy import classification_of, entry_for
-from app.modules.contracts.testing import fake_notifier
+from app.modules.contracts.testing import fake_access_log, fake_notifier
 from app.modules.tenancy.scopes import Level
 from tests.test_learning_loop_api import _staff_login
 from tests.test_timetable import W, _set, w  # noqa: F401
@@ -84,6 +84,12 @@ def test_register_runs_and_notices(w: W) -> None:  # noqa: F811
         assert len(sent) == 2
     with pytest.raises(NotFound):
         svc.notices(w.actor(w.teacher), w.school)
+    with fake_access_log() as seen:  # staff views of pupils' data are logged for the privacy view
+        svc.register(w.actor(w.teacher), w.class_a, DAYS[0])
+        svc.notices(w.actor(w.leader), w.school, open_only=False)
+    assert [(s.what, s.viewer_id) for s in seen] == [
+        ("b1.register", w.teacher.id), ("b1.absence_notices", w.leader.id)]
+    assert set(seen[0].pupil_ids) == set(w.pupils)
     days = svc.child_days(w.parent.id, w.pupils[0])["days"]
     assert days[0] == {"day": DAYS[7].isoformat(), "status": "absent"}
     with pytest.raises(NotFound):
