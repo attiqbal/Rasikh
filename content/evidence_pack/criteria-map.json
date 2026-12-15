@@ -1,0 +1,29 @@
+{
+  "version": "b7-map-v1",
+  "provenance": "unofficial_mapping",
+  "label_en": "Unofficial, mapped by Rasikh. Which Rasikh evidence speaks to which rating criterion is Rasikh's own reading, not a ministry format, and never a prediction of a rating.",
+  "label_ar": "ربط غير رسمي أعدّه راسخ: ربط أدلة راسخ بمعايير التقييم قراءةُ راسخ الخاصة، وليس نموذجًا وزاريًا ولا توقعًا لأي تقييم.",
+  "rating_map": "qni-2025-map-v1",
+  "sections": {
+    "supervised_coverage": {
+      "criteria": ["2.1"],
+      "en": "Standards taught and checked under supervision, by grade and subject",
+      "ar": "المعايير التي دُرِّست وتُحقِّق منها تحت الإشراف، حسب الصف والمادة"
+    },
+    "supervised_outcomes": {
+      "criteria": ["3.2"],
+      "en": "Teacher-judged outcomes from supervised in-class and oral checks",
+      "ar": "نتائج التحقق الصفي والشفهي تحت الإشراف كما حكم عليها المعلم"
+    },
+    "follow_up": {
+      "criteria": ["3.3"],
+      "en": "Gaps followed up: pupils judged 'not yet' who were checked again and moved on",
+      "ar": "متابعة الفجوات: طلاب حُكم عليهم بـ«ليس بعد» ثم أُعيد التحقق منهم وتقدموا"
+    },
+    "oral_explanations": {
+      "criteria": ["2.1", "3.2"],
+      "en": "Oral checks where pupils explained their own work in their own words",
+      "ar": "تحقق شفهي شرح فيه الطلاب أعمالهم بكلماتهم"
+    }
+  }
+}

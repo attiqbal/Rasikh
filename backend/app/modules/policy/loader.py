@@ -15,6 +15,9 @@ SETTINGS_MODULES = (
     "app.modules.readiness.settings",
     "app.modules.feedback.settings",
     "app.modules.national.settings",
+    # --- B7 (evidence pack) ---
+    "app.modules.policy.catalogue_b7",
+    # --- end B7 ---
 )
 
 
