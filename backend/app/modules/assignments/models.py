@@ -142,6 +142,10 @@ class Submission(Base):
     round: Mapped[int] = mapped_column(SmallInteger, default=1, server_default="1")
     text: Mapped[str | None] = mapped_column(Text)
     file_ids: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default="[]")
+    # Machine readings of photographed or handwritten files, for the teacher only:
+    # {file_id: {"text": str, "method": str, "at": iso}}. Never used for a mark.
+    transcripts: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict,
+                                                        server_default="{}")
     late: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
@@ -173,6 +177,8 @@ class Feedback(Base):
     points: Mapped[int | None] = mapped_column(Integer)
     max_points: Mapped[int | None] = mapped_column(Integer)
     comment: Mapped[str | None] = mapped_column(String(COMMENT_MAX))
+    # Spoken feedback recorded by the teacher (a file in B0's store).
+    voice_file_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
     # [{"text": str, "standard_id": str|None}], one to three steps.
     next_steps: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
     method_version: Mapped[str] = mapped_column(String(16))

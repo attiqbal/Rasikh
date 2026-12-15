@@ -7,7 +7,7 @@ Data classification (NCSA C0-C3) and retention:
 - assignments_submissions, assignments_feedback, assignments_next_step_responses: C3 (a child's
   work and marks, PDPPL Article 16 special nature). Kept while the pupil is at the school, then
   erased with the pupil (`privacy.pupil_retention_days_after_leaving`) or on consent withdrawal.
-  Submission files are deleted from the Doha-region store at erase.
+  Submission files and spoken-feedback recordings are deleted from the Doha-region store.
 """
 
 from collections.abc import Sequence
@@ -56,7 +56,22 @@ def export_feedback(db: Session, pupil_id: UUID) -> Sequence[dict[str, Any]]:
 
 register_personal_data("assignments_submissions", "pupil_id", export_submissions,
                        erase_submissions)
-register_personal_data("assignments_feedback", "pupil_id", export_feedback)
+def erase_feedback(db: Session, pupil_id: UUID) -> int:
+    """Delete spoken-feedback recordings from the store, then the rows (and their responses)."""
+    rows = list(db.scalars(select(Feedback).where(Feedback.pupil_id == pupil_id)))
+    if any(f.voice_file_id for f in rows):
+        store = cfiles.file_store(db)
+        for f in rows:
+            if f.voice_file_id is not None:
+                store.delete(f.voice_file_id, organisation_id=f.organisation_id, actor_id=None)
+    ids = [f.id for f in rows]
+    if ids:
+        db.execute(delete(NextStepResponse).where(NextStepResponse.feedback_id.in_(ids)))
+    db.execute(delete(Feedback).where(Feedback.pupil_id == pupil_id))
+    return len(rows)
+
+
+register_personal_data("assignments_feedback", "pupil_id", export_feedback, erase_feedback)
 register_personal_data("assignments_next_step_responses", "pupil_id")
 
 classify("assignments_rubrics", Classification.C1, "kept while the school is a customer; no pupil data")

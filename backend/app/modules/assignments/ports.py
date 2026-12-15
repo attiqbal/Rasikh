@@ -9,11 +9,14 @@ reads their tables.
 """
 
 from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
 from typing import Protocol
 
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 from uuid import UUID
 
+from app.modules.contracts._binding import Slot
 from app.modules.contracts.standards_tags import StandardTag
 from app.modules.learner_intelligence.ports import Directory as ProfileDirectory
 from app.modules.learner_intelligence.ports import SchoolsProfileDirectory
@@ -75,3 +78,26 @@ class SqlB3Standards:
 
     def competencies(self, standard_id: UUID) -> Sequence[str]:
         return self.standards.competencies(standard_id)
+
+
+# ---- reading photographed or handwritten work (B9 binds a model-backed reader) --------------
+
+@dataclass(frozen=True)
+class ReadText:
+    text: str
+    method: str  # the versioned reader, e.g. "ocr-v1:<model>"
+
+
+class HandwritingReader(Protocol):
+    def read(self, db: Session, *, organisation_id: UUID, file_id: UUID, content_type: str,
+             language_hint: str | None) -> ReadText | None: ...
+
+
+class _NoReader:
+    def read(self, db: Session, *, organisation_id: UUID, file_id: UUID, content_type: str,
+             language_hint: str | None) -> ReadText | None:
+        return None
+
+
+READER: Slot[HandwritingReader] = Slot("b3.handwriting_reader")
+READER.bind(_NoReader())

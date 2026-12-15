@@ -50,8 +50,9 @@ from app.modules.assignments.models import (
     Rubric,
     Submission,
 )
-from app.modules.assignments.ports import Directory, Standards
+from app.modules.assignments.ports import READER, Directory, Standards
 from app.modules.contracts import files as cfiles
+from app.modules.contracts.ai_access import ai_allowed
 from app.modules.contracts.evidence import EvidenceEvent, EvidenceSource, record_evidence
 from app.modules.contracts.notify import Urgency, notifier
 from app.modules.contracts.standards_tags import tag_object
@@ -66,6 +67,10 @@ MAX_FILES = 5
 FILE_TYPES = ("image/jpeg", "image/png", "image/heic", "application/pdf",
               "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
               "audio/mpeg", "audio/mp4")
+VOICE_TYPES = ("audio/mpeg", "audio/mp4", "audio/webm", "audio/ogg")
+VOICE_MAX_BYTES = 5 * 1024 * 1024  # about five minutes of speech
+READABLE_TYPES = ("image/jpeg", "image/png", "image/heic", "application/pdf")
+HANDWRITING_FEATURE = "handwriting_read"
 TAG_KIND = "b3.assignment"
 EVIDENCE_METHOD = "b3.mark-v1"
 
@@ -123,7 +128,7 @@ def feedback_json(f: Feedback, responses: Sequence[NextStepResponse], *,
                   show_points: bool) -> dict[str, Any]:
     answered = {r.step: r.response for r in responses}
     return {"id": str(f.id), "submission_id": str(f.submission_id), "round": f.round,
-            "comment": f.comment,
+            "comment": f.comment, "has_voice": f.voice_file_id is not None,
             "next_steps": [{"step": i, **s, "response": answered.get(i)}
                            for i, s in enumerate(f.next_steps)],
             "levels": f.levels if show_points else None,
@@ -586,12 +591,93 @@ class AssignmentsService:
             s = self._submission(a.id, p)
             f = self._feedback(s.id, s.round) if s else None
             rows.append({"pupil_id": str(p),
-                         "submission": submission_json(s) if s else None,
+                         "submission": ({**submission_json(s), "transcripts": s.transcripts}
+                                        if s else None),
                          "feedback": (feedback_json(f, self._responses(f.id), show_points=True)
                                       if f else None)})
         return {"assignment": assignment_json(a), "pupils": rows}
 
+    def read_handwriting(self, actor_id: UUID, assignment_id: UUID, pupil_id: UUID,
+                         file_id: UUID, now: datetime) -> dict[str, Any]:
+        """A machine reading of a photographed or handwritten file, for the teacher. Only where
+        AI may process this pupil's work (B0 ai_access; D4). Stored on the submission, labelled
+        as a machine reading; never a mark, never shown to the pupil as a judgement."""
+        a = self._staff_assignment(actor_id, assignment_id)
+        s = self._submission(a.id, pupil_id)
+        if s is None or str(file_id) not in s.file_ids:
+            raise NotFound("file")
+        if str(file_id) in s.transcripts:
+            return {"file_id": str(file_id), **s.transcripts[str(file_id)]}
+        try:
+            decision = ai_allowed(self.db, a.class_id, pupil_id, HANDWRITING_FEATURE)
+        except ValueError:  # the feature is not in the AI gate yet: not available
+            raise Refused("reading handwriting is not available yet") from None
+        if not decision:
+            raise Refused(f"reading handwriting is not allowed here ({decision.reason})")
+        stored = cfiles.file_store(self.db).get(file_id, organisation_id=a.organisation_id)
+        if stored.content_type not in READABLE_TYPES:
+            raise Refused("only photos and PDFs can be read")
+        got = READER.get().read(self.db, organisation_id=a.organisation_id, file_id=file_id,
+                                content_type=stored.content_type, language_hint=None)
+        if got is None:
+            raise Refused("reading handwriting is not available yet")
+        entry = {"text": got.text[:TEXT_MAX], "method": got.method, "at": now.isoformat(),
+                 "label": "machine_reading"}
+        s.transcripts = {**s.transcripts, str(file_id): entry}
+        self.db.flush()
+        return {"file_id": str(file_id), **entry}
+
     # ---- feedback --------------------------------------------------------------------------
+
+    def attach_voice(self, actor_id: UUID, feedback_id: UUID, *, content_type: str,
+                     data: bytes) -> Feedback:
+        """Spoken feedback recorded by the teacher, before release. Replaces an earlier
+        recording."""
+        f = self.db.get(Feedback, feedback_id)
+        if f is None:
+            raise NotFound("feedback")
+        a = self._staff_assignment(actor_id, f.assignment_id)
+        if f.released_at is not None:
+            raise Refused("feedback for this round is already released")
+        if content_type not in VOICE_TYPES:
+            raise Refused("send an audio recording")
+        if len(data) > VOICE_MAX_BYTES:
+            raise Refused("keep spoken feedback under five minutes")
+        store = cfiles.file_store(self.db)
+        try:
+            stored = store.put(organisation_id=a.organisation_id, owner_id=actor_id,
+                               filename="feedback-voice", content_type=content_type, data=data,
+                               scope=cfiles.FileScope.PRIVATE, purpose="b3.voice_feedback",
+                               pupil_id=f.pupil_id)
+        except cfiles.FileError as exc:
+            raise Refused(str(exc)) from exc
+        if f.voice_file_id is not None:
+            store.delete(f.voice_file_id, organisation_id=a.organisation_id, actor_id=actor_id)
+        f.voice_file_id = stored.id
+        self.db.flush()
+        return f
+
+    def voice_link(self, viewer_id: UUID, feedback_id: UUID, *,
+                   pupil_id: UUID | None) -> str:
+        """A short-lived link to spoken feedback: for the pupil once released, their teacher, or
+        their linked parent once released."""
+        f = self.db.get(Feedback, feedback_id)
+        if f is None or f.voice_file_id is None:
+            raise NotFound("feedback")
+        a = self._assignment(f.assignment_id)
+        if pupil_id is not None:
+            if pupil_id != f.pupil_id or f.released_at is None:
+                raise NotFound("feedback")
+            require_pupil(self.directory, pupil_id, a.class_id)
+        else:
+            try:
+                require_staff(self.directory, viewer_id, a.class_id)
+            except Forbidden:
+                require_parent(self.directory, viewer_id, f.pupil_id, a.class_id)
+                if f.released_at is None:
+                    raise NotFound("feedback") from None
+        return cfiles.file_store(self.db).get_signed_url(f.voice_file_id,
+                                                         organisation_id=a.organisation_id)
 
     def _feedback(self, submission_id: UUID, round_: int) -> Feedback | None:
         return self.db.scalar(select(Feedback).where(Feedback.submission_id == submission_id,
