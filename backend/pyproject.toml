@@ -339,3 +339,26 @@ forbidden_modules = ["app.modules.safeguarding"]
 # The demo seed CLI loads every table (app.models) so foreign keys resolve; it reads no cases.
 ignore_imports = ["app.modules.national.seed -> app.models"]
 # ---- B6 (Rasikh 2031) safeguarding: end ----
+# ---- B5 (Rasikh 2031) families and messages: start ----
+# Messages, the weekly family message and the portfolio carry no marks and decide none.
+[[tool.importlinter.contracts]]
+name = "families and messages never touch scoring or assessment"
+type = "forbidden"
+source_modules = ["app.modules.comms", "app.modules.portfolio"]
+forbidden_modules = ["app.modules.scoring", "app.modules.assessment", "app.modules.billing"]
+allow_indirect_imports = true  # the weekly facts read the learning loop's public service
+
+# What families are told is never evidence: attainment and reporting modules may not read it.
+[[tool.importlinter.contracts]]
+name = "attainment and reports do not read messages or portfolios"
+type = "forbidden"
+source_modules = [
+  "app.modules.learning_loop",
+  "app.modules.reports",
+  "app.modules.national",
+  "app.modules.learner_intelligence",
+  "app.modules.scoring",
+]
+forbidden_modules = ["app.modules.comms", "app.modules.portfolio"]
+allow_indirect_imports = true  # app.models registers every table
+# ---- B5 (Rasikh 2031) families and messages: end ----

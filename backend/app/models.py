@@ -7,6 +7,8 @@ from app.modules.assessment import models as assessment_models
 from app.modules.assignments import models as assignments_models  # b2031 B3
 from app.modules.attendance import models as attendance_models  # B1
 from app.modules.billing import models as billing_models
+from app.modules.comms import models as comms_models
+from app.modules.comms import survey_models as comms_survey_models
 from app.modules.exemptions import models as exemptions_models
 from app.modules.feedback import models as feedback_models
 from app.modules.files import models as files_models
@@ -21,6 +23,7 @@ from app.modules.learning_loop import models as learning_loop_models
 from app.modules.lessons import models as lessons_models
 from app.modules.library import models as library_models
 from app.modules.national import models as national_models
+from app.modules.portfolio import models as portfolio_models
 from app.modules.privacy import access as privacy_access_models
 from app.modules.privacy import existing as privacy_existing
 from app.modules.privacy import models as privacy_models
@@ -45,6 +48,8 @@ __all__ = [
     "attendance_models",  # B1
     "audit_models",
     "billing_models",
+    "comms_models",
+    "comms_survey_models",
     "core_models",
     "feedback_models",
     "identity_models",
@@ -55,6 +60,7 @@ __all__ = [
     "learner_intelligence_models",
     "learning_loop_models",
     "national_models",
+    "portfolio_models",
     "question_bank_models",
     "reports_models",
     "roster_import_models",  # b2031/B4

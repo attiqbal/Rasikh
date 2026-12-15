@@ -12,6 +12,7 @@ from app.modules.attendance.api import router as attendance_router  # B1
 from app.modules.billing.api import router as billing_router
 from app.modules.billing.payments_api import router as payments_router
 from app.modules.billing.payments_api import webhook_router as stripe_webhook_router
+from app.modules.comms.api import router as family_router  # B5
 from app.modules.files.api import router as files_router
 from app.modules.identity import national_id  # b2031/B4
 from app.modules.identity.api import router as identity_router
@@ -119,6 +120,9 @@ app.include_router(retrieval_router)
 # --- B6 safeguarding (Rasikh 2031) ---
 app.include_router(safeguarding_router)
 # --- end B6 ---
+# --- B5 families and messages (Rasikh 2031) ---
+app.include_router(family_router)
+# --- end B5 ---
 
 
 @app.get("/api/v1/health")

@@ -26,6 +26,9 @@ SETTINGS_MODULES = (
     # --- end B2 ---
     "app.modules.policy.catalogue_b3",
     "app.modules.policy.catalogue_b6",
+    # --- B5 families and messages (Rasikh 2031) ---
+    "app.modules.policy.catalogue_b5",
+    # --- end B5 ---
 )
 
 
