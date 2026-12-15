@@ -67,6 +67,10 @@ def run(db: Session, mailer: EmailSender, settings: Settings,
         ("billing_housekeeping", lambda: billing_housekeeping.run(db, mailer, settings, t)),
         ("school_pupils_erased", lambda: school_retention.purge_pupils(db, t)),
     ]
+    # ---- B8 (Rasikh 2031): begin ----
+    from app.modules.continuity import jobs as continuity_jobs
+    steps.append(("b8_continuity", lambda: continuity_jobs.nightly(db, accounts.identity, t)))
+    # ---- B8 (Rasikh 2031): end ----
     out: dict[str, Any] = {"at": t.isoformat(), "failed": []}
     for name, step in steps:
         point = db.begin_nested()

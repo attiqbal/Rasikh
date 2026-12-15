@@ -2331,5 +2331,73 @@
     "sinceLast": "Since last period",
     "regionLevers": "Levers for a region",
     "trackInGrade": "{track}, grade {n}"
+  },
+  "b8": {
+    "closures": {
+      "title": "Closure mode",
+      "intro": "When the school has to close, one switch turns the timetable into a remote one, tells every family and opens remote lessons. Live time each day is capped by age; the rest is self-paced.",
+      "active": "The school is in closure mode",
+      "range": "{from} to {to}",
+      "familiesTold": "Families told: {n}",
+      "reopen": "Reopen the school",
+      "declare": "Switch to closure mode",
+      "from": "First day",
+      "to": "Last day",
+      "reason": "Reason",
+      "whatHappens": "Families get an urgent notice, teachers get the remote timetable, and live lessons get a meeting link where the school has a provider connected.",
+      "switchOn": "Switch on closure mode",
+      "past": "Past closures"
+    },
+    "reason": {
+      "weather": "Weather",
+      "health": "Health",
+      "security": "Safety",
+      "building": "Building",
+      "other": "Other"
+    },
+    "class": {
+      "title": "Remote class",
+      "back": "Back to the class"
+    },
+    "timetable": {
+      "title": "Remote timetable",
+      "none": "No remote lessons in these days.",
+      "needsLink": "needs a meeting link"
+    },
+    "mode": {
+      "live": "Live",
+      "selfPaced": "Self-paced"
+    },
+    "reach": {
+      "title": "Reached today",
+      "intro": "This is about each child's welfare, not attendance marks. A child counts as reached when they or a parent tap \"here today\", or when you mark a call. Children not reached for several school days are passed to the welfare team.",
+      "notYet": "Not yet",
+      "noAnswer": "No answer",
+      "reached": "Reached",
+      "markReached": "Reached by phone",
+      "markNoAnswer": "No answer"
+    },
+    "need": {
+      "device": "Needs a device",
+      "internet": "Needs internet",
+      "printedPack": "Needs a printed pack"
+    },
+    "packs": {
+      "title": "Lesson packs",
+      "intro": "A pack holds the coming lessons as one page that works offline and prints cleanly. Pupils can write on it with a pencil, type, or photograph work on paper; it syncs when they are back online.",
+      "buildAr": "Make an Arabic pack",
+      "buildBoth": "Make an Arabic and English pack",
+      "item": "{from} to {to} · {n} lessons"
+    },
+    "pupil": {
+      "title": "Learning from home",
+      "here": "I'm here today",
+      "thanks": "Thank you. Your teacher can see you are here.",
+      "needHelp": "Is anything stopping you learning?",
+      "today": "Today's lessons",
+      "join": "Join the lesson",
+      "watch": "Watch the explanation",
+      "packsIntro": "Open a pack to work offline. Write, type or take a photo; your work is saved and sent when you are online."
+    }
   }
 }

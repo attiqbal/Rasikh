@@ -15,6 +15,10 @@ SETTINGS_MODULES = (
     "app.modules.readiness.settings",
     "app.modules.feedback.settings",
     "app.modules.national.settings",
+    # ---- B8 (Rasikh 2031): begin ----
+    "app.modules.meetings.settings",
+    "app.modules.continuity.settings",
+    # ---- B8 (Rasikh 2031): end ----
 )
 
 
