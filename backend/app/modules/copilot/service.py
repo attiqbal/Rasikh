@@ -140,11 +140,15 @@ class CopilotService:
         return self._chains[class_id]
 
     def _is_staff(self, actor_id: UUID, c: SchoolClass, roles: Sequence[Role] = STAFF) -> bool:
+        """Staff of this class: a teacher assigned to it (class scope), or a school leader or
+        admin. A teacher of the school who does not teach the class is not (D4: "their
+        class")."""
         for m in self.directory.memberships_for(actor_id):
             if m.organisation_id != c.organisation_id or m.role not in roles:
                 continue
-            if m.scope_level is Level.SCHOOL or (m.scope_level is Level.CLASS
-                                                 and m.scope_id == c.id):
+            if m.scope_level is Level.CLASS and m.scope_id == c.id:
+                return True
+            if m.scope_level is Level.SCHOOL and m.role in LEADERS:
                 return True
         return False
 

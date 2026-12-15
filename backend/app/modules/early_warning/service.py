@@ -65,9 +65,10 @@ class EarlyWarningService:
         for m in self.directory.memberships_for(actor_id):
             if m.organisation_id != c.organisation_id or m.role not in STAFF:
                 continue
-            if m.scope_level is Level.SCHOOL or (m.scope_level is Level.CLASS
-                                                 and m.scope_id == class_id):
+            if m.scope_level is Level.CLASS and m.scope_id == class_id:
                 return c
+            if m.scope_level is Level.SCHOOL and m.role is not Role.TEACHER:
+                return c  # leaders, admins and the welfare team; teachers only their classes
         raise NotFound("class")
 
     def enabled(self, class_id: UUID) -> bool:
