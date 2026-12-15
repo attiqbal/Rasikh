@@ -12,6 +12,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Protocol
 
+from app.modules.ai_gateway import stub_b9  # B9 stub replies (task hints, lessons, copilot)
+
 
 @dataclass(frozen=True)
 class ProviderRequest:
@@ -48,6 +50,9 @@ class StubProvider:
     def complete(self, request: ProviderRequest) -> ProviderResult:
         if request.mode == "feedback":
             return _stub_feedback(request, self.model)
+        if request.mode in ("task_hint", "lesson_cite", "copilot"):
+            out = stub_b9.reply(request)
+            return ProviderResult(out, self.model, len(request.user) // 4, len(out) // 4)
         if request.mode == "hint":
             reply = {1: "What is the question really asking you to find?",
                      2: "Name the method that fits this kind of question, then set it up.",

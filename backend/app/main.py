@@ -135,6 +135,14 @@ app.include_router(meetings_router)
 app.include_router(continuity_router)
 # ---- B8 (Rasikh 2031) routers: end ----
 
+# ---- B9 (Rasikh 2031 AI layer) ----
+from app.modules.copilot.api import router as copilot_router  # noqa: E402
+from app.modules.early_warning.api import router as early_warning_router  # noqa: E402
+
+app.include_router(copilot_router)
+app.include_router(early_warning_router)
+# ---- end B9 ----
+
 
 @app.get("/api/v1/health")
 def health() -> dict[str, str]:

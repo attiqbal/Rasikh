@@ -3491,5 +3491,37 @@
       "watch": "Watch the explanation",
       "packsIntro": "Open a pack to work offline. Write, type or take a photo; your work is saved and sent when you are online."
     }
+  },
+  "b9": {
+    "title": "AI for this class",
+    "intro": "Pupil AI stays off until you allow it here. Your school and the authority can still keep it off. AI never marks work and never gives the answer first.",
+    "onForClass": "On for this class",
+    "allow": "Allow",
+    "restrict": "Restrict",
+    "switchLabel": "AI for {feature}",
+    "allowedNow": "{feature}: allowed for this class",
+    "restrictedNow": "{feature}: restricted for this class",
+    "belowMinGrade": "This class is Grade {grade}. Pupil AI starts at Grade {min}, so it stays off here.",
+    "parentConsent": "Pupils also need a parent's yes before they can use AI.",
+    "usageClass": "AI use in this class, last 30 days",
+    "usageSchool": "AI use in the school, last 30 days",
+    "usageLine": "{feature}: {n} requests",
+    "draftsLine": "Copilot drafts used: {used} ({light} with light edits)",
+    "feature": {
+      "taskTutor": "Hints in set tasks",
+      "askLesson": "Ask this lesson",
+      "handwritingRead": "Reading handwriting",
+      "aiSubjectGenai": "Generative AI in AI lessons",
+      "copilot": "Teacher copilot"
+    },
+    "reason": {
+      "notAvailable": "Not available",
+      "notPermitted": "Not permitted by the authority",
+      "schoolOff": "Switched off by the school",
+      "classRestricted": "Restricted for this class",
+      "underMinGrade": "Below the minimum grade",
+      "noParentConsent": "Needs a parent's yes",
+      "notInClass": "Not in this class"
+    }
   }
 }

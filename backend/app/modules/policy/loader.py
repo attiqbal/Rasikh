@@ -34,6 +34,10 @@ SETTINGS_MODULES = (
     "app.modules.meetings.settings",
     "app.modules.continuity.settings",
     # ---- B8 (Rasikh 2031): end ----
+    # ---- B9 ----
+    "app.modules.copilot.settings",
+    "app.modules.early_warning.settings",
+    # ---- end B9 ----
 )
 
 

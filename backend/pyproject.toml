@@ -386,3 +386,53 @@ forbidden_modules = ["app.modules.continuity"]
 # not a dependency on continuity's behaviour.
 ignore_imports = ["app.modules.privacy.engine -> app.models"]
 # ---- B8 (Rasikh 2031) continuity and meetings: end ----
+# ---- B9 (Rasikh 2031 AI layer) ----
+# The AI layer reads tasks, lessons and learning signals through ports. It never reaches marks,
+# scoring, exams or billing; early-warning flags and the class pulse are deterministic (no AI);
+# and nothing that decides attainment reads the AI layer.
+[[tool.importlinter.contracts]]
+name = "the AI layer stays out of attainment and billing"
+type = "forbidden"
+source_modules = ["app.modules.copilot"]
+forbidden_modules = [
+  "app.modules.scoring",
+  "app.modules.assessment",
+  "app.modules.billing",
+  "app.modules.essay_marking",
+  "app.modules.learning_loop.service",
+  "app.modules.learner_intelligence.service",
+  "app.modules.readiness",
+  "app.modules.early_warning",
+]
+# The API wires the schools directory and the loop's shared dependencies (no loop logic).
+ignore_imports = [
+  "app.modules.copilot.api -> app.modules.learning_loop.api",
+  "app.modules.copilot.api -> app.modules.learner_intelligence.ports",
+]
+
+[[tool.importlinter.contracts]]
+name = "early warning and class pulse are deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.early_warning"]
+forbidden_modules = [
+  "app.modules.ai_gateway",
+  "app.modules.copilot",
+  "app.modules.essay_marking",
+]
+
+[[tool.importlinter.contracts]]
+name = "attainment never reads the AI layer"
+type = "forbidden"
+source_modules = [
+  "app.modules.scoring",
+  "app.modules.assessment",
+  "app.modules.learning_loop",
+  "app.modules.learner_intelligence",
+  "app.modules.readiness",
+  "app.modules.reports",
+  "app.modules.national",
+]
+forbidden_modules = ["app.modules.copilot", "app.modules.early_warning"]
+# The demo seed CLI loads every table (app.models) so foreign keys resolve; the service never does.
+ignore_imports = ["app.modules.national.seed -> app.models"]
+# ---- end B9 ----
