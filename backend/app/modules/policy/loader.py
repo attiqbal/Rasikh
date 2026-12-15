@@ -25,6 +25,7 @@ SETTINGS_MODULES = (
     "app.modules.policy.catalogue_b2",
     # --- end B2 ---
     "app.modules.policy.catalogue_b3",
+    "app.modules.policy.catalogue_b6",
 )
 
 

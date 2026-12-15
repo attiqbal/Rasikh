@@ -3161,5 +3161,105 @@
         "secure": "Secure"
       }
     }
+  },
+  "b6": {
+    "title": "Safeguarding",
+    "intro": "Record any worry about a pupil here, however small. The school's welfare team reads every one. Only they see the details; nothing here leaves the school or goes to an AI.",
+    "raise": {
+      "title": "Record a concern",
+      "intro": "Write what you saw or heard, in the pupil's words where you can. Facts, not opinions. Do not promise the pupil to keep it secret.",
+      "class": "Class",
+      "chooseClass": "Choose a class",
+      "pupils": "Which pupils",
+      "category": "What it is about",
+      "urgency": "How urgent",
+      "immediateNote": "If a child is in danger now, also tell the welfare lead in person or by phone straight away.",
+      "summary": "What you saw or heard",
+      "summaryHint": "At least 10 characters. You cannot edit it later; add to it through the welfare team.",
+      "send": "Send to the welfare team",
+      "received": "Received. The welfare team has been told. Thank you.",
+      "checkForm": "Check the pupils and what you wrote."
+    },
+    "category": {
+      "selfHarm": "Self-harm",
+      "abuse": "Abuse or neglect",
+      "bullying": "Bullying",
+      "distress": "Distress or low mood",
+      "inappropriateContact": "Inappropriate contact",
+      "attendance": "Attendance",
+      "behaviour": "Behaviour note",
+      "other": "Something else"
+    },
+    "urgency": {
+      "routine": "Routine",
+      "urgent": "Urgent",
+      "immediate": "Immediate danger"
+    },
+    "status": {
+      "new": "New",
+      "triaged": "Triaged",
+      "inProgress": "In progress",
+      "escalated": "Escalated",
+      "closed": "Closed"
+    },
+    "source": {
+      "teacher": "Staff",
+      "message": "Message",
+      "aiTutor": "AI tutor",
+      "aiDraft": "Pupil's writing",
+      "pupil": "Pupil asked for help",
+      "system": "Pattern alert"
+    },
+    "outcome": {
+      "noFurtherAction": "No further action",
+      "supportInSchool": "Support in school",
+      "monitoring": "Keep watching",
+      "referredExternal": "Referred to an outside agency",
+      "noted": "Noted",
+      "flagNotAConcern": "Flag was not a concern"
+    },
+    "action": {
+      "raised": "Raised",
+      "triage": "Triaged",
+      "assign": "Assigned",
+      "note": "Note",
+      "escalate": "Escalated",
+      "accessGrant": "Access given",
+      "accessRevoke": "Access removed",
+      "close": "Closed",
+      "reopen": "Reopened"
+    },
+    "queue": {
+      "title": "Concern queue",
+      "counts": "At a glance",
+      "countLine": "{open} open, {overdue} overdue, {immediate} immediate danger",
+      "empty": "No open concerns.",
+      "overdue": "Overdue"
+    },
+    "mine": {
+      "title": "Concerns you raised",
+      "open": "Open",
+      "closed": "Closed",
+      "received": "Received"
+    },
+    "case": {
+      "title": "Safeguarding case",
+      "logged": "Opening this case is recorded. Share what is here only with people who need to know.",
+      "chronology": "Chronology",
+      "other": "Earlier concerns about these pupils",
+      "addNote": "Add a note",
+      "saveNote": "Save note",
+      "triage": "Mark as triaged",
+      "outcome": "Outcome",
+      "close": "Close the case"
+    },
+    "newConcern": "A new safeguarding concern needs triage.",
+    "assigned": "A safeguarding case was assigned to you.",
+    "accessGranted": "You were given access to a safeguarding case.",
+    "patternGrew": "A pattern alert has a new linked concern.",
+    "today": {
+      "open": "{open} open safeguarding concerns",
+      "overdue": "{overdue} safeguarding concerns overdue for triage ({open} open)"
+    }
   }
 }

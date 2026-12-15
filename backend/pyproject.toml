@@ -314,3 +314,28 @@ type = "forbidden"
 source_modules = ["app.modules.learning_loop", "app.modules.learner_intelligence"]
 forbidden_modules = ["app.modules.assignments", "app.modules.gradebook", "app.modules.retrieval"]
 # ---- B3 (Rasikh 2031) assignments, gradebook, retrieval: end ----
+# ---- B6 (Rasikh 2031) safeguarding: begin ----
+# Case notes never reach an AI, and nothing outside the queue reads cases: other modules raise
+# flags only through app.modules.contracts.safeguarding.
+[[tool.importlinter.contracts]]
+name = "B6 safeguarding never reaches an AI"
+type = "forbidden"
+source_modules = ["app.modules.safeguarding"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "B6 safeguarding cases stay in the school: reached only through contracts"
+type = "forbidden"
+source_modules = [
+  "app.modules.ai_gateway",
+  "app.modules.national",
+  "app.modules.reports",
+  "app.modules.learner_intelligence",
+  "app.modules.learning_loop",
+  "app.modules.feedback",
+  "app.modules.contracts",
+]
+forbidden_modules = ["app.modules.safeguarding"]
+# The demo seed CLI loads every table (app.models) so foreign keys resolve; it reads no cases.
+ignore_imports = ["app.modules.national.seed -> app.models"]
+# ---- B6 (Rasikh 2031) safeguarding: end ----
