@@ -79,6 +79,10 @@ def run(db: Session, mailer: EmailSender, settings: Settings,
         ("sso_mfa_housekeeping", lambda: sso_service.housekeeping(db, t)),
         # --- end B4 ---
     ]
+    # ---- B8 (Rasikh 2031): begin ----
+    from app.modules.continuity import jobs as continuity_jobs
+    steps.append(("b8_continuity", lambda: continuity_jobs.nightly(db, accounts.identity, t)))
+    # ---- B8 (Rasikh 2031): end ----
     out: dict[str, Any] = {"at": t.isoformat(), "failed": []}
     for name, step in steps:
         point = db.begin_nested()

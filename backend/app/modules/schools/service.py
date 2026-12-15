@@ -931,6 +931,23 @@ class Schools:
                    models.ParentLink.revoked_at.is_(None), models.Pupil.left_at.is_(None))
             .order_by(models.Pupil.display_name)))
 
+    # ---- B8 (Rasikh 2031): begin ----
+    def parents_of_school(self, organisation_id: UUID, pupil_ids: Iterable[UUID]
+                   ) -> dict[UUID, list[UUID]]:
+        """Active parent links of this school's pupils (identity user ids), for notices that
+        must reach families, such as a school closure (B8)."""
+        ids = list(set(pupil_ids))
+        if not ids:
+            return {}
+        stmt = scoped(select(models.ParentLink.pupil_id, models.ParentLink.parent_user_id),
+                      models.ParentLink.organisation_id, {organisation_id}).where(
+            models.ParentLink.pupil_id.in_(ids), models.ParentLink.revoked_at.is_(None))
+        out: dict[UUID, list[UUID]] = {}
+        for pupil, parent in self.db.execute(stmt):
+            out.setdefault(pupil, []).append(parent)
+        return out
+    # ---- B8 (Rasikh 2031): end ----
+
     # ---- authorities: aggregates only -------------------------------------------------
     def _authority(self, actor: Actor, authority_id: UUID) -> models.Authority:
         auth = self.db.get(models.Authority, authority_id)

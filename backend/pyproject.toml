@@ -362,3 +362,27 @@ source_modules = [
 forbidden_modules = ["app.modules.comms", "app.modules.portfolio"]
 allow_indirect_imports = true  # app.models registers every table
 # ---- B5 (Rasikh 2031) families and messages: end ----
+# ---- B8 (Rasikh 2031) continuity and meetings: begin ----
+# Closure mode and attendance proposals are deterministic code: no AI decides who is unreachable
+# or present. Nothing in the learning core depends on them.
+[[tool.importlinter.contracts]]
+name = "B8 continuity and meetings are deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.continuity", "app.modules.meetings"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "meetings does not depend on continuity; the learning core depends on neither"
+type = "forbidden"
+source_modules = [
+  "app.modules.meetings",
+  "app.modules.learning_loop",
+  "app.modules.learner_intelligence",
+  "app.modules.standards",
+  "app.modules.schools",
+]
+forbidden_modules = ["app.modules.continuity"]
+# B0's erase engine loads app.models (every table) to find registered personal data: a registry,
+# not a dependency on continuity's behaviour.
+ignore_imports = ["app.modules.privacy.engine -> app.models"]
+# ---- B8 (Rasikh 2031) continuity and meetings: end ----

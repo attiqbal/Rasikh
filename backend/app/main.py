@@ -13,6 +13,7 @@ from app.modules.billing.api import router as billing_router
 from app.modules.billing.payments_api import router as payments_router
 from app.modules.billing.payments_api import webhook_router as stripe_webhook_router
 from app.modules.comms.api import router as family_router  # B5
+from app.modules.continuity.api import router as continuity_router
 from app.modules.files.api import router as files_router
 from app.modules.identity import national_id  # b2031/B4
 from app.modules.identity.api import router as identity_router
@@ -23,6 +24,7 @@ from app.modules.learn.deck_api import router as decks_router
 from app.modules.learn.traps_api import router as traps_router
 from app.modules.learner_intelligence.api import router as profile_router
 from app.modules.learning_loop.api import router as loop_router
+from app.modules.meetings.api import router as meetings_router
 from app.modules.national.api import router as national_router
 from app.modules.privacy.api import router as privacy_b0_router
 from app.modules.readiness.api import router as readiness_router
@@ -128,6 +130,10 @@ from app.modules.evidence_pack.api import router as evidence_router  # noqa: E40
 
 app.include_router(evidence_router)
 # --- end B7 ---
+# ---- B8 (Rasikh 2031) routers: begin ----
+app.include_router(meetings_router)
+app.include_router(continuity_router)
+# ---- B8 (Rasikh 2031) routers: end ----
 
 
 @app.get("/api/v1/health")

@@ -30,6 +30,10 @@ SETTINGS_MODULES = (
     "app.modules.policy.catalogue_b5",
     # --- end B5 ---
     "app.modules.policy.catalogue_b7",
+    # ---- B8 (Rasikh 2031): begin ----
+    "app.modules.meetings.settings",
+    "app.modules.continuity.settings",
+    # ---- B8 (Rasikh 2031): end ----
 )
 
 

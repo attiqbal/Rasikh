@@ -9,6 +9,7 @@ from app.modules.attendance import models as attendance_models  # B1
 from app.modules.billing import models as billing_models
 from app.modules.comms import models as comms_models
 from app.modules.comms import survey_models as comms_survey_models
+from app.modules.continuity import models as continuity_models
 from app.modules.evidence_pack import models as evidence_pack_models
 from app.modules.exemptions import models as exemptions_models
 from app.modules.feedback import models as feedback_models
@@ -23,6 +24,7 @@ from app.modules.learner_intelligence import models as learner_intelligence_mode
 from app.modules.learning_loop import models as learning_loop_models
 from app.modules.lessons import models as lessons_models
 from app.modules.library import models as library_models
+from app.modules.meetings import models as meetings_models
 from app.modules.national import models as national_models
 from app.modules.portfolio import models as portfolio_models
 from app.modules.privacy import access as privacy_access_models
@@ -91,4 +93,8 @@ __all__ = [
     "gradebook_models",
     "retrieval_models",
     # --- end B3 ---
+    # ---- B8 (Rasikh 2031): begin ----
+    "continuity_models",
+    "meetings_models",
+    # ---- B8 (Rasikh 2031): end ----
 ]
