@@ -866,6 +866,26 @@ class Schools:
                      str(link.id), None)
         return link
 
+    # --- b2031/B4: used by roster_import (OneRoster enrolments of an existing pupil) ---
+    def enrol_pupil(self, actor: Actor, class_id: UUID, pupil_id: UUID) -> bool:
+        """Put an existing pupil of the same school on another class's roster. Idempotent:
+        False when they are already on it."""
+        klass = self.class_for(actor, class_id, manage=True)
+        pupil = self.db.scalar(scoped(select(models.Pupil), models.Pupil.organisation_id,
+                                      {klass.organisation_id}).where(models.Pupil.id == pupil_id))
+        if pupil is None or pupil.left_at is not None:
+            raise NotFound
+        if self.db.get(models.RosterEntry, (klass.id, pupil.id)) is not None:
+            return False
+        self.db.add(models.RosterEntry(class_id=klass.id, pupil_id=pupil.id,
+                                       organisation_id=klass.organisation_id))
+        self.db.add(models.MembershipRow(
+            person_id=pupil.user_id, organisation_id=klass.organisation_id,
+            role=Role.PUPIL.value, scope_level=int(Level.CLASS), scope_id=klass.id))
+        self.db.flush()
+        return True
+    # --- end B4 ---
+
     def children_of(self, parent_id: UUID) -> list[models.Pupil]:
         return list(self.db.scalars(
             select(models.Pupil).join(models.ParentLink,

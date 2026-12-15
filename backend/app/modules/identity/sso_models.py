@@ -13,6 +13,7 @@
 
 import uuid
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import (
     BigInteger,
@@ -25,11 +26,13 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     Uuid,
+    select,
     text,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.db import Base, created_at_col, uuid_pk
+from app.modules.contracts.privacy import register_personal_data
 
 PROVIDERS = "('microsoft','google')"
 
@@ -142,3 +145,30 @@ class MfaChallenge(Base):
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+# PDPPL export and erase (B0 contract), keyed by the sign-in account. Exports never include an
+# authenticator secret, a recovery code hash or a challenge token. Pupils never hold these rows
+# (school sign-in only), but the hook covers any account that does.
+def _export_links(db: Session, user_id: uuid.UUID) -> list[dict[str, Any]]:
+    return [{"provider": r.provider, "tenant": r.tenant, "linked_at": r.created_at.isoformat()}
+            for r in db.scalars(select(SsoLink).where(SsoLink.user_id == user_id))]
+
+
+def _export_factors(db: Session, user_id: uuid.UUID) -> list[dict[str, Any]]:
+    return [{"kind": r.kind, "added_at": r.created_at.isoformat(),
+             "confirmed_at": r.confirmed_at.isoformat() if r.confirmed_at else None,
+             "removed_at": r.revoked_at.isoformat() if r.revoked_at else None}
+            for r in db.scalars(select(MfaFactor).where(MfaFactor.user_id == user_id))]
+
+
+def _export_nothing(db: Session, user_id: uuid.UUID) -> list[dict[str, Any]]:
+    return []  # one-time codes and sign-in tickets: secrets with no content for the person
+
+
+register_personal_data("identity_sso_links", "user_id", _export_links, keyed_by="user")
+register_personal_data("identity_mfa_factors", "user_id", _export_factors, keyed_by="user")
+register_personal_data("identity_mfa_recovery_codes", "user_id", _export_nothing,
+                       keyed_by="user")
+register_personal_data("identity_mfa_challenges", "user_id", _export_nothing, keyed_by="user")
+register_personal_data("identity_sso_states", "user_id", _export_nothing, keyed_by="user")

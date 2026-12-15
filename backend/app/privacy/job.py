@@ -32,6 +32,7 @@ from app.modules.admin_audit import service as audit
 from app.modules.admin_audit.models import AuditEvent
 from app.modules.ai_gateway import tutor
 from app.modules.billing import housekeeping as billing_housekeeping
+from app.modules.identity import sso_service  # b2031/B4
 from app.modules.identity.models import StudentProfile, User
 from app.modules.identity.retention import AccountRetention
 from app.modules.identity.service import IdentityService
@@ -66,6 +67,9 @@ def run(db: Session, mailer: EmailSender, settings: Settings,
         ("guardian_safety_notice", lambda: notices.safety_alert_notice(db, mailer, settings)),
         ("billing_housekeeping", lambda: billing_housekeeping.run(db, mailer, settings, t)),
         ("school_pupils_erased", lambda: school_retention.purge_pupils(db, t)),
+        # --- b2031/B4 ---
+        ("sso_mfa_housekeeping", lambda: sso_service.housekeeping(db, t)),
+        # --- end B4 ---
     ]
     out: dict[str, Any] = {"at": t.isoformat(), "failed": []}
     for name, step in steps:

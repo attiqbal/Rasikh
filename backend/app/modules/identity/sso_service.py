@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.config import Settings
@@ -161,6 +161,17 @@ class StaffSignIn:
         if self.mfa_required(user):
             return SignInOutcome(challenge=self._challenge(user, "enrol", via))
         return SignInOutcome(session=self.identity.start_session(user))
+
+    def gate(self, issued: IssuedSession, via: str) -> Challenge | None:
+        """For a sign-in path that already made a session (Continue with Google, built for
+        parents): if this person needs a second factor, revoke that session and return the
+        challenge instead."""
+        if self._factor(issued.user.id) is None and not self.mfa_required(issued.user):
+            return None
+        self.identity.logout(issued.token)
+        self.db.flush()
+        return self._challenge(issued.user, "verify" if self._factor(issued.user.id)
+                               else "enrol", via)
 
     def _challenge(self, user: User, purpose: str, via: str) -> Challenge:
         token = security.new_token()
@@ -498,14 +509,15 @@ class StaffSignIn:
                      str(link_id), None)
         self.db.flush()
 
-    # ---- staff accounts made by a roster import ----------------------------------------
-    def provision_staff_account(self, actor_id: UUID, email: str) -> tuple[User, bool]:
-        """The account for a staff email from the school's roster: the existing one, or a new
-        one with no password (they sign in with the school account, or set a password through
-        "forgot password"). Returns (user, created)."""
+    # ---- accounts made by a roster import ------------------------------------------------
+    def provision_account(self, actor_id: UUID, email: str, kind: str) -> tuple[User, bool]:
+        """The account for a teacher's or guardian's email from the school's roster: the
+        existing one, or a new one with no password (staff sign in with the school account, or
+        anyone sets a password through "forgot password", which also proves the mailbox).
+        `kind` is "teacher" or "guardian", for the audit. Returns (user, created)."""
         address = normalise_email(email)
         if address.endswith("@" + PUPIL_EMAIL_DOMAIN):
-            raise InvalidInput("A pupil sign-in cannot hold a staff role.")
+            raise InvalidInput("A pupil sign-in cannot hold a staff or parent role.")
         user = self.db.scalar(select(User).where(func.lower(User.email) == address))
         if user is not None:
             if user.status in ("suspended", "closed"):
@@ -515,8 +527,8 @@ class StaffSignIn:
                     status="active")
         self.db.add(user)
         self.db.flush()
-        audit.record(self.db, actor_id, "staff_account_provisioned", "user", str(user.id),
-                     {"via": "roster_import"})
+        audit.record(self.db, actor_id, "account_provisioned", "user", str(user.id),
+                     {"via": "roster_import", "kind": kind})
         return user, True
 
     # ---- privacy: what B4 keeps about a person (for the B0 privacy hook) ----------------
@@ -533,6 +545,20 @@ class StaffSignIn:
             for row in self.db.scalars(select(model).where(model.user_id == user_id)):
                 self.db.delete(row)
         self.db.flush()
+
+
+def housekeeping(db: Session, at: datetime) -> int:
+    """Daily retention (app/privacy/job.py): sign-in round trips and MFA tickets a day after
+    they expire, used or replaced recovery codes after 30 days, removed authenticators (their
+    encrypted secrets) after 30 days. SSO links last as long as the account."""
+    stale = at - timedelta(days=30)
+    total = 0
+    for stmt in (delete(SsoState).where(SsoState.expires_at < at - timedelta(days=1)),
+                 delete(MfaChallenge).where(MfaChallenge.expires_at < at - timedelta(days=1)),
+                 delete(MfaRecoveryCode).where(MfaRecoveryCode.used_at < stale),
+                 delete(MfaFactor).where(MfaFactor.revoked_at < stale)):
+        total += int(getattr(db.execute(stmt), "rowcount", 0) or 0)
+    return total
 
 
 def by_id(db: Session, user_id: UUID) -> User:

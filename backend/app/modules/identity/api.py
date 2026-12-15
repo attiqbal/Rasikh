@@ -41,6 +41,8 @@ from app.modules.identity.service import (
     NotFound,
     NotRegistered,
 )
+from app.modules.identity.sso_api import challenge_out  # b2031/B4
+from app.modules.identity.sso_service import PasswordOff, StaffSignIn  # b2031/B4
 from app.modules.schools.service import Schools
 
 router = APIRouter(prefix="/api/v1", tags=["identity"], dependencies=[Depends(check_origin)])
@@ -234,13 +236,21 @@ def login(body: LoginIn, request: Request, response: Response, identity: Identit
     # the real owner out. A looser ceiling per email still stops a spread-out attack.
     limit(request, limiter, "login-email-ip", f"{email_key}|{client_key(request)}", 10, 900)
     limit(request, limiter, "login-email", email_key, 100, 900)
+    # b2031/B4: staff may need a second factor; then the answer is a challenge, not a session.
+    staff = StaffSignIn(identity.db, identity, settings)
     try:
-        issued = identity.login(body.email, body.password)
+        outcome = staff.password_sign_in(body.email, body.password)
     except EmailNotVerified as exc:
         raise HTTPException(403, "Confirm your email first. Check your inbox.") from exc
     except AuthError as exc:
         raise HTTPException(401, "Email or password is wrong.") from exc
-    return _signed_in(response, settings, issued)
+    except PasswordOff as exc:
+        raise HTTPException(403, {"error": "use_school_account", "message":
+                                  "Your school asks staff to sign in with their school "
+                                  "Microsoft or Google account."}) from exc
+    if outcome.challenge is not None or outcome.session is None:
+        return challenge_out(outcome.challenge) if outcome.challenge else {}
+    return _signed_in(response, settings, outcome.session)
 
 
 @router.get("/auth/google")
@@ -286,6 +296,10 @@ def google_finish(body: GoogleFinishIn, request: Request, response: Response,
         raise HTTPException(401, "Google sign-in did not work. Try again.") from exc
     except InvalidInput as exc:
         raise _bad(exc) from exc
+    # b2031/B4: a staff member who needs a second factor does not keep this session.
+    challenge = StaffSignIn(identity.db, identity, settings).gate(issued, "google")
+    if challenge is not None:
+        return challenge_out(challenge)
     return _signed_in(response, settings, issued)
 
 

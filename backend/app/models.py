@@ -7,6 +7,7 @@ from app.modules.assessment import models as assessment_models
 from app.modules.billing import models as billing_models
 from app.modules.feedback import models as feedback_models
 from app.modules.identity import models as identity_models
+from app.modules.identity import sso_models as identity_sso_models
 from app.modules.learn import models as learn_models
 from app.modules.learner_intelligence import models as learner_intelligence_models
 from app.modules.learning_loop import models as learning_loop_models
@@ -15,6 +16,7 @@ from app.modules.question_bank import models as question_bank_models
 from app.modules.readiness import models as readiness_models
 from app.modules.reading_fluency import models as reading_fluency_models
 from app.modules.reports import models as reports_models
+from app.modules.roster_import import models as roster_import_models
 from app.modules.schools import models as schools_models
 from app.modules.scoring import models as scoring_models
 from app.modules.standards import models as standards_models
@@ -29,12 +31,14 @@ __all__ = [
     "core_models",
     "feedback_models",
     "identity_models",
+    "identity_sso_models",  # b2031/B4
     "learn_models",
     "learner_intelligence_models",
     "learning_loop_models",
     "national_models",
     "question_bank_models",
     "reports_models",
+    "roster_import_models",  # b2031/B4
     "reading_fluency_models",
     "readiness_models",
     "schools_models",
