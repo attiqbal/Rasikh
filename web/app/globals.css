@@ -82,6 +82,10 @@
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+    /* WCAG 2.2 SC 2.4.11: keep a keyboard-focused control clear of the sticky header and the
+       phone tab bar when the browser scrolls it into view. */
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 6rem;
   }
   body {
     background: var(--background);
