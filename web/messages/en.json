@@ -637,8 +637,8 @@
     "basis": "Based on your last 10 answers in each skill, from practice and finished mocks. A study aid, not a score.",
     "howTo": "Tap a skill to start a 10-question set on it. The number in each ring is how many questions you have answered there; the ring fills as the skill goes from Not started to Building, Solid and Mastered. Under each tile, open its lesson and videos instead.",
     "unit": "Unit {n} · {title}",
-    "openEssay": "{name}: open essay practice.",
-    "practiseSkill": "{name}: {level}. Practise this skill.",
+    "openEssay": "Open essay practice.",
+    "practiseSkill": "Practise this skill.",
     "essayPrompts": "Lesson and essay prompts",
     "levelQuestions": "{level} · {n} questions",
     "lesson": "Lesson",
@@ -2331,6 +2331,69 @@
     "sinceLast": "Since last period",
     "regionLevers": "Levers for a region",
     "trackInGrade": "{track}, grade {n}"
+  },
+  "b0": {
+    "view": {
+      "link": "Privacy",
+      "title": "My child's privacy",
+      "heading": "{name}: privacy",
+      "whereTitle": "Where the data is kept",
+      "roles": "{controller} is responsible for this data. {processor} runs Rasikh for the school and follows its instructions.",
+      "heldTitle": "What Rasikh holds",
+      "download": "Download a full copy",
+      "seenTitle": "Who looked at this data (last {days} days)",
+      "seenNobody": "No school staff have opened this data in that time.",
+      "colWho": "Who",
+      "colWhat": "What they opened",
+      "colWhen": "Last time",
+      "you": "You",
+      "times": "{n} times",
+      "rights": "You can ask the school to correct anything that is wrong. If you withdraw consent on the school page, this data is erased the next night."
+    },
+    "kind": {
+      "school": "Place in the school (name, class, consent)",
+      "learning": "Practice, check-ins and answers",
+      "reports": "Reports and plans",
+      "reading": "Reading checks",
+      "writing": "Writing and feedback",
+      "files": "Files",
+      "other": "Other records"
+    },
+    "role": {
+      "teacher": "A teacher",
+      "schoolLeader": "A school leader",
+      "schoolAdmin": "A school administrator",
+      "welfareTeam": "The welfare team",
+      "schoolStaff": "School staff",
+      "rasikhStaff": "Rasikh support",
+      "other": "Someone else"
+    },
+    "status": {
+      "title": "Privacy and compliance",
+      "intro": "Live checks for {controller}, the data controller for its pupils.",
+      "updated": "Checked {at}."
+    },
+    "state": {
+      "ok": "done",
+      "todo": "to do",
+      "blocked": "blocked"
+    },
+    "check": {
+      "ncsaPermit": "NCSA permission for children's data",
+      "realPupils": "Real pupils switched on",
+      "consentsPending": "Parents' consent",
+      "storageInQatar": "Data stored in Qatar",
+      "retentionDays": "Erasing data after pupils leave",
+      "breachesOpen": "Data incidents"
+    },
+    "checkHelp": {
+      "ncsaPermit": "Required by law (PDPPL Article 16) before any real pupil uses Rasikh. Rasikh records it once granted.",
+      "realPupils": "Your authority permits it and the school switches it on in settings.",
+      "consentsPending": "Pupils wait to sign in until a linked parent consents.",
+      "storageInQatar": "Database and files are kept in the Doha region.",
+      "retentionDays": "Set in the school's settings; 90 days by default.",
+      "breachesOpen": "Open incidents affecting your school, if any. Rasikh tells you at once."
+    }
   },
   "b12": {
     "common": {
