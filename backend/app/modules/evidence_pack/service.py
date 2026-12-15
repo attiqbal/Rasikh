@@ -451,9 +451,8 @@ class EvidenceService:
                                ) -> dict[str, list[dict[str, Any]]]:
         """For the teacher's profile view: each pupil's reported evidence (all streams)."""
         c = self._require_teacher(actor_id, class_id)
+        # Shown inside the learner profile's class view, which owns that screen's access log.
         pupils = sorted(self.directory.pupils_in(class_id), key=str)
-        log_access(self.db, viewer_id=actor_id, pupil_ids=pupils, what="b7.profile_evidence",
-                   organisation_id=c.organisation_id, object_id=class_id)
         return {str(p): self._staff_entries(c.organisation_id, p, subject) for p in pupils}
 
     def _staff_entries(self, org: UUID, pupil: UUID, subject: str) -> list[dict[str, Any]]:
