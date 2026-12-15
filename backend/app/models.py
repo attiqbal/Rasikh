@@ -4,14 +4,14 @@ from app.core import models as core_models
 from app.modules.admin_audit import models as audit_models
 from app.modules.ai_gateway import models as ai_gateway_models
 from app.modules.assessment import models as assessment_models
-from app.modules.attendance import models as attendance_models  # B1
 from app.modules.assignments import models as assignments_models  # b2031 B3
+from app.modules.attendance import models as attendance_models  # B1
 from app.modules.billing import models as billing_models
 from app.modules.exemptions import models as exemptions_models
 from app.modules.feedback import models as feedback_models
 from app.modules.files import models as files_models
-from app.modules.identity import class_sign_in_models as identity_class_sign_in_models
 from app.modules.gradebook import models as gradebook_models  # b2031 B3
+from app.modules.identity import class_sign_in_models as identity_class_sign_in_models
 from app.modules.identity import models as identity_models
 from app.modules.identity import passkey_models as identity_passkey_models
 from app.modules.identity import sso_models as identity_sso_models
@@ -28,8 +28,8 @@ from app.modules.question_bank import models as question_bank_models
 from app.modules.readiness import models as readiness_models
 from app.modules.reading_fluency import models as reading_fluency_models
 from app.modules.reports import models as reports_models
-from app.modules.roster_import import models as roster_import_models
 from app.modules.retrieval import models as retrieval_models  # b2031 B3
+from app.modules.roster_import import models as roster_import_models
 from app.modules.schools import models as schools_models
 from app.modules.scoring import models as scoring_models
 from app.modules.standards import models as standards_models
