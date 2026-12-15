@@ -5,14 +5,14 @@ responses, gradebook entries with an append-only audit, catch-up groups, and wee
 When merging origin/rasikh-2031, change only `down_revision` below to the current head.
 
 Revision ID: r0016
-Revises: r0012
+Revises: r0013
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0016'
-down_revision = 'r0012'
+down_revision = 'r0013'
 branch_labels = None
 depends_on = None
 
