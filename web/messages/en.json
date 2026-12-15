@@ -2585,6 +2585,10 @@
     "newConcern": "A new safeguarding concern needs triage.",
     "assigned": "A safeguarding case was assigned to you.",
     "accessGranted": "You were given access to a safeguarding case.",
-    "patternGrew": "A pattern alert has a new linked concern."
+    "patternGrew": "A pattern alert has a new linked concern.",
+    "today": {
+      "open": "{open} open safeguarding concerns",
+      "overdue": "{overdue} safeguarding concerns overdue for triage ({open} open)"
+    }
   }
 }

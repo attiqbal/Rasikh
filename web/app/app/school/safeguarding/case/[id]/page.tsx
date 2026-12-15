@@ -6,7 +6,8 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { ErrorNote, useTabTitle } from "@/components/ui";
+import { Btn, Segmented, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Note, day } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
@@ -32,13 +33,13 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
     <div className="flex flex-col gap-6">
       <h1 className="font-display text-4xl uppercase leading-[0.9]">{c.pupils.map((p) => p.name).join("، ")}</h1>
       <Note>{t("b6.case.logged")}</Note>
-      <Card>
+      <Surface className="p-5">
         <p className="text-sm text-muted-foreground">
           {t(`b6.category.${key(c.category)}`)} · {t(`b6.urgency.${key(c.urgency)}`)} · {t(`b6.status.${key(c.status)}`)} · {t(`b6.source.${key(c.source)}`)}
         </p>
         <p className="mt-2 whitespace-pre-wrap text-heading">{c.summary}</p>
-      </Card>
-      <Card>
+      </Surface>
+      <Surface className="p-5">
         <h2 className="mb-2 text-xl font-semibold text-heading">{t("b6.case.chronology")}</h2>
         <ol className="flex flex-col gap-2">
           {c.chronology.map((x, i) => (
@@ -48,9 +49,9 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
             </li>
           ))}
         </ol>
-      </Card>
+      </Surface>
       {c.other_concerns && c.other_concerns.length > 0 && (
-        <Card>
+        <Surface className="p-5">
           <h2 className="mb-2 text-xl font-semibold text-heading">{t("b6.case.other")}</h2>
           <ul>
             {c.other_concerns.map((o) => (
@@ -61,20 +62,20 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
               </li>
             ))}
           </ul>
-        </Card>
+        </Surface>
       )}
       <ErrorNote message={error} />
       {open && (
-        <Card>
+        <Surface className="p-5">
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-heading">{t("b6.case.addNote")}</span>
             <textarea className="min-h-24 w-full rounded-sm border border-border bg-background p-3" value={note} maxLength={4000}
               onChange={(e) => setNote(e.target.value)} />
           </label>
           <div className="mt-3 flex flex-wrap gap-3">
-            <Button disabled={!note.trim()} onClick={() => act(safeguardingApi.note(id, note))}>{t("b6.case.saveNote")}</Button>
+            <Btn disabled={!note.trim()} onClick={() => act(safeguardingApi.note(id, note))}>{t("b6.case.saveNote")}</Btn>
             {c.can_manage && c.status === "new" && (
-              <Button variant="ghost" onClick={() => act(safeguardingApi.triage(id, c.category, c.urgency))}>{t("b6.case.triage")}</Button>
+              <Btn tone="outline" onClick={() => act(safeguardingApi.triage(id, c.category, c.urgency))}>{t("b6.case.triage")}</Btn>
             )}
           </div>
           {c.can_manage && (
@@ -88,10 +89,10 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
                   ))}
                 </select>
               </label>
-              <Button variant="danger" disabled={!note.trim()} onClick={() => act(safeguardingApi.close(id, outcome, note))}>{t("b6.case.close")}</Button>
+              <Btn tone="danger" disabled={!note.trim()} onClick={() => act(safeguardingApi.close(id, outcome, note))}>{t("b6.case.close")}</Btn>
             </div>
           )}
-        </Card>
+        </Surface>
       )}
     </div>
   );

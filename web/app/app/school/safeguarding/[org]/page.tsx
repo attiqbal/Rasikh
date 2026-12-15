@@ -7,7 +7,8 @@
 
 import { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { ErrorNote, useTabTitle } from "@/components/ui";
+import { Btn, Segmented, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Note, day } from "@/components/rasikh";
 import { ApiError, newKey } from "@/lib/api";
@@ -27,7 +28,7 @@ function RaiseForm({ org, onDone }: { org: string; onDone: () => void }) {
   const formKey = useMemo(() => newKey("concern"), []);
   useEffect(() => { schoolsApi.classes(org).then((r) => setClasses(r.classes), () => setClasses([])); }, [org]);
 
-  if (sent) return <Card><p role="status" className="text-heading">{t("b6.raise.received")}</p></Card>;
+  if (sent) return <Surface className="p-5"><p role="status" className="text-heading">{t("b6.raise.received")}</p></Surface>;
   const submit = async () => {
     setError(null);
     try {
@@ -39,7 +40,7 @@ function RaiseForm({ org, onDone }: { org: string; onDone: () => void }) {
     }
   };
   return (
-    <Card>
+    <Surface className="p-5">
       <h2 className="mb-2 text-xl font-semibold text-heading">{t("b6.raise.title")}</h2>
       <p className="mb-4 text-sm text-muted-foreground">{t("b6.raise.intro")}</p>
       <div className="flex flex-col gap-4">
@@ -72,18 +73,12 @@ function RaiseForm({ org, onDone }: { org: string; onDone: () => void }) {
             {CATEGORIES.map((c) => <option key={c} value={c}>{t(`b6.category.${key(c)}`)}</option>)}
           </select>
         </label>
-        <fieldset>
-          <legend className="mb-1.5 text-sm font-medium text-heading">{t("b6.raise.urgency")}</legend>
-          <div className="flex flex-wrap gap-4">
-            {URGENCIES.map((u) => (
-              <label key={u} className="flex min-h-11 items-center gap-2">
-                <input type="radio" name="urgency" checked={urgency === u} onChange={() => setUrgency(u)} />
-                {t(`b6.urgency.${key(u)}`)}
-              </label>
-            ))}
-          </div>
-          {urgency === "immediate" && <p className="mt-2 text-sm font-semibold text-danger">{t("b6.raise.immediateNote")}</p>}
-        </fieldset>
+        <div>
+          <span className="mb-1.5 block text-sm font-medium text-heading">{t("b6.raise.urgency")}</span>
+          <Segmented label={t("b6.raise.urgency")} value={urgency} onChange={setUrgency}
+            options={URGENCIES.map((u) => ({ value: u, label: t(`b6.urgency.${key(u)}`) }))} />
+          {urgency === "immediate" && <p role="alert" className="mt-2 text-sm font-semibold text-danger">{t("b6.raise.immediateNote")}</p>}
+        </div>
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium text-heading">{t("b6.raise.summary")}</span>
           <textarea className="min-h-32 w-full rounded-sm border border-border bg-background p-3" value={summary}
@@ -91,9 +86,9 @@ function RaiseForm({ org, onDone }: { org: string; onDone: () => void }) {
           <span className="mt-1 block text-sm text-muted-foreground">{t("b6.raise.summaryHint")}</span>
         </label>
         <ErrorNote message={error} />
-        <Button disabled={picked.length === 0 || summary.trim().length < 10} onClick={submit}>{t("b6.raise.send")}</Button>
+        <Btn disabled={picked.length === 0 || summary.trim().length < 10} onClick={submit}>{t("b6.raise.send")}</Btn>
       </div>
-    </Card>
+    </Surface>
   );
 }
 
@@ -125,13 +120,13 @@ export default function Safeguarding({ params }: { params: Promise<{ org: string
       <ErrorNote message={error} />
       <RaiseForm org={org} onDone={load} />
       {counts && (
-        <Card>
+        <Surface className="p-5">
           <h2 className="mb-2 text-xl font-semibold text-heading">{t("b6.queue.counts")}</h2>
           <p>{t("b6.queue.countLine", { open: counts.open, overdue: counts.overdue, immediate: counts.immediate })}</p>
-        </Card>
+        </Surface>
       )}
       {rows && (
-        <Card>
+        <Surface className="p-5">
           <h2 className="mb-2 text-xl font-semibold text-heading">{t("b6.queue.title")}</h2>
           {rows.length === 0 ? <p className="text-muted-foreground">{t("b6.queue.empty")}</p> : (
             <ul className="flex flex-col gap-2">
@@ -148,17 +143,17 @@ export default function Safeguarding({ params }: { params: Promise<{ org: string
               ))}
             </ul>
           )}
-        </Card>
+        </Surface>
       )}
       {mine.length > 0 && (
-        <Card>
+        <Surface className="p-5">
           <h2 className="mb-2 text-xl font-semibold text-heading">{t("b6.mine.title")}</h2>
           <ul className="flex flex-col gap-1">
             {mine.map((m) => (
               <li key={m.concern_id}>{day(m.raised_at, locale)} · {m.state ? t(`b6.mine.${key(m.state)}`) : t("b6.mine.received")}</li>
             ))}
           </ul>
-        </Card>
+        </Surface>
       )}
     </div>
   );
