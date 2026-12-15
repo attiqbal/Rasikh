@@ -194,3 +194,6 @@ registerPlace({ id: "b1.myTimetable", href: "/app/timetable", words: ["timetable
 // --- end B1 block ----------------------------------------------------------------------------
 // ---- B11 (AI subject): the AI lab, open to pupils and staff. ------------------------------
 registerPlace({ id: "ai-lab", href: "/app/ai-lab", words: ["ai lab", "ai", "مختبر الذكاء الاصطناعي", "الذكاء الاصطناعي"], audience: "all", label: "b11.title" });
+// --- B10 block -------------------------------------------------------------------------------
+registerPlace({ id: "passport", href: "/app/passport", words: ["passport", "badges", "exam prep", "sat", "جواز", "أوسمة", "اوسمة", "الاستعداد للاختبارات"], audience: "pupil", label: "b10.passport.link" });
+// --- end B10 block ---------------------------------------------------------------------------

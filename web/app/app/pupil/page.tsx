@@ -37,6 +37,8 @@ export default function PupilHome() {
       <Link href="/app/timetable" className="w-fit underline">{t("b1.me.pupilLink")}</Link>
       {me.pupil.classes.length === 0 && <p className="text-muted-foreground">{t("rasikh.pupil.noClasses")}</p>}
       {me.pupil.classes.map((c) => <ClassWork key={c.id} classId={c.id} name={c.name} />)}
+      {/* B10 (Rasikh 2031) */}
+      <Link href="/app/passport" className="inline-flex min-h-11 w-fit items-center underline">{t("b10.passport.link")}</Link>
     </div>
   );
 }

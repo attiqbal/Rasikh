@@ -162,6 +162,16 @@ class Settings(BaseSettings):
     files_url_signing_key: str = ""  # secret: set only through the environment
     # ---- B0 (Rasikh 2031) files: end ----
 
+    # ---- B10 (Rasikh 2031) open standards: begin ----
+    # Signing keys come only from the environment (PEM). Empty: LTI launches answer 404 and
+    # badges cannot be issued; in development a throwaway key is made at start.
+    interop_lti_private_key: str = ""  # secret: RSA private key, PEM
+    interop_badge_private_key: str = ""  # secret: Ed25519 private key, PEM
+    # Where the API is reached from outside (LTI redirect, CASE and badge URLs). Empty: the
+    # public_base_url.
+    interop_api_base_url: str = ""
+    # ---- B10 (Rasikh 2031) open standards: end ----
+
     @property
     def cookie_secure(self) -> bool:
         return self.env != "development"

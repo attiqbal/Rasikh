@@ -17,6 +17,8 @@ dependencies = [
   "anthropic>=1.0",
   "cryptography>=44",
   "webauthn>=2.5",
+  "pyjwt[crypto]>=2.10",
+  "defusedxml>=0.7.1",
 ]
 
 [dependency-groups]
@@ -436,3 +438,28 @@ forbidden_modules = ["app.modules.copilot", "app.modules.early_warning"]
 # The demo seed CLI loads every table (app.models) so foreign keys resolve; the service never does.
 ignore_imports = ["app.modules.national.seed -> app.models"]
 # ---- end B9 ----
+# ---- B10 (Rasikh 2031) contracts: begin ----
+# Exam-prep practice is never reported evidence, readiness or a national figure (ADR 0003,
+# MOE-8): nothing that reports may read the exam-prep module.
+[[tool.importlinter.contracts]]
+name = "B10: reporting modules do not depend on exam prep"
+type = "forbidden"
+source_modules = [
+  "app.modules.learning_loop",
+  "app.modules.readiness",
+  "app.modules.reports",
+  "app.modules.national",
+  "app.modules.learner_intelligence",
+]
+forbidden_modules = ["app.modules.exam_prep"]
+# The national demo seed loads every model to build its database; it reads no exam prep.
+ignore_imports = ["app.modules.national.seed -> app.models"]
+
+# Interop moves data out of Rasikh: it never decides marks or calls an AI.
+[[tool.importlinter.contracts]]
+name = "B10: interop never reaches an AI or scoring"
+type = "forbidden"
+source_modules = ["app.modules.interop"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking",
+                     "app.modules.scoring"]
+# ---- B10 (Rasikh 2031) contracts: end ----

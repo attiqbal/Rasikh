@@ -38,6 +38,7 @@ SETTINGS_MODULES = (
     "app.modules.copilot.settings",
     "app.modules.early_warning.settings",
     # ---- end B9 ----
+    "app.modules.policy.catalogue_b10",
 )
 
 

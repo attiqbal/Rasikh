@@ -143,6 +143,18 @@ app.include_router(copilot_router)
 app.include_router(early_warning_router)
 # ---- end B9 ----
 
+# ---- B10 (Rasikh 2031) open standards and exam prep: begin ----
+from app.modules.exam_prep.api import router as exam_prep_router  # noqa: E402
+from app.modules.interop.api import agent_router as interop_agent_router  # noqa: E402
+from app.modules.interop.api import public_router as interop_public_router  # noqa: E402
+from app.modules.interop.api import router as interop_router  # noqa: E402
+
+app.include_router(interop_router)
+app.include_router(interop_public_router)
+app.include_router(interop_agent_router)
+app.include_router(exam_prep_router)
+# ---- B10 (Rasikh 2031) open standards and exam prep: end ----
+
 
 @app.get("/api/v1/health")
 def health() -> dict[str, str]:

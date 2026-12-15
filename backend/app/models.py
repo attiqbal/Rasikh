@@ -12,6 +12,7 @@ from app.modules.comms import survey_models as comms_survey_models
 from app.modules.continuity import models as continuity_models
 from app.modules.evidence_pack import models as evidence_pack_models
 from app.modules.exemptions import models as exemptions_models
+from app.modules.exam_prep import models as exam_prep_models
 from app.modules.feedback import models as feedback_models
 from app.modules.files import models as files_models
 from app.modules.gradebook import models as gradebook_models  # b2031 B3
@@ -19,6 +20,7 @@ from app.modules.identity import class_sign_in_models as identity_class_sign_in_
 from app.modules.identity import models as identity_models
 from app.modules.identity import passkey_models as identity_passkey_models
 from app.modules.identity import sso_models as identity_sso_models
+from app.modules.interop import models as interop_models
 from app.modules.learn import models as learn_models
 from app.modules.learner_intelligence import models as learner_intelligence_models
 from app.modules.learning_loop import models as learning_loop_models
@@ -60,6 +62,8 @@ __all__ = [
     "identity_sso_models",  # b2031/B4
     "identity_passkey_models",  # b2031/B4
     "identity_class_sign_in_models",  # b2031/B4
+    "exam_prep_models",
+    "interop_models",
     "learn_models",
     "learner_intelligence_models",
     "learning_loop_models",

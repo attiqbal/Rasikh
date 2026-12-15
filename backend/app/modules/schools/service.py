@@ -640,6 +640,12 @@ class Schools:
                                  "teacher.")
         return user
 
+    # ---- B10 (Rasikh 2031): read a live pupil by id, for badges and exam prep -----------
+    def live_pupil(self, pupil_id: UUID) -> models.Pupil | None:
+        """The pupil row if the pupil has not left; no actor check (callers check access)."""
+        pupil = self.db.get(models.Pupil, pupil_id)
+        return pupil if pupil is not None and pupil.left_at is None else None
+
     def pupil_of(self, user_id: UUID) -> models.Pupil | None:
         return self.db.scalar(select(models.Pupil).where(models.Pupil.user_id == user_id,
                                                          models.Pupil.left_at.is_(None)))

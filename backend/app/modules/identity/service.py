@@ -721,6 +721,42 @@ class IdentityService:
         return self.db.scalar(select(StudentProfile).where(
             StudentProfile.login_user_id == user.id, StudentProfile.deleted_at.is_(None)))
 
+    # ---- B10 (Rasikh 2031): exam-prep study profiles for school pupils ----------------
+    def school_study_profile(self, login_user: User, nickname: str, age_band: str,
+                             exam_code: str, recorded_by: UUID, basis: dict[str, Any]
+                             ) -> StudentProfile:
+        """A study profile on the exam engine for a school pupil (Rasikh exam prep, D3). The
+        pupil signs in with their school account (`login_user_id`); there is no guardian
+        account. Consent is the school's recorded pupil consent: the consent record says so
+        (method 'school'), names the staff member who enrolled the pupil and carries `basis`.
+        Reuses the pupil's live school profile and adds the course (idempotent)."""
+        self._check_exam(exam_code)
+        profile = self.own_profile(login_user)
+        if profile is None:
+            profile = StudentProfile(guardian_user_id=None, login_user_id=login_user.id,
+                                     nickname=self._check_nickname(nickname),
+                                     age_band=age_band)
+            self.db.add(profile)
+            self.db.flush()
+            self._record_consent(recorded_by, profile.id, "guardian_consent", True, "school",
+                                 basis)
+        if exam_code not in self.enrolments(profile.id):
+            self.db.add(Enrolment(student_profile_id=profile.id, exam_code=exam_code))
+            self.db.flush()
+        return profile
+
+    def close_school_study_profile(self, profile_id: UUID, recorded_by: UUID,
+                                   reason: str) -> None:
+        """The school's consent basis ended (pupil left, consent withdrawn, erased): consent is
+        recorded as withdrawn, so the engine refuses new work, and the profile is closed."""
+        profile = self.db.get(StudentProfile, profile_id)
+        if profile is None or profile.deleted_at is not None:
+            return
+        self._record_consent(recorded_by, profile.id, "guardian_consent", False, "school",
+                             {"reason": reason})
+        profile.deleted_at = datetime.now(UTC)
+        self.db.flush()
+
     def enrolments(self, profile_id: UUID) -> list[str]:
         return list(self.db.scalars(
             select(Enrolment.exam_code).where(Enrolment.student_profile_id == profile_id)
