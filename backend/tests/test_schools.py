@@ -343,7 +343,11 @@ def test_real_pupils_cannot_join_until_their_authority_permits_it(
 @pytest.fixture
 def real_pupils(client: TestClient, world: World) -> None:
     """The ministry permits real pupils (children's-data permission in place) and School A
-    switches them on."""
+    switches them on. B0: Rasikh staff first record the NCSA special-nature permit."""
+    h = login(client, "staff@rasikh.example.com")
+    assert client.post("/api/v1/privacy/permits", headers=idem(h), json={
+        "reference": "NCSA-TEST-1", "holder": "Ministry pilot", "granted_on": "2026-01-01",
+        "authority_id": str(world.nation)}).status_code == 201
     h = login(client, "ministry@gov.example.com")
     assert client.put(f"{API}/settings/nation/{world.nation}/pupils.real_pupils_permitted",
                       headers=h, json={"value": True, "reason": "PDPPL permission"}
@@ -627,6 +631,25 @@ def test_a_bad_school_year_is_refused(client: TestClient, world: World) -> None:
 
 
 # ---- real pupils, including under-13s: authority permission, parental consent, retention -----
+
+def test_real_pupils_need_a_recorded_ncsa_permit(client: TestClient, world: World) -> None:
+    """B0 hard gate (PDPPL Art. 16): the settings alone are not enough."""
+    h = login(client, "ministry@gov.example.com")
+    client.put(f"{API}/settings/nation/{world.nation}/pupils.real_pupils_permitted", headers=h,
+               json={"value": True, "reason": "PDPPL permission"})
+    h = login(client, "admin.a@a.example.com")
+    client.put(f"{API}/settings/school/{world.a}/pupils.real_pupils_enabled", headers=h,
+               json={"value": True})
+    h = login(client, "teacher1@a.example.com")
+    url = f"{API}/classes/{world.class_a1}/pupils"
+    r = client.post(url, headers=idem(h), json={"names": ["Noor K."]})
+    assert r.status_code == 409 and "NCSA" in r.json()["detail"]
+    # Only Rasikh staff can record a permit.
+    h = login(client, "admin.a@a.example.com")
+    assert client.post("/api/v1/privacy/permits", headers=idem(h), json={
+        "reference": "NCSA-1", "holder": "School A", "granted_on": "2026-01-01"}
+        ).status_code == 404
+
 
 def test_real_pupils_need_the_authority_and_the_school(client: TestClient, world: World) -> None:
     h = login(client, "teacher1@a.example.com")

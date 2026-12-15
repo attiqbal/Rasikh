@@ -34,6 +34,11 @@ def _erase(db: Session, pupil: models.Pupil, why: str) -> None:
     db.execute(update(models.ExpectedPupil).where(models.ExpectedPupil.claimed_by == pupil.id)
                .values(claimed_by=None))
     audit.record(db, None, "pupil_erased", "schools_pupil", str(pupil.id), {"why": why})
+    # B0: every table registered with contracts.privacy (rows without ON DELETE CASCADE that
+    # would otherwise block the delete, and files in the bucket) goes first.
+    from app.modules.privacy.engine import erase_pupil_data
+
+    erase_pupil_data(db, pupil.id, reason=why)
     db.execute(delete(User).where(User.id == pupil.user_id))  # cascades to the pupil row
 
 
