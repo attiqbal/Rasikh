@@ -8,6 +8,7 @@ import { Button, Card, ErrorNote, Field, PasswordField } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
 import { richT } from "@/components/rich-t";
 import { SITE_NAME } from "@/lib/site";
+import { StaffSecurity } from "@/components/b4/staff-security";
 
 // "Sign-in and security": change the password or the sign-in email. Both ask for the current
 // password again, so a phone left unlocked cannot take the account over. A new email must be
@@ -38,6 +39,7 @@ export default function Account() {
           </p>
         </Card>
       )}
+      <StaffSecurity />
     </div>
   );
 }

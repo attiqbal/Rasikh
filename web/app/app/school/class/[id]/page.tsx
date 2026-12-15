@@ -47,6 +47,10 @@ export default function ClassOverview({ params }: { params: Promise<{ id: string
         <div className="mt-3 flex flex-wrap gap-4">
           {attendance && <Link href={`/app/school/class/${id}/register`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b1.register.open")}</Link>}
           {data.can_edit_timetable && <Link href={`/app/school/timetable/${k.organisation_id}`} className="inline-flex min-h-11 items-center underline">{t("b1.overview.schoolTimetable")}</Link>}
+          {/* b2031/B4: picture sign-in for the youngest classes */}
+          {k.grade <= 3 && (
+            <Link href={`/app/school/class/${id}/sign-in`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b4.class.teacherLink")}</Link>
+          )}
         </div>
       </div>
       <ErrorNote message={error} />

@@ -12,6 +12,13 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+
+# --- b2031/B4 ---
+# Older suites sign staff in with a password alone. The rollout switch for staff MFA is off for
+# them; tests/test_b4_*.py switch it on through a settings override.
+os.environ.setdefault("EXAMUTOR_STAFF_MFA_ENFORCED", "false")
+# --- end B4 ---
+
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient

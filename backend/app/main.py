@@ -13,7 +13,10 @@ from app.modules.billing.api import router as billing_router
 from app.modules.billing.payments_api import router as payments_router
 from app.modules.billing.payments_api import webhook_router as stripe_webhook_router
 from app.modules.files.api import router as files_router
+from app.modules.identity import national_id  # b2031/B4
 from app.modules.identity.api import router as identity_router
+from app.modules.identity.class_sign_in_api import router as class_sign_in_router  # b2031/B4
+from app.modules.identity.sso_api import router as sso_router  # b2031/B4
 from app.modules.learn.api import router as learn_router
 from app.modules.learn.deck_api import router as decks_router
 from app.modules.learn.traps_api import router as traps_router
@@ -23,6 +26,7 @@ from app.modules.national.api import router as national_router
 from app.modules.privacy.api import router as privacy_b0_router
 from app.modules.readiness.api import router as readiness_router
 from app.modules.reports.api import router as reports_router
+from app.modules.roster_import.api import router as roster_import_router  # b2031/B4
 from app.modules.schools.api import router as schools_router
 from app.modules.standards.api import router as standards_router
 from app.modules.study_planner.api import router as study_plan_router
@@ -76,6 +80,12 @@ app.include_router(privacy_b0_router)
 # ---- Rasikh 2031 stream routers (append only) ----
 app.include_router(timetable_router)  # B1
 app.include_router(attendance_router)  # B1
+# --- b2031/B4 ---
+app.include_router(sso_router)
+app.include_router(roster_import_router)
+app.include_router(class_sign_in_router)
+national_id.bind_from_settings(get_settings())
+# --- end B4 ---
 
 
 @app.get("/api/v1/health")

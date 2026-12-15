@@ -880,6 +880,49 @@ class Schools:
                      str(link.id), None)
         return link
 
+    # --- b2031/B4: used by roster_import (OneRoster enrolments of an existing pupil) ---
+    def enrol_pupil(self, actor: Actor, class_id: UUID, pupil_id: UUID) -> bool:
+        """Put an existing pupil of the same school on another class's roster. Idempotent:
+        False when they are already on it."""
+        klass = self.class_for(actor, class_id, manage=True)
+        pupil = self.db.scalar(scoped(select(models.Pupil), models.Pupil.organisation_id,
+                                      {klass.organisation_id}).where(models.Pupil.id == pupil_id))
+        if pupil is None or pupil.left_at is not None:
+            raise NotFound
+        if self.db.get(models.RosterEntry, (klass.id, pupil.id)) is not None:
+            return False
+        self.db.add(models.RosterEntry(class_id=klass.id, pupil_id=pupil.id,
+                                       organisation_id=klass.organisation_id))
+        self.db.add(models.MembershipRow(
+            person_id=pupil.user_id, organisation_id=klass.organisation_id,
+            role=Role.PUPIL.value, scope_level=int(Level.CLASS), scope_id=klass.id))
+        self.db.flush()
+        return True
+
+    # Picture sign-in on a classroom device (identity.class_sign_in). The device stands in for
+    # the teacher's actor, so these read only the class it was set up for.
+    def class_on_device(self, class_id: UUID) -> models.SchoolClass:
+        return self._class_row(class_id)
+
+    def pupils_for_device(self, class_id: UUID) -> list[models.Pupil]:
+        """Pupils of the class who may sign in now: on the roster, not left, consent in place."""
+        klass = self._class_row(class_id)
+        return list(self.db.scalars(
+            scoped(select(models.Pupil), models.Pupil.organisation_id, {klass.organisation_id})
+            .join(models.RosterEntry, models.RosterEntry.pupil_id == models.Pupil.id)
+            .join(User, User.id == models.Pupil.user_id)
+            .where(models.RosterEntry.class_id == class_id, models.Pupil.left_at.is_(None),
+                   models.Pupil.consent_status.in_(("not_needed", "given")),
+                   User.status == "active")
+            .order_by(models.Pupil.display_name)))
+
+    def pupil_user_for_device(self, class_id: UUID, pupil_id: UUID) -> tuple[models.Pupil, User]:
+        pupil = next((p for p in self.pupils_for_device(class_id) if p.id == pupil_id), None)
+        if pupil is None:
+            raise NotFound
+        return pupil, self._pupil_user(pupil)
+    # --- end B4 ---
+
     def children_of(self, parent_id: UUID) -> list[models.Pupil]:
         return list(self.db.scalars(
             select(models.Pupil).join(models.ParentLink,

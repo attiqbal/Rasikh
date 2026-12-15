@@ -18,6 +18,9 @@ SETTINGS_MODULES = (
     # ---- Rasikh 2031 streams: one catalogue file each (append only) ----
     "app.modules.policy.catalogue_b1",  # B1 timetable
     "app.modules.policy.catalogue_b12",  # B12
+    # --- b2031/B4 (staff sign-in, MFA, roster import) ---
+    "app.modules.policy.catalogue_b4",
+    # --- end B4 ---
 )
 
 

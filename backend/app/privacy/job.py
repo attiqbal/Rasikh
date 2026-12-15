@@ -33,6 +33,7 @@ from app.modules.admin_audit.models import AuditEvent
 from app.modules.ai_gateway import tutor
 from app.modules.billing import housekeeping as billing_housekeeping
 from app.modules.files import retention as files_retention
+from app.modules.identity import sso_service  # b2031/B4
 from app.modules.identity.models import StudentProfile, User
 from app.modules.identity.retention import AccountRetention
 from app.modules.identity.service import IdentityService
@@ -74,6 +75,9 @@ def run(db: Session, mailer: EmailSender, settings: Settings,
         ("access_log_entries_deleted", lambda: privacy_access.purge_old(db, t)),
         ("breaches_needing_action", lambda: len(privacy_breaches.overdue(db, t))),
         # ---- B0 (Rasikh 2031): end ----
+        # --- b2031/B4 ---
+        ("sso_mfa_housekeeping", lambda: sso_service.housekeeping(db, t)),
+        # --- end B4 ---
     ]
     out: dict[str, Any] = {"at": t.isoformat(), "failed": []}
     for name, step in steps:

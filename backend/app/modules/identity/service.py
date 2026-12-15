@@ -205,6 +205,10 @@ class IdentityService:
 
     # ---- sessions ----------------------------------------------------------------------
     def login(self, email: str, password: str) -> IssuedSession:
+        return self._new_session(self.check_password(email, password))
+
+    def check_password(self, email: str, password: str) -> User:
+        """The first factor only (B4: staff may still need a second one before a session)."""
         try:
             email = normalise_email(email)
         except InvalidInput as exc:
@@ -217,7 +221,7 @@ class IdentityService:
             raise EmailNotVerified
         if user.password_hash and security.needs_rehash(user.password_hash):
             user.password_hash = security.hash_password(password)
-        return self._new_session(user)
+        return user
 
     @staticmethod
     def _touch(user: User, t: datetime) -> None:
