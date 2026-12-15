@@ -20,6 +20,7 @@ from app.modules.learning_loop.api import router as loop_router
 from app.modules.national.api import router as national_router
 from app.modules.readiness.api import router as readiness_router
 from app.modules.reports.api import router as reports_router
+from app.modules.safeguarding.api import router as safeguarding_router  # B6
 from app.modules.schools.api import router as schools_router
 from app.modules.standards.api import router as standards_router
 from app.modules.study_planner.api import router as study_plan_router
@@ -65,6 +66,9 @@ app.include_router(loop_router)
 app.include_router(reports_router)
 app.include_router(profile_router)
 app.include_router(thinking_router)
+# --- B6 safeguarding (Rasikh 2031) ---
+app.include_router(safeguarding_router)
+# --- end B6 ---
 
 
 @app.get("/api/v1/health")

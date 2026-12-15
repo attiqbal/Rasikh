@@ -1,0 +1,802 @@
+"""Safeguarding concern queue: the only way other modules (and the API) reach concerns.
+
+Every call names the acting person and is authorised from memberships (invariant 7); anything a
+person may not see is reported as not found, so case ids cannot be probed. State changes carry a
+client key and are idempotent (invariant 6). Due times come from the server clock (invariant 5).
+
+Who sees what:
+- any member of staff (teacher, leader, admin, welfare team) can raise a concern about a pupil of
+  their school, and can see the concerns they raised as "open" or "closed", nothing more;
+- the school's welfare team sees the whole queue and every case, triages, assigns, escalates,
+  closes, grants need-to-know access and reads the access log;
+- school leaders see counts only, unless `safeguarding.leaders_see_cases` is on;
+- a member of staff given need-to-know access can read that one case and add notes until the
+  grant expires or is revoked;
+- authorities, parents and pupils never see anything here.
+"""
+
+import hashlib
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta
+from typing import Any, ClassVar
+from uuid import UUID, uuid4
+
+from sqlalchemy import delete, func, select
+from sqlalchemy.orm import Session
+
+from app.modules.contracts import notify
+from app.modules.contracts.safeguarding import ExcerptRef, FlagReason, FlagReceipt, FlagSource
+from app.modules.policy import loader
+from app.modules.policy.registry import REGISTRY, Value
+from app.modules.policy.resolve import resolve
+from app.modules.policy.store import SettingStore
+from app.modules.safeguarding import formats
+from app.modules.safeguarding import models as m
+from app.modules.safeguarding.models import AccessGrant, AccessLog, Action, Concern, Escalation
+from app.modules.safeguarding.ports import Directory
+from app.modules.tenancy.memberships import Role
+from app.modules.tenancy.query import scoped
+
+METHOD_VERSION = "concern-queue-v1"
+PATTERN_KIND = "b6.pattern"  # excerpt kind of a pattern alert; its id is the triggering concern
+STAFF = frozenset({Role.TEACHER, Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN, Role.WELFARE_TEAM})
+MAX_SUBJECTS = 10
+SUMMARY_MIN, SUMMARY_MAX = 10, 4000
+NOTE_MAX = 4000
+YEAR = timedelta(days=365)
+URGENCY_ORDER = {"immediate": 0, "urgent": 1, "routine": 2}
+NOTIFY_URGENCY = {"immediate": notify.Urgency.URGENT, "urgent": notify.Urgency.URGENT,
+                  "routine": notify.Urgency.TIMELY}
+FLAG_URGENCY = {FlagReason.SELF_HARM: "immediate", FlagReason.ABUSE: "urgent",
+                FlagReason.INAPPROPRIATE_CONTACT: "urgent"}  # others: urgent by default
+
+
+class Forbidden(PermissionError):
+    pass
+
+
+class NotFound(LookupError):
+    pass
+
+
+class Refused(ValueError):
+    """A request the rules do not allow, with a reason a person can read."""
+
+
+@dataclass(frozen=True)
+class Access:
+    """How the actor may use one case."""
+
+    why: str  # welfare_team | leader | grant
+    manage: bool  # triage, assign, escalate, close, reopen, grant, read the access log
+
+
+@dataclass
+class SafeguardingService:
+    db: Session
+    directory: Directory
+    settings_store: SettingStore
+
+    def _send(self, person: UUID, template: str, c: Concern, urgency: notify.Urgency) -> None:
+        """Ids only: no pupil name, category or case text leaves this module (invariant 8)."""
+        notify.notifier(self.db).send(
+            person, template, {"concern_id": str(c.id)}, urgency,
+            dedupe_key=f"{template}:{c.id}:{person}:{c.status}",
+            organisation_id=c.organisation_id)
+
+    # ---- settings --------------------------------------------------------------------------
+
+    def _setting(self, key: str, organisation_id: UUID) -> Value:
+        loader.load()
+        d = REGISTRY.get(key)
+        chain = self.directory.school_chain(organisation_id)
+        others = ({d.requires: self.settings_store.records(d.requires, chain)}
+                  if d.requires else None)
+        return resolve(key, self.settings_store.records(key, chain), others=others).value
+
+    def _int(self, key: str, organisation_id: UUID) -> int:
+        v = self._setting(key, organisation_id)
+        if not isinstance(v, int) or isinstance(v, bool):
+            raise TypeError(f"{key} is not a whole number")
+        return v
+
+    def _bool(self, key: str, organisation_id: UUID) -> bool:
+        return self._setting(key, organisation_id) is True
+
+    # ---- authorisation ---------------------------------------------------------------------
+
+    def _roles(self, actor_id: UUID, organisation_id: UUID) -> set[Role]:
+        return {ms.role for ms in self.directory.memberships_for(actor_id)
+                if ms.organisation_id == organisation_id}
+
+    def _require_staff(self, actor_id: UUID, organisation_id: UUID) -> set[Role]:
+        roles = self._roles(actor_id, organisation_id) & STAFF
+        if not roles:
+            raise Forbidden("not staff of this school")
+        return roles
+
+    def _require_welfare(self, actor_id: UUID, organisation_id: UUID) -> None:
+        if Role.WELFARE_TEAM not in self._roles(actor_id, organisation_id):
+            raise Forbidden("welfare team only")
+
+    def _active_grant(self, actor_id: UUID, concern_id: UUID, now: datetime
+                      ) -> AccessGrant | None:
+        return self.db.scalars(select(AccessGrant).where(
+            AccessGrant.concern_id == concern_id, AccessGrant.person_id == actor_id,
+            AccessGrant.revoked_at.is_(None), AccessGrant.expires_at > now)).first()
+
+    def _access(self, actor_id: UUID, c: Concern, now: datetime) -> Access | None:
+        roles = self._roles(actor_id, c.organisation_id)
+        if Role.WELFARE_TEAM in roles:
+            return Access("welfare_team", manage=True)
+        if (Role.SCHOOL_LEADER in roles
+                and self._bool("safeguarding.leaders_see_cases", c.organisation_id)):
+            return Access("leader", manage=False)
+        if roles & STAFF and self._active_grant(actor_id, c.id, now) is not None:
+            return Access("grant", manage=False)
+        return None
+
+    def _case(self, actor_id: UUID, concern_id: UUID, now: datetime, *,
+              manage: bool = False) -> tuple[Concern, Access]:
+        c = self.db.get(Concern, concern_id)
+        if c is None:
+            raise NotFound("concern")
+        a = self._access(actor_id, c, now)
+        if a is None or (manage and not a.manage):
+            raise NotFound("concern")  # not found = not visible
+        return c, a
+
+    # ---- helpers ---------------------------------------------------------------------------
+
+    def _due(self, organisation_id: UUID, urgency: str, now: datetime) -> datetime:
+        if urgency == "immediate":
+            return now
+        key = ("safeguarding.triage_hours_urgent" if urgency == "urgent"
+               else "safeguarding.triage_hours_routine")
+        return now + timedelta(hours=self._int(key, organisation_id))
+
+    def _seen_key(self, c: Concern, client_key: str | None) -> bool:
+        if client_key is None:
+            return False
+        return self.db.scalar(select(func.count()).select_from(Action).where(
+            Action.concern_id == c.id, Action.client_key == client_key)) != 0
+
+    def _log(self, c: Concern, kind: str, actor_id: UUID | None, now: datetime, *,
+             note: str | None = None, data: dict[str, Any] | None = None,
+             client_key: str | None = None) -> None:
+        self.db.add(Action(concern_id=c.id, organisation_id=c.organisation_id, kind=kind,
+                           actor_id=actor_id, at=now, note=note, data=data or {},
+                           client_key=client_key))
+
+    def _notify_team(self, c: Concern, template: str) -> None:
+        for person in self.directory.welfare_team(c.organisation_id):
+            self._send(person, template, c, NOTIFY_URGENCY[c.urgency])
+
+    @staticmethod
+    def _text(raw: str | None, field: str, *, minimum: int = 1, maximum: int = NOTE_MAX) -> str:
+        t = (raw or "").strip()
+        if len(t) < minimum:
+            raise Refused(f"{field} is too short")
+        if len(t) > maximum:
+            raise Refused(f"{field} is too long")
+        return t
+
+    def _new(self, organisation_id: UUID, pupil_ids: Sequence[UUID], *, source: str,
+             category: str, urgency: str, summary: str, excerpt_ref: ExcerptRef | None,
+             raised_by: UUID | None, now: datetime, client_key: str) -> Concern:
+        c = Concern(organisation_id=organisation_id, client_key=client_key, source=source,
+                    category=category, urgency=urgency, status="new", summary=summary,
+                    excerpt_kind=excerpt_ref.kind if excerpt_ref else None,
+                    excerpt_id=excerpt_ref.id if excerpt_ref else None,
+                    raised_by=raised_by, raised_at=now,
+                    triage_due_at=self._due(organisation_id, urgency, now),
+                    method_version=METHOD_VERSION)
+        self.db.add(c)
+        self.db.flush()
+        names = self.directory.pupil_names(organisation_id, pupil_ids)
+        for p in sorted(set(pupil_ids), key=str):
+            self.db.add(m.Subject(concern_id=c.id, organisation_id=organisation_id, pupil_id=p,
+                                  name_at_raise=names.get(p, "")[:60]))
+        self._log(c, "raised", raised_by, now,
+                  data={"source": source, "category": category, "urgency": urgency})
+        self.db.flush()
+        self._notify_team(c, "b6.newConcern")
+        if c.excerpt_kind != PATTERN_KIND:
+            for p in sorted(set(pupil_ids), key=str):
+                self._pattern_check(organisation_id, p, c, now)
+        return c
+
+    # ---- pattern alerts (signature feature) ------------------------------------------------
+
+    def _pattern_check(self, organisation_id: UUID, pupil_id: UUID, trigger: Concern,
+                       now: datetime) -> None:
+        """Join small signals about one pupil from different people into one alert for the
+        welfare lead. Counts and links only, with the rule shown; a person decides what it
+        means. One open alert per pupil: later signals are added to it."""
+        days = self._int("safeguarding.pattern_window_days", organisation_id)
+        need = self._int("safeguarding.pattern_min_signals", organisation_id)
+        since = now - timedelta(days=days)
+        stmt = (scoped(select(Concern), Concern.organisation_id, {organisation_id})
+                .join(m.Subject, m.Subject.concern_id == Concern.id)
+                .where(m.Subject.pupil_id == pupil_id, Concern.raised_at >= since,
+                       Concern.excerpt_kind.is_distinct_from(PATTERN_KIND),
+                       Concern.outcome.is_distinct_from("flag_not_a_concern")))
+        signals = list(self.db.scalars(stmt).unique())
+        origins = {str(x.raised_by) if x.raised_by else x.source for x in signals}
+        if len(signals) < need or len(origins) < 2:
+            return
+        linked = sorted(str(x.id) for x in signals)
+        rule = {"signals": len(signals), "people_or_sources": len(origins), "days": days,
+                "linked": linked, "rule": f"{need}+ concerns from 2+ people in {days} days"}
+        open_alert = self.db.scalars(
+            scoped(select(Concern), Concern.organisation_id, {organisation_id})
+            .join(m.Subject, m.Subject.concern_id == Concern.id)
+            .where(m.Subject.pupil_id == pupil_id, Concern.excerpt_kind == PATTERN_KIND,
+                   Concern.status != "closed")).first()
+        if open_alert is not None:
+            self._log(open_alert, "note", None, now,
+                      note="Another concern about this pupil was raised.",
+                      data={**rule, "added": str(trigger.id)})
+            self._notify_team(open_alert, "b6.patternGrew")
+            return
+        alert = self._new(
+            organisation_id, [pupil_id], source=FlagSource.SYSTEM.value,
+            category=FlagReason.OTHER.value, urgency="urgent",
+            summary=(f"{len(signals)} concerns about this pupil from {len(origins)} different "
+                     f"people or sources in {days} days. Read them together; this is a "
+                     "count, not a judgement."),
+            excerpt_ref=ExcerptRef(PATTERN_KIND, trigger.id), raised_by=None, now=now,
+            client_key="pattern:" + hashlib.sha256(
+                f"{trigger.id}:{pupil_id}".encode()).hexdigest()[:40])
+        self._log(alert, "note", None, now, note="Pattern rule met.", data=rule)
+
+    # ---- raising ---------------------------------------------------------------------------
+
+    def raise_concern(self, actor_id: UUID, organisation_id: UUID, *, pupil_ids: Sequence[UUID],
+                      category: str, urgency: str, summary: str, now: datetime,
+                      client_key: str) -> dict[str, Any]:
+        """A member of staff records what they saw or heard. Returns only what the raiser may
+        see afterwards."""
+        self._require_staff(actor_id, organisation_id)
+        existing = self.db.scalars(select(Concern).where(
+            Concern.organisation_id == organisation_id,
+            Concern.client_key == client_key)).first()
+        if existing is not None:
+            if existing.raised_by != actor_id:
+                raise Refused("that key was already used")
+            return self._raiser_view(existing)
+        if category not in m.CATEGORIES:
+            raise Refused("unknown category")
+        if urgency not in m.URGENCIES:
+            raise Refused("unknown urgency")
+        ids = list(dict.fromkeys(pupil_ids))
+        if not 1 <= len(ids) <= MAX_SUBJECTS:
+            raise Refused(f"name between 1 and {MAX_SUBJECTS} pupils")
+        if any(self.directory.pupil_school(p) != organisation_id for p in ids):
+            raise Refused("every pupil must be a current pupil of this school")
+        text = self._text(summary, "what you saw or heard", minimum=SUMMARY_MIN,
+                          maximum=SUMMARY_MAX)
+        c = self._new(organisation_id, ids, source=FlagSource.TEACHER.value, category=category,
+                      urgency=urgency,
+                      summary=text, excerpt_ref=None, raised_by=actor_id, now=now,
+                      client_key=client_key)
+        return self._raiser_view(c)
+
+    def raise_flag(self, source: FlagSource, subject_ids: Sequence[UUID], reason: FlagReason,
+                   excerpt_ref: ExcerptRef | None, *, organisation_id: UUID,
+                   raised_by: UUID | None = None, note: str | None = None,
+                   now: datetime) -> FlagReceipt:
+        """`contracts.safeguarding.raise_flag`: another part of Rasikh (or a teacher's screen)
+        hands a worry to a person. The same source item flagged twice is one concern. Never
+        changes anything about the pupil and never labels them (NDS-10)."""
+        source, reason = FlagSource(source), FlagReason(reason)
+        if excerpt_ref is not None:
+            existing = self.db.scalars(select(Concern).where(
+                Concern.organisation_id == organisation_id, Concern.source == source.value,
+                Concern.excerpt_kind == excerpt_ref.kind,
+                Concern.excerpt_id == excerpt_ref.id)).first()
+            if existing is not None:
+                return FlagReceipt(existing.id, duplicate=True)
+        if raised_by is not None:
+            self._require_staff(raised_by, organisation_id)
+        ids = list(dict.fromkeys(subject_ids))[:MAX_SUBJECTS]
+        if not ids or any(self.directory.pupil_school(p) != organisation_id for p in ids):
+            raise Refused("every pupil must be a current pupil of this school")
+        summary = (self._text(note, "note", maximum=SUMMARY_MAX) if note
+                   else f"Flag from {source.value.replace('_', ' ')}: {reason.value}. "
+                        "Open the source item to read it.")
+        ref = (f"{source.value}:{excerpt_ref.kind}:{excerpt_ref.id}" if excerpt_ref
+               else f"{source.value}:{uuid4()}")
+        key = "flag:" + hashlib.sha256(ref.encode()).hexdigest()[:40]
+        c = self._new(organisation_id, ids, source=source.value, category=reason.value,
+                      urgency=FLAG_URGENCY.get(reason, "urgent"), summary=summary,
+                      excerpt_ref=excerpt_ref, raised_by=raised_by, now=now,
+                      client_key=key)
+        return FlagReceipt(c.id)
+
+    def _raiser_view(self, c: Concern) -> dict[str, Any]:
+        show = self._bool("safeguarding.raiser_sees_status", c.organisation_id)
+        return {"concern_id": str(c.id), "raised_at": c.raised_at.isoformat(),
+                "received": True,
+                "state": ("closed" if c.status == "closed" else "open") if show else None}
+
+    def my_concerns(self, actor_id: UUID, organisation_id: UUID) -> list[dict[str, Any]]:
+        self._require_staff(actor_id, organisation_id)
+        stmt = scoped(select(Concern), Concern.organisation_id, {organisation_id}).where(
+            Concern.raised_by == actor_id).order_by(Concern.raised_at.desc())
+        return [self._raiser_view(c) for c in self.db.scalars(stmt)]
+
+    # ---- the queue -------------------------------------------------------------------------
+
+    def queue(self, actor_id: UUID, organisation_id: UUID, now: datetime, *,
+              include_closed: bool = False) -> dict[str, Any]:
+        """The welfare team's list: immediate danger first, then overdue, then by due time."""
+        roles = self._roles(actor_id, organisation_id)
+        leader_sees = (Role.SCHOOL_LEADER in roles
+                       and self._bool("safeguarding.leaders_see_cases", organisation_id))
+        if Role.WELFARE_TEAM not in roles and not leader_sees:
+            raise Forbidden("welfare team only")
+        stmt = scoped(select(Concern), Concern.organisation_id, {organisation_id})
+        if not include_closed:
+            stmt = stmt.where(Concern.status != "closed")
+        concerns = list(self.db.scalars(stmt))
+        subjects: dict[UUID, list[UUID]] = {}
+        for s in self.db.scalars(select(m.Subject).where(
+                m.Subject.concern_id.in_([c.id for c in concerns]))):
+            if s.pupil_id is not None:
+                subjects.setdefault(s.concern_id, []).append(s.pupil_id)
+        names = self.directory.pupil_names(organisation_id,
+                                           [p for ps in subjects.values() for p in ps])
+        staff = self.directory.staff_labels([c.assigned_to for c in concerns if c.assigned_to])
+
+        def overdue(c: Concern) -> bool:
+            return c.status == "new" and now >= c.triage_due_at
+
+        concerns.sort(key=lambda c: (c.status == "closed", URGENCY_ORDER[c.urgency] != 0,
+                                     not overdue(c), c.triage_due_at, str(c.id)))
+        rows = [{"concern_id": str(c.id), "source": c.source, "category": c.category,
+                 "urgency": c.urgency, "status": c.status, "raised_at": c.raised_at.isoformat(),
+                 "triage_due_at": c.triage_due_at.isoformat(), "overdue": overdue(c),
+                 "pupils": [{"pupil_id": str(p), "name": names.get(p, "")}
+                            for p in sorted(subjects.get(c.id, []), key=str)],
+                 "assigned_to": staff.get(c.assigned_to) if c.assigned_to else None}
+                for c in concerns]
+        return {"concerns": rows, "counts": self._counts(organisation_id, now),
+                "method_version": METHOD_VERSION}
+
+    def _counts(self, organisation_id: UUID, now: datetime) -> dict[str, int]:
+        base = scoped(select(func.count()).select_from(Concern), Concern.organisation_id,
+                      {organisation_id}).where(Concern.status != "closed")
+        return {
+            "open": self.db.scalar(base) or 0,
+            "new": self.db.scalar(base.where(Concern.status == "new")) or 0,
+            "overdue": self.db.scalar(base.where(Concern.status == "new",
+                                                 Concern.triage_due_at <= now)) or 0,
+            "immediate": self.db.scalar(base.where(Concern.urgency == "immediate")) or 0,
+        }
+
+    def summary(self, actor_id: UUID, organisation_id: UUID, now: datetime) -> dict[str, Any]:
+        """Counts only, no names: for school leaders who do not see cases, and the welfare
+        team's badge."""
+        roles = self._roles(actor_id, organisation_id)
+        if not roles & {Role.WELFARE_TEAM, Role.SCHOOL_LEADER}:
+            raise Forbidden("welfare team or school leader")
+        return {"counts": self._counts(organisation_id, now),
+                "welfare_team_size": len(self.directory.welfare_team(organisation_id))}
+
+    # ---- one case --------------------------------------------------------------------------
+
+    def case(self, actor_id: UUID, concern_id: UUID, now: datetime) -> dict[str, Any]:
+        """The full case. Every opening is written to the access log."""
+        c, a = self._case(actor_id, concern_id, now)
+        self.db.add(AccessLog(concern_id=c.id, organisation_id=c.organisation_id,
+                              person_id=actor_id, at=now, why=a.why))
+        self.db.flush()
+        subject_rows = list(self.db.scalars(select(m.Subject).where(
+            m.Subject.concern_id == c.id).order_by(m.Subject.name_at_raise)))
+        pupils = [r.pupil_id for r in subject_rows if r.pupil_id is not None]
+        actions = list(self.db.scalars(select(Action).where(Action.concern_id == c.id)
+                                       .order_by(Action.seq)))
+        escalations = list(self.db.scalars(select(Escalation).where(
+            Escalation.concern_id == c.id).order_by(Escalation.escalated_at)))
+        people = {x for x in [c.raised_by, c.assigned_to, *(x.actor_id for x in actions),
+                              *(e.escalated_by for e in escalations),
+                              *(e.to_person for e in escalations)] if x is not None}
+        staff = self.directory.staff_labels(people)
+        names = self.directory.pupil_names(c.organisation_id, pupils)
+        out: dict[str, Any] = {
+            "concern_id": str(c.id), "source": c.source, "category": c.category,
+            "urgency": c.urgency, "status": c.status, "summary": c.summary,
+            "excerpt_ref": ({"kind": c.excerpt_kind, "id": str(c.excerpt_id)}
+                            if c.excerpt_id else None),
+            "raised_by": staff.get(c.raised_by) if c.raised_by else None,
+            "raised_at": c.raised_at.isoformat(), "triage_due_at": c.triage_due_at.isoformat(),
+            "overdue": c.status == "new" and now >= c.triage_due_at,
+            "assigned_to": staff.get(c.assigned_to) if c.assigned_to else None,
+            "outcome": c.outcome, "closed_at": c.closed_at.isoformat() if c.closed_at else None,
+            "pupils": [{"pupil_id": str(r.pupil_id) if r.pupil_id else None,
+                        "name": names.get(r.pupil_id, r.name_at_raise) if r.pupil_id
+                        else r.name_at_raise} for r in subject_rows],
+            "chronology": [{"kind": x.kind, "at": x.at.isoformat(),
+                            "by": staff.get(x.actor_id) if x.actor_id else None,
+                            "note": x.note, "data": x.data} for x in actions],
+            "escalations": [{"to": e.escalated_to, "agency": e.agency,
+                             "reference": e.reference,
+                             "person": staff.get(e.to_person) if e.to_person else None,
+                             "at": e.escalated_at.isoformat()} for e in escalations],
+            "access": a.why, "can_manage": a.manage, "method_version": c.method_version,
+        }
+        if a.why != "grant":
+            # Patterns matter: earlier concerns about the same pupils, for the welfare team.
+            earlier = self.db.scalars(
+                scoped(select(Concern), Concern.organisation_id, {c.organisation_id})
+                .join(m.Subject, m.Subject.concern_id == Concern.id)
+                .where(m.Subject.pupil_id.in_(pupils), Concern.id != c.id)
+                .order_by(Concern.raised_at.desc())).unique()
+            out["other_concerns"] = [{"concern_id": str(o.id), "category": o.category,
+                                      "status": o.status, "raised_at": o.raised_at.isoformat()}
+                                     for o in earlier]
+        if a.manage:
+            grants = self.db.scalars(select(AccessGrant).where(
+                AccessGrant.concern_id == c.id).order_by(AccessGrant.granted_at))
+            gl = list(grants)
+            labels = self.directory.staff_labels([g.person_id for g in gl])
+            out["grants"] = [{"grant_id": str(g.id), "person": labels.get(g.person_id),
+                              "reason": g.reason, "expires_at": g.expires_at.isoformat(),
+                              "active": g.revoked_at is None and g.expires_at > now}
+                             for g in gl]
+        return out
+
+    def triage(self, actor_id: UUID, concern_id: UUID, now: datetime, *, category: str,
+               urgency: str, assign_to: UUID | None, note: str | None,
+               client_key: str) -> dict[str, Any]:
+        c, _ = self._case(actor_id, concern_id, now, manage=True)
+        if self._seen_key(c, client_key):
+            return self.case(actor_id, concern_id, now)
+        if c.status == "closed":
+            raise Refused("reopen the case first")
+        if category not in m.CATEGORIES or urgency not in m.URGENCIES:
+            raise Refused("unknown category or urgency")
+        if assign_to is not None:
+            self._require_welfare(assign_to, c.organisation_id)
+        before = {"category": c.category, "urgency": c.urgency}
+        c.category, c.urgency = category, urgency
+        if c.status == "new":
+            c.status = "triaged"
+            c.triaged_at = now
+        if assign_to is not None and assign_to != c.assigned_to:
+            c.assigned_to = assign_to
+            if assign_to != actor_id:
+                self._send(assign_to, "b6.assigned", c, NOTIFY_URGENCY[c.urgency])
+        self._log(c, "triage", actor_id, now,
+                  note=self._text(note, "note") if note else None,
+                  data={"before": before, "category": category, "urgency": urgency,
+                        "assigned": assign_to is not None},
+                  client_key=client_key)
+        self.db.flush()
+        return self.case(actor_id, concern_id, now)
+
+    def add_note(self, actor_id: UUID, concern_id: UUID, now: datetime, note: str,
+                 client_key: str) -> dict[str, Any]:
+        """A dated entry in the chronology. Notes are never edited; a correction is a new
+        note."""
+        c, _ = self._case(actor_id, concern_id, now)
+        if self._seen_key(c, client_key):
+            return self.case(actor_id, concern_id, now)
+        if c.status == "closed":
+            raise Refused("reopen the case first")
+        text = self._text(note, "note")
+        if c.status == "triaged":
+            c.status = "in_progress"
+        self._log(c, "note", actor_id, now, note=text, client_key=client_key)
+        self.db.flush()
+        return self.case(actor_id, concern_id, now)
+
+    def escalate(self, actor_id: UUID, concern_id: UUID, now: datetime, *, to: str,
+                 to_person: UUID | None = None, agency: str | None = None,
+                 reference: str | None = None, note: str, client_key: str) -> dict[str, Any]:
+        """Record that the case went to the welfare lead, a school leader or an outside agency.
+        Rasikh records the referral; the welfare team makes it by the agency's own route."""
+        c, _ = self._case(actor_id, concern_id, now, manage=True)
+        if self._seen_key(c, client_key):
+            return self.case(actor_id, concern_id, now)
+        if c.status == "closed":
+            raise Refused("reopen the case first")
+        if to not in m.ESCALATION_TO:
+            raise Refused("unknown escalation")
+        if to == "external_agency":
+            agency = self._text(agency, "agency", minimum=2, maximum=120)
+            to_person = None
+        else:
+            agency = None
+            if to_person is None:
+                raise Refused("name the person")
+            roles = self._roles(to_person, c.organisation_id)
+            needed = Role.WELFARE_TEAM if to == "welfare_lead" else Role.SCHOOL_LEADER
+            if needed not in roles:
+                raise Refused("that person does not hold the role")
+            self._grant(c, to_person, actor_id, now, "escalated to them")
+        ref = self._text(reference, "reference", maximum=80) if reference else None
+        self.db.add(Escalation(concern_id=c.id, organisation_id=c.organisation_id,
+                               escalated_to=to, to_person=to_person, agency=agency,
+                               reference=ref, escalated_by=actor_id, escalated_at=now))
+        if c.triaged_at is None:
+            c.triaged_at = now
+        c.status = "escalated"
+        self._log(c, "escalate", actor_id, now, note=self._text(note, "note"),
+                  data={"to": to, "agency": agency}, client_key=client_key)
+        self.db.flush()
+        return self.case(actor_id, concern_id, now)
+
+    def close(self, actor_id: UUID, concern_id: UUID, now: datetime, *, outcome: str,
+              note: str, client_key: str) -> dict[str, Any]:
+        c, _ = self._case(actor_id, concern_id, now, manage=True)
+        if self._seen_key(c, client_key):
+            return self.case(actor_id, concern_id, now)
+        if c.status == "closed":
+            raise Refused("already closed")
+        if outcome not in m.OUTCOMES:
+            raise Refused("unknown outcome")
+        if outcome == "flag_not_a_concern" and c.source == FlagSource.TEACHER.value:
+            raise Refused("a concern raised by staff is closed with a real outcome")
+        years = self._int("safeguarding.retention_years", c.organisation_id)
+        c.status, c.outcome, c.closed_at = "closed", outcome, now
+        c.retain_until = now + years * YEAR
+        if c.triaged_at is None:
+            c.triaged_at = now
+        self._log(c, "close", actor_id, now, note=self._text(note, "reason for closing"),
+                  data={"outcome": outcome}, client_key=client_key)
+        for g in self.db.scalars(select(AccessGrant).where(
+                AccessGrant.concern_id == c.id, AccessGrant.revoked_at.is_(None))):
+            g.revoked_at = now
+        self.db.flush()
+        return self.case(actor_id, concern_id, now)
+
+    def reopen(self, actor_id: UUID, concern_id: UUID, now: datetime, *, reason: str,
+               client_key: str) -> dict[str, Any]:
+        c, _ = self._case(actor_id, concern_id, now, manage=True)
+        if self._seen_key(c, client_key):
+            return self.case(actor_id, concern_id, now)
+        if c.status != "closed":
+            raise Refused("the case is open")
+        c.status, c.outcome, c.closed_at, c.retain_until = "in_progress", None, None, None
+        self._log(c, "reopen", actor_id, now, note=self._text(reason, "reason"),
+                  client_key=client_key)
+        self.db.flush()
+        return self.case(actor_id, concern_id, now)
+
+    # ---- need-to-know access ---------------------------------------------------------------
+
+    def _grant(self, c: Concern, person_id: UUID, actor_id: UUID, now: datetime,
+               reason: str) -> AccessGrant:
+        if not self._roles(person_id, c.organisation_id) & STAFF:
+            raise Refused("only staff of this school can be given access")
+        existing = self._active_grant(person_id, c.id, now)
+        if existing is not None:
+            return existing
+        days = self._int("safeguarding.access_grant_days", c.organisation_id)
+        g = AccessGrant(concern_id=c.id, organisation_id=c.organisation_id, person_id=person_id,
+                        reason=reason, granted_by=actor_id, granted_at=now,
+                        expires_at=now + timedelta(days=days))
+        self.db.add(g)
+        self.db.flush()
+        self._log(c, "access_grant", actor_id, now, note=reason,
+                  data={"grant_id": str(g.id), "days": days})
+        self._send(person_id, "b6.accessGranted", c, notify.Urgency.TIMELY)
+        return g
+
+    def grant_access(self, actor_id: UUID, concern_id: UUID, now: datetime, *,
+                     person_id: UUID, reason: str) -> dict[str, Any]:
+        c, _ = self._case(actor_id, concern_id, now, manage=True)
+        if c.status == "closed":
+            raise Refused("reopen the case first")
+        g = self._grant(c, person_id, actor_id, now,
+                        self._text(reason, "why they need to know", minimum=5, maximum=300))
+        self.db.flush()
+        return {"grant_id": str(g.id), "expires_at": g.expires_at.isoformat()}
+
+    def revoke_access(self, actor_id: UUID, grant_id: UUID, now: datetime) -> None:
+        g = self.db.get(AccessGrant, grant_id)
+        if g is None:
+            raise NotFound("grant")
+        c, _ = self._case(actor_id, g.concern_id, now, manage=True)
+        if g.revoked_at is None:
+            g.revoked_at = now
+            self._log(c, "access_revoke", actor_id, now, data={"grant_id": str(g.id)})
+            self.db.flush()
+
+    def access_log(self, actor_id: UUID, concern_id: UUID, now: datetime
+                   ) -> list[dict[str, Any]]:
+        c, _ = self._case(actor_id, concern_id, now, manage=True)
+        rows = list(self.db.scalars(select(AccessLog).where(AccessLog.concern_id == c.id)
+                                    .order_by(AccessLog.at, AccessLog.id)))
+        labels = self.directory.staff_labels([r.person_id for r in rows])
+        return [{"person": labels.get(r.person_id), "at": r.at.isoformat(), "why": r.why}
+                for r in rows]
+
+    # ---- retention and privacy -------------------------------------------------------------
+
+    def purge_expired(self, now: datetime) -> int:
+        """Delete closed cases whose retention date has passed, with their logs. Run daily."""
+        ids = list(self.db.scalars(select(Concern.id).where(
+            Concern.status == "closed", Concern.retain_until <= now)))
+        if ids:
+            self.db.execute(delete(Concern).where(Concern.id.in_(ids)))
+            self.db.flush()
+        return len(ids)
+
+    # ---- individual educational plans (LIC-7) ----------------------------------------------
+
+    def _plan(self, actor_id: UUID, plan_id: UUID, *, manage: bool = False
+              ) -> tuple[m.IndividualPlan, str]:
+        """Returns the plan and how the actor sees it: 'full' (welfare team, school leader) or
+        'teaching' (a class teacher of the pupil: goals and accommodations of an agreed
+        plan)."""
+        p = self.db.get(m.IndividualPlan, plan_id)
+        if p is None:
+            raise NotFound("plan")
+        roles = self._roles(actor_id, p.organisation_id)
+        if Role.WELFARE_TEAM in roles:
+            return p, "full"
+        if not manage:
+            if Role.SCHOOL_LEADER in roles:
+                return p, "full"
+            if (p.status in ("ready", "submitted", "approved")
+                    and actor_id in self.directory.teachers_of_pupil(p.pupil_id)):
+                return p, "teaching"
+        raise NotFound("plan")
+
+    def _plan_event(self, p: m.IndividualPlan, kind: str, actor_id: UUID, now: datetime, *,
+                    note: str | None = None, client_key: str | None = None) -> None:
+        self.db.add(m.PlanEvent(plan_id=p.id, organisation_id=p.organisation_id, kind=kind,
+                                status=p.status, version=p.version, sections=dict(p.sections),
+                                note=note, actor_id=actor_id, at=now, client_key=client_key))
+
+    def _plan_seen(self, p: m.IndividualPlan, client_key: str) -> bool:
+        return self.db.scalar(select(func.count()).select_from(m.PlanEvent).where(
+            m.PlanEvent.plan_id == p.id, m.PlanEvent.client_key == client_key)) != 0
+
+    def _plan_view(self, p: m.IndividualPlan, how: str) -> dict[str, Any]:
+        sections = dict(p.sections)
+        if how == "teaching":
+            sections = {k: v for k, v in sections.items() if k in ("goals", "accommodations")}
+        out: dict[str, Any] = {
+            "plan_id": str(p.id), "pupil_id": str(p.pupil_id), "status": p.status,
+            "version": p.version, "format_key": p.format_key,
+            "placeholder_format": p.format_key in formats.PLACEHOLDER_FORMATS,
+            "sections": sections, "review_on": p.review_on.isoformat() if p.review_on else None,
+            "view": how}
+        if how == "full":
+            out.update({"voucher": p.voucher, "need_area": p.need_area,
+                        "support_plan_id": str(p.support_plan_id) if p.support_plan_id else None,
+                        "decision_reference": p.decision_reference,
+                        "missing": formats.missing(p.format_key, p.sections)})
+        return out
+
+    def create_plan(self, actor_id: UUID, organisation_id: UUID, pupil_id: UUID, *,
+                    voucher: bool, need_area: str, sections: dict[str, Any],
+                    review_on: date | None, now: datetime, client_key: str,
+                    support_plan_id: UUID | None = None,
+                    format_key: str = formats.PLACEHOLDER) -> dict[str, Any]:
+        self._require_welfare(actor_id, organisation_id)
+        existing = self.db.scalars(select(m.IndividualPlan).where(
+            m.IndividualPlan.organisation_id == organisation_id,
+            m.IndividualPlan.client_key == client_key)).first()
+        if existing is not None:
+            return self._plan_view(existing, "full")
+        if self.directory.pupil_school(pupil_id) != organisation_id:
+            raise NotFound("pupil")
+        if not self.directory.special_data_allowed(pupil_id):
+            raise Refused("this pupil's parental consent is not recorded yet")
+        if need_area not in m.NEED_AREAS:
+            raise Refused("unknown need area")
+        try:
+            clean = formats.clean(format_key, sections)
+        except formats.FormatError as e:
+            raise Refused(str(e)) from e
+        p = m.IndividualPlan(organisation_id=organisation_id, pupil_id=pupil_id,
+                             client_key=client_key, support_plan_id=support_plan_id,
+                             format_key=format_key, voucher=voucher, need_area=need_area,
+                             sections=clean, status="draft", version=1, review_on=review_on,
+                             created_by=actor_id, updated_at=now)
+        self.db.add(p)
+        self.db.flush()
+        self._plan_event(p, "created", actor_id, now, client_key=client_key)
+        self.db.flush()
+        return self._plan_view(p, "full")
+
+    def edit_plan(self, actor_id: UUID, plan_id: UUID, *, sections: dict[str, Any],
+                  review_on: date | None, now: datetime, client_key: str) -> dict[str, Any]:
+        p, _ = self._plan(actor_id, plan_id, manage=True)
+        if self._plan_seen(p, client_key):
+            return self._plan_view(p, "full")
+        if p.status not in ("draft", "returned"):
+            raise Refused("only a draft or a returned plan can be edited")
+        try:
+            p.sections = formats.clean(p.format_key, sections)
+        except formats.FormatError as e:
+            raise Refused(str(e)) from e
+        if p.status == "returned":
+            p.status, p.version = "draft", p.version + 1
+        p.review_on, p.updated_at = review_on, now
+        self._plan_event(p, "edited", actor_id, now, client_key=client_key)
+        self.db.flush()
+        return self._plan_view(p, "full")
+
+    # (from, to) -> needs: voucher | school | note | reference
+    PLAN_STEPS: ClassVar[dict[tuple[str, str], str]] = {
+        ("draft", "ready"): "", ("ready", "draft"): "",
+        ("ready", "submitted"): "voucher", ("ready", "approved"): "school",
+        ("submitted", "approved"): "reference", ("submitted", "returned"): "note",
+        ("draft", "ended"): "note", ("ready", "ended"): "note", ("submitted", "ended"): "note",
+        ("approved", "ended"): "note", ("returned", "ended"): "note",
+    }
+
+    def set_plan_status(self, actor_id: UUID, plan_id: UUID, to: str, *, now: datetime,
+                        client_key: str, note: str | None = None,
+                        reference: str | None = None) -> dict[str, Any]:
+        """Draft -> ready (all required sections filled) -> submitted to the ministry (voucher
+        pupils; the school submits by the ministry's route and records it here) -> approved
+        (with the ministry's reference) or returned (with its reasons). Non-voucher plans are
+        approved by the school. Any plan can be ended with a reason."""
+        p, _ = self._plan(actor_id, plan_id, manage=True)
+        if self._plan_seen(p, client_key):
+            return self._plan_view(p, "full")
+        need = self.PLAN_STEPS.get((p.status, to))
+        if need is None:
+            raise Refused(f"a {p.status} plan cannot become {to}")
+        if need == "voucher" and not p.voucher:
+            raise Refused("only voucher pupils' plans go to the ministry")
+        if need == "school" and p.voucher:
+            raise Refused("a voucher pupil's plan is approved by the ministry")
+        if to == "ready" and formats.missing(p.format_key, p.sections):
+            raise Refused("fill the required sections first")
+        if need == "reference":
+            p.decision_reference = self._text(reference, "ministry reference", maximum=80)
+        text = self._text(note, "reason") if need == "note" else (
+            self._text(note, "note") if note else None)
+        p.status, p.updated_at = to, now
+        self._plan_event(p, "status", actor_id, now, note=text, client_key=client_key)
+        self.db.flush()
+        return self._plan_view(p, "full")
+
+    def plan(self, actor_id: UUID, plan_id: UUID) -> dict[str, Any]:
+        p, how = self._plan(actor_id, plan_id)
+        out = self._plan_view(p, how)
+        if how == "full":
+            events = self.db.scalars(select(m.PlanEvent).where(m.PlanEvent.plan_id == p.id)
+                                     .order_by(m.PlanEvent.seq))
+            out["history"] = [{"kind": e.kind, "status": e.status, "version": e.version,
+                               "note": e.note, "at": e.at.isoformat()} for e in events]
+        return out
+
+    def plans_for_pupil(self, actor_id: UUID, pupil_id: UUID) -> list[dict[str, Any]]:
+        org = self.directory.pupil_school(pupil_id)
+        if org is None:
+            raise NotFound("pupil")
+        out = []
+        stmt = scoped(select(m.IndividualPlan), m.IndividualPlan.organisation_id, {org}).where(
+            m.IndividualPlan.pupil_id == pupil_id).order_by(m.IndividualPlan.created_at)
+        for p in self.db.scalars(stmt):
+            try:
+                _, how = self._plan(actor_id, p.id)
+            except NotFound:
+                continue
+            out.append(self._plan_view(p, how))
+        return out
+
+    def plan_export(self, actor_id: UUID, plan_id: UUID) -> dict[str, Any]:
+        """The plan in its format's section order with Arabic and English labels, for the
+        school to print or send to the ministry itself."""
+        p, how = self._plan(actor_id, plan_id)
+        if how != "full":
+            raise NotFound("plan")
+        names = self.directory.pupil_names(p.organisation_id, [p.pupil_id])
+        return {"format_key": p.format_key,
+                "placeholder_format": p.format_key in formats.PLACEHOLDER_FORMATS,
+                "pupil": names.get(p.pupil_id, ""), "status": p.status, "version": p.version,
+                "voucher": p.voucher, "need_area": p.need_area,
+                "decision_reference": p.decision_reference,
+                "review_on": p.review_on.isoformat() if p.review_on else None,
+                "sections": formats.export(p.format_key, p.sections)}

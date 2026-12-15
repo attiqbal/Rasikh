@@ -1,0 +1,44 @@
+// Calls for the safeguarding concern queue (Rasikh 2031, B6). The server decides who sees what:
+// anything not visible is a 404. These pages only choose what to show.
+
+import { api, get, newKey, post } from "@/lib/api";
+
+export type Category = "self_harm" | "abuse" | "bullying" | "distress" | "inappropriate_contact" | "attendance" | "other" | "behaviour";
+export type Urgency = "routine" | "urgent" | "immediate";
+export type Outcome = "no_further_action" | "support_in_school" | "monitoring" | "referred_external" | "noted" | "flag_not_a_concern";
+export const CATEGORIES: Category[] = ["bullying", "distress", "self_harm", "abuse", "inappropriate_contact", "attendance", "behaviour", "other"];
+export const URGENCIES: Urgency[] = ["routine", "urgent", "immediate"];
+export const OUTCOMES: Outcome[] = ["no_further_action", "support_in_school", "monitoring", "referred_external", "noted", "flag_not_a_concern"];
+
+export type Mine = { concern_id: string; raised_at: string; received: boolean; state: "open" | "closed" | null };
+export type Counts = { open: number; new: number; overdue: number; immediate: number };
+export type Row = {
+  concern_id: string; source: string; category: Category; urgency: Urgency; status: string;
+  raised_at: string; triage_due_at: string; overdue: boolean;
+  pupils: { pupil_id: string; name: string }[]; assigned_to: string | null;
+};
+export type Case = Row & {
+  summary: string; raised_by: string | null; outcome: Outcome | null; access: string; can_manage: boolean;
+  chronology: { kind: string; at: string; by: string | null; note: string | null }[];
+  escalations: { to: string; agency: string | null; reference: string | null; at: string }[];
+  other_concerns?: { concern_id: string; category: Category; status: string; raised_at: string }[];
+};
+
+const G = "/safeguarding";
+export const safeguardingApi = {
+  // One key per form, so a double tap or a retry records one concern.
+  raise: (org: string, body: { pupil_ids: string[]; category: Category; urgency: Urgency; summary: string }, key: string) =>
+    post<Mine>(`${G}/orgs/${org}/concerns`, body, key),
+  mine: (org: string) => get<Mine[]>(`${G}/orgs/${org}/concerns/mine`),
+  queue: (org: string) => get<{ concerns: Row[]; counts: Counts }>(`${G}/orgs/${org}/queue`),
+  summary: (org: string) => get<{ counts: Counts }>(`${G}/orgs/${org}/summary`),
+  case: (id: string) => get<Case>(`${G}/concerns/${id}`),
+  note: (id: string, note: string) => post<Case>(`${G}/concerns/${id}/notes`, { note }, newKey("note")),
+  triage: (id: string, category: Category, urgency: Urgency) =>
+    post<Case>(`${G}/concerns/${id}/triage`, { category, urgency }, newKey("triage")),
+  close: (id: string, outcome: Outcome, note: string) => post<Case>(`${G}/concerns/${id}/close`, { outcome, note }, newKey("close")),
+  revoke: (grant: string) => api("DELETE", `${G}/access/${grant}`),
+};
+
+/** Server codes are snake_case; message keys are camelCase ("in_progress" -> "inProgress"). */
+export const key = (code: string) => code.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase());
