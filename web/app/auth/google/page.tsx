@@ -6,6 +6,7 @@ import { ApiError, csrf, get, post, type Me } from "@/lib/api";
 import { afterFreshSignIn } from "@/lib/landing";
 import { Shell } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
+import { type Challenge, isChallenge, SecondStep } from "@/components/b4/second-step";
 
 // Google sends the person back here with ?code=&state=. The server checks both and signs in.
 
@@ -15,6 +16,7 @@ function Inner() {
   const params = useSearchParams();
   const t = useT();
   const [problem, setProblem] = useState<Problem | null>(null);
+  const [challenge, setChallenge] = useState<Challenge | null>(null);
   useEffect(() => {
     const code = params.get("code");
     const state = params.get("state");
@@ -22,8 +24,10 @@ function Inner() {
       setProblem({ message: params.get("error") ? t("google.cancelled") : t("google.incomplete") });
       return;
     }
-    post<{ csrf_token: string }>("/auth/google/finish", { code, state })
+    post<{ csrf_token: string } | Challenge>("/auth/google/finish", { code, state })
       .then(async (r) => {
+        // B4: a staff member still needs their second step.
+        if (isChallenge(r)) return setChallenge(r);
         csrf.set(r.csrf_token);
         window.location.replace(afterFreshSignIn(null, await get<Me>("/me").catch(() => null)));
       })
@@ -31,6 +35,19 @@ function Inner() {
         setProblem(e instanceof ApiError ? { message: e.message, code: e.code } : { message: t("google.wrong") }),
       );
   }, [params, t]);
+  if (challenge) {
+    return (
+      <Shell title={t("auth.signIn")}>
+        <SecondStep
+          challenge={challenge}
+          onSignedIn={async (token) => {
+            csrf.set(token);
+            window.location.replace(afterFreshSignIn(null, await get<Me>("/me").catch(() => null)));
+          }}
+        />
+      </Shell>
+    );
+  }
   return (
     <Shell title={problem ? t("google.failed") : t("google.signingIn")}>
       {!problem && <p>{t("google.moment")}</p>}

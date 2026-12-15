@@ -38,7 +38,7 @@ def secret_b32(secret: bytes) -> str:
 
 def otpauth_uri(secret: bytes, account: str) -> str:
     """What the enrolment QR code holds. `account` is the sign-in email (shown in the app)."""
-    label = quote(f"{ISSUER}:{account}")
+    label = f"{quote(ISSUER)}:{quote(account)}"
     return f"otpauth://totp/{label}?" + urlencode({
         "secret": secret_b32(secret), "issuer": ISSUER, "algorithm": "SHA1",
         "digits": DIGITS, "period": STEP_SECONDS})

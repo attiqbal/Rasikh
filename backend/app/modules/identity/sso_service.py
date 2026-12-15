@@ -347,16 +347,19 @@ class StaffSignIn:
             rc.used_at = now()
         self.db.flush()
 
-    def admin_reset(self, admin: User, org_id: UUID, person_id: UUID) -> None:
+    def admin_reset(self, admin: User, org_id: UUID, email: str) -> None:
         """A school admin clears a colleague's authenticator (lost phone). Only for a person
         whose every staff role is in schools this admin runs, so it cannot reach another school.
         Signs the person out everywhere; they set up a new one at their next sign-in."""
         mine = {m.organisation_id for m in self._memberships(admin.id)
                 if m.role == Role.SCHOOL_ADMIN.value}
-        person = self.db.get(User, person_id)
+        person = self._by_email(email)
+        if org_id not in mine or person is None:
+            raise NotFound
+        person_id = person.id
         theirs = self.staff_schools(person_id)
-        if (org_id not in mine or person is None or not theirs or not theirs <= mine
-                or person_id == admin.id or self._sees_across_schools(person)):
+        if (not theirs or not theirs <= mine or person_id == admin.id
+                or self._sees_across_schools(person)):
             raise NotFound
         self._drop_factor(person_id)
         self.identity.revoke_all_sessions(person_id)

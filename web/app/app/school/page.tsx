@@ -105,6 +105,9 @@ function SchoolPanel({ orgId }: { orgId: string }) {
               {t("school.settingsAndCalendar")}
             </Link>
           )}
+          {isAdmin && (
+            <Link href={`/app/school/sign-in/${orgId}`} className="text-sm underline">{t("b4.adminTitle")}</Link>
+          )}
         </span>
       </div>
       <p className="text-sm text-muted-foreground">

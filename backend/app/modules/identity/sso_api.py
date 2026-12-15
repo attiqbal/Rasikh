@@ -8,7 +8,7 @@ your authenticator, and a school's SSO connections.
     POST /api/v1/auth/mfa/enrol/confirm         -> signed in + {"recovery_codes"} (shown once)
     GET  /api/v1/me/security                    -> authenticator, recovery codes left, links
     ...  /api/v1/me/mfa/*, /api/v1/me/sso-links/*
-    ...  /api/v1/schools/orgs/{org}/sso-connections, /api/v1/schools/orgs/{org}/staff/{id}/mfa
+    ...  /api/v1/schools/orgs/{org}/sso-connections, /api/v1/schools/orgs/{org}/staff-mfa-reset
 
 A wrong code, an unknown challenge or an account that may not use SSO all answer alike, so the
 step cannot be used to learn about accounts (invariant 7).
@@ -329,6 +329,11 @@ def disable_connection(org_id: UUID, connection_id: UUID, who: Me, svc: Svc) -> 
     _own(lambda: svc.disable_connection(who.user, org_id, connection_id))
 
 
-@router.delete("/schools/orgs/{org_id}/staff/{person_id}/mfa", status_code=204)
-def reset_staff_mfa(org_id: UUID, person_id: UUID, who: Me, svc: Svc) -> None:
-    _own(lambda: svc.admin_reset(who.user, org_id, person_id))
+class ResetIn(BaseModel):
+    email: str = Field(max_length=320)
+
+
+@router.post("/schools/orgs/{org_id}/staff-mfa-reset", status_code=204)
+def reset_staff_mfa(org_id: UUID, body: ResetIn, who: Me, svc: Svc) -> None:
+    """Clear a colleague's authenticator (lost phone). Idempotent."""
+    _own(lambda: svc.admin_reset(who.user, org_id, body.email))

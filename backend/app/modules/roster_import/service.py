@@ -73,8 +73,9 @@ class RosterImport:
         return actor
 
     def _links(self, org_id: UUID, kind: str) -> dict[str, UUID]:
-        return dict(self.db.execute(select(ImportLink.sourced_id, ImportLink.target_id).where(
-            ImportLink.organisation_id == org_id, ImportLink.kind == kind)).tuples())
+        rows = self.db.execute(select(ImportLink.sourced_id, ImportLink.target_id).where(
+            ImportLink.organisation_id == org_id, ImportLink.kind == kind))
+        return {sid: target for sid, target in rows}
 
     def _real_pupils_on(self, org_id: UUID) -> bool:
         chain = chain_for(self.db, Level.SCHOOL, org_id)
