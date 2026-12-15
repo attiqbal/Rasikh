@@ -1,0 +1,112 @@
+"""contracts.files: storing uploaded files (lesson resources, submissions, portfolio photos,
+evidence, offline lesson packs).
+
+Bytes live in a bucket in the Doha region (local disk in development); metadata, versions,
+owner, access scope and retention live in the `files_objects` table (B0, migration r0013).
+
+Rules every caller keeps:
+- Authorise first (invariant 7). The store checks only that the file belongs to the
+  organisation you name; whether *this person* may see it is decided by the module that owns the
+  thing the file is attached to (the lesson, the submission). Then ask for a signed URL.
+- A file about a pupil names `pupil_id`, so PDPPL export and erase find it. Never put a pupil's
+  name in `filename` you choose yourself; a user's own upload keeps its name (it is their data).
+- Files are immutable. A new version is a new `put` with `replaces=` the previous id.
+- Signed URLs are short-lived (default 5 minutes) and never logged.
+
+    store = file_store(db)
+    f = store.put(organisation_id=org, owner_id=teacher, filename="worksheet.pdf",
+                  content_type="application/pdf", data=raw, scope=FileScope.CLASS,
+                  purpose="b2.resource")
+    url = store.get_signed_url(f.id, organisation_id=org)
+"""
+
+import uuid
+from dataclasses import dataclass
+from datetime import datetime
+from enum import StrEnum
+from typing import TYPE_CHECKING, Protocol
+
+from app.modules.contracts._binding import Slot
+
+if TYPE_CHECKING:
+    from sqlalchemy.orm import Session
+
+MAX_BYTES = 50 * 1024 * 1024  # one upload; larger needs a streaming upload (not in B0)
+SIGNED_URL_SECONDS = 300
+
+
+class FileScope(StrEnum):
+    """Who the owning module may show the file to. A hint for that module's checks and for the
+    retention job, not a permission in itself."""
+
+    PRIVATE = "private"  # the owner (and, for a pupil's file, their teachers and parents)
+    CLASS = "class"  # members of the class the owning object belongs to
+    SCHOOL = "school"  # staff of the organisation
+    PUBLIC_IN_ORG = "org"  # everyone in the organisation, pupils included
+
+
+class FileError(ValueError):
+    """Refused: too large, a type that is not allowed, or an empty file."""
+
+
+class FileNotFound(LookupError):
+    """No such file in this organisation (or it was deleted). Callers answer 404."""
+
+
+@dataclass(frozen=True)
+class StoredFile:
+    id: uuid.UUID
+    organisation_id: uuid.UUID
+    owner_id: uuid.UUID | None  # the person who uploaded it (identity user id)
+    pupil_id: uuid.UUID | None  # set when the file is about a pupil (schools_pupils.id)
+    purpose: str  # "<stream>.<what>", e.g. "b3.submission"; for retention and export
+    filename: str
+    content_type: str
+    size: int
+    sha256: str
+    scope: FileScope
+    version: int  # 1 for a new file; +1 for each `replaces`
+    replaces: uuid.UUID | None
+    created_at: datetime
+    delete_after: datetime | None  # retention; None = kept until its owner object is deleted
+
+
+class FileStore(Protocol):
+    def put(self, *, organisation_id: uuid.UUID, owner_id: uuid.UUID | None, filename: str,
+            content_type: str, data: bytes, scope: FileScope, purpose: str,
+            pupil_id: uuid.UUID | None = None, replaces: uuid.UUID | None = None,
+            retention_days: int | None = None) -> StoredFile:
+        """Store bytes and their metadata in the caller's transaction. Raises FileError."""
+        ...
+
+    def get(self, file_id: uuid.UUID, *, organisation_id: uuid.UUID) -> StoredFile:
+        """Metadata only. Raises FileNotFound for another organisation's file."""
+        ...
+
+    def read(self, file_id: uuid.UUID, *, organisation_id: uuid.UUID) -> bytes:
+        """The bytes, for server-side use (building an evidence pack, an offline lesson pack)."""
+        ...
+
+    def get_signed_url(self, file_id: uuid.UUID, *, organisation_id: uuid.UUID,
+                       expires_in: int = SIGNED_URL_SECONDS,
+                       download_name: str | None = None) -> str:
+        """A short-lived URL to download the file. Authorise the person before calling."""
+        ...
+
+    def delete(self, file_id: uuid.UUID, *, organisation_id: uuid.UUID,
+               actor_id: uuid.UUID | None) -> bool:
+        """Delete the metadata now and the bytes with it (all versions of this file chain are
+        kept unless deleted one by one). Idempotent: False if already gone."""
+        ...
+
+
+class FileStoreFactory(Protocol):
+    def __call__(self, db: "Session") -> FileStore: ...
+
+
+STORE: Slot[FileStoreFactory] = Slot("files", default="app.modules.files.service:DbFileStore")
+
+
+def file_store(db: "Session") -> FileStore:
+    """The file store working in `db`'s transaction."""
+    return STORE.get()(db)
