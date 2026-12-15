@@ -20,6 +20,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.modules.contracts.files import FileError, FileScope, file_store
+from app.modules.contracts.privacy import log_access
 from app.modules.exemptions.models import SUBJECTS, SubjectExemption
 from app.modules.library.access import Access, Forbidden, NotFound, Refused
 from app.modules.library.ports import Directory
@@ -122,10 +123,13 @@ class ExemptionsService:
         """Leaders' and admins' list for a school year, with references."""
         if not self.access.is_leader(actor_id, organisation_id):
             raise Forbidden("only school leaders and admins see the exemptions list")
-        return list(self.db.scalars(scoped(
+        rows = list(self.db.scalars(scoped(
             select(SubjectExemption), SubjectExemption.organisation_id, {organisation_id})
             .where(SubjectExemption.academic_year == _check_year(academic_year))
             .order_by(SubjectExemption.subject, SubjectExemption.recorded_at)))
+        log_access(self.db, viewer_id=actor_id, pupil_ids=[r.pupil_id for r in rows],
+                   what="b2.exemptions.school_list", organisation_id=organisation_id)
+        return rows
 
     def decision_url(self, actor_id: UUID, exemption_id: UUID) -> str:
         row = self.db.get(SubjectExemption, exemption_id)
@@ -156,12 +160,17 @@ class ExemptionsService:
     def class_view(self, actor_id: UUID, class_id: UUID,
                    academic_year: str) -> list[dict[str, str]]:
         """A class's staff: which of their pupils are exempt from which subject."""
-        self.access.require_class_staff(actor_id, class_id)
+        c = self.access.require_class_staff(actor_id, class_id)
         _check_year(academic_year)
         out = []
+        seen: list[UUID] = []
         for subject in SUBJECTS:
-            out += [{"pupil_id": str(p), "subject": subject}
-                    for p in sorted(self.exempt_pupils(class_id, subject, academic_year))]
+            pupils = sorted(self.exempt_pupils(class_id, subject, academic_year))
+            seen += pupils
+            out += [{"pupil_id": str(p), "subject": subject} for p in pupils]
+        log_access(self.db, viewer_id=actor_id, pupil_ids=seen,
+                   what="b2.exemptions.class_view", organisation_id=c.organisation_id,
+                   object_id=class_id)
         return out
 
 

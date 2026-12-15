@@ -54,6 +54,7 @@ def test_leaders_record_and_withdraw_exemptions(b2: B2) -> None:
         ex.record(w.admin, me, subject="arabic", academic_year="2026-2028", client_key="e-6")
     assert ex.class_view(w.teacher, base.CLASS, YEAR) == [
         {"pupil_id": str(me), "subject": "qatar_history"}]
+    assert b2.access_log[-1].pupil_ids == (me,) and b2.access_log[-1].viewer_id == w.teacher
     with pytest.raises(Forbidden):
         ex.class_view(b2.colleague, base.CLASS, YEAR)
     assert [r.id for r in ex.for_school(b2.leader, base.SCHOOL, YEAR)] == [e.id]

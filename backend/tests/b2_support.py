@@ -12,7 +12,12 @@ from sqlalchemy.orm import Session
 import tests.test_learner_profile_service as base
 from app.modules.contracts import standards_tags
 from app.modules.contracts.standards_tags import StandardTag, UnknownStandard
-from app.modules.contracts.testing import FakeFileStore, fake_file_store
+from app.modules.contracts.testing import (
+    FakeFileStore,
+    LoggedAccess,
+    fake_access_log,
+    fake_file_store,
+)
 from app.modules.exemptions.service import ExemptionsService
 from app.modules.lessons.service import LessonsService
 from app.modules.library.ports import SchoolsLibraryDirectory
@@ -64,6 +69,7 @@ class B2:
     colleague: uuid.UUID  # a teacher in school A with no class
     other_class: uuid.UUID  # a second class in school A, not taught by `w.teacher`
     leader: uuid.UUID
+    access_log: list[LoggedAccess]
 
 
 @pytest.fixture
@@ -80,7 +86,8 @@ def b2(world: World, session: Session) -> Iterator[B2]:
     directory = SchoolsLibraryDirectory(s)
     lib = LibraryService(session, directory, SqlStandardsService(session))
     tags = FakeTagStore()
-    with fake_file_store() as files, standards_tags.STORE.override(tags):
+    with fake_file_store() as files, standards_tags.STORE.override(tags), \
+            fake_access_log() as seen:
         yield B2(world, session, lib, LessonsService(session, directory, lib),
                  ExemptionsService(session, directory), files, tags, colleague.id, other.id,
-                 leader.id)
+                 leader.id, seen)
