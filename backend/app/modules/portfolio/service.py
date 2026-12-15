@@ -30,6 +30,7 @@ from app.modules.comms.ports import Directory
 from app.modules.contracts import files
 from app.modules.contracts import safeguarding as sg
 from app.modules.contracts.notify import Urgency
+from app.modules.contracts.privacy import log_access
 from app.modules.policy import loader
 from app.modules.policy.registry import REGISTRY, Value
 from app.modules.policy.resolve import resolve
@@ -319,6 +320,8 @@ class PortfolioService:
 
     def for_staff(self, actor_id: UUID, class_id: UUID, pupil_id: UUID) -> dict[str, Any]:
         c, _ = self._staff_pupil(actor_id, class_id, pupil_id)
+        log_access(self.db, viewer_id=actor_id, pupil_ids=[pupil_id], what="b5.portfolio",
+                   organisation_id=c.organisation_id)
         rows = self.db.scalars(scoped(select(Item).where(Item.pupil_id == pupil_id),
                                       Item.organisation_id, {c.organisation_id})
                                .order_by(Item.created_at.desc(), Item.id))
@@ -329,10 +332,12 @@ class PortfolioService:
         c = self._class(class_id)
         if not self._is_staff(actor_id, c):
             raise Forbidden("not staff for this class")
-        rows = self.db.scalars(scoped(select(Item).where(Item.class_id == class_id,
-                                                         Item.status == "pending"),
-                                      Item.organisation_id, {c.organisation_id})
-                               .order_by(Item.created_at))
+        rows = list(self.db.scalars(scoped(select(Item).where(Item.class_id == class_id,
+                                                              Item.status == "pending"),
+                                           Item.organisation_id, {c.organisation_id})
+                                    .order_by(Item.created_at, Item.id)))
+        log_access(self.db, viewer_id=actor_id, pupil_ids=[i.pupil_id for i in rows],
+                   what="b5.portfolio_pending", organisation_id=c.organisation_id)
         return [{**self._json(i, staff=True), "pupil_id": str(i.pupil_id)} for i in rows]
 
     def for_family(self, parent_id: UUID, pupil_id: UUID) -> dict[str, Any]:

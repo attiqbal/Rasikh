@@ -50,6 +50,7 @@ from app.modules.contracts import files
 from app.modules.contracts import safeguarding as sg
 from app.modules.contracts.ai_access import AiFeature, ai_allowed
 from app.modules.contracts.notify import Urgency
+from app.modules.contracts.privacy import log_access
 from app.modules.policy import loader
 from app.modules.policy.registry import REGISTRY, Value
 from app.modules.policy.resolve import resolve
@@ -489,6 +490,9 @@ class CommsService:
                 raise
         if m.sender_id != actor_id and m.deliver_at > now:
             raise NotFound("voice note")
+        if actor_id != t.parent_id:
+            log_access(self.db, viewer_id=actor_id, pupil_ids=[t.pupil_id],
+                       what="b5.voice_note", organisation_id=t.organisation_id, object_id=m.id)
         return files.file_store(self.db).get_signed_url(m.voice_file_id,
                                                         organisation_id=t.organisation_id)
 
@@ -567,6 +571,9 @@ class CommsService:
             role = "leader"
             self.db.add(ThreadView(organisation_id=t.organisation_id, thread_id=t.id,
                                    viewer_id=actor_id, viewed_at=now))
+        if role != "parent":
+            log_access(self.db, viewer_id=actor_id, pupil_ids=[t.pupil_id], what="b5.thread",
+                       organisation_id=t.organisation_id, object_id=t.id)
         msgs = list(self.db.scalars(select(Message).where(Message.thread_id == t.id)
                                     .order_by(Message.sent_at, Message.id)))
         shown = [m for m in msgs if m.sender_id == actor_id or m.deliver_at <= now]
@@ -603,8 +610,12 @@ class CommsService:
         if not (self.is_leader(actor_id, organisation_id)
                 and self._on("comms.leaders_see_threads", chain)):
             raise NotFound("school")
-        rows = self.db.scalars(scoped(select(Thread), Thread.organisation_id, {organisation_id})
-                               .order_by(Thread.created_at.desc()).limit(500))
+        rows = list(self.db.scalars(scoped(select(Thread), Thread.organisation_id,
+                                           {organisation_id})
+                                    .order_by(Thread.created_at.desc()).limit(500)))
+        pupils = sorted({t.pupil_id for t in rows}, key=str)
+        log_access(self.db, viewer_id=actor_id, pupil_ids=pupils, what="b5.school_threads",
+                   organisation_id=organisation_id)
         return [thread_json(t) for t in rows]
 
     def close_thread(self, actor_id: UUID, thread_id: UUID, now: datetime) -> Thread:
@@ -678,6 +689,8 @@ class CommsService:
             WeeklyMessage.week_start == week), WeeklyMessage.organisation_id,
             {c.organisation_id})))
         names = self.directory.pupil_names(c.organisation_id, [r.pupil_id for r in rows])
+        log_access(self.db, viewer_id=actor_id, pupil_ids=[r.pupil_id for r in rows],
+                   what="b5.weekly_review", organisation_id=c.organisation_id)
         labels = self.labels_for(rows)
         chain = self.directory.scope_chain(class_id)
         rows.sort(key=lambda r: names.get(r.pupil_id, ""))

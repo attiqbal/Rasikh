@@ -44,7 +44,8 @@ THURSDAY = datetime(2026, 9, 10, 7, 0, tzinfo=UTC)  # send day, 10:00 in Doha
 
 @pytest.fixture
 def fakes() -> Iterator[tuple[list[testing.RaisedFlag], testing.FakeFileStore]]:
-    with testing.fake_safeguarding() as flags, testing.fake_file_store() as store:
+    with testing.fake_safeguarding() as flags, testing.fake_file_store() as store, \
+            testing.fake_access_log():
         yield flags, store
 
 
@@ -223,7 +224,9 @@ def test_threads_are_logged_held_through_quiet_hours_and_screened(
     # Outsiders cannot open it; a leader can, and the opening is recorded.
     with pytest.raises(NotFound):
         svc.open_thread(w.outsider, t.id, morning)
-    assert svc.open_thread(w.admin, t.id, morning)["viewer"] == "leader"
+    with testing.fake_access_log() as seen:
+        assert svc.open_thread(w.admin, t.id, morning)["viewer"] == "leader"
+    assert seen[0].what == "b5.thread" and seen[0].pupil_ids == (child,)
     assert session.scalar(select(cm.ThreadView).where(cm.ThreadView.thread_id == t.id))
     assert [x["id"] for x in svc.school_threads(w.admin, base.SCHOOL)] == [str(t.id)]
     _set(w, "comms.leaders_see_threads", Level.SCHOOL, base.SCHOOL, False)
@@ -346,7 +349,7 @@ def test_weekly_message_is_drafted_approved_sent_and_counted(
 
 
 def test_weekly_note_translation_is_an_ai_draft_the_teacher_approves(
-        world: World, session: Session) -> None:
+        world: World, session: Session, fakes: object) -> None:
     w = world
     echo = _Echo("أحسنت [NAME1] في القراءة.")
     svc = _comms(w, session, provider=echo)
@@ -436,7 +439,7 @@ def test_portfolio_consent_access_review_and_erasure(
         port.for_staff(w.teacher, base.CLASS, child)
     # PDPPL export and erase cover the portfolio and its files.
     _set(w, "portfolio.max_grade", Level.SCHOOL, base.SCHOOL, 6)
-    port.set_media_consent(w.parent, child, True, NOW)
+    port.set_media_consent(w.parent, child, True, NOW + timedelta(minutes=1))
     f2 = port.upload(w.teacher, base.CLASS, child, kind="audio", filename="reading.webm",
                      content_type="audio/webm", data=b"audio")
     port.add_item(w.teacher, base.CLASS, child, kind="audio", file_id=f2.id, caption=None,

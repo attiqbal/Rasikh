@@ -28,7 +28,7 @@ THURSDAY = NOW + timedelta(days=3)
 def at() -> Iterator[list[datetime]]:
     now = [NOW]
     app.dependency_overrides[get_clock] = lambda: (lambda: now[0])
-    with testing.fake_safeguarding(), testing.fake_file_store():
+    with testing.fake_safeguarding(), testing.fake_file_store(), testing.fake_access_log():
         yield now
     app.dependency_overrides.pop(get_clock, None)
 
