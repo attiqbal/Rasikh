@@ -44,3 +44,10 @@ official, starting with the standards that carry `review` reasons.
 
 Per-standard weights and prerequisite links in all four files are Rasikh's derivations
 (`unofficial_mapping`), for planning only, never a score.
+
+## qa-ai-rasikh-2031.json (B11, AI subject)
+
+No ministry AI standards exist yet, so this framework is drafted by Rasikh from UNESCO, OECD/EC
+AILit, PISA 2029 MAIL and AI4K12 and labelled `placeholder` (subject status `rasikh_authored`:
+importable, not in the learning loop). Built by `tools/build_ai_subject.py`. See
+`docs/architecture/AI_SUBJECT.md`.

@@ -2331,5 +2331,37 @@
     "sinceLast": "Since last period",
     "regionLevers": "Levers for a region",
     "trackInGrade": "{track}, grade {n}"
+  },
+  "b11": {
+    "title": "AI lab",
+    "onDevice": "Everything in the AI lab runs on this device. Nothing is sent anywhere and nothing is saved.",
+    "teach": {
+      "title": "Teach the machine",
+      "how": "Draw an example, add it to a group, then draw a new one and ask the machine to guess. It shows which of your drawings it compared with.",
+      "defaultA": "circle",
+      "defaultB": "triangle",
+      "groupName": "Group {n}",
+      "canvas": "Drawing space: draw with a pencil, a finger or a mouse",
+      "addTo": "Add to {group}",
+      "guess": "Guess",
+      "clear": "Clear",
+      "count": "Examples so far: {n}",
+      "itThinks": "It thinks: {label} ({votes} of {of} closest examples agree)",
+      "why": "Closest examples: {labels}",
+      "score": "Test on held-back drawings: {n} out of 10.",
+      "mixesUp": "It most often mixes up {actual} with {predicted}. Add more varied examples.",
+      "noMistakes": "No mistakes on the test drawings yet."
+    },
+    "words": {
+      "title": "Next-word machine",
+      "how": "Type sentences, one per line, in Arabic or English. The machine counts which word follows which and predicts the next word.",
+      "sentences": "Our sentences",
+      "after": "After the word",
+      "word": "Next word",
+      "chance": "Chance",
+      "none": "No next words yet: add sentences, or try another word.",
+      "generate": "Make a sentence",
+      "question": "Is the sentence true, or just likely? How can you tell?"
+    }
   }
 }

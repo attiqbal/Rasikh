@@ -1,0 +1,247 @@
+{
+ "version": "ai-curriculum-2031-d1",
+ "provenance": "rasikh_authored",
+ "text_status": {
+  "en": "draft",
+  "ar": "needs_review"
+ },
+ "standards_framework": "qa-ai-rasikh-2031",
+ "genai_feature": "ai_subject_genai",
+ "labs": [
+  {
+   "code": "ink_trainer",
+   "status": "built",
+   "min_grade": 0,
+   "name": {
+    "en": "Teach the machine",
+    "ar": "علِّم الآلة"
+   },
+   "what": {
+    "en": "Pupils draw examples with the pencil, train a small model on the tablet and see which of their own drawings it compares a new one to.",
+    "ar": "يرسم التلاميذ أمثلة بالقلم، ويدرّبون نموذجًا صغيرًا على الجهاز اللوحي، ويرون أيّ رسوماتهم يقارن بها النموذجُ الرسمَ الجديد."
+   },
+   "genai": "none",
+   "on_device": true,
+   "stores_pupil_data": false,
+   "biometrics": false,
+   "input": [
+    "ink",
+    "pointer"
+   ],
+   "web": "web/lib/ai-lab/sketch.ts"
+  },
+  {
+   "code": "word_predictor",
+   "status": "built",
+   "min_grade": 4,
+   "name": {
+    "en": "Next-word machine",
+    "ar": "آلة الكلمة التالية"
+   },
+   "what": {
+    "en": "A tiny language model built in the browser from the class's own Arabic or English sentences; shows the probability of each next word and generates text from it.",
+    "ar": "نموذج لغوي صغير يُبنى في المتصفح من جمل الصف العربية أو الإنجليزية، يُظهر احتمال كل كلمة تالية ويولّد نصًّا منها."
+   },
+   "genai": "none",
+   "on_device": true,
+   "stores_pupil_data": false,
+   "biometrics": false,
+   "input": [
+    "typing",
+    "ink",
+    "voice"
+   ],
+   "web": "web/lib/ai-lab/ngram.ts"
+  },
+  {
+   "code": "neuron_explorer",
+   "status": "built",
+   "min_grade": 7,
+   "name": {
+    "en": "Neuron explorer",
+    "ar": "مستكشف العصبون"
+   },
+   "what": {
+    "en": "One artificial neuron with weight sliders and a learn-from-error button, on points pupils place on a grid.",
+    "ar": "عصبون اصطناعي واحد بأشرطة للأوزان وزرّ للتعلّم من الخطأ، على نقاط يضعها التلاميذ على شبكة."
+   },
+   "genai": "none",
+   "on_device": true,
+   "stores_pupil_data": false,
+   "biometrics": false,
+   "input": [
+    "pointer",
+    "ink"
+   ],
+   "web": "web/lib/ai-lab/perceptron.ts"
+  },
+  {
+   "code": "data_studio",
+   "status": "specified",
+   "min_grade": 3,
+   "name": {
+    "en": "Data studio",
+    "ar": "استوديو البيانات"
+   },
+   "what": {
+    "en": "Tables and charts for class data and bundled open datasets (Qatar open data), with outlier and average tools.",
+    "ar": "جداول ومخططات لبيانات الصف ولمجموعات بيانات مفتوحة مرفقة (بيانات قطر المفتوحة)، مع أدوات للقيم الشاذة والمتوسطات."
+   },
+   "genai": "none",
+   "on_device": true,
+   "stores_pupil_data": false,
+   "biometrics": false,
+   "input": [
+    "pointer",
+    "ink",
+    "typing"
+   ]
+  },
+  {
+   "code": "truth_detective",
+   "status": "specified",
+   "min_grade": 3,
+   "name": {
+    "en": "Truth detective",
+    "ar": "محقّق الحقيقة"
+   },
+   "what": {
+    "en": "Prepared AI answers (some right, some subtly wrong) with source cards; pupils verify and record evidence. No live AI.",
+    "ar": "إجابات ذكاء اصطناعي معدّة مسبقًا (بعضها صحيح وبعضها خاطئ بخفاء) مع بطاقات مصادر، يتحقّق منها التلاميذ ويسجّلون الأدلة. دون ذكاء اصطناعي مباشر."
+   },
+   "genai": "none",
+   "on_device": true,
+   "stores_pupil_data": false,
+   "biometrics": false,
+   "input": [
+    "pointer",
+    "ink"
+   ]
+  },
+  {
+   "code": "bias_lens",
+   "status": "specified",
+   "min_grade": 5,
+   "name": {
+    "en": "Bias lens",
+    "ar": "عدسة التحيّز"
+   },
+   "what": {
+    "en": "Shows a model's accuracy for each group in a synthetic dataset and lets pupils rebalance the data and retrain.",
+    "ar": "يعرض دقة النموذج لكل فئة في بيانات اصطناعية، ويتيح للتلاميذ موازنة البيانات وإعادة التدريب."
+   },
+   "genai": "none",
+   "on_device": true,
+   "stores_pupil_data": false,
+   "biometrics": false,
+   "input": [
+    "pointer"
+   ]
+  },
+  {
+   "code": "energy_meter",
+   "status": "specified",
+   "min_grade": 6,
+   "name": {
+    "en": "Energy meter",
+    "ar": "عدّاد الطاقة"
+   },
+   "what": {
+    "en": "Compares published estimates of the energy and water used by a web search, an AI answer and an AI image, with sources shown.",
+    "ar": "يقارن التقديرات المنشورة للطاقة والمياه التي يستهلكها البحث وإجابة الذكاء الاصطناعي وتوليد صورة، مع عرض المصادر."
+   },
+   "genai": "none",
+   "on_device": true,
+   "stores_pupil_data": false,
+   "biometrics": false,
+   "input": [
+    "pointer"
+   ]
+  },
+  {
+   "code": "code_notebook",
+   "status": "specified",
+   "min_grade": 8,
+   "name": {
+    "en": "Python notebook",
+    "ar": "دفتر بايثون"
+   },
+   "what": {
+    "en": "Python in the browser with prepared datasets and small machine-learning libraries; nothing runs on a server.",
+    "ar": "بايثون في المتصفح مع بيانات معدّة ومكتبات صغيرة لتعلّم الآلة؛ لا شيء يعمل على خادم."
+   },
+   "genai": "none",
+   "on_device": true,
+   "stores_pupil_data": false,
+   "biometrics": false,
+   "input": [
+    "typing"
+   ]
+  },
+  {
+   "code": "prompt_studio",
+   "status": "specified",
+   "min_grade": 5,
+   "name": {
+    "en": "Prompt studio",
+    "ar": "استوديو الأوامر"
+   },
+   "what": {
+    "en": "Side-by-side prompts and answers in Arabic and English, with a rubric pupils write first. Teacher-operated below Grade 8; pupils use it only where the AI-subject permission allows.",
+    "ar": "أوامر وإجابات متجاورة بالعربية والإنجليزية مع سلّم تقدير يكتبه التلاميذ أولًا. يديره المعلّم قبل الصف الثامن، ويستخدمه التلاميذ فقط حيث يسمح إذن مادة الذكاء الاصطناعي."
+   },
+   "genai": "via_gateway",
+   "on_device": false,
+   "stores_pupil_data": true,
+   "biometrics": false,
+   "input": [
+    "typing",
+    "voice",
+    "ink"
+   ],
+   "ai_access_feature": "ai_subject_genai"
+  },
+  {
+   "code": "agent_sandbox",
+   "status": "specified",
+   "min_grade": 11,
+   "name": {
+    "en": "Agent sandbox",
+    "ar": "بيئة الوكلاء التجريبية"
+   },
+   "what": {
+    "en": "A simulated Doha (Metro timetable, library, weather, shop) with pretend tools; pupils give an agent a goal, tools and limits, watch each step and approve or stop it. Nothing acts in the real world.",
+    "ar": "محاكاة للدوحة (جدول المترو والمكتبة والطقس والمتجر) بأدوات وهمية؛ يعطي التلاميذ الوكيلَ هدفًا وأدوات وحدودًا، ويراقبون كل خطوة ويوافقون عليها أو يوقفونها. لا شيء يحدث في العالم الحقيقي."
+   },
+   "genai": "via_gateway",
+   "on_device": false,
+   "stores_pupil_data": true,
+   "biometrics": false,
+   "input": [
+    "typing",
+    "voice"
+   ],
+   "ai_access_feature": "ai_subject_genai"
+  },
+  {
+   "code": "robot_kit",
+   "status": "specified",
+   "min_grade": 6,
+   "name": {
+    "en": "Robot and sensor kit",
+    "ar": "عُدّة الروبوت والمجسّات"
+   },
+   "what": {
+    "en": "Classroom kits (for example Raspberry Pi or micro:bit, as in the ministry's AI Skills programme) running small models offline on sensor data.",
+    "ar": "عُدد صفّية (مثل راسبيري باي أو مايكروبت، كما في برنامج مهارات الذكاء الاصطناعي في الوزارة) تشغّل نماذج صغيرة دون اتصال على بيانات المجسّات."
+   },
+   "genai": "none",
+   "on_device": true,
+   "stores_pupil_data": false,
+   "biometrics": false,
+   "input": [
+    "pointer"
+   ]
+  }
+ ]
+}
