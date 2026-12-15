@@ -151,3 +151,11 @@ def test_classification_needs_a_retention_rule() -> None:
     with pytest.raises(ValueError):
         privacy.classify("b0_test_d", privacy.Classification.C1, " ")
     privacy._CLASSES.pop("b0_test_c")
+
+
+def test_access_log_records_who_saw_which_pupils() -> None:
+    viewer, pupil = uuid.uuid4(), uuid.uuid4()
+    with testing.fake_access_log() as seen:
+        privacy.log_access(None, viewer_id=viewer, pupil_ids=[pupil], what="b3.gradebook")  # type: ignore[arg-type]
+        privacy.log_access(None, viewer_id=viewer, pupil_ids=[], what="b3.gradebook")  # type: ignore[arg-type]
+    assert seen == [testing.LoggedAccess(viewer, (pupil,), "b3.gradebook", None)]
