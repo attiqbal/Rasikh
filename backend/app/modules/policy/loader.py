@@ -15,6 +15,8 @@ SETTINGS_MODULES = (
     "app.modules.readiness.settings",
     "app.modules.feedback.settings",
     "app.modules.national.settings",
+    # Rasikh 2031 streams (append one line per stream).
+    "app.modules.policy.catalogue_b12",
     # --- b2031/B4 (staff sign-in, MFA, roster import) ---
     "app.modules.policy.catalogue_b4",
     # --- end B4 ---
