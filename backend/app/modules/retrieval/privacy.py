@@ -1,4 +1,6 @@
-"""retrieval_sets: NCSA C1 (class-level, no pupil column). Kept for the school year plus one
-(the class's teaching record); no PDPPL export or erase needed because no pupil is named."""
+"""retrieval_sets: class-level, no pupil column, so no PDPPL export or erase is needed."""
 
-CLASSIFICATION = {"retrieval_sets": "C1"}
+from app.modules.contracts.privacy import Classification, classify
+
+classify("retrieval_sets", Classification.C1,
+         "kept for the school year plus one as the class's teaching record; no pupil data")

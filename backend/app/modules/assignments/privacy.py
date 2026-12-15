@@ -19,15 +19,8 @@ from sqlalchemy.orm import Session
 
 from app.modules.assignments.models import Feedback, NextStepResponse, Submission
 from app.modules.contracts import files as cfiles
-from app.modules.contracts.privacy import register_personal_data
+from app.modules.contracts.privacy import Classification, classify, register_personal_data
 
-CLASSIFICATION = {
-    "assignments_rubrics": "C1",
-    "assignments_assignments": "C1",
-    "assignments_submissions": "C3",
-    "assignments_feedback": "C3",
-    "assignments_next_step_responses": "C3",
-}
 
 
 def export_submissions(db: Session, pupil_id: UUID) -> Sequence[dict[str, Any]]:
@@ -66,4 +59,8 @@ register_personal_data("assignments_submissions", "pupil_id", export_submissions
 register_personal_data("assignments_feedback", "pupil_id", export_feedback)
 register_personal_data("assignments_next_step_responses", "pupil_id")
 
-__all__ = ["CLASSIFICATION", "NextStepResponse"]
+classify("assignments_rubrics", Classification.C1, "kept while the school is a customer; no pupil data")
+classify("assignments_assignments", Classification.C1, "kept while the school is a customer; no pupil data")
+classify("assignments_submissions", Classification.C3, "kept while the pupil is at the school; erased with the pupil after privacy.pupil_retention_days_after_leaving or on consent withdrawal; files deleted from the store")
+classify("assignments_feedback", Classification.C3, "kept while the pupil is at the school; erased with the pupil after privacy.pupil_retention_days_after_leaving or on consent withdrawal")
+classify("assignments_next_step_responses", Classification.C3, "kept while the pupil is at the school; erased with the pupil after privacy.pupil_retention_days_after_leaving or on consent withdrawal")

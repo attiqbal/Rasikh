@@ -46,3 +46,7 @@ class RetrievalSet(Base):
     decided_by: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey(USERS))
     decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+
+
+# NCSA classification (B0 privacy hook); after the class.
+from app.modules.retrieval import privacy as _privacy  # noqa: E402,F401

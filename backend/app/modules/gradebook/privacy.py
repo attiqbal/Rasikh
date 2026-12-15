@@ -16,14 +16,9 @@ from uuid import UUID
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from app.modules.contracts.privacy import register_personal_data
+from app.modules.contracts.privacy import Classification, classify, register_personal_data
 from app.modules.gradebook.models import AuditRow, Entry, Group
 
-CLASSIFICATION = {
-    "gradebook_entries": "C3",
-    "gradebook_audit": "C3",
-    "gradebook_groups": "C3",
-}
 
 
 def _entry_ids(db: Session, pupil_id: UUID) -> list[UUID]:
@@ -73,3 +68,7 @@ def erase_groups(db: Session, pupil_id: UUID) -> int:
 register_personal_data("gradebook_entries", "pupil_id")
 register_personal_data("gradebook_audit", "entry_id", export_audit, erase_audit)
 register_personal_data("gradebook_groups", "pupil_ids", export_groups, erase_groups)
+
+classify("gradebook_entries", Classification.C3, "kept while the pupil is at the school; erased with the pupil after privacy.pupil_retention_days_after_leaving or on consent withdrawal")
+classify("gradebook_audit", Classification.C3, "kept while the pupil is at the school; erased with the pupil after privacy.pupil_retention_days_after_leaving or on consent withdrawal (with the entries)")
+classify("gradebook_groups", Classification.C3, "kept while the pupil is at the school; erased with the pupil after privacy.pupil_retention_days_after_leaving or on consent withdrawal (pupil removed from the group)")
