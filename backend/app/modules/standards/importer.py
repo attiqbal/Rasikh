@@ -69,7 +69,7 @@ def validate(data: dict[str, Any]) -> None:
         raise StandardsImportError("framework.language must be ar or en")
     if fw["subject"] not in SUBJECTS:
         raise StandardsImportError(f"unknown subject {fw['subject']}")
-    if not SUBJECTS[fw["subject"]].in_loop and data.get("standards"):
+    if not SUBJECTS[fw["subject"]].accepts_standards and data.get("standards"):
         raise StandardsImportError(f"{fw['subject']} awaits the official standards: Rasikh does "
                                    "not draft its own; load the official ones when found")
     for row in [*data.get("domains", []), *data.get("strands", [])]:
