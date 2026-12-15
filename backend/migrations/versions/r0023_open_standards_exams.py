@@ -7,14 +7,14 @@ consent is the school's recorded pupil consent (schools_pupil_consents); the ide
 names the staff member who enrolled the pupil and points at that basis.
 
 Revision ID: r0023
-Revises: r0012
+Revises: r0013
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0023'
-down_revision = 'r0012'
+down_revision = 'r0013'
 branch_labels = None
 depends_on = None
 
