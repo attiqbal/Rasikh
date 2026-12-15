@@ -16,6 +16,10 @@ Design: "Rasikh 2031: target design" (https://claude.ai/artifact/NoFhrTUQdC2pQi2
 4. **Migrations:** each stream owns exactly the number reserved in `RASIKH_MIGRATIONS.md` (r0013-r0023). Write it with `down_revision = "r0012"`. When merging `rasikh-2031` into your branch, change only your own `down_revision` to the current head. Single-head CI must pass before merge.
 5. **Shared files** (edit only by appending, in your own clearly marked block, and expect merge conflicts there to be trivial): `backend/app/main.py` router list, `backend/pyproject.toml` import-linter contracts, `web/messages/{en,ar}.json` (keys prefixed with your stream id, for example `b3.`), `app/modules/policy` setting registry (one file per stream: `policy/catalogue_<id>.py`, imported from the registry).
 6. **Done means:** backend and web checks from CLAUDE.md pass, i18n lint passes, WCAG 2.2 AA checked on new screens in Arabic and English, PDPPL export and erase cover your new tables (register with the B0 privacy hook).
+   - **Every new table, in its models file:** `classify("<table>", Classification.C0|C1|C2|C3, "<retention rule in words>")` from `app.modules.contracts.privacy` (NCSA levels: C3 children's data, welfare, health, credentials; C2 staff personal data and school operations; C1 configuration, reference data, aggregates; C0 public). DATA-6.
+   - **Every table holding a pupil's or a person's data:** `register_personal_data("<table>", "<column>", export_fn=None, erase_fn=None, keyed_by="pupil"|"user")`. Give `erase_fn` when erasing must also remove files from the store or keep an anonymised aggregate. DATA-2.
+   - **Every screen or export that shows staff a pupil's data:** `log_access(db, viewer_id=..., pupil_ids=[...], what="<stream>.<screen>", organisation_id=...)` from `app.modules.contracts.privacy`. It feeds the parent and pupil privacy view ("who saw this child's data and when").
+   - `tests/test_privacy_registry.py` (B0) fails for any unclassified table and for any table with a `pupil_id` column or a foreign key to `schools_pupils` that is not registered. Test against fakes in `app.modules.contracts.testing`.
 7. When all streams are in, one PR `rasikh-2031` into `claude/rasikh-consolidated` (or main, if PR 31 has merged by then) goes to Atif for review.
 
 ## Shared contracts (B0 owns; others consume)
@@ -84,27 +88,27 @@ Common to all screens (B12): a Today view that shows each person only what matte
 | B10 | Learner passport: a portable wallet of verified achievements (Open Badges); a scoped agent API so approved AI assistants can work with Rasikh under school control |
 | B11 | AI lab: safe, age-appropriate sandboxes where pupils train small models and test AI critically, inside the under-13 rules |
 
-## Tablet and pencil first (Atif, 15 Dec)
+## Fully digital, any device; ink is a first-class input (Atif, 15 Dec)
 
-Atif's picture of the pupil: a child goes to school with a tablet and a pencil (stylus). The pupil experience is designed for that first, and still works on a laptop, a phone and, through printable packs, on paper. Writing by hand helps young pupils learn letters and remember content, so ink is a learning feature, not a gimmick.
+Atif's picture: going to school should feel fully digital, the way a pupil with a tablet and pencil would experience it. That is an illustration, not a device rule. A laptop, a tablet with a stylus, a touch screen and a phone are all first-class, and printable packs keep paper possible. Each screen adapts to the device and input in hand: keyboard and mouse, touch, pen or voice. Pen ink is one first-class input among these, and where a pupil has a pencil it works everywhere. Writing by hand helps young pupils learn letters and remember content, so ink matters for learning, not only for looks.
 
 Rules for every pupil-facing screen:
 
-- **Ink everywhere a pupil answers.** Any answer box, worksheet, maths step, diagram or Arabic letter can be written with the pencil. Typing and voice stay as options, set per task by the teacher.
+- **Every input works everywhere.** Keyboard, touch, voice and pen each work on every pupil task. Where a pen is present, any answer box, worksheet, maths step, diagram or Arabic letter can be written with the pencil. The teacher can require a particular input for a task (for example handwriting for letter formation); otherwise the pupil chooses.
 - **Handwriting in Arabic and English**, including Arabic letter forms, diacritics and right-to-left lines, and maths notation. Recognition runs on the device where possible. Recognised text is shown back to the pupil to confirm; recognition never marks anything by itself (invariant 1).
 - **Ink is the record.** Strokes are kept as vector data (format owned by B12, stored through `contracts.files`) so teachers see the working, not only the final answer. Handwriting is personal data: covered by the privacy hook and erase.
-- **Pen behaviour:** pressure and tilt where available, palm rejection, undo, lasso, eraser on the pen's back where the device supports it, zoom, low latency. Touch targets at least 44 by 44 pixels; large-type mode for KG to Grade 2.
+- **Pen behaviour:** pressure and tilt where available, palm rejection, undo, lasso, eraser on the pen's back where the device supports it, zoom, low latency. Full keyboard use on laptops; touch targets at least 44 by 44 pixels; large-type mode for KG to Grade 2.
 - **Offline first.** Ink work saves locally and syncs later without loss; conflicts are shown, never overwritten silently.
 - **Wellbeing still applies:** time caps, quiet hours and no streak pressure; tasks can be printed and photographed back.
 
 Who builds what:
 
-| Stream | Tablet and pencil work |
+| Stream | Device and ink work |
 |---|---|
-| B12 | The ink canvas component and stroke format, handwriting-recognition adapter, pen and touch design tokens, tablet layouts in portrait and landscape, large-type mode |
+| B12 | The ink canvas component and stroke format, handwriting-recognition adapter, pen and touch design tokens, responsive layouts for laptop, tablet (portrait and landscape) and phone, keyboard shortcuts, large-type mode |
 | B2 | Lessons and worksheets as pages pupils can write on; teacher annotates slides live with the pencil |
-| B3 | Ink submissions and ink marking by teachers, working shown in the gradebook, photo-of-paper submission as fallback |
-| B7 | Supervised in-class checks answered in ink, with recognition confirmed by the teacher |
+| B3 | Typed, ink and file submissions; ink or typed marking by teachers, working shown in the gradebook, photo-of-paper submission as fallback |
+| B7 | Supervised in-class checks answered on any device, typed or in ink, with recognition confirmed by the teacher |
 | B8 | Offline lesson packs with ink work that syncs on reconnect |
 | B9 | Tutor and class pulse read pupils' handwritten working (only where AI is allowed for that class and age) |
 | B11 | AI lab activities that pupils draw and write into, for example training a small model on their own handwritten digits, on device |
