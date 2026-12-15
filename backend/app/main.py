@@ -11,6 +11,7 @@ from app.modules.assessment.exam_help_api import router as exam_help_router
 from app.modules.billing.api import router as billing_router
 from app.modules.billing.payments_api import router as payments_router
 from app.modules.billing.payments_api import webhook_router as stripe_webhook_router
+from app.modules.files.api import router as files_router
 from app.modules.identity import national_id  # b2031/B4
 from app.modules.identity.api import router as identity_router
 from app.modules.identity.class_sign_in_api import router as class_sign_in_router  # b2031/B4
@@ -21,6 +22,7 @@ from app.modules.learn.traps_api import router as traps_router
 from app.modules.learner_intelligence.api import router as profile_router
 from app.modules.learning_loop.api import router as loop_router
 from app.modules.national.api import router as national_router
+from app.modules.privacy.api import router as privacy_b0_router
 from app.modules.readiness.api import router as readiness_router
 from app.modules.reports.api import router as reports_router
 from app.modules.roster_import.api import router as roster_import_router  # b2031/B4
@@ -69,6 +71,10 @@ app.include_router(loop_router)
 app.include_router(reports_router)
 app.include_router(profile_router)
 app.include_router(thinking_router)
+# ---- B0 (Rasikh 2031): begin ----
+app.include_router(files_router)
+app.include_router(privacy_b0_router)
+# ---- B0 (Rasikh 2031): end ----
 # --- b2031/B4 ---
 app.include_router(sso_router)
 app.include_router(roster_import_router)

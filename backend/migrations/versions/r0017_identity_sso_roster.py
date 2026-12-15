@@ -29,14 +29,14 @@ Data classification (NCSA labels) and retention, per table:
 No special-nature field (PDPPL Article 16): no birth date, health, religion or demographics.
 
 Revision ID: r0017
-Revises: r0012
+Revises: r0013
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0017'
-down_revision = 'r0012'
+down_revision = 'r0013'
 branch_labels = None
 depends_on = None
 

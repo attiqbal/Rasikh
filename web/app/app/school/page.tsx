@@ -48,7 +48,10 @@ function Children({ me, onChange }: { me: SchoolsMe; onChange: () => Promise<voi
       <ul className="flex flex-col gap-3">
         {me.children.map((c) => (
           <li key={c.id} className="flex flex-wrap items-center justify-between gap-3">
-            <span>{c.display_name} · {t("school.gradeShort", { grade: c.grade })}</span>
+            <span>
+              {c.display_name} · {t("school.gradeShort", { grade: c.grade })}{" "}
+              <Link href={`/app/privacy/pupil/${c.id}`} className="text-sm underline">{t("b0.view.link")}</Link>
+            </span>
             {c.consent_status === "pending" && (
               <span className="flex gap-2">
                 <Button onClick={() => decide(c.id, true)}>{t("school.giveConsent")}</Button>
@@ -96,6 +99,9 @@ function SchoolPanel({ orgId }: { orgId: string }) {
         <span className="flex flex-wrap gap-4">
           {leads && (
             <Link href={`/app/school/reports/${orgId}`} className="text-sm underline">{t("rasikh.reports.schoolTitle")}</Link>
+          )}
+          {leads && (
+            <Link href={`/app/school/privacy/${orgId}`} className="text-sm underline">{t("b0.status.title")}</Link>
           )}
           {(school.my_roles.includes("school_leader") || school.my_roles.includes("welfare_team")) && (
             <Link href={`/app/school/welfare/${orgId}`} className="text-sm underline">{t("rasikh.welfare.title")}</Link>

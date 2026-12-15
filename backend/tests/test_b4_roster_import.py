@@ -157,6 +157,11 @@ def school(client: TestClient, session: Session) -> tuple[str, str]:
         orgs.append(org)
     client.put(f"{S}/admin/authorities/{nation}/admins", headers=h,
                json={"email": "ministry@gov.example.com"})
+    # B0 hard gate: the NCSA special-nature permit is on record for the nation.
+    assert client.post("/api/v1/privacy/permits", headers={
+        **h, "Idempotency-Key": uuid.uuid4().hex}, json={
+        "reference": "NCSA-TEST-B4", "holder": "Ministry pilot", "granted_on": "2026-01-01",
+        "authority_id": nation}).status_code == 201
     h = login(client, "ministry@gov.example.com")
     assert client.put(f"{S}/settings/nation/{nation}/pupils.real_pupils_permitted", headers=h,
                       json={"value": True, "reason": "PDPPL permission"}).status_code == 200
