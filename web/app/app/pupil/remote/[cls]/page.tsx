@@ -2,10 +2,11 @@
 
 // A pupil's day during a closure (Rasikh 2031, B8): "I'm here today", today's lessons with the
 // join button, and lesson packs to work on offline. Works the same with a keyboard, touch or a
-// pencil. Thin until the B12 design system lands.
+// pencil. Built from the B12 components.
 
 import { use, useCallback, useEffect, useState } from "react";
-import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { ErrorNote, useTabTitle } from "@/components/ui";
+import { Btn, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { day } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
@@ -43,20 +44,20 @@ export default function PupilRemote({ params }: { params: Promise<{ cls: string 
     <div className="flex flex-col gap-6">
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("b8.pupil.title")}</h1>
       <ErrorNote message={error} />
-      <Card>
+      <Surface glow className="p-5">
         {here ? <p role="status" className="font-semibold text-heading">{t("b8.pupil.thanks")}</p> : (
           <>
-            <Button onClick={() => checkIn(null)}>{t("b8.pupil.here")}</Button>
+            <Btn onClick={() => checkIn(null)}>{t("b8.pupil.here")}</Btn>
             <p className="mt-3 text-sm text-muted-foreground">{t("b8.pupil.needHelp")}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {(["device", "internet", "printed_pack"] as Need[]).map((n) => (
-                <Button key={n} variant="ghost" onClick={() => checkIn(n)}>{t(`b8.need.${n === "printed_pack" ? "printedPack" : n}`)}</Button>
+                <Btn key={n} tone="outline" onClick={() => checkIn(n)}>{t(`b8.need.${n === "printed_pack" ? "printedPack" : n}`)}</Btn>
               ))}
             </div>
           </>
         )}
-      </Card>
-      <Card>
+      </Surface>
+      <Surface className="p-5">
         <h2 className="mb-2 text-xl font-semibold text-heading">{t("b8.pupil.today")}</h2>
         {sessions.length === 0 ? <p className="text-muted-foreground">{t("b8.timetable.none")}</p> : (
           <ul className="flex flex-col gap-3">
@@ -65,16 +66,16 @@ export default function PupilRemote({ params }: { params: Promise<{ cls: string 
                 <span className="font-semibold text-heading">{hhmm(s.starts_at, locale)}</span>
                 <span>{s.title}</span>
                 <span className="text-sm text-muted-foreground">{t(s.mode === "live" ? "b8.mode.live" : "b8.mode.selfPaced")}</span>
-                {s.meeting_id && <Button variant="accent" onClick={() => join(s.meeting_id as string)}>{t("b8.pupil.join")}</Button>}
+                {s.meeting_id && <Btn tone="outline" onClick={() => join(s.meeting_id as string)}>{t("b8.pupil.join")}</Btn>}
                 {s.explanation_url && <a className="min-h-11 underline" href={s.explanation_url} target="_blank" rel="noopener noreferrer">{t("b8.pupil.watch")}</a>}
                 {s.recap && <p className="basis-full text-sm text-muted-foreground">{s.recap}</p>}
               </li>
             ))}
           </ul>
         )}
-      </Card>
+      </Surface>
       {packs.length > 0 && (
-        <Card>
+        <Surface className="p-5">
           <h2 className="mb-2 text-xl font-semibold text-heading">{t("b8.packs.title")}</h2>
           <p className="text-sm text-muted-foreground">{t("b8.pupil.packsIntro")}</p>
           <ul className="mt-2 flex flex-col gap-1">
@@ -86,7 +87,7 @@ export default function PupilRemote({ params }: { params: Promise<{ cls: string 
               </li>
             ))}
           </ul>
-        </Card>
+        </Surface>
       )}
     </div>
   );
