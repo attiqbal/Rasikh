@@ -198,3 +198,7 @@ class NextStepResponse(Base):
     step: Mapped[int] = mapped_column(SmallInteger)
     response: Mapped[str] = mapped_column(String(RESPONSE_MAX))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+
+
+# PDPPL export and erase (B0 privacy hook); after the classes, which privacy.py uses.
+from app.modules.assignments import privacy as _privacy  # noqa: E402,F401

@@ -1,0 +1,69 @@
+"""PDPPL export and erase for B3's assignment tables (registered with B0's privacy hook when the
+models module is imported).
+
+Data classification (NCSA C0-C3) and retention:
+- assignments_rubrics, assignments_assignments: C1 (school internal). Kept while the school is a
+  customer; no pupil data.
+- assignments_submissions, assignments_feedback, assignments_next_step_responses: C3 (a child's
+  work and marks, PDPPL Article 16 special nature). Kept while the pupil is at the school, then
+  erased with the pupil (`privacy.pupil_retention_days_after_leaving`) or on consent withdrawal.
+  Submission files are deleted from the Doha-region store at erase.
+"""
+
+from collections.abc import Sequence
+from typing import Any
+from uuid import UUID
+
+from sqlalchemy import delete, select
+from sqlalchemy.orm import Session
+
+from app.modules.assignments.models import Feedback, NextStepResponse, Submission
+from app.modules.contracts import files as cfiles
+from app.modules.contracts.privacy import register_personal_data
+
+CLASSIFICATION = {
+    "assignments_rubrics": "C1",
+    "assignments_assignments": "C1",
+    "assignments_submissions": "C3",
+    "assignments_feedback": "C3",
+    "assignments_next_step_responses": "C3",
+}
+
+
+def export_submissions(db: Session, pupil_id: UUID) -> Sequence[dict[str, Any]]:
+    rows = db.scalars(select(Submission).where(Submission.pupil_id == pupil_id)
+                      .order_by(Submission.created_at))
+    return [{"assignment_id": str(s.assignment_id), "status": s.status, "round": s.round,
+             "text": s.text, "file_ids": s.file_ids, "late": s.late,
+             "submitted_at": s.submitted_at.isoformat() if s.submitted_at else None}
+            for s in rows]
+
+
+def erase_submissions(db: Session, pupil_id: UUID) -> int:
+    """Delete the pupil's submission files from the store, then the rows."""
+    rows = list(db.scalars(select(Submission).where(Submission.pupil_id == pupil_id)))
+    store = cfiles.file_store(db) if any(s.file_ids for s in rows) else None
+    for s in rows:
+        for fid in s.file_ids:
+            assert store is not None
+            store.delete(UUID(fid), organisation_id=s.organisation_id, actor_id=None)
+    db.execute(delete(Submission).where(Submission.pupil_id == pupil_id))
+    return len(rows)
+
+
+def export_feedback(db: Session, pupil_id: UUID) -> Sequence[dict[str, Any]]:
+    rows = db.scalars(select(Feedback).where(Feedback.pupil_id == pupil_id,
+                                             Feedback.released_at.is_not(None))
+                      .order_by(Feedback.created_at))
+    return [{"assignment_id": str(f.assignment_id), "round": f.round, "comment": f.comment,
+             "next_steps": f.next_steps, "levels": f.levels, "points": f.points,
+             "max_points": f.max_points, "released_at": f.released_at.isoformat()
+             if f.released_at else None} for f in rows]
+
+
+register_personal_data("assignments_submissions", "pupil_id", export_submissions,
+                       erase_submissions)
+register_personal_data("assignments_feedback", "pupil_id", export_feedback)
+register_personal_data("assignments_next_step_responses", "pupil_id")
+
+__all__ = ["CLASSIFICATION", "NextStepResponse"]

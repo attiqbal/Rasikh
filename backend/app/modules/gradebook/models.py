@@ -111,3 +111,7 @@ class Group(Base):
     created_by: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     done_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+# PDPPL export and erase (B0 privacy hook); after the classes, which privacy.py uses.
+from app.modules.gradebook import privacy as _privacy  # noqa: E402,F401

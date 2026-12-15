@@ -10,11 +10,14 @@ reads their tables.
 
 from collections.abc import Iterable, Sequence
 from typing import Protocol
+
+from sqlalchemy import select
 from uuid import UUID
 
 from app.modules.contracts.standards_tags import StandardTag
 from app.modules.learner_intelligence.ports import Directory as ProfileDirectory
 from app.modules.learner_intelligence.ports import SchoolsProfileDirectory
+from app.modules.schools.models import Pupil
 from app.modules.schools.service import SchoolClass, Schools
 from app.modules.standards.service import SqlStandardsService
 
@@ -22,6 +25,7 @@ from app.modules.standards.service import SqlStandardsService
 class Directory(ProfileDirectory, Protocol):
     def classes_of_pupil(self, pupil_id: UUID) -> Sequence[SchoolClass]: ...
     def teachers_of(self, class_id: UUID) -> Sequence[UUID]: ...
+    def user_ids_of_pupils(self, pupil_ids: Iterable[UUID]) -> dict[UUID, UUID]: ...
 
 
 class SchoolsB3Directory(SchoolsProfileDirectory):
@@ -36,11 +40,21 @@ class SchoolsB3Directory(SchoolsProfileDirectory):
     def teachers_of(self, class_id: UUID) -> Sequence[UUID]:
         return self.schools.teachers_of(class_id)
 
+    def user_ids_of_pupils(self, pupil_ids: Iterable[UUID]) -> dict[UUID, UUID]:
+        """Pupil row id -> their sign-in user id, for notifications (B5's notifier takes user
+        ids). WS3 has no public method for this yet, so the adapter reads the pupil rows."""
+        ids = list(set(pupil_ids))
+        if not ids:
+            return {}
+        rows = self.schools.db.execute(select(Pupil.id, Pupil.user_id).where(Pupil.id.in_(ids)))
+        return {pid: uid for pid, uid in rows}
+
 
 class Standards(Protocol):
     def subjects_of(self, standard_ids: Sequence[UUID]) -> dict[UUID, str]: ...
     def tags_of(self, standard_ids: Iterable[UUID]) -> dict[UUID, StandardTag]: ...
     def practice_items(self, standard_id: UUID) -> Sequence[UUID]: ...
+    def competencies(self, standard_id: UUID) -> Sequence[str]: ...
 
 
 class SqlB3Standards:
@@ -58,3 +72,6 @@ class SqlB3Standards:
 
     def practice_items(self, standard_id: UUID) -> Sequence[UUID]:
         return self.standards.items_for_standard(standard_id)
+
+    def competencies(self, standard_id: UUID) -> Sequence[str]:
+        return self.standards.competencies(standard_id)
