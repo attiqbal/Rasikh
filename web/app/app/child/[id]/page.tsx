@@ -31,6 +31,7 @@ export default function Child({ params }: { params: Promise<{ id: string }> }) {
     <div className="flex flex-col gap-8">
       <Link href="/app" className="w-fit text-sm underline">{t("rasikh.parent.back")}</Link>
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{child.display_name}</h1>
+      <Link href={`/app/child/${id}/week`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("b5.week.open")}</Link>
       {child.classes.map((c) => <ChildClass key={c.id} pupil={id} classId={c.id} name={c.name} />)}
       <Reports pupil={id} />
     </div>
