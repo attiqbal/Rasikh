@@ -32,9 +32,12 @@ from app.modules.admin_audit import service as audit
 from app.modules.admin_audit.models import AuditEvent
 from app.modules.ai_gateway import tutor
 from app.modules.billing import housekeeping as billing_housekeeping
+from app.modules.files import retention as files_retention
 from app.modules.identity.models import StudentProfile, User
 from app.modules.identity.retention import AccountRetention
 from app.modules.identity.service import IdentityService
+from app.modules.privacy import access as privacy_access
+from app.modules.privacy import breaches as privacy_breaches
 from app.modules.schools import retention as school_retention
 from app.privacy import notices
 
@@ -66,6 +69,11 @@ def run(db: Session, mailer: EmailSender, settings: Settings,
         ("guardian_safety_notice", lambda: notices.safety_alert_notice(db, mailer, settings)),
         ("billing_housekeeping", lambda: billing_housekeeping.run(db, mailer, settings, t)),
         ("school_pupils_erased", lambda: school_retention.purge_pupils(db, t)),
+        # ---- B0 (Rasikh 2031): begin ----
+        ("files_expired_deleted", lambda: files_retention.purge_expired(db, t)),
+        ("access_log_entries_deleted", lambda: privacy_access.purge_old(db, t)),
+        ("breaches_needing_action", lambda: len(privacy_breaches.overdue(db, t))),
+        # ---- B0 (Rasikh 2031): end ----
     ]
     # ---- B8 (Rasikh 2031): begin ----
     from app.modules.continuity import jobs as continuity_jobs

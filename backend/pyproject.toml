@@ -291,4 +291,7 @@ source_modules = [
   "app.modules.schools",
 ]
 forbidden_modules = ["app.modules.continuity"]
+# B0's erase engine loads app.models (every table) to find registered personal data: a registry,
+# not a dependency on continuity's behaviour.
+ignore_imports = ["app.modules.privacy.engine -> app.models"]
 # ---- B8 (Rasikh 2031) continuity and meetings: end ----

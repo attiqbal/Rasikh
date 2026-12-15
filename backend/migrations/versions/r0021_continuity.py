@@ -8,14 +8,14 @@ Written with down_revision r0012 (BUILD_2031.md); when merging rasikh-2031, chan
 file's down_revision to the current head.
 
 Revision ID: r0021
-Revises: r0012
+Revises: r0013
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0021'
-down_revision = 'r0012'
+down_revision = 'r0013'
 branch_labels = None
 depends_on = None
 
