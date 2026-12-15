@@ -20,7 +20,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base, uuid_pk
-from app.modules.contracts.privacy import register_personal_data
+from app.modules.contracts.privacy import Classification, classify, register_personal_data
 
 USERS = "identity_users.id"
 PUPILS = "schools_pupils.id"
@@ -70,3 +70,7 @@ class FollowUp(Base):
 
 register_personal_data("early_warning_flags", "pupil_id")
 register_personal_data("early_warning_followups", "pupil_id")
+classify("early_warning_flags", Classification.C3,
+         "until the pupil leaves the class or is erased")
+classify("early_warning_followups", Classification.C3,
+         "until the pupil leaves the class or is erased")

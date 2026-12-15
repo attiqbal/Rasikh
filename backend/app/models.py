@@ -43,3 +43,10 @@ __all__ = [
     "study_planner_models",
     "thinking_skills_models",
 ]
+
+# ---- B9 (Rasikh 2031 AI layer) ----
+from app.modules.copilot import models as copilot_models  # noqa: E402
+from app.modules.early_warning import models as early_warning_models  # noqa: E402
+
+__all__ += ["copilot_models", "early_warning_models"]
+# ---- end B9 ----

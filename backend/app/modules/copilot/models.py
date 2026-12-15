@@ -27,7 +27,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base, created_at_col, uuid_pk
-from app.modules.contracts.privacy import register_personal_data
+from app.modules.contracts.privacy import Classification, classify, register_personal_data
 
 USERS = "identity_users.id"
 PUPILS = "schools_pupils.id"
@@ -225,3 +225,13 @@ register_personal_data("copilot_pupil_consents", "pupil_id")
 register_personal_data("copilot_tutor_sessions", "pupil_id")
 register_personal_data("copilot_tutor_turns", "pupil_id")
 register_personal_data("copilot_lesson_questions", "pupil_id")
+
+# NCSA data classification (contracts.privacy.classify), with the retention rule.
+C1, C3 = Classification.C1, Classification.C3
+classify("copilot_class_controls", C1, "kept while the class exists; audit of teacher choices")
+classify("copilot_task_settings", C1, "kept while the assignment exists")
+classify("copilot_pupil_consents", C3, "until the pupil is erased")
+classify("copilot_tutor_sessions", C3, "until its last turn expires (ai.pupil_log_days)")
+classify("copilot_tutor_turns", C3, "ai.pupil_log_days (180 by default), then deleted")
+classify("copilot_lesson_questions", C3, "ai.pupil_log_days (180 by default), then deleted")
+classify("copilot_drafts", C3, "kept with the teacher's account; notes masked, no pupil ids")
