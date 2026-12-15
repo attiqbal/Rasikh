@@ -3,6 +3,7 @@
 the Law 25 absence-notice workflow (LIC-6): guardian notice in the app, ministry notice logged as
 due, nothing sent twice, excused days cancel a ministry notice still due."""
 
+from collections.abc import Iterator
 from datetime import UTC, date, datetime, timedelta
 
 import pytest
@@ -19,6 +20,13 @@ from tests.test_learning_loop_api import _staff_login
 from tests.test_timetable import W, _set, w  # noqa: F401
 
 NOW = datetime(2026, 10, 15, 9, 0, tzinfo=UTC)  # a Thursday
+
+
+@pytest.fixture(autouse=True)
+def _access_log() -> Iterator[None]:
+    """B0's real access log is not on rasikh-2031 yet; the contract fake stands in."""
+    with fake_access_log():
+        yield
 DAYS = [date(2026, 10, d) for d in (4, 5, 6, 7, 8, 11, 12, 13, 14, 15)]  # Sun-Thu school days
 
 
