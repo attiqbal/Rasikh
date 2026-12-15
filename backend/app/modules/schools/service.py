@@ -632,6 +632,9 @@ class Schools:
         if not ok or pupil is None or user is None or pupil.left_at is not None \
                 or user.status in ("suspended", "closed"):
             raise Forbidden("That username and secret do not match.")
+        if not pupil.generated and not self._permit_covers(pupil.organisation_id):
+            raise ConsentPending("Your school cannot open Rasikh to pupils yet. Ask your "
+                                 "teacher.")
         if pupil.consent_status not in ("not_needed", "given") or user.status != "active":
             raise ConsentPending("Your school is waiting for a parent's consent. Ask your "
                                  "teacher.")
@@ -652,6 +655,17 @@ class Schools:
         if self.store.resolve(REAL_PUPILS_ENABLED.key, chain).value is not True:
             raise NotYet("This school does not enrol real pupils yet. Its authority must permit "
                          "it and the school must switch it on. Use generated pupils for now.")
+        if not self._permit_covers(org_id):
+            raise NotYet("Real pupils need the NCSA permission for children's data (PDPPL "
+                         "Article 16) to be recorded first. Use generated pupils for now.")
+
+    def _permit_covers(self, org_id: UUID) -> bool:
+        """B0 hard gate (DATA-1): a valid special-nature permit covers this school."""
+        from app.modules.privacy import permits
+
+        org = self.db.get(models.Organisation, org_id)
+        return org is not None and permits.covering(
+            self.db, org.id, org.nation_id, org.region_id) is not None
 
     def leave(self, actor: Actor, pupil_id: UUID) -> None:
         """The pupil has left the school: sign-in stops now, and the data is erased after the
