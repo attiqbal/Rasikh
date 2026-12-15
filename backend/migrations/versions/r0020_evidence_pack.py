@@ -9,14 +9,14 @@ roll and erased through the privacy registry; staff notes never leave the school
 and packs hold no pupil data (school-confidential); packs are kept for the licence cycle.
 
 Revision ID: r0020
-Revises: r0012
+Revises: r0013
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = 'r0020'
-down_revision = 'r0012'
+down_revision = 'r0013'
 branch_labels = None
 depends_on = None
 

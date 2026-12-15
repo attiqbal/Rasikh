@@ -7,11 +7,15 @@ from app.modules.assessment import models as assessment_models
 from app.modules.billing import models as billing_models
 from app.modules.evidence_pack import models as evidence_pack_models
 from app.modules.feedback import models as feedback_models
+from app.modules.files import models as files_models
 from app.modules.identity import models as identity_models
 from app.modules.learn import models as learn_models
 from app.modules.learner_intelligence import models as learner_intelligence_models
 from app.modules.learning_loop import models as learning_loop_models
 from app.modules.national import models as national_models
+from app.modules.privacy import access as privacy_access_models
+from app.modules.privacy import existing as privacy_existing
+from app.modules.privacy import models as privacy_models
 from app.modules.question_bank import models as question_bank_models
 from app.modules.readiness import models as readiness_models
 from app.modules.reading_fluency import models as reading_fluency_models
@@ -19,6 +23,7 @@ from app.modules.reports import models as reports_models
 from app.modules.schools import models as schools_models
 from app.modules.scoring import models as scoring_models
 from app.modules.standards import models as standards_models
+from app.modules.standards import object_tags as standards_object_tags
 from app.modules.study_planner import models as study_planner_models
 from app.modules.thinking_skills import models as thinking_skills_models
 
@@ -44,4 +49,10 @@ __all__ = [
     "standards_models",
     "study_planner_models",
     "thinking_skills_models",
+    # B0
+    "files_models",
+    "privacy_access_models",
+    "privacy_existing",
+    "privacy_models",
+    "standards_object_tags",
 ]
