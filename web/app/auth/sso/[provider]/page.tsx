@@ -33,7 +33,9 @@ function Inner() {
       setProblem(t("b4.ssoCancelled"));
       return;
     }
-    post<Finished>(`/auth/sso/${provider}/finish`, { code, state })
+    // national-id: the national digital ID slot (B4 part 2) has its own endpoint.
+    const finish = provider === "national-id" ? "/auth/national-id/finish" : `/auth/sso/${provider}/finish`;
+    post<Finished>(finish, { code, state })
       .then((r) => {
         if (isChallenge(r)) return setChallenge(r);
         if ("linked" in r) {

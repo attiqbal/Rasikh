@@ -9,6 +9,7 @@ import { ResendConfirmation } from "@/components/resend-confirmation";
 import { useT } from "@/components/i18n-provider";
 import { type Challenge, isChallenge, SecondStep } from "@/components/b4/second-step";
 import { SchoolSignIn } from "@/components/b4/school-sign-in";
+import { PasskeySignIn } from "@/components/b4/passkeys";
 
 function focusPassword() {
   (document.querySelector("input[autocomplete=current-password]") as HTMLInputElement | null)?.focus();
@@ -74,6 +75,7 @@ export default function SignIn() {
 
   return (
     <Shell title={t("auth.signIn")}>
+      <PasskeySignIn onSignedIn={signedIn} />
       <SchoolSignIn />
       <GoogleButton start={{ intent: "sign_in" }} />
       <form onSubmit={submit} className="flex flex-col gap-4">

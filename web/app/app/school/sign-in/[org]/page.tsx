@@ -8,7 +8,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { ApiError, api, csrf, get, put } from "@/lib/api";
-import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
+import { ErrorNote, Field, useTabTitle } from "@/components/ui";
+import { Btn, Surface } from "@/components/ui/primitives";
 import { useT } from "@/components/i18n-provider";
 
 type Connection = { id: string; provider: "microsoft" | "google"; tenant: string };
@@ -59,7 +60,7 @@ function Connections({ org }: { org: string }) {
     catch (err) { setError(errorText(err, t("b4.ssoFailed"))); }
   }
   return (
-    <Card className="flex flex-col gap-4">
+    <Surface className="flex flex-col gap-4 p-5">
       <h2 className="text-2xl font-semibold text-heading">{t("b4.connectionsTitle")}</h2>
       <p className="text-sm text-muted-foreground">{t("b4.connectionsBody")}</p>
       {list.length === 0 && <p className="text-sm">{t("b4.noConnections")}</p>}
@@ -67,9 +68,9 @@ function Connections({ org }: { org: string }) {
         {list.map((c) => (
           <li key={c.id} className="flex flex-wrap items-center justify-between gap-3">
             <span>{c.provider === "microsoft" ? t("b4.providerMicrosoft") : t("b4.providerGoogle")} <span dir="ltr">{c.tenant}</span></span>
-            <Button type="button" variant="danger" onClick={async () => { await api("DELETE", `${S}/${org}/sso-connections/${c.id}`); await load(); }}>
+            <Btn tone="danger" onClick={async () => { await api("DELETE", `${S}/${org}/sso-connections/${c.id}`); await load(); }}>
               {t("b4.disconnect")}
-            </Button>
+            </Btn>
           </li>
         ))}
       </ul>
@@ -85,9 +86,9 @@ function Connections({ org }: { org: string }) {
         </fieldset>
         <Field label={provider === "microsoft" ? t("b4.tenantMicrosoft") : t("b4.tenantGoogle")} dir="ltr" required value={tenant} onChange={(e) => setTenant(e.target.value)} />
         <ErrorNote message={error} />
-        <Button>{t("b4.connect")}</Button>
+        <Btn type="submit">{t("b4.connect")}</Btn>
       </form>
-    </Card>
+    </Surface>
   );
 }
 
@@ -104,16 +105,16 @@ function ResetAuthenticator({ org }: { org: string }) {
     catch (err) { setError(errorText(err, t("b4.ssoFailed"))); }
   }
   return (
-    <Card className="flex flex-col gap-3">
+    <Surface className="flex flex-col gap-3 p-5">
       <h2 className="text-2xl font-semibold text-heading">{t("b4.resetTitle")}</h2>
       <p className="text-sm text-muted-foreground">{t("b4.resetBody")}</p>
       <form onSubmit={reset} className="flex flex-col gap-3">
         <Field label={t("auth.email")} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         <ErrorNote message={error} />
         {note && <p role="status" className="text-sm">{note}</p>}
-        <Button variant="ghost">{t("b4.resetFor", { email: email || "…" })}</Button>
+        <Btn type="submit" tone="outline">{t("b4.resetFor", { email: email || "…" })}</Btn>
       </form>
-    </Card>
+    </Surface>
   );
 }
 
@@ -167,7 +168,7 @@ function RosterImport({ org }: { org: string }) {
   const blocked = run?.issues.some((i) => i.code === "real_pupils_not_enabled");
 
   return (
-    <Card className="flex flex-col gap-4">
+    <Surface className="flex flex-col gap-4 p-5">
       <h2 className="text-2xl font-semibold text-heading">{t("b4.importTitle")}</h2>
       <p className="text-sm text-muted-foreground">{t("b4.importBody")}</p>
       <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); preview(); }}>
@@ -176,12 +177,12 @@ function RosterImport({ org }: { org: string }) {
           <input type="file" accept=".zip,application/zip" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="min-h-12" />
         </label>
         <Field label={t("b4.year")} dir="ltr" pattern="\d{4}-\d{4}" required value={year} onChange={(e) => setYear(e.target.value)} />
-        <Button disabled={busy || !file}>{t("b4.preview")}</Button>
+        <Btn type="submit" disabled={busy || !file}>{t("b4.preview")}</Btn>
       </form>
       {schools && (
         <div className="flex flex-col gap-2">
           <p>{t("b4.chooseSchool")}</p>
-          {schools.map((s) => <Button key={s.sourced_id} type="button" variant="ghost" onClick={() => preview(s.sourced_id)}>{s.name || s.sourced_id}</Button>)}
+          {schools.map((s) => <Btn key={s.sourced_id} tone="outline" onClick={() => preview(s.sourced_id)}>{s.name || s.sourced_id}</Btn>)}
         </div>
       )}
       {run && (
@@ -204,7 +205,7 @@ function RosterImport({ org }: { org: string }) {
               <li key={k}>{t("b4.problem", { file: i.file, row: i.row, code: i.code })}</li>
             ))}
           </ul>
-          <Button type="button" disabled={busy || blocked} onClick={apply}>{busy ? t("b4.applying") : t("b4.apply")}</Button>
+          <Btn disabled={busy || blocked} onClick={apply}>{busy ? t("b4.applying") : t("b4.apply")}</Btn>
         </section>
       )}
       {applied && (
@@ -224,12 +225,12 @@ function RosterImport({ org }: { org: string }) {
                   ))}
                 </tbody>
               </table>
-              <Button type="button" variant="ghost" onClick={() => window.print()}>{t("b4.print")}</Button>
+              <Btn tone="outline" onClick={() => window.print()}>{t("b4.print")}</Btn>
             </>
           )}
         </section>
       )}
       <ErrorNote message={error} />
-    </Card>
+    </Surface>
   );
 }

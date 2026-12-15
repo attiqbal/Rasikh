@@ -2,14 +2,16 @@
 
 // B4: the step after a staff password or school-account sign-in, when a second factor is due.
 // Either enter an authenticator code (or a recovery code), or set an authenticator up first and
-// save the recovery codes, shown once. Thin markup on the shared ui; B12's design system replaces it.
+// save the recovery codes, shown once. Built on B12 primitives.
 
 import { useState } from "react";
 import { ApiError, post } from "@/lib/api";
-import { Button, ErrorNote, Field } from "@/components/ui";
+import { ErrorNote, Field } from "@/components/ui";
+import { Btn } from "@/components/ui/primitives";
 import { useT } from "@/components/i18n-provider";
+import { PasskeyStep } from "@/components/b4/passkeys";
 
-export type Challenge = { mfa: "verify" | "enrol"; challenge: string; expires_at: string };
+export type Challenge = { mfa: "verify" | "enrol"; challenge: string; expires_at: string; passkey?: boolean };
 type SignedIn = { csrf_token: string; recovery_codes?: string[] };
 
 export function isChallenge(r: unknown): r is Challenge {
@@ -26,8 +28,8 @@ export function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () =
         {codes.map((c) => <li key={c}>{c}</li>)}
       </ul>
       <div className="flex flex-wrap gap-3">
-        <Button type="button" variant="ghost" onClick={() => window.print()}>{t("b4.print")}</Button>
-        <Button type="button" onClick={onDone}>{t("b4.codesSaved")}</Button>
+        <Btn tone="outline" onClick={() => window.print()}>{t("b4.print")}</Btn>
+        <Btn onClick={onDone}>{t("b4.codesSaved")}</Btn>
       </div>
     </section>
   );
@@ -97,7 +99,15 @@ export function SecondStep({ challenge, onSignedIn }: { challenge: Challenge; on
       <h2 id="b4-step" className="text-xl font-semibold">{enrol ? t("b4.enrolTitle") : t("b4.verifyTitle")}</h2>
       <p className="text-sm text-muted-foreground">{enrol ? t("b4.enrolBody") : t("b4.verifyBody")}</p>
       {enrol && !setup && (
-        <Button type="button" disabled={busy} onClick={start}>{t("b4.enrolStart")}</Button>
+        <Btn disabled={busy} onClick={start}>{t("b4.enrolStart")}</Btn>
+      )}
+      {((enrol && !setup) || (!enrol && challenge.passkey)) && (
+        <PasskeyStep
+          challenge={challenge.challenge}
+          enrol={enrol}
+          onSignedIn={onSignedIn}
+          onCodes={(csrf, codes) => setSaved({ csrf, codes })}
+        />
       )}
       {enrol && setup && <SetupKey secret={setup.secret} uri={setup.otpauth_uri} />}
       {(!enrol || setup) && (
@@ -113,7 +123,7 @@ export function SecondStep({ challenge, onSignedIn }: { challenge: Challenge; on
             onChange={(e) => setCode(e.target.value)}
           />
           <ErrorNote message={error} />
-          <Button disabled={busy}>{busy ? t("b4.checking") : t("b4.verify")}</Button>
+          <Btn type="submit" disabled={busy}>{busy ? t("b4.checking") : t("b4.verify")}</Btn>
         </form>
       )}
       {!enrol || setup ? null : <ErrorNote message={error} />}

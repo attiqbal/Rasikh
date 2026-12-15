@@ -5,10 +5,10 @@
 
 import { useEffect, useState } from "react";
 import { get, post } from "@/lib/api";
-import { Button } from "@/components/ui";
+import { Btn } from "@/components/ui/primitives";
 import { useT } from "@/components/i18n-provider";
 
-type Providers = { microsoft: boolean; google: boolean };
+type Providers = { microsoft: boolean; google: boolean; national_id?: boolean };
 
 export function SchoolSignIn() {
   const t = useT();
@@ -16,10 +16,10 @@ export function SchoolSignIn() {
   useEffect(() => {
     get<Providers>("/auth/sso").then(setProviders).catch(() => setProviders(null));
   }, []);
-  if (!providers || (!providers.microsoft && !providers.google)) return null;
+  if (!providers || (!providers.microsoft && !providers.google && !providers.national_id)) return null;
 
-  async function go(provider: "microsoft" | "google") {
-    const r = await post<{ url: string }>(`/auth/sso/${provider}/start`);
+  async function go(provider: "microsoft" | "google" | "national-id") {
+    const r = await post<{ url: string }>(provider === "national-id" ? "/auth/national-id/start" : `/auth/sso/${provider}/start`);
     window.location.href = r.url;
   }
 
@@ -27,10 +27,13 @@ export function SchoolSignIn() {
     <section aria-labelledby="b4-school" className="flex flex-col gap-2">
       <h2 id="b4-school" className="text-sm font-medium text-heading">{t("b4.schoolAccount")}</h2>
       {providers.microsoft && (
-        <Button type="button" variant="ghost" onClick={() => go("microsoft")}>{t("b4.withMicrosoft")}</Button>
+        <Btn tone="outline" onClick={() => go("microsoft")}>{t("b4.withMicrosoft")}</Btn>
       )}
       {providers.google && (
-        <Button type="button" variant="ghost" onClick={() => go("google")}>{t("b4.withGoogle")}</Button>
+        <Btn tone="outline" onClick={() => go("google")}>{t("b4.withGoogle")}</Btn>
+      )}
+      {providers.national_id && (
+        <Btn tone="outline" onClick={() => go("national-id")}>{t("b4.withNationalId")}</Btn>
       )}
     </section>
   );
