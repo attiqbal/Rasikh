@@ -270,3 +270,22 @@ forbidden_modules = [
   "app.api",
 ]
 # ---- B0 (Rasikh 2031) contracts: end ----
+
+# ---- B2 (Rasikh 2031) lessons and library: begin ----
+# Lessons, the library and exemptions call no AI and never score: AI drafts (B9) arrive as
+# plain text through LessonsService.create(drafted_by="ai"), and a teacher publishes them.
+[[tool.importlinter.contracts]]
+name = "B2 lessons, library and exemptions: no AI, no scoring"
+type = "forbidden"
+source_modules = [
+  "app.modules.lessons",
+  "app.modules.library",
+  "app.modules.exemptions",
+]
+forbidden_modules = [
+  "app.modules.ai_gateway",
+  "app.modules.scoring",
+  "app.modules.essay_marking",
+  "app.modules.billing",
+]
+# ---- B2 (Rasikh 2031) lessons and library: end ----

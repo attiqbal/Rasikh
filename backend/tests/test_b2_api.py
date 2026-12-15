@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 import tests.test_learner_profile_service as base
 from app.main import app
-from app.modules.learning_loop.api import get_clock
+from app.modules.library.api import get_clock
 from tests.b2_support import B2, b2  # noqa: F401
 from tests.test_learner_profile_service import world  # noqa: F401
 from tests.test_learning_loop_api import _idem, _pupil_login, _staff_login

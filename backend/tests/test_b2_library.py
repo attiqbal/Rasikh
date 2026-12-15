@@ -189,3 +189,30 @@ def test_a_version_holds_exactly_one_kind_of_content(b2: B2, session: Session) -
     with pytest.raises(Exception):  # noqa: B017
         session.flush()
     session.rollback()
+
+
+def test_erasing_a_teacher_keeps_the_schools_work(b2: B2) -> None:
+    """PDPPL: a teacher's account erase clears their name; lessons and resources stay."""
+    from app.modules.contracts.privacy import entry_for
+    from app.modules.library.models import Folder, Resource
+
+    w, lib = b2.w, b2.library
+    mine = lib.create_folder(w.teacher, base.SCHOOL, scope="personal", name="ملفاتي",
+                             client_key="pf-erase")
+    r = lib.add_resource(w.teacher, mine.id, kind="text", title="ملاحظة", language="ar",
+                         client_key="r-erase", now=NOW, body="نص")
+    for table in ("library_folders", "library_resources", "library_resource_versions",
+                  "lessons_lessons", "lessons_versions", "lessons_class_plans"):
+        entry = entry_for(table)
+        assert entry is not None and entry.keyed_by == "user"
+    entry = entry_for("library_folders")
+    assert entry is not None and entry.export_fn and entry.erase_fn
+    assert any(row["name"] == "ملفاتي" for row in entry.export_fn(b2.db, w.teacher))
+    entry.erase_fn(b2.db, w.teacher)
+    res = entry_for("library_resources")
+    assert res is not None and res.erase_fn
+    res.erase_fn(b2.db, w.teacher)
+    b2.db.expire_all()
+    f, kept = b2.db.get(Folder, mine.id), b2.db.get(Resource, r.id)
+    assert f is not None and f.owner_id is None and f.archived_at is not None
+    assert kept is not None and kept.created_by is None

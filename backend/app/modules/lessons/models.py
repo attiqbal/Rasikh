@@ -33,6 +33,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base, created_at_col, uuid_pk
 from app.modules.contracts.privacy import Classification, classify
+from app.modules.library.authorship import register_authorship
 
 USERS = "identity_users.id"
 ORG = "schools_organisations.id"
@@ -157,7 +158,7 @@ class ClassPlan(Base):
     taught_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
-# B0 data classification (contracts.privacy). Staff authorship is registered in privacy.py.
+# B0 data classification (contracts.privacy); staff authorship is personal data of the author.
 _KEEP = "Kept while the school's account is active; deleted with the school's account."
 classify("lessons_lessons", Classification.C2, _KEEP)
 classify("lessons_versions", Classification.C2, _KEEP)
@@ -165,3 +166,7 @@ classify("lessons_version_resources", Classification.C2, _KEEP)
 classify("lessons_class_plans", Classification.C2,
          "Kept for the school year plus two years (curriculum coverage evidence for licensing), "
          "then deleted.")
+register_authorship(Lesson.__table__, ["owner_id"], "subject")  # type: ignore[arg-type]
+register_authorship(LessonVersion.__table__, ["created_by", "published_by"],  # type: ignore[arg-type]
+                    "title")
+register_authorship(ClassPlan.__table__, ["created_by"], "planned_for")  # type: ignore[arg-type]

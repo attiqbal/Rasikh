@@ -29,6 +29,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base, created_at_col, uuid_pk
 from app.modules.contracts.privacy import Classification, classify
+from app.modules.library.authorship import register_authorship
 
 USERS = "identity_users.id"
 ORG = "schools_organisations.id"
@@ -149,9 +150,13 @@ class ResourceVersion(Base):
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
 
 
-# B0 data classification (contracts.privacy). Staff authorship is registered in privacy.py.
+# B0 data classification (contracts.privacy); staff authorship is personal data of the author.
 _KEEP = ("Kept while the school's account is active; archived rows stay so published lessons keep "
          "working; deleted with the school's account.")
 classify("library_folders", Classification.C2, _KEEP)
 classify("library_resources", Classification.C2, _KEEP)
 classify("library_resource_versions", Classification.C2, _KEEP)
+register_authorship(Folder.__table__, ["owner_id", "created_by"], "name",  # type: ignore[arg-type]
+                    archive_owned="owner_id")
+register_authorship(Resource.__table__, ["created_by"], "title")  # type: ignore[arg-type]
+register_authorship(ResourceVersion.__table__, ["created_by"], "file_name")  # type: ignore[arg-type]

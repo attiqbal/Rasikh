@@ -15,10 +15,9 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.api.deps import Principal, check_origin, current_principal, get_db
-from app.modules.learning_loop.api import Clock, IdemKey, SchoolsDep
 from app.modules.lessons import template as templates
 from app.modules.lessons.service import LessonsService, lesson_json
-from app.modules.library.api import Lib, call, pupil_id_of
+from app.modules.library.api import Clock, IdemKey, Lib, SchoolsDep, call, pupil_id_of
 from app.modules.library.ports import SchoolsLibraryDirectory
 
 router = APIRouter(prefix="/api/v1/lessons", tags=["lessons"],

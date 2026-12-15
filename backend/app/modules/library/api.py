@@ -7,7 +7,7 @@ X-File-Name header), so no form parser is needed; bytes go only to B0's file sto
 """
 
 from collections.abc import Callable
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import Annotated, Any, Literal
 from urllib.parse import unquote
 from uuid import UUID
@@ -16,10 +16,10 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from app.api.deps import Principal, check_origin, current_principal, get_db
+from app.api.deps import Principal, check_origin, current_principal, get_db, get_identity
 from app.modules.contracts.files import MAX_BYTES, FileNotFound
 from app.modules.exemptions.service import ExemptionsService, exemption_json, school_year_of
-from app.modules.learning_loop.api import Clock, IdemKey, SchoolsDep
+from app.modules.identity.service import IdentityService
 from app.modules.library import cross_tags
 from app.modules.library.access import Forbidden, NotFound, Refused
 from app.modules.library.models import DESCRIPTION_MAX, NAME_MAX, NOTE_MAX, TITLE_MAX
@@ -42,6 +42,23 @@ exemptions_router = APIRouter(prefix="/api/v1/exemptions", tags=["exemptions"],
 
 Me = Annotated[Principal, Depends(current_principal)]
 Db = Annotated[Session, Depends(get_db)]
+# B2's own copies of the loop's dependencies, so B2 never imports the loop (and its scoring).
+IdemKey = Annotated[str, Header(alias="Idempotency-Key", min_length=8, max_length=64)]
+
+
+def get_clock() -> Callable[[], datetime]:
+    """Server time (invariant 5). Tests override this dependency; clients never set the clock."""
+    return lambda: datetime.now(UTC)
+
+
+Clock = Annotated[Callable[[], datetime], Depends(get_clock)]
+
+
+def get_schools(db: Db, identity: Annotated[IdentityService, Depends(get_identity)]) -> Schools:
+    return Schools(db, identity)
+
+
+SchoolsDep = Annotated[Schools, Depends(get_schools)]
 
 
 def get_library(db: Db, schools: SchoolsDep) -> LibraryService:
