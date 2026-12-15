@@ -884,6 +884,29 @@ class Schools:
             role=Role.PUPIL.value, scope_level=int(Level.CLASS), scope_id=klass.id))
         self.db.flush()
         return True
+
+    # Picture sign-in on a classroom device (identity.class_sign_in). The device stands in for
+    # the teacher's actor, so these read only the class it was set up for.
+    def class_on_device(self, class_id: UUID) -> models.SchoolClass:
+        return self._class_row(class_id)
+
+    def pupils_for_device(self, class_id: UUID) -> list[models.Pupil]:
+        """Pupils of the class who may sign in now: on the roster, not left, consent in place."""
+        klass = self._class_row(class_id)
+        return list(self.db.scalars(
+            scoped(select(models.Pupil), models.Pupil.organisation_id, {klass.organisation_id})
+            .join(models.RosterEntry, models.RosterEntry.pupil_id == models.Pupil.id)
+            .join(User, User.id == models.Pupil.user_id)
+            .where(models.RosterEntry.class_id == class_id, models.Pupil.left_at.is_(None),
+                   models.Pupil.consent_status.in_(("not_needed", "given")),
+                   User.status == "active")
+            .order_by(models.Pupil.display_name)))
+
+    def pupil_user_for_device(self, class_id: UUID, pupil_id: UUID) -> tuple[models.Pupil, User]:
+        pupil = next((p for p in self.pupils_for_device(class_id) if p.id == pupil_id), None)
+        if pupil is None:
+            raise NotFound
+        return pupil, self._pupil_user(pupil)
     # --- end B4 ---
 
     def children_of(self, parent_id: UUID) -> list[models.Pupil]:

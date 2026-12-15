@@ -30,3 +30,41 @@ STAFF_PASSWORD_SIGN_IN = register(SettingDef(
     description="Staff may sign in with a Rasikh password. A school that has connected its "
                 "Microsoft or Google tenant can turn this off so staff use only their school "
                 "account (leavers then lose access when the school disables them)."))
+
+# ---- part 2: passkeys, young pupils' picture sign-in, national digital ID -----------------
+
+STAFF_PASSKEYS = register(SettingDef(
+    key="identity.staff_passkeys", type=bool, default=True,
+    setting_class=SettingClass.DISPLAY, levels=_AS, owner="B4",
+    description="Staff and parents may add a passkey (Face ID, fingerprint or device PIN) and "
+                "sign in with it. A passkey checks the person on their own device and cannot "
+                "be phished, so it counts as both steps of sign-in."))
+
+YOUNG_PUPIL_SIGN_IN = register(SettingDef(
+    key="identity.young_pupil_sign_in", type=str, default="pictures",
+    choices=("off", "pictures", "pictures_and_qr"),
+    setting_class=SettingClass.DISPLAY, levels=_AS, owner="B4",
+    description="How the youngest pupils sign in on a classroom device their teacher has set "
+                "up: by tapping their name and three pictures, or also by showing a printed QR "
+                "card. Off: they type a username and secret like older pupils. QR cards are "
+                "off by default because a lost card works for anyone holding it."))
+
+PICTURE_SIGN_IN_MAX_GRADE = register(SettingDef(
+    key="identity.picture_sign_in_max_grade", type=int, default=2, minimum=0, maximum=3,
+    setting_class=SettingClass.DISPLAY, levels=_AS, owner="B4",
+    description="The oldest grade that may use picture or QR sign-in (0 = KG). Older pupils "
+                "use their username and secret."))
+
+NATIONAL_ID_SIGN_IN = register(SettingDef(
+    key="identity.national_id_sign_in", type=bool, default=False,
+    setting_class=SettingClass.DISPLAY, levels=_AS, owner="B4",
+    description="Staff may link their national digital ID (for example Qatar's National "
+                "Authentication System) and sign in with it. Off until the platform has an "
+                "agreement with the identity provider. Rasikh stores only a keyed hash of the "
+                "national identifier, never the number itself."))
+
+NATIONAL_ID_COUNTS_AS_MFA = register(SettingDef(
+    key="identity.national_id_counts_as_mfa", type=bool, default=False,
+    setting_class=SettingClass.DISPLAY, levels=_AS, owner="B4",
+    description="Turn on only if the national identity provider always uses multi-factor "
+                "sign-in. Then a national ID sign-in is not asked for a Rasikh code as well."))

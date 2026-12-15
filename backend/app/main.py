@@ -11,7 +11,9 @@ from app.modules.assessment.exam_help_api import router as exam_help_router
 from app.modules.billing.api import router as billing_router
 from app.modules.billing.payments_api import router as payments_router
 from app.modules.billing.payments_api import webhook_router as stripe_webhook_router
+from app.modules.identity import national_id  # b2031/B4
 from app.modules.identity.api import router as identity_router
+from app.modules.identity.class_sign_in_api import router as class_sign_in_router  # b2031/B4
 from app.modules.identity.sso_api import router as sso_router  # b2031/B4
 from app.modules.learn.api import router as learn_router
 from app.modules.learn.deck_api import router as decks_router
@@ -70,6 +72,8 @@ app.include_router(thinking_router)
 # --- b2031/B4 ---
 app.include_router(sso_router)
 app.include_router(roster_import_router)
+app.include_router(class_sign_in_router)
+national_id.bind_from_settings(get_settings())
 # --- end B4 ---
 
 

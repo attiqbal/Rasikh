@@ -26,8 +26,9 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.modules.admin_audit import service as audit
-from app.modules.identity import mfa, security
+from app.modules.identity import mfa, national_id, security
 from app.modules.identity.models import User
+from app.modules.identity.passkey_models import Passkey, PasskeyCeremony
 from app.modules.identity.service import (
     AuthError,
     IdentityService,
@@ -47,6 +48,8 @@ from app.modules.identity.sso_models import (
     SsoState,
 )
 from app.modules.policy.catalogue_b4 import (
+    NATIONAL_ID_COUNTS_AS_MFA,
+    NATIONAL_ID_SIGN_IN,
     SSO_COUNTS_AS_MFA,
     STAFF_MFA_REQUIRED,
     STAFF_PASSWORD_SIGN_IN,
@@ -85,6 +88,7 @@ class Challenge:
     token: str
     purpose: str  # "verify" (enter a code) or "enrol" (set up an authenticator first)
     expires_at: datetime
+    passkey: bool = False  # verify: the person may answer with a passkey instead of a code
 
 
 @dataclass
@@ -134,12 +138,19 @@ class StaffSignIn:
         return any(v is True for v in self._school_values(STAFF_MFA_REQUIRED,
                                                           self.staff_schools(user.id)))
 
-    def _sso_counts_as_mfa(self, user: User) -> bool:
+    def _all_schools(self, user: User, d: SettingDef) -> bool:
+        """True only for school staff whose every school has `d` on (never for people who see
+        across schools)."""
         if self._sees_across_schools(user):
             return False
         schools = self.staff_schools(user.id)
-        return bool(schools) and all(v is True for v in self._school_values(SSO_COUNTS_AS_MFA,
-                                                                           schools))
+        return bool(schools) and all(v is True for v in self._school_values(d, schools))
+
+    def _sso_counts_as_mfa(self, user: User) -> bool:
+        return self._all_schools(user, SSO_COUNTS_AS_MFA)
+
+    def national_id_allowed(self, user: User) -> bool:
+        return user.status == "active" and self._all_schools(user, NATIONAL_ID_SIGN_IN)
 
     def password_allowed(self, user: User) -> bool:
         return all(v is True for v in self._school_values(STAFF_PASSWORD_SIGN_IN,
@@ -152,11 +163,19 @@ class StaffSignIn:
             raise PasswordOff
         return self._after_first_factor(user, "password")
 
+    def _has_passkey(self, user_id: UUID) -> bool:
+        return self.db.scalar(select(Passkey.id).where(Passkey.user_id == user_id).limit(1)) \
+            is not None
+
+    def _has_second_factor(self, user_id: UUID) -> bool:
+        return self._factor(user_id) is not None or self._has_passkey(user_id)
+
     def _after_first_factor(self, user: User, via: str) -> SignInOutcome:
-        factor = self._factor(user.id)
-        if via != "password" and self._sso_counts_as_mfa(user):
+        if (via in ("microsoft", "google") and self._sso_counts_as_mfa(user)) or (
+                via == national_id.PROVIDER
+                and self._all_schools(user, NATIONAL_ID_COUNTS_AS_MFA)):
             return SignInOutcome(session=self.identity.start_session(user))
-        if factor is not None:
+        if self._has_second_factor(user.id):
             return SignInOutcome(challenge=self._challenge(user, "verify", via))
         if self.mfa_required(user):
             return SignInOutcome(challenge=self._challenge(user, "enrol", via))
@@ -166,12 +185,12 @@ class StaffSignIn:
         """For a sign-in path that already made a session (Continue with Google, built for
         parents): if this person needs a second factor, revoke that session and return the
         challenge instead."""
-        if self._factor(issued.user.id) is None and not self.mfa_required(issued.user):
+        has = self._has_second_factor(issued.user.id)
+        if not has and not self.mfa_required(issued.user):
             return None
         self.identity.logout(issued.token)
         self.db.flush()
-        return self._challenge(issued.user, "verify" if self._factor(issued.user.id)
-                               else "enrol", via)
+        return self._challenge(issued.user, "verify" if has else "enrol", via)
 
     def _challenge(self, user: User, purpose: str, via: str) -> Challenge:
         token = security.new_token()
@@ -179,7 +198,8 @@ class StaffSignIn:
         self.db.add(MfaChallenge(user_id=user.id, token_hash=security.token_hash(token),
                                  purpose=purpose, via=via, expires_at=expires))
         self.db.flush()
-        return Challenge(token, purpose, expires)
+        return Challenge(token, purpose, expires,
+                         passkey=purpose == "verify" and self._has_passkey(user.id))
 
     def _open_challenge(self, token: str, purpose: str) -> tuple[MfaChallenge, User]:
         row = self.db.scalar(select(MfaChallenge).where(
@@ -305,6 +325,7 @@ class StaffSignIn:
                 "recovery_codes_left": int(left) if f else 0,
                 "required": self.mfa_required(user),
                 "password_sign_in": self.password_allowed(user),
+                "passkeys": self._has_passkey(user.id),
                 "school_accounts": [{"id": str(link.id), "provider": link.provider,
                                      "tenant": link.tenant} for link in links]}
 
@@ -331,7 +352,7 @@ class StaffSignIn:
         return self._new_recovery_codes(user.id)
 
     def remove_own_factor(self, user: User, code: str) -> None:
-        if self.mfa_required(user):
+        if self.mfa_required(user) and not self._has_passkey(user.id):
             raise InvalidInput("Your school requires an authenticator. Move it to a new phone "
                                "instead of removing it.")
         self._needs_current_code(user, code)
@@ -362,6 +383,8 @@ class StaffSignIn:
                 or self._sees_across_schools(person)):
             raise NotFound
         self._drop_factor(person_id)
+        for pk in self.db.scalars(select(Passkey).where(Passkey.user_id == person_id)):
+            self.db.delete(pk)  # a lost phone may hold the passkey too
         self.identity.revoke_all_sessions(person_id)
         audit.record(self.db, admin.id, "mfa_reset_by_school_admin", "user", str(person_id),
                      {"organisation_id": str(org_id)})
@@ -445,6 +468,8 @@ class StaffSignIn:
         except SsoError as exc:
             log.info("sso finish failed: %s", exc)
             raise AuthError from exc
+        if ident.provider == national_id.PROVIDER:
+            return self._national_id_finish(row, ident)
         schools = self._connected_schools(ident.provider, ident.tenant)
         if row.intent == "link":
             user = self.db.get(User, row.user_id) if row.user_id else None
@@ -454,6 +479,27 @@ class StaffSignIn:
             return SignInOutcome()
         user = self._sso_user(ident, schools)
         return self._after_first_factor(user, ident.provider)
+
+    def _national_id_finish(self, row: SsoState, raw: SsoIdentity) -> SignInOutcome:
+        """The raw national subject is hashed here and goes no further (module docstring of
+        national_id)."""
+        key = national_id.subject_key(self.settings)
+        ident = SsoIdentity(raw.provider, raw.tenant,
+                            national_id.subject_hash(key, raw.tenant, raw.subject), "")
+        if row.intent == "link":
+            user = self.db.get(User, row.user_id) if row.user_id else None
+            if user is None or not self.national_id_allowed(user):
+                raise NotLinked
+            self._link(user, ident)
+            return SignInOutcome()
+        link = self.db.scalar(select(SsoLink).where(
+            SsoLink.provider == ident.provider, SsoLink.tenant == ident.tenant,
+            SsoLink.subject == ident.subject))
+        user = self.db.get(User, link.user_id) if link is not None else None
+        if link is None or user is None or not self.national_id_allowed(user):
+            raise NotLinked
+        link.last_used_at = now()
+        return self._after_first_factor(user, national_id.PROVIDER)
 
     def _sso_user(self, ident: SsoIdentity, schools: set[UUID]) -> User:
         if not schools:
@@ -544,7 +590,8 @@ class StaffSignIn:
                 else None}
 
     def erase_person(self, user_id: UUID) -> None:
-        for model in (SsoLink, MfaFactor, MfaRecoveryCode, MfaChallenge, SsoState):
+        for model in (SsoLink, MfaFactor, MfaRecoveryCode, PasskeyCeremony, MfaChallenge,
+                      SsoState, Passkey):
             for row in self.db.scalars(select(model).where(model.user_id == user_id)):
                 self.db.delete(row)
         self.db.flush()
@@ -557,6 +604,8 @@ def housekeeping(db: Session, at: datetime) -> int:
     stale = at - timedelta(days=30)
     total = 0
     for stmt in (delete(SsoState).where(SsoState.expires_at < at - timedelta(days=1)),
+                 delete(PasskeyCeremony).where(
+                     PasskeyCeremony.expires_at < at - timedelta(days=1)),
                  delete(MfaChallenge).where(MfaChallenge.expires_at < at - timedelta(days=1)),
                  delete(MfaRecoveryCode).where(MfaRecoveryCode.used_at < stale),
                  delete(MfaFactor).where(MfaFactor.revoked_at < stale)):

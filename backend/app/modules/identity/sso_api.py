@@ -9,6 +9,12 @@ your authenticator, and a school's SSO connections.
     GET  /api/v1/me/security                    -> authenticator, recovery codes left, links
     ...  /api/v1/me/mfa/*, /api/v1/me/sso-links/*
     ...  /api/v1/schools/orgs/{org}/sso-connections, /api/v1/schools/orgs/{org}/staff-mfa-reset
+    Part 2:
+    POST /api/v1/auth/passkey/start|finish      -> sign in with a passkey (counts as both steps)
+    POST /api/v1/auth/mfa/passkey/start|finish  -> a passkey instead of the six-digit code
+    POST /api/v1/auth/mfa/enrol/passkey/start|finish -> set up a passkey instead of an app
+    GET/POST/DELETE /api/v1/me/passkeys...      -> list, add, remove your passkeys
+    POST /api/v1/auth/national-id/start|finish, POST /api/v1/me/national-id/start
 
 A wrong code, an unknown challenge or an account that may not use SSO all answer alike, so the
 step cannot be used to learn about accounts (invariant 7).
@@ -32,8 +38,10 @@ from app.api.deps import (
 )
 from app.config import Settings, get_settings
 from app.core.ratelimit import RateLimiter
+from app.modules.identity import national_id
 from app.modules.identity.google import GoogleClient
 from app.modules.identity.mfa import MfaKeyError
+from app.modules.identity.passkeys import Ceremony, Passkeys, PasskeysOff
 from app.modules.identity.service import (
     AuthError,
     IdentityService,
@@ -95,7 +103,8 @@ def set_session_cookie(response: Response, settings: Settings, issued: IssuedSes
 
 def challenge_out(c: Challenge) -> dict[str, Any]:
     """No cookie: the browser holds only this ticket until the second step is done."""
-    return {"mfa": c.purpose, "challenge": c.token, "expires_at": c.expires_at.isoformat()}
+    return {"mfa": c.purpose, "challenge": c.token, "expires_at": c.expires_at.isoformat(),
+            "passkey": c.passkey}
 
 
 def outcome_out(response: Response, settings: Settings, o: SignInOutcome) -> dict[str, Any]:
@@ -121,8 +130,9 @@ def _client(clients: dict[str, SsoClient], provider: str) -> SsoClient:
 
 @router.get("/auth/sso")
 def sso_available(clients: Clients) -> dict[str, bool]:
-    """Which "Sign in with your school account" buttons to show."""
-    return {p: p in clients for p in ("microsoft", "google")}
+    """Which "Sign in with your school account" buttons to show (and national digital ID)."""
+    return {p: p in clients for p in ("microsoft", "google")} | {
+        "national_id": national_id.CLIENT.is_bound()}
 
 
 @router.post("/auth/sso/{provider}/start")
@@ -337,3 +347,173 @@ class ResetIn(BaseModel):
 def reset_staff_mfa(org_id: UUID, body: ResetIn, who: Me, svc: Svc) -> None:
     """Clear a colleague's authenticator (lost phone). Idempotent."""
     _own(lambda: svc.admin_reset(who.user, org_id, body.email))
+
+
+# ---- part 2: passkeys ---------------------------------------------------------------------------
+
+def get_passkeys(svc: Svc) -> Passkeys:
+    return Passkeys(svc)
+
+
+Keys = Annotated[Passkeys, Depends(get_passkeys)]
+PASSKEY_FAILED = "That passkey did not work. Try again, or use your code."
+
+
+def _ceremony(c: Ceremony) -> dict[str, Any]:
+    return {"ceremony": c.token, "options": c.options}
+
+
+def _pk(fn: Any) -> Any:
+    try:
+        return fn()
+    except InvalidToken as exc:
+        raise HTTPException(400, "This step expired. Start again.") from exc
+    except PasskeysOff as exc:
+        raise HTTPException(403, "Passkeys are not available for this account.") from exc
+    except AuthError as exc:
+        raise HTTPException(401, PASSKEY_FAILED) from exc
+    except InvalidInput as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+
+
+class PasskeyIn(BaseModel):
+    ceremony: str = Field(min_length=10, max_length=200)
+    credential: dict[str, Any]
+
+
+class NewPasskeyIn(PasskeyIn):
+    name: str = Field(default="", max_length=60)
+
+
+class StepPasskeyIn(PasskeyIn):
+    challenge: str = Field(min_length=10, max_length=200)
+
+
+class NewStepPasskeyIn(StepPasskeyIn):
+    name: str = Field(default="", max_length=60)
+
+
+def _pk_limit(request: Request, limiter: RateLimiter) -> None:
+    limit(request, limiter, "passkey-ip", client_key(request), 60, 900)
+
+
+@router.post("/auth/passkey/start")
+def passkey_start(request: Request, keys: Keys, limiter: Limiter) -> dict[str, Any]:
+    _pk_limit(request, limiter)
+    return _ceremony(keys.start_sign_in())
+
+
+@router.post("/auth/passkey/finish")
+def passkey_finish(body: PasskeyIn, request: Request, response: Response, keys: Keys,
+                   limiter: Limiter, settings: Config) -> dict[str, Any]:
+    _pk_limit(request, limiter)
+    issued = _pk(lambda: keys.finish_sign_in(body.ceremony, body.credential))
+    return set_session_cookie(response, settings, issued)
+
+
+@router.post("/auth/mfa/passkey/start")
+def mfa_passkey_start(body: ChallengeIn, request: Request, keys: Keys,
+                      limiter: Limiter) -> dict[str, Any]:
+    _mfa_limit(request, limiter, body.challenge)
+    return _ceremony(_pk(lambda: keys.start_verify(body.challenge)))
+
+
+@router.post("/auth/mfa/passkey/finish")
+def mfa_passkey_finish(body: StepPasskeyIn, request: Request, response: Response, keys: Keys,
+                       limiter: Limiter, settings: Config) -> dict[str, Any]:
+    _mfa_limit(request, limiter, body.challenge)
+    issued = _pk(lambda: keys.finish_verify(body.challenge, body.ceremony, body.credential))
+    return set_session_cookie(response, settings, issued)
+
+
+@router.post("/auth/mfa/enrol/passkey/start")
+def mfa_enrol_passkey_start(body: ChallengeIn, request: Request, keys: Keys,
+                            limiter: Limiter) -> dict[str, Any]:
+    _mfa_limit(request, limiter, body.challenge)
+    return _ceremony(_pk(lambda: keys.start_enrolment(body.challenge)))
+
+
+@router.post("/auth/mfa/enrol/passkey/finish")
+def mfa_enrol_passkey_finish(body: NewStepPasskeyIn, request: Request, response: Response,
+                             keys: Keys, limiter: Limiter, settings: Config) -> dict[str, Any]:
+    _mfa_limit(request, limiter, body.challenge)
+    done = _pk(lambda: keys.finish_enrolment(body.challenge, body.ceremony, body.credential,
+                                             body.name))
+    return set_session_cookie(response, settings, done.session) | {
+        "recovery_codes": done.recovery_codes}
+
+
+@router.get("/me/passkeys")
+def my_passkeys(who: Me, keys: Keys) -> dict[str, Any]:
+    return {"available": keys.allowed(who.user), "passkeys": keys.listing(who.user)}
+
+
+@router.post("/me/passkeys/start")
+def my_passkey_start(body: OptionalCodeIn, request: Request, who: Me, keys: Keys,
+                     limiter: Limiter) -> dict[str, Any]:
+    limit(request, limiter, "mfa-user", str(who.user.id), 10, 900)
+    return _ceremony(_pk(lambda: keys.start_registration(who.user, who.session, body.code)))
+
+
+@router.post("/me/passkeys/finish")
+def my_passkey_finish(body: NewPasskeyIn, request: Request, who: Me, keys: Keys,
+                      limiter: Limiter) -> dict[str, Any]:
+    limit(request, limiter, "mfa-user", str(who.user.id), 10, 900)
+    pk = _pk(lambda: keys.finish_registration(who.user, body.ceremony, body.credential,
+                                              body.name))
+    return {"id": str(pk.id), "name": pk.name}
+
+
+@router.delete("/me/passkeys/{passkey_id}", status_code=204)
+def my_passkey_remove(passkey_id: UUID, who: Me, keys: Keys) -> None:
+    _pk(lambda: keys.remove(who.user, passkey_id))
+
+
+# ---- part 2: national digital ID ------------------------------------------------------------
+
+def _national() -> SsoClient:
+    if not national_id.CLIENT.is_bound():
+        raise HTTPException(404, "This sign-in is not set up.")
+    return national_id.CLIENT.get()
+
+
+@router.post("/auth/national-id/start")
+def national_id_start(request: Request, svc: Svc, limiter: Limiter,
+                      settings: Config) -> dict[str, str]:
+    limit(request, limiter, "sso-ip", client_key(request), 30, 900)
+    return {"url": svc.sso_start(_national(), _redirect(settings, "national-id"))}
+
+
+@router.post("/me/national-id/start")
+def national_id_link_start(request: Request, who: Me, svc: Svc, limiter: Limiter,
+                           settings: Config) -> dict[str, str]:
+    limit(request, limiter, "sso-ip", client_key(request), 30, 900)
+    client = _national()
+    if not svc.national_id_allowed(who.user):
+        raise HTTPException(403, "Your school has not switched on national ID sign-in.")
+    return {"url": svc.sso_start(client, _redirect(settings, "national-id"), linking=who.user)}
+
+
+@router.post("/auth/national-id/finish")
+def national_id_finish(body: FinishIn, request: Request, response: Response, svc: Svc,
+                       limiter: Limiter, settings: Config) -> dict[str, Any]:
+    limit(request, limiter, "sso-ip", client_key(request), 30, 900)
+    try:
+        o = svc.sso_finish(_national(), body.state, body.code,
+                           _redirect(settings, "national-id"))
+    except InvalidToken as exc:
+        raise HTTPException(400, "That sign-in took too long or was already used. "
+                                 "Try again.") from exc
+    except NotLinked as exc:
+        raise HTTPException(403, {"error": "not_linked", "message": NATIONAL_NOT_LINKED}) from exc
+    except (AuthError, national_id.NationalIdKeyError) as exc:
+        raise HTTPException(401, "National ID sign-in did not work. Try again.") from exc
+    if o.session is None and o.challenge is None:
+        return {"linked": True}
+    return outcome_out(response, settings, o)
+
+
+NATIONAL_NOT_LINKED = ("This national ID is not linked to a Rasikh staff account. Sign in another "
+                       "way, then link it under Security.")

@@ -121,6 +121,19 @@ class Settings(BaseSettings):
     microsoft_client_secret: str = ""  # secret: set only through the environment, never committed
     mfa_encryption_key: str = ""  # secret: set only through the environment, never committed
     staff_mfa_enforced: bool = True
+    # Passkeys (WebAuthn): the relying party id is the web app's host name unless set here (set
+    # it to the parent domain, e.g. "rasikh.qa", to share passkeys across sub-domains).
+    webauthn_rp_id: str = ""
+    # National digital ID (OpenID Connect). Empty issuer = not set up (the button is hidden).
+    # national_id_hmac_key: secret for the keyed hash of the national subject (base64, 32+
+    # bytes); required when the issuer is set. Never log or store the raw identifier.
+    national_id_issuer: str = ""
+    national_id_authorize_url: str = ""
+    national_id_token_url: str = ""
+    national_id_client_id: str = ""
+    national_id_client_secret: str = ""  # secret: environment only
+    national_id_scope: str = "openid"
+    national_id_hmac_key: str = ""  # secret: environment only
     # --- end B4 ---
 
     # Rate limiting: "memory" (single process, dev/tests) or "redis".

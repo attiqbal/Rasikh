@@ -35,6 +35,9 @@ from app.db import Base, created_at_col, uuid_pk
 from app.modules.contracts.privacy import Classification, classify, register_personal_data
 
 PROVIDERS = "('microsoft','google')"
+# Links and round trips may also be to the national digital ID (part 2). Its subject is stored
+# only as a keyed hash (HMAC-SHA256), never as the national identifier itself.
+LINK_PROVIDERS = "('microsoft','google','national_id')"
 
 
 class SsoConnection(Base):
@@ -60,7 +63,7 @@ class SsoConnection(Base):
 class SsoLink(Base):
     __tablename__ = "identity_sso_links"
     __table_args__ = (
-        CheckConstraint(f"provider in {PROVIDERS}", name="provider"),
+        CheckConstraint(f"provider in {LINK_PROVIDERS}", name="provider"),
         UniqueConstraint("provider", "tenant", "subject", name="uq_identity_sso_links_subject"),
     )
 
@@ -69,7 +72,8 @@ class SsoLink(Base):
         Uuid, ForeignKey("identity_users.id", ondelete="CASCADE"), index=True)
     provider: Mapped[str] = mapped_column(String(16))
     tenant: Mapped[str] = mapped_column(String(255))  # Entra tid, or Google hd ("" if none)
-    subject: Mapped[str] = mapped_column(String(255))  # Entra oid, or Google sub
+    # Entra oid, Google sub, or for national_id the hex HMAC of the national subject.
+    subject: Mapped[str] = mapped_column(String(255))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
@@ -77,7 +81,7 @@ class SsoLink(Base):
 class SsoState(Base):
     __tablename__ = "identity_sso_states"
     __table_args__ = (
-        CheckConstraint(f"provider in {PROVIDERS}", name="provider"),
+        CheckConstraint(f"provider in {LINK_PROVIDERS}", name="provider"),
         CheckConstraint("intent in ('sign_in','link')", name="intent"),
     )
 
@@ -132,7 +136,7 @@ class MfaChallenge(Base):
     __tablename__ = "identity_mfa_challenges"
     __table_args__ = (
         CheckConstraint("purpose in ('verify','enrol')", name="purpose"),
-        CheckConstraint("via in ('password','microsoft','google')", name="via"),
+        CheckConstraint("via in ('password','microsoft','google','national_id')", name="via"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()

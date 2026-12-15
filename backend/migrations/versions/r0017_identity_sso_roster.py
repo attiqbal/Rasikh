@@ -1,5 +1,6 @@
 """B4 (Rasikh 2031): staff SSO links (Microsoft, Google), school SSO connections, MFA factors,
-recovery codes and sign-in challenges, OneRoster import runs and links
+recovery codes and sign-in challenges, OneRoster import runs and links; part 2: passkeys,
+classroom devices and picture sign-in for the youngest pupils, national digital ID links
 
 Data classification (NCSA labels) and retention, per table:
 - identity_sso_connections: internal; kept while the school uses it (disabled rows kept for the
@@ -16,6 +17,15 @@ Data classification (NCSA labels) and retention, per table:
   deleted when the import is applied.
 - roster_import_links: confidential (maps a school system's ids to Rasikh ids); pupil links
   erased with the pupil (PDPPL hook).
+- identity_passkeys: confidential (public keys only; the private key never leaves the device);
+  deleted when removed, erased with the account.
+- identity_passkey_ceremonies: confidential, short-lived; deleted a day after they expire.
+- identity_class_devices: internal (a classroom browser a teacher set up; token hash only);
+  expires after 180 days.
+- identity_picture_secrets: secret (pupils' picture and QR sign-in, hashes only); erased with
+  the pupil.
+- identity_sso_links with provider national_id hold only an HMAC of the national subject, never
+  the national identifier itself.
 No special-nature field (PDPPL Article 16): no birth date, health, religion or demographics.
 
 Revision ID: r0017
@@ -44,7 +54,7 @@ def upgrade() -> None:
     sa.Column('expires_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('used_at', sa.DateTime(timezone=True), nullable=True),
     sa.CheckConstraint("purpose in ('verify','enrol')", name=op.f('ck_identity_mfa_challenges_purpose')),
-    sa.CheckConstraint("via in ('password','microsoft','google')", name=op.f('ck_identity_mfa_challenges_via')),
+    sa.CheckConstraint("via in ('password','microsoft','google','national_id')", name=op.f('ck_identity_mfa_challenges_via')),
     sa.ForeignKeyConstraint(['user_id'], ['identity_users.id'], name=op.f('fk_identity_mfa_challenges_user_id_identity_users'), ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_identity_mfa_challenges')),
     sa.UniqueConstraint('token_hash', name=op.f('uq_identity_mfa_challenges_token_hash'))
@@ -85,7 +95,7 @@ def upgrade() -> None:
     sa.Column('subject', sa.String(length=255), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.Column('last_used_at', sa.DateTime(timezone=True), nullable=True),
-    sa.CheckConstraint("provider in ('microsoft','google')", name=op.f('ck_identity_sso_links_provider')),
+    sa.CheckConstraint("provider in ('microsoft','google','national_id')", name=op.f('ck_identity_sso_links_provider')),
     sa.ForeignKeyConstraint(['user_id'], ['identity_users.id'], name=op.f('fk_identity_sso_links_user_id_identity_users'), ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_identity_sso_links')),
     sa.UniqueConstraint('provider', 'tenant', 'subject', name='uq_identity_sso_links_subject')
@@ -103,7 +113,7 @@ def upgrade() -> None:
     sa.Column('expires_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('used_at', sa.DateTime(timezone=True), nullable=True),
     sa.CheckConstraint("intent in ('sign_in','link')", name=op.f('ck_identity_sso_states_intent')),
-    sa.CheckConstraint("provider in ('microsoft','google')", name=op.f('ck_identity_sso_states_provider')),
+    sa.CheckConstraint("provider in ('microsoft','google','national_id')", name=op.f('ck_identity_sso_states_provider')),
     sa.ForeignKeyConstraint(['user_id'], ['identity_users.id'], name=op.f('fk_identity_sso_states_user_id_identity_users'), ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_identity_sso_states')),
     sa.UniqueConstraint('state_hash', name=op.f('uq_identity_sso_states_state_hash'))
@@ -158,11 +168,87 @@ def upgrade() -> None:
     sa.PrimaryKeyConstraint('organisation_id', 'kind', 'sourced_id', name=op.f('pk_roster_import_links'))
     )
     op.create_index(op.f('ix_roster_import_links_target_id'), 'roster_import_links', ['target_id'], unique=False)
+    # Part 2: passkeys, classroom devices and picture sign-in.
+    op.create_table('identity_passkeys',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('user_id', sa.Uuid(), nullable=False),
+    sa.Column('credential_id', sa.LargeBinary(), nullable=False),
+    sa.Column('public_key', sa.LargeBinary(), nullable=False),
+    sa.Column('sign_count', sa.BigInteger(), server_default='0', nullable=False),
+    sa.Column('transports', postgresql.JSONB(astext_type=sa.Text()), server_default='[]', nullable=False),
+    sa.Column('backed_up', sa.Boolean(), server_default='false', nullable=False),
+    sa.Column('name', sa.String(length=60), nullable=False),
+    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.Column('last_used_at', sa.DateTime(timezone=True), nullable=True),
+    sa.ForeignKeyConstraint(['user_id'], ['identity_users.id'], name=op.f('fk_identity_passkeys_user_id_identity_users'), ondelete='CASCADE'),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_identity_passkeys')),
+    sa.UniqueConstraint('credential_id', name=op.f('uq_identity_passkeys_credential_id'))
+    )
+    op.create_index(op.f('ix_identity_passkeys_user_id'), 'identity_passkeys', ['user_id'], unique=False)
+    op.create_table('identity_passkey_ceremonies',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('token_hash', sa.String(length=64), nullable=False),
+    sa.Column('purpose', sa.String(length=8), nullable=False),
+    sa.Column('challenge', sa.LargeBinary(), nullable=False),
+    sa.Column('user_id', sa.Uuid(), nullable=True),
+    sa.Column('mfa_challenge_id', sa.Uuid(), nullable=True),
+    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.Column('expires_at', sa.DateTime(timezone=True), nullable=False),
+    sa.Column('used_at', sa.DateTime(timezone=True), nullable=True),
+    sa.CheckConstraint("purpose in ('register','sign_in','verify')", name=op.f('ck_identity_passkey_ceremonies_purpose')),
+    sa.ForeignKeyConstraint(['mfa_challenge_id'], ['identity_mfa_challenges.id'], name=op.f('fk_identity_passkey_ceremonies_mfa_challenge_id_identity_mfa_challenges'), ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['user_id'], ['identity_users.id'], name=op.f('fk_identity_passkey_ceremonies_user_id_identity_users'), ondelete='CASCADE'),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_identity_passkey_ceremonies')),
+    sa.UniqueConstraint('token_hash', name=op.f('uq_identity_passkey_ceremonies_token_hash'))
+    )
+    op.create_index(op.f('ix_identity_passkey_ceremonies_user_id'), 'identity_passkey_ceremonies', ['user_id'], unique=False)
+    op.create_table('identity_class_devices',
+    sa.Column('id', sa.Uuid(), server_default=sa.text('gen_random_uuid()'), nullable=False),
+    sa.Column('organisation_id', sa.Uuid(), nullable=False),
+    sa.Column('class_id', sa.Uuid(), nullable=False),
+    sa.Column('token_hash', sa.String(length=64), nullable=False),
+    sa.Column('label', sa.String(length=60), nullable=False),
+    sa.Column('created_by', sa.Uuid(), nullable=False),
+    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.Column('expires_at', sa.DateTime(timezone=True), nullable=False),
+    sa.Column('last_used_at', sa.DateTime(timezone=True), nullable=True),
+    sa.Column('revoked_at', sa.DateTime(timezone=True), nullable=True),
+    sa.ForeignKeyConstraint(['class_id'], ['schools_classes.id'], name=op.f('fk_identity_class_devices_class_id_schools_classes'), ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_identity_class_devices_organisation_id_schools_organisations')),
+    sa.PrimaryKeyConstraint('id', name=op.f('pk_identity_class_devices')),
+    sa.UniqueConstraint('token_hash', name=op.f('uq_identity_class_devices_token_hash'))
+    )
+    op.create_index(op.f('ix_identity_class_devices_class_id'), 'identity_class_devices', ['class_id'], unique=False)
+    op.create_index(op.f('ix_identity_class_devices_organisation_id'), 'identity_class_devices', ['organisation_id'], unique=False)
+    op.create_table('identity_picture_secrets',
+    sa.Column('pupil_id', sa.Uuid(), nullable=False),
+    sa.Column('organisation_id', sa.Uuid(), nullable=False),
+    sa.Column('secret_hash', sa.String(length=255), nullable=False),
+    sa.Column('qr_hash', sa.String(length=64), nullable=True),
+    sa.Column('failed_attempts', sa.SmallInteger(), server_default='0', nullable=False),
+    sa.Column('locked_at', sa.DateTime(timezone=True), nullable=True),
+    sa.Column('issued_by', sa.Uuid(), nullable=False),
+    sa.Column('issued_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_identity_picture_secrets_organisation_id_schools_organisations')),
+    sa.ForeignKeyConstraint(['pupil_id'], ['schools_pupils.id'], name=op.f('fk_identity_picture_secrets_pupil_id_schools_pupils'), ondelete='CASCADE'),
+    sa.PrimaryKeyConstraint('pupil_id', name=op.f('pk_identity_picture_secrets')),
+    sa.UniqueConstraint('qr_hash', name=op.f('uq_identity_picture_secrets_qr_hash'))
+    )
+    op.create_index(op.f('ix_identity_picture_secrets_organisation_id'), 'identity_picture_secrets', ['organisation_id'], unique=False)
     # ### end Alembic commands ###
 
 
 def downgrade() -> None:
     # ### commands auto generated by Alembic - please adjust! ###
+    op.drop_index(op.f('ix_identity_picture_secrets_organisation_id'), table_name='identity_picture_secrets')
+    op.drop_table('identity_picture_secrets')
+    op.drop_index(op.f('ix_identity_class_devices_organisation_id'), table_name='identity_class_devices')
+    op.drop_index(op.f('ix_identity_class_devices_class_id'), table_name='identity_class_devices')
+    op.drop_table('identity_class_devices')
+    op.drop_index(op.f('ix_identity_passkey_ceremonies_user_id'), table_name='identity_passkey_ceremonies')
+    op.drop_table('identity_passkey_ceremonies')
+    op.drop_index(op.f('ix_identity_passkeys_user_id'), table_name='identity_passkeys')
+    op.drop_table('identity_passkeys')
     op.drop_index(op.f('ix_roster_import_links_target_id'), table_name='roster_import_links')
     op.drop_table('roster_import_links')
     op.drop_index(op.f('ix_roster_import_runs_organisation_id'), table_name='roster_import_runs')
