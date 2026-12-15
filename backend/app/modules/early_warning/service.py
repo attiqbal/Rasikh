@@ -17,6 +17,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.modules.contracts import safeguarding as sg
+from app.modules.contracts.privacy import log_access
 from app.modules.early_warning import pulse as pl
 from app.modules.early_warning import rules
 from app.modules.early_warning import settings as es
@@ -110,6 +111,8 @@ class EarlyWarningService:
         if not include_closed:
             stmt = stmt.where(Flag.status == "open")
         rows = list(self.db.scalars(stmt.order_by(Flag.week_start.desc(), Flag.raised_at)))
+        log_access(self.db, viewer_id=actor_id, pupil_ids=sorted({r.pupil_id for r in rows}),
+                   what="b9.early_warning", organisation_id=c.organisation_id)
         ups: dict[UUID, list[FollowUp]] = {r.id: [] for r in rows}
         if rows:
             for u in self.db.scalars(select(FollowUp).where(FollowUp.flag_id.in_(list(ups)))
@@ -150,8 +153,14 @@ class EarlyWarningService:
         """Live misconceptions in this lesson or task's answers, for class staff. Not stored,
         and not gated by `early_warning.enabled`: it is about questions, not about pupils at
         risk."""
-        self._staff(actor_id, class_id)
+        c = self._staff(actor_id, class_id)
         roster = set(self.directory.pupils_in(class_id))
         rows = [a for a in self.answers.answers(class_id, source_ref, since)
                 if a.pupil_id in roster]
-        return pl.pulse(rows, self.labels, language)
+        out = pl.pulse(rows, self.labels, language)
+        named = {UUID(p) for q in out["questions"] if q["top_wrong"]
+                 for p in q["top_wrong"]["pupil_ids"]}
+        log_access(self.db, viewer_id=actor_id, pupil_ids=sorted(named),
+                   what="b9.class_pulse", organisation_id=c.organisation_id,
+                   object_id=source_ref)
+        return out

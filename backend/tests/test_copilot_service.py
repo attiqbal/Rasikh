@@ -37,7 +37,7 @@ from app.modules.ai_gateway.provider import (
 from app.modules.contracts import ai_access
 from app.modules.contracts.ai_access import AiFeature, AiRefusal
 from app.modules.contracts.privacy import entry_for
-from app.modules.contracts.testing import fake_safeguarding
+from app.modules.contracts.testing import fake_access_log, fake_safeguarding
 from app.modules.copilot import service as cs
 from app.modules.copilot.access import SqlAiAccess
 from app.modules.copilot.models import LessonQuestion, TutorSession, TutorTurn
@@ -202,8 +202,10 @@ def world(session: Session, mail: FakeEmailSender) -> World:
               other_teacher.id, outsider.id, parent.id, g8.id, g7.id, g8b.id, pupils, young,
               task, lesson)
     real = SqlAiAccess(lambda db: (directory, schools.store))
-    with ai_access.ACCESS.override(real), fake_safeguarding() as raised:
+    with ai_access.ACCESS.override(real), fake_safeguarding() as raised, \
+            fake_access_log() as seen:
         w.raised = raised  # type: ignore[attr-defined]
+        w.seen = seen  # type: ignore[attr-defined]
         yield w
 
 
@@ -410,6 +412,29 @@ def test_teacher_reads_the_log_with_notes(world: World) -> None:
     log = w.svc.tutor_log(w.teacher, w.g8)
     assert log["pupils_by_top_level"] == {1: 1, 2: 0, 3: 0}
     assert log["sessions"][0]["turns"][0]["note"] == "I know plants need sun"
+    seen = w.seen  # type: ignore[attr-defined]
+    assert seen[-1].what == "b9.tutor_log" and seen[-1].pupil_ids == (w.pupils[0],)
+    assert seen[-1].viewer_id == w.teacher
+
+
+def test_new_pupil_features_follow_the_same_gate(world: World) -> None:
+    w = world
+    _open_up(w)
+    assert _decide(w, w.pupils[0], AiFeature.HANDWRITING_READ).reason is \
+        AiRefusal.CLASS_RESTRICTED
+    w.svc.set_class_control(w.teacher, w.g8, "handwriting_read", True, client_key="hw",
+                            now=NOW)
+    assert _decide(w, w.pupils[0], AiFeature.HANDWRITING_READ).allowed
+    # Generative AI in AI lessons never opens below Grade 8, even if an authority lowers the
+    # pupil minimum grade.
+    _set(w, "ai.pupil_min_grade", 4)
+    _set(w, "ai.pupil_needs_parent_consent", False)
+    w.svc.set_class_control(w.teacher, w.g7, "ai_subject_genai", True, client_key="g",
+                            now=NOW)
+    w.svc.set_class_control(w.teacher, w.g7, "task_tutor", True, client_key="t", now=NOW)
+    assert _decide(w, w.young[0], AiFeature.TASK_TUTOR, w.g7).allowed
+    assert _decide(w, w.young[0], AiFeature.AI_SUBJECT_GENAI, w.g7).reason is \
+        AiRefusal.UNDER_MIN_GRADE
 
 
 # ---- ask this lesson ---------------------------------------------------------------------------
@@ -417,9 +442,8 @@ def test_teacher_reads_the_log_with_notes(world: World) -> None:
 def test_answers_come_only_with_checked_citations(world: World) -> None:
     w = world
     _open_up(w)
-    r = w.svc.ask_lesson(w.schools.pupil_user_id(w.pupils[0]) if hasattr(
-        w.schools, "pupil_user_id") else w.teacher, w.pupils[0], w.g8, w.lesson,
-        "How do plants make food?", client_key="q1", now=NOW, language="ar")
+    r = w.svc.ask_lesson(w.teacher, w.pupils[0], w.g8, w.lesson, "How do plants make food?",
+                         client_key="q1", now=NOW, language="ar")
     assert r["outcome"] == "served" and r["notice"]
     assert r["citations"][0]["section_id"] == "review"
     assert r["citations"][0]["quote"] in "النباتات كائنات حية تحتاج إلى الغذاء."
@@ -525,9 +549,10 @@ def test_every_b9_pupil_table_is_registered_and_erasable(world: World) -> None:
     for t in tables:
         e = entry_for(t)
         assert e is not None and e.pupil_column == "pupil_id"
-        w.svc.db.execute(text(f"DELETE FROM {t} WHERE pupil_id = :p"), {"p": w.pupils[0]})
-        assert w.svc.db.scalar(text(f"SELECT count(*) FROM {t} WHERE pupil_id = :p"),
-                               {"p": w.pupils[0]}) == 0
+        delete = text(f"DELETE FROM {t} WHERE pupil_id = :p")  # noqa: S608 (fixed names)
+        count = text(f"SELECT count(*) FROM {t} WHERE pupil_id = :p")  # noqa: S608
+        w.svc.db.execute(delete, {"p": w.pupils[0]})
+        assert w.svc.db.scalar(count, {"p": w.pupils[0]}) == 0
 
 
 def test_logs_are_purged_after_retention(world: World) -> None:

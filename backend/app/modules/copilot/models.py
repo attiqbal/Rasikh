@@ -41,7 +41,8 @@ class ClassControl(Base):
     __tablename__ = "copilot_class_controls"
     __table_args__ = (
         UniqueConstraint("class_id", "client_key", name="uq_copilot_class_controls_client_key"),
-        CheckConstraint("feature in ('task_tutor','ask_lesson')", name="feature"),
+        CheckConstraint("feature in ('task_tutor','ask_lesson','handwriting_read',"
+                        "'ai_subject_genai')", name="feature"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()

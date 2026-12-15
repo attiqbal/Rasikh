@@ -29,7 +29,7 @@ def upgrade() -> None:
     sa.Column('set_by', sa.Uuid(), nullable=False),
     sa.Column('set_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('client_key', sa.String(length=64), nullable=False),
-    sa.CheckConstraint("feature in ('task_tutor','ask_lesson')", name=op.f('ck_copilot_class_controls_feature')),
+    sa.CheckConstraint("feature in ('task_tutor','ask_lesson','handwriting_read','ai_subject_genai')", name=op.f('ck_copilot_class_controls_feature')),
     sa.ForeignKeyConstraint(['organisation_id'], ['schools_organisations.id'], name=op.f('fk_copilot_class_controls_organisation_id_schools_organisations')),
     sa.ForeignKeyConstraint(['set_by'], ['identity_users.id'], name=op.f('fk_copilot_class_controls_set_by_identity_users')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_copilot_class_controls')),

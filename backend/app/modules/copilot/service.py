@@ -40,6 +40,7 @@ from app.modules.ai_gateway.feedback_drafts import mask_work, mentions_harm
 from app.modules.ai_gateway.provider import AIProvider
 from app.modules.contracts import safeguarding as sg
 from app.modules.contracts.ai_access import AiDecision, AiFeature, ai_allowed
+from app.modules.contracts.privacy import log_access
 from app.modules.copilot import access
 from app.modules.copilot import settings as cs
 from app.modules.copilot.features import notice
@@ -198,7 +199,7 @@ class CopilotService:
                                "parent_consent_needed":
                                    self.setting(cs.PUPIL_PARENT_CONSENT.key, class_id) is True,
                                "model": self._model_ok(class_id) or "ok", "features": {}}
-        for f in (AiFeature.TASK_TUTOR, AiFeature.ASK_LESSON, AiFeature.COPILOT):
+        for f in (*access.CLASS_FEATURES, AiFeature.COPILOT):
             d = self._decide(class_id, None, f)
             ctl = (access.class_control(self.db, c.organisation_id, class_id, f.value)
                    if f in access.CLASS_FEATURES else None)
@@ -216,7 +217,8 @@ class CopilotService:
                           ) -> ClassControl:
         c = self._require_staff(actor_id, class_id)
         if feature not in {f.value for f in access.CLASS_FEATURES}:
-            raise Refused("feature must be task_tutor or ask_lesson")
+            raise Refused("feature must be one of " + ", ".join(
+                f.value for f in access.CLASS_FEATURES))
         old = self.db.scalar(select(ClassControl).where(
             ClassControl.class_id == class_id, ClassControl.client_key == client_key))
         if old is not None:
@@ -426,6 +428,8 @@ class CopilotService:
             for t in self.db.scalars(select(TutorTurn).where(TutorTurn.session_id.in_(ids))
                                      .order_by(TutorTurn.created_at)):
                 turns[t.session_id].append(t)
+        log_access(self.db, viewer_id=actor_id, pupil_ids=sorted({s.pupil_id for s in sessions}),
+                   what="b9.tutor_log", organisation_id=c.organisation_id)
         levels = {1: 0, 2: 0, 3: 0}
         for s in sessions:
             if s.top_level in levels:
@@ -535,7 +539,10 @@ class CopilotService:
                       LessonQuestion.organisation_id, [c.organisation_id])
         if lesson_id is not None:
             stmt = stmt.where(LessonQuestion.lesson_id == lesson_id)
-        rows = self.db.scalars(stmt.order_by(LessonQuestion.created_at.desc()).limit(500))
+        rows = list(self.db.scalars(stmt.order_by(LessonQuestion.created_at.desc()).limit(500)))
+        log_access(self.db, viewer_id=actor_id,
+                   pupil_ids=sorted({r.pupil_id for r in rows if r.pupil_id}),
+                   what="b9.lesson_questions", organisation_id=c.organisation_id)
         return [{**_question_json(r, r.language), "pupil_id": str(r.pupil_id),
                  "question": r.question} for r in rows]
 
