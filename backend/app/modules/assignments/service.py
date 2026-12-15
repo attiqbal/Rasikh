@@ -365,6 +365,10 @@ class AssignmentsService:
         self.db.delete(a)
         self.db.flush()
 
+    def class_grade(self, actor_id: UUID, class_id: UUID) -> int:
+        """The grade of a class its staff are setting work for (for the standards picker)."""
+        return require_staff(self.directory, actor_id, class_id).grade
+
     def homework_load(self, a: Assignment) -> dict[UUID, int]:
         """Pupils of the class whose homework due on the same day would pass the daily cap."""
         due_on = workload.local_day(a.due_at)

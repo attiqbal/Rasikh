@@ -107,6 +107,26 @@ def _criteria(body: RubricIn) -> list[dict[str, Any]]:
     return [c.model_dump(mode="json") for c in body.criteria]
 
 
+@router.get("/labels")
+def labels(who: Me, db: Db,
+           ids: Annotated[list[UUID], Query(max_length=100)]) -> dict[str, dict[str, Any]]:
+    """Code and Arabic/English text of curriculum standards, for screens (public curriculum
+    content; signed-in users only)."""
+    del who
+    return SqlStandardsService(db).labels(ids)
+
+
+@router.get("/classes/{class_id}/standards")
+def class_standards(class_id: UUID, who: Me, b3: B3Dep, db: Db) -> list[dict[str, Any]]:
+    """The standards a class's teacher can tag work with: every framework's standards for the
+    class's grade, placeholder ones labelled by provenance."""
+    grade = call(lambda: b3.assignments.class_grade(who.user.id, class_id))
+    svc = SqlStandardsService(db)
+    return [{"id": str(s.id), "subject": f.subject, "code": s.code, "text_ar": s.title_ar,
+             "text_en": s.title_en, "grade": s.grade, "provenance": f.provenance.value}
+            for f in svc.frameworks() for s in svc.standards_for(f.id, grade)]
+
+
 @router.get("/schools/{org_id}/rubrics")
 def rubrics(org_id: UUID, who: Me, b3: B3Dep) -> list[dict[str, Any]]:
     return [rubric_json(r) for r in call(lambda: b3.assignments.rubrics(who.user.id, org_id))]
