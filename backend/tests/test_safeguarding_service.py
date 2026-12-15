@@ -10,6 +10,7 @@ follow the draft-ready-submitted-approved path with the ministry steps for vouch
 """
 
 import uuid
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 
@@ -20,8 +21,8 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.core.email import FakeEmailSender
+from app.modules.contracts import privacy, testing
 from app.modules.contracts import safeguarding as contract
-from app.modules.contracts import testing
 from app.modules.contracts.privacy import entry_for
 from app.modules.identity.models import User
 from app.modules.identity.service import IdentityService
@@ -59,6 +60,26 @@ class World:
     parent: uuid.UUID
     pupils: list[uuid.UUID]
     other_pupil: uuid.UUID
+
+
+@dataclass
+class FakeAccessLog:
+    """Stands in for B0's privacy access log until its implementation lands."""
+
+    seen: list[tuple[uuid.UUID, tuple[uuid.UUID, ...], str]]
+
+    def log_access(self, db: Session, *, viewer_id: uuid.UUID,
+                   pupil_ids: "list[uuid.UUID] | tuple[uuid.UUID, ...]", what: str,
+                   organisation_id: uuid.UUID | None = None,
+                   object_id: uuid.UUID | None = None) -> None:
+        self.seen.append((viewer_id, tuple(pupil_ids), what))
+
+
+@pytest.fixture(autouse=True)
+def access_log() -> Iterator[FakeAccessLog]:
+    fake = FakeAccessLog([])
+    with privacy.ACCESS_LOG.override(fake):  # type: ignore[arg-type]
+        yield fake
 
 
 def _user(db: Session, role: str = "guardian") -> User:
@@ -417,7 +438,14 @@ def test_a_school_approves_its_own_non_voucher_plans(w: World) -> None:
                                  client_key="s3")["status"] == "approved"
 
 
-def test_class_teachers_see_goals_and_accommodations_of_an_agreed_plan(w: World) -> None:
+def test_case_views_stay_out_of_the_family_access_log(w: World,
+                                                     access_log: FakeAccessLog) -> None:
+    w.svc.case(w.welfare, _raise(w), T0)
+    assert access_log.seen == []
+
+
+def test_class_teachers_see_goals_and_accommodations_of_an_agreed_plan(
+        w: World, access_log: FakeAccessLog) -> None:
     pid = _plan(w, voucher=False)
     with pytest.raises(NotFound):
         w.svc.plan(w.teacher, pid)  # draft: not yet
@@ -425,6 +453,7 @@ def test_class_teachers_see_goals_and_accommodations_of_an_agreed_plan(w: World)
     w.svc.set_plan_status(w.welfare, pid, "ready", now=T0, client_key="s1")
     view = w.svc.plan(w.teacher, pid)
     assert view["view"] == "teaching" and set(view["sections"]) == {"goals", "accommodations"}
+    assert access_log.seen[-1] == (w.teacher, (w.pupils[0],), "b6.individualPlan")
     assert "need_area" not in view
     for who in (w.colleague, w.outsider, w.parent, w.authority):
         with pytest.raises(NotFound):

@@ -26,6 +26,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.modules.contracts import notify
+from app.modules.contracts.privacy import log_access
 from app.modules.contracts.safeguarding import ExcerptRef, FlagReason, FlagReceipt, FlagSource
 from app.modules.policy import loader
 from app.modules.policy.registry import REGISTRY, Value
@@ -388,7 +389,10 @@ class SafeguardingService:
     # ---- one case --------------------------------------------------------------------------
 
     def case(self, actor_id: UUID, concern_id: UUID, now: datetime) -> dict[str, Any]:
-        """The full case. Every opening is written to the access log."""
+        """The full case. Every opening is written to this module's own access log, which only
+        the welfare team reads. Case views are deliberately not sent to B0's family-facing
+        "who saw my child's data" log: a parent seeing "welfare team opened a safeguarding
+        case" could warn the person a child needs protecting from."""
         c, a = self._case(actor_id, concern_id, now)
         self.db.add(AccessLog(concern_id=c.id, organisation_id=c.organisation_id,
                               person_id=actor_id, at=now, why=a.why))
@@ -763,6 +767,8 @@ class SafeguardingService:
 
     def plan(self, actor_id: UUID, plan_id: UUID) -> dict[str, Any]:
         p, how = self._plan(actor_id, plan_id)
+        log_access(self.db, viewer_id=actor_id, pupil_ids=[p.pupil_id],
+                   what="b6.individualPlan", organisation_id=p.organisation_id, object_id=p.id)
         out = self._plan_view(p, how)
         if how == "full":
             events = self.db.scalars(select(m.PlanEvent).where(m.PlanEvent.plan_id == p.id)
@@ -784,6 +790,9 @@ class SafeguardingService:
             except NotFound:
                 continue
             out.append(self._plan_view(p, how))
+        if out:
+            log_access(self.db, viewer_id=actor_id, pupil_ids=[pupil_id],
+                       what="b6.individualPlans", organisation_id=org)
         return out
 
     def plan_export(self, actor_id: UUID, plan_id: UUID) -> dict[str, Any]:
@@ -792,6 +801,9 @@ class SafeguardingService:
         p, how = self._plan(actor_id, plan_id)
         if how != "full":
             raise NotFound("plan")
+        log_access(self.db, viewer_id=actor_id, pupil_ids=[p.pupil_id],
+                   what="b6.individualPlanExport", organisation_id=p.organisation_id,
+                   object_id=p.id)
         names = self.directory.pupil_names(p.organisation_id, [p.pupil_id])
         return {"format_key": p.format_key,
                 "placeholder_format": p.format_key in formats.PLACEHOLDER_FORMATS,

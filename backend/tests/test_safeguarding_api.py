@@ -14,7 +14,13 @@ from app.modules.contracts import testing
 from app.modules.identity import security
 from app.modules.identity.models import User
 from app.modules.learning_loop.api import get_clock
-from tests.test_safeguarding_service import SUMMARY, T0, World, world  # noqa: F401
+from tests.test_safeguarding_service import (  # noqa: F401
+    SUMMARY,
+    T0,
+    World,
+    access_log,
+    world,
+)
 
 API = "/api/v1/safeguarding"
 PASSWORD = "correct horse battery staple"  # noqa: S105 - test password
