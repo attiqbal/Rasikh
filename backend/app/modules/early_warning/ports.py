@@ -13,6 +13,18 @@ from typing import Protocol
 from uuid import UUID
 
 from app.modules.early_warning.rules import PupilSignals
+from app.modules.policy.store import ScopeChain
+from app.modules.schools.service import SchoolClass
+from app.modules.tenancy.memberships import Membership
+
+
+class Directory(Protocol):
+    """WS3's schools directory (`learner_intelligence.ports.SchoolsProfileDirectory`)."""
+
+    def memberships_for(self, person_id: UUID) -> Sequence[Membership]: ...
+    def school_class(self, class_id: UUID) -> SchoolClass | None: ...
+    def scope_chain(self, class_id: UUID) -> ScopeChain: ...
+    def pupils_in(self, class_id: UUID) -> Sequence[UUID]: ...
 
 
 class SignalSource(Protocol):

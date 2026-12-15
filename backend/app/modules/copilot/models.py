@@ -219,6 +219,33 @@ class CopilotDraft(Base):
     decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+
+class CopilotJob(Base):
+    """A multi-step copilot job (e.g. a week's pack: lesson plan, differentiated task, parent
+    message). Proposed first with its steps shown; nothing is sent to a model until the teacher
+    signs it off. Each step's output is an ordinary draft the teacher still edits and uses."""
+
+    __tablename__ = "copilot_jobs"
+    __table_args__ = (
+        UniqueConstraint("teacher_id", "client_key", name="uq_copilot_jobs_client_key"),
+        CheckConstraint("status in ('proposed','done','cancelled')", name="status"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORGS), index=True)
+    class_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
+    teacher_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS), index=True)
+    client_key: Mapped[str] = mapped_column(String(64))
+    template: Mapped[str] = mapped_column(String(24))
+    language: Mapped[str] = mapped_column(String(2))
+    subject: Mapped[str] = mapped_column(String(32))
+    standard_ids: Mapped[list[str]] = mapped_column(JSONB)
+    notes: Mapped[str] = mapped_column(Text)  # masked
+    steps: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+    status: Mapped[str] = mapped_column(String(10))
+    proposed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    signed_off_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
 # PDPPL export and erase (contracts.privacy). Erase runs in reverse registration order, so a
 # session's turns go before the session.
 register_personal_data("copilot_pupil_consents", "pupil_id")
@@ -234,4 +261,5 @@ classify("copilot_pupil_consents", C3, "until the pupil is erased")
 classify("copilot_tutor_sessions", C3, "until its last turn expires (ai.pupil_log_days)")
 classify("copilot_tutor_turns", C3, "ai.pupil_log_days (180 by default), then deleted")
 classify("copilot_lesson_questions", C3, "ai.pupil_log_days (180 by default), then deleted")
+classify("copilot_jobs", C3, "kept with the teacher's account; notes masked, no pupil ids")
 classify("copilot_drafts", C3, "kept with the teacher's account; notes masked, no pupil ids")

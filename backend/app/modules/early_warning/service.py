@@ -8,7 +8,7 @@
   pointer to this flag, by the member of staff, never automatically.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 from uuid import UUID
@@ -17,10 +17,11 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.modules.contracts import safeguarding as sg
+from app.modules.early_warning import pulse as pl
 from app.modules.early_warning import rules
 from app.modules.early_warning import settings as es
 from app.modules.early_warning.models import Flag, FollowUp
-from app.modules.early_warning.ports import SignalSource
+from app.modules.early_warning.ports import Directory, SignalSource
 from app.modules.policy import loader
 from app.modules.policy.resolve import resolve
 from app.modules.policy.store import SettingStore
@@ -51,9 +52,11 @@ def week_start(now: datetime) -> date:
 @dataclass
 class EarlyWarningService:
     db: Session
-    directory: Any  # memberships_for, school_class, scope_chain, pupils_in
+    directory: Directory
     settings_store: SettingStore
     signals: SignalSource
+    answers: pl.AnswerFeed = field(default_factory=pl.NoAnswers)
+    labels: pl.MisconceptionLabels = field(default_factory=pl.NoLabels)
 
     def _staff(self, actor_id: UUID, class_id: UUID) -> SchoolClass:
         c = self.directory.school_class(class_id)
@@ -140,3 +143,14 @@ class EarlyWarningService:
                           sg.ExcerptRef("b9.early_warning_flag", f.id),
                           organisation_id=f.organisation_id, raised_by=actor_id)
         return u
+
+    def class_pulse(self, actor_id: UUID, class_id: UUID, source_ref: UUID, since: datetime,
+                    language: str) -> dict[str, Any]:
+        """Live misconceptions in this lesson or task's answers, for class staff. Not stored,
+        and not gated by `early_warning.enabled`: it is about questions, not about pupils at
+        risk."""
+        self._staff(actor_id, class_id)
+        roster = set(self.directory.pupils_in(class_id))
+        rows = [a for a in self.answers.answers(class_id, source_ref, since)
+                if a.pupil_id in roster]
+        return pl.pulse(rows, self.labels, language)

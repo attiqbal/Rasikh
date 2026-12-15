@@ -73,6 +73,10 @@ class Settings(BaseSettings):
     # turn is answered by the built-in tutor until tomorrow. 0 = no guard.
     ai_daily_token_budget: int = 2_000_000
     ai_timeout_s: float = 8.0
+    # B9: true only when the configured model runs in Qatar (e.g. a Doha cloud region). Otherwise
+    # Rasikh sends pupils' words to a model only where the authority has recorded the PDPPL
+    # permission to process children's data outside Qatar (feedback.ai_transfer_permitted).
+    ai_model_in_qatar: bool = False
     # Database pool per worker. The AI call runs while a connection is held, so give the pool
     # room for a provider slowdown.
     db_pool_size: int = 10

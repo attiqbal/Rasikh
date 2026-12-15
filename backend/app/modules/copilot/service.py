@@ -46,6 +46,7 @@ from app.modules.copilot.features import notice
 from app.modules.copilot.models import (
     ClassControl,
     CopilotDraft,
+    CopilotJob,
     LessonQuestion,
     PupilAiConsent,
     TaskAiSetting,
@@ -76,6 +77,12 @@ MAX_NOTE = th.MAX_NOTE_CHARS
 MAX_QUESTION = la.MAX_QUESTION_CHARS
 LIGHT_EDIT = 0.2
 AI_OUTCOMES = ("served", "fell_back")  # turns where a model was called
+# Multi-step copilot jobs: fixed templates (code decides the steps, never a model).
+JOB_TEMPLATES: dict[str, tuple[str, ...]] = {
+    "lesson_and_task": ("lesson_plan", "differentiated_task"),
+    "week_pack": ("lesson_plan", "differentiated_task", "parent_message"),
+    "parent_week": ("parent_message",),
+}
 
 # Shown instead of any AI reply when a pupil's words may disclose harm. Qatar: 999 is the
 # emergency number. The welfare team is told through the safeguarding queue.
@@ -493,12 +500,11 @@ class CopilotService:
             return out
         row.closest_section = la.closest_section(sections, masked)
         why_not = self._model_ok(class_id)
-        if why_not is not None:
-            return done("fell_back", why_not)
+        if why_not is not None or self.provider is None:
+            return done("fell_back", why_not or "no_provider")
         if self._questions_today(asker_id, now) >= self._int(cs.QUESTIONS_PER_DAY.key,
                                                              class_id):
             return done("capped", "daily_cap")
-        assert self.provider is not None
         brief = la.LessonBrief(language=lang, grade=c.grade, title=lesson.title,
                                sections=sections, question=masked)
         res = la.answer_question(self.provider, brief)
@@ -619,6 +625,65 @@ class CopilotService:
             .order_by(CopilotDraft.requested_at.desc()).limit(100))
         return [draft_json(r) for r in rows]
 
+    # ---- copilot jobs: several drafts after one sign-off ----------------------------------
+
+    def propose_job(self, teacher_id: UUID, class_id: UUID, template: str, *, client_key: str,
+                    now: datetime, language: str, subject: str, standard_ids: Sequence[UUID],
+                    notes: str) -> CopilotJob:
+        """Show the teacher the steps a job will take. Nothing is sent to a model yet."""
+        c = self._require_staff(teacher_id, class_id)
+        old = self.db.scalar(select(CopilotJob).where(
+            CopilotJob.teacher_id == teacher_id, CopilotJob.client_key == client_key))
+        if old is not None:
+            return old
+        if template not in JOB_TEMPLATES:
+            raise Refused(f"template must be one of {tuple(JOB_TEMPLATES)}")
+        if language not in LANGS:
+            raise Refused("language must be ar or en")
+        masked, _ = cd.mask_notes(notes.strip())
+        job = CopilotJob(organisation_id=c.organisation_id, class_id=class_id,
+                         teacher_id=teacher_id, client_key=client_key, template=template,
+                         language=language, subject=subject.strip()[:32],
+                         standard_ids=[str(x) for x in standard_ids][:8], notes=masked,
+                         steps=[{"kind": k, "status": "waiting", "draft_id": None}
+                                for k in JOB_TEMPLATES[template]],
+                         status="proposed", proposed_at=now)
+        self.db.add(job)
+        self.db.flush()
+        return job
+
+    def _own_job(self, teacher_id: UUID, job_id: UUID) -> CopilotJob:
+        job = self.db.get(CopilotJob, job_id)
+        if job is None or job.teacher_id != teacher_id:
+            raise NotFound("job")
+        return job
+
+    def sign_off_job(self, teacher_id: UUID, job_id: UUID, now: datetime) -> CopilotJob:
+        """The teacher signs off: each step runs in order and leaves a draft for them to edit.
+        Signing off again returns the finished job (idempotent)."""
+        job = self._own_job(teacher_id, job_id)
+        if job.status != "proposed":
+            return job
+        steps = []
+        for i, step in enumerate(job.steps):
+            d = self.request_draft(teacher_id, job.class_id, step["kind"],
+                                   client_key=f"job:{job.id}:{i}", now=now,
+                                   language=job.language, subject=job.subject,
+                                   standard_ids=[UUID(x) for x in job.standard_ids],
+                                   notes=job.notes)
+            steps.append({"kind": step["kind"], "status": d.status, "reason": d.reason,
+                          "draft_id": str(d.id)})
+        job.steps, job.status, job.signed_off_at = steps, "done", now
+        self.db.flush()
+        return job
+
+    def cancel_job(self, teacher_id: UUID, job_id: UUID) -> CopilotJob:
+        job = self._own_job(teacher_id, job_id)
+        if job.status == "proposed":
+            job.status = "cancelled"
+            self.db.flush()
+        return job
+
     # ---- MCIT: compute and outcome reporting -----------------------------------------------
 
     def usage(self, actor_id: UUID, class_id: UUID, since: datetime) -> dict[str, Any]:
@@ -684,6 +749,12 @@ def _question_json(r: LessonQuestion, language: str) -> dict[str, Any]:
             "notice": notice("ask_lesson", language) if served else None}
 
 
+def job_json(j: CopilotJob) -> dict[str, Any]:
+    return {"id": str(j.id), "template": j.template, "status": j.status, "steps": j.steps,
+            "language": j.language, "proposed_at": j.proposed_at,
+            "signed_off_at": j.signed_off_at}
+
+
 def draft_json(r: CopilotDraft) -> dict[str, Any]:
     return {"id": str(r.id), "kind": r.kind, "language": r.language, "status": r.status,
             "reason": r.reason, "draft": r.draft, "draft_text": r.draft_text,
@@ -696,10 +767,12 @@ def draft_json(r: CopilotDraft) -> dict[str, Any]:
 
 def purge_expired(db: Session, at: datetime) -> dict[str, int]:
     """Delete pupils' hint and question logs past their retention date (nightly job)."""
-    n1 = db.execute(delete(TutorTurn).where(TutorTurn.expires_at < at)).rowcount
+    def run(stmt: Any) -> int:
+        return int(getattr(db.execute(stmt), "rowcount", 0) or 0)
+
+    n1 = run(delete(TutorTurn).where(TutorTurn.expires_at < at))
     empty = select(TutorTurn.id).where(TutorTurn.session_id == TutorSession.id).exists()
-    n2 = db.execute(delete(TutorSession).where(~empty)).rowcount
-    n3 = db.execute(delete(LessonQuestion).where(LessonQuestion.expires_at < at)).rowcount
+    n2 = run(delete(TutorSession).where(~empty))
+    n3 = run(delete(LessonQuestion).where(LessonQuestion.expires_at < at))
     db.flush()
-    return {"tutor_turns": int(n1 or 0), "tutor_sessions": int(n2 or 0),
-            "lesson_questions": int(n3 or 0)}
+    return {"tutor_turns": n1, "tutor_sessions": n2, "lesson_questions": n3}

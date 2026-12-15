@@ -15,6 +15,10 @@ SETTINGS_MODULES = (
     "app.modules.readiness.settings",
     "app.modules.feedback.settings",
     "app.modules.national.settings",
+    # ---- B9 ----
+    "app.modules.copilot.settings",
+    "app.modules.early_warning.settings",
+    # ---- end B9 ----
 )
 
 

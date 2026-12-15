@@ -8,7 +8,7 @@ their own provider.
 
 import json
 import re
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from app.modules.ai_gateway.provider import ProviderRequest
@@ -58,6 +58,7 @@ def _copilot(user: str, lang: str) -> str:
     kind = user.split("KIND: ", 1)[-1].split("\n", 1)[0].strip()
     std = user.split("STANDARDS:\n", 1)[-1].split("\n", 1)[0].lstrip("- ").strip()
     topic = std.split(":", 1)[-1].strip() or ("the standard" if lang == "en" else "المعيار")
+    body: dict[str, Any]
     if kind == "lesson_plan":
         if lang == "ar":
             parts = [("review", "مراجعة", "ثلاثة أسئلة قصيرة عن الدرس السابق، يجيب عنها الجميع."),
