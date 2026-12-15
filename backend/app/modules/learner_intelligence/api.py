@@ -19,6 +19,12 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.api.deps import Principal, check_origin, current_principal, get_db
+from app.modules.evidence_pack.ports import (
+    SchoolsEvidenceDirectory,
+    SchoolsPupilConsent,
+    SqlStandardsLookup,
+)
+from app.modules.evidence_pack.service import EvidenceService
 from app.modules.learner_intelligence import service as prof
 from app.modules.learner_intelligence.ports import SchoolsProfileDirectory, SqlStandardsInfo
 from app.modules.learning_loop import service as loop
@@ -35,8 +41,13 @@ LoopDep = Annotated[loop.LearningLoopService, Depends(get_loop)]
 
 
 def get_profile(db: Db, schools: SchoolsDep, lp: LoopDep) -> prof.LearnerProfileService:
+    # B7: supervised and oral evidence (and other streams' reported evidence) in the profile.
+    teacher_evidence = EvidenceService(
+        db, SchoolsEvidenceDirectory(schools), schools.store, SchoolsPupilConsent(db),
+        SqlStandardsLookup(SqlStandardsService(db)))
     return prof.LearnerProfileService(db, SchoolsProfileDirectory(schools), schools.store, lp,
-                                      SqlStandardsInfo(SqlStandardsService(db)))
+                                      SqlStandardsInfo(SqlStandardsService(db)),
+                                      teacher_evidence=teacher_evidence)
 
 
 Svc = Annotated[prof.LearnerProfileService, Depends(get_profile)]

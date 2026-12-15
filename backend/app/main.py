@@ -65,6 +65,11 @@ app.include_router(loop_router)
 app.include_router(reports_router)
 app.include_router(profile_router)
 app.include_router(thinking_router)
+# --- B7 (evidence pack) ---
+from app.modules.evidence_pack.api import router as evidence_router  # noqa: E402
+
+app.include_router(evidence_router)
+# --- end B7 ---
 
 
 @app.get("/api/v1/health")

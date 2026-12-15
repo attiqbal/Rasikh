@@ -7,7 +7,7 @@
 """
 
 from collections.abc import Iterable, Sequence
-from typing import Protocol
+from typing import Any, Protocol
 from uuid import UUID
 
 from app.modules.learning_loop.ports import Directory as LoopDirectory
@@ -33,6 +33,17 @@ class SchoolsProfileDirectory(SchoolsDirectory):
 
     def is_parent_of(self, parent_id: UUID, pupil_id: UUID) -> bool:
         return any(c.id == pupil_id for c in self.schools.children_of(parent_id))
+
+
+class TeacherEvidence(Protocol):
+    """Reported evidence (supervised, oral, teacher marks, projects) for the profile: B7's
+    `EvidenceService`. Optional: without it the profile shows study aids only."""
+
+    def profile_entries(self, org: UUID, class_id: UUID, pupil_id: UUID, subject: str,
+                        audience: str) -> list[dict[str, Any]] | None: ...
+
+    def class_profile_evidence(self, actor_id: UUID, class_id: UUID, subject: str
+                               ) -> dict[str, list[dict[str, Any]]]: ...
 
 
 class StandardsInfo(Protocol):

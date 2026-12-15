@@ -28,7 +28,7 @@ from sqlalchemy.orm import Session
 from app.modules.learner_intelligence import focus as focus_rule
 from app.modules.learner_intelligence import groups, growth, mastery, signals
 from app.modules.learner_intelligence.models import FocusDraw, MasterySnapshot, Suggestion
-from app.modules.learner_intelligence.ports import Directory, StandardsInfo
+from app.modules.learner_intelligence.ports import Directory, StandardsInfo, TeacherEvidence
 from app.modules.learning_loop import bands, wellbeing
 from app.modules.learning_loop.service import (
     CheckResult,
@@ -68,6 +68,8 @@ class LearnerProfileService:
     settings_store: SettingStore
     loop: LearningLoopService
     standards: StandardsInfo
+    # B7: reported evidence from supervised and oral checks and other streams (optional).
+    teacher_evidence: TeacherEvidence | None = None
 
     # ---- authorisation (invariant 7) -------------------------------------------------------
 
@@ -413,6 +415,9 @@ class LearnerProfileService:
             },
             "note": STUDY_AID_NOTE, "placeholder_note": _placeholder(profile),
             "locally_configured": list(local),
+            "teacher_evidence": (self.teacher_evidence.profile_entries(
+                c.organisation_id, c.id, pupil_id, subject, audience)
+                if self.teacher_evidence is not None else None),
         }
 
     def _standards(self, org: UUID, pupil_id: UUID, profile: bands.BandProfile, subject: str
@@ -508,6 +513,8 @@ class LearnerProfileService:
                         "signals": signals.SIGNALS_VERSION},
             "note": STUDY_AID_NOTE, "placeholder_note": _placeholder(profile),
             "locally_configured": list(local),
+            "teacher_evidence": (self.teacher_evidence.class_profile_evidence(
+                actor_id, class_id, subject) if self.teacher_evidence is not None else None),
         }
 
     def _recheck_history(self, org: UUID, pupils: Sequence[UUID], profile: bands.BandProfile,
