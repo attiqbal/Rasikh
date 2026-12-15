@@ -20,6 +20,7 @@ from app.modules.scoring import models as scoring_models
 from app.modules.standards import models as standards_models
 from app.modules.study_planner import models as study_planner_models
 from app.modules.thinking_skills import models as thinking_skills_models
+from app.modules.timetable import models as timetable_models
 
 __all__ = [
     "ai_gateway_models",
@@ -42,4 +43,5 @@ __all__ = [
     "standards_models",
     "study_planner_models",
     "thinking_skills_models",
+    "timetable_models",  # B1
 ]

@@ -25,6 +25,9 @@ from app.modules.standards.api import router as standards_router
 from app.modules.study_planner.api import router as study_plan_router
 from app.modules.thinking_skills.api import router as thinking_router
 
+# ---- Rasikh 2031 stream routers (append only, one line per stream) ----
+from app.modules.timetable.api import router as timetable_router  # B1  # noqa: E402
+
 _dev = get_settings().env == "development"
 # The interactive docs list every admin and billing endpoint: only in development.
 app = FastAPI(title="Examutor API", version="0.1.0",
@@ -65,6 +68,8 @@ app.include_router(loop_router)
 app.include_router(reports_router)
 app.include_router(profile_router)
 app.include_router(thinking_router)
+# ---- Rasikh 2031 stream routers (append only) ----
+app.include_router(timetable_router)  # B1
 
 
 @app.get("/api/v1/health")

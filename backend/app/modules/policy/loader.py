@@ -15,6 +15,8 @@ SETTINGS_MODULES = (
     "app.modules.readiness.settings",
     "app.modules.feedback.settings",
     "app.modules.national.settings",
+    # ---- Rasikh 2031 streams: one catalogue file each (append only) ----
+    "app.modules.policy.catalogue_b1",  # B1 timetable
 )
 
 
