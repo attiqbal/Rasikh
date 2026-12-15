@@ -27,6 +27,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.modules.contracts.privacy import log_access
 from app.modules.curriculum import exams
 from app.modules.exam_prep.models import Enrolment
 from app.modules.identity.models import User
@@ -194,6 +195,8 @@ class ExamPrepService:
         by_pupil: dict[UUID, list[str]] = {}
         for r in rows:
             by_pupil.setdefault(r.pupil_id, []).append(r.exam_code)
+        log_access(self.db, viewer_id=actor.person_id, pupil_ids=pupils, what="b10.exam_prep_class",
+                   organisation_id=c.organisation_id, object_id=class_id)
         return sorted(({"pupil_id": str(p), "name": names.get(p, ""),
                         "exams": sorted(by_pupil.get(p, []))} for p in pupils),
                       key=lambda d: str(d["name"]))

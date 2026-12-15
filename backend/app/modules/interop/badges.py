@@ -29,6 +29,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.modules.contracts.evidence import EvidenceSource, is_reported_evidence
+from app.modules.contracts.privacy import log_access
 from app.modules.identity.models import User
 from app.modules.interop import case
 from app.modules.interop.access import Access, NotFound, Refused
@@ -164,9 +165,9 @@ class BadgeService:
 
     # ---- the learner passport ------------------------------------------------------------
 
-    def _may_read(self, user: User, pupil_id: UUID) -> UUID:
+    def _may_read(self, user: User, pupil_id: UUID, what: str) -> UUID:
         """The pupil's school, if `user` is the pupil, their linked parent, or staff of their
-        school; NotFound otherwise."""
+        school (staff views are logged for the privacy view); NotFound otherwise."""
         pupil = self.access.schools.live_pupil(pupil_id)
         if pupil is None:
             raise NotFound
@@ -176,13 +177,15 @@ class BadgeService:
         if any(c.id == pupil_id for c in self.access.schools.children_of(user.id)):
             return pupil.organisation_id
         if self.access.actor(user).is_staff_of(pupil.organisation_id):
+            log_access(self.db, viewer_id=user.id, pupil_ids=[pupil_id], what=what,
+                       organisation_id=pupil.organisation_id)
             return pupil.organisation_id
         raise NotFound
 
     def passport(self, user: User, pupil_id: UUID) -> list[dict[str, Any]]:
         """The learner passport: the pupil's live badges, for the pupil, their linked parent or
         their school's staff. Ordered by date; never compared with anyone else's."""
-        self._may_read(user, pupil_id)
+        self._may_read(user, pupil_id, "b10.learner_passport")
         rows = self.db.execute(
             select(BadgeAward, BadgeAchievement)
             .join(BadgeAchievement, BadgeAchievement.id == BadgeAward.achievement_id)
@@ -197,7 +200,7 @@ class BadgeService:
         row = self.db.get(BadgeAward, award_id)
         if row is None or row.revoked_at is not None:
             raise NotFound
-        self._may_read(user, row.pupil_id)
+        self._may_read(user, row.pupil_id, "b10.badge_credential")
         payload = self.credential_json(row)
         return jwt.encode({**payload, "iss": payload["issuer"]["id"], "jti": payload["id"],
                            "nbf": int(row.awarded_at.timestamp()),
