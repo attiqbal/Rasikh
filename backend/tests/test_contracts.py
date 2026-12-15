@@ -135,3 +135,13 @@ def test_fake_tag_store_replaces_the_set() -> None:
         assert tag_store(None).objects_tagged("b2.lesson", a) == []  # type: ignore[arg-type]
         with pytest.raises(UnknownStandard):
             tag_object(None, "b2.lesson", oid, [StandardTag(fw, "NOPE")])  # type: ignore[arg-type]
+
+
+def test_classification_needs_a_retention_rule() -> None:
+    privacy.classify("b0_test_c", privacy.Classification.C3, "erased with the pupil")
+    assert privacy.classification_of("b0_test_c").level == "C3"  # type: ignore[union-attr]
+    with pytest.raises(ValueError):
+        privacy.classify("b0_test_c", privacy.Classification.C1, "erased with the pupil")
+    with pytest.raises(ValueError):
+        privacy.classify("b0_test_d", privacy.Classification.C1, " ")
+    privacy._CLASSES.pop("b0_test_c")
