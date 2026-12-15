@@ -39,6 +39,7 @@ export default function ClassPage({ params }: { params: Promise<{ id: string }> 
         <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{klass.name}</h1>
         <p className="mt-2 text-muted-foreground">{t("school.gradeYear", { grade: klass.grade, year: klass.academic_year })}</p>
         <Link href={`/app/school/class/${id}/learning`} className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary underline">{t("rasikh.teacher.openLearning")}</Link>
+        {/* B7 */}<Link href={`/app/school/class/${id}/evidence`} className="ms-4 mt-3 inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b7.class.link")}</Link>
       </div>
       <ErrorNote message={error} />
 
