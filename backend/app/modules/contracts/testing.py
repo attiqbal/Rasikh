@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 
-from app.modules.contracts import ai_access, evidence, files, notify, safeguarding
+from app.modules.contracts import ai_access, evidence, files, notify, safeguarding, standards_tags
 
 if TYPE_CHECKING:
     from sqlalchemy.orm import Session
@@ -204,3 +204,47 @@ def fake_file_store() -> Iterator[FakeFileStore]:
         yield store
 
 
+
+
+class FakeTagStore:
+    """In-memory tags with the real store's rules: replace-the-set, sorted, capped, and only
+    codes listed in `known` when given (else any code is accepted)."""
+
+    def __init__(self, known: set[standards_tags.StandardTag] | None = None) -> None:
+        self.known = known
+        self.tags: dict[tuple[str, uuid.UUID], list[standards_tags.StandardTag]] = {}
+        self.orgs: dict[tuple[str, uuid.UUID], uuid.UUID | None] = {}
+
+    def __call__(self, db: "Session") -> "FakeTagStore":
+        return self
+
+    def tag_object(self, kind: str, object_id: uuid.UUID,
+                   tags: Sequence[standards_tags.StandardTag], *,
+                   organisation_id: uuid.UUID | None = None) -> None:
+        unique = sorted(set(tags))
+        if len(unique) > standards_tags.MAX_TAGS_PER_OBJECT:
+            raise ValueError("too many tags")
+        if self.known is not None:
+            for t in unique:
+                if t not in self.known:
+                    raise standards_tags.UnknownStandard(t.standard_code)
+        self.tags[(kind, object_id)] = unique
+        self.orgs[(kind, object_id)] = organisation_id
+
+    def tags_for(self, kind: str, object_id: uuid.UUID) -> list[standards_tags.StandardTag]:
+        return list(self.tags.get((kind, object_id), []))
+
+    def objects_tagged(self, kind: str, tag: standards_tags.StandardTag, *,
+                       organisation_id: uuid.UUID | None = None) -> list[uuid.UUID]:
+        return sorted((oid for (k, oid), ts in self.tags.items()
+                       if k == kind and tag in ts
+                       and (organisation_id is None
+                            or self.orgs[(k, oid)] == organisation_id)), key=str)
+
+
+@contextmanager
+def fake_tag_store(known: set[standards_tags.StandardTag] | None = None
+                   ) -> Iterator[FakeTagStore]:
+    store = FakeTagStore(known)
+    with standards_tags.STORE.override(store):
+        yield store
