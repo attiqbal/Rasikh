@@ -39,6 +39,7 @@ SETTINGS_MODULES = (
     "app.modules.early_warning.settings",
     # ---- end B9 ----
     "app.modules.policy.catalogue_b10",
+    "app.modules.study_space.settings",  # study space (notebook)
 )
 
 

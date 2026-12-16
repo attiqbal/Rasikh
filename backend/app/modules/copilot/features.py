@@ -11,7 +11,13 @@ holds it is recorded in docs/ai/AI_FEATURES.md and in the school's record of pro
 
 from dataclasses import dataclass
 
-from app.modules.ai_gateway import copilot_drafts, feedback_drafts, lesson_answers, task_hints
+from app.modules.ai_gateway import (
+    copilot_drafts,
+    feedback_drafts,
+    lesson_answers,
+    notebook,
+    task_hints,
+)
 
 
 @dataclass(frozen=True)
@@ -92,6 +98,32 @@ FEATURES: dict[str, AiFeatureInfo] = {f.key: f for f in (
         prompt_version=feedback_drafts.PROMPT_VERSION,
         notice_en="Your teacher used AI help to draft this feedback, then checked it.",
         notice_ar="استعان معلمك بالذكاء الاصطناعي في صياغة هذه الملاحظات ثم راجعها."),
+    AiFeatureInfo(
+        key="study_space", owner="Head of Learning Product (Rasikh)",
+        purpose="Study a notebook of sources the teacher chose: answers and study tools "
+                "(study guide, flashcards, practice questions, mind map, listen script) that "
+                "cite the exact passages they come from.",
+        users="pupils at or above the authority's minimum grade, in notebooks their teacher "
+              "shared, where the teacher allows it; class staff (with the copilot's permission "
+              "for study tools)",
+        data_sent=("passages of the notebook's sources (pupil-facing lesson text, text "
+                   "resources, standards wording, teacher's notes)", "grade", "language",
+                   "chat mode", "pupil's question and their previous two questions (masked)",
+                   "teacher's focus note (masked)"),
+        never_sent=NEVER_SENT + ("check answers", "teacher notes on lessons",
+                                 "messages the safety screen stops"),
+        checks=("fixed safety screen before any pupil words are sent",
+                "every point's quote must be in the passage it cites", "no point without a "
+                "valid citation", "language and Arabic quality", "no marks, answer keys or "
+                "comparisons", "guide mode never solves exercises"),
+        human_control="Teacher builds the notebook, chooses guide or explain mode, shares it, "
+                      "allows AI for the class, edits and shares each study tool, and reads "
+                      "pupils' questions.",
+        prompt_version=notebook.PROMPT_VERSION,
+        notice_en="Written with AI help from your teacher's sources only. Each point shows "
+                  "the passage it comes from: check it. Your teacher can see your questions.",
+        notice_ar="كُتب بمساعدة الذكاء الاصطناعي من مصادر معلمك فقط. كل نقطة تُظهر المقطع "
+                  "الذي أُخذت منه، فراجعه. يستطيع معلمك رؤية أسئلتك."),
 )}
 
 

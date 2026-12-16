@@ -109,3 +109,9 @@ from app.modules.early_warning import models as early_warning_models  # noqa: E4
 
 __all__ += ["copilot_models", "early_warning_models"]
 # ---- end B9 ----
+
+# ---- Study space (notebook) ----
+from app.modules.study_space import models as study_space_models  # noqa: E402
+
+__all__ += ["study_space_models"]
+# ---- end study space ----

@@ -38,3 +38,4 @@ Rules:
 | r0021 | B8 continuity and video | Closures, converted sessions, meeting-provider connections, external meeting ids, attendance reconciliation, offline lesson packs |
 | r0022 | B9 AI layer | Teacher copilot drafts, class AI allow/restrict, tutor-mode session logs, lesson-grounded answers with citations, early-warning flags |
 | r0023 | B10 open standards and exams | LTI 1.3 platforms and tools, QTI import runs, CASE export, Open Badges, qualifying-exam prep enrolments on the exam engine, agent API clients |
+| r0024 | Study space (notebook) | Notebooks of sources per class, source snapshots split into passages, chat turns with checked citations, study tools (teacher-shared drafts), pupils' flashcard review state; adds `study_space` to the teacher's class AI controls |

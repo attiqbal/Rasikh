@@ -155,6 +155,12 @@ app.include_router(interop_agent_router)
 app.include_router(exam_prep_router)
 # ---- B10 (Rasikh 2031) open standards and exam prep: end ----
 
+# ---- Study space (notebook) ----
+from app.modules.study_space.api import router as study_space_router  # noqa: E402
+
+app.include_router(study_space_router)
+# ---- end study space ----
+
 
 @app.get("/api/v1/health")
 def health() -> dict[str, str]:
