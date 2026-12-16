@@ -8,7 +8,7 @@ export const CLASS_TABS: ClassTab[] = [
   { key: "lessons", path: "/lessons", ready: false }, // B2
   { key: "resources", path: "/resources", ready: false }, // B2
   { key: "assignments", path: "/assignments", ready: true }, // B3
-  { key: "grades", path: "/grades", ready: false }, // B3
+  { key: "grades", path: "/grades", ready: true }, // B3
   { key: "learning", path: "/learning", ready: true }, // WS4 learning loop
   { key: "pupils", path: "/pupils", ready: true }, // WS3 roster and sign-ins
 ];
