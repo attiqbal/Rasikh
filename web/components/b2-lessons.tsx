@@ -13,8 +13,8 @@ import { newInkDocument } from "@/lib/ink";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import {
-  lessonsApi, pick, safeHref, withoutDiacritics,
-  type ClassPlan, type Content, type LessonSummary, type PupilLesson, type PupilLessonItem,
+  lessonsApi, libraryApi, pick, safeHref, withVisibility, withoutDiacritics,
+  type ClassPlan, type Folder, type Resource, type Content, type LessonSummary, type PupilLesson, type PupilLessonItem,
 } from "@/lib/lessons";
 
 const camel = (code: string) => code.replace(/_(\w)/g, (_m, c: string) => c.toUpperCase());
@@ -250,5 +250,86 @@ function LessonNotes({ planId, lang }: { planId: string; lang: "ar" | "en" }) {
       <p className="text-sm text-muted-foreground">{t("b2.pupil.notesPrivate")}</p>
       <InkCanvas value={doc} onChange={setDoc} label={t("b2.pupil.notesLabel")} height={360} />
     </div>
+  );
+}
+
+// ---- teacher: the class's resources --------------------------------------------------------------
+
+export function ClassResourcesSection({ classId, orgId, className: name }: { classId: string; orgId: string; className: string }) {
+  const t = useT();
+  const [folder, setFolder] = useState<Folder | null>(null);
+  const [items, setItems] = useState<Resource[] | null>(null);
+  const [title, setTitle] = useState("");
+  const [url, setUrl] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      const fs = await libraryApi.folders(orgId, classId);
+      const f = fs[0] ?? null;
+      setFolder(f);
+      setItems(f ? await libraryApi.inFolder(orgId, f.id) : []);
+    } catch { setError(t("rasikh.loadFailed")); }
+  }, [classId, orgId, t]);
+  useEffect(() => { void load(); }, [load]);
+
+  async function run(action: () => Promise<unknown>, ok: string) {
+    setError(null);
+    setDone(null);
+    try { await action(); setDone(ok); await load(); } catch (e) { setError(e instanceof ApiError ? e.message : t("rasikh.saveFailed")); }
+  }
+
+  function addLink(e: FormEvent) {
+    e.preventDefault();
+    if (!safeHref(url) || !title.trim()) { setError(t("b2.resources.badLink")); return; }
+    void run(async () => {
+      const f = folder ?? await libraryApi.createClassFolder(orgId, classId, name);
+      await libraryApi.addLink(f.id, { kind: "link", title: title.trim(), url, language: "ar", pupil_visible: false });
+      setTitle(""); setUrl("");
+    }, t("b2.resources.added"));
+  }
+
+  return (
+    <section aria-labelledby="b2-resources" className="flex flex-col gap-3">
+      <h2 id="b2-resources" className="text-2xl font-semibold text-heading">{t("b2.resources.title")}</h2>
+      <ErrorNote message={error} />
+      <LiveStatus>{done}</LiveStatus>
+      <Surface className="rounded-2xl p-5">
+        {!items ? <p className="text-muted-foreground">{t("common.loading")}</p> : items.length === 0 ? (
+          <p className="text-muted-foreground">{t("b2.resources.none")}</p>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {items.map((r) => (
+              <li key={r.id} className="flex flex-wrap items-center justify-between gap-3">
+                <span className="flex flex-col">
+                  <span className="font-semibold text-heading">{r.title}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {t(`b2.resources.kind.${r.kind}`)}{r.untagged ? ` · ${t("b2.resources.untagged")}` : ""}
+                  </span>
+                </span>
+                <Btn tone="outline" aria-pressed={r.pupil_visible}
+                  onClick={() => run(() => libraryApi.setDetails(r.id, withVisibility(r, !r.pupil_visible)), t("b2.saved"))}>
+                  {r.pupil_visible ? t("b2.teacher.hideFromPupils") : t("b2.teacher.showToPupils")}
+                </Btn>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Surface>
+      <Surface className="rounded-2xl p-5">
+        <form onSubmit={addLink} className="flex flex-wrap items-end gap-3">
+          <label className="flex flex-col gap-1 text-sm">
+            <span>{t("b2.resources.linkTitle")}</span>
+            <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} className="target rounded-md border px-3" />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            <span>{t("b2.resources.linkUrl")}</span>
+            <input type="url" dir="ltr" value={url} onChange={(e) => setUrl(e.target.value)} className="target rounded-md border px-3" />
+          </label>
+          <Btn type="submit">{t("b2.resources.addLink")}</Btn>
+        </form>
+      </Surface>
+    </section>
   );
 }

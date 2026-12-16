@@ -5,8 +5,8 @@
 export type ClassTab = { key: string; path: string; ready: boolean };
 export const CLASS_TABS: ClassTab[] = [
   { key: "overview", path: "", ready: true },
-  { key: "lessons", path: "/lessons", ready: false }, // B2
-  { key: "resources", path: "/resources", ready: false }, // B2
+  { key: "lessons", path: "/lessons", ready: true }, // B2
+  { key: "resources", path: "/resources", ready: true }, // B2
   { key: "assignments", path: "/assignments", ready: true }, // B3
   { key: "grades", path: "/grades", ready: false }, // B3
   { key: "learning", path: "/learning", ready: true }, // WS4 learning loop
