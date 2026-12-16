@@ -4,7 +4,7 @@
 - `LessonSource` (B2, lessons): the published lessons of a class over some days, with their
   sections and standard tags, for printable packs.
 
-B1 and B2 call `TIMETABLE.bind(...)` / `LESSONS.bind(...)` from their own module when they merge.
+B1 and B2 provide `SOURCE` in their own `continuity_source` modules, loaded on first use.
 Until then the empty defaults apply: a closure starts with no remote sessions and teachers add
 them, and a pack needs lessons. Tests bind fakes with `.override()`.
 """
@@ -62,18 +62,8 @@ class LessonSource(Protocol):
                     ) -> Sequence[LessonContent]: ...
 
 
-class _NoTimetable:
-    def slots_for(self, db: "Session", class_id: uuid.UUID, day: date) -> Sequence[LessonSlot]:
-        return ()
-
-
-class _NoLessons:
-    def lessons_for(self, db: "Session", class_id: uuid.UUID, start: date, end: date
-                    ) -> Sequence[LessonContent]:
-        return ()
-
-
-TIMETABLE: Slot[TimetableSource] = Slot("b8.timetable")
-TIMETABLE.bind(_NoTimetable())
-LESSONS: Slot[LessonSource] = Slot("b8.lessons")
-LESSONS.bind(_NoLessons())
+# Bound lazily to B1's and B2's sources on first use (no import between streams at load time).
+TIMETABLE: Slot[TimetableSource] = Slot(
+    "b8.timetable", default="app.modules.timetable.continuity_source:SOURCE")
+LESSONS: Slot[LessonSource] = Slot(
+    "b8.lessons", default="app.modules.lessons.continuity_source:SOURCE")

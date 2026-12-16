@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { accessible, openStudent } from "./helpers";
+import { accessible, answerQuestion, openStudent } from "./helpers";
 
 // WS1: the same pages in Arabic, right to left. The language comes from the rasikh_locale cookie
 // (set by the language switch, or by the server from the account on sign-in). Screenshots at a
@@ -69,9 +69,8 @@ test("the student area and a practice question in Arabic", async ({ page }) => {
   await expect(page.getByText("السؤال 1")).toBeVisible();
   await checkLayout(page, "practice-question");
   await accessible(page, "practice question (ar)");
-  await page.getByRole("radio").first().click();
-  await page.getByRole("button", { name: "تحقّق من الإجابة" }).click();
-  await expect(page.getByRole("status")).toBeVisible();
+  // The first question may be multiple choice or typed (grid-in): practice order is random.
+  await answerQuestion(page, "تحقّق من الإجابة");
   await checkLayout(page, "practice-feedback");
 });
 
