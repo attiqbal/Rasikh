@@ -1,0 +1,841 @@
+{
+ "version": "ai-curriculum-2031-d1",
+ "provenance": "rasikh_authored",
+ "text_status": {
+  "en": "draft",
+  "ar": "needs_review"
+ },
+ "standards_framework": "qa-ai-rasikh-2031",
+ "note": "Suggested hours a year. AI is not a timetabled ministry subject: a school can run it as a short course or teach these units inside computing, science or life skills.",
+ "grades": [
+  {
+   "grade": 0,
+   "label": "KG",
+   "suggested_hours": 6,
+   "units": [
+    {
+     "code": "AI.KG.U1",
+     "title": {
+      "en": "Machines around me",
+      "ar": "الآلات من حولي"
+     },
+     "big_question": {
+      "en": "What is a machine, and what can it do?",
+      "ar": "ما الآلة، وماذا تستطيع أن تفعل؟"
+     },
+     "activities": [
+      "A01",
+      "A02"
+     ],
+     "standards": [
+      "AI.KG.BLD.1",
+      "AI.KG.CON.1",
+      "AI.KG.USE.1"
+     ]
+    },
+    {
+     "code": "AI.KG.U2",
+     "title": {
+      "en": "Safe with talking devices",
+      "ar": "آمن مع الأجهزة المتكلّمة"
+     },
+     "big_question": {
+      "en": "Who do I ask first?",
+      "ar": "مَن أستأذن أولًا؟"
+     },
+     "activities": [
+      "A03"
+     ],
+     "standards": [
+      "AI.KG.ETH.1"
+     ]
+    }
+   ]
+  },
+  {
+   "grade": 1,
+   "label": "G01",
+   "suggested_hours": 6,
+   "units": [
+    {
+     "code": "AI.G01.U1",
+     "title": {
+      "en": "Instructions and robots",
+      "ar": "التعليمات والروبوتات"
+     },
+     "big_question": {
+      "en": "How does a computer know what to do?",
+      "ar": "كيف يعرف الحاسوب ماذا يفعل؟"
+     },
+     "activities": [
+      "A04"
+     ],
+     "standards": [
+      "AI.G01.CON.1"
+     ]
+    },
+    {
+     "code": "AI.G01.U2",
+     "title": {
+      "en": "Learning from examples",
+      "ar": "التعلّم من الأمثلة"
+     },
+     "big_question": {
+      "en": "Can a machine learn a rule?",
+      "ar": "هل تستطيع الآلة تعلّم قاعدة؟"
+     },
+     "activities": [
+      "A01",
+      "A02"
+     ],
+     "standards": [
+      "AI.G01.BLD.1",
+      "AI.G01.USE.1"
+     ]
+    },
+    {
+     "code": "AI.G01.U3",
+     "title": {
+      "en": "People and machines",
+      "ar": "الناس والآلات"
+     },
+     "big_question": {
+      "en": "Do machines have feelings?",
+      "ar": "هل للآلات مشاعر؟"
+     },
+     "activities": [
+      "A03"
+     ],
+     "standards": [
+      "AI.G01.ETH.1"
+     ]
+    }
+   ]
+  },
+  {
+   "grade": 2,
+   "label": "G02",
+   "suggested_hours": 8,
+   "units": [
+    {
+     "code": "AI.G02.U1",
+     "title": {
+      "en": "Machine senses",
+      "ar": "حواس الآلة"
+     },
+     "big_question": {
+      "en": "How does a machine see and hear?",
+      "ar": "كيف ترى الآلة وتسمع؟"
+     },
+     "activities": [
+      "A06",
+      "A04"
+     ],
+     "standards": [
+      "AI.G02.CON.1",
+      "AI.G02.USE.1"
+     ]
+    },
+    {
+     "code": "AI.G02.U2",
+     "title": {
+      "en": "Teach the machine",
+      "ar": "علِّم الآلة"
+     },
+     "big_question": {
+      "en": "Why do examples matter?",
+      "ar": "لماذا تهمّ الأمثلة؟"
+     },
+     "activities": [
+      "A07"
+     ],
+     "standards": [
+      "AI.G02.BLD.1"
+     ]
+    },
+    {
+     "code": "AI.G02.U3",
+     "title": {
+      "en": "Ideas with a helper",
+      "ar": "أفكار مع مساعد"
+     },
+     "big_question": {
+      "en": "Whose idea is it?",
+      "ar": "فكرة مَن هذه؟"
+     },
+     "activities": [
+      "A08",
+      "A05"
+     ],
+     "standards": [
+      "AI.G02.CRE.1",
+      "AI.G02.ETH.1"
+     ]
+    }
+   ]
+  },
+  {
+   "grade": 3,
+   "label": "G03",
+   "suggested_hours": 8,
+   "units": [
+    {
+     "code": "AI.G03.U1",
+     "title": {
+      "en": "Data detectives",
+      "ar": "محقّقو البيانات"
+     },
+     "big_question": {
+      "en": "What can data tell us?",
+      "ar": "ماذا تخبرنا البيانات؟"
+     },
+     "activities": [
+      "A09",
+      "A07"
+     ],
+     "standards": [
+      "AI.G03.BLD.1",
+      "AI.G03.BLD.2",
+      "AI.G03.CON.1"
+     ]
+    },
+    {
+     "code": "AI.G03.U2",
+     "title": {
+      "en": "Is it true?",
+      "ar": "هل هذا صحيح؟"
+     },
+     "big_question": {
+      "en": "How do we check what a machine says?",
+      "ar": "كيف نتحقّق ممّا تقوله الآلة؟"
+     },
+     "activities": [
+      "A10"
+     ],
+     "standards": [
+      "AI.G03.USE.1"
+     ]
+    },
+    {
+     "code": "AI.G03.U3",
+     "title": {
+      "en": "Fair machines, my stories",
+      "ar": "آلات منصفة وقصصي"
+     },
+     "big_question": {
+      "en": "Is it fair for everyone?",
+      "ar": "هل هو منصف للجميع؟"
+     },
+     "activities": [
+      "A11",
+      "A08"
+     ],
+     "standards": [
+      "AI.G03.CRE.1",
+      "AI.G03.ETH.1"
+     ]
+    }
+   ]
+  },
+  {
+   "grade": 4,
+   "label": "G04",
+   "suggested_hours": 14,
+   "units": [
+    {
+     "code": "AI.G04.U1",
+     "title": {
+      "en": "What AI does",
+      "ar": "ماذا يفعل الذكاء الاصطناعي"
+     },
+     "big_question": {
+      "en": "Recognise, predict, recommend or generate?",
+      "ar": "تعرّف أم تنبّؤ أم توصية أم توليد؟"
+     },
+     "activities": [
+      "A13",
+      "A12"
+     ],
+     "standards": [
+      "AI.G04.BLD.1",
+      "AI.G04.CON.1",
+      "AI.G04.CON.2"
+     ]
+    },
+    {
+     "code": "AI.G04.U2",
+     "title": {
+      "en": "Checking and choosing",
+      "ar": "التحقّق والاختيار"
+     },
+     "big_question": {
+      "en": "When should a person decide?",
+      "ar": "متى يجب أن يقرّر الإنسان؟"
+     },
+     "activities": [
+      "A14",
+      "A10"
+     ],
+     "standards": [
+      "AI.G04.ETH.1",
+      "AI.G04.USE.1",
+      "AI.G04.USE.2"
+     ]
+    },
+    {
+     "code": "AI.G04.U3",
+     "title": {
+      "en": "My data and my work",
+      "ar": "بياناتي وعملي"
+     },
+     "big_question": {
+      "en": "What is mine to protect and to make?",
+      "ar": "ما الذي عليّ حمايته وصنعه؟"
+     },
+     "activities": [
+      "A15",
+      "A08"
+     ],
+     "standards": [
+      "AI.G04.CRE.1",
+      "AI.G04.ETH.2"
+     ]
+    }
+   ]
+  },
+  {
+   "grade": 5,
+   "label": "G05",
+   "suggested_hours": 14,
+   "units": [
+    {
+     "code": "AI.G05.U1",
+     "title": {
+      "en": "Feeds and fakes",
+      "ar": "الموجزات والتزييف"
+     },
+     "big_question": {
+      "en": "Why do I see what I see?",
+      "ar": "لماذا أرى ما أراه؟"
+     },
+     "activities": [
+      "A16",
+      "A18"
+     ],
+     "standards": [
+      "AI.G05.CON.1",
+      "AI.G05.USE.2"
+     ]
+    },
+    {
+     "code": "AI.G05.U2",
+     "title": {
+      "en": "Better data, fairer models",
+      "ar": "بيانات أفضل ونماذج أعدل"
+     },
+     "big_question": {
+      "en": "Where does bias come from?",
+      "ar": "من أين يأتي التحيّز؟"
+     },
+     "activities": [
+      "A19",
+      "A20",
+      "A12"
+     ],
+     "standards": [
+      "AI.G05.BLD.1",
+      "AI.G05.BLD.2",
+      "AI.G05.ETH.1"
+     ]
+    },
+    {
+     "code": "AI.G05.U3",
+     "title": {
+      "en": "Asking well, making well",
+      "ar": "السؤال الجيد والإنتاج الجيد"
+     },
+     "big_question": {
+      "en": "How does wording change the answer?",
+      "ar": "كيف تغيّر الصياغة الإجابة؟"
+     },
+     "activities": [
+      "A17",
+      "A21"
+     ],
+     "standards": [
+      "AI.G05.CRE.1",
+      "AI.G05.USE.1"
+     ]
+    }
+   ]
+  },
+  {
+   "grade": 6,
+   "label": "G06",
+   "suggested_hours": 16,
+   "units": [
+    {
+     "code": "AI.G06.U1",
+     "title": {
+      "en": "Inside the machine",
+      "ar": "داخل الآلة"
+     },
+     "big_question": {
+      "en": "How does a computer read words and pictures?",
+      "ar": "كيف يقرأ الحاسوب الكلمات والصور؟"
+     },
+     "activities": [
+      "A22",
+      "A23"
+     ],
+     "standards": [
+      "AI.G06.CON.1",
+      "AI.G06.CON.2"
+     ]
+    },
+    {
+     "code": "AI.G06.U2",
+     "title": {
+      "en": "Build and analyse",
+      "ar": "ابنِ وحلّل"
+     },
+     "big_question": {
+      "en": "Rules or learning?",
+      "ar": "قواعد أم تعلّم؟"
+     },
+     "activities": [
+      "A25",
+      "A26"
+     ],
+     "standards": [
+      "AI.G06.BLD.1",
+      "AI.G06.BLD.2"
+     ]
+    },
+    {
+     "code": "AI.G06.U3",
+     "title": {
+      "en": "Choosing AI wisely",
+      "ar": "اختيار الذكاء الاصطناعي بحكمة"
+     },
+     "big_question": {
+      "en": "Is AI worth it here?",
+      "ar": "هل يستحق الذكاء الاصطناعي ذلك هنا؟"
+     },
+     "activities": [
+      "A24",
+      "A27",
+      "A21"
+     ],
+     "standards": [
+      "AI.G06.CRE.1",
+      "AI.G06.ETH.1",
+      "AI.G06.ETH.2",
+      "AI.G06.USE.1"
+     ]
+    }
+   ]
+  },
+  {
+   "grade": 7,
+   "label": "G07",
+   "suggested_hours": 20,
+   "units": [
+    {
+     "code": "AI.G07.U1",
+     "title": {
+      "en": "How machines learn",
+      "ar": "كيف تتعلّم الآلات"
+     },
+     "big_question": {
+      "en": "Why can AI be confidently wrong?",
+      "ar": "لماذا قد يخطئ الذكاء الاصطناعي بثقة؟"
+     },
+     "activities": [
+      "A28",
+      "A23",
+      "A31"
+     ],
+     "standards": [
+      "AI.G07.BLD.1",
+      "AI.G07.CON.1",
+      "AI.G07.CON.2"
+     ]
+    },
+    {
+     "code": "AI.G07.U2",
+     "title": {
+      "en": "Working with AI",
+      "ar": "العمل مع الذكاء الاصطناعي"
+     },
+     "big_question": {
+      "en": "Which steps stay human?",
+      "ar": "أيّ الخطوات تبقى للإنسان؟"
+     },
+     "activities": [
+      "A29",
+      "A30",
+      "A33"
+     ],
+     "standards": [
+      "AI.G07.CRE.1",
+      "AI.G07.ETH.2",
+      "AI.G07.USE.1",
+      "AI.G07.USE.2"
+     ]
+    },
+    {
+     "code": "AI.G07.U3",
+     "title": {
+      "en": "Safe, responsible, scoped",
+      "ar": "آمن ومسؤول ومحدّد"
+     },
+     "big_question": {
+      "en": "Is AI the right tool for this problem?",
+      "ar": "هل الذكاء الاصطناعي هو الأداة المناسبة لهذه المشكلة؟"
+     },
+     "activities": [
+      "A32",
+      "A34"
+     ],
+     "standards": [
+      "AI.G07.BLD.2",
+      "AI.G07.ETH.1"
+     ]
+    }
+   ]
+  },
+  {
+   "grade": 8,
+   "label": "G08",
+   "suggested_hours": 20,
+   "units": [
+    {
+     "code": "AI.G08.U1",
+     "title": {
+      "en": "Neurons and code",
+      "ar": "العصبونات والبرمجة"
+     },
+     "big_question": {
+      "en": "What does a network learn?",
+      "ar": "ماذا تتعلّم الشبكة؟"
+     },
+     "activities": [
+      "A35",
+      "A38"
+     ],
+     "standards": [
+      "AI.G08.BLD.1",
+      "AI.G08.CON.1"
+     ]
+    },
+    {
+     "code": "AI.G08.U2",
+     "title": {
+      "en": "Learning with a tutor",
+      "ar": "التعلّم مع معلّم ذكي"
+     },
+     "big_question": {
+      "en": "Does AI help me learn or think for me?",
+      "ar": "هل يساعدني الذكاء الاصطناعي على التعلّم أم يفكّر عني؟"
+     },
+     "activities": [
+      "A36",
+      "A37",
+      "A39"
+     ],
+     "standards": [
+      "AI.G08.BLD.2",
+      "AI.G08.USE.1",
+      "AI.G08.USE.2"
+     ]
+    },
+    {
+     "code": "AI.G08.U3",
+     "title": {
+      "en": "Fair and original",
+      "ar": "منصف وأصيل"
+     },
+     "big_question": {
+      "en": "Who is treated fairly, and whose work is it?",
+      "ar": "مَن يُعامل بإنصاف، وعمل مَن هذا؟"
+     },
+     "activities": [
+      "A40",
+      "A41"
+     ],
+     "standards": [
+      "AI.G08.CRE.1",
+      "AI.G08.ETH.1",
+      "AI.G08.ETH.2"
+     ]
+    }
+   ]
+  },
+  {
+   "grade": 9,
+   "label": "G09",
+   "suggested_hours": 24,
+   "units": [
+    {
+     "code": "AI.G09.U1",
+     "title": {
+      "en": "How language AI works",
+      "ar": "كيف يعمل الذكاء الاصطناعي اللغوي"
+     },
+     "big_question": {
+      "en": "Why does Arabic make AI harder?",
+      "ar": "لماذا تجعل العربية الذكاء الاصطناعي أصعب؟"
+     },
+     "activities": [
+      "A42",
+      "A43",
+      "A44"
+     ],
+     "standards": [
+      "AI.G09.CON.1",
+      "AI.G09.CON.2",
+      "AI.G09.USE.1"
+     ]
+    },
+    {
+     "code": "AI.G09.U2",
+     "title": {
+      "en": "Designing systems",
+      "ar": "تصميم الأنظمة"
+     },
+     "big_question": {
+      "en": "Where does a person check the system?",
+      "ar": "أين يتحقّق الإنسان من النظام؟"
+     },
+     "activities": [
+      "A46",
+      "A47",
+      "A48"
+     ],
+     "standards": [
+      "AI.G09.BLD.1",
+      "AI.G09.BLD.2",
+      "AI.G09.CRE.1"
+     ]
+    },
+    {
+     "code": "AI.G09.U3",
+     "title": {
+      "en": "Trust and principles",
+      "ar": "الثقة والمبادئ"
+     },
+     "big_question": {
+      "en": "Can I trust this?",
+      "ar": "هل أستطيع الوثوق بهذا؟"
+     },
+     "activities": [
+      "A45",
+      "A49"
+     ],
+     "standards": [
+      "AI.G09.ETH.1",
+      "AI.G09.USE.2"
+     ]
+    }
+   ]
+  },
+  {
+   "grade": 10,
+   "label": "G10",
+   "suggested_hours": 28,
+   "units": [
+    {
+     "code": "AI.G10.U1",
+     "title": {
+      "en": "Machine learning in depth",
+      "ar": "تعلّم الآلة بعمق"
+     },
+     "big_question": {
+      "en": "When does a model generalise?",
+      "ar": "متى يعمّم النموذج؟"
+     },
+     "activities": [
+      "A50",
+      "A52"
+     ],
+     "standards": [
+      "AI.G10.BLD.1",
+      "AI.G10.BLD.2",
+      "AI.G10.CON.1"
+     ]
+    },
+    {
+     "code": "AI.G10.U2",
+     "title": {
+      "en": "Orchestrating AI",
+      "ar": "تنسيق الذكاء الاصطناعي"
+     },
+     "big_question": {
+      "en": "How do I stay the author?",
+      "ar": "كيف أبقى المؤلّف؟"
+     },
+     "activities": [
+      "A51",
+      "A53"
+     ],
+     "standards": [
+      "AI.G10.CRE.1",
+      "AI.G10.USE.1"
+     ]
+    },
+    {
+     "code": "AI.G10.U3",
+     "title": {
+      "en": "Responsible by design",
+      "ar": "مسؤول بالتصميم"
+     },
+     "big_question": {
+      "en": "Is it ready to release?",
+      "ar": "هل هو جاهز للإطلاق؟"
+     },
+     "activities": [
+      "A54",
+      "A55"
+     ],
+     "standards": [
+      "AI.G10.ETH.1",
+      "AI.G10.ETH.2"
+     ]
+    }
+   ]
+  },
+  {
+   "grade": 11,
+   "label": "G11",
+   "suggested_hours": 28,
+   "units": [
+    {
+     "code": "AI.G11.U1",
+     "title": {
+      "en": "Agents and grounding",
+      "ar": "الوكلاء والاستناد إلى المصادر"
+     },
+     "big_question": {
+      "en": "How far should an agent go alone?",
+      "ar": "إلى أيّ حدّ يتصرّف الوكيل وحده؟"
+     },
+     "activities": [
+      "A56",
+      "A57"
+     ],
+     "standards": [
+      "AI.G11.BLD.1",
+      "AI.G11.CON.1",
+      "AI.G11.CON.2"
+     ]
+    },
+    {
+     "code": "AI.G11.U2",
+     "title": {
+      "en": "Evaluate and build in Arabic",
+      "ar": "قيّم وابنِ بالعربية"
+     },
+     "big_question": {
+      "en": "How do we know a tool is good enough?",
+      "ar": "كيف نعرف أن الأداة جيدة بما يكفي؟"
+     },
+     "activities": [
+      "A58",
+      "A59",
+      "A60"
+     ],
+     "standards": [
+      "AI.G11.BLD.2",
+      "AI.G11.CRE.1",
+      "AI.G11.USE.1"
+     ]
+    },
+    {
+     "code": "AI.G11.U3",
+     "title": {
+      "en": "Red teams and rules",
+      "ar": "الفرق الحمراء والقواعد"
+     },
+     "big_question": {
+      "en": "How could this go wrong, and what does the law say?",
+      "ar": "كيف قد يسوء هذا، وماذا يقول القانون؟"
+     },
+     "activities": [
+      "A61",
+      "A62"
+     ],
+     "standards": [
+      "AI.G11.ETH.1",
+      "AI.G11.ETH.2"
+     ]
+    }
+   ]
+  },
+  {
+   "grade": 12,
+   "label": "G12",
+   "suggested_hours": 30,
+   "units": [
+    {
+     "code": "AI.G12.U1",
+     "title": {
+      "en": "The frontier and the team",
+      "ar": "الآفاق والفريق"
+     },
+     "big_question": {
+      "en": "What comes next, and who does what?",
+      "ar": "ما القادم، ومَن يفعل ماذا؟"
+     },
+     "activities": [
+      "A63",
+      "A64"
+     ],
+     "standards": [
+      "AI.G12.CON.1",
+      "AI.G12.USE.1"
+     ]
+    },
+    {
+     "code": "AI.G12.U2",
+     "title": {
+      "en": "Capstone for Qatar",
+      "ar": "المشروع الختامي لقطر"
+     },
+     "big_question": {
+      "en": "What problem will I help solve?",
+      "ar": "ما المشكلة التي سأساعد في حلّها؟"
+     },
+     "activities": [
+      "A65",
+      "A66"
+     ],
+     "standards": [
+      "AI.G12.BLD.1",
+      "AI.G12.BLD.2",
+      "AI.G12.CRE.1"
+     ]
+    },
+    {
+     "code": "AI.G12.U3",
+     "title": {
+      "en": "AI and my future",
+      "ar": "الذكاء الاصطناعي ومستقبلي"
+     },
+     "big_question": {
+      "en": "What kind of AI future do we want?",
+      "ar": "أيّ مستقبل للذكاء الاصطناعي نريد؟"
+     },
+     "activities": [
+      "A67",
+      "A68"
+     ],
+     "standards": [
+      "AI.G12.ETH.1",
+      "AI.G12.ETH.2"
+     ]
+    }
+   ]
+  }
+ ]
+}

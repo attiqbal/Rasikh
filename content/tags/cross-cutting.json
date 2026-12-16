@@ -1,0 +1,35 @@
+{
+  "version": "cross-tags-v1",
+  "note": "Cross-cutting tags for lessons, resources and other teaching objects, beside Qatar standard tags. QNCF competencies use the same codes as the competency tags in content/standards (official, QNCF 2017/2018). The AI-literacy and data-science strand follows the OECD and European Commission AI Literacy Framework (AILit, final version, 18 June 2026; domain names only, cited not copied) until MoEHE publishes its own AI and data-science outcomes (added across stages from 2026-27); replace it then.",
+  "groups": [
+    {
+      "code": "qncf",
+      "provenance": "official",
+      "source": "Qatar National Curriculum Framework, MoEHE (ABEGS copy in the project library)",
+      "title": {"ar": "كفايات الإطار العام للمنهج التعليمي", "en": "QNCF competencies"},
+      "tags": [
+        {"code": "communication", "ar": "التواصل", "en": "Communication"},
+        {"code": "creative_thinking", "ar": "التفكير الإبداعي", "en": "Creative thinking"},
+        {"code": "critical_thinking", "ar": "التفكير الناقد", "en": "Critical thinking"},
+        {"code": "inquiry_research", "ar": "التقصي والبحث", "en": "Inquiry and research"},
+        {"code": "problem_solving", "ar": "حل المشكلات", "en": "Problem solving"},
+        {"code": "cooperation", "ar": "التعاون والمشاركة", "en": "Cooperation and participation"},
+        {"code": "numeracy", "ar": "الكفاية العددية", "en": "Numeracy"},
+        {"code": "linguistic", "ar": "الكفاية اللغوية", "en": "Linguistic competence"}
+      ]
+    },
+    {
+      "code": "ai_data",
+      "provenance": "external_framework",
+      "source": "OECD and European Commission, Empowering Learners for the Age of AI: an AI Literacy Framework for Primary and Secondary Education (final, 18 June 2026), four domains. Placeholder until MoEHE's AI and data-science outcomes are published.",
+      "title": {"ar": "الذكاء الاصطناعي وعلم البيانات", "en": "AI literacy and data science"},
+      "tags": [
+        {"code": "ai_engaging", "ar": "التفاعل مع الذكاء الاصطناعي", "en": "Engage with AI"},
+        {"code": "ai_creating", "ar": "الإبداع باستخدام الذكاء الاصطناعي", "en": "Create with AI"},
+        {"code": "ai_managing", "ar": "إدارة الذكاء الاصطناعي", "en": "Manage AI"},
+        {"code": "ai_shaping", "ar": "تشكيل الذكاء الاصطناعي", "en": "Shape AI"},
+        {"code": "data_science", "ar": "علم البيانات", "en": "Data science"}
+      ]
+    }
+  ]
+}

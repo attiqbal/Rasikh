@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { OfflineCard } from "@/lib/offline-cards";
 import { QuestionBody } from "@/components/question-view";
 import { Button, Card } from "@/components/ui";
+import { useT } from "@/components/i18n-provider";
 
 /**
  * One card at a time: show the question, reveal the answer, rate your recall. Drag the answered
@@ -17,6 +18,7 @@ export function FlashcardStudy({ cards, onRate, status }: {
   status?: string;
 }) {
   const [shown, setShown] = useState(false);
+  const t = useT();
   const rating = useRef(false);
   const [drag, setDrag] = useState(0);
   const startX = useRef<number | null>(null);
@@ -49,8 +51,8 @@ export function FlashcardStudy({ cards, onRate, status }: {
   }
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      const t = e.target as HTMLElement;
-      if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey) return;
+      const el = e.target as HTMLElement;
+      if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey) return;
       if (e.key === " " && !shown && card) {
         e.preventDefault();
         setShown(true);
@@ -65,7 +67,7 @@ export function FlashcardStudy({ cards, onRate, status }: {
   return (
     <>
       <p className="text-sm font-medium" aria-live="polite">
-        {cards.length} due. Box {card.box} of 5.{status ? ` ${status}` : ""}
+        {t("study.dueBox", { n: cards.length, box: card.box })}{status ? ` ${status}` : ""}
       </p>
       <div className="flex flex-col gap-5" style={{ transform: `translateX(${drag}px) rotate(${drag / 20}deg)`, touchAction: "pan-y" }}
         onPointerDown={shown ? onDown : undefined} onPointerMove={shown ? onMove : undefined}
@@ -77,19 +79,19 @@ export function FlashcardStudy({ cards, onRate, status }: {
         {shown && (
           <>
             <Card className={`flex flex-col gap-2 ${drag >= SWIPE_AT ? "border-success" : drag <= -SWIPE_AT ? "border-danger" : ""}`}>
-              <p className="font-display text-2xl leading-[0.95]">Answer: {card.back.correct_answer}</p>
+              <p className="font-display text-2xl leading-[0.95]">{t("lesson.answer")} <span dir="auto">{card.back.correct_answer}</span></p>
               {card.back.explanation && <p className="whitespace-pre-wrap">{card.back.explanation}</p>}
             </Card>
-            <p className="text-center text-sm text-muted-foreground">Swipe right if you knew it, left if not yet.</p>
+            <p className="text-center text-sm text-muted-foreground">{t("study.swipe")}</p>
           </>
         )}
       </div>
       {!shown ? (
-        <Button onClick={() => setShown(true)}>Show answer</Button>
+        <Button onClick={() => setShown(true)}>{t("study.show")}</Button>
       ) : (
         <div className="grid grid-cols-2 gap-3">
-          <Button variant="ghost" onClick={() => rate(false)}>Not yet</Button>
-          <Button onClick={() => rate(true)}>I knew it</Button>
+          <Button variant="ghost" onClick={() => rate(false)}>{t("study.notYet")}</Button>
+          <Button onClick={() => rate(true)}>{t("study.knewIt")}</Button>
         </div>
       )}
     </>

@@ -6,6 +6,8 @@ import { Button, Card, ErrorNote } from "@/components/ui";
 import { PageTitle } from "@/components/app-nav";
 import { useCourse } from "@/components/course";
 import { examQuery } from "@/lib/courses";
+import { useT } from "@/components/i18n-provider";
+import { richT } from "@/components/rich-t";
 
 /** Whole days from today to a date (YYYY-MM-DD); null once it has passed. */
 function daysTo(date: string): number | null {
@@ -52,36 +54,37 @@ function taskLink(id: string, t: PlanTask, course: string, latestMock: string | 
 }
 
 function Day({ id, day, label, course, latestMock, onToggle }: { id: string; day: PlanDay; label: string; course: string; latestMock: string | null; onToggle: (t: PlanTask) => void }) {
+  const t = useT();
   return (
     <Card className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="font-display text-2xl leading-[0.95]">{label}</h2>
-        <span className="text-sm text-muted-foreground">Day {day.day} · about {day.minutes} min</span>
+        <span className="text-sm text-muted-foreground">{t("plan.dayAbout", { n: day.day, min: day.minutes })}</span>
       </div>
-      {day.tasks.length === 0 && <p className="text-muted-foreground">Rest day. See you tomorrow.</p>}
+      {day.tasks.length === 0 && <p className="text-muted-foreground">{t("plan.rest")}</p>}
       <ul className="flex flex-col gap-2">
-        {day.tasks.map((t) => {
-          const href = taskLink(id, t, course, latestMock);
+        {day.tasks.map((task) => {
+          const href = taskLink(id, task, course, latestMock);
           return (
-            <li key={t.key} className="flex items-start gap-3 rounded-md border border-border bg-card px-3 py-2">
+            <li key={task.key} className="flex items-start gap-3 rounded-md border border-border bg-card px-3 py-2">
               <input
                 type="checkbox"
                 className="mt-1 size-5 shrink-0"
-                checked={t.done}
-                onChange={() => onToggle(t)}
-                aria-label={`Mark "${t.title}" as done`}
+                checked={task.done}
+                onChange={() => onToggle(task)}
+                aria-label={t("plan.markDone", { title: task.title })}
               />
               <div className="flex flex-col">
-                <span className={t.done ? "text-muted-foreground line-through" : "font-semibold"}>{t.title}</span>
-                {t.skills && (
-                  <span className="text-sm text-muted-foreground">{t.skills.map((s) => s.name).join(", ")}</span>
+                <span className={task.done ? "text-muted-foreground line-through" : "font-semibold"}>{task.title}</span>
+                {task.skills && (
+                  <span className="text-sm text-muted-foreground">{task.skills.map((s) => s.name).join(t("tracker.listJoin"))}</span>
                 )}
                 <span className="text-sm text-muted-foreground">
-                  {t.minutes} min
+                  {t("common.minutes", { n: task.minutes })}
                   {href && (
                     <>
                       {" · "}
-                      <a href={href} className="text-primary underline">Open</a>
+                      <a href={href} className="text-primary underline">{t("plan.open")}</a>
                     </>
                   )}
                 </span>
@@ -96,6 +99,7 @@ function Day({ id, day, label, course, latestMock, onToggle }: { id: string; day
 
 export default function StudyPlan({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const t = useT();
   const course = useCourse();
   const [state, setState] = useState<PlanState | null>(null);
   const [plans, setPlans] = useState<PlanSummary[]>([]);
@@ -115,16 +119,16 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
       setState(s);
       if (!s.enrolled) setPlans((await get<{ plans: PlanSummary[] }>(`/study-plans${examQuery(course.exam)}`)).plans);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not load your plan.");
+      setError(e instanceof ApiError ? e.message : t("plan.loadFailed"));
     }
-  }, [url, q, course.exam]);
+  }, [url, q, course.exam, t]);
   useEffect(() => {
     void load();
   }, [load]);
   // The newest finished mock that counts: where a "review your mock" task should lead.
   useEffect(() => {
     get<MockTrend>(`/students/${id}/exams/history?exam=${encodeURIComponent(course.exam)}`)
-      .then((t) => setLatestMock([...t.mocks].reverse().find((m) => !m.incomplete)?.id ?? null))
+      .then((h) => setLatestMock([...h.mocks].reverse().find((m) => !m.incomplete)?.id ?? null))
       .catch(() => undefined);
   }, [id, course.exam]);
 
@@ -135,56 +139,62 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
       await fn();
       await load();
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Something went wrong.");
+      setError(e instanceof ApiError ? e.message : t("plan.wrong"));
       // The message shows at the top of the page; on a phone the button pressed is far below it.
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     setBusy(false);
   }
-  const toggle = (t: PlanTask) => act(() => put(`${url}/tasks/${t.key}${examQuery(course.exam)}`, { done: !t.done }));
+  const toggle = (task: PlanTask) => act(() => put(`${url}/tasks/${task.key}${examQuery(course.exam)}`, { done: !task.done }));
   const start = (planId: string) => act(() => post(`${url}${q}`, { plan_id: planId, exam: course.exam, ...(testDate ? { test_date: testDate } : {}) }));
   const end = () => {
     // Ending cannot be undone from here: the ticked tasks and the schedule go with it.
-    if (!window.confirm("End this plan? Your schedule and ticked tasks will be cleared. Your practice history and skill map stay.")) return;
+    if (!window.confirm(t("plan.confirmEnd"))) return;
     return act(() => post(`${url}/end${examQuery(course.exam)}`));
   };
 
-  if (!state) return error ? <ErrorNote message={error} /> : <p>Loading…</p>;
+  if (!state) return error ? <ErrorNote message={error} /> : <p>{t("common.loading")}</p>;
 
   if (!state.enrolled) {
     return (
       <div className="flex flex-col gap-5">
-        <PageTitle back={{ label: "Home", href: `/app/s/${id}` }} title="Study plans" eyebrow={course.enrolled.length > 1 || !course.isSat ? course.name : undefined}>
-          A day-by-day course built from our lessons, practice, flashcards and full mocks. Every resource stays free; a
-          plan puts them in the right order and keeps you on track.
+        <PageTitle back={{ label: t("nav.home"), href: `/app/s/${id}` }} title={t("plan.title")} eyebrow={course.enrolled.length > 1 || !course.isSat ? course.name : undefined}>
+          {t("plan.intro")}
         </PageTitle>
         <ErrorNote message={error} />
         {error?.includes("paid package") && (
           <p className="text-sm">
-            <a href="/app/packages" className="font-medium text-primary underline underline-offset-4">Use a voucher code</a> or{" "}
-            <a href="/packages" className="font-medium text-primary underline underline-offset-4">see packages and prices</a>.
+            {richT(t("plan.paid"), {
+              voucher: <a href="/app/packages" className="font-medium text-primary underline underline-offset-4">{t("plan.voucher")}</a>,
+              packages: <a href="/packages" className="font-medium text-primary underline underline-offset-4">{t("plan.packages")}</a>,
+            })}
           </p>
         )}
-        {plans.length === 0 && <Card>Study plans are being reviewed and will appear here soon.</Card>}
+        {plans.length === 0 && <Card>{t("plan.reviewing")}</Card>}
         {plans.length > 0 && (
           <label className="flex flex-col gap-1 text-sm">
-            <span className="font-semibold">Your test date (optional)</span>
+            <span className="font-semibold">{t("plan.testDate")}</span>
             <input type="date" value={testDate} onChange={(e) => setTestDate(e.target.value)} className="min-h-11 max-w-xs rounded-sm border border-border bg-background px-3 text-base" />
-            <span className="text-muted-foreground">We count the days to it on your plan. It does not change your schedule yet.</span>
+            <span className="text-muted-foreground">{t("plan.testDateHelp")}</span>
           </label>
         )}
         {plans.map((p) => (
           <Card key={p.plan_id} className="flex flex-col gap-2">
             <h2 className="font-display text-2xl leading-[0.95]">
               {p.title}
-              {p.unreviewed && <span className="ml-2 text-xs font-normal text-muted-foreground">draft</span>}
+              {p.unreviewed && <span className="ms-2 text-xs font-normal text-muted-foreground">{t("trapGuide.draft")}</span>}
             </h2>
             <p className="text-sm">{p.summary}</p>
             <p className="text-sm text-muted-foreground">{p.best_for}</p>
             <p className="text-sm text-muted-foreground">
-              {p.study_days} study days{p.videos > 0 ? ` · ${p.videos} videos` : ""} · {p.practice_questions} practice questions · {p.mocks} full mocks
+              {[
+                t("plan.studyDays", { n: p.study_days }),
+                ...(p.videos > 0 ? [t("path.videosN", { n: p.videos })] : []),
+                t("plan.practiceQs", { n: p.practice_questions }),
+                t("plan.fullMocks", { n: p.mocks }),
+              ].join(" · ")}
             </p>
-            <Button onClick={() => start(p.plan_id)} disabled={busy}>Start this plan</Button>
+            <Button onClick={() => start(p.plan_id)} disabled={busy}>{t("plan.start")}</Button>
           </Card>
         ))}
       </div>
@@ -193,30 +203,30 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
 
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle back={{ label: "Home", href: `/app/s/${id}` }} title={state.title} />
+      <PageTitle back={{ label: t("nav.home"), href: `/app/s/${id}` }} title={state.title} />
       <ErrorNote message={error ?? state.error ?? null} />
       {!state.error && (
         <>
           <Card className="flex flex-col gap-2">
             <p className="font-semibold">
-              {state.status === "not_started" && `Starts on ${state.start_date}`}
-              {state.status === "in_progress" && `Day ${state.day} of ${state.days}`}
-              {state.status === "finished" && "Plan finished. Well done!"}
-              {state.test_date && daysTo(state.test_date) !== null && ` · ${daysTo(state.test_date)} days to your exam`}
+              {state.status === "not_started" && t("plan.startsOn", { date: state.start_date })}
+              {state.status === "in_progress" && t("plan.dayOf", { n: state.day, total: state.days })}
+              {state.status === "finished" && t("plan.finished")}
+              {state.test_date && daysTo(state.test_date) !== null && ` · ${t("plan.daysToExam", { n: daysTo(state.test_date)! })}`}
             </p>
-            <div className="h-3 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={state.progress.percent} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-3 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-label={t("plan.progress")} aria-valuenow={state.progress.percent} aria-valuemin={0} aria-valuemax={100}>
               <div className="h-full bg-primary" style={{ width: `${state.progress.percent}%` }} />
             </div>
             <p className="text-sm text-muted-foreground">
-              {state.progress.done} of {state.progress.total} tasks done
-              {state.progress.overdue > 0 && ` · ${state.progress.overdue} to catch up`}
+              {t("plan.tasksDone", { done: state.progress.done, total: state.progress.total })}
+              {state.progress.overdue > 0 && ` · ${t("plan.toCatchUp", { n: state.progress.overdue })}`}
             </p>
           </Card>
-          {state.today && <Day id={id} day={state.today} label="Today" course={courseParam} latestMock={latestMock} onToggle={toggle} />}
-          {state.catch_up && <Day id={id} day={state.catch_up} label="Catch up" course={courseParam} latestMock={latestMock} onToggle={toggle} />}
+          {state.today && <Day id={id} day={state.today} label={t("cards.today")} course={courseParam} latestMock={latestMock} onToggle={toggle} />}
+          {state.catch_up && <Day id={id} day={state.catch_up} label={t("plan.catchUp")} course={courseParam} latestMock={latestMock} onToggle={toggle} />}
         </>
       )}
-      <Button variant="ghost" onClick={end} disabled={busy}>End this plan</Button>
+      <Button variant="ghost" onClick={end} disabled={busy}>{t("plan.end")}</Button>
     </div>
   );
 }

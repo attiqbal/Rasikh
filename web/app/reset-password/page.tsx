@@ -4,9 +4,12 @@ import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ApiError, linkError, post } from "@/lib/api";
 import { Button, ErrorNote, Field, PasswordField, Shell } from "@/components/ui";
+import { useT } from "@/components/i18n-provider";
+import { SITE_NAME } from "@/lib/site";
 
 function Inner() {
   const token = useSearchParams().get("token");
+  const t = useT();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -20,38 +23,38 @@ function Inner() {
       else await post("/auth/password-reset/request", { email });
       setDone(true);
     } catch (err) {
-      setError(token ? linkError(err) : err instanceof ApiError ? err.message : "We could not reach Examutor. Check your connection and try again.");
+      setError(token ? linkError(err) : err instanceof ApiError ? err.message : t("reset.unreachable", { name: SITE_NAME }));
     }
   }
 
   if (done) {
     return (
-      <Shell title={token ? "Password changed" : "Check your email"}>
-        <p>{token ? "You can sign in with your new password." : "If that address has an account, a reset link is on its way."}</p>
+      <Shell title={token ? t("reset.changed") : t("reset.checkEmail")}>
+        <p>{token ? t("reset.changedBody") : t("reset.sentBody")}</p>
         <a href="/sign-in" className="font-semibold text-primary underline">
-          Sign in
+          {t("auth.signIn")}
         </a>
       </Shell>
     );
   }
   return (
-    <Shell title={token ? "Choose a new password" : "Reset your password"}>
+    <Shell title={token ? t("reset.choose") : t("auth.resetYourPassword")}>
       <form onSubmit={submit} className="flex flex-col gap-4">
         {token ? (
-          <PasswordField label="New password" autoComplete="new-password" required minLength={15} hint="At least 15 characters." value={password} onChange={(e) => setPassword(e.target.value)} />
+          <PasswordField label={t("account.newPassword")} autoComplete="new-password" required minLength={15} hint={t("reset.hint")} value={password} onChange={(e) => setPassword(e.target.value)} />
         ) : (
-          <Field label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Field label={t("auth.email")} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         )}
         <ErrorNote message={error} />
         {token && error && (
           <p className="text-sm">
-            <a href="/reset-password" className="inline-flex min-h-11 items-center font-semibold text-primary underline">Ask for a new reset link</a>
+            <a href="/reset-password" className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("reset.askNew")}</a>
           </p>
         )}
-        <Button>{token ? "Change password" : "Send reset link"}</Button>
+        <Button>{token ? t("account.changePasswordButton") : t("reset.send")}</Button>
       </form>
       <a href="/sign-in" className="inline-flex min-h-11 w-fit items-center text-sm font-semibold text-primary underline">
-        Back to sign in
+        {t("reset.back")}
       </a>
     </Shell>
   );

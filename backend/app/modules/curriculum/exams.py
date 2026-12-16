@@ -15,7 +15,7 @@ from pathlib import Path
 CONTENT = Path(__file__).resolve().parents[4] / "content"
 REGISTRY = CONTENT / "exams.json"
 DEFAULT_EXAM = "sat"
-STAGES = ("university-entry", "graduate-entry", "profession", "skill-certs")
+STAGES = ("university-entry", "graduate-entry", "profession", "skill-certs", "school")
 
 
 @dataclass(frozen=True)

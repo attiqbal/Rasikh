@@ -1,0 +1,1747 @@
+{
+ "version": "ai-curriculum-2031-d1",
+ "provenance": "rasikh_authored",
+ "text_status": {
+  "en": "draft",
+  "ar": "needs_review"
+ },
+ "standards_framework": "qa-ai-rasikh-2031",
+ "genai_feature": "ai_subject_genai",
+ "min_pupil_genai_grade": 8,
+ "activities": [
+  {
+   "code": "A01",
+   "grade_min": 0,
+   "grade_max": 1,
+   "standards": [
+    "AI.KG.BLD.1",
+    "AI.G01.BLD.1",
+    "AI.KG.CON.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "unplugged",
+    "talk"
+   ],
+   "minutes": 30,
+   "title": {
+    "en": "Robot sorts",
+    "ar": "الروبوت يفرز"
+   },
+   "summary": {
+    "en": "Pupils act as a robot that learns a sorting rule from examples the class shows it.",
+    "ar": "يمثّل التلاميذ دور روبوت يتعلّم قاعدة فرز من أمثلة يعرضها الصف."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A02",
+   "grade_min": 0,
+   "grade_max": 1,
+   "standards": [
+    "AI.KG.USE.1",
+    "AI.G01.USE.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "unplugged",
+    "talk"
+   ],
+   "minutes": 25,
+   "title": {
+    "en": "Who is listening?",
+    "ar": "مَن يستمع؟"
+   },
+   "summary": {
+    "en": "A picture-card hunt for smart devices at home and school: does it listen, look or talk?",
+    "ar": "بحث ببطاقات مصوّرة عن الأجهزة الذكية في البيت والمدرسة: هل تستمع أم ترى أم تتكلّم؟"
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A03",
+   "grade_min": 0,
+   "grade_max": 1,
+   "standards": [
+    "AI.KG.ETH.1",
+    "AI.G01.ETH.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "unplugged",
+    "talk"
+   ],
+   "minutes": 20,
+   "title": {
+    "en": "Ask first",
+    "ar": "استأذن أولًا"
+   },
+   "summary": {
+    "en": "Role-play with a talking toy: ask a trusted adult first, keep name, face and home private, and talk about feelings with people.",
+    "ar": "لعب أدوار مع لعبة متكلّمة: استأذن شخصًا بالغًا موثوقًا أولًا، واحفظ اسمك وصورتك وعنوانك، وتحدّث عن مشاعرك مع الناس."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A04",
+   "grade_min": 1,
+   "grade_max": 2,
+   "standards": [
+    "AI.G01.CON.1",
+    "AI.G02.USE.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "unplugged",
+    "talk"
+   ],
+   "minutes": 30,
+   "title": {
+    "en": "Class robot",
+    "ar": "روبوت الصف"
+   },
+   "summary": {
+    "en": "Pairs give step-by-step instructions to a 'robot' classmate, then fix unclear steps.",
+    "ar": "يعطي كل زوج تعليمات متسلسلة لزميل يمثّل «روبوتًا»، ثم يصلحون الخطوات غير الواضحة."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A05",
+   "grade_min": 2,
+   "grade_max": 2,
+   "standards": [
+    "AI.G02.ETH.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "talk",
+    "pointer"
+   ],
+   "minutes": 30,
+   "title": {
+    "en": "Rules for our machines",
+    "ar": "قواعد لآلاتنا"
+   },
+   "summary": {
+    "en": "The class agrees rules for tablets and smart devices and decides who is responsible when one is used badly.",
+    "ar": "يتّفق الصف على قواعد للأجهزة اللوحية والذكية، ويقرّر مَن المسؤول عندما يُساء استخدام أحدها."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A06",
+   "grade_min": 2,
+   "grade_max": 2,
+   "standards": [
+    "AI.G02.CON.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "unplugged",
+    "pointer"
+   ],
+   "minutes": 30,
+   "title": {
+    "en": "Senses and sensors",
+    "ar": "الحواس والمجسّات"
+   },
+   "summary": {
+    "en": "Match human senses to the camera, microphone and sensors on a tablet and test what each can and cannot sense.",
+    "ar": "يطابق التلاميذ الحواس مع كاميرا الجهاز اللوحي وميكروفونه ومجسّاته، ويختبرون ما يستطيع كلٌّ منها استشعاره وما لا يستطيع."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A07",
+   "grade_min": 2,
+   "grade_max": 3,
+   "standards": [
+    "AI.G02.BLD.1",
+    "AI.G03.BLD.2",
+    "AI.G03.CON.1"
+   ],
+   "lab": "ink_trainer",
+   "pupil_genai": "none",
+   "input": [
+    "ink",
+    "pointer"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Teach the machine shapes",
+    "ar": "علِّم الآلة الأشكال"
+   },
+   "summary": {
+    "en": "Pupils draw circles, triangles and stars with the pencil, train the model on the class tablet, find a drawing it gets wrong and add better examples.",
+    "ar": "يرسم التلاميذ دوائر ومثلثات ونجومًا بالقلم، ويدرّبون النموذج على جهاز الصف، ويجدون رسمًا يخطئ فيه ويضيفون أمثلة أفضل."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A08",
+   "grade_min": 2,
+   "grade_max": 4,
+   "standards": [
+    "AI.G02.CRE.1",
+    "AI.G03.CRE.1",
+    "AI.G04.CRE.1"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "teacher_operated",
+   "input": [
+    "talk",
+    "ink"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "A story with a helper",
+    "ar": "قصة مع مساعد"
+   },
+   "summary": {
+    "en": "The teacher asks an AI tool for story ideas the class suggests; pupils choose, change and finish the story by hand and say what help they had.",
+    "ar": "يطلب المعلّم من أداة ذكاء اصطناعي أفكار قصص يقترحها الصف؛ يختار التلاميذ ويغيّرون ويكملون القصة بأيديهم ويذكرون المساعدة التي تلقّوها."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A09",
+   "grade_min": 3,
+   "grade_max": 3,
+   "standards": [
+    "AI.G03.BLD.1"
+   ],
+   "lab": "data_studio",
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "ink"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Class data detectives",
+    "ar": "محقّقو بيانات الصف"
+   },
+   "summary": {
+    "en": "Collect class data (favourite fruit, travel to school), build a table and pictograph, and answer questions from it.",
+    "ar": "يجمع التلاميذ بيانات الصف (الفاكهة المفضّلة، طريقة الوصول إلى المدرسة)، ويبنون جدولًا ومخططًا صوريًا، ويجيبون عن أسئلة منه."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A10",
+   "grade_min": 3,
+   "grade_max": 4,
+   "standards": [
+    "AI.G03.USE.1",
+    "AI.G04.USE.2"
+   ],
+   "lab": "truth_detective",
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "ink"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Is it true?",
+    "ar": "هل هذا صحيح؟"
+   },
+   "summary": {
+    "en": "Check prepared AI answers against books and trusted sources and mark each right, partly right or wrong.",
+    "ar": "يتحقّق التلاميذ من إجابات معدّة للذكاء الاصطناعي بالكتب والمصادر الموثوقة، ويحكمون على كلٍّ منها: صحيحة أو صحيحة جزئيًا أو خاطئة."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A11",
+   "grade_min": 3,
+   "grade_max": 3,
+   "standards": [
+    "AI.G03.ETH.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "talk"
+   ],
+   "minutes": 30,
+   "title": {
+    "en": "Fair for everyone?",
+    "ar": "منصف للجميع؟"
+   },
+   "summary": {
+    "en": "Discuss machines that understand some voices or faces less well and how more varied examples help.",
+    "ar": "يناقش التلاميذ آلات تفهم بعض الأصوات أو الوجوه بشكل أقل، وكيف تساعد الأمثلة المتنوّعة."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A12",
+   "grade_min": 4,
+   "grade_max": 5,
+   "standards": [
+    "AI.G04.BLD.1",
+    "AI.G04.CON.2"
+   ],
+   "lab": "ink_trainer",
+   "pupil_genai": "none",
+   "input": [
+    "ink",
+    "pointer"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "My handwritten digits",
+    "ar": "أرقامي المكتوبة بخط اليد"
+   },
+   "summary": {
+    "en": "Each pupil writes Arabic-Indic or Western digits with the pencil, trains a digit model on their own tablet, tests it on a partner's writing and scores it out of 10. Nothing leaves the tablet.",
+    "ar": "يكتب كل تلميذ أرقامًا عربية مشرقية أو غربية بالقلم، ويدرّب نموذج أرقام على جهازه، ويختبره بكتابة زميله ويحسب نتيجته من 10. لا شيء يغادر الجهاز."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A13",
+   "grade_min": 4,
+   "grade_max": 4,
+   "standards": [
+    "AI.G04.CON.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "talk"
+   ],
+   "minutes": 35,
+   "title": {
+    "en": "AI around Doha",
+    "ar": "الذكاء الاصطناعي حول الدوحة"
+   },
+   "summary": {
+    "en": "Sort everyday Qatari examples (Metro times, translation, maps) into recognise, predict, recommend and generate.",
+    "ar": "يصنّف التلاميذ أمثلة يومية من قطر (مواعيد المترو والترجمة والخرائط) إلى تعرّف وتنبّؤ وتوصية وتوليد."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A14",
+   "grade_min": 4,
+   "grade_max": 4,
+   "standards": [
+    "AI.G04.USE.1",
+    "AI.G04.ETH.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "talk"
+   ],
+   "minutes": 35,
+   "title": {
+    "en": "Who should decide?",
+    "ar": "مَن يجب أن يقرّر؟"
+   },
+   "summary": {
+    "en": "Card sort of tasks into 'AI helps', 'simple tool' and 'a person decides', then practise saying no to an AI suggestion.",
+    "ar": "فرز بطاقات المهام إلى «يساعد الذكاء الاصطناعي» و«أداة بسيطة» و«يقرّر إنسان»، ثم التدرّب على رفض اقتراح من الذكاء الاصطناعي."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A15",
+   "grade_min": 4,
+   "grade_max": 4,
+   "standards": [
+    "AI.G04.ETH.2"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "talk"
+   ],
+   "minutes": 30,
+   "title": {
+    "en": "My data, my rules",
+    "ar": "بياناتي وقواعدي"
+   },
+   "summary": {
+    "en": "Sort personal and non-personal data and explain the school's rules for photos and voices in apps.",
+    "ar": "يفرز التلاميذ البيانات الشخصية وغير الشخصية، ويشرحون قواعد المدرسة للصور والأصوات في التطبيقات."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A16",
+   "grade_min": 5,
+   "grade_max": 5,
+   "standards": [
+    "AI.G05.CON.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "unplugged",
+    "talk"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Recommendation cards",
+    "ar": "بطاقات التوصية"
+   },
+   "summary": {
+    "en": "An unplugged recommender: pupils pick cards, a 'system' suggests more of the same, and the class sees a bubble form.",
+    "ar": "نظام توصية دون حاسوب: يختار التلاميذ بطاقات، ويقترح «النظام» المزيد من الشيء نفسه، فيرى الصف كيف تتكوّن الفقاعة."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A17",
+   "grade_min": 5,
+   "grade_max": 6,
+   "standards": [
+    "AI.G05.USE.1"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "teacher_operated",
+   "input": [
+    "talk",
+    "typing"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Prompt pairs",
+    "ar": "أزواج الأوامر"
+   },
+   "summary": {
+    "en": "Pupils write two versions of a request in Arabic and English; the teacher runs both and the class judges which worked better and why.",
+    "ar": "يكتب التلاميذ صيغتين لطلب بالعربية والإنجليزية؛ يشغّلهما المعلّم ويحكم الصف أيّهما أفضل ولماذا."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A18",
+   "grade_min": 5,
+   "grade_max": 5,
+   "standards": [
+    "AI.G05.USE.2"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "talk"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Real or made?",
+    "ar": "حقيقي أم مصنوع؟"
+   },
+   "summary": {
+    "en": "Look for clues in prepared images, audio and text, then check sources with the teacher.",
+    "ar": "يبحث التلاميذ عن القرائن في صور وأصوات ونصوص معدّة، ثم يتحقّقون من المصادر مع المعلّم."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A19",
+   "grade_min": 5,
+   "grade_max": 5,
+   "standards": [
+    "AI.G05.BLD.1",
+    "AI.G05.ETH.1"
+   ],
+   "lab": "bias_lens",
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "ink"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Balanced data",
+    "ar": "بيانات متوازنة"
+   },
+   "summary": {
+    "en": "Train with lopsided examples, see which group the model fails, rebalance and retrain; name where the bias came from.",
+    "ar": "يدرّب التلاميذ بأمثلة غير متوازنة، ويرون الفئة التي يفشل معها النموذج، ثم يوازنون ويعيدون التدريب ويسمّون مصدر التحيّز."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A20",
+   "grade_min": 5,
+   "grade_max": 5,
+   "standards": [
+    "AI.G05.BLD.2"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "unplugged",
+    "ink"
+   ],
+   "minutes": 35,
+   "title": {
+    "en": "Question tree",
+    "ar": "شجرة الأسئلة"
+   },
+   "summary": {
+    "en": "Build a yes/no question tree by hand that sorts ten objects, then compare it with the trained model.",
+    "ar": "يبني التلاميذ يدويًا شجرة أسئلة نعم/لا تفرز عشرة أشياء، ثم يقارنونها بالنموذج المدرَّب."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A21",
+   "grade_min": 5,
+   "grade_max": 6,
+   "standards": [
+    "AI.G05.CRE.1",
+    "AI.G06.CRE.1"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "teacher_operated",
+   "input": [
+    "ink",
+    "typing"
+   ],
+   "minutes": 60,
+   "title": {
+    "en": "Made with help, credited",
+    "ar": "صُنع بمساعدة، مع الإسناد"
+   },
+   "summary": {
+    "en": "A bilingual poster or game level where the teacher runs any AI steps; pupils keep an AI-use log and add a credits line.",
+    "ar": "ملصق أو مرحلة لعبة ثنائية اللغة يشغّل فيها المعلّم خطوات الذكاء الاصطناعي؛ يحتفظ التلاميذ بسجل الاستخدام ويضيفون سطر إسناد."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A22",
+   "grade_min": 6,
+   "grade_max": 6,
+   "standards": [
+    "AI.G06.CON.1"
+   ],
+   "lab": "ink_trainer",
+   "pupil_genai": "none",
+   "input": [
+    "ink",
+    "pointer"
+   ],
+   "minutes": 30,
+   "title": {
+    "en": "Pixels to numbers",
+    "ar": "من البكسل إلى الأرقام"
+   },
+   "summary": {
+    "en": "Draw a letter with the pencil and see it as the grid of numbers the model actually reads.",
+    "ar": "يرسم التلميذ حرفًا بالقلم ويراه شبكة الأرقام التي يقرؤها النموذج فعلًا."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A23",
+   "grade_min": 6,
+   "grade_max": 7,
+   "standards": [
+    "AI.G06.CON.2",
+    "AI.G07.CON.2"
+   ],
+   "lab": "word_predictor",
+   "pupil_genai": "none",
+   "input": [
+    "ink",
+    "typing"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Next-word machine",
+    "ar": "آلة الكلمة التالية"
+   },
+   "summary": {
+    "en": "Build a language model from class sentences, read its next-word probabilities, generate text and find a fluent sentence that is false.",
+    "ar": "يبني التلاميذ نموذجًا لغويًا من جمل الصف، ويقرؤون احتمالات الكلمة التالية، ويولّدون نصًّا ويجدون جملة سلسة لكنها خاطئة."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A24",
+   "grade_min": 6,
+   "grade_max": 6,
+   "standards": [
+    "AI.G06.USE.1",
+    "AI.G06.ETH.2"
+   ],
+   "lab": "energy_meter",
+   "pupil_genai": "none",
+   "input": [
+    "pointer"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Tool chooser",
+    "ar": "اختيار الأداة"
+   },
+   "summary": {
+    "en": "Compare tools for a task on accuracy, privacy, cost and energy, then decide when not to use AI at all.",
+    "ar": "يقارن التلاميذ أدوات لمهمة ما في الدقة والخصوصية والتكلفة والطاقة، ثم يقرّرون متى لا يستخدمون الذكاء الاصطناعي أصلًا."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A25",
+   "grade_min": 6,
+   "grade_max": 6,
+   "standards": [
+    "AI.G06.BLD.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "typing",
+    "pointer"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Library help bot",
+    "ar": "روبوت مساعدة المكتبة"
+   },
+   "summary": {
+    "en": "Write if-then rules for a library help bot and list the questions it cannot handle.",
+    "ar": "يكتب التلاميذ قواعد «إذا-فإنّ» لروبوت مساعدة في المكتبة ويعدّدون الأسئلة التي لا يستطيع التعامل معها."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A26",
+   "grade_min": 6,
+   "grade_max": 6,
+   "standards": [
+    "AI.G06.BLD.2"
+   ],
+   "lab": "data_studio",
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "typing"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Spreadsheet sleuths",
+    "ar": "محقّقو الجداول"
+   },
+   "summary": {
+    "en": "Find averages, patterns and an outlier in a dataset and write a conclusion with one limit.",
+    "ar": "يجد التلاميذ المتوسطات والأنماط وقيمة شاذة في بيانات، ويكتبون نتيجة مع حدٍّ واحد."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A27",
+   "grade_min": 6,
+   "grade_max": 6,
+   "standards": [
+    "AI.G06.ETH.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "talk",
+    "ink"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Our class AI charter",
+    "ar": "ميثاق الصف للذكاء الاصطناعي"
+   },
+   "summary": {
+    "en": "Weigh benefits and harms of AI uses at school and agree three fair-use rules.",
+    "ar": "يوازن التلاميذ بين فوائد استخدامات الذكاء الاصطناعي في المدرسة وأضرارها، ويتّفقون على ثلاث قواعد للاستخدام المنصف."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A28",
+   "grade_min": 7,
+   "grade_max": 7,
+   "standards": [
+    "AI.G07.CON.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "unplugged",
+    "talk"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Three ways to learn",
+    "ar": "ثلاث طرق للتعلّم"
+   },
+   "summary": {
+    "en": "Match examples to supervised, unsupervised and reinforcement learning and play a reward game.",
+    "ar": "يطابق التلاميذ الأمثلة مع التعلّم الموجَّه وغير الموجَّه والمعزَّز ويلعبون لعبة المكافآت."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A29",
+   "grade_min": 7,
+   "grade_max": 7,
+   "standards": [
+    "AI.G07.USE.1"
+   ],
+   "lab": "truth_detective",
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "ink"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Fact-check relay",
+    "ar": "سباق التحقّق"
+   },
+   "summary": {
+    "en": "Teams verify AI claims with lateral reading and rate each confirmed, uncertain or false.",
+    "ar": "تتحقّق الفرق من ادعاءات الذكاء الاصطناعي بالقراءة الجانبية، وتصنّف كلًّا منها: مؤكّد أو غير مؤكّد أو خاطئ."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A30",
+   "grade_min": 7,
+   "grade_max": 7,
+   "standards": [
+    "AI.G07.USE.2",
+    "AI.G07.ETH.2"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "ink",
+    "talk"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Human step or machine step?",
+    "ar": "خطوة للإنسان أم للآلة؟"
+   },
+   "summary": {
+    "en": "Plan a task split between people and AI, mark the checks and decide who is accountable if it goes wrong.",
+    "ar": "يخطّط التلاميذ لتقسيم مهمة بين الناس والذكاء الاصطناعي، ويحدّدون نقاط التحقّق ومن يُساءل إن حدث خطأ."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A31",
+   "grade_min": 7,
+   "grade_max": 7,
+   "standards": [
+    "AI.G07.BLD.1"
+   ],
+   "lab": "ink_trainer",
+   "pupil_genai": "none",
+   "input": [
+    "ink",
+    "pointer"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Test what you trained",
+    "ar": "اختبر ما درّبته"
+   },
+   "summary": {
+    "en": "Split drawings into training and test sets, then read the confusion matrix to find the most common mistake.",
+    "ar": "يقسّم التلاميذ الرسومات إلى مجموعتي تدريب واختبار، ثم يقرؤون مصفوفة الالتباس ليجدوا أكثر الأخطاء شيوعًا."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A32",
+   "grade_min": 7,
+   "grade_max": 7,
+   "standards": [
+    "AI.G07.BLD.2"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "ink",
+    "typing"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Problem card",
+    "ar": "بطاقة المشكلة"
+   },
+   "summary": {
+    "en": "Scope a real school or community need: users, goal, data, success, and whether AI is right at all.",
+    "ar": "يحدّد التلاميذ نطاق حاجة حقيقية في المدرسة أو المجتمع: المستخدمون والهدف والبيانات ومعيار النجاح، وهل الذكاء الاصطناعي مناسب أصلًا."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A33",
+   "grade_min": 7,
+   "grade_max": 7,
+   "standards": [
+    "AI.G07.CRE.1"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "teacher_operated",
+   "input": [
+    "talk",
+    "ink"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Options to choice",
+    "ar": "من الخيارات إلى القرار"
+   },
+   "summary": {
+    "en": "The teacher generates design options; pupils shortlist with criteria and justify the final choice in a design journal.",
+    "ar": "يولّد المعلّم خيارات تصميم؛ يختصرها التلاميذ بمعايير ويبرّرون الاختيار النهائي في يومية التصميم."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A34",
+   "grade_min": 7,
+   "grade_max": 7,
+   "standards": [
+    "AI.G07.ETH.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "talk"
+   ],
+   "minutes": 35,
+   "title": {
+    "en": "App check-up",
+    "ar": "فحص التطبيق"
+   },
+   "summary": {
+    "en": "Check an AI app's age limit, data use and report button, and practise reporting harmful content at school.",
+    "ar": "يتحقّق التلاميذ من حدّ العمر واستخدام البيانات وزرّ الإبلاغ في تطبيق ذكاء اصطناعي، ويتدرّبون على الإبلاغ عن المحتوى الضار في المدرسة."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A35",
+   "grade_min": 8,
+   "grade_max": 8,
+   "standards": [
+    "AI.G08.CON.1"
+   ],
+   "lab": "neuron_explorer",
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "ink"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Tune the neuron",
+    "ar": "اضبط العصبون"
+   },
+   "summary": {
+    "en": "Place points, move weight sliders by hand, then press 'learn from error' and watch the line move.",
+    "ar": "يضع التلاميذ نقاطًا ويحرّكون أشرطة الأوزان يدويًا، ثم يضغطون «تعلّم من الخطأ» ويراقبون الخط يتحرّك."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A36",
+   "grade_min": 8,
+   "grade_max": 9,
+   "standards": [
+    "AI.G08.USE.1"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "pupil_permitted",
+   "input": [
+    "typing",
+    "voice"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Hints, not answers",
+    "ar": "تلميحات لا إجابات"
+   },
+   "summary": {
+    "en": "Pupils ask the Socratic tutor for a hint on a maths or science task, try the next step alone and reflect on whether it helped.",
+    "ar": "يطلب التلاميذ من المعلّم الذكي تلميحًا في مهمة رياضيات أو علوم، ويحاولون الخطوة التالية وحدهم ويتأمّلون هل ساعدهم ذلك."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher",
+   "ai_access_feature": "ai_subject_genai",
+   "if_not_allowed": "teacher_operated"
+  },
+  {
+   "code": "A37",
+   "grade_min": 8,
+   "grade_max": 8,
+   "standards": [
+    "AI.G08.USE.2"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "talk"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Feed detectives",
+    "ar": "محقّقو الموجز"
+   },
+   "summary": {
+    "en": "Compare prepared search results and feeds for the same question and write a healthy information plan.",
+    "ar": "يقارن التلاميذ نتائج بحث وموجزات معدّة للسؤال نفسه، ويكتبون خطة معلوماتية صحية."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A38",
+   "grade_min": 8,
+   "grade_max": 8,
+   "standards": [
+    "AI.G08.BLD.1"
+   ],
+   "lab": "code_notebook",
+   "pupil_genai": "none",
+   "input": [
+    "typing"
+   ],
+   "minutes": 60,
+   "title": {
+    "en": "First Python model",
+    "ar": "أول نموذج ببايثون"
+   },
+   "summary": {
+    "en": "Load a prepared dataset, train a classifier, print its accuracy and change one setting.",
+    "ar": "يحمّل التلاميذ بيانات معدّة ويدرّبون مصنِّفًا ويطبعون دقته ويغيّرون إعدادًا واحدًا."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A39",
+   "grade_min": 8,
+   "grade_max": 8,
+   "standards": [
+    "AI.G08.BLD.2"
+   ],
+   "lab": "data_studio",
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "ink"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Charts that mislead",
+    "ar": "مخططات مضلِّلة"
+   },
+   "summary": {
+    "en": "Spot misleading charts and redraw them fairly.",
+    "ar": "يكتشف التلاميذ المخططات المضلِّلة ويعيدون رسمها بإنصاف."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A40",
+   "grade_min": 8,
+   "grade_max": 8,
+   "standards": [
+    "AI.G08.ETH.1"
+   ],
+   "lab": "bias_lens",
+   "pupil_genai": "none",
+   "input": [
+    "pointer"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Bias audit",
+    "ar": "تدقيق التحيّز"
+   },
+   "summary": {
+    "en": "Compare a model's accuracy across two groups, propose a fix and test it.",
+    "ar": "يقارن التلاميذ دقة النموذج بين فئتين، ويقترحون إصلاحًا ويختبرونه."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A41",
+   "grade_min": 8,
+   "grade_max": 8,
+   "standards": [
+    "AI.G08.ETH.2",
+    "AI.G08.CRE.1"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "pupil_permitted",
+   "input": [
+    "ink",
+    "typing"
+   ],
+   "minutes": 60,
+   "title": {
+    "en": "Whose work is it?",
+    "ar": "عمل مَن هذا؟"
+   },
+   "summary": {
+    "en": "A multimedia project made with AI as a collaborator, ending with an AI-use statement and a discussion of originality and fair use.",
+    "ar": "مشروع متعدّد الوسائط بالتعاون مع الذكاء الاصطناعي، يُختم ببيان الاستخدام ونقاش حول الأصالة والاستخدام العادل."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher",
+   "ai_access_feature": "ai_subject_genai",
+   "if_not_allowed": "teacher_operated"
+  },
+  {
+   "code": "A42",
+   "grade_min": 9,
+   "grade_max": 9,
+   "standards": [
+    "AI.G09.CON.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "talk",
+    "ink"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "How a chatbot is made",
+    "ar": "كيف يُصنع روبوت المحادثة"
+   },
+   "summary": {
+    "en": "Act out pre-training, fine-tuning and human feedback with cards, and explain knowledge cut-offs.",
+    "ar": "يمثّل التلاميذ بالبطاقات مراحل التدريب المسبق والضبط الدقيق والتغذية الراجعة البشرية، ويشرحون حدود تاريخ المعرفة."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A43",
+   "grade_min": 9,
+   "grade_max": 9,
+   "standards": [
+    "AI.G09.CON.2"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "pupil_permitted",
+   "input": [
+    "voice",
+    "typing"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Dialect test",
+    "ar": "اختبار اللهجات"
+   },
+   "summary": {
+    "en": "Test an Arabic speech or text tool with MSA and Qatari dialect sentences the class writes (no recordings of pupils kept) and compare results.",
+    "ar": "يختبر التلاميذ أداة كلام أو نص عربية بجمل فصيحة وقطرية يكتبها الصف (دون الاحتفاظ بتسجيلات للتلاميذ) ويقارنون النتائج."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher",
+   "ai_access_feature": "ai_subject_genai",
+   "if_not_allowed": "teacher_operated"
+  },
+  {
+   "code": "A44",
+   "grade_min": 9,
+   "grade_max": 9,
+   "standards": [
+    "AI.G09.USE.1"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "pupil_permitted",
+   "input": [
+    "typing"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Rubric first",
+    "ar": "سلّم التقدير أولًا"
+   },
+   "summary": {
+    "en": "Write a rubric, then a structured prompt; score the answer, revise and show the improvement.",
+    "ar": "يكتب التلاميذ سلّم تقدير ثم أمرًا منظّمًا؛ يقيّمون الإجابة ويعدّلون ويبيّنون التحسّن."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher",
+   "ai_access_feature": "ai_subject_genai",
+   "if_not_allowed": "teacher_operated"
+  },
+  {
+   "code": "A45",
+   "grade_min": 9,
+   "grade_max": 9,
+   "standards": [
+    "AI.G09.USE.2"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "talk"
+   ],
+   "minutes": 40,
+   "title": {
+    "en": "Stop, check, report",
+    "ar": "توقّف، تحقّق، أبلغ"
+   },
+   "summary": {
+    "en": "Analyse prepared suspicious messages and deepfakes, name the warning signs and follow the response plan.",
+    "ar": "يحلّل التلاميذ رسائل مشبوهة وتزييفًا عميقًا معدًّا، ويسمّون علامات التحذير ويتّبعون خطة الاستجابة."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A46",
+   "grade_min": 9,
+   "grade_max": 9,
+   "standards": [
+    "AI.G09.BLD.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "ink",
+    "pointer"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "System blueprint",
+    "ar": "مخطط النظام"
+   },
+   "summary": {
+    "en": "Draw an AI system architecture with the pencil and mark where a person checks or overrides it.",
+    "ar": "يرسم التلاميذ بالقلم بنية نظام ذكاء اصطناعي ويحدّدون أين يتحقّق الإنسان أو يتجاوزه."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A47",
+   "grade_min": 9,
+   "grade_max": 9,
+   "standards": [
+    "AI.G09.BLD.2"
+   ],
+   "lab": "data_studio",
+   "pupil_genai": "none",
+   "input": [
+    "pointer",
+    "typing"
+   ],
+   "minutes": 90,
+   "title": {
+    "en": "Qatar open data project",
+    "ar": "مشروع بيانات قطر المفتوحة"
+   },
+   "summary": {
+    "en": "Clean and analyse an open Qatar dataset and report a finding with how sure they are.",
+    "ar": "ينظّف التلاميذ بيانات قطرية مفتوحة ويحلّلونها ويعرضون نتيجة مع مدى يقينهم منها."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A48",
+   "grade_min": 9,
+   "grade_max": 9,
+   "standards": [
+    "AI.G09.CRE.1"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "pupil_permitted",
+   "input": [
+    "typing"
+   ],
+   "minutes": 90,
+   "title": {
+    "en": "Build with the sandbox",
+    "ar": "ابنِ بالبيئة التجريبية"
+   },
+   "summary": {
+    "en": "Connect a small app or game feature to the school's logged AI sandbox, handle unsafe or failed replies and test with five users.",
+    "ar": "يربط التلاميذ ميزة تطبيق أو لعبة ببيئة المدرسة التجريبية المسجّلة، ويتعاملون مع الردود غير الآمنة أو الفاشلة ويختبرونها مع خمسة مستخدمين."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher",
+   "ai_access_feature": "ai_subject_genai",
+   "if_not_allowed": "none"
+  },
+  {
+   "code": "A49",
+   "grade_min": 9,
+   "grade_max": 9,
+   "standards": [
+    "AI.G09.ETH.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "talk",
+    "ink"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Principles court",
+    "ar": "محكمة المبادئ"
+   },
+   "summary": {
+    "en": "Judge an AI use against fairness, transparency, privacy, safety and accountability, and the values of amanah and justice.",
+    "ar": "يحكم التلاميذ على استخدام للذكاء الاصطناعي وفق الإنصاف والشفافية والخصوصية والسلامة والمساءلة وقيم الأمانة والعدل."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A50",
+   "grade_min": 10,
+   "grade_max": 10,
+   "standards": [
+    "AI.G10.CON.1",
+    "AI.G10.BLD.1"
+   ],
+   "lab": "code_notebook",
+   "pupil_genai": "none",
+   "input": [
+    "typing"
+   ],
+   "minutes": 90,
+   "title": {
+    "en": "Overfitting race",
+    "ar": "سباق الإفراط في التلاؤم"
+   },
+   "summary": {
+    "en": "Build and tune two models in Python, plot training and test error and report honestly where each fails.",
+    "ar": "يبني التلاميذ نموذجين ببايثون ويضبطونهما، ويرسمون خطأ التدريب والاختبار ويعرضون بأمانة أين يفشل كلٌّ منهما."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A51",
+   "grade_min": 10,
+   "grade_max": 10,
+   "standards": [
+    "AI.G10.USE.1"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "pupil_permitted",
+   "input": [
+    "typing",
+    "ink"
+   ],
+   "minutes": 120,
+   "title": {
+    "en": "Decision-log project",
+    "ar": "مشروع سجل القرارات"
+   },
+   "summary": {
+    "en": "A multi-step research project using AI tools, with every AI step linked to a human check in a decision log.",
+    "ar": "مشروع بحثي متعدّد الخطوات بأدوات الذكاء الاصطناعي، تُربط فيه كل خطوة ذكاء اصطناعي بتحقّق بشري في سجل القرارات."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher",
+   "ai_access_feature": "ai_subject_genai",
+   "if_not_allowed": "teacher_operated"
+  },
+  {
+   "code": "A52",
+   "grade_min": 10,
+   "grade_max": 10,
+   "standards": [
+    "AI.G10.BLD.2"
+   ],
+   "lab": "ink_trainer",
+   "pupil_genai": "none",
+   "input": [
+    "ink",
+    "pointer"
+   ],
+   "minutes": 90,
+   "title": {
+    "en": "Two build cycles",
+    "ar": "دورتا بناء"
+   },
+   "summary": {
+    "en": "Write test cases, gather user feedback on a prototype and run two improvement cycles with evidence.",
+    "ar": "يكتب التلاميذ حالات اختبار، ويجمعون آراء المستخدمين في نموذج أولي، وينفّذون دورتي تحسين بالأدلة."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A53",
+   "grade_min": 10,
+   "grade_max": 10,
+   "standards": [
+    "AI.G10.CRE.1"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "pupil_permitted",
+   "input": [
+    "typing",
+    "ink"
+   ],
+   "minutes": 60,
+   "title": {
+    "en": "Culture check",
+    "ar": "فحص الثقافة"
+   },
+   "summary": {
+    "en": "Analyse how a generative tool represents Qatari and Arab culture, correct misrepresentations and discuss authorship.",
+    "ar": "يحلّل التلاميذ كيف تمثّل أداة توليدية الثقافة القطرية والعربية، ويصحّحون التمثيلات الخاطئة ويناقشون التأليف."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher",
+   "ai_access_feature": "ai_subject_genai",
+   "if_not_allowed": "teacher_operated"
+  },
+  {
+   "code": "A54",
+   "grade_min": 10,
+   "grade_max": 10,
+   "standards": [
+    "AI.G10.ETH.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "typing",
+    "ink"
+   ],
+   "minutes": 60,
+   "title": {
+    "en": "Model card",
+    "ar": "بطاقة النموذج"
+   },
+   "summary": {
+    "en": "Write a model card and data sheet for their own model and run a go, fix or stop risk check.",
+    "ar": "يكتب التلاميذ بطاقة نموذج وورقة بيانات لنموذجهم، ويجرون فحص مخاطر: إطلاق أو إصلاح أو إيقاف."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A55",
+   "grade_min": 10,
+   "grade_max": 10,
+   "standards": [
+    "AI.G10.ETH.2"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "typing",
+    "talk"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Future of work in Qatar",
+    "ar": "مستقبل العمل في قطر"
+   },
+   "summary": {
+    "en": "Research how AI is changing a job in Qatar and write a personal skills plan.",
+    "ar": "يبحث التلاميذ كيف يغيّر الذكاء الاصطناعي وظيفة في قطر، ويكتبون خطة مهارات شخصية."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A56",
+   "grade_min": 11,
+   "grade_max": 11,
+   "standards": [
+    "AI.G11.CON.1",
+    "AI.G11.BLD.1"
+   ],
+   "lab": "agent_sandbox",
+   "pupil_genai": "pupil_permitted",
+   "input": [
+    "typing",
+    "voice"
+   ],
+   "minutes": 120,
+   "title": {
+    "en": "Agent in a pretend Doha",
+    "ar": "وكيل في دوحة افتراضية"
+   },
+   "summary": {
+    "en": "Give an agent a goal, tools and forbidden actions in the simulated city, trace each step and make it ask before anything important.",
+    "ar": "يعطي التلاميذ الوكيلَ هدفًا وأدوات وأفعالًا ممنوعة في المدينة المحاكاة، ويتتبّعون كل خطوة ويجعلونه يستأذن قبل أيّ أمر مهم."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher",
+   "ai_access_feature": "ai_subject_genai",
+   "if_not_allowed": "teacher_operated"
+  },
+  {
+   "code": "A57",
+   "grade_min": 11,
+   "grade_max": 11,
+   "standards": [
+    "AI.G11.CON.2"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "pupil_permitted",
+   "input": [
+    "typing"
+   ],
+   "minutes": 60,
+   "title": {
+    "en": "Grounded or not?",
+    "ar": "مستند إلى مصادر أم لا؟"
+   },
+   "summary": {
+    "en": "Compare grounded and ungrounded answers to the same questions and check that every citation supports its claim.",
+    "ar": "يقارن التلاميذ إجابات مستندة إلى مصادر وأخرى غير مستندة للأسئلة نفسها، ويتحقّقون أن كل استشهاد يدعم ادعاءه."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher",
+   "ai_access_feature": "ai_subject_genai",
+   "if_not_allowed": "teacher_operated"
+  },
+  {
+   "code": "A58",
+   "grade_min": 11,
+   "grade_max": 11,
+   "standards": [
+    "AI.G11.USE.1"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "pupil_permitted",
+   "input": [
+    "typing"
+   ],
+   "minutes": 90,
+   "title": {
+    "en": "Benchmark two tools",
+    "ar": "قارن أداتين"
+   },
+   "summary": {
+    "en": "Build a 20-question Arabic and English test set, score two tools on quality, cost, energy and privacy and recommend one.",
+    "ar": "يعدّ التلاميذ مجموعة اختبار من 20 سؤالًا بالعربية والإنجليزية، ويقيّمون أداتين في الجودة والتكلفة والطاقة والخصوصية ويوصون بإحداهما."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher",
+   "ai_access_feature": "ai_subject_genai",
+   "if_not_allowed": "teacher_operated"
+  },
+  {
+   "code": "A59",
+   "grade_min": 11,
+   "grade_max": 11,
+   "standards": [
+    "AI.G11.BLD.2"
+   ],
+   "lab": "code_notebook",
+   "pupil_genai": "none",
+   "input": [
+    "typing"
+   ],
+   "minutes": 120,
+   "title": {
+    "en": "Arabic text classifier",
+    "ar": "مصنِّف النصوص العربية"
+   },
+   "summary": {
+    "en": "Collect consented Arabic texts with no personal data, train a topic or dialect classifier and explain its errors.",
+    "ar": "يجمع التلاميذ نصوصًا عربية بموافقة ودون بيانات شخصية، ويدرّبون مصنِّفًا للموضوع أو اللهجة ويشرحون أخطاءه."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A60",
+   "grade_min": 11,
+   "grade_max": 11,
+   "standards": [
+    "AI.G11.CRE.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "talk",
+    "ink",
+    "typing"
+   ],
+   "minutes": 120,
+   "title": {
+    "en": "Community co-design",
+    "ar": "التصميم المشترك مع المجتمع"
+   },
+   "summary": {
+    "en": "Interview stakeholders, design an AI-enabled concept with them and revise it from feedback.",
+    "ar": "يقابل التلاميذ أصحاب المصلحة، ويصمّمون معهم فكرة مدعومة بالذكاء الاصطناعي، ويعدّلونها بناءً على الملاحظات."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A61",
+   "grade_min": 11,
+   "grade_max": 11,
+   "standards": [
+    "AI.G11.ETH.1"
+   ],
+   "lab": "agent_sandbox",
+   "pupil_genai": "pupil_permitted",
+   "input": [
+    "typing"
+   ],
+   "minutes": 90,
+   "title": {
+    "en": "Red-team day",
+    "ar": "يوم الفريق الأحمر"
+   },
+   "summary": {
+    "en": "A structured red-team session against the sandbox agent: find failures and misuse, rank risks and propose a fix.",
+    "ar": "جلسة اختبار هجومي منظّمة على وكيل البيئة التجريبية: اكتشاف الإخفاقات وإساءة الاستخدام، وترتيب المخاطر واقتراح إصلاح."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher",
+   "ai_access_feature": "ai_subject_genai",
+   "if_not_allowed": "teacher_operated"
+  },
+  {
+   "code": "A62",
+   "grade_min": 11,
+   "grade_max": 11,
+   "standards": [
+    "AI.G11.ETH.2"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "typing",
+    "talk"
+   ],
+   "minutes": 60,
+   "title": {
+    "en": "Rules of the road",
+    "ar": "قواعد الطريق"
+   },
+   "summary": {
+    "en": "Summarise PDPPL, Qatar's AI guidelines, the EU AI Act and UNESCO's recommendation, and apply one rule to a real case.",
+    "ar": "يلخّص التلاميذ قانون حماية البيانات الشخصية وإرشادات قطر للذكاء الاصطناعي وقانون الاتحاد الأوروبي وتوصية اليونسكو، ويطبّقون قاعدة على حالة واقعية."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A63",
+   "grade_min": 12,
+   "grade_max": 12,
+   "standards": [
+    "AI.G12.CON.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "typing",
+    "talk"
+   ],
+   "minutes": 60,
+   "title": {
+    "en": "Frontier briefing",
+    "ar": "إحاطة عن آفاق الذكاء الاصطناعي"
+   },
+   "summary": {
+    "en": "Brief the class on a recent AI development from a reliable source and an open safety question.",
+    "ar": "يقدّم التلاميذ إحاطة للصف عن تطوّر حديث من مصدر موثوق وسؤال مفتوح في السلامة."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A64",
+   "grade_min": 12,
+   "grade_max": 12,
+   "standards": [
+    "AI.G12.USE.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "typing",
+    "talk"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "Team charter",
+    "ar": "ميثاق الفريق"
+   },
+   "summary": {
+    "en": "Write a capstone team charter with AI roles, checks and accountability, and review it at the end.",
+    "ar": "يكتب التلاميذ ميثاق فريق المشروع الختامي بأدوار الذكاء الاصطناعي ونقاط التحقّق والمساءلة، ويراجعونه في النهاية."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A65",
+   "grade_min": 12,
+   "grade_max": 12,
+   "standards": [
+    "AI.G12.BLD.1",
+    "AI.G12.BLD.2"
+   ],
+   "lab": "code_notebook",
+   "pupil_genai": "none",
+   "input": [
+    "typing",
+    "ink"
+   ],
+   "minutes": 900,
+   "title": {
+    "en": "QNV 2030 capstone",
+    "ar": "المشروع الختامي لرؤية قطر 2030"
+   },
+   "summary": {
+    "en": "A term-long project on a Qatar National Vision 2030 challenge: scope, data, build, test, model card, and a defence to a panel in Arabic and English.",
+    "ar": "مشروع على مدى فصل دراسي حول تحدٍّ من تحديات رؤية قطر الوطنية 2030: تحديد المشكلة والبيانات والبناء والاختبار وبطاقة النموذج والدفاع أمام لجنة بالعربية والإنجليزية."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A66",
+   "grade_min": 12,
+   "grade_max": 12,
+   "standards": [
+    "AI.G12.CRE.1"
+   ],
+   "lab": "prompt_studio",
+   "pupil_genai": "pupil_permitted",
+   "input": [
+    "ink",
+    "typing"
+   ],
+   "minutes": 120,
+   "title": {
+    "en": "Human signature work",
+    "ar": "عمل يحمل بصمة إنسانية"
+   },
+   "summary": {
+    "en": "An original creative work with a full process record, where AI's role is clearly described, and a reflection on human judgement.",
+    "ar": "عمل إبداعي أصيل مع سجل كامل لمراحله، يُوصف فيه دور الذكاء الاصطناعي بوضوح، مع تأمّل في الحكم الإنساني."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher",
+   "ai_access_feature": "ai_subject_genai",
+   "if_not_allowed": "none"
+  },
+  {
+   "code": "A67",
+   "grade_min": 12,
+   "grade_max": 12,
+   "standards": [
+    "AI.G12.ETH.1"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "talk",
+    "typing"
+   ],
+   "minutes": 90,
+   "title": {
+    "en": "AI majlis",
+    "ar": "مجلس الذكاء الاصطناعي"
+   },
+   "summary": {
+    "en": "Write a policy brief and defend it in a structured majlis-style debate.",
+    "ar": "يكتب التلاميذ موجز سياسات ويدافعون عنه في مناظرة منظّمة على طريقة المجلس."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  },
+  {
+   "code": "A68",
+   "grade_min": 12,
+   "grade_max": 12,
+   "standards": [
+    "AI.G12.ETH.2"
+   ],
+   "lab": null,
+   "pupil_genai": "none",
+   "input": [
+    "typing"
+   ],
+   "minutes": 45,
+   "title": {
+    "en": "My AI future",
+    "ar": "مستقبلي مع الذكاء الاصطناعي"
+   },
+   "summary": {
+    "en": "Map AI-related study pathways in Qatar and abroad and write a personal responsible-AI pledge.",
+    "ar": "يحدّد التلاميذ مسارات الدراسة المرتبطة بالذكاء الاصطناعي في قطر وخارجها، ويكتبون تعهّدًا شخصيًا بالاستخدام المسؤول."
+   },
+   "uses_biometrics": false,
+   "evidence": "teacher"
+  }
+ ]
+}

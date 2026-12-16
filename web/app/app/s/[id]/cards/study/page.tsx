@@ -6,11 +6,13 @@ import { qs, RATINGS, type Rating, type StudyCard, type StudySession } from "@/l
 import { PageTitle } from "@/components/app-nav";
 import { Button, Card, ErrorNote } from "@/components/ui";
 import { FlipCard, GoDeeper, RatingBar, SessionProgress } from "@/components/flashcards";
+import { useT } from "@/components/i18n-provider";
 
 // A study session: due cards first, then a few new ones. Turn a card, rate it, next. "Again"
 // sends the card to the back of this session so it comes round once more before you finish.
 export default function Study({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const t = useT();
   const [args, setArgs] = useState<Record<string, string | null>>({});
   const [queue, setQueue] = useState<StudyCard[] | null>(null);
   const [total, setTotal] = useState(0);
@@ -26,8 +28,8 @@ export default function Study({ params }: { params: Promise<{ id: string }> }) {
     get<StudySession>(`/students/${id}/study${qs(a)}`)
       .then((s) => { setQueue(s.cards); setTotal(s.cards.length); })
       .catch((e) => setError(e instanceof ApiError && e.code === "exam_running"
-        ? "Flashcards are off while a mock exam is open." : e instanceof ApiError ? e.message : "Could not load your cards."));
-  }, [id]);
+        ? t("study.examRunning") : e instanceof ApiError ? e.message : t("study.loadFailed")));
+  }, [id, t]);
 
   const card = queue?.[0];
   async function rate(r: Rating) {
@@ -35,14 +37,14 @@ export default function Study({ params }: { params: Promise<{ id: string }> }) {
     saving.current = true;
     try {
       await post(`/students/${id}/decks/${card.deck_id}/cards/${card.id}/review`, { rating: r, exam: args.exam }, newKey("rate"));
-      setTally((t) => ({ ...t, [r]: t[r] + 1 }));
+      setTally((prev) => ({ ...prev, [r]: prev[r] + 1 }));
       setQueue((q) => {
         const rest = (q ?? []).slice(1);
         return r === "again" ? [...rest, { ...card, stage: "learning" }] : rest;
       });
       setFlipped(false);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not save that.");
+      setError(e instanceof ApiError ? e.message : t("misses.saveFailed"));
     } finally {
       saving.current = false;
     }
@@ -51,8 +53,8 @@ export default function Study({ params }: { params: Promise<{ id: string }> }) {
   // Keyboard: Space turns the card, 1 to 4 rate it. Swipe right for Good, left for Again.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      const t = e.target as HTMLElement;
-      if (t.tagName === "INPUT" || e.metaKey || e.ctrlKey || !card) return;
+      const el = e.target as HTMLElement;
+      if (el.tagName === "INPUT" || e.metaKey || e.ctrlKey || !card) return;
       if (e.key === " ") { e.preventDefault(); setFlipped((f) => !f); return; }
       const r = RATINGS.find((x) => x.key === e.key);
       if (r && flipped) void rate(r.id);
@@ -64,16 +66,16 @@ export default function Study({ params }: { params: Promise<{ id: string }> }) {
   const startX = useRef<number | null>(null);
 
   const back = `/app/s/${id}/cards${args.deck ? `/${args.deck}` : ""}${qs({ exam: args.exam })}`;
-  if (error) return <div className="flex flex-col gap-4"><ErrorNote message={error} /><a className="text-primary" href={back}>Back</a></div>;
-  if (!queue) return <p>Loading…</p>;
+  if (error) return <div className="flex flex-col gap-4"><ErrorNote message={error} /><a className="text-primary" href={back}>{t("study.back")}</a></div>;
+  if (!queue) return <p>{t("common.loading")}</p>;
   // A card sent round again still counts once: progress is cards finished out of cards in this session.
   const done = total - new Set(queue.map((c) => c.id)).size;
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle back={{ label: args.deck ? "Deck" : "Flashcards", href: back }} title={card ? (args.deck ? card.deck_title : "Review") : "Session done"} />
+      <PageTitle back={{ label: args.deck ? t("study.deck") : t("hub.flashcards"), href: back }} title={card ? (args.deck ? card.deck_title : t("study.review")) : t("study.sessionDone")} />
       {card ? (
         <>
-          <SessionProgress done={done} total={total} label="Cards done this session" />
+          <SessionProgress done={done} total={total} label={t("study.progress")} />
           <div style={{ transform: `translateX(${drag}px) rotate(${drag / 25}deg)`, touchAction: "pan-y" }}
             onPointerDown={(e) => { if (flipped) startX.current = e.clientX; }}
             onPointerMove={(e) => { if (startX.current !== null) setDrag(e.clientX - startX.current); }}
@@ -84,30 +86,30 @@ export default function Study({ params }: { params: Promise<{ id: string }> }) {
           {flipped ? (
             <>
               <RatingBar next={card.next} onRate={rate} />
-              <p className="text-center text-xs text-muted-foreground">Under each button: when you will see the card again.<span className="hidden [@media(pointer:coarse)]:inline"> Swipe right for Good, left for Again.</span></p>
+              <p className="text-center text-xs text-muted-foreground">{t("study.under")}<span className="hidden [@media(pointer:coarse)]:inline"> {t("study.swipeRate")}</span></p>
               <GoDeeper studentId={id} card={card} />
             </>
           ) : (
-            <Button onClick={() => setFlipped(true)}>Show answer</Button>
+            <Button onClick={() => setFlipped(true)}>{t("study.show")}</Button>
           )}
         </>
       ) : (
         <Card className="flex flex-col gap-4">
-          <p className="font-display text-4xl leading-[0.9]">{done ? `${done} cards reviewed` : "Nothing to study right now"}</p>
+          <p className="font-display text-4xl leading-[0.9]">{done ? t("study.reviewed", { n: done }) : t("study.nothing")}</p>
           {done > 0 && (
             <ul className="grid grid-cols-4 gap-2 text-center">
               {RATINGS.map((r) => (
                 <li key={r.id} className="rounded-[var(--radius-md)] bg-background px-2 py-3">
                   <span className="block font-display text-3xl">{tally[r.id]}</span>
-                  <span className="text-xs text-muted-foreground">{r.label}</span>
+                  <span className="text-xs text-muted-foreground">{t(`cards.rating.${r.id}`)}</span>
                 </li>
               ))}
             </ul>
           )}
-          <p className="text-sm text-muted-foreground">Cards you found hard come back sooner. Check in tomorrow to keep them fresh.</p>
+          <p className="text-sm text-muted-foreground">{t("study.hardSooner")}</p>
           <div className="grid gap-2 sm:grid-cols-2">
-            <a href={back} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">Done</a>
-            {args.deck && <a href={`/app/s/${id}/cards/${args.deck}${qs({ exam: args.exam })}#quiz`} className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-primary px-5 font-semibold">Quiz this deck</a>}
+            <a href={back} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">{t("study.done")}</a>
+            {args.deck && <a href={`/app/s/${id}/cards/${args.deck}${qs({ exam: args.exam })}#quiz`} className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-primary px-5 font-semibold">{t("study.quizDeck")}</a>}
           </div>
         </Card>
       )}

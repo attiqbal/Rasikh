@@ -15,6 +15,10 @@ dependencies = [
   "email-validator>=2.3.0",
   "httpx>=0.28.1",
   "anthropic>=1.0",
+  "cryptography>=44",
+  "webauthn>=2.5",
+  "pyjwt[crypto]>=2.10",
+  "defusedxml>=0.7.1",
 ]
 
 [dependency-groups]
@@ -79,3 +83,383 @@ name = "essay marking stays out of billing and identity"
 type = "forbidden"
 source_modules = ["app.modules.essay_marking"]
 forbidden_modules = ["app.modules.billing", "app.modules.identity"]
+
+# Rasikh (WS0) contracts.
+[[tool.importlinter.contracts]]
+name = "scoring is pure: it may not read schools"
+type = "forbidden"
+source_modules = ["app.modules.scoring"]
+forbidden_modules = ["app.modules.schools"]
+
+[[tool.importlinter.contracts]]
+name = "ai_gateway stays away from the learner model"
+type = "forbidden"
+source_modules = ["app.modules.ai_gateway"]
+forbidden_modules = [
+  "app.modules.learn",
+  "app.modules.learner_intelligence",
+  "app.modules.adaptive",
+  "app.modules.learning_loop",
+  "app.modules.readiness",
+]
+
+[[tool.importlinter.contracts]]
+name = "policy and tenancy are pure rules: no AI, no feature modules"
+type = "forbidden"
+source_modules = ["app.modules.policy", "app.modules.tenancy"]
+forbidden_modules = [
+  "app.modules.ai_gateway",
+  "app.modules.schools",
+  "app.modules.standards",
+  "app.modules.learn",
+  "app.modules.learning_loop",
+  "app.modules.billing",
+]
+
+# Rasikh (WS4) contract: checks, scoring, bands and focus plans are deterministic code.
+[[tool.importlinter.contracts]]
+name = "the learning loop is deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.learning_loop"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+# Rasikh (P5) contract: fluency readings are timed and scored by deterministic code, and pupils'
+# reading-aloud audio can never reach an AI from this module.
+[[tool.importlinter.contracts]]
+name = "reading fluency is deterministic and never reaches an AI"
+type = "forbidden"
+source_modules = ["app.modules.reading_fluency"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+# Rasikh (WS9) contracts: the learner profile is deterministic code, and the loop it reads does
+# not depend on it.
+[[tool.importlinter.contracts]]
+name = "the learner profile is deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.learner_intelligence", "app.modules.adaptive"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+# Rasikh (WS6) contracts: readiness guidance is deterministic code, and nothing it reads
+# depends on it.
+[[tool.importlinter.contracts]]
+name = "readiness is deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.readiness"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "the loop and the learner profile do not depend on readiness"
+type = "forbidden"
+source_modules = ["app.modules.learning_loop", "app.modules.learner_intelligence"]
+forbidden_modules = ["app.modules.readiness"]
+
+[[tool.importlinter.contracts]]
+name = "the learning loop does not depend on the learner profile"
+type = "forbidden"
+source_modules = ["app.modules.learning_loop"]
+forbidden_modules = ["app.modules.learner_intelligence"]
+
+# Rasikh (WS12) contracts: thinking skills are deterministic code, reflections never reach an AI,
+# and the loop and learner profile do not depend on this module.
+[[tool.importlinter.contracts]]
+name = "thinking skills are deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.thinking_skills"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "the loop and learner profile do not depend on thinking skills"
+type = "forbidden"
+source_modules = ["app.modules.learning_loop", "app.modules.learner_intelligence"]
+forbidden_modules = ["app.modules.thinking_skills"]
+
+[[tool.importlinter.contracts]]
+name = "tenancy is the base layer: it may not import policy"
+type = "forbidden"
+source_modules = ["app.modules.tenancy"]
+forbidden_modules = ["app.modules.policy"]
+
+# Rasikh (WS13) contracts: AI feedback is words for the pupil, released by a teacher. It never
+# feeds attainment, scoring, the learning loop or the learner profile, in either direction.
+[[tool.importlinter.contracts]]
+name = "feedback stays out of attainment"
+type = "forbidden"
+source_modules = ["app.modules.feedback"]
+forbidden_modules = [
+  "app.modules.scoring",
+  "app.modules.assessment",
+  "app.modules.learn",
+  "app.modules.learning_loop",
+  "app.modules.learner_intelligence",
+  "app.modules.adaptive",
+  "app.modules.essay_marking",
+  "app.modules.billing",
+]
+
+[[tool.importlinter.contracts]]
+name = "attainment never reads feedback"
+type = "forbidden"
+source_modules = [
+  "app.modules.scoring",
+  "app.modules.assessment",
+  "app.modules.learn",
+  "app.modules.learning_loop",
+  "app.modules.learner_intelligence",
+  "app.modules.adaptive",
+  "app.modules.ai_gateway",
+]
+forbidden_modules = ["app.modules.feedback"]
+
+# Rasikh (WS2) contract.
+[[tool.importlinter.contracts]]
+name = "standards are reference data: no AI, no feature modules"
+type = "forbidden"
+source_modules = ["app.modules.standards"]
+forbidden_modules = [
+  "app.modules.ai_gateway",
+  "app.modules.question_bank",
+  "app.modules.scoring",
+  "app.modules.schools",
+  "app.modules.billing",
+]
+
+# Rasikh (WS10) contract: the national view reads school aggregates only. It may not reach the
+# learning loop (pupil sittings and answers, wellbeing) or any AI.
+[[tool.importlinter.contracts]]
+name = "the national view reads aggregates only: no learning loop, no AI"
+type = "forbidden"
+source_modules = ["app.modules.national"]
+forbidden_modules = [
+  "app.modules.learning_loop",
+  "app.modules.ai_gateway",
+  "app.modules.essay_marking",
+]
+# The demo seed CLI loads every table (app.models) so foreign keys resolve; the service never does.
+ignore_imports = ["app.modules.national.seed -> app.models"]
+
+# ---- B0 (Rasikh 2031) contracts: begin ----
+# The shared contracts import no feature module at import time, so every stream can import them
+# without cycles; implementations are bound lazily (app/modules/contracts/_binding.py).
+[[tool.importlinter.contracts]]
+name = "B0 contracts are leaf interfaces: no feature modules"
+type = "forbidden"
+source_modules = ["app.modules.contracts"]
+forbidden_modules = [
+  "app.modules.__pycache__",
+  "app.modules.adaptive",
+  "app.modules.admin_audit",
+  "app.modules.ai_gateway",
+  "app.modules.assessment",
+  "app.modules.billing",
+  "app.modules.curriculum",
+  "app.modules.essay_marking",
+  "app.modules.feedback",
+  "app.modules.identity",
+  "app.modules.learn",
+  "app.modules.learner_intelligence",
+  "app.modules.learning_loop",
+  "app.modules.national",
+  "app.modules.policy",
+  "app.modules.question_bank",
+  "app.modules.readiness",
+  "app.modules.reading_fluency",
+  "app.modules.reports",
+  "app.modules.schools",
+  "app.modules.scoring",
+  "app.modules.standards",
+  "app.modules.study_planner",
+  "app.modules.tenancy",
+  "app.modules.thinking_skills",
+  "app.privacy",
+  "app.api",
+]
+# ---- B0 (Rasikh 2031) contracts: end ----
+
+# ---- B1 (Rasikh 2031) timetable and attendance: start ----
+[[tool.importlinter.contracts]]
+name = "timetable and attendance are deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.timetable", "app.modules.attendance"]
+forbidden_modules = ["app.modules.ai_gateway"]
+# ---- B1 (Rasikh 2031) timetable and attendance: end ----
+# ---- B2 (Rasikh 2031) lessons and library: begin ----
+# Lessons, the library and exemptions call no AI and never score: AI drafts (B9) arrive as
+# plain text through LessonsService.create(drafted_by="ai"), and a teacher publishes them.
+[[tool.importlinter.contracts]]
+name = "B2 lessons, library and exemptions: no AI, no scoring"
+type = "forbidden"
+source_modules = [
+  "app.modules.lessons",
+  "app.modules.library",
+  "app.modules.exemptions",
+]
+forbidden_modules = [
+  "app.modules.ai_gateway",
+  "app.modules.scoring",
+  "app.modules.essay_marking",
+  "app.modules.billing",
+]
+# ---- B2 (Rasikh 2031) lessons and library: end ----
+# ---- B3 (Rasikh 2031) assignments, gradebook, retrieval: start ----
+# Marks, mastery and retrieval choices are deterministic code: no AI module is imported (the
+# handwriting reader is a port B9 binds, behind contracts.ai_access). The loop and the learner
+# profile do not depend on B3.
+[[tool.importlinter.contracts]]
+name = "B3 marks, mastery and retrieval are deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.assignments", "app.modules.gradebook", "app.modules.retrieval"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "the loop and the learner profile do not depend on B3"
+type = "forbidden"
+source_modules = ["app.modules.learning_loop", "app.modules.learner_intelligence"]
+forbidden_modules = ["app.modules.assignments", "app.modules.gradebook", "app.modules.retrieval"]
+# ---- B3 (Rasikh 2031) assignments, gradebook, retrieval: end ----
+# ---- B6 (Rasikh 2031) safeguarding: begin ----
+# Case notes never reach an AI, and nothing outside the queue reads cases: other modules raise
+# flags only through app.modules.contracts.safeguarding.
+[[tool.importlinter.contracts]]
+name = "B6 safeguarding never reaches an AI"
+type = "forbidden"
+source_modules = ["app.modules.safeguarding"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "B6 safeguarding cases stay in the school: reached only through contracts"
+type = "forbidden"
+source_modules = [
+  "app.modules.ai_gateway",
+  "app.modules.national",
+  "app.modules.reports",
+  "app.modules.learner_intelligence",
+  "app.modules.learning_loop",
+  "app.modules.feedback",
+  "app.modules.contracts",
+]
+forbidden_modules = ["app.modules.safeguarding"]
+# The demo seed CLI loads every table (app.models) so foreign keys resolve; it reads no cases.
+ignore_imports = ["app.modules.national.seed -> app.models"]
+# ---- B6 (Rasikh 2031) safeguarding: end ----
+# ---- B5 (Rasikh 2031) families and messages: start ----
+# Messages, the weekly family message and the portfolio carry no marks and decide none.
+[[tool.importlinter.contracts]]
+name = "families and messages never touch scoring or assessment"
+type = "forbidden"
+source_modules = ["app.modules.comms", "app.modules.portfolio"]
+forbidden_modules = ["app.modules.scoring", "app.modules.assessment", "app.modules.billing"]
+allow_indirect_imports = true  # the weekly facts read the learning loop's public service
+
+# What families are told is never evidence: attainment and reporting modules may not read it.
+[[tool.importlinter.contracts]]
+name = "attainment and reports do not read messages or portfolios"
+type = "forbidden"
+source_modules = [
+  "app.modules.learning_loop",
+  "app.modules.reports",
+  "app.modules.national",
+  "app.modules.learner_intelligence",
+  "app.modules.scoring",
+]
+forbidden_modules = ["app.modules.comms", "app.modules.portfolio"]
+allow_indirect_imports = true  # app.models registers every table
+# ---- B5 (Rasikh 2031) families and messages: end ----
+# ---- B8 (Rasikh 2031) continuity and meetings: begin ----
+# Closure mode and attendance proposals are deterministic code: no AI decides who is unreachable
+# or present. Nothing in the learning core depends on them.
+[[tool.importlinter.contracts]]
+name = "B8 continuity and meetings are deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.continuity", "app.modules.meetings"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "meetings does not depend on continuity; the learning core depends on neither"
+type = "forbidden"
+source_modules = [
+  "app.modules.meetings",
+  "app.modules.learning_loop",
+  "app.modules.learner_intelligence",
+  "app.modules.standards",
+  "app.modules.schools",
+]
+forbidden_modules = ["app.modules.continuity"]
+# B0's erase engine loads app.models (every table) to find registered personal data: a registry,
+# not a dependency on continuity's behaviour.
+ignore_imports = ["app.modules.privacy.engine -> app.models"]
+# ---- B8 (Rasikh 2031) continuity and meetings: end ----
+# ---- B9 (Rasikh 2031 AI layer) ----
+# The AI layer reads tasks, lessons and learning signals through ports. It never reaches marks,
+# scoring, exams or billing; early-warning flags and the class pulse are deterministic (no AI);
+# and nothing that decides attainment reads the AI layer.
+[[tool.importlinter.contracts]]
+name = "the AI layer stays out of attainment and billing"
+type = "forbidden"
+source_modules = ["app.modules.copilot"]
+forbidden_modules = [
+  "app.modules.scoring",
+  "app.modules.assessment",
+  "app.modules.billing",
+  "app.modules.essay_marking",
+  "app.modules.learning_loop.service",
+  "app.modules.learner_intelligence.service",
+  "app.modules.readiness",
+  "app.modules.early_warning",
+]
+# The API wires the schools directory and the loop's shared dependencies (no loop logic).
+ignore_imports = [
+  "app.modules.copilot.api -> app.modules.learning_loop.api",
+  "app.modules.copilot.api -> app.modules.learner_intelligence.ports",
+]
+
+[[tool.importlinter.contracts]]
+name = "early warning and class pulse are deterministic: no AI"
+type = "forbidden"
+source_modules = ["app.modules.early_warning"]
+forbidden_modules = [
+  "app.modules.ai_gateway",
+  "app.modules.copilot",
+  "app.modules.essay_marking",
+]
+
+[[tool.importlinter.contracts]]
+name = "attainment never reads the AI layer"
+type = "forbidden"
+source_modules = [
+  "app.modules.scoring",
+  "app.modules.assessment",
+  "app.modules.learning_loop",
+  "app.modules.learner_intelligence",
+  "app.modules.readiness",
+  "app.modules.reports",
+  "app.modules.national",
+]
+forbidden_modules = ["app.modules.copilot", "app.modules.early_warning"]
+# The demo seed CLI loads every table (app.models) so foreign keys resolve; the service never does.
+ignore_imports = ["app.modules.national.seed -> app.models"]
+# ---- end B9 ----
+# ---- B10 (Rasikh 2031) contracts: begin ----
+# Exam-prep practice is never reported evidence, readiness or a national figure (ADR 0003,
+# MOE-8): nothing that reports may read the exam-prep module.
+[[tool.importlinter.contracts]]
+name = "B10: reporting modules do not depend on exam prep"
+type = "forbidden"
+source_modules = [
+  "app.modules.learning_loop",
+  "app.modules.readiness",
+  "app.modules.reports",
+  "app.modules.national",
+  "app.modules.learner_intelligence",
+]
+forbidden_modules = ["app.modules.exam_prep"]
+# The national demo seed loads every model to build its database; it reads no exam prep.
+ignore_imports = ["app.modules.national.seed -> app.models"]
+
+# Interop moves data out of Rasikh: it never decides marks or calls an AI.
+[[tool.importlinter.contracts]]
+name = "B10: interop never reaches an AI or scoring"
+type = "forbidden"
+source_modules = ["app.modules.interop"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking",
+                     "app.modules.scoring"]
+# ---- B10 (Rasikh 2031) contracts: end ----

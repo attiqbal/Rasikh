@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Rasikh 2031 tokens (B12): themes, input modes, large type, motion, ink. */
+@import "../styles/tokens.css";
 
 /*
  * Design tokens: see docs/product/DESIGN_SYSTEM.md section 4 ("Poster" direction, 2026-11-03).
@@ -66,9 +68,9 @@
   --color-hairline: var(--hairline);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo-black), var(--font-inter), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-inter), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo-black), var(--font-inter), var(--font-arabic), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-inter), var(--font-arabic), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Pills for every button, tag, input and nav item; 25px for cards and icon tiles. */
   --radius-xs: 1000px;
@@ -82,6 +84,10 @@
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+    /* WCAG 2.2 SC 2.4.11: keep a keyboard-focused control clear of the sticky header and the
+       phone tab bar when the browser scrolls it into view. */
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 6rem;
   }
   body {
     background: var(--background);
@@ -149,9 +155,9 @@
 body:has([data-action-bar]) .tutor-dock { bottom: calc(9.5rem + env(safe-area-inset-bottom)); }
 /* A page's action bar leaves room at its right for the tutor button, so even when a short page puts
    the bar mid-screen the button never sits on top of Continue or Check answer. */
-[data-action-bar] { padding-right: 4.75rem; }
+[data-action-bar] { padding-inline-end: 4.75rem; }
 @media (min-width: 768px) {
-  [data-action-bar] { padding-right: 11rem; }
+  [data-action-bar] { padding-inline-end: 11rem; }
   .tutor-dock { bottom: 1.5rem; }
   body:has([data-action-bar]) .tutor-dock { bottom: 6.5rem; }
 }
@@ -214,3 +220,16 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .band-cream { --background: var(--color-warm-cream); --card: var(--color-bone-gray); background: var(--background); }
 .band-orange { --background: var(--color-ember-orange); --card: var(--color-warm-cream); --muted-foreground: #2a2824; background: var(--background); }
 .band-lilac { --background: var(--color-lilac-mist); --card: var(--color-warm-cream); background: var(--background); }
+
+/* Right to left (WS1): arrows and chevrons point the way the reader goes, so they mirror in Arabic.
+   Lucide puts the icon's name on each svg. Icons that are not directional are left alone. */
+[dir="rtl"] :is(.lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left,
+  .lucide-chevrons-right, .lucide-chevrons-left, .lucide-undo-2, .lucide-redo-2) { scale: -1 1; }
+
+/* Arabic type (WS1). Arabic letters join, so tracking breaks words apart, and its tall letters and
+   dots need more leading than the Latin poster style. Uppercase does nothing in Arabic. */
+:lang(ar) .font-display { letter-spacing: 0; line-height: 1.3; font-weight: 700; }
+:lang(ar) .eyebrow { letter-spacing: 0; }
+:lang(ar) :is(h1, h2, h3) { letter-spacing: 0; }
+/* Maths, numbers and code stay left to right inside Arabic text. */
+[dir="rtl"] :is(.katex, math, code, kbd, [data-ltr]) { direction: ltr; unicode-bidi: isolate; }

@@ -1,0 +1,244 @@
+"use client";
+
+// School home for school admins, leaders and teachers (Rasikh WS3). Admins run staff and
+// classes; leaders see every class; a teacher sees only their own classes. The server decides
+// all of this on every call; the page only hides what would be refused.
+
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
+import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
+import { useLocale, useT } from "@/components/i18n-provider";
+import { ApiError } from "@/lib/api";
+import { camel } from "@/lib/rasikh";
+import { schoolYear, schoolsApi, staffSchools, type School, type SchoolClass, type SchoolsMe, type Staff } from "@/lib/schools";
+
+export default function SchoolHome() {
+  const t = useT();
+  useTabTitle(t("school.title"));
+  const [me, setMe] = useState<SchoolsMe | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    schoolsApi.me().then(setMe, (e) => setError(e instanceof ApiError ? e.message : t("school.loadFailed")));
+  }, [t]);
+  if (error) return <ErrorNote message={error} />;
+  if (!me) return <p className="text-muted-foreground">{t("common.loading")}</p>;
+  const schools = [...staffSchools(me).keys()];
+  return (
+    <div className="flex flex-col gap-8">
+      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("school.title")}</h1>
+      {me.children.length > 0 && <Children me={me} onChange={async () => setMe(await schoolsApi.me())} />}
+      {schools.length === 0 && me.children.length === 0 && <p className="text-muted-foreground">{t("school.noSchool")}</p>}
+      {schools.map((id) => <SchoolPanel key={id} orgId={id} />)}
+    </div>
+  );
+}
+
+function Children({ me, onChange }: { me: SchoolsMe; onChange: () => Promise<void> }) {
+  const t = useT();
+  const [error, setError] = useState<string | null>(null);
+  async function decide(id: string, give: boolean) {
+    setError(null);
+    try { await schoolsApi.parentConsent(id, give); await onChange(); }
+    catch (e) { setError(e instanceof ApiError ? e.message : t("school.saveFailed")); }
+  }
+  return (
+    <Card>
+      <h2 className="mb-2 text-2xl font-semibold text-heading">{t("school.myChildren")}</h2>
+      <p className="mb-4 text-sm text-muted-foreground">{t("school.consentExplain")}</p>
+      <ul className="flex flex-col gap-3">
+        {me.children.map((c) => (
+          <li key={c.id} className="flex flex-wrap items-center justify-between gap-3">
+            <span>
+              {c.display_name} · {t("school.gradeShort", { grade: c.grade })}{" "}
+              <Link href={`/app/privacy/pupil/${c.id}`} className="text-sm underline">{t("b0.view.link")}</Link>
+            </span>
+            {c.consent_status === "pending" && (
+              <span className="flex gap-2">
+                <Button onClick={() => decide(c.id, true)}>{t("school.giveConsent")}</Button>
+              </span>
+            )}
+            {c.consent_status === "given" && (
+              <span className="flex items-center gap-3 text-sm">
+                {t("school.consentGiven")}
+                <Button variant="danger" onClick={() => decide(c.id, false)}>{t("school.withdrawConsent")}</Button>
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <ErrorNote message={error} />
+    </Card>
+  );
+}
+
+function SchoolPanel({ orgId }: { orgId: string }) {
+  const t = useT();
+  const locale = useLocale();
+  const [school, setSchool] = useState<School | null>(null);
+  const [classes, setClasses] = useState<SchoolClass[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const load = useCallback(async () => {
+    try {
+      const [s, c] = await Promise.all([schoolsApi.school(orgId), schoolsApi.classes(orgId)]);
+      setSchool(s);
+      setClasses(c.classes);
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : t("school.loadFailed"));
+    }
+  }, [orgId, t]);
+  useEffect(() => { void load(); }, [load]);
+  if (error) return <ErrorNote message={error} />;
+  if (!school) return null;
+  const isAdmin = school.my_roles.includes("school_admin");
+  const leads = isAdmin || school.my_roles.includes("school_leader");
+  const name = locale === "ar" && school.name_ar ? school.name_ar : school.name;
+  return (
+    <section aria-labelledby={`s-${orgId}`} className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id={`s-${orgId}`} className="text-2xl font-semibold text-heading">{name}</h2>
+        <span className="flex flex-wrap gap-4">
+          {leads && (
+            <Link href={`/app/school/reports/${orgId}`} className="text-sm underline">{t("rasikh.reports.schoolTitle")}</Link>
+          )}
+          {leads && (
+            <Link href={`/app/school/privacy/${orgId}`} className="text-sm underline">{t("b0.status.title")}</Link>
+          )}
+          {(school.my_roles.includes("school_leader") || school.my_roles.includes("welfare_team")) && (
+            <Link href={`/app/school/welfare/${orgId}`} className="text-sm underline">{t("rasikh.welfare.title")}</Link>
+          )}
+          {leads && (
+            <Link href={`/app/school/settings/school/${orgId}`} className="text-sm underline">
+              {t("school.settingsAndCalendar")}
+            </Link>
+          )}
+          {/* B1 timetable */}
+          <Link href={`/app/school/timetable/${orgId}`} className="text-sm underline">{t("b1.school.title")}</Link>
+          <Link href="/app/timetable" className="text-sm underline">{t("b1.me.title")}</Link>
+          {isAdmin && (
+            <Link href={`/app/school/sign-in/${orgId}`} className="text-sm underline">{t("b4.adminTitle")}</Link>
+          )}
+        </span>
+      </div>
+      <p className="text-sm text-muted-foreground">
+        {t("school.facts", {
+          curriculum: t(`school.curriculum.${camel(school.curriculum_type)}`),
+          voucher: school.voucher ? t("school.voucherYes") : t("school.voucherNo"),
+          controller: school.data_controller,
+        })}
+      </p>
+      <Card>
+        <h3 className="mb-3 font-semibold text-heading">{leads ? t("school.allClasses") : t("school.myClasses")}</h3>
+        {classes.length === 0 ? (
+          <p className="text-muted-foreground">{leads ? t("school.noClassesYet") : t("school.noClassesAssigned")}</p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {classes.map((c) => (
+              <li key={c.id}>
+                <Link href={`/app/school/class/${c.id}`} className="flex min-h-11 items-center justify-between gap-3 rounded-sm px-2 hover:bg-[#333]">
+                  <span className="font-medium">{c.name}</span>
+                  <span className="text-sm text-muted-foreground">{t("school.gradeYear", { grade: c.grade, year: c.academic_year })}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        {isAdmin && <NewClass orgId={orgId} onDone={load} />}
+      </Card>
+      {leads && <StaffPanel orgId={orgId} canManage={isAdmin} />}
+    </section>
+  );
+}
+
+function NewClass({ orgId, onDone }: { orgId: string; onDone: () => Promise<void> }) {
+  const t = useT();
+  const [name, setName] = useState("");
+  const [grade, setGrade] = useState("1");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      await schoolsApi.createClass(orgId, { name, grade: Number(grade), academic_year: schoolYear() });
+      setName("");
+      await onDone();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : t("school.saveFailed"));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <form onSubmit={submit} className="mt-5 flex flex-wrap items-end gap-3 border-t border-border pt-5">
+      <div className="min-w-40 flex-1"><Field label={t("school.className")} value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} /></div>
+      <label className="block">
+        <span className="mb-1.5 block text-sm font-medium text-heading">{t("school.grade")}</span>
+        <select value={grade} onChange={(e) => setGrade(e.target.value)} className="min-h-11 rounded-sm border border-border bg-background px-3">
+          {Array.from({ length: 13 }, (_, g) => <option key={g} value={g}>{g === 0 ? t("school.kg") : g}</option>)}
+        </select>
+      </label>
+      <Button type="submit" disabled={busy || !name.trim()}>{t("school.addClass")}</Button>
+      <div className="w-full"><ErrorNote message={error} /></div>
+    </form>
+  );
+}
+
+const ROLES = ["teacher", "school_leader", "school_admin", "welfare_team"] as const;
+
+function StaffPanel({ orgId, canManage }: { orgId: string; canManage: boolean }) {
+  const t = useT();
+  const [staff, setStaff] = useState<Staff[]>([]);
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState<string>("teacher");
+  const [error, setError] = useState<string | null>(null);
+  const load = useCallback(async () => {
+    try { setStaff((await schoolsApi.staff(orgId)).staff); } catch (e) { setError(e instanceof ApiError ? e.message : t("school.loadFailed")); }
+  }, [orgId, t]);
+  useEffect(() => { void load(); }, [load]);
+  async function add(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    try { await schoolsApi.grantStaff(orgId, email, role); setEmail(""); await load(); }
+    catch (err) { setError(err instanceof ApiError ? err.message : t("school.saveFailed")); }
+  }
+  async function remove(id: string) {
+    setError(null);
+    try { await schoolsApi.revokeStaff(orgId, id); await load(); }
+    catch (err) { setError(err instanceof ApiError ? err.message : t("school.saveFailed")); }
+  }
+  return (
+    <Card>
+      <h3 className="mb-3 font-semibold text-heading">{t("school.staff")}</h3>
+      <ul className="flex flex-col gap-1">
+        {staff.map((s) => (
+          <li key={s.membership_id} className="flex min-h-11 items-center justify-between gap-3">
+            <span className="break-all">{s.email}</span>
+            <span className="flex items-center gap-3 text-sm text-muted-foreground">
+              {t(`school.role.${camel(s.role)}`)}
+              {canManage && (
+                <button type="button" onClick={() => remove(s.membership_id)} className="min-h-11 underline">
+                  {t("school.remove")}
+                </button>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {canManage && (
+        <form onSubmit={add} className="mt-5 flex flex-wrap items-end gap-3 border-t border-border pt-5">
+          <div className="min-w-48 flex-1"><Field label={t("school.staffEmail")} type="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
+          <label className="block">
+            <span className="mb-1.5 block text-sm font-medium text-heading">{t("school.roleLabel")}</span>
+            <select value={role} onChange={(e) => setRole(e.target.value)} className="min-h-11 rounded-sm border border-border bg-background px-3">
+              {ROLES.map((r) => <option key={r} value={r}>{t(`school.role.${camel(r)}`)}</option>)}
+            </select>
+          </label>
+          <Button type="submit" disabled={!email}>{t("school.addStaff")}</Button>
+          <p className="w-full text-sm text-muted-foreground">{t("school.staffHint")}</p>
+        </form>
+      )}
+      <ErrorNote message={error} />
+    </Card>
+  );
+}

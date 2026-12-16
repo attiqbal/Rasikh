@@ -1,0 +1,145 @@
+"use client";
+// Today (B12): one calm screen that shows each person only what matters now. Lessons happening
+// now glow; the next few things follow; the rest folds away. No streaks, points or rankings.
+// Pupils also get their notebook: a page to write on with the pencil, kept on the device.
+import { useEffect, useMemo, useState } from "react";
+import { BookOpen, ChevronDown, Clock, Keyboard, Mic, NotebookPen, PenLine, Camera } from "lucide-react";
+import { loadToday, partOfDay, planToday, type Audience, type TodayItem } from "@/lib/today";
+import { exampleItems } from "@/lib/today-sources";
+import { newInkDocument } from "@/lib/ink";
+import { schoolsApi, staffSchools, type SchoolsMe } from "@/lib/schools";
+import { displayCombo } from "@/lib/shortcuts";
+import { dirFor } from "@/lib/i18n";
+import { useLocale, useT } from "@/components/i18n-provider";
+import { Kbd, Surface } from "@/components/ui/primitives";
+import { usePreferences } from "@/components/ui/preferences";
+import { InkCanvas, useInkDraft } from "@/components/ui/ink-canvas";
+
+const INPUT_ICONS = { ink: PenLine, keyboard: Keyboard, voice: Mic, photo: Camera } as const;
+
+function audienceOf(me: SchoolsMe | null): Audience {
+  if (!me) return "parent";
+  if (staffSchools(me).size > 0) return "staff";
+  return me.pupil ? "pupil" : "parent";
+}
+
+export default function TodayPage() {
+  const t = useT();
+  const locale = useLocale();
+  const { apple, setGrade } = usePreferences();
+  const [me, setMe] = useState<SchoolsMe | null>(null);
+  const [items, setItems] = useState<TodayItem[] | null>(null);
+  const [showLater, setShowLater] = useState(false);
+  const [now, setNow] = useState(() => new Date());
+  const preview = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("preview");
+  const audience = audienceOf(me);
+
+  useEffect(() => {
+    schoolsApi.me().then((m) => { setMe(m); if (m.pupil) setGrade(m.pupil.grade); }).catch(() => setMe(null));
+    const id = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(id);
+  }, [setGrade]);
+
+  useEffect(() => {
+    if (preview) { setItems(exampleItems(audience, new Date())); return; }
+    loadToday(audience).then((r) => setItems(r.items)).catch(() => setItems([]));
+  }, [audience, preview]);
+
+  const plan = useMemo(() => planToday(items ?? [], { now, audience, quiet: { start: "20:00", end: "07:00" } }), [items, now, audience]);
+  const name = me?.pupil?.display_name;
+  const dateLine = useMemo(() => {
+    const tag = locale === "ar" ? "ar-QA" : "en-GB";
+    const greg = new Intl.DateTimeFormat(tag, { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Qatar" }).format(now);
+    const hijri = new Intl.DateTimeFormat(`${tag}-u-ca-islamic-umalqura`, { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Qatar" }).format(now);
+    return { greg, hijri };
+  }, [now, locale]);
+
+  return (
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 pb-24">
+      <header className="flex flex-col gap-2 pt-2">
+        <p className="eyebrow text-muted-foreground">{dateLine.greg} · {dateLine.hijri}</p>
+        <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">
+          <span className="aurora-text">{t(`b12.today.greeting.${partOfDay(now)}`)}</span>
+          {name ? <span className="text-heading">{t("b12.today.comma")}{name}</span> : null}
+        </h1>
+        <p className="measure text-lg text-muted-foreground">
+          {plan.quiet ? t("b12.today.quiet") : plan.now.length + plan.next.length === 0 ? t("b12.today.clear") : t("b12.today.summary", { n: plan.now.length + plan.next.length, minutes: plan.minutes })}
+        </p>
+        {preview && <p className="self-start rounded-full bg-warning px-3 py-1 text-sm font-semibold text-background">{t("b12.today.examples")}</p>}
+      </header>
+
+      {/* Phone: one column. Tablet landscape and laptop: today's list beside the notebook. */}
+      <div className={`grid gap-6 ${audience === "pupil" ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] landscape:md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : ""}`}>
+        <section aria-labelledby="b12-today-list" className="flex flex-col gap-3">
+          <h2 id="b12-today-list" className="sr-only">{t("b12.today.listTitle")}</h2>
+          {items === null && <p role="status" className="text-muted-foreground">{t("b12.common.loading")}</p>}
+          {plan.now.map((i) => <ItemCard key={`${i.source}:${i.id}`} item={i} now />)}
+          {plan.next.map((i) => <ItemCard key={`${i.source}:${i.id}`} item={i} />)}
+          {plan.later.length > 0 && (
+            <div>
+              <button type="button" aria-expanded={showLater} onClick={() => setShowLater((v) => !v)}
+                className="target inline-flex items-center gap-2 rounded-full px-3 text-muted-foreground hover:text-heading">
+                <ChevronDown aria-hidden className={`size-4 ease-motion transition-transform ${showLater ? "rotate-180" : ""}`} />
+                {t("b12.today.later", { n: plan.later.length })}
+              </button>
+              {showLater && <div className="mt-2 flex flex-col gap-3">{plan.later.map((i) => <ItemCard key={`${i.source}:${i.id}`} item={i} />)}</div>}
+            </div>
+          )}
+          {items !== null && plan.now.length + plan.next.length === 0 && !plan.quiet && (
+            <Surface level={1} className="flex items-center gap-3 p-5 text-muted-foreground">
+              <BookOpen aria-hidden className="size-6" />{t("b12.today.nothing")}
+            </Surface>
+          )}
+          {audience === "staff" && (
+            <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              {t("b12.today.commandHint")} <Kbd keys={displayCombo("mod+k", apple)} />
+            </p>
+          )}
+        </section>
+
+        {audience === "pupil" && <Notebook lang={locale} pupilId={me?.pupil?.id ?? "me"} />}
+      </div>
+    </div>
+  );
+}
+
+function ItemCard({ item, now }: { item: TodayItem; now?: boolean }) {
+  const t = useT();
+  const locale = useLocale();
+  const time = item.startsAt ?? item.dueAt;
+  const fmt = time ? new Intl.DateTimeFormat(locale === "ar" ? "ar-QA" : "en-GB", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Qatar" }).format(new Date(time)) : null;
+  return (
+    <a href={item.href} className="group block rounded-[var(--radius-lg)] focus-visible:outline-offset-4">
+      <Surface level={now ? 2 : 1} glow={now} className={`b12-enter flex items-center gap-4 p-4 ease-motion transition-transform group-hover:-translate-y-0.5 ${now ? "p-5" : ""}`}>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          {now && <span className="eyebrow text-pulse">{t("b12.today.now")}</span>}
+          <span className={`font-semibold text-heading ${now ? "text-xl" : "text-lg"}`}>{t(item.titleKey, item.titleVars)}</span>
+          <span className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+            {fmt && <span className="inline-flex items-center gap-1"><Clock aria-hidden className="size-4" />{item.dueAt && !item.startsAt ? t("b12.today.due", { time: fmt }) : fmt}</span>}
+            {item.minutes ? <span>{t("b12.today.minutes", { n: item.minutes })}</span> : null}
+          </span>
+        </div>
+        {item.inputs && (
+          <span className="flex gap-1 text-muted-foreground" aria-label={t("b12.today.inputs", { list: item.inputs.map((x) => t(`b12.today.input.${x}`)).join(t("b12.today.listSep")) })}>
+            {item.inputs.map((x) => { const Icon = INPUT_ICONS[x]; return <Icon key={x} aria-hidden className="size-4" />; })}
+          </span>
+        )}
+      </Surface>
+    </a>
+  );
+}
+
+function Notebook({ lang, pupilId }: { lang: "ar" | "en"; pupilId: string }) {
+  const t = useT();
+  const [doc, setDoc, savedAt] = useInkDraft(`notebook.${pupilId}`, () =>
+    newInkDocument({ id: `notebook-${pupilId}`, width: 1200, height: 1600, dir: dirFor(lang), lang, background: lang === "ar" ? "arabicLines" : "lines" }));
+  return (
+    <section aria-labelledby="b12-notebook" className="flex flex-col gap-2">
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="b12-notebook" className="flex items-center gap-2 text-xl font-semibold"><NotebookPen aria-hidden className="size-5" />{t("b12.notebook.title")}</h2>
+        <span className="text-sm text-muted-foreground" role="status">{savedAt ? t("b12.notebook.saved") : t("b12.notebook.hint")}</span>
+      </div>
+      <InkCanvas label={t("b12.notebook.title")} value={doc} onChange={setDoc} height={520} />
+    </section>
+  );
+}

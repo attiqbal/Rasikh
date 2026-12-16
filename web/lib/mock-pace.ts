@@ -5,12 +5,12 @@ import type { MockTrendRow, Report } from "./api.ts";
 export type SectionPace = Report["pacing"]["sections"][string];
 
 /** 75 -> "1 min 15 s", 45 -> "45 s", 120 -> "2 min". */
-export function span(seconds: number): string {
+export function span(seconds: number, units: { s: string; min: string } = { s: "s", min: "min" }): string {
   const s = Math.max(0, Math.round(seconds));
   const m = Math.floor(s / 60);
   const rest = s % 60;
-  if (m === 0) return `${rest} s`;
-  return rest === 0 ? `${m} min` : `${m} min ${rest} s`;
+  if (m === 0) return `${rest} ${units.s}`;
+  return rest === 0 ? `${m} ${units.min}` : `${m} ${units.min} ${rest} ${units.s}`;
 }
 
 export const PACE_LABEL: Record<"rushed" | "steady" | "slow", string> = {
@@ -38,6 +38,19 @@ export function paceAdvice(p: SectionPace): string | null {
 }
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+/**
+ * The same advice as paceAdvice, as a message key and its count, for the translated interface
+ * (keys under report.advice in web/messages). Null when nothing was timed.
+ */
+export function paceAdviceKey(p: SectionPace): { key: string; n: number } | null {
+  if (!p.timed || p.median_seconds === null) return null;
+  if (p.rushed_misses > 0 && p.rushed_misses >= p.slow_misses) return { key: p.rushed_misses === 1 ? "rushedOne" : "rushed", n: p.rushed_misses };
+  if (p.slow_misses > 0) return { key: p.slow_misses === 1 ? "slowOne" : "slow", n: p.slow_misses };
+  if (p.slow_correct > 0) return { key: p.slow_correct === 1 ? "slowRightOne" : "slowRight", n: p.slow_correct };
+  if (p.target_seconds !== null && p.median_seconds > p.target_seconds) return { key: "overPace", n: 0 };
+  return { key: "onPace", n: 0 };
+}
 
 /**
  * Two mocks can be compared by their raw percent only when they were run the same way: both
@@ -74,4 +87,20 @@ export function deltaText(delta: number | null): string {
   if (delta === null) return "";
   if (delta === 0) return "same as the mock before";
   return `${delta > 0 ? "up" : "down"} ${Math.abs(delta)} percentage ${Math.abs(delta) === 1 ? "point" : "points"}`;
+}
+
+/** noArrowNote as a message key under trend.note.* (for translated pages). */
+export function noArrowNoteKey(m: MockTrendRow, before: MockTrendRow | undefined): "notCounted" | "start" | "differentRoute" | null {
+  if (m.incomplete) return "notCounted";
+  if (!before) return "start";
+  if (before.incomplete || m.percent === null || before.percent === null) return null;
+  if (!comparable(m, before)) return "differentRoute";
+  return null;
+}
+
+/** deltaText as a message key under trend.delta.* and its number (for translated pages). */
+export function deltaKey(delta: number): { key: "same" | "up" | "upOne" | "down" | "downOne"; n: number } {
+  const n = Math.abs(delta);
+  if (delta === 0) return { key: "same", n };
+  return { key: `${delta > 0 ? "up" : "down"}${n === 1 ? "One" : ""}` as "up" | "upOne" | "down" | "downOne", n };
 }

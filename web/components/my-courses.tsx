@@ -3,6 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { useSignedIn } from "@/components/returning-visitor";
 import { examName } from "@/lib/catalogue";
+import { useT } from "@/components/i18n-provider";
 
 /**
  * Signed in: the courses this account's students already have (packages, vouchers and family access
@@ -11,6 +12,7 @@ import { examName } from "@/lib/catalogue";
  */
 export function MyCourses() {
   const me = useSignedIn();
+  const t = useT();
   const rows = (me?.students ?? [])
     .filter((s) => s.consents.guardian_consent)
     .flatMap((s) => (s.exams.length ? s.exams : ["sat"]).map((exam) => ({ student: s, exam })));
@@ -18,8 +20,8 @@ export function MyCourses() {
   const many = new Set(rows.map((r) => r.student.id)).size > 1;
   return (
     <div className="mb-14" data-testid="my-courses">
-      <p className="eyebrow text-muted-foreground">Yours</p>
-      <h2 className="mt-2 font-display text-3xl uppercase leading-[0.9] text-heading md:text-5xl">Your courses</h2>
+      <p className="eyebrow text-muted-foreground">{t("myCourses.yours")}</p>
+      <h2 className="mt-2 font-display text-3xl uppercase leading-[0.9] text-heading md:text-5xl">{t("myCourses.title")}</h2>
       <ul className="mt-6 grid gap-3 md:grid-cols-2">
         {rows.map(({ student, exam }) => (
           <li key={`${student.id}-${exam}`}>
@@ -32,13 +34,13 @@ export function MyCourses() {
                 {many && <span className="text-sm text-muted-foreground">{student.nickname}</span>}
               </span>
               <span className="inline-flex items-center gap-1.5 text-sm font-medium text-heading">
-                Continue <ArrowRight aria-hidden className="size-4 transition group-hover:translate-x-1" />
+                {t("lesson.continue")} <ArrowRight aria-hidden className="size-4 transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
               </span>
             </a>
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-sm text-muted-foreground">Want another one? Browse the courses below.</p>
+      <p className="mt-4 text-sm text-muted-foreground">{t("myCourses.another")}</p>
     </div>
   );
 }

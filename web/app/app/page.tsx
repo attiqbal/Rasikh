@@ -6,6 +6,7 @@ import { useMe } from "@/lib/session";
 import { Button, Card, CourseSelect, ErrorNote, Field } from "@/components/ui";
 import { PageTitle } from "@/components/app-nav";
 import { StudentCard } from "@/components/family";
+import { useT } from "@/components/i18n-provider";
 
 // The family dashboard (parent accounts) and "Account and settings" (learner accounts): every
 // student this account holds, with progress, plan and settings; add a child; start studying
@@ -13,6 +14,7 @@ import { StudentCard } from "@/components/family";
 
 export default function Dashboard() {
   const { me, reload } = useMe();
+  const t = useT();
   const parent = me.account_type === "parent";
   const invitedChild = me.role === "student"; // a child signed in with their own login
   const own = me.students.find((s) => s.is_self || s.signs_in_here);
@@ -21,12 +23,8 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle eyebrow={parent ? "Family" : "Account"} title={parent ? "Your family" : "Account and settings"}>
-        {parent
-          ? "How each of your children is doing this week, their skills and their plan. Open a child's area to see it as they do."
-          : invitedChild
-            ? "Your progress and settings."
-            : "Your progress and settings. You can also add a child and follow their progress here."}
+      <PageTitle eyebrow={parent ? t("family.eyebrowFamily") : t("nav.account")} title={parent ? t("nav.yourFamily") : t("nav.accountSettings")}>
+        {parent ? t("family.introParent") : invitedChild ? t("family.introChild") : t("family.introLearner")}
       </PageTitle>
       {[...(parent ? children : []), ...(own ? [own] : []), ...(parent ? [] : children)].map((s) => (
         <StudentCard key={s.id} student={s} onChange={reload} />
@@ -35,7 +33,7 @@ export default function Dashboard() {
         <AddChild onDone={async () => { setAdding(false); await reload(); }} />
       ) : (
         <Button variant="ghost" onClick={() => setAdding(true)}>
-          {children.length ? "Add another child" : "Add a child"}
+          {children.length ? t("family.addAnother") : t("family.addChild")}
         </Button>
       )}
       {!own && !invitedChild && <StudyYourself onDone={reload} />}
@@ -46,6 +44,7 @@ export default function Dashboard() {
 function AddChild({ onDone }: { onDone: () => Promise<void> }) {
   const [nickname, setNickname] = useState("");
   const [email, setEmail] = useState("");
+  const t = useT();
   const [birth, setBirth] = useState("");
   const [band, setBand] = useState("16-17");
   const [timing, setTiming] = useState("standard");
@@ -71,53 +70,52 @@ function AddChild({ onDone }: { onDone: () => Promise<void> }) {
       );
       await onDone();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not add the child.");
+      setError(err instanceof ApiError ? err.message : t("family.addFailed"));
     }
   }
   return (
     <Card>
       <form onSubmit={submit} className="flex flex-col gap-4">
-        <h2 className="font-display text-2xl leading-[0.95]">Add a child</h2>
+        <h2 className="font-display text-2xl leading-[0.95]">{t("family.addChild")}</h2>
         <p className="text-sm text-muted-foreground">
-          We email you a link to confirm consent. Children must be 13 to 17: adults sign up for themselves. Add their email and, once you confirm, they
-          get their own sign-in (a password or Google) that opens their profile on your account.
+          {t("family.addIntro")}
         </p>
-        <Field label="Nickname" required maxLength={40} value={nickname} onChange={(e) => setNickname(e.target.value)} />
-        <CourseSelect value={exam} onChange={setExam} label="Which test are they preparing for?" />
+        <Field label={t("family.nickname")} required maxLength={40} value={nickname} onChange={(e) => setNickname(e.target.value)} />
+        <CourseSelect value={exam} onChange={setExam} label={t("family.whichTest")} />
         <Field
-          label="Their email (optional)"
+          label={t("family.theirEmail")}
           type="email"
-          hint="Their own address, not yours. You can add it later."
+          hint={t("family.theirEmailHint")}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
         <Field
-          label="Date of birth (optional)"
+          label={t("family.birth")}
           type="date"
-          hint="We work out their age range and the month they turn 18, then forget the date."
+          hint={t("family.birthHint")}
           value={birth}
           onChange={(e) => setBirth(e.target.value)}
         />
         <label className={birth ? "hidden" : "block"}>
-          <span className="mb-1 block text-sm font-medium">Age</span>
+          <span className="mb-1 block text-sm font-medium">{t("family.age")}</span>
           <select className="min-h-11 w-full rounded-sm border border-border bg-background px-3 text-heading" value={band} onChange={(e) => setBand(e.target.value)}>
-            <option value="13-15">13 to 15</option>
-            <option value="16-17">16 to 17</option>
+            <option value="13-15">{t("family.age1315")}</option>
+            <option value="16-17">{t("family.age1617")}</option>
           </select>
         </label>
         <label className="block">
-          <span className="mb-1 block text-sm font-medium">Practice timing</span>
+          <span className="mb-1 block text-sm font-medium">{t("family.timing")}</span>
           <select className="min-h-11 w-full rounded-sm border border-border bg-background px-3 text-heading" value={timing} onChange={(e) => setTiming(e.target.value)}>
-            <option value="standard">Standard time</option>
-            <option value="time_and_half">Time and a half</option>
-            <option value="double_time">Double time</option>
+            <option value="standard">{t("family.timingStandard")}</option>
+            <option value="time_and_half">{t("family.timingHalf")}</option>
+            <option value="double_time">{t("family.timingDouble")}</option>
           </select>
           <span className="mt-1 block text-sm text-muted-foreground">
-            A practice setting you choose. It is not an approved accommodation.
+            {t("family.timingNote")}
           </span>
         </label>
         <ErrorNote message={error} />
-        <Button>Add child</Button>
+        <Button>{t("family.addChildButton")}</Button>
       </form>
     </Card>
   );
@@ -126,6 +124,7 @@ function AddChild({ onDone }: { onDone: () => Promise<void> }) {
 /** A parent who wants to study too gets their own profile on the same account. */
 function StudyYourself({ onDone }: { onDone: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
+  const t = useT();
   const [nickname, setNickname] = useState("");
   const [exam, setExam] = useState("sat");
   const [error, setError] = useState<string | null>(null);
@@ -137,15 +136,15 @@ function StudyYourself({ onDone }: { onDone: () => Promise<void> }) {
       await post("/students", { nickname, age_band: "18+", for_self: true, exam }, key);
       await onDone();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not set that up.");
+      setError(err instanceof ApiError ? err.message : t("family.selfFailed"));
     }
   }
   if (!open) {
     return (
       <p className="text-sm text-muted-foreground">
-        Want to study too?{" "}
+        {t("family.studyToo")}{" "}
         <button onClick={() => setOpen(true)} className="font-semibold text-primary underline">
-          Add your own study profile
+          {t("family.addOwn")}
         </button>
       </p>
     );
@@ -153,12 +152,12 @@ function StudyYourself({ onDone }: { onDone: () => Promise<void> }) {
   return (
     <Card>
       <form onSubmit={submit} className="flex flex-col gap-4">
-        <h2 className="font-display text-2xl leading-[0.95]">Study yourself</h2>
-        <p className="text-sm text-muted-foreground">Your own lessons, practice and mocks, on this account.</p>
-        <Field label="What should we call you?" required maxLength={40} value={nickname} onChange={(e) => setNickname(e.target.value)} />
+        <h2 className="font-display text-2xl leading-[0.95]">{t("family.studyYourself")}</h2>
+        <p className="text-sm text-muted-foreground">{t("family.studyYourselfBlurb")}</p>
+        <Field label={t("family.callYou")} required maxLength={40} value={nickname} onChange={(e) => setNickname(e.target.value)} />
         <CourseSelect value={exam} onChange={setExam} />
         <ErrorNote message={error} />
-        <Button>Start studying</Button>
+        <Button>{t("family.startStudying")}</Button>
       </form>
     </Card>
   );

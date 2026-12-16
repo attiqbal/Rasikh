@@ -5,6 +5,10 @@ import { createPortal } from "react-dom";
 import { Download, Share, SquarePlus, X } from "lucide-react";
 import { LogoMark } from "@/components/logo";
 import { isStandalone, platformOf, type Platform } from "@/lib/pwa";
+import type { T } from "@/lib/i18n";
+import { useT } from "@/components/i18n-provider";
+import { richT } from "@/components/rich-t";
+import { SITE_NAME } from "@/lib/site";
 
 // Installable app (PWA), docs/product/PWA.md.
 //  - PwaSetup (root layout) registers the service worker (public/sw.js) and keeps Chrome's
@@ -75,6 +79,7 @@ export function PwaSetup() {
 /** "Install the app" in the account menu. Renders nothing once Examutor runs as an app. */
 export function InstallMenuItem() {
   const { canPrompt, done } = useInstallState();
+  const t = useT();
   const [open, setOpen] = useState(false);
   if (done) return null;
 
@@ -97,10 +102,10 @@ export function InstallMenuItem() {
 
   return (
     <li>
-      <button onClick={install} className="flex min-h-11 w-full items-center gap-2 rounded-full px-4 text-left hover:bg-[#333]">
+      <button onClick={install} className="flex min-h-11 w-full items-center gap-2 rounded-full px-4 text-start hover:bg-[#333]">
         <Download aria-hidden className="size-4 text-primary" />
-        Install the app
-        {canPrompt && <span className="sr-only">(opens your browser&apos;s install dialog)</span>}
+        {t("pwa.installApp")}
+        {canPrompt && <span className="sr-only">{t("pwa.opensDialog")}</span>}
       </button>
       {/* In a portal: the account menu is a <details> and must not hide or clip the dialog. */}
       {open && createPortal(<InstallGuide onClose={() => setOpen(false)} />, document.body)}
@@ -112,6 +117,7 @@ export function InstallMenuItem() {
 export function InstallGuide({ onClose, platform }: { onClose: () => void; platform?: Platform }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [p] = useState<Platform>(() => platform ?? platformOf(navigator.userAgent, navigator.maxTouchPoints));
+  const t = useT();
   useEffect(() => {
     const d = ref.current;
     if (d && !d.open) d.showModal();
@@ -129,16 +135,16 @@ export function InstallGuide({ onClose, platform }: { onClose: () => void; platf
           <div className="flex items-center gap-3">
             <LogoMark className="size-12" />
             <div>
-              <h2 id="install-title" className="font-display text-2xl uppercase leading-[0.9] text-heading">Install Examutor</h2>
-              <p className="text-sm text-muted-foreground">Opens full screen from your home screen, like an app.</p>
+              <h2 id="install-title" className="font-display text-2xl uppercase leading-[0.9] text-heading">{t("pwa.title", { site: SITE_NAME })}</h2>
+              <p className="text-sm text-muted-foreground">{t("pwa.sub")}</p>
             </div>
           </div>
-          <button onClick={() => ref.current?.close()} aria-label="Close" className="grid size-10 shrink-0 place-items-center rounded-full hover:bg-[#333]">
+          <button onClick={() => ref.current?.close()} aria-label={t("calc.close")} className="grid size-10 shrink-0 place-items-center rounded-full hover:bg-[#333]">
             <X aria-hidden className="size-5" />
           </button>
         </div>
         <ol className="flex flex-col gap-3">
-          {steps(p).map((s, i) => (
+          {steps(p, t).map((s, i) => (
             <li key={i} className="flex items-start gap-3">
               <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-primary font-display text-xs text-primary-foreground">{i + 1}</span>
               <span className="pt-0.5">{s}</span>
@@ -146,38 +152,32 @@ export function InstallGuide({ onClose, platform }: { onClose: () => void; platf
           ))}
         </ol>
         <p className="text-sm text-muted-foreground">
-          Free, no app store. Your account, answers and mock clock stay on our server; flashcards, the calculator and the formula sheet also work offline.
+          {t("pwa.footer")}
         </p>
       </div>
     </dialog>
   );
 }
 
-function steps(p: Platform): React.ReactNode[] {
-  if (p === "ios-inapp") {
-    return [
-      <>This page is open inside another app. Tap its menu (<b>•••</b>) and choose <b>Open in Safari</b> (or in your browser).</>,
-      <>In Safari, tap <b>Share</b> <Share aria-label="Share icon" className="inline size-4 align-[-2px]" /> at the bottom of the screen.</>,
-      <>Choose <b>Add to Home Screen</b> <SquarePlus aria-label="Add icon" className="inline size-4 align-[-2px]" />, then tap <b>Add</b>.</>,
-    ];
-  }
-  if (p === "ios") {
-    return [
-      <>Tap <b>Share</b> <Share aria-label="Share icon" className="inline size-4 align-[-2px]" /> in the browser bar (at the bottom in Safari on iPhone, at the top on iPad).</>,
-      <>Scroll down and choose <b>Add to Home Screen</b> <SquarePlus aria-label="Add icon" className="inline size-4 align-[-2px]" />. If you do not see it, tap <b>Edit Actions</b> to add it.</>,
-      <>Keep <b>Open as Web App</b> on if it is shown, then tap <b>Add</b>. Examutor appears on your home screen.</>,
-    ];
-  }
-  if (p === "android") {
-    return [
-      <>Open your browser menu: <b>⋮</b> at the top right in Chrome, <b>≡</b> at the bottom in Samsung Internet.</>,
-      <>Choose <b>Install app</b> or <b>Add to Home screen</b>.</>,
-      <>Tap <b>Install</b>. Examutor appears with your other apps.</>,
-    ];
-  }
-  return [
-    <>In Chrome or Edge, click the install icon <Download aria-label="Install icon" className="inline size-4 align-[-2px]" /> at the right end of the address bar.</>,
-    <>Or open the browser menu and choose <b>Install Examutor</b> (in Chrome: <b>Cast, save and share</b>, then <b>Install page as app</b>). On a Mac in Safari: <b>File</b>, then <b>Add to Dock</b>.</>,
-    <>Click <b>Install</b>. Examutor opens in its own window.</>,
-  ];
+function steps(p: Platform, t: T): React.ReactNode[] {
+  // Browser button names come from the browser's own menus, so they are translated as the
+  // Arabic browser shows them (needs review on a real device).
+  const b = (k: string) => <b>{t(`pwa.ui.${k}`, { site: SITE_NAME })}</b>;
+  const icon = { share: <Share aria-label={t("pwa.icon.share")} className="inline size-4 align-[-2px]" />,
+    add: <SquarePlus aria-label={t("pwa.icon.add")} className="inline size-4 align-[-2px]" />,
+    install: <Download aria-label={t("pwa.icon.install")} className="inline size-4 align-[-2px]" /> };
+  const v = {
+    dots: <b>{"•••"}</b>,
+    kebab: <b>{"⋮"}</b>,
+    burger: <b>{"≡"}</b>,
+    openSafari: b("openSafari"), share: b("share"), addHome: b("addHome"), addHomeLower: b("addHomeLower"), add: b("add"),
+    editActions: b("editActions"), webApp: b("webApp"), installApp: b("installApp"), install: b("install"),
+    installSite: b("installSite"), cast: b("cast"), installPage: b("installPage"), file: b("file"), addDock: b("addDock"),
+    shareIcon: icon.share, addIcon: icon.add, installIcon: icon.install,
+  };
+  const r = (k: string) => richT(t(`pwa.steps.${k}`, { site: SITE_NAME }), v);
+  if (p === "ios-inapp") return [r("inapp1"), r("inapp2"), r("inapp3")];
+  if (p === "ios") return [r("ios1"), r("ios2"), r("ios3")];
+  if (p === "android") return [r("android1"), r("android2"), r("android3")];
+  return [r("desktop1"), r("desktop2"), r("desktop3")];
 }

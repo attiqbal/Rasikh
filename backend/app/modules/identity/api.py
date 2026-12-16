@@ -41,6 +41,9 @@ from app.modules.identity.service import (
     NotFound,
     NotRegistered,
 )
+from app.modules.identity.sso_api import challenge_out  # b2031/B4
+from app.modules.identity.sso_service import PasswordOff, StaffSignIn  # b2031/B4
+from app.modules.schools.service import Schools
 
 router = APIRouter(prefix="/api/v1", tags=["identity"], dependencies=[Depends(check_origin)])
 Identity = Annotated[IdentityService, Depends(get_identity)]
@@ -162,12 +165,25 @@ def _bad(exc: Exception) -> HTTPException:
     return HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc))
 
 
+# The web app reads the interface language from this cookie (web/lib/i18n-server.ts). It is not a
+# secret and the page script may read it, so it is not httponly.
+LOCALE_COOKIE = "rasikh_locale"
+
+
+def _locale_cookie(response: Response, settings: Settings, locale: str) -> None:
+    response.set_cookie(LOCALE_COOKIE, locale, httponly=False, secure=settings.cookie_secure,
+                        samesite="lax", max_age=365 * 86400, path="/")
+
+
 def _signed_in(response: Response, settings: Settings, issued: IssuedSession) -> dict[str, Any]:
     response.set_cookie(
         settings.session_cookie_name, issued.token, httponly=True, secure=settings.cookie_secure,
         samesite="lax", max_age=settings.session_ttl_days * 86400, path="/",
     )
-    user = {"id": str(issued.user.id), "role": issued.user.role}
+    # The account's language, once chosen, follows the person to a new device.
+    if issued.user.locale:
+        _locale_cookie(response, settings, issued.user.locale)
+    user = {"id": str(issued.user.id), "role": issued.user.role, "locale": issued.user.locale}
     return {"csrf_token": issued.csrf, "user": user}
 
 
@@ -220,13 +236,21 @@ def login(body: LoginIn, request: Request, response: Response, identity: Identit
     # the real owner out. A looser ceiling per email still stops a spread-out attack.
     limit(request, limiter, "login-email-ip", f"{email_key}|{client_key(request)}", 10, 900)
     limit(request, limiter, "login-email", email_key, 100, 900)
+    # b2031/B4: staff may need a second factor; then the answer is a challenge, not a session.
+    staff = StaffSignIn(identity.db, identity, settings)
     try:
-        issued = identity.login(body.email, body.password)
+        outcome = staff.password_sign_in(body.email, body.password)
     except EmailNotVerified as exc:
         raise HTTPException(403, "Confirm your email first. Check your inbox.") from exc
     except AuthError as exc:
         raise HTTPException(401, "Email or password is wrong.") from exc
-    return _signed_in(response, settings, issued)
+    except PasswordOff as exc:
+        raise HTTPException(403, {"error": "use_school_account", "message":
+                                  "Your school asks staff to sign in with their school "
+                                  "Microsoft or Google account."}) from exc
+    if outcome.challenge is not None or outcome.session is None:
+        return challenge_out(outcome.challenge) if outcome.challenge else {}
+    return _signed_in(response, settings, outcome.session)
 
 
 @router.get("/auth/google")
@@ -272,6 +296,10 @@ def google_finish(body: GoogleFinishIn, request: Request, response: Response,
         raise HTTPException(401, "Google sign-in did not work. Try again.") from exc
     except InvalidInput as exc:
         raise _bad(exc) from exc
+    # b2031/B4: a staff member who needs a second factor does not keep this session.
+    challenge = StaffSignIn(identity.db, identity, settings).gate(issued, "google")
+    if challenge is not None:
+        return challenge_out(challenge)
     return _signed_in(response, settings, issued)
 
 
@@ -333,11 +361,29 @@ def reset_confirm(body: ResetIn, identity: Identity) -> dict[str, str]:
 def me(who: Me, identity: Identity) -> dict[str, Any]:
     return {
         "id": str(who.user.id), "email": who.user.email, "role": who.user.role,
-        "account_type": who.user.account_type,
+        "account_type": who.user.account_type, "locale": who.user.locale,
         "has_password": who.user.password_hash is not None,
         "students": [_student_for(identity, who.user, p)
                      for p in identity.list_students(who.user)],
     }
+
+
+class LocaleIn(BaseModel):
+    locale: Literal["en", "ar"]
+
+
+@router.put("/me/locale")
+def set_locale(body: LocaleIn, response: Response, who: Me, identity: Identity,
+               settings: Config) -> dict[str, str]:
+    """Save the interface language on the account. Setting the same value again changes nothing
+    (invariant 6). A pupil whose school (or authority) has switched language.pupils_can_switch
+    off cannot change it; the school's language.default applies to them."""
+    if body.locale != who.user.locale and not Schools(
+            identity.db, identity).language_switch_allowed(who.user.id):
+        raise HTTPException(403, "Your school sets the language for pupils.")
+    locale = identity.set_locale(who.user, body.locale)
+    _locale_cookie(response, settings, locale)
+    return {"locale": locale}
 
 
 @router.post("/me/password")

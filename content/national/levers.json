@@ -1,0 +1,78 @@
+{
+  "note": "Levers the ministry already controls (design doc 'From figures to action'). Rasikh lists them next to a gap; people choose. Arabic is Rasikh's own wording and needs review by a native-speaking education specialist before any ministry use.",
+  "arabic_status": "needs_review",
+  "levers": [
+    {
+      "id": "teacher_training",
+      "title_en": "Teacher training focus",
+      "title_ar": "تركيز التدريب المهني للمعلمين",
+      "detail_en": "Make the standard a focus of the next round of professional development for Arabic teachers.",
+      "detail_ar": "جعل المعيار محور الدورة القادمة من التطوير المهني لمعلمي اللغة العربية.",
+      "applies_to": ["weak_standard", "curriculum_gap", "track_gap"],
+      "rasikh_can_supply": false
+    },
+    {
+      "id": "guidance_resources",
+      "title_en": "Guidance and ready resources for the standard",
+      "title_ar": "إرشادات وموارد جاهزة للمعيار",
+      "detail_en": "Publish guidance for the standard. Rasikh can supply ready practice sets and mini-lesson outlines per standard, so the lever reaches classrooms the same week.",
+      "detail_ar": "نشر إرشادات خاصة بالمعيار. يستطيع راسخ توفير مجموعات تدريب جاهزة ومخططات دروس قصيرة لكل معيار، لتصل إلى الصفوف في الأسبوع نفسه.",
+      "applies_to": ["weak_standard", "curriculum_gap", "region_gap", "voucher_gap"],
+      "rasikh_can_supply": true
+    },
+    {
+      "id": "textbook_revision",
+      "title_en": "Textbook revision",
+      "title_ar": "مراجعة الكتاب المدرسي",
+      "detail_en": "Review how the textbook sequences and practises the standard, especially in the grade where it is first taught.",
+      "detail_ar": "مراجعة طريقة تسلسل المعيار والتدريب عليه في الكتاب المدرسي، ولا سيما في الصف الذي يُدرَّس فيه أول مرة.",
+      "applies_to": ["weak_standard"],
+      "rasikh_can_supply": false
+    },
+    {
+      "id": "teaching_time",
+      "title_en": "Teaching time",
+      "title_ar": "زمن التدريس",
+      "detail_en": "Change the time given to the subject, as when 15 minutes moved from Qatari history to Arabic.",
+      "detail_ar": "تعديل الزمن المخصص للمادة، كما حدث عند نقل 15 دقيقة من التاريخ القطري إلى اللغة العربية.",
+      "applies_to": ["weak_standard", "track_gap", "flat_region", "falling_region"],
+      "rasikh_can_supply": false
+    },
+    {
+      "id": "targeted_coaching",
+      "title_en": "Targeted coaching",
+      "title_ar": "توجيه مركَّز",
+      "detail_en": "Pair schools with lead schools that coach others, as planned with six lead schools in 2027.",
+      "detail_ar": "ربط المدارس بمدارس رائدة تتولى توجيه غيرها، كما هو مخطط مع ست مدارس رائدة في 2027.",
+      "applies_to": ["region_gap", "flat_region", "falling_region", "voucher_gap"],
+      "rasikh_can_supply": false
+    },
+    {
+      "id": "support_visits",
+      "title_en": "Support visits",
+      "title_ar": "زيارات دعم",
+      "detail_en": "Send supervisors' support visits where figures are flat or falling. A visit is support, not inspection.",
+      "detail_ar": "توجيه زيارات الدعم من المشرفين إلى حيث تكون النتائج ثابتة أو متراجعة. الزيارة للدعم لا للتفتيش.",
+      "applies_to": ["flat_region", "falling_region", "region_gap"],
+      "rasikh_can_supply": false
+    },
+    {
+      "id": "additional_language_support",
+      "title_en": "Support for additional-language pupils",
+      "title_ar": "دعم متعلمي العربية لغةً إضافية",
+      "detail_en": "Extra support and materials for pupils learning Arabic as an additional language.",
+      "detail_ar": "دعم ومواد إضافية للطلبة الذين يتعلمون العربية لغةً إضافية.",
+      "applies_to": ["track_gap"],
+      "rasikh_can_supply": true
+    },
+    {
+      "id": "curriculum_fit_review",
+      "title_en": "Curriculum fit review",
+      "title_ar": "مراجعة مواءمة المنهج",
+      "detail_en": "Check how the standard fits the timetable and sequence of the curriculum where it lags.",
+      "detail_ar": "التحقق من مواءمة المعيار للجدول الدراسي وتسلسل المنهج الذي تتأخر فيه النتائج.",
+      "applies_to": ["curriculum_gap"],
+      "rasikh_can_supply": false
+    }
+  ]
+}

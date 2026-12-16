@@ -8,14 +8,42 @@ from app.config import get_settings
 from app.modules.assessment.api import router as practice_router
 from app.modules.assessment.exam_api import router as exam_router
 from app.modules.assessment.exam_help_api import router as exam_help_router
+from app.modules.attendance.api import router as attendance_router  # B1
 from app.modules.billing.api import router as billing_router
 from app.modules.billing.payments_api import router as payments_router
 from app.modules.billing.payments_api import webhook_router as stripe_webhook_router
+from app.modules.comms.api import router as family_router  # B5
+from app.modules.continuity.api import router as continuity_router
+from app.modules.files.api import router as files_router
+from app.modules.identity import national_id  # b2031/B4
 from app.modules.identity.api import router as identity_router
+from app.modules.identity.class_sign_in_api import router as class_sign_in_router  # b2031/B4
+from app.modules.identity.sso_api import router as sso_router  # b2031/B4
 from app.modules.learn.api import router as learn_router
 from app.modules.learn.deck_api import router as decks_router
 from app.modules.learn.traps_api import router as traps_router
+from app.modules.learner_intelligence.api import router as profile_router
+from app.modules.learning_loop.api import router as loop_router
+from app.modules.meetings.api import router as meetings_router
+from app.modules.national.api import router as national_router
+from app.modules.privacy.api import router as privacy_b0_router
+from app.modules.readiness.api import router as readiness_router
+from app.modules.reports.api import router as reports_router
+from app.modules.roster_import.api import router as roster_import_router  # b2031/B4
+from app.modules.safeguarding.api import router as safeguarding_router  # B6
+from app.modules.schools.api import router as schools_router
+from app.modules.standards.api import router as standards_router
 from app.modules.study_planner.api import router as study_plan_router
+from app.modules.thinking_skills.api import router as thinking_router
+from app.modules.timetable.api import router as timetable_router  # B1
+
+# --- b2031 B3 ---
+# isort: split
+from app.modules.assignments.api import router as assignments_router
+from app.modules.gradebook.api import router as gradebook_router
+from app.modules.retrieval.api import router as retrieval_router
+
+# --- end B3 ---
 
 _dev = get_settings().env == "development"
 # The interactive docs list every admin and billing endpoint: only in development.
@@ -46,9 +74,86 @@ app.include_router(decks_router)
 app.include_router(tutor_router)
 app.include_router(privacy_router)
 app.include_router(study_plan_router)
+app.include_router(standards_router)
+app.include_router(readiness_router)
+app.include_router(national_router)
 app.include_router(billing_router)
 app.include_router(payments_router)
 app.include_router(stripe_webhook_router)
+app.include_router(schools_router)
+app.include_router(loop_router)
+app.include_router(reports_router)
+app.include_router(profile_router)
+app.include_router(thinking_router)
+# ---- B0 (Rasikh 2031): begin ----
+app.include_router(files_router)
+app.include_router(privacy_b0_router)
+# ---- B0 (Rasikh 2031): end ----
+# ---- Rasikh 2031 stream routers (append only) ----
+app.include_router(timetable_router)  # B1
+app.include_router(attendance_router)  # B1
+# --- b2031/B4 ---
+app.include_router(sso_router)
+app.include_router(roster_import_router)
+app.include_router(class_sign_in_router)
+national_id.bind_from_settings(get_settings())
+# --- end B4 ---
+
+
+# --- B2 lessons and library (begin) ---
+def _include_b2() -> None:
+    """B2 routers, kept in one block so parallel streams append without conflicts."""
+    from app.modules.lessons.api import router as lessons_router
+    from app.modules.library.api import exemptions_router
+    from app.modules.library.api import router as library_router
+
+    app.include_router(library_router)
+    app.include_router(exemptions_router)
+    app.include_router(lessons_router)
+
+
+_include_b2()
+# --- B2 lessons and library (end) ---
+# --- b2031 B3 ---
+app.include_router(assignments_router)
+app.include_router(gradebook_router)
+app.include_router(retrieval_router)
+# --- end B3 ---
+# --- B6 safeguarding (Rasikh 2031) ---
+app.include_router(safeguarding_router)
+# --- end B6 ---
+# --- B5 families and messages (Rasikh 2031) ---
+app.include_router(family_router)
+# --- end B5 ---
+# --- B7 (evidence pack) ---
+from app.modules.evidence_pack.api import router as evidence_router  # noqa: E402
+
+app.include_router(evidence_router)
+# --- end B7 ---
+# ---- B8 (Rasikh 2031) routers: begin ----
+app.include_router(meetings_router)
+app.include_router(continuity_router)
+# ---- B8 (Rasikh 2031) routers: end ----
+
+# ---- B9 (Rasikh 2031 AI layer) ----
+from app.modules.copilot.api import router as copilot_router  # noqa: E402
+from app.modules.early_warning.api import router as early_warning_router  # noqa: E402
+
+app.include_router(copilot_router)
+app.include_router(early_warning_router)
+# ---- end B9 ----
+
+# ---- B10 (Rasikh 2031) open standards and exam prep: begin ----
+from app.modules.exam_prep.api import router as exam_prep_router  # noqa: E402
+from app.modules.interop.api import agent_router as interop_agent_router  # noqa: E402
+from app.modules.interop.api import public_router as interop_public_router  # noqa: E402
+from app.modules.interop.api import router as interop_router  # noqa: E402
+
+app.include_router(interop_router)
+app.include_router(interop_public_router)
+app.include_router(interop_agent_router)
+app.include_router(exam_prep_router)
+# ---- B10 (Rasikh 2031) open standards and exam prep: end ----
 
 
 @app.get("/api/v1/health")

@@ -1,0 +1,4973 @@
+{
+ "provenance": "placeholder",
+ "source": {
+  "status": "rasikh_authored",
+  "publisher": "Rasikh (drafted for schools until the Ministry of Education and Higher Education publishes AI standards)",
+  "title": "Rasikh AI subject standards, KG to Grade 12 (2031 build, draft 1)",
+  "year": 2026,
+  "checked": "2026-12-15",
+  "qatar_context": [
+   {
+    "what": "MoEHE 2026-27 curriculum: stronger AI emphasis across stages; AI and data science self-learning material for high school with Injaz Qatar and Cisco Academy; no published AI standards",
+    "url": "https://www.qatarliving.com/en/article/what-s-changing-in-the-national-school-curriculum-for-2026-27"
+   },
+   {
+    "what": "Gulf Times: Qatar's new curriculum turns focus on future-ready skills (AI, data science)",
+    "url": "https://www.gulf-times.com/article/731976/qatar/qatars-new-curriculum-turns-focus-on-future-ready-skills"
+   },
+   {
+    "what": "The Peninsula, 1 Dec 2026: MoEHE and Injaz Qatar expand the AI Skills programme in government schools (developed by the Raspberry Pi Foundation with Google DeepMind)",
+    "url": "https://thepeninsulaqatar.com/article/01/12/2026/qatar-expands-ai-training-in-govt-schools"
+   }
+  ],
+  "frameworks": [
+   {
+    "name": "UNESCO AI competency framework for students (2024)",
+    "licence": "CC BY-SA 3.0 IGO",
+    "url": "https://unesdoc.unesco.org/ark:/48223/pf0000391105",
+    "used_for": "alignment.unesco_2024 codes (12 competency blocks: 4 aspects x 3 levels); understand from Grade 4, apply from Grade 7, create from Grade 10 is Rasikh's mapping",
+    "codes": {
+     "HA": "Human agency (human-centred mindset, understand)",
+     "HAC": "Human accountability (human-centred mindset, apply)",
+     "CIT": "Citizenship in the era of AI (human-centred mindset, create)",
+     "EE": "Embodied ethics (ethics of AI, understand)",
+     "SRU": "Safe and responsible use (ethics of AI, apply)",
+     "EBD": "Ethics by design (ethics of AI, create)",
+     "AF": "AI foundations (AI techniques and applications, understand)",
+     "AS": "Application skills (AI techniques and applications, apply)",
+     "CAT": "Creating AI tools (AI techniques and applications, create)",
+     "PS": "Problem scoping (AI system design, understand)",
+     "AD": "Architecture design (AI system design, apply)",
+     "IFL": "Iteration and feedback loops (AI system design, create)"
+    }
+   },
+   {
+    "name": "Empowering Learners for the Age of AI: an AI literacy framework for primary and secondary education (European Commission and OECD, final June 2026)",
+    "licence": "all rights reserved: cited, not copied",
+    "url": "https://ailiteracyframework.org/",
+    "used_for": "competency tags ai_engaging, ai_creating, ai_managing, ai_shaping (its four domains: Engage with AI, Create with AI, Manage AI, Shape AI; 19 competences)"
+   },
+   {
+    "name": "PISA 2029 Media and Artificial Intelligence Literacy assessment framework (OECD, first draft 2026)",
+    "url": "https://www.teachermagazine.com/au_en/articles/pisa-2029-media-and-ai-literacy-key-concepts-curriculum-links-and-competences",
+    "used_for": "alignment.pisa_2029_mail codes (draft competence areas; 15-year-olds)",
+    "codes": {
+     "ETH": "Reflect and act ethically and responsibly",
+     "ACC": "Access and use",
+     "ANA": "Analyse and evaluate",
+     "PAR": "Participate and collaborate",
+     "CRE": "Create"
+    }
+   },
+   {
+    "name": "AI4K12 Five Big Ideas in AI (AAAI and CSTA)",
+    "url": "https://ai4k12.org/",
+    "used_for": "alignment.ai4k12 codes",
+    "codes": {
+     "P": "Perception",
+     "R": "Representation and reasoning",
+     "L": "Learning",
+     "NI": "Natural interaction",
+     "SI": "Societal impact"
+    }
+   },
+   {
+    "name": "MCIT Guidelines for the ethical development and deployment of AI (Qatar)",
+    "used_for": "ethics standards (AI.G09.ETH.1, AI.G11.ETH.2)"
+   }
+  ],
+  "notes": "Drafted by Rasikh: not official. Labelled as a placeholder on every screen and never used for reported evidence (standards.provenance). Arabic wording needs review by a Qatari teacher. alignment.moehe is empty, ready for the ministry's AI standards; when they are published, load them as an official framework and map these codes to them (docs/architecture/AI_SUBJECT.md)."
+ },
+ "framework": {
+  "code": "qa-ai-rasikh-2031",
+  "subject": "ai",
+  "title_ar": "معايير مادة الذكاء الاصطناعي في راسخ، من الروضة إلى الصف الثاني عشر (مسودة)",
+  "title_en": "Rasikh AI subject standards, KG to Grade 12 (draft)",
+  "version": "2031-d1",
+  "track": null,
+  "text_status": "placeholder",
+  "language": "en",
+  "domain_weights": null
+ },
+ "domains": [
+  {
+   "code": "CON",
+   "name_ar": "ما الذكاء الاصطناعي وكيف يعمل",
+   "name_en": "What AI is and how it works"
+  },
+  {
+   "code": "USE",
+   "name_ar": "استخدام الذكاء الاصطناعي بحكمة",
+   "name_en": "Using AI well"
+  },
+  {
+   "code": "CRE",
+   "name_ar": "الإبداع مع الذكاء الاصطناعي",
+   "name_en": "Creating with AI"
+  },
+  {
+   "code": "BLD",
+   "name_ar": "بناء الذكاء الاصطناعي والبيانات",
+   "name_en": "Building AI and working with data"
+  },
+  {
+   "code": "ETH",
+   "name_ar": "الذكاء الاصطناعي والإنسان والمجتمع",
+   "name_en": "AI, people and society"
+  }
+ ],
+ "strands": [
+  {
+   "band": "KG-3",
+   "number": 1,
+   "domain": "CON",
+   "name_ar": "ما الذكاء الاصطناعي وكيف يعمل",
+   "name_en": "What AI is and how it works"
+  },
+  {
+   "band": "KG-3",
+   "number": 2,
+   "domain": "USE",
+   "name_ar": "استخدام الذكاء الاصطناعي بحكمة",
+   "name_en": "Using AI well"
+  },
+  {
+   "band": "KG-3",
+   "number": 3,
+   "domain": "CRE",
+   "name_ar": "الإبداع مع الذكاء الاصطناعي",
+   "name_en": "Creating with AI"
+  },
+  {
+   "band": "KG-3",
+   "number": 4,
+   "domain": "BLD",
+   "name_ar": "بناء الذكاء الاصطناعي والبيانات",
+   "name_en": "Building AI and working with data"
+  },
+  {
+   "band": "KG-3",
+   "number": 5,
+   "domain": "ETH",
+   "name_ar": "الذكاء الاصطناعي والإنسان والمجتمع",
+   "name_en": "AI, people and society"
+  },
+  {
+   "band": "4-6",
+   "number": 1,
+   "domain": "CON",
+   "name_ar": "ما الذكاء الاصطناعي وكيف يعمل",
+   "name_en": "What AI is and how it works"
+  },
+  {
+   "band": "4-6",
+   "number": 2,
+   "domain": "USE",
+   "name_ar": "استخدام الذكاء الاصطناعي بحكمة",
+   "name_en": "Using AI well"
+  },
+  {
+   "band": "4-6",
+   "number": 3,
+   "domain": "CRE",
+   "name_ar": "الإبداع مع الذكاء الاصطناعي",
+   "name_en": "Creating with AI"
+  },
+  {
+   "band": "4-6",
+   "number": 4,
+   "domain": "BLD",
+   "name_ar": "بناء الذكاء الاصطناعي والبيانات",
+   "name_en": "Building AI and working with data"
+  },
+  {
+   "band": "4-6",
+   "number": 5,
+   "domain": "ETH",
+   "name_ar": "الذكاء الاصطناعي والإنسان والمجتمع",
+   "name_en": "AI, people and society"
+  },
+  {
+   "band": "7-9",
+   "number": 1,
+   "domain": "CON",
+   "name_ar": "ما الذكاء الاصطناعي وكيف يعمل",
+   "name_en": "What AI is and how it works"
+  },
+  {
+   "band": "7-9",
+   "number": 2,
+   "domain": "USE",
+   "name_ar": "استخدام الذكاء الاصطناعي بحكمة",
+   "name_en": "Using AI well"
+  },
+  {
+   "band": "7-9",
+   "number": 3,
+   "domain": "CRE",
+   "name_ar": "الإبداع مع الذكاء الاصطناعي",
+   "name_en": "Creating with AI"
+  },
+  {
+   "band": "7-9",
+   "number": 4,
+   "domain": "BLD",
+   "name_ar": "بناء الذكاء الاصطناعي والبيانات",
+   "name_en": "Building AI and working with data"
+  },
+  {
+   "band": "7-9",
+   "number": 5,
+   "domain": "ETH",
+   "name_ar": "الذكاء الاصطناعي والإنسان والمجتمع",
+   "name_en": "AI, people and society"
+  },
+  {
+   "band": "10-12",
+   "number": 1,
+   "domain": "CON",
+   "name_ar": "ما الذكاء الاصطناعي وكيف يعمل",
+   "name_en": "What AI is and how it works"
+  },
+  {
+   "band": "10-12",
+   "number": 2,
+   "domain": "USE",
+   "name_ar": "استخدام الذكاء الاصطناعي بحكمة",
+   "name_en": "Using AI well"
+  },
+  {
+   "band": "10-12",
+   "number": 3,
+   "domain": "CRE",
+   "name_ar": "الإبداع مع الذكاء الاصطناعي",
+   "name_en": "Creating with AI"
+  },
+  {
+   "band": "10-12",
+   "number": 4,
+   "domain": "BLD",
+   "name_ar": "بناء الذكاء الاصطناعي والبيانات",
+   "name_en": "Building AI and working with data"
+  },
+  {
+   "band": "10-12",
+   "number": 5,
+   "domain": "ETH",
+   "name_ar": "الذكاء الاصطناعي والإنسان والمجتمع",
+   "name_en": "AI, people and society"
+  }
+ ],
+ "competencies": [
+  {
+   "code": "ai_engaging",
+   "name_ar": "التفاعل مع الذكاء الاصطناعي",
+   "name_en": "Engage with AI"
+  },
+  {
+   "code": "ai_creating",
+   "name_ar": "الإبداع باستخدام الذكاء الاصطناعي",
+   "name_en": "Create with AI"
+  },
+  {
+   "code": "ai_managing",
+   "name_ar": "إدارة الذكاء الاصطناعي",
+   "name_en": "Manage AI"
+  },
+  {
+   "code": "ai_shaping",
+   "name_ar": "تشكيل الذكاء الاصطناعي",
+   "name_en": "Shape AI"
+  },
+  {
+   "code": "data_science",
+   "name_ar": "علم البيانات",
+   "name_en": "Data science"
+  },
+  {
+   "code": "communication",
+   "name_ar": "التواصل",
+   "name_en": "Communication"
+  },
+  {
+   "code": "creative_thinking",
+   "name_ar": "التفكير الإبداعي",
+   "name_en": "Creative thinking"
+  },
+  {
+   "code": "critical_thinking",
+   "name_ar": "التفكير الناقد",
+   "name_en": "Critical thinking"
+  },
+  {
+   "code": "inquiry_research",
+   "name_ar": "التقصي والبحث",
+   "name_en": "Inquiry and research"
+  },
+  {
+   "code": "problem_solving",
+   "name_ar": "حل المشكلات",
+   "name_en": "Problem solving"
+  },
+  {
+   "code": "cooperation",
+   "name_ar": "التعاون والمشاركة",
+   "name_en": "Cooperation and participation"
+  },
+  {
+   "code": "numeracy",
+   "name_ar": "الكفاية العددية",
+   "name_en": "Numeracy"
+  },
+  {
+   "code": "linguistic",
+   "name_ar": "الكفاية اللغوية",
+   "name_en": "Linguistic competence"
+  }
+ ],
+ "standards": [
+  {
+   "code": "AI.KG.CON.1",
+   "grade": 0,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يميّز بين الكائنات الحيّة والآلات التي تتبع التعليمات والآلات التي تتعلّم من الأمثلة.",
+   "text_en": "Tell apart living things, machines that follow instructions, and machines that learn from examples.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.KG.CON.1.1",
+     "number": 1,
+     "text_en": "Sort pictures of people, animals, toys and smart devices into groups and explain the groups.",
+     "text_ar": "يصنّف صور أشخاص وحيوانات وألعاب وأجهزة ذكية في مجموعات ويشرح سبب التصنيف."
+    },
+    {
+     "code": "AI.KG.CON.1.2",
+     "number": 2,
+     "text_en": "Say that machines do what people built them to do.",
+     "text_ar": "يذكر أن الآلات تعمل ما صمّمها الناس لتعمله."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.KG.BLD.1",
+   "grade": 0,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يفرز الأشياء ويجمعها حسب خصائصها ليرى كيف تساعد الأمثلة على تعلّم قاعدة.",
+   "text_en": "Sort and group objects by their features to see how examples help someone learn a rule.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "data_science",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "PS"
+    ],
+    "ai4k12": [
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.KG.BLD.1.1",
+     "number": 1,
+     "text_en": "Sort objects by colour, shape or size and name the feature used.",
+     "text_ar": "يفرز الأشياء حسب اللون أو الشكل أو الحجم ويسمّي الخاصية المستخدمة."
+    },
+    {
+     "code": "AI.KG.BLD.1.2",
+     "number": 2,
+     "text_en": "Place a new object in the right group using the rule.",
+     "text_ar": "يضع شيئًا جديدًا في المجموعة الصحيحة باستخدام القاعدة."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.KG.USE.1",
+   "grade": 0,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "يلاحظ الأجهزة الذكية في البيت والمدرسة ويذكر فيمَ تساعد الناس.",
+   "text_en": "Notice smart devices at home and school and say what they help people do.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "communication"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ACC"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.KG.USE.1.1",
+     "number": 1,
+     "text_en": "Name two smart devices (such as a voice assistant or a map app) and what they do.",
+     "text_ar": "يسمّي جهازين ذكيين (مثل المساعد الصوتي أو تطبيق الخرائط) وما يقومان به."
+    },
+    {
+     "code": "AI.KG.USE.1.2",
+     "number": 2,
+     "text_en": "Show the class picture of a device and say if it listens, looks or talks.",
+     "text_ar": "يشير إلى صورة جهاز ويذكر هل يستمع أم يرى أم يتكلّم."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.KG.ETH.1",
+   "grade": 0,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يستأذن شخصًا بالغًا موثوقًا قبل استخدام جهاز يتحدّث، ويحافظ على خصوصية اسمه وصورته وعنوانه.",
+   "text_en": "Ask a trusted adult before using a device that talks back, and keep their name, face and home private.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "cooperation"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "EE"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.KG.ETH.1.1",
+     "number": 1,
+     "text_en": "Say who to ask before using a talking device or app.",
+     "text_ar": "يذكر مَن يستأذن قبل استخدام جهاز أو تطبيق يتحدّث."
+    },
+    {
+     "code": "AI.KG.ETH.1.2",
+     "number": 2,
+     "text_en": "Name things they keep private: full name, photo, home address.",
+     "text_ar": "يسمّي ما يحتفظ به لنفسه: اسمه الكامل وصورته وعنوان بيته."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G01.CON.1",
+   "grade": 1,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يوضّح أن الحاسوب يتبع تعليمات متسلسلة كتبها الناس، وأن الذكاء الاصطناعي نوع من برامج الحاسوب.",
+   "text_en": "Explain that computers follow step-by-step instructions written by people, and that AI is one kind of computer program.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "R"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G01.CON.1.1",
+     "number": 1,
+     "text_en": "Give and follow a sequence of instructions in a 'class robot' game.",
+     "text_ar": "يعطي سلسلة تعليمات ويتبعها في لعبة «روبوت الصف»."
+    },
+    {
+     "code": "AI.G01.CON.1.2",
+     "number": 2,
+     "text_en": "Say who writes the instructions that computers follow.",
+     "text_ar": "يذكر مَن يكتب التعليمات التي يتبعها الحاسوب."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G01.BLD.1",
+   "grade": 1,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يعلّم «روبوت الصف» قاعدة فرز بأمثلة موسومة، ويختبرها بمثال جديد.",
+   "text_en": "Teach a 'class robot' a sorting rule with labelled examples and test it with a new example.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "data_science",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "PS"
+    ],
+    "ai4k12": [
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G01.BLD.1.1",
+     "number": 1,
+     "text_en": "Label examples as belonging to one group or another.",
+     "text_ar": "يَسِم الأمثلة بأنها تنتمي إلى مجموعة أو أخرى."
+    },
+    {
+     "code": "AI.G01.BLD.1.2",
+     "number": 2,
+     "text_en": "Predict where a new example goes, then check.",
+     "text_ar": "يتوقّع أين يوضع المثال الجديد ثم يتحقّق."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G01.USE.1",
+   "grade": 1,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "يتعرّف، بمساعدة المعلّم، متى يستخدم تطبيق أو لعبة الذكاءَ الاصطناعي للتعرّف على الكلام أو الصور.",
+   "text_en": "With the teacher, recognise when an app or toy uses AI to recognise speech or pictures.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "P",
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ACC"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G01.USE.1.1",
+     "number": 1,
+     "text_en": "Point out the microphone or camera a device uses to sense.",
+     "text_ar": "يشير إلى الميكروفون أو الكاميرا التي يستشعر بها الجهاز."
+    },
+    {
+     "code": "AI.G01.USE.1.2",
+     "number": 2,
+     "text_en": "Say what the device did with what it heard or saw.",
+     "text_ar": "يذكر ما فعله الجهاز بما سمعه أو رآه."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G01.ETH.1",
+   "grade": 1,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يوضّح أن الآلات لا تملك مشاعر حتى عندما تتحدّث مثل الناس.",
+   "text_en": "Explain that machines do not have feelings, even when they talk like people.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "HA"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G01.ETH.1.1",
+     "number": 1,
+     "text_en": "Compare how a friend and a talking toy respond when you are sad.",
+     "text_ar": "يقارن بين استجابة صديق ولعبة متكلّمة عندما يكون حزينًا."
+    },
+    {
+     "code": "AI.G01.ETH.1.2",
+     "number": 2,
+     "text_en": "Say who to talk to about feelings: family, teachers, friends.",
+     "text_ar": "يذكر مَن يحدّثه عن مشاعره: الأسرة والمعلّمون والأصدقاء."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G02.CON.1",
+   "grade": 2,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يصف كيف تستشعر الآلات العالم عبر الكاميرات والميكروفونات والمجسّات، ويقارن ذلك بحواس الإنسان.",
+   "text_en": "Describe how machines sense the world through cameras, microphones and sensors, and compare this with human senses.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "inquiry_research"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "P"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G02.CON.1.1",
+     "number": 1,
+     "text_en": "Match human senses to machine sensors.",
+     "text_ar": "يطابق حواس الإنسان مع مجسّات الآلة."
+    },
+    {
+     "code": "AI.G02.CON.1.2",
+     "number": 2,
+     "text_en": "Explain one thing a person can sense that a machine cannot.",
+     "text_ar": "يوضّح شيئًا يستشعره الإنسان ولا تستشعره الآلة."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G02.BLD.1",
+   "grade": 2,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يجمع مع صفّه أمثلة صور ويَسِمها، ويرى كيف تساعد الأمثلة المتنوّعة الآلةَ على التعرّف على الأشياء.",
+   "text_en": "As a class, collect and label picture examples and see how more varied examples help a machine recognise things.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "data_science",
+    "cooperation"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "PS",
+     "AF"
+    ],
+    "ai4k12": [
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G02.BLD.1.1",
+     "number": 1,
+     "text_en": "Help label examples in a teacher-led glass-box training session.",
+     "text_ar": "يشارك في وسم الأمثلة في جلسة تدريب «الصندوق الشفاف» يقودها المعلّم."
+    },
+    {
+     "code": "AI.G02.BLD.1.2",
+     "number": 2,
+     "text_en": "Say why the machine got a new example wrong and what example to add.",
+     "text_ar": "يذكر لماذا أخطأت الآلة في مثال جديد وأيّ مثال يجب إضافته."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G02.USE.1",
+   "grade": 2,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "يعطي تعليمات واضحة وكاملة لشخص أو آلة ويتحقّق من النتيجة.",
+   "text_en": "Give clear, complete instructions to a person or machine and check the result.",
+   "weight": null,
+   "competencies": [
+    "ai_managing",
+    "communication",
+    "linguistic"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ACC"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G02.USE.1.1",
+     "number": 1,
+     "text_en": "Improve an unclear instruction so a partner can follow it.",
+     "text_ar": "يحسّن تعليمة غير واضحة حتى يستطيع زميله اتّباعها."
+    },
+    {
+     "code": "AI.G02.USE.1.2",
+     "number": 2,
+     "text_en": "Check whether the result matches what was asked.",
+     "text_ar": "يتحقّق هل تطابق النتيجة ما طُلب."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G02.CRE.1",
+   "grade": 2,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 3,
+   "number": 1,
+   "text_ar": "يشاهد المعلّم يستخدم أداة رسم أو قصص بالذكاء الاصطناعي، ويذكر أيّ الأفكار من الصف وأيّها من الآلة.",
+   "text_en": "Watch the teacher use an AI drawing or story tool and say which ideas came from the class and which from the machine.",
+   "weight": null,
+   "competencies": [
+    "ai_creating",
+    "creative_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "HA"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G02.CRE.1.1",
+     "number": 1,
+     "text_en": "Suggest an idea for the teacher's request.",
+     "text_ar": "يقترح فكرة لطلب المعلّم من الأداة."
+    },
+    {
+     "code": "AI.G02.CRE.1.2",
+     "number": 2,
+     "text_en": "Say one way to make the result better by hand.",
+     "text_ar": "يذكر طريقة لتحسين النتيجة بيده."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G02.ETH.1",
+   "grade": 2,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يوضّح أن الناس يقرّرون كيف تُستخدم الآلات، وأن القواعد تحفظ سلامة الجميع وإنصافهم.",
+   "text_en": "Explain that people decide how machines are used and that rules keep everyone safe and treated fairly.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "cooperation"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "HA",
+     "EE"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G02.ETH.1.1",
+     "number": 1,
+     "text_en": "Suggest a class rule for using tablets or smart devices.",
+     "text_ar": "يقترح قاعدة صفّية لاستخدام الأجهزة اللوحية أو الذكية."
+    },
+    {
+     "code": "AI.G02.ETH.1.2",
+     "number": 2,
+     "text_en": "Say who is responsible when a machine is used badly.",
+     "text_ar": "يذكر مَن المسؤول عندما تُستخدم آلة استخدامًا سيئًا."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G03.CON.1",
+   "grade": 3,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يوضّح أن الذكاء الاصطناعي يتعلّم الأنماط من الأمثلة (البيانات) وقد يخطئ عندما تنقص الأمثلة أو تختلف.",
+   "text_en": "Explain that AI learns patterns from examples (data) and can make mistakes when examples are missing or different.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_shaping",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G03.CON.1.1",
+     "number": 1,
+     "text_en": "Find the pattern a model learned from a set of examples.",
+     "text_ar": "يكتشف النمط الذي تعلّمه النموذج من مجموعة أمثلة."
+    },
+    {
+     "code": "AI.G03.CON.1.2",
+     "number": 2,
+     "text_en": "Predict a mistake the model will make and explain why.",
+     "text_ar": "يتوقّع خطأً سيقع فيه النموذج ويشرح السبب."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G03.BLD.1",
+   "grade": 3,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يمثّل المعلومات بيانات في جدول أو مخطط صوري ويستخدمها للإجابة عن سؤال.",
+   "text_en": "Represent information as data in a table or pictograph and use it to answer a question.",
+   "weight": null,
+   "competencies": [
+    "data_science",
+    "numeracy",
+    "inquiry_research"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "PS"
+    ],
+    "ai4k12": [
+     "R"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G03.BLD.1.1",
+     "number": 1,
+     "text_en": "Collect class data and record it in a table.",
+     "text_ar": "يجمع بيانات الصف ويسجّلها في جدول."
+    },
+    {
+     "code": "AI.G03.BLD.1.2",
+     "number": 2,
+     "text_en": "Answer a question using the table.",
+     "text_ar": "يجيب عن سؤال باستخدام الجدول."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G03.BLD.2",
+   "grade": 3,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 4,
+   "number": 2,
+   "text_ar": "يدرّب مصنِّفًا بسيطًا على الجهاز برسومات أو أصوات أشياء، ويحسّنه بإضافة أمثلة أفضل.",
+   "text_en": "Train a simple on-device classifier with drawings or object sounds and improve it by adding better examples.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "data_science",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF",
+     "PS"
+    ],
+    "ai4k12": [
+     "L",
+     "P"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G03.BLD.2.1",
+     "number": 1,
+     "text_en": "Train a two-class model in the AI lab with the teacher.",
+     "text_ar": "يدرّب نموذجًا من فئتين في مختبر الذكاء الاصطناعي مع المعلّم."
+    },
+    {
+     "code": "AI.G03.BLD.2.2",
+     "number": 2,
+     "text_en": "Add examples to fix a wrong guess and test again.",
+     "text_ar": "يضيف أمثلة لإصلاح تخمين خاطئ ويختبر من جديد."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G03.USE.1",
+   "grade": 3,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "يتحقّق من إجابة ذكاء اصطناعي عبر روتين «هل هذا صحيح؟» بقيادة المعلّم بمقارنتها بكتاب أو مصدر موثوق.",
+   "text_en": "Check an AI answer with a teacher-led 'is it true?' routine by comparing it with a book or trusted source.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking",
+    "inquiry_research"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G03.USE.1.1",
+     "number": 1,
+     "text_en": "Find the same fact in a trusted source.",
+     "text_ar": "يجد المعلومة نفسها في مصدر موثوق."
+    },
+    {
+     "code": "AI.G03.USE.1.2",
+     "number": 2,
+     "text_en": "Say whether the AI answer was right, partly right or wrong.",
+     "text_ar": "يذكر هل كانت إجابة الذكاء الاصطناعي صحيحة أم صحيحة جزئيًا أم خاطئة."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G03.CRE.1",
+   "grade": 3,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 3,
+   "number": 1,
+   "text_ar": "يخطّط قصة أو صورة من أفكار ذكاء اصطناعي يعرضها المعلّم، ويحسّنها بيده ويذكر المساعدة التي تلقّاها.",
+   "text_en": "Plan a story or picture from AI ideas shown by the teacher, improve it by hand and say what help they had.",
+   "weight": null,
+   "competencies": [
+    "ai_creating",
+    "creative_thinking",
+    "communication"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "HA"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G03.CRE.1.1",
+     "number": 1,
+     "text_en": "Choose one AI idea and change it to make it their own.",
+     "text_ar": "يختار فكرة من الذكاء الاصطناعي ويغيّرها لتصبح فكرته."
+    },
+    {
+     "code": "AI.G03.CRE.1.2",
+     "number": 2,
+     "text_en": "Write or say a short 'help I had' note.",
+     "text_ar": "يكتب أو يقول ملاحظة قصيرة «المساعدة التي تلقّيتها»."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G03.ETH.1",
+   "grade": 3,
+   "stream": null,
+   "band": "KG-3",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يلاحظ متى يكون خطأ الآلة غير منصف لبعض الناس ويقترح حلًّا.",
+   "text_en": "Spot when a machine's mistake could be unfair to some people and suggest a fix.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "EE"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G03.ETH.1.1",
+     "number": 1,
+     "text_en": "Give an example of a machine that works less well for some people (for example accents).",
+     "text_ar": "يعطي مثالًا لآلة تعمل بشكل أقل جودة مع بعض الناس (مثل اللهجات)."
+    },
+    {
+     "code": "AI.G03.ETH.1.2",
+     "number": 2,
+     "text_en": "Suggest more varied examples to make it fairer.",
+     "text_ar": "يقترح أمثلة أكثر تنوّعًا لجعلها أكثر إنصافًا."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G04.CON.1",
+   "grade": 4,
+   "stream": null,
+   "band": "4-6",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يصف الأنواع الرئيسة لمهام الذكاء الاصطناعي (التعرّف والتنبّؤ والتوصية والتوليد) بأمثلة يومية من قطر.",
+   "text_en": "Describe the main kinds of AI task (recognise, predict, recommend, generate) with everyday examples from Qatar.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "P",
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G04.CON.1.1",
+     "number": 1,
+     "text_en": "Classify everyday AI examples (Metro arrival times, translation apps) by task type.",
+     "text_ar": "يصنّف أمثلة يومية للذكاء الاصطناعي (مواعيد وصول المترو وتطبيقات الترجمة) حسب نوع المهمة."
+    },
+    {
+     "code": "AI.G04.CON.1.2",
+     "number": 2,
+     "text_en": "Explain what goes in and what comes out for one example.",
+     "text_ar": "يوضّح المدخلات والمخرجات في مثال واحد."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G04.CON.2",
+   "grade": 4,
+   "stream": null,
+   "band": "4-6",
+   "strand": 1,
+   "number": 2,
+   "text_ar": "يوضّح أن نموذج الذكاء الاصطناعي يُبنى من بيانات وطريقة تعلّم واختبار، ويسمّي كل جزء في نظام بسيط.",
+   "text_en": "Explain that an AI model is made from data, a learning method and testing, and name each part in a simple system.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "ai_engaging"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF",
+     "PS"
+    ],
+    "ai4k12": [
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G04.CON.2.1",
+     "number": 1,
+     "text_en": "Label the data, learning and testing steps on a diagram.",
+     "text_ar": "يسمّي خطوات البيانات والتعلّم والاختبار على مخطط."
+    },
+    {
+     "code": "AI.G04.CON.2.2",
+     "number": 2,
+     "text_en": "Explain why a model must be tested on examples it has not seen.",
+     "text_ar": "يوضّح لماذا يجب اختبار النموذج بأمثلة لم يرَها."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G04.USE.1",
+   "grade": 4,
+   "stream": null,
+   "band": "4-6",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "يقرّر هل تحتاج مهمة ما إلى ذكاء اصطناعي أم أداة بسيطة أم شخص، ويوضّح السبب.",
+   "text_en": "Decide whether a task needs AI, a simple tool or a person, and explain why.",
+   "weight": null,
+   "competencies": [
+    "ai_managing",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "HA",
+     "AS"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ACC"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G04.USE.1.1",
+     "number": 1,
+     "text_en": "Sort tasks into 'AI helps', 'simple tool' and 'person should do it'.",
+     "text_ar": "يفرز المهام إلى «يساعد الذكاء الاصطناعي» و«أداة بسيطة» و«يقوم بها شخص»."
+    },
+    {
+     "code": "AI.G04.USE.1.2",
+     "number": 2,
+     "text_en": "Justify one choice with a reason about accuracy, safety or care.",
+     "text_ar": "يبرّر اختيارًا واحدًا بسبب يتعلّق بالدقة أو السلامة أو الرعاية."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G04.USE.2",
+   "grade": 4,
+   "stream": null,
+   "band": "4-6",
+   "strand": 2,
+   "number": 2,
+   "text_ar": "يقيّم دقة مخرجات الذكاء الاصطناعي باستخدام فحصين على الأقل (مصدر موثوق، المنطق، خبير).",
+   "text_en": "Evaluate AI outputs for accuracy using at least two checks (a trusted source, common sense, an expert).",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking",
+    "inquiry_research"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G04.USE.2.1",
+     "number": 1,
+     "text_en": "Use two checks on a teacher-provided AI answer.",
+     "text_ar": "يستخدم فحصين على إجابة ذكاء اصطناعي يقدّمها المعلّم."
+    },
+    {
+     "code": "AI.G04.USE.2.2",
+     "number": 2,
+     "text_en": "Record the verdict and the evidence for it.",
+     "text_ar": "يسجّل حكمه والدليل عليه."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G04.BLD.1",
+   "grade": 4,
+   "stream": null,
+   "band": "4-6",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يدرّب مصنِّف صور أو أصوات على الجهاز ويختبره ويحسّنه، ويقيس دقته على أمثلة جديدة.",
+   "text_en": "Train, test and improve an image or sound classifier on-device, and measure its accuracy on new examples.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "data_science",
+    "numeracy"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF",
+     "PS"
+    ],
+    "ai4k12": [
+     "L",
+     "P"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G04.BLD.1.1",
+     "number": 1,
+     "text_en": "Train a three-class model in the AI lab.",
+     "text_ar": "يدرّب نموذجًا من ثلاث فئات في مختبر الذكاء الاصطناعي."
+    },
+    {
+     "code": "AI.G04.BLD.1.2",
+     "number": 2,
+     "text_en": "Count correct guesses on new examples and work out the score out of 10.",
+     "text_ar": "يعدّ التخمينات الصحيحة على أمثلة جديدة ويحسب النتيجة من 10."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G04.CRE.1",
+   "grade": 4,
+   "stream": null,
+   "band": "4-6",
+   "strand": 3,
+   "number": 1,
+   "text_ar": "يستخدم اقتراحات الذكاء الاصطناعي التي يعرضها المعلّم نقطةَ بداية، ويبيّن كيف جعلت تعديلاته العمل خاصًّا به.",
+   "text_en": "Use AI suggestions shown by the teacher as a starting point and show how their own changes made the work theirs.",
+   "weight": null,
+   "competencies": [
+    "ai_creating",
+    "creative_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "HA",
+     "AS"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G04.CRE.1.1",
+     "number": 1,
+     "text_en": "Keep a before-and-after record of their changes.",
+     "text_ar": "يحتفظ بسجل «قبل وبعد» لتعديلاته."
+    },
+    {
+     "code": "AI.G04.CRE.1.2",
+     "number": 2,
+     "text_en": "Explain which part shows their own thinking.",
+     "text_ar": "يوضّح أيّ جزء يُظهر تفكيره الخاص."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G04.ETH.1",
+   "grade": 4,
+   "stream": null,
+   "band": "4-6",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يوضّح مبدأ الإرادة الإنسانية: يبقى الناس أصحاب القرار في الأمور المهمة ويمكنهم رفض الذكاء الاصطناعي.",
+   "text_en": "Explain human agency: people stay in charge of decisions that matter and can say no to AI.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "HA"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G04.ETH.1.1",
+     "number": 1,
+     "text_en": "Give an example of a decision a person, not AI, should make.",
+     "text_ar": "يعطي مثالًا لقرار يجب أن يتّخذه إنسان لا ذكاء اصطناعي."
+    },
+    {
+     "code": "AI.G04.ETH.1.2",
+     "number": 2,
+     "text_en": "Practise saying no to an AI suggestion and giving a reason.",
+     "text_ar": "يتدرّب على رفض اقتراح من الذكاء الاصطناعي مع ذكر السبب."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G04.ETH.2",
+   "grade": 4,
+   "stream": null,
+   "band": "4-6",
+   "strand": 5,
+   "number": 2,
+   "text_ar": "يوضّح ما البيانات الشخصية ولماذا لا ينبغي أن تحصل أدوات الذكاء الاصطناعي على أسماء الأطفال أو صورهم أو أصواتهم دون إذن.",
+   "text_en": "Explain what personal data is and why AI tools should not get children's names, photos or voices without permission.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_managing"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "EE",
+     "SRU"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G04.ETH.2.1",
+     "number": 1,
+     "text_en": "Sort data into personal and not personal.",
+     "text_ar": "يفرز البيانات إلى شخصية وغير شخصية."
+    },
+    {
+     "code": "AI.G04.ETH.2.2",
+     "number": 2,
+     "text_en": "Explain the school rule on photos and voices in apps.",
+     "text_ar": "يشرح قاعدة المدرسة بشأن الصور والأصوات في التطبيقات."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G05.CON.1",
+   "grade": 5,
+   "stream": null,
+   "band": "4-6",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يوضّح كيف تستخدم أنظمة التوصية الاختيارات السابقة لاقتراح المحتوى، وكيف يؤثّر ذلك فيما يراه الناس.",
+   "text_en": "Explain how recommendation systems use past choices to suggest content and how this shapes what people see.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "L",
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G05.CON.1.1",
+     "number": 1,
+     "text_en": "Simulate a recommender with cards and trace why an item was suggested.",
+     "text_ar": "يحاكي نظام توصية بالبطاقات ويتتبّع سبب اقتراح عنصر ما."
+    },
+    {
+     "code": "AI.G05.CON.1.2",
+     "number": 2,
+     "text_en": "Describe a 'bubble' that recommendations can create.",
+     "text_ar": "يصف «الفقاعة» التي قد تصنعها التوصيات."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G05.USE.1",
+   "grade": 5,
+   "stream": null,
+   "band": "4-6",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "يكتب في جلسة يقودها المعلّم طلبات دقيقة (أوامر) بالعربية والإنجليزية، ويقارن كيف تغيّر الصياغة النتائج.",
+   "text_en": "In a teacher-led session, write precise requests (prompts) in Arabic and English and compare how wording changes results.",
+   "weight": null,
+   "competencies": [
+    "ai_managing",
+    "linguistic",
+    "communication"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ACC"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G05.USE.1.1",
+     "number": 1,
+     "text_en": "Write two versions of a request and predict which works better.",
+     "text_ar": "يكتب صيغتين لطلب واحد ويتوقّع أيّهما أفضل."
+    },
+    {
+     "code": "AI.G05.USE.1.2",
+     "number": 2,
+     "text_en": "Compare the Arabic and English results and note differences.",
+     "text_ar": "يقارن نتائج العربية والإنجليزية ويدوّن الفروق."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G05.USE.2",
+   "grade": 5,
+   "stream": null,
+   "band": "4-6",
+   "strand": 2,
+   "number": 2,
+   "text_ar": "يتعرّف الصور والأصوات والنصوص المولّدة أو المعدّلة بالذكاء الاصطناعي باستخدام القرائن وأدوات التحقّق.",
+   "text_en": "Identify AI-generated or edited images, audio and text using clues and checking tools.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "SRU"
+    ],
+    "ai4k12": [
+     "P",
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G05.USE.2.1",
+     "number": 1,
+     "text_en": "List clues that an image may be generated.",
+     "text_ar": "يعدّد قرائن تدلّ على أن الصورة قد تكون مولّدة."
+    },
+    {
+     "code": "AI.G05.USE.2.2",
+     "number": 2,
+     "text_en": "Use a reverse image search or source check with the teacher.",
+     "text_ar": "يستخدم البحث العكسي عن الصور أو التحقّق من المصدر مع المعلّم."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G05.BLD.1",
+   "grade": 5,
+   "stream": null,
+   "band": "4-6",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يجمع مجموعة بيانات صغيرة وينظّفها ويَسِمها، ويوضّح كيف تؤثّر البيانات الناقصة أو غير المتوازنة في النموذج.",
+   "text_en": "Collect, clean and label a small dataset and explain how missing or unbalanced data affects a model.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "data_science",
+    "numeracy"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "PS"
+    ],
+    "ai4k12": [
+     "L",
+     "R"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G05.BLD.1.1",
+     "number": 1,
+     "text_en": "Remove duplicates and fix labels in a class dataset.",
+     "text_ar": "يحذف المكرّر ويصحّح الوسوم في بيانات الصف."
+    },
+    {
+     "code": "AI.G05.BLD.1.2",
+     "number": 2,
+     "text_en": "Train with balanced and unbalanced data and compare results.",
+     "text_ar": "يدرّب ببيانات متوازنة وغير متوازنة ويقارن النتائج."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G05.BLD.2",
+   "grade": 5,
+   "stream": null,
+   "band": "4-6",
+   "strand": 4,
+   "number": 2,
+   "text_ar": "يصمّم شجرة قرار يدويًا لتصنيف الأشياء، ويقارنها بنموذج متعلَّم.",
+   "text_en": "Design a decision tree by hand to classify things, and compare it with a learned model.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "problem_solving",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF",
+     "PS"
+    ],
+    "ai4k12": [
+     "R"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G05.BLD.2.1",
+     "number": 1,
+     "text_en": "Build a yes/no question tree that sorts ten objects.",
+     "text_ar": "يبني شجرة أسئلة نعم/لا تفرز عشرة أشياء."
+    },
+    {
+     "code": "AI.G05.BLD.2.2",
+     "number": 2,
+     "text_en": "Explain one advantage of each approach.",
+     "text_ar": "يوضّح ميزة لكل من الطريقتين."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G05.CRE.1",
+   "grade": 5,
+   "stream": null,
+   "band": "4-6",
+   "strand": 3,
+   "number": 1,
+   "text_ar": "ينتج مشروعًا إعلاميًا فيه أجزاء بمساعدة الذكاء الاصطناعي، ويحتفظ بسجل لما قام به الذكاء الاصطناعي وما قام به هو.",
+   "text_en": "Create a media project with AI-assisted parts, keeping a log of what AI did and what they did.",
+   "weight": null,
+   "competencies": [
+    "ai_creating",
+    "creative_thinking",
+    "communication"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS",
+     "HA"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G05.CRE.1.1",
+     "number": 1,
+     "text_en": "Keep an AI-use log during the project.",
+     "text_ar": "يحتفظ بسجل لاستخدام الذكاء الاصطناعي أثناء المشروع."
+    },
+    {
+     "code": "AI.G05.CRE.1.2",
+     "number": 2,
+     "text_en": "Present the project with a short credits slide.",
+     "text_ar": "يعرض المشروع مع شريحة قصيرة للإسناد."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G05.ETH.1",
+   "grade": 5,
+   "stream": null,
+   "band": "4-6",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يحلّل حالة كان فيها الذكاء الاصطناعي متحيّزًا ويحدّد مصدر التحيّز (البيانات أو التصميم أو الاستخدام).",
+   "text_en": "Analyse a case where AI was biased and identify where the bias came from (data, design or use).",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "EE"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH",
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G05.ETH.1.1",
+     "number": 1,
+     "text_en": "Describe who was treated unfairly and how.",
+     "text_ar": "يصف مَن عومل بغير إنصاف وكيف."
+    },
+    {
+     "code": "AI.G05.ETH.1.2",
+     "number": 2,
+     "text_en": "Name the source of the bias and one fix.",
+     "text_ar": "يسمّي مصدر التحيّز وحلًّا واحدًا."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G06.CON.1",
+   "grade": 6,
+   "stream": null,
+   "band": "4-6",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يوضّح كيف يمثّل الحاسوب الكلمات والصور والأصوات أرقامًا ليتمكّن الذكاء الاصطناعي من معالجتها.",
+   "text_en": "Explain how a computer represents words, images and sounds as numbers so that AI can work with them.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_shaping",
+    "numeracy"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "R",
+     "P"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G06.CON.1.1",
+     "number": 1,
+     "text_en": "Turn a small picture into a grid of numbers.",
+     "text_ar": "يحوّل صورة صغيرة إلى شبكة أرقام."
+    },
+    {
+     "code": "AI.G06.CON.1.2",
+     "number": 2,
+     "text_en": "Explain how letters become numbers (codes) in a computer.",
+     "text_ar": "يوضّح كيف تتحوّل الحروف إلى أرقام (رموز) في الحاسوب."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G06.CON.2",
+   "grade": 6,
+   "stream": null,
+   "band": "4-6",
+   "strand": 1,
+   "number": 2,
+   "text_ar": "يوضّح ببساطة كيف يتنبّأ النموذج اللغوي بالكلمة التالية، باستخدام متنبّئ كلمات يبنيه الصف.",
+   "text_en": "Explain simply how a language model predicts the next word, using a class-built word predictor.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_shaping",
+    "linguistic"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "NI",
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G06.CON.2.1",
+     "number": 1,
+     "text_en": "Build a word predictor from class sentences in the AI lab and read its probabilities.",
+     "text_ar": "يبني متنبّئ كلمات من جمل الصف في مختبر الذكاء الاصطناعي ويقرأ احتمالاته."
+    },
+    {
+     "code": "AI.G06.CON.2.2",
+     "number": 2,
+     "text_en": "Explain why the predictor can produce fluent but false sentences.",
+     "text_ar": "يوضّح لماذا قد ينتج المتنبّئ جملًا سلسة لكنها خاطئة."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G06.USE.1",
+   "grade": 6,
+   "stream": null,
+   "band": "4-6",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "يختار أداة ذكاء اصطناعي مناسبة لمهمة، مراعيًا الدقة والخصوصية والتكلفة والطاقة.",
+   "text_en": "Choose a suitable AI tool for a task, considering accuracy, privacy, cost and energy.",
+   "weight": null,
+   "competencies": [
+    "ai_managing",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ACC"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G06.USE.1.1",
+     "number": 1,
+     "text_en": "Compare two tools on a simple criteria table.",
+     "text_ar": "يقارن أداتين في جدول معايير بسيط."
+    },
+    {
+     "code": "AI.G06.USE.1.2",
+     "number": 2,
+     "text_en": "Recommend one and give reasons.",
+     "text_ar": "يوصي بإحداهما ويذكر الأسباب."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G06.BLD.1",
+   "grade": 6,
+   "stream": null,
+   "band": "4-6",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يبني روبوت محادثة بسيطًا قائمًا على القواعد ويقارنه بآخر قائم على التعلّم.",
+   "text_en": "Build a simple rule-based chatbot and compare it with a learning-based one.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AD",
+     "AF"
+    ],
+    "ai4k12": [
+     "NI",
+     "R"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G06.BLD.1.1",
+     "number": 1,
+     "text_en": "Write if-then rules for a help bot about the school library.",
+     "text_ar": "يكتب قواعد «إذا-فإنّ» لروبوت مساعدة عن مكتبة المدرسة."
+    },
+    {
+     "code": "AI.G06.BLD.1.2",
+     "number": 2,
+     "text_en": "Explain what a rule bot cannot handle.",
+     "text_ar": "يوضّح ما لا يستطيع روبوت القواعد التعامل معه."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G06.BLD.2",
+   "grade": 6,
+   "stream": null,
+   "band": "4-6",
+   "strand": 4,
+   "number": 2,
+   "text_ar": "يستخدم جدولًا إلكترونيًا لاكتشاف الأنماط والمتوسطات والقيم الشاذة في مجموعة بيانات ويستخلص نتيجة.",
+   "text_en": "Use a spreadsheet to find patterns, averages and outliers in a dataset and draw a conclusion.",
+   "weight": null,
+   "competencies": [
+    "data_science",
+    "numeracy",
+    "inquiry_research"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "PS"
+    ],
+    "ai4k12": [
+     "R"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G06.BLD.2.1",
+     "number": 1,
+     "text_en": "Calculate an average and spot an outlier.",
+     "text_ar": "يحسب متوسطًا ويكتشف قيمة شاذة."
+    },
+    {
+     "code": "AI.G06.BLD.2.2",
+     "number": 2,
+     "text_en": "Write a conclusion and one limit of the data.",
+     "text_ar": "يكتب نتيجة وحدًّا واحدًا من حدود البيانات."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G06.CRE.1",
+   "grade": 6,
+   "stream": null,
+   "band": "4-6",
+   "strand": 3,
+   "number": 1,
+   "text_ar": "يُنتج بالتعاون منتجًا ثنائي اللغة (ملصقًا أو قصة أو مرحلة لعبة) بمساعدة ذكاء اصطناعي يعتمدها المعلّم، ويسندها بشكل صحيح.",
+   "text_en": "Co-create a bilingual product (poster, story or game level) with teacher-approved AI help and credit it properly.",
+   "weight": null,
+   "competencies": [
+    "ai_creating",
+    "creative_thinking",
+    "linguistic"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G06.CRE.1.1",
+     "number": 1,
+     "text_en": "Check AI translation with an Arabic and an English reader.",
+     "text_ar": "يتحقّق من الترجمة الآلية مع قارئ للعربية وآخر للإنجليزية."
+    },
+    {
+     "code": "AI.G06.CRE.1.2",
+     "number": 2,
+     "text_en": "Add a credit line naming the tool and how it was used.",
+     "text_ar": "يضيف سطر إسناد يذكر الأداة وكيف استُخدمت."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G06.ETH.1",
+   "grade": 6,
+   "stream": null,
+   "band": "4-6",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يوازن بين فوائد استخدام للذكاء الاصطناعي في المدرسة أو المجتمع وأضراره، ويقترح قواعد له.",
+   "text_en": "Weigh the benefits and harms of an AI use in school or the community and suggest rules for it.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking",
+    "cooperation"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "HA",
+     "EE"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH",
+     "PAR"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G06.ETH.1.1",
+     "number": 1,
+     "text_en": "List benefits and harms for different people.",
+     "text_ar": "يعدّد الفوائد والأضرار لأشخاص مختلفين."
+    },
+    {
+     "code": "AI.G06.ETH.1.2",
+     "number": 2,
+     "text_en": "Draft three fair-use rules with classmates.",
+     "text_ar": "يصوغ مع زملائه ثلاث قواعد للاستخدام المنصف."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G06.ETH.2",
+   "grade": 6,
+   "stream": null,
+   "band": "4-6",
+   "strand": 5,
+   "number": 2,
+   "text_ar": "يصف الكلفة البيئية للذكاء الاصطناعي (الطاقة، والمياه للتبريد) وطرق تقليلها.",
+   "text_en": "Describe the environmental cost of AI (energy, water for cooling) and ways to reduce it.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "numeracy"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "EE"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G06.ETH.2.1",
+     "number": 1,
+     "text_en": "Compare the energy of a search, an AI answer and an image using the lab's energy meter.",
+     "text_ar": "يقارن طاقة البحث وإجابة الذكاء الاصطناعي وتوليد صورة باستخدام عدّاد الطاقة في المختبر."
+    },
+    {
+     "code": "AI.G06.ETH.2.2",
+     "number": 2,
+     "text_en": "Suggest when not to use AI to save energy.",
+     "text_ar": "يقترح متى لا يُستخدم الذكاء الاصطناعي توفيرًا للطاقة."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G07.CON.1",
+   "grade": 7,
+   "stream": null,
+   "band": "7-9",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يوضّح التعلّم الموجَّه وغير الموجَّه والتعلّم المعزَّز بأمثلة.",
+   "text_en": "Explain supervised, unsupervised and reinforcement learning with examples.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_shaping"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G07.CON.1.1",
+     "number": 1,
+     "text_en": "Match examples (spam filter, grouping songs, game-playing) to the type of learning.",
+     "text_ar": "يطابق أمثلة (مرشّح الرسائل المزعجة وتجميع الأغاني ولعب الألعاب) مع نوع التعلّم."
+    },
+    {
+     "code": "AI.G07.CON.1.2",
+     "number": 2,
+     "text_en": "Act out reinforcement learning with rewards in a class game.",
+     "text_ar": "يمثّل التعلّم المعزَّز بالمكافآت في لعبة صفّية."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G07.CON.2",
+   "grade": 7,
+   "stream": null,
+   "band": "7-9",
+   "strand": 1,
+   "number": 2,
+   "text_ar": "يوضّح لماذا قد تخطئ أنظمة الذكاء الاصطناعي بثقة («الهلوسة») وما الذي تخبرنا به درجة الثقة وما لا تخبرنا به.",
+   "text_en": "Explain why AI systems can be confidently wrong ('hallucinate') and what a confidence score does and does not tell you.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF",
+     "AS"
+    ],
+    "ai4k12": [
+     "L",
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G07.CON.2.1",
+     "number": 1,
+     "text_en": "Find a confident but wrong prediction in the AI lab and explain it.",
+     "text_ar": "يجد في المختبر تنبّؤًا واثقًا لكنه خاطئ ويشرحه."
+    },
+    {
+     "code": "AI.G07.CON.2.2",
+     "number": 2,
+     "text_en": "Explain why fluent text is not proof of truth.",
+     "text_ar": "يوضّح لماذا لا تكون سلاسة النص دليلًا على صحته."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G07.USE.1",
+   "grade": 7,
+   "stream": null,
+   "band": "7-9",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "يطبّق روتين تحقّق (القراءة الجانبية، فحص المصدر، المقارنة) على ادعاءات الذكاء الاصطناعي.",
+   "text_en": "Apply a verification routine (lateral reading, source check, cross-check) to claims made by AI.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking",
+    "inquiry_research"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS",
+     "SRU"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ANA",
+     "ACC"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G07.USE.1.1",
+     "number": 1,
+     "text_en": "Verify three AI claims and record the evidence.",
+     "text_ar": "يتحقّق من ثلاثة ادعاءات ويسجّل الأدلة."
+    },
+    {
+     "code": "AI.G07.USE.1.2",
+     "number": 2,
+     "text_en": "Rate each claim as confirmed, uncertain or false.",
+     "text_ar": "يصنّف كل ادعاء: مؤكّد أو غير مؤكّد أو خاطئ."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G07.USE.2",
+   "grade": 7,
+   "stream": null,
+   "band": "7-9",
+   "strand": 2,
+   "number": 2,
+   "text_ar": "يخطّط لتقسيم مهمة بين الناس والذكاء الاصطناعي، ويقرّر أيّ الخطوات يُوكلها وكيف يتحقّق منها.",
+   "text_en": "Plan how to split a task between people and AI, deciding which steps to delegate and how to check them.",
+   "weight": null,
+   "competencies": [
+    "ai_managing",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "HAC",
+     "AS"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ACC"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G07.USE.2.1",
+     "number": 1,
+     "text_en": "Draw a task plan marking human steps, AI steps and checks.",
+     "text_ar": "يرسم خطة مهمة تبيّن خطوات الإنسان وخطوات الذكاء الاصطناعي ونقاط التحقّق."
+    },
+    {
+     "code": "AI.G07.USE.2.2",
+     "number": 2,
+     "text_en": "Explain which step must stay human and why.",
+     "text_ar": "يوضّح أيّ خطوة يجب أن تبقى للإنسان ولماذا."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G07.BLD.1",
+   "grade": 7,
+   "stream": null,
+   "band": "7-9",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يدرّب نموذجًا ويقيّمه ببيانات تدريب واختبار منفصلة، مستخدمًا الدقة ومصفوفة الالتباس.",
+   "text_en": "Train and evaluate a model with separate training and test data, using accuracy and a confusion matrix.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "data_science",
+    "numeracy"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AD",
+     "AS"
+    ],
+    "ai4k12": [
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "CRE",
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G07.BLD.1.1",
+     "number": 1,
+     "text_en": "Split data into training and test sets in the AI lab.",
+     "text_ar": "يقسّم البيانات إلى تدريب واختبار في المختبر."
+    },
+    {
+     "code": "AI.G07.BLD.1.2",
+     "number": 2,
+     "text_en": "Read a confusion matrix and name the most common mistake.",
+     "text_ar": "يقرأ مصفوفة الالتباس ويسمّي أكثر الأخطاء شيوعًا."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G07.BLD.2",
+   "grade": 7,
+   "stream": null,
+   "band": "7-9",
+   "strand": 4,
+   "number": 2,
+   "text_ar": "يحدّد نطاق مشكلة ذكاء اصطناعي: المستخدمين والهدف والبيانات اللازمة ومعيار النجاح.",
+   "text_en": "Scope an AI problem: define the users, the goal, the data needed and what success looks like.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "problem_solving",
+    "inquiry_research"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "PS"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G07.BLD.2.1",
+     "number": 1,
+     "text_en": "Write a one-page problem card for a school or community need.",
+     "text_ar": "يكتب بطاقة مشكلة من صفحة واحدة لحاجة في المدرسة أو المجتمع."
+    },
+    {
+     "code": "AI.G07.BLD.2.2",
+     "number": 2,
+     "text_en": "Decide whether AI is the right approach at all.",
+     "text_ar": "يقرّر هل الذكاء الاصطناعي هو النهج المناسب أصلًا."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G07.CRE.1",
+   "grade": 7,
+   "stream": null,
+   "band": "7-9",
+   "strand": 3,
+   "number": 1,
+   "text_ar": "يستخدم الذكاء الاصطناعي لتوليد خيارات، ثم ينتقي ويدمج ويحسّن بحكمه الخاص، موثّقًا اختياراته.",
+   "text_en": "Use AI to generate options, then select, combine and refine them with their own judgement, documenting choices.",
+   "weight": null,
+   "competencies": [
+    "ai_creating",
+    "creative_thinking",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS",
+     "HA"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G07.CRE.1.1",
+     "number": 1,
+     "text_en": "Generate options in a teacher-operated session and shortlist them with criteria.",
+     "text_ar": "يولّد خيارات في جلسة يديرها المعلّم ويختصرها بمعايير."
+    },
+    {
+     "code": "AI.G07.CRE.1.2",
+     "number": 2,
+     "text_en": "Write a design journal entry explaining the final choice.",
+     "text_ar": "يكتب في يومية التصميم موضّحًا الاختيار النهائي."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G07.ETH.1",
+   "grade": 7,
+   "stream": null,
+   "band": "7-9",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يطبّق قواعد الاستخدام الآمن والمسؤول: إعدادات الخصوصية والموافقة وحدود العمر والإبلاغ عن المحتوى الضار.",
+   "text_en": "Apply safe and responsible use rules: privacy settings, consent, age limits and reporting harmful content.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_managing"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "SRU"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G07.ETH.1.1",
+     "number": 1,
+     "text_en": "Check the age limit and data use of an AI app.",
+     "text_ar": "يتحقّق من حدّ العمر واستخدام البيانات في تطبيق ذكاء اصطناعي."
+    },
+    {
+     "code": "AI.G07.ETH.1.2",
+     "number": 2,
+     "text_en": "Show how to report harmful content and who to tell at school.",
+     "text_ar": "يبيّن كيف يبلّغ عن المحتوى الضار ومن يخبر في المدرسة."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G07.ETH.2",
+   "grade": 7,
+   "stream": null,
+   "band": "7-9",
+   "strand": 5,
+   "number": 2,
+   "text_ar": "يوضّح المساءلة الإنسانية: مَن المسؤول عندما يسبّب نظام ذكاء اصطناعي ضررًا.",
+   "text_en": "Explain human accountability: who is responsible when an AI system causes harm.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "HAC"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G07.ETH.2.1",
+     "number": 1,
+     "text_en": "Map the people involved in a case: makers, sellers, users, overseers.",
+     "text_ar": "يحدّد الأطراف في حالة ما: المطوّرون والبائعون والمستخدمون والمشرفون."
+    },
+    {
+     "code": "AI.G07.ETH.2.2",
+     "number": 2,
+     "text_en": "Argue who should fix the harm and how.",
+     "text_ar": "يناقش مَن يجب أن يصلح الضرر وكيف."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G08.CON.1",
+   "grade": 8,
+   "stream": null,
+   "band": "7-9",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يوضّح الشبكات العصبية على المستوى المفاهيمي: الطبقات والأوزان والتعلّم من الخطأ.",
+   "text_en": "Explain neural networks at a conceptual level: layers, weights and learning from error.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_shaping",
+    "numeracy"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "L",
+     "R"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G08.CON.1.1",
+     "number": 1,
+     "text_en": "Adjust weights by hand in the AI lab's neuron explorer to fit examples.",
+     "text_ar": "يعدّل الأوزان يدويًا في مستكشف العصبون بالمختبر لتلائم الأمثلة."
+    },
+    {
+     "code": "AI.G08.CON.1.2",
+     "number": 2,
+     "text_en": "Explain what 'learning from error' means in a network.",
+     "text_ar": "يوضّح معنى «التعلّم من الخطأ» في الشبكة."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G08.USE.1",
+   "grade": 8,
+   "stream": null,
+   "band": "7-9",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "حيث تسمح المدرسة والمعلّم، يستخدم معلّمًا ذكيًا للحصول على تلميحات لا إجابات، ويتأمّل هل ساعده ذلك على التعلّم.",
+   "text_en": "Where the school and teacher allow it, use an AI tutor for hints rather than answers and reflect on whether it helped learning.",
+   "weight": null,
+   "competencies": [
+    "ai_managing",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS",
+     "HA"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ACC"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G08.USE.1.1",
+     "number": 1,
+     "text_en": "Ask the tutor for a hint and attempt the next step alone.",
+     "text_ar": "يطلب تلميحًا من المعلّم الذكي ويحاول الخطوة التالية وحده."
+    },
+    {
+     "code": "AI.G08.USE.1.2",
+     "number": 2,
+     "text_en": "Compare learning with and without the tutor in a short reflection.",
+     "text_ar": "يقارن تعلّمه مع المعلّم الذكي ودونه في تأمّل قصير."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G08.USE.2",
+   "grade": 8,
+   "stream": null,
+   "band": "7-9",
+   "strand": 2,
+   "number": 2,
+   "text_ar": "يحلّل كيف تشكّل الخوارزميات موجز الأخبار ونتائج البحث، ويعدّل إعداداته وعاداته.",
+   "text_en": "Analyse how algorithms shape news feeds and search results, and adjust their own settings and habits.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_managing",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "SRU"
+    ],
+    "ai4k12": [
+     "SI",
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "ANA",
+     "ACC"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G08.USE.2.1",
+     "number": 1,
+     "text_en": "Compare search results for the same query from different accounts or settings.",
+     "text_ar": "يقارن نتائج البحث للاستعلام نفسه من حسابات أو إعدادات مختلفة."
+    },
+    {
+     "code": "AI.G08.USE.2.2",
+     "number": 2,
+     "text_en": "Make a personal plan for a healthy information diet.",
+     "text_ar": "يضع خطة شخصية لنظام معلوماتي صحي."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G08.BLD.1",
+   "grade": 8,
+   "stream": null,
+   "band": "7-9",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يبرمج نموذجًا بسيطًا بلغة كتل أو لغة نصية (مثل بايثون) باستخدام مجموعة بيانات معدّة.",
+   "text_en": "Program a simple model in a block or text language (such as Python) using a prepared dataset.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "data_science",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS",
+     "AD"
+    ],
+    "ai4k12": [
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G08.BLD.1.1",
+     "number": 1,
+     "text_en": "Load data, train a classifier and print its accuracy.",
+     "text_ar": "يحمّل البيانات ويدرّب مصنِّفًا ويطبع دقته."
+    },
+    {
+     "code": "AI.G08.BLD.1.2",
+     "number": 2,
+     "text_en": "Change one setting and explain the effect.",
+     "text_ar": "يغيّر إعدادًا واحدًا ويوضّح أثره."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G08.BLD.2",
+   "grade": 8,
+   "stream": null,
+   "band": "7-9",
+   "strand": 4,
+   "number": 2,
+   "text_ar": "يمثّل البيانات بيانيًا ويوضّح ما يُظهره المخطط وما لا يُظهره.",
+   "text_en": "Visualise data with charts and explain what a chart shows and does not show.",
+   "weight": null,
+   "competencies": [
+    "data_science",
+    "numeracy",
+    "communication"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "PS"
+    ],
+    "ai4k12": [
+     "R"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G08.BLD.2.1",
+     "number": 1,
+     "text_en": "Choose a suitable chart for a question.",
+     "text_ar": "يختار مخططًا مناسبًا لسؤال ما."
+    },
+    {
+     "code": "AI.G08.BLD.2.2",
+     "number": 2,
+     "text_en": "Spot a misleading chart and redraw it fairly.",
+     "text_ar": "يكتشف مخططًا مضلِّلًا ويعيد رسمه بإنصاف."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G08.CRE.1",
+   "grade": 8,
+   "stream": null,
+   "band": "7-9",
+   "strand": 3,
+   "number": 1,
+   "text_ar": "يُنتج مشروعًا متعدّد الوسائط بالتعاون مع الذكاء الاصطناعي، ويقدّم بيانًا باستخدامه.",
+   "text_en": "Create a multimedia project with AI as a collaborator and present an AI-use statement.",
+   "weight": null,
+   "competencies": [
+    "ai_creating",
+    "creative_thinking",
+    "communication"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS",
+     "HAC"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G08.CRE.1.1",
+     "number": 1,
+     "text_en": "Write an AI-use statement: tools, purpose, checks, own contribution.",
+     "text_ar": "يكتب بيان استخدام الذكاء الاصطناعي: الأدوات والغرض والتحقّق والإسهام الشخصي."
+    },
+    {
+     "code": "AI.G08.CRE.1.2",
+     "number": 2,
+     "text_en": "Explain a choice where they rejected the AI's suggestion.",
+     "text_ar": "يوضّح موقفًا رفض فيه اقتراح الذكاء الاصطناعي."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G08.ETH.1",
+   "grade": 8,
+   "stream": null,
+   "band": "7-9",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يدقّق نموذجًا بحثًا عن التحيّز بين الفئات ويقترح إصلاحات للبيانات أو التصميم.",
+   "text_en": "Audit a model for bias across groups and propose fixes to the data or design.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_shaping",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "EE",
+     "SRU"
+    ],
+    "ai4k12": [
+     "SI",
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "ETH",
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G08.ETH.1.1",
+     "number": 1,
+     "text_en": "Compare a model's accuracy for two groups in the bias lens tool.",
+     "text_ar": "يقارن دقة النموذج لفئتين في أداة «عدسة التحيّز»."
+    },
+    {
+     "code": "AI.G08.ETH.1.2",
+     "number": 2,
+     "text_en": "Propose and test one fix.",
+     "text_ar": "يقترح إصلاحًا ويختبره."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G08.ETH.2",
+   "grade": 8,
+   "stream": null,
+   "band": "7-9",
+   "strand": 5,
+   "number": 2,
+   "text_ar": "يوضّح الملكية الفكرية والأصالة والاستخدام العادل عند الإبداع بالذكاء الاصطناعي.",
+   "text_en": "Explain intellectual property, originality and fair use when creating with AI.",
+   "weight": null,
+   "competencies": [
+    "ai_creating",
+    "ai_engaging",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "SRU"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G08.ETH.2.1",
+     "number": 1,
+     "text_en": "Decide whether example uses respect creators' rights.",
+     "text_ar": "يحكم هل تحترم الاستخدامات المعروضة حقوق المبدعين."
+    },
+    {
+     "code": "AI.G08.ETH.2.2",
+     "number": 2,
+     "text_en": "Explain the school's academic honesty rules for AI.",
+     "text_ar": "يشرح قواعد الأمانة الأكاديمية في المدرسة بشأن الذكاء الاصطناعي."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G09.CON.1",
+   "grade": 9,
+   "stream": null,
+   "band": "7-9",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يوضّح كيف تُدرَّب النماذج اللغوية الكبيرة (التدريب المسبق، والضبط الدقيق، وتغذية راجعة بشرية) والحدود الناتجة عن ذلك.",
+   "text_en": "Explain how large language models are trained (pre-training, fine-tuning, human feedback) and what limits this creates.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_shaping"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "L",
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G09.CON.1.1",
+     "number": 1,
+     "text_en": "Describe each training stage and what it adds.",
+     "text_ar": "يصف كل مرحلة تدريب وما تضيفه."
+    },
+    {
+     "code": "AI.G09.CON.1.2",
+     "number": 2,
+     "text_en": "Explain knowledge cut-offs and why models can be out of date.",
+     "text_ar": "يوضّح حدود تاريخ المعرفة ولماذا قد تكون النماذج قديمة."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G09.CON.2",
+   "grade": 9,
+   "stream": null,
+   "band": "7-9",
+   "strand": 1,
+   "number": 2,
+   "text_ar": "يوضّح مراحل الرؤية الحاسوبية والتعرّف على الكلام، بما في ذلك تحديات العربية (اللهجات والخط والتشكيل).",
+   "text_en": "Explain computer vision and speech recognition pipelines, including challenges for Arabic (dialects, script, diacritics).",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_shaping",
+    "linguistic"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF"
+    ],
+    "ai4k12": [
+     "P",
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G09.CON.2.1",
+     "number": 1,
+     "text_en": "Trace input to output in a speech-to-text system.",
+     "text_ar": "يتتبّع المدخلات إلى المخرجات في نظام تحويل الكلام إلى نص."
+    },
+    {
+     "code": "AI.G09.CON.2.2",
+     "number": 2,
+     "text_en": "Test an Arabic tool with MSA and Qatari dialect and compare.",
+     "text_ar": "يختبر أداة عربية بالفصحى واللهجة القطرية ويقارن."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G09.USE.1",
+   "grade": 9,
+   "stream": null,
+   "band": "7-9",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "يكتب أوامر منظّمة تتضمّن السياق والدور والأمثلة والقيود، ويقيّم النتائج وفق معايير.",
+   "text_en": "Write structured prompts with context, role, examples and constraints, and evaluate results against criteria.",
+   "weight": null,
+   "competencies": [
+    "ai_managing",
+    "linguistic",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ACC",
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G09.USE.1.1",
+     "number": 1,
+     "text_en": "Write a rubric before prompting, then score the output.",
+     "text_ar": "يكتب سلّم تقدير قبل كتابة الأمر ثم يقيّم المخرجات."
+    },
+    {
+     "code": "AI.G09.USE.1.2",
+     "number": 2,
+     "text_en": "Revise the prompt and show the improvement.",
+     "text_ar": "يعدّل الأمر ويبيّن التحسّن."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G09.USE.2",
+   "grade": 9,
+   "stream": null,
+   "band": "7-9",
+   "strand": 2,
+   "number": 2,
+   "text_ar": "يكتشف التلاعب مثل التزييف العميق والاحتيال المصنوع بالذكاء الاصطناعي والمعلومات المضلّلة، ويطبّق خطة استجابة.",
+   "text_en": "Detect manipulation such as deepfakes, AI-made scams and misinformation, and apply a response plan.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "SRU"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ANA",
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G09.USE.2.1",
+     "number": 1,
+     "text_en": "Analyse three suspicious messages and name the warning signs.",
+     "text_ar": "يحلّل ثلاث رسائل مشبوهة ويسمّي علامات التحذير."
+    },
+    {
+     "code": "AI.G09.USE.2.2",
+     "number": 2,
+     "text_en": "Follow a stop-check-report plan.",
+     "text_ar": "يتّبع خطة «توقّف، تحقّق، أبلغ»."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G09.BLD.1",
+   "grade": 9,
+   "stream": null,
+   "band": "7-9",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يصمّم بنية نظام ذكاء اصطناعي: المدخلات والنموذج والمخرجات ونقاط التحقّق البشري والتغذية الراجعة.",
+   "text_en": "Design an AI system architecture: inputs, model, outputs, human checks and feedback.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AD"
+    ],
+    "ai4k12": [
+     "R",
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G09.BLD.1.1",
+     "number": 1,
+     "text_en": "Draw an architecture diagram for a proposed system.",
+     "text_ar": "يرسم مخطط بنية لنظام مقترح."
+    },
+    {
+     "code": "AI.G09.BLD.1.2",
+     "number": 2,
+     "text_en": "Mark where a person reviews or can override the system.",
+     "text_ar": "يحدّد أين يراجع الإنسان النظام أو يتجاوزه."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G09.BLD.2",
+   "grade": 9,
+   "stream": null,
+   "band": "7-9",
+   "strand": 4,
+   "number": 2,
+   "text_ar": "ينظّف مجموعة بيانات مفتوحة حقيقية (مثل بوابة البيانات المفتوحة في قطر) ويحلّلها ويعرض النتائج مع درجة عدم اليقين.",
+   "text_en": "Clean and analyse a real open dataset (for example from Qatar's open data portal) and report findings with uncertainty.",
+   "weight": null,
+   "competencies": [
+    "data_science",
+    "numeracy",
+    "inquiry_research"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "PS",
+     "AS"
+    ],
+    "ai4k12": [
+     "R"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G09.BLD.2.1",
+     "number": 1,
+     "text_en": "Document each cleaning step.",
+     "text_ar": "يوثّق كل خطوة تنظيف."
+    },
+    {
+     "code": "AI.G09.BLD.2.2",
+     "number": 2,
+     "text_en": "State a finding and how sure they are, with reasons.",
+     "text_ar": "يذكر نتيجة ومدى يقينه منها مع الأسباب."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G09.CRE.1",
+   "grade": 9,
+   "stream": null,
+   "band": "7-9",
+   "strand": 3,
+   "number": 1,
+   "text_ar": "يبني ميزة تطبيق أو لعبة صغيرة تستخدم خدمة ذكاء اصطناعي عبر بيئة المدرسة التجريبية المسجّلة.",
+   "text_en": "Build a small app or game feature that uses an AI service through the school's logged sandbox.",
+   "weight": null,
+   "competencies": [
+    "ai_creating",
+    "ai_shaping",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "CAT",
+     "AS"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G09.CRE.1.1",
+     "number": 1,
+     "text_en": "Connect a feature to the sandbox and handle a failed or unsafe reply.",
+     "text_ar": "يربط ميزة بالبيئة التجريبية ويتعامل مع رد فاشل أو غير آمن."
+    },
+    {
+     "code": "AI.G09.CRE.1.2",
+     "number": 2,
+     "text_en": "Test the feature with five users and record issues.",
+     "text_ar": "يختبر الميزة مع خمسة مستخدمين ويسجّل المشكلات."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G09.ETH.1",
+   "grade": 9,
+   "stream": null,
+   "band": "7-9",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يقيّم استخدامًا للذكاء الاصطناعي وفق مبادئ الإنصاف والشفافية والخصوصية والسلامة والمساءلة، بما في ذلك إرشادات قطر للذكاء الاصطناعي وقيم الأمانة والعدل.",
+   "text_en": "Evaluate an AI use against principles of fairness, transparency, privacy, safety and accountability, including Qatar's AI guidelines and the values of trust (amanah) and justice.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "EE",
+     "HAC"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G09.ETH.1.1",
+     "number": 1,
+     "text_en": "Score a case against a principles checklist.",
+     "text_ar": "يقيّم حالة وفق قائمة تحقّق بالمبادئ."
+    },
+    {
+     "code": "AI.G09.ETH.1.2",
+     "number": 2,
+     "text_en": "Recommend changes that would meet the principles.",
+     "text_ar": "يوصي بتغييرات تحقّق المبادئ."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G10.CON.1",
+   "grade": 10,
+   "stream": null,
+   "band": "10-12",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يوضّح أفكار تعلّم الآلة الأساسية: الخصائص ودالة الخسارة والتحسين والإفراط في التلاؤم والتعميم.",
+   "text_en": "Explain key machine-learning ideas: features, loss, optimisation, overfitting and generalisation.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "numeracy"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF",
+     "CAT"
+    ],
+    "ai4k12": [
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G10.CON.1.1",
+     "number": 1,
+     "text_en": "Plot training and test error and identify overfitting.",
+     "text_ar": "يرسم خطأ التدريب والاختبار ويحدّد الإفراط في التلاؤم."
+    },
+    {
+     "code": "AI.G10.CON.1.2",
+     "number": 2,
+     "text_en": "Explain how a loss function guides learning.",
+     "text_ar": "يوضّح كيف توجّه دالة الخسارة عملية التعلّم."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G10.USE.1",
+   "grade": 10,
+   "stream": null,
+   "band": "10-12",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "ينسّق أدوات الذكاء الاصطناعي عبر مشروع متعدّد الخطوات (البحث والمسودة والتحقّق والمراجعة) مع سجل للقرارات.",
+   "text_en": "Orchestrate AI tools across a multi-step project (research, draft, check, revise) while keeping a record of decisions.",
+   "weight": null,
+   "competencies": [
+    "ai_managing",
+    "problem_solving",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS",
+     "HAC"
+    ],
+    "ai4k12": [
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ACC",
+     "PAR"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G10.USE.1.1",
+     "number": 1,
+     "text_en": "Keep a decision log linking each AI step to a human check.",
+     "text_ar": "يحتفظ بسجل قرارات يربط كل خطوة ذكاء اصطناعي بتحقّق بشري."
+    },
+    {
+     "code": "AI.G10.USE.1.2",
+     "number": 2,
+     "text_en": "Reflect on where AI saved time and where it cost time.",
+     "text_ar": "يتأمّل أين وفّر الذكاء الاصطناعي الوقت وأين استهلكه."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G10.BLD.1",
+   "grade": 10,
+   "stream": null,
+   "band": "10-12",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يبني نموذج تعلّم آلة ببايثون ويدرّبه ويقيّمه، ويضبطه ويعرض نتائجه بأمانة.",
+   "text_en": "Build, train and evaluate a machine-learning model in Python, tuning it and reporting results honestly.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "data_science",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "CAT"
+    ],
+    "ai4k12": [
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G10.BLD.1.1",
+     "number": 1,
+     "text_en": "Compare two models with a fair test.",
+     "text_ar": "يقارن نموذجين باختبار منصف."
+    },
+    {
+     "code": "AI.G10.BLD.1.2",
+     "number": 2,
+     "text_en": "Report the result including where the model fails.",
+     "text_ar": "يعرض النتيجة بما فيها مواضع فشل النموذج."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G10.BLD.2",
+   "grade": 10,
+   "stream": null,
+   "band": "10-12",
+   "strand": 4,
+   "number": 2,
+   "text_ar": "يطوّر نموذجًا أوليًا للذكاء الاصطناعي تكراريًا باستخدام آراء المستخدمين وحالات الاختبار، بما فيها حالات الفشل.",
+   "text_en": "Iterate an AI prototype using user feedback and test cases, including failure cases.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "problem_solving",
+    "cooperation"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "IFL"
+    ],
+    "ai4k12": [
+     "L",
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "CRE",
+     "PAR"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G10.BLD.2.1",
+     "number": 1,
+     "text_en": "Write test cases before changing the prototype.",
+     "text_ar": "يكتب حالات اختبار قبل تعديل النموذج الأولي."
+    },
+    {
+     "code": "AI.G10.BLD.2.2",
+     "number": 2,
+     "text_en": "Run two improvement cycles and show the evidence.",
+     "text_ar": "ينفّذ دورتي تحسين ويعرض الدليل."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G10.CRE.1",
+   "grade": 10,
+   "stream": null,
+   "band": "10-12",
+   "strand": 3,
+   "number": 1,
+   "text_ar": "يستخدم الذكاء الاصطناعي التوليدي في عمل إبداعي، ويحلّل قضايا التأليف والثقافة والتمثيل.",
+   "text_en": "Use generative AI for creative work and analyse questions of authorship, culture and representation.",
+   "weight": null,
+   "competencies": [
+    "ai_creating",
+    "creative_thinking",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS",
+     "CIT"
+    ],
+    "ai4k12": [
+     "NI",
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "CRE",
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G10.CRE.1.1",
+     "number": 1,
+     "text_en": "Analyse how a tool represents Qatari and Arab culture and correct misrepresentations.",
+     "text_ar": "يحلّل كيف تمثّل أداة ما الثقافة القطرية والعربية ويصحّح التمثيلات الخاطئة."
+    },
+    {
+     "code": "AI.G10.CRE.1.2",
+     "number": 2,
+     "text_en": "Explain who the author is when AI helped.",
+     "text_ar": "يوضّح مَن المؤلّف عندما يساعد الذكاء الاصطناعي."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G10.ETH.1",
+   "grade": 10,
+   "stream": null,
+   "band": "10-12",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يطبّق الأخلاقيات بالتصميم: يكتب بطاقة النموذج وورقة البيانات، ويجري فحص مخاطر قبل الإطلاق.",
+   "text_en": "Apply ethics by design: write a model card and data sheet, and run a risk check before release.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "ai_engaging"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "EBD"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G10.ETH.1.1",
+     "number": 1,
+     "text_en": "Complete a model card for their own model.",
+     "text_ar": "يكمل بطاقة نموذج لنموذجه."
+    },
+    {
+     "code": "AI.G10.ETH.1.2",
+     "number": 2,
+     "text_en": "Run a risk check and decide go, fix or stop.",
+     "text_ar": "يجري فحص مخاطر ويقرّر: إطلاق أو إصلاح أو إيقاف."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G10.ETH.2",
+   "grade": 10,
+   "stream": null,
+   "band": "10-12",
+   "strand": 5,
+   "number": 2,
+   "text_ar": "يحلّل أثر الذكاء الاصطناعي في الوظائف والمهن في قطر ويخطّط للمهارات التي سيكتسبها.",
+   "text_en": "Analyse AI's impact on jobs and careers in Qatar and plan the skills they will build.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "inquiry_research"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "CIT"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH",
+     "PAR"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G10.ETH.2.1",
+     "number": 1,
+     "text_en": "Research how AI is changing one job in Qatar.",
+     "text_ar": "يبحث كيف يغيّر الذكاء الاصطناعي وظيفة في قطر."
+    },
+    {
+     "code": "AI.G10.ETH.2.2",
+     "number": 2,
+     "text_en": "Write a personal skills plan.",
+     "text_ar": "يكتب خطة مهارات شخصية."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G11.CON.1",
+   "grade": 11,
+   "stream": null,
+   "band": "10-12",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يوضّح كيف تخطّط وكلاء الذكاء الاصطناعي وتستخدم الأدوات وتتصرّف، ولماذا تحتاج إلى حدود وإشراف بشري.",
+   "text_en": "Explain how AI agents plan, use tools and act, and why they need limits and human oversight.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_managing",
+    "ai_shaping"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF",
+     "AD"
+    ],
+    "ai4k12": [
+     "R",
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G11.CON.1.1",
+     "number": 1,
+     "text_en": "Trace an agent's plan, tool calls and results in the agent sandbox.",
+     "text_ar": "يتتبّع خطة الوكيل واستدعاءات الأدوات والنتائج في بيئة الوكلاء التجريبية."
+    },
+    {
+     "code": "AI.G11.CON.1.2",
+     "number": 2,
+     "text_en": "Identify where an agent should stop and ask a person.",
+     "text_ar": "يحدّد أين يجب أن يتوقّف الوكيل ويسأل إنسانًا."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G11.CON.2",
+   "grade": 11,
+   "stream": null,
+   "band": "10-12",
+   "strand": 1,
+   "number": 2,
+   "text_ar": "يوضّح التوليد المعزَّز بالاسترجاع وكيف يقلّل ربط الإجابات بالمصادر من الأخطاء.",
+   "text_en": "Explain retrieval-augmented generation and how grounding answers in sources reduces errors.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_shaping"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF",
+     "AD"
+    ],
+    "ai4k12": [
+     "R",
+     "NI"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G11.CON.2.1",
+     "number": 1,
+     "text_en": "Compare grounded and ungrounded answers to the same questions.",
+     "text_ar": "يقارن إجابات مستندة إلى مصادر وأخرى غير مستندة للأسئلة نفسها."
+    },
+    {
+     "code": "AI.G11.CON.2.2",
+     "number": 2,
+     "text_en": "Check whether each citation supports the claim.",
+     "text_ar": "يتحقّق هل يدعم كل استشهاد الادعاء."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G11.USE.1",
+   "grade": 11,
+   "stream": null,
+   "band": "10-12",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "يقيّم أنظمة الذكاء الاصطناعي بمجموعات اختبار يعدّها، ويقارن الأدوات في الجودة والتكلفة والطاقة والخصوصية.",
+   "text_en": "Evaluate AI systems with their own test sets, comparing tools on quality, cost, energy and privacy.",
+   "weight": null,
+   "competencies": [
+    "ai_managing",
+    "critical_thinking",
+    "numeracy"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AS",
+     "IFL"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G11.USE.1.1",
+     "number": 1,
+     "text_en": "Build a 20-question test set in Arabic and English.",
+     "text_ar": "يعدّ مجموعة اختبار من 20 سؤالًا بالعربية والإنجليزية."
+    },
+    {
+     "code": "AI.G11.USE.1.2",
+     "number": 2,
+     "text_en": "Score two tools and recommend one for a school use.",
+     "text_ar": "يقيّم أداتين ويوصي بإحداهما لاستخدام مدرسي."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G11.BLD.1",
+   "grade": 11,
+   "stream": null,
+   "band": "10-12",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يصمّم وكيل ذكاء اصطناعي ويختبره في بيئة تجريبية بأهداف وأدوات وضوابط واضحة وخطوة موافقة بشرية.",
+   "text_en": "Design and test an AI agent in a sandbox with clear goals, tools, guardrails and a human approval step.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "ai_managing",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "CAT",
+     "AD"
+    ],
+    "ai4k12": [
+     "R",
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G11.BLD.1.1",
+     "number": 1,
+     "text_en": "Specify the agent's goal, allowed tools and forbidden actions.",
+     "text_ar": "يحدّد هدف الوكيل والأدوات المسموح بها والأفعال الممنوعة."
+    },
+    {
+     "code": "AI.G11.BLD.1.2",
+     "number": 2,
+     "text_en": "Show the agent asking for approval before an important action.",
+     "text_ar": "يبيّن الوكيل وهو يطلب الموافقة قبل فعل مهم."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G11.BLD.2",
+   "grade": 11,
+   "stream": null,
+   "band": "10-12",
+   "strand": 4,
+   "number": 2,
+   "text_ar": "يبني مشروعًا صغيرًا لمعالجة اللغة العربية، مثل تصنيف النصوص حسب الموضوع أو اللهجة.",
+   "text_en": "Build a small Arabic-language NLP project, such as classifying texts by topic or dialect.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "data_science",
+    "linguistic"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "CAT"
+    ],
+    "ai4k12": [
+     "NI",
+     "L"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G11.BLD.2.1",
+     "number": 1,
+     "text_en": "Collect and label Arabic texts with consent and no personal data.",
+     "text_ar": "يجمع نصوصًا عربية ويَسِمها بموافقة ودون بيانات شخصية."
+    },
+    {
+     "code": "AI.G11.BLD.2.2",
+     "number": 2,
+     "text_en": "Evaluate the classifier and explain its errors.",
+     "text_ar": "يقيّم المصنِّف ويشرح أخطاءه."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G11.CRE.1",
+   "grade": 11,
+   "stream": null,
+   "band": "10-12",
+   "strand": 3,
+   "number": 1,
+   "text_ar": "يصمّم بالمشاركة مع أصحاب المصلحة حلًّا مدعومًا بالذكاء الاصطناعي لمشكلة مجتمعية.",
+   "text_en": "Co-design with stakeholders an AI-enabled solution to a community problem.",
+   "weight": null,
+   "competencies": [
+    "ai_creating",
+    "ai_shaping",
+    "cooperation"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "CIT",
+     "PS"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "CRE",
+     "PAR"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G11.CRE.1.1",
+     "number": 1,
+     "text_en": "Interview stakeholders and record needs.",
+     "text_ar": "يقابل أصحاب المصلحة ويسجّل احتياجاتهم."
+    },
+    {
+     "code": "AI.G11.CRE.1.2",
+     "number": 2,
+     "text_en": "Present a concept and revise it from feedback.",
+     "text_ar": "يعرض فكرة ويعدّلها بناءً على الملاحظات."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G11.ETH.1",
+   "grade": 11,
+   "stream": null,
+   "band": "10-12",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يختبر نظام ذكاء اصطناعي اختبارًا هجوميًا («الفريق الأحمر»): يكتشف كيف يفشل أو يُساء استخدامه ويقترح معالجات.",
+   "text_en": "Red-team an AI system: find ways it fails or can be misused, and propose mitigations.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_shaping",
+    "critical_thinking"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "EBD",
+     "SRU"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH",
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G11.ETH.1.1",
+     "number": 1,
+     "text_en": "Run a structured red-team session in the sandbox and log findings.",
+     "text_ar": "ينفّذ جلسة اختبار هجومي منظّمة في البيئة التجريبية ويسجّل النتائج."
+    },
+    {
+     "code": "AI.G11.ETH.1.2",
+     "number": 2,
+     "text_en": "Rank risks and propose a fix for the top one.",
+     "text_ar": "يرتّب المخاطر ويقترح إصلاحًا لأهمها."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G11.ETH.2",
+   "grade": 11,
+   "stream": null,
+   "band": "10-12",
+   "strand": 5,
+   "number": 2,
+   "text_ar": "يوضّح قوانين الذكاء الاصطناعي وحوكمته: قانون حماية البيانات الشخصية وإرشادات الذكاء الاصطناعي في قطر، والقواعد الدولية مثل قانون الاتحاد الأوروبي وتوصية اليونسكو.",
+   "text_en": "Explain AI law and governance: Qatar's data protection law (PDPPL) and AI guidelines, and international rules such as the EU AI Act and UNESCO's recommendation.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "inquiry_research"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "CIT",
+     "HAC"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G11.ETH.2.1",
+     "number": 1,
+     "text_en": "Summarise the main duties these rules place on AI makers and users.",
+     "text_ar": "يلخّص الواجبات الرئيسة التي تفرضها هذه القواعد على المطوّرين والمستخدمين."
+    },
+    {
+     "code": "AI.G11.ETH.2.2",
+     "number": 2,
+     "text_en": "Apply one rule to a real case.",
+     "text_ar": "يطبّق قاعدة على حالة واقعية."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G12.CON.1",
+   "grade": 12,
+   "stream": null,
+   "band": "10-12",
+   "strand": 1,
+   "number": 1,
+   "text_ar": "يوضّح آفاق الذكاء الاصطناعي الحالية وأسئلته المفتوحة (النماذج متعدّدة الوسائط والروبوتات وأبحاث السلامة) وكيف يواصل التعلّم عنها.",
+   "text_en": "Explain current frontiers and open questions in AI (multimodal models, robotics, safety research) and how to keep learning about them.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "inquiry_research"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "AF",
+     "CIT"
+    ],
+    "ai4k12": [
+     "SI",
+     "P"
+    ],
+    "pisa_2029_mail": [
+     "ANA"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G12.CON.1.1",
+     "number": 1,
+     "text_en": "Summarise a recent development from a reliable source.",
+     "text_ar": "يلخّص تطورًا حديثًا من مصدر موثوق."
+    },
+    {
+     "code": "AI.G12.CON.1.2",
+     "number": 2,
+     "text_en": "Explain an open safety question and different views on it.",
+     "text_ar": "يوضّح سؤالًا مفتوحًا في السلامة والآراء المختلفة حوله."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G12.USE.1",
+   "grade": 12,
+   "stream": null,
+   "band": "10-12",
+   "strand": 2,
+   "number": 1,
+   "text_ar": "يقود عملًا جماعيًا بين البشر والذكاء الاصطناعي في مشروع معقّد، ويحدّد الأدوار ونقاط التحقّق والمساءلة.",
+   "text_en": "Lead human-AI teamwork on a complex project, deciding roles, checks and accountability.",
+   "weight": null,
+   "competencies": [
+    "ai_managing",
+    "cooperation",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "HAC",
+     "AS"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "PAR",
+     "ACC"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G12.USE.1.1",
+     "number": 1,
+     "text_en": "Write a team charter that includes AI roles and limits.",
+     "text_ar": "يكتب ميثاق فريق يتضمّن أدوار الذكاء الاصطناعي وحدوده."
+    },
+    {
+     "code": "AI.G12.USE.1.2",
+     "number": 2,
+     "text_en": "Review the charter at the end and report what worked.",
+     "text_ar": "يراجع الميثاق في النهاية ويعرض ما نجح."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G12.BLD.1",
+   "grade": 12,
+   "stream": null,
+   "band": "10-12",
+   "strand": 4,
+   "number": 1,
+   "text_ar": "يُنجز مشروعًا ختاميًا للذكاء الاصطناعي حول تحدٍّ من تحديات رؤية قطر الوطنية 2030، من تحديد المشكلة إلى التقييم.",
+   "text_en": "Complete a capstone AI project on a Qatar National Vision 2030 challenge, from problem scoping to evaluation.",
+   "weight": null,
+   "competencies": [
+    "ai_shaping",
+    "data_science",
+    "problem_solving"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "CAT",
+     "IFL",
+     "PS"
+    ],
+    "ai4k12": [
+     "L",
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G12.BLD.1.1",
+     "number": 1,
+     "text_en": "Deliver a working prototype with a model card and test results.",
+     "text_ar": "يقدّم نموذجًا أوليًا عاملًا مع بطاقة النموذج ونتائج الاختبار."
+    },
+    {
+     "code": "AI.G12.BLD.1.2",
+     "number": 2,
+     "text_en": "Defend design choices to a panel.",
+     "text_ar": "يدافع عن اختيارات التصميم أمام لجنة."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G12.BLD.2",
+   "grade": 12,
+   "stream": null,
+   "band": "10-12",
+   "strand": 4,
+   "number": 2,
+   "text_ar": "يعرض بيانات المشروع وطريقته ونتائجه وحدوده للخبراء وللجمهور.",
+   "text_en": "Communicate a project's data, method, results and limits to experts and to the public.",
+   "weight": null,
+   "competencies": [
+    "data_science",
+    "communication",
+    "linguistic"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "IFL"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "PAR"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G12.BLD.2.1",
+     "number": 1,
+     "text_en": "Write a technical summary and a plain-language summary in Arabic and English.",
+     "text_ar": "يكتب ملخّصًا تقنيًا وملخّصًا مبسّطًا بالعربية والإنجليزية."
+    },
+    {
+     "code": "AI.G12.BLD.2.2",
+     "number": 2,
+     "text_en": "Answer questions about the project's limits honestly.",
+     "text_ar": "يجيب عن أسئلة حدود المشروع بأمانة."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G12.CRE.1",
+   "grade": 12,
+   "stream": null,
+   "band": "10-12",
+   "strand": 3,
+   "number": 1,
+   "text_ar": "يُبدع عملًا أصيلًا يؤدّي فيه الذكاء الاصطناعي دورًا موصوفًا بوضوح، ويتأمّل ما يجعل العمل إنسانيًا.",
+   "text_en": "Create an original work in which AI plays a clearly described role, and reflect on what makes the work human.",
+   "weight": null,
+   "competencies": [
+    "ai_creating",
+    "creative_thinking",
+    "communication"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "CIT",
+     "CAT"
+    ],
+    "ai4k12": [
+     "NI",
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "CRE"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G12.CRE.1.1",
+     "number": 1,
+     "text_en": "Produce the work with a full process record.",
+     "text_ar": "يُنتج العمل مع سجل كامل لمراحله."
+    },
+    {
+     "code": "AI.G12.CRE.1.2",
+     "number": 2,
+     "text_en": "Write a reflection on human judgement in the work.",
+     "text_ar": "يكتب تأمّلًا في دور الحكم الإنساني في العمل."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G12.ETH.1",
+   "grade": 12,
+   "stream": null,
+   "band": "10-12",
+   "strand": 5,
+   "number": 1,
+   "text_ar": "يقترح تحسينات في السياسات أو التصميم ليخدم الذكاء الاصطناعي رفاه الإنسان والاستدامة والمجتمع القطري.",
+   "text_en": "Propose policy or design improvements so that AI serves human wellbeing, sustainability and Qatari society.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "critical_thinking",
+    "cooperation"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "CIT",
+     "EBD"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH",
+     "PAR"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G12.ETH.1.1",
+     "number": 1,
+     "text_en": "Write a policy brief for a school, ministry or company.",
+     "text_ar": "يكتب موجز سياسات لمدرسة أو وزارة أو شركة."
+    },
+    {
+     "code": "AI.G12.ETH.1.2",
+     "number": 2,
+     "text_en": "Present it in a structured debate (AI majlis).",
+     "text_ar": "يعرضه في مناظرة منظّمة («مجلس الذكاء الاصطناعي»)."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  },
+  {
+   "code": "AI.G12.ETH.2",
+   "grade": 12,
+   "stream": null,
+   "band": "10-12",
+   "strand": 5,
+   "number": 2,
+   "text_ar": "يخطّط لمستقبله مع الذكاء الاصطناعي: الدراسة اللاحقة والمهن والتعلّم مدى الحياة، مع استخدام مسؤول للذكاء الاصطناعي.",
+   "text_en": "Plan their future with AI: further study, careers and lifelong learning, using AI responsibly.",
+   "weight": null,
+   "competencies": [
+    "ai_engaging",
+    "ai_managing",
+    "inquiry_research"
+   ],
+   "alignment": {
+    "unesco_2024": [
+     "CIT",
+     "HA"
+    ],
+    "ai4k12": [
+     "SI"
+    ],
+    "pisa_2029_mail": [
+     "ETH"
+    ],
+    "moehe": []
+   },
+   "outcomes": [
+    {
+     "code": "AI.G12.ETH.2.1",
+     "number": 1,
+     "text_en": "Map pathways to AI-related study in Qatar and abroad.",
+     "text_ar": "يحدّد مسارات الدراسة المرتبطة بالذكاء الاصطناعي في قطر وخارجها."
+    },
+    {
+     "code": "AI.G12.ETH.2.2",
+     "number": 2,
+     "text_en": "Write a personal responsible-AI pledge.",
+     "text_ar": "يكتب تعهّدًا شخصيًا بالاستخدام المسؤول للذكاء الاصطناعي."
+    }
+   ],
+   "review": [
+    "arabic_needs_review"
+   ],
+   "source_pages": null
+  }
+ ],
+ "prerequisites": [
+  {
+   "standard": "AI.G01.CON.1",
+   "prerequisite": "AI.KG.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G01.BLD.1",
+   "prerequisite": "AI.KG.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G01.USE.1",
+   "prerequisite": "AI.KG.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G01.ETH.1",
+   "prerequisite": "AI.KG.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G02.CON.1",
+   "prerequisite": "AI.G01.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G02.BLD.1",
+   "prerequisite": "AI.G01.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G02.USE.1",
+   "prerequisite": "AI.G01.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G02.ETH.1",
+   "prerequisite": "AI.G01.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G03.CON.1",
+   "prerequisite": "AI.G02.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G03.BLD.1",
+   "prerequisite": "AI.G02.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G03.BLD.2",
+   "prerequisite": "AI.G02.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G03.USE.1",
+   "prerequisite": "AI.G02.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G03.CRE.1",
+   "prerequisite": "AI.G02.CRE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G03.ETH.1",
+   "prerequisite": "AI.G02.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G04.CON.1",
+   "prerequisite": "AI.G03.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G04.CON.2",
+   "prerequisite": "AI.G03.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G04.USE.1",
+   "prerequisite": "AI.G03.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G04.USE.2",
+   "prerequisite": "AI.G03.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G04.BLD.1",
+   "prerequisite": "AI.G03.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G04.CRE.1",
+   "prerequisite": "AI.G03.CRE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G04.ETH.1",
+   "prerequisite": "AI.G03.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G04.ETH.2",
+   "prerequisite": "AI.G03.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G05.CON.1",
+   "prerequisite": "AI.G04.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G05.USE.1",
+   "prerequisite": "AI.G04.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G05.USE.2",
+   "prerequisite": "AI.G04.USE.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G05.BLD.1",
+   "prerequisite": "AI.G04.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G05.BLD.2",
+   "prerequisite": "AI.G04.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G05.CRE.1",
+   "prerequisite": "AI.G04.CRE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G05.ETH.1",
+   "prerequisite": "AI.G04.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G06.CON.1",
+   "prerequisite": "AI.G05.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G06.CON.2",
+   "prerequisite": "AI.G05.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G06.USE.1",
+   "prerequisite": "AI.G05.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G06.BLD.1",
+   "prerequisite": "AI.G05.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G06.BLD.2",
+   "prerequisite": "AI.G05.BLD.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G06.CRE.1",
+   "prerequisite": "AI.G05.CRE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G06.ETH.1",
+   "prerequisite": "AI.G05.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G06.ETH.2",
+   "prerequisite": "AI.G05.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G07.CON.1",
+   "prerequisite": "AI.G06.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G07.CON.2",
+   "prerequisite": "AI.G06.CON.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G07.USE.1",
+   "prerequisite": "AI.G06.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G07.USE.2",
+   "prerequisite": "AI.G06.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G07.BLD.1",
+   "prerequisite": "AI.G06.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G07.BLD.2",
+   "prerequisite": "AI.G06.BLD.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G07.CRE.1",
+   "prerequisite": "AI.G06.CRE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G07.ETH.1",
+   "prerequisite": "AI.G06.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G07.ETH.2",
+   "prerequisite": "AI.G06.ETH.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G08.CON.1",
+   "prerequisite": "AI.G07.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G08.USE.1",
+   "prerequisite": "AI.G07.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G08.USE.2",
+   "prerequisite": "AI.G07.USE.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G08.BLD.1",
+   "prerequisite": "AI.G07.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G08.BLD.2",
+   "prerequisite": "AI.G07.BLD.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G08.CRE.1",
+   "prerequisite": "AI.G07.CRE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G08.ETH.1",
+   "prerequisite": "AI.G07.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G08.ETH.2",
+   "prerequisite": "AI.G07.ETH.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G09.CON.1",
+   "prerequisite": "AI.G08.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G09.CON.2",
+   "prerequisite": "AI.G08.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G09.USE.1",
+   "prerequisite": "AI.G08.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G09.USE.2",
+   "prerequisite": "AI.G08.USE.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G09.BLD.1",
+   "prerequisite": "AI.G08.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G09.BLD.2",
+   "prerequisite": "AI.G08.BLD.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G09.CRE.1",
+   "prerequisite": "AI.G08.CRE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G09.ETH.1",
+   "prerequisite": "AI.G08.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G10.CON.1",
+   "prerequisite": "AI.G09.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G10.USE.1",
+   "prerequisite": "AI.G09.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G10.BLD.1",
+   "prerequisite": "AI.G09.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G10.BLD.2",
+   "prerequisite": "AI.G09.BLD.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G10.CRE.1",
+   "prerequisite": "AI.G09.CRE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G10.ETH.1",
+   "prerequisite": "AI.G09.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G10.ETH.2",
+   "prerequisite": "AI.G09.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G11.CON.1",
+   "prerequisite": "AI.G10.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G11.CON.2",
+   "prerequisite": "AI.G10.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G11.USE.1",
+   "prerequisite": "AI.G10.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G11.BLD.1",
+   "prerequisite": "AI.G10.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G11.BLD.2",
+   "prerequisite": "AI.G10.BLD.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G11.CRE.1",
+   "prerequisite": "AI.G10.CRE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G11.ETH.1",
+   "prerequisite": "AI.G10.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G11.ETH.2",
+   "prerequisite": "AI.G10.ETH.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G12.CON.1",
+   "prerequisite": "AI.G11.CON.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G12.USE.1",
+   "prerequisite": "AI.G11.USE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G12.BLD.1",
+   "prerequisite": "AI.G11.BLD.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G12.BLD.2",
+   "prerequisite": "AI.G11.BLD.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G12.CRE.1",
+   "prerequisite": "AI.G11.CRE.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G12.ETH.1",
+   "prerequisite": "AI.G11.ETH.1",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  },
+  {
+   "standard": "AI.G12.ETH.2",
+   "prerequisite": "AI.G11.ETH.2",
+   "method": "same-strand-previous-grade-v1",
+   "provenance": "unofficial_mapping"
+  }
+ ]
+}

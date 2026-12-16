@@ -73,6 +73,10 @@ class Settings(BaseSettings):
     # turn is answered by the built-in tutor until tomorrow. 0 = no guard.
     ai_daily_token_budget: int = 2_000_000
     ai_timeout_s: float = 8.0
+    # B9: true only when the configured model runs in Qatar (e.g. a Doha cloud region). Otherwise
+    # Rasikh sends pupils' words to a model only where the authority has recorded the PDPPL
+    # permission to process children's data outside Qatar (feedback.ai_transfer_permitted).
+    ai_model_in_qatar: bool = False
     # Database pool per worker. The AI call runs while a connection is held, so give the pool
     # room for a provider slowdown.
     db_pool_size: int = 10
@@ -112,8 +116,61 @@ class Settings(BaseSettings):
     google_client_secret: str = ""  # secret: set only through the environment, never committed
     google_ask_birthday: bool = False
 
+    # --- b2031/B4: staff sign-in with Microsoft Entra / Google Workspace, and MFA ---
+    # Empty Microsoft client id = the "Sign in with Microsoft" button is hidden (404). Staff
+    # Google sign-in uses the Google client above. mfa_encryption_key encrypts authenticator
+    # secrets: "<key id>:<base64 of 32 random bytes>"; required outside development and tests.
+    # staff_mfa_enforced is the rollout switch for the identity.staff_mfa_required setting.
+    microsoft_client_id: str = ""
+    microsoft_client_secret: str = ""  # secret: set only through the environment, never committed
+    mfa_encryption_key: str = ""  # secret: set only through the environment, never committed
+    staff_mfa_enforced: bool = True
+    # Passkeys (WebAuthn): the relying party id is the web app's host name unless set here (set
+    # it to the parent domain, e.g. "rasikh.qa", to share passkeys across sub-domains).
+    webauthn_rp_id: str = ""
+    # National digital ID (OpenID Connect). Empty issuer = not set up (the button is hidden).
+    # national_id_hmac_key: secret for the keyed hash of the national subject (base64, 32+
+    # bytes); required when the issuer is set. Never log or store the raw identifier.
+    national_id_issuer: str = ""
+    national_id_authorize_url: str = ""
+    national_id_token_url: str = ""
+    national_id_client_id: str = ""
+    national_id_client_secret: str = ""  # secret: environment only
+    national_id_scope: str = "openid"
+    national_id_hmac_key: str = ""  # secret: environment only
+    # --- end B4 ---
+
     # Rate limiting: "memory" (single process, dev/tests) or "redis".
     rate_limit_backend: str = "memory"
+
+    # ---- B0 (Rasikh 2031) files: begin ----
+    # Uploaded files (lessons, submissions, portfolios). "local" keeps bytes on disk under
+    # files_local_dir (development and tests). "s3" talks to an S3-compatible bucket: in
+    # production a bucket in the Doha region (Google Cloud me-central1 through its
+    # S3-compatible XML API, with HMAC keys), because pupils' data is special-nature data under
+    # PDPPL Art. 16 and stays in Qatar. Outside development the region must be in
+    # files_allowed_regions, or the store refuses to start (docs/compliance/DATA_RESIDENCY.md).
+    files_backend: str = "local"
+    files_local_dir: str = "var/files"
+    files_endpoint: str = "https://storage.googleapis.com"
+    files_bucket: str = ""
+    files_region: str = "me-central1"
+    files_allowed_regions: list[str] = ["me-central1"]
+    files_access_key: str = ""  # secret: set only through the environment, never committed
+    files_secret_key: str = ""  # secret: set only through the environment, never committed
+    # Signs download links for the local backend. Must be set outside development.
+    files_url_signing_key: str = ""  # secret: set only through the environment
+    # ---- B0 (Rasikh 2031) files: end ----
+
+    # ---- B10 (Rasikh 2031) open standards: begin ----
+    # Signing keys come only from the environment (PEM). Empty: LTI launches answer 404 and
+    # badges cannot be issued; in development a throwaway key is made at start.
+    interop_lti_private_key: str = ""  # secret: RSA private key, PEM
+    interop_badge_private_key: str = ""  # secret: Ed25519 private key, PEM
+    # Where the API is reached from outside (LTI redirect, CASE and badge URLs). Empty: the
+    # public_base_url.
+    interop_api_base_url: str = ""
+    # ---- B10 (Rasikh 2031) open standards: end ----
 
     @property
     def cookie_secure(self) -> bool:

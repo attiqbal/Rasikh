@@ -32,3 +32,11 @@ export function levelNote(selection: Record<string, unknown> | undefined, total:
   if (inLevel <= 0) return `There are no ${word} questions left for this choice, so this set uses the other levels.`;
   return `Only ${inLevel} ${word} ${inLevel === 1 ? "question was" : "questions were"} left for this choice. The rest of this set comes from the other levels.`;
 }
+
+/** levelNote as a message (practice.levelNote.*): which case, the level and how many were left. */
+export function levelNoteKey(selection: Record<string, unknown> | undefined, total: number): { key: "none" | "one" | "some"; level: Level; n: number } | null {
+  const level = selection?.level;
+  const inLevel = selection?.in_level;
+  if (!isLevel(level) || typeof inLevel !== "number" || inLevel >= total) return null;
+  return { key: inLevel <= 0 ? "none" : inLevel === 1 ? "one" : "some", level, n: inLevel };
+}

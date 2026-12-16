@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { csrf, linkError, post } from "@/lib/api";
 import { ResendConfirmation } from "@/components/resend-confirmation";
 import { Button, Shell } from "@/components/ui";
+import { useT } from "@/components/i18n-provider";
 
 // The link in the email opens this page; a button, not page load, uses it up, so a mail
 // scanner that opens links cannot spend it. The same page confirms a changed sign-in email.
@@ -13,6 +14,7 @@ type Result = { status: "verified" | "email_changed" };
 
 function Inner() {
   const token = useSearchParams().get("token");
+  const t = useT();
   const [state, setState] = useState<"ready" | "working" | Result["status"] | { error: string }>("ready");
 
   async function confirm() {
@@ -28,40 +30,38 @@ function Inner() {
 
   if (state === "verified" || state === "email_changed") {
     return (
-      <Shell title={state === "verified" ? "Email confirmed" : "New email confirmed"}>
+      <Shell title={state === "verified" ? t("verify.confirmed") : t("verify.newConfirmed")}>
         <p>
-          {state === "verified"
-            ? "Your email is confirmed."
-            : "Your sign-in email is changed. We signed you out everywhere, so sign in again with the new one."}
+          {state === "verified" ? t("verify.confirmedBody") : t("verify.changedBody")}
         </p>
         <a href="/sign-in" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
-          Sign in
+          {t("auth.signIn")}
         </a>
       </Shell>
     );
   }
   if (typeof state === "object") {
     return (
-      <Shell title="Confirm your email">
+      <Shell title={t("verify.title")}>
         <p role="alert">{state.error}</p>
         <p className="text-sm text-muted-foreground">
-          Confirmation links work once and then expire. If you already confirmed, just sign in. If the link has expired, we can send a new one.
+          {t("verify.once")}
         </p>
         <ResendConfirmation />
         <p className="flex flex-col text-sm">
-          <a href="/sign-in" className="inline-flex min-h-11 items-center font-semibold text-primary underline">Sign in</a>
-          <a href="/reset-password" className="inline-flex min-h-11 items-center font-semibold text-primary underline">Reset my password</a>
+          <a href="/sign-in" className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("auth.signIn")}</a>
+          <a href="/reset-password" className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("verify.resetMine")}</a>
         </p>
       </Shell>
     );
   }
   return (
-    <Shell title="Confirm your email">
-      <p>Press the button to finish.</p>
+    <Shell title={t("verify.title")}>
+      <p>{t("verify.press")}</p>
       <Button onClick={confirm} disabled={!token || state === "working"}>
-        {state === "working" ? "Confirming…" : "Confirm my email"}
+        {state === "working" ? t("verify.confirming") : t("verify.confirmMine")}
       </Button>
-      {!token && <p role="alert">This link is missing its code. Open it again from the email.</p>}
+      {!token && <p role="alert">{t("verify.missing")}</p>}
     </Shell>
   );
 }

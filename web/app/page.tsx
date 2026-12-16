@@ -156,7 +156,7 @@ export default function Home() {
                   <span className="flex items-center gap-3">
                     <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary font-display text-lg text-primary-foreground">{i + 1}</span>
                     <span className="eyebrow text-heading">{s.label}</span>
-                    <span aria-hidden className="ml-auto text-primary [&>svg]:size-6 [&>svg]:stroke-[1.75]">{s.icon}</span>
+                    <span aria-hidden className="ms-auto text-primary [&>svg]:size-6 [&>svg]:stroke-[1.75]">{s.icon}</span>
                   </span>
                   <h3 className="mt-5 font-display text-3xl leading-[0.95] text-heading">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-foreground">{s.body}</p>
@@ -164,7 +164,7 @@ export default function Home() {
                     {s.tools.map((t) => (
                       <li key={t.name} className="rounded-full border-2 border-hairline px-3 py-1 text-xs text-heading">
                         {t.name}
-                        {t.tag && <span className="ml-1.5 font-semibold text-primary">{t.tag}</span>}
+                        {t.tag && <span className="ms-1.5 font-semibold text-primary">{t.tag}</span>}
                       </li>
                     ))}
                   </ul>
@@ -209,7 +209,7 @@ export default function Home() {
             <h2 id="start-title" className="mx-auto max-w-4xl font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">
               Find out where you stand today
             </h2>
-            <ul className="mt-10 grid gap-3 text-left md:grid-cols-2">
+            <ul className="mt-10 grid gap-3 text-start md:grid-cols-2">
               {audiences.map((a) => (
                 <li key={a.title}>
                   <a href={a.href} className="group flex h-full items-center gap-4 rounded-[var(--radius-lg)] bg-card p-5 hover:ring-2 hover:ring-primary">
@@ -220,7 +220,7 @@ export default function Home() {
                       <span className="font-display text-2xl leading-[0.95] text-heading">{a.title}</span>
                       <span className="text-sm text-muted-foreground">{a.body}</span>
                       <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-heading">
-                        {a.cta} <ArrowRight aria-hidden className="size-4 transition group-hover:translate-x-0.5" />
+                        {a.cta} <ArrowRight aria-hidden className="size-4 transition group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
                       </span>
                     </span>
                   </a>
@@ -260,7 +260,7 @@ function CourseCard({ name, short, tagline, scale, live, href }: { name: string;
       <span className="mt-5 flex flex-1 items-end justify-between gap-4">
         <span className="text-sm text-foreground">{tagline}</span>
         {live && (
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition group-hover:translate-x-0.5">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
             <ArrowRight aria-hidden className="size-5" />
           </span>
         )}
