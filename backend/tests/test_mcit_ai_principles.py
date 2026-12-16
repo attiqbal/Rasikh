@@ -16,6 +16,7 @@ from app.modules.ai_gateway import (
     copilot_drafts,
     feedback_drafts,
     lesson_answers,
+    notebook,
     prompts,
     task_hints,
 )
@@ -33,7 +34,8 @@ def test_every_feature_has_an_owner_purpose_and_human_control() -> None:
 def test_every_b9_prompt_version_is_registered() -> None:
     versions = {f.prompt_version for f in features.FEATURES.values()}
     for v in (task_hints.PROMPT_VERSION, lesson_answers.PROMPT_VERSION,
-              copilot_drafts.PROMPT_VERSION, feedback_drafts.PROMPT_VERSION):
+              copilot_drafts.PROMPT_VERSION, feedback_drafts.PROMPT_VERSION,
+              notebook.PROMPT_VERSION):
         assert v in versions
     # The inherited Examutor tutor prompts are not used by Rasikh's pupil features.
     assert prompts.PROMPT_VERSION not in versions

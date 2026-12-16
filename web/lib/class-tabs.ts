@@ -11,4 +11,5 @@ export const CLASS_TABS: ClassTab[] = [
   { key: "grades", path: "/grades", ready: true }, // B3
   { key: "learning", path: "/learning", ready: true }, // WS4 learning loop
   { key: "pupils", path: "/pupils", ready: true }, // WS3 roster and sign-ins
+  { key: "study", path: "/study", ready: true }, // study space (notebooks)
 ];

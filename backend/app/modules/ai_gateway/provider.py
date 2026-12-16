@@ -50,6 +50,11 @@ class StubProvider:
     def complete(self, request: ProviderRequest) -> ProviderResult:
         if request.mode == "feedback":
             return _stub_feedback(request, self.model)
+        if request.mode.startswith("study_"):
+            from app.modules.ai_gateway import notebook  # study space (imports this module)
+
+            out = notebook.stub_reply(request)
+            return ProviderResult(out, self.model, len(request.user) // 4, len(out) // 4)
         if request.mode in ("task_hint", "lesson_cite", "copilot"):
             out = stub_b9.reply(request)
             return ProviderResult(out, self.model, len(request.user) // 4, len(out) // 4)
