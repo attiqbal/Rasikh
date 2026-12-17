@@ -69,6 +69,7 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
   return (
     <section aria-labelledby={`c-${classId}`} className="flex flex-col gap-4">
       <h2 id={`c-${classId}`} className="text-2xl font-semibold text-heading">{name}</h2>
+      {/* learner pathways */}<Link href={`/app/pupil/pathway/${classId}`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("pathways.mine.link")}</Link>
       <ErrorNote message={error} />
       <Card>
         <h3 className="mb-3 font-semibold text-heading">{t("rasikh.pupil.openNow")}</h3>

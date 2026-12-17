@@ -54,6 +54,7 @@ export default function ClassOverview({ params }: { params: Promise<{ id: string
           {/* b2031 B5: the weekly parent message */}
           <Link href={`/app/school/class/${id}/weekly`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b5.weekly.open")}</Link>
           {/* B7 */}<Link href={`/app/school/class/${id}/evidence`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b7.class.link")}</Link>
+          {/* learner pathways */}<Link href={`/app/school/class/${id}/pathway`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("pathways.board.link")}</Link>
         </div>
       </div>
       <ErrorNote message={error} />

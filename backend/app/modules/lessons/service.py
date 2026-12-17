@@ -656,6 +656,20 @@ class LessonsService:
                         "planned_for": p.planned_for.isoformat()})
         return out
 
+    def pupil_lessons_by_standard(self, pupil_id: UUID, class_id: UUID, today: date
+                                  ) -> dict[UUID, list[dict[str, Any]]]:
+        """The learner pathway's materials: lessons released to this pupil, under each standard
+        they teach. Same rules as `pupil_lessons` (released, not skipped, exemptions)."""
+        out: dict[UUID, list[dict[str, Any]]] = {}
+        for p in self._pupil_plans(pupil_id, class_id, today):
+            v = self._version_by_id(p.version_id)
+            item = {"kind": "lesson", "plan_id": str(p.id), "title": v.title,
+                    "language": v.language, "planned_for": p.planned_for.isoformat(),
+                    "mode": "in_class" if p.planned_for >= today else "anywhere"}
+            for sid in self.standard_ids(v.id):
+                out.setdefault(sid, []).append(item)
+        return out
+
     def _pupil_plan(self, pupil_id: UUID, class_id: UUID, plan_id: UUID,
                     today: date) -> ClassPlan:
         for p in self._pupil_plans(pupil_id, class_id, today):

@@ -115,3 +115,9 @@ from app.modules.study_space import models as study_space_models  # noqa: E402
 
 __all__ += ["study_space_models"]
 # ---- end study space ----
+
+# ---- Learning outcomes: learner pathways ----
+from app.modules.pathways import models as pathways_models  # noqa: E402
+
+__all__ += ["pathways_models"]
+# ---- end pathways ----
