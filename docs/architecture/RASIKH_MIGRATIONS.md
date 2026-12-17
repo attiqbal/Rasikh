@@ -39,3 +39,4 @@ Rules:
 | r0022 | B9 AI layer | Teacher copilot drafts, class AI allow/restrict, tutor-mode session logs, lesson-grounded answers with citations, early-warning flags |
 | r0023 | B10 open standards and exams | LTI 1.3 platforms and tools, QTI import runs, CASE export, Open Badges, qualifying-exam prep enrolments on the exam engine, agent API clients |
 | r0024 | Study space (notebook) | Notebooks of sources per class, source snapshots split into passages, chat turns with checked citations, study tools (teacher-shared drafts), pupils' flashcard review state; adds `study_space` to the teacher's class AI controls |
+| r0025 | Learner pathways (learning outcomes) | Teachers' changes to one pupil's route (pin, skip, confirm secure, clear), append-only with who, when and why; the pathway itself is worked out live and never stored |

@@ -3737,5 +3737,75 @@
       "explainModeNotAllowed": "The school keeps pupils in guide mode.",
       "editRejected": "Some words did not pass our checks (for example a mark, or the wrong language). Change them and save again."
     }
+  },
+  "pathways": {
+    "subject": "Subject",
+    "back": "Back",
+    "progress": "{secure} of {total} steps secure",
+    "live": "Live: updated {time}",
+    "nextSteps": "Your next steps",
+    "allSecure": "Every step on this route is secure.",
+    "route": "The whole route",
+    "catchUp": "Catch-up step from an earlier grade",
+    "pinned": "Your teacher chose this as a next step",
+    "waitingOn": "Easier after {n} earlier step(s). You can still open it.",
+    "evidence": "{checked} teacher-checked result(s), {practice} practice session(s)",
+    "confirmed": "confirmed by your teacher",
+    "lastSeen": "last worked on {date}",
+    "lesson": "Lesson",
+    "adaptivePractice": "Practice that adapts to you",
+    "mode": {
+      "inClass": "In class",
+      "anywhere": "Anywhere"
+    },
+    "rule": "A step is secure when your latest teacher-checked results average {percent}% or more, from at least {n} results. Practice helps you get there but does not count on its own.",
+    "placeholder": "These standards are placeholder text until the official standards are loaded.",
+    "status": {
+      "secure": "Secure",
+      "slipping": "Needs a refresh",
+      "working": "Working on it",
+      "ready": "Ready to start",
+      "later": "Later",
+      "skipped": "Not on your route"
+    },
+    "mine": {
+      "title": "My learning pathway",
+      "link": "My learning pathway"
+    },
+    "child": {
+      "title": "Learning pathway",
+      "link": "Learning pathway",
+      "notShown": "The school does not show pathways to parents, or this page could not load."
+    },
+    "skills": {
+      "title": "Skills record",
+      "none": "No skills secured yet in teacher-checked work.",
+      "note": "Skills shown in work a teacher checked. Practice never counts. This is not a qualification or certificate.",
+      "source": {
+        "teacher": "teacher mark",
+        "supervised": "supervised check",
+        "oral": "oral check",
+        "project": "project"
+      }
+    },
+    "board": {
+      "title": "Learning pathways",
+      "link": "Learning pathways (live)",
+      "back": "Back to the class",
+      "send": "Send each pupil practice on their next steps",
+      "refresh": "Refresh",
+      "sent": "Practice sent to {n} pupil(s). {without} had no next step that needs practice.",
+      "readyToShow": "Ready to show you",
+      "noneReady": "Nobody yet.",
+      "pupil": "Pupil",
+      "secure": "Secure",
+      "of": "{secure} of {total}",
+      "key": "● secure · ◐ needs a refresh · ◑ working · ○ ready · · later · – skipped",
+      "why": "Why? (kept in the pupil's record)",
+      "pin": "Make a next step",
+      "skip": "Take off route",
+      "confirm": "Confirm secure",
+      "clear": "Undo my change"
+    }
   }
 }

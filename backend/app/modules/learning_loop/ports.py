@@ -9,7 +9,7 @@ from uuid import UUID
 from app.modules.policy.store import ScopeChain
 from app.modules.schools.service import NotFound as SchoolNotFound
 from app.modules.schools.service import SchoolClass, Schools
-from app.modules.standards.service import SqlStandardsService
+from app.modules.standards.service import SqlStandardsService, Standard
 from app.modules.tenancy.memberships import Membership
 
 
@@ -29,6 +29,7 @@ class ItemsByStandard(Protocol):
     def practice_items(self, standard_id: UUID) -> Sequence[UUID]: ...
     def prerequisites(self, standard_id: UUID) -> Sequence[UUID]: ...
     def subjects_of(self, standard_ids: Sequence[UUID]) -> dict[UUID, str]: ...
+    def standards_by_id(self, standard_ids: Sequence[UUID]) -> Sequence[Standard]: ...
 
 
 class StandardsItems:
@@ -45,6 +46,10 @@ class StandardsItems:
 
     def subjects_of(self, standard_ids: Sequence[UUID]) -> dict[UUID, str]:
         return self.standards.subjects_of(standard_ids)
+
+    def standards_by_id(self, standard_ids: Sequence[UUID]) -> Sequence[Standard]:
+        """Code and framework of each standard (to hand evidence on by standard code)."""
+        return self.standards.by_ids(standard_ids)
 
 
 class SchoolsDirectory:

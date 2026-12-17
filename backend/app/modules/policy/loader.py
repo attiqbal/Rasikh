@@ -40,6 +40,7 @@ SETTINGS_MODULES = (
     # ---- end B9 ----
     "app.modules.policy.catalogue_b10",
     "app.modules.study_space.settings",  # study space (notebook)
+    "app.modules.pathways.settings",  # learner pathways (the eight learning outcomes)
 )
 
 

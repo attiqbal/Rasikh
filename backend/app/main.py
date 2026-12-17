@@ -41,6 +41,7 @@ from app.modules.timetable.api import router as timetable_router  # B1
 # isort: split
 from app.modules.assignments.api import router as assignments_router
 from app.modules.gradebook.api import router as gradebook_router
+from app.modules.pathways.api import router as pathways_router
 from app.modules.retrieval.api import router as retrieval_router
 
 # --- end B3 ---
@@ -118,6 +119,7 @@ _include_b2()
 app.include_router(assignments_router)
 app.include_router(gradebook_router)
 app.include_router(retrieval_router)
+app.include_router(pathways_router)
 # --- end B3 ---
 # --- B6 safeguarding (Rasikh 2031) ---
 app.include_router(safeguarding_router)

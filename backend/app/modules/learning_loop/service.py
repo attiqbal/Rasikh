@@ -16,6 +16,8 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.modules.adaptive import method as adaptive
+from app.modules.contracts.evidence import EvidenceEvent, EvidenceSource, record_evidence
 from app.modules.learning_loop import (
     attainment,
     bands,
@@ -136,6 +138,13 @@ class SavedAnswer:
     feedback: dict[str, Any] | None = None
     suggest_break: bool = False
 
+
+
+def _practice_is_for(a: Assignment, pupil_id: UUID) -> bool:
+    """Practice set for named pupils (their pathway's next steps) is theirs alone."""
+    if a.kind != "practice" or "pupils" not in a.detail:
+        return True
+    return str(pupil_id) in a.detail["pupils"]
 
 @dataclass
 class LearningLoopService:
@@ -376,7 +385,9 @@ class LearningLoopService:
 
     def assign_practice(self, actor_id: UUID, class_id: UUID, standard_ids: Sequence[UUID], *,
                         opens_at: datetime, closes_at: datetime, client_key: str,
-                        now: datetime) -> Assignment:
+                        now: datetime, pupil_ids: Sequence[UUID] | None = None) -> Assignment:
+        """Practice on one to five standards for the class, or only for `pupil_ids` (each
+        pupil's own next steps on their pathway: individualised exercises)."""
         c = self._require_staff(actor_id, class_id)
         found = self._assignment_by_key(class_id, client_key)
         if found:
@@ -387,9 +398,14 @@ class LearningLoopService:
             raise Refused("closes before it opens")
         subject = self._subject_of(standard_ids)
         chain = self.directory.scope_chain(class_id)
+        detail: dict[str, Any] = {"standards": [str(s) for s in standard_ids]}
+        if pupil_ids is not None:
+            roster = set(self.directory.pupils_in(class_id))
+            if not pupil_ids or not set(pupil_ids) <= roster:
+                raise Refused("practice is for pupils in this class")
+            detail["pupils"] = sorted(str(p) for p in set(pupil_ids))
         a = Assignment(organisation_id=c.organisation_id, class_id=class_id, window_id=None,
-                       kind="practice", subject=subject,
-                       detail={"standards": [str(s) for s in standard_ids]},
+                       kind="practice", subject=subject, detail=detail,
                        opens_at=opens_at, closes_at=closes_at,
                        notify_at=self._notify_at(chain, max(opens_at, now)),
                        client_key=client_key, created_by=actor_id)
@@ -445,6 +461,8 @@ class LearningLoopService:
         for a in self.db.scalars(stmt.order_by(Assignment.opens_at, Assignment.id)):
             if a.kind == "recheck" and str(pupil_id) not in a.detail.get("pupils", {}):
                 continue
+            if not _practice_is_for(a, pupil_id):
+                continue
             mine = list(self.db.scalars(select(Sitting).where(
                 Sitting.assignment_id == a.id, Sitting.pupil_id == pupil_id)
                 .order_by(Sitting.started_at)))
@@ -462,6 +480,8 @@ class LearningLoopService:
         if a is None:
             raise NotFound("assignment")
         c = self._require_pupil(pupil_id, a.class_id)
+        if not _practice_is_for(a, pupil_id):
+            raise NotFound("assignment")  # another pupil's own practice
         is_check = a.kind in CHECK_KINDS
         key = CHECK_KEY if is_check else client_key
         found = self.db.scalar(select(Sitting).where(
@@ -536,11 +556,28 @@ class LearningLoopService:
         out: list[dict[str, str]] = []
         for sid in standards:
             fresh = [q for q in self.items.practice_items(sid) if q not in secure]
-            ordered = [q for q in fresh if q not in answered] + [q for q in fresh if q in answered]
-            out += [{"q": str(q), "s": str(sid)} for q in ordered[:per]]
+            # Individualised order (adaptive-pick-v1): unseen items nearest the difficulty the
+            # pupil's own recent practice on this standard points to. Stored on each item.
+            target = adaptive.target_difficulty(self._practice_history(pupil_id, sid))
+            level = qb.difficulties(self.db, fresh)
+            ordered = adaptive.order_items([(q, level.get(q)) for q in fresh], target, answered)
+            out += [{"q": str(q), "s": str(sid), "pick": f"{adaptive.METHOD}:{target}"}
+                    for q in ordered[:per]]
         if not out:
             raise Refused("no practice items for these standards yet")
         return out
+
+    def _practice_history(self, pupil_id: UUID, standard_id: UUID) -> list[adaptive.Past]:
+        """The pupil's marked practice answers on one standard, oldest first, with each item's
+        difficulty: what adaptive-pick-v1 steers by. Practice only; checks never steer it."""
+        rows = self.db.execute(
+            select(Answer.question_version_id, Answer.is_correct)
+            .join(Sitting, Sitting.id == Answer.sitting_id)
+            .where(Sitting.pupil_id == pupil_id, Sitting.kind == "practice",
+                   Answer.standard_id == standard_id, Answer.is_correct.is_not(None))
+            .order_by(Answer.first_answered_at.desc(), Answer.id).limit(adaptive.HISTORY)).all()
+        level = qb.difficulties(self.db, {q for q, _ in rows})
+        return [adaptive.Past(level.get(q), bool(ok)) for q, ok in reversed(rows)]
 
     def _check_break(self, organisation_id: UUID, pupil_id: UUID, now: datetime) -> None:
         capped = self.db.scalar(select(Sitting.ended_at).where(
@@ -729,6 +766,7 @@ class LearningLoopService:
         s.status, s.ended_at = status, now
         if s.kind == "practice":
             self.db.flush()
+            self._practice_evidence(s, now)
             return s
         answers = list(self.db.scalars(select(Answer).where(Answer.sitting_id == s.id)))
         marked: list[attainment.MarkedAnswer] = []
@@ -775,12 +813,52 @@ class LearningLoopService:
                 low_n=r.low_n, method_version=r.method_version, profile_key=r.profile_key,
                 settings_fingerprint=s.settings_fingerprint))
         self.db.flush()
+        self._check_evidence(s, results, reported=ok and not sig.implausible_changes, now=now)
         if s.kind == "diagnostic":
             self._suggest_focus(s, results, profile, now)
         elif s.kind == "recheck":
             self._update_focus_after_recheck(s, results, now)
         self.db.flush()
         return s
+
+    # ---- continuous assessment: every closed sitting feeds the pupil's evidence record -----
+
+    def _hand_on(self, s: Sitting, scores: dict[UUID, float], source: EvidenceSource,
+                 method: str, now: datetime) -> None:
+        tags = {st.id: st for st in self.items.standards_by_id(list(scores))}
+        events = [EvidenceEvent(pupil_id=s.pupil_id, standard_code=tags[sid].code,
+                                framework_id=tags[sid].framework_id, source=source,
+                                score=round(min(1.0, max(0.0, sc)), 4), at=now,
+                                organisation_id=s.organisation_id, origin_kind="ws4.sitting",
+                                origin_id=s.id, method=method)
+                  for sid, sc in sorted(scores.items(), key=lambda kv: str(kv[0]))
+                  if sid in tags]
+        if events:
+            record_evidence(self.db, events)
+
+    def _practice_evidence(self, s: Sitting, now: datetime) -> None:
+        """Practice is evidence for the pupil's own pathway and study aids, never for reports
+        (contracts.evidence: PRACTICE is not a reported source)."""
+        tally: dict[UUID, list[int]] = {}
+        for a in self.db.scalars(select(Answer).where(Answer.sitting_id == s.id)):
+            if a.is_correct is None:
+                continue
+            t = tally.setdefault(a.standard_id, [0, 0])
+            t[0] += int(a.is_correct)
+            t[1] += 1
+        self._hand_on(s, {sid: r / n for sid, (r, n) in tally.items() if n},
+                      EvidenceSource.PRACTICE, "ws4.practice-share-v1", now)
+
+    def _check_evidence(self, s: Sitting, results: Sequence[attainment.StandardResult], *,
+                        reported: bool, now: datetime) -> None:
+        """A check result is supervised evidence only where WS4 marked it reportable (official
+        standards and bands, supervised window, no implausible changes). Otherwise it still
+        helps the pupil's pathway, as practice."""
+        scores = {r.standard_id: r.share for r in results if r.share is not None}
+        if not scores:
+            return
+        source = EvidenceSource.SUPERVISED if reported else EvidenceSource.PRACTICE
+        self._hand_on(s, scores, source, results[0].method_version, now)
 
     def _suggest_focus(self, s: Sitting, results: Sequence[attainment.StandardResult],
                        profile: bands.BandProfile, now: datetime) -> None:
