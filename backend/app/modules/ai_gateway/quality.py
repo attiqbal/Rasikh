@@ -39,7 +39,8 @@ MARK = re.compile(
     r"\s*[:：]?\s*[\d٠-٩])", re.IGNORECASE)
 _FRACTION_OR_PERCENT = re.compile(r"[\d٠-٩]+(?:\.\d+)?\s*(?:/|من)\s*[\d٠-٩]+|[\d٠-٩]+\s*[%٪]")
 _MARK_WORD = re.compile(
-    r"\b(?:scored?|scores|marks?|marked|got|results?|points?|graded)\b|"
+    r"\b(?:scored?|scores|marks?|marked|got|results?|points?|graded?|grades|earn(?:s|ed)?)\b|"
+    r"\b(?:would|'d|will|could)\s+get\b|"
     r"(?:درج|علام|حصل|نتيج|نقاط|نقطة)", re.IGNORECASE)
 _SENTENCE = re.compile(r"[^.!?؟\n]+")
 

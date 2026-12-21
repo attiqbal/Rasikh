@@ -169,3 +169,10 @@ def test_copilot_retries_the_wrong_language_once() -> None:
     p = _Scripted(en, ar)
     out = cd.draft(p, b)
     assert (out.outcome, p.calls) == ("served", 2)
+
+
+def test_a_would_get_mark_is_caught_but_a_maths_result_is_not() -> None:
+    from app.modules.ai_gateway import quality
+    assert quality.gives_mark("You would get 8/10 for this.")
+    assert quality.gives_mark("You'd earn 7/10 on this answer.")
+    assert not quality.gives_mark("If you simplify 6/8 you get 3/4.")
