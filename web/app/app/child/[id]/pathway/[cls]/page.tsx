@@ -8,6 +8,7 @@ import Link from "next/link";
 import { ErrorNote, useTabTitle } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
 import { PathwayView, SkillsView, SubjectPicker } from "@/components/pathway";
+import { useLiveRefresh } from "@/lib/live-refresh";
 import { pathwaysApi, type Pathway, type Skills } from "@/lib/pathways";
 
 export default function ChildPathway({ params }: { params: Promise<{ id: string; cls: string }> }) {
@@ -23,6 +24,8 @@ export default function ChildPathway({ params }: { params: Promise<{ id: string;
     pathwaysApi.child(id, cls, subject).then(setP, () => setError(t("pathways.child.notShown")));
     pathwaysApi.childSkills(id, cls).then(setSkills, () => setSkills(null));
   }, [id, cls, subject, t]);
+  // Live: progress updates as new checks and practice come in, without reloading (item 21).
+  useLiveRefresh(() => { pathwaysApi.child(id, cls, subject).then(setP, () => {}); });
   return (
     <div className="flex flex-col gap-6">
       <Link href={`/app/child/${id}`} className="w-fit text-sm underline">{t("pathways.back")}</Link>

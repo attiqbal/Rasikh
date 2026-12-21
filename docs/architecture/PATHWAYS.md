@@ -41,5 +41,6 @@ endpoint by meeting id (checked and logged there); the join address is never in 
 
 ## Not yet
 
-Push updates to open screens; recognition of the skills record by the authority.
+Web push to devices (open screens already refresh every minute while visible, item 21);
+recognition of the skills record by the authority.
 (Interactive simulations are in lessons: PhET and GeoGebra, `lessons.simulations_*`.)

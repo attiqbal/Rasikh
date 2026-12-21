@@ -7,6 +7,7 @@ import { BookOpen, ChevronDown, Clock, Keyboard, Mic, NotebookPen, PenLine, Came
 import { loadToday, partOfDay, planToday, type Audience, type TodayItem } from "@/lib/today";
 import { exampleItems } from "@/lib/today-sources";
 import { newInkDocument } from "@/lib/ink";
+import { useLiveRefresh } from "@/lib/live-refresh";
 import { quietWindow, schoolsApi, staffSchools, type SchoolsMe } from "@/lib/schools";
 import { displayCombo } from "@/lib/shortcuts";
 import { dirFor } from "@/lib/i18n";
@@ -48,6 +49,10 @@ export default function TodayPage() {
     if (preview) { setItems(exampleItems(audience, new Date())); return; }
     loadToday(audience).then((r) => setItems(r.items)).catch(() => setItems([]));
   }, [audience, preview]);
+
+  // Live: new feedback, notices and tasks appear without reloading (item 21). Quietly: a failed
+  // refresh keeps what is on screen.
+  useLiveRefresh(() => { if (!preview) loadToday(audience).then((r) => setItems(r.items), () => {}); });
 
   const plan = useMemo(() => planToday(items ?? [], { now, audience, quiet: quietWindow(me?.experience) }), [items, now, audience, me]);
   const name = me?.pupil?.display_name;

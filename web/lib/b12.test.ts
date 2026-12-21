@@ -193,3 +193,10 @@ test("large type follows the school's limit (item 27)", () => {
   assert.equal(htmlAttributes(p, { grade: 4, largeTypeMaxGrade: 4 })["data-size"], "large");
   assert.equal(htmlAttributes(p, { grade: 1, largeTypeMaxGrade: 0 })["data-size"], "normal");
 });
+
+test("live refresh runs only in a visible tab, once per interval (item 21)", async () => {
+  const { refreshDue, LIVE_REFRESH_MS } = await import("./live-refresh.ts");
+  assert.equal(refreshDue(true, 0, LIVE_REFRESH_MS), true);
+  assert.equal(refreshDue(true, 0, LIVE_REFRESH_MS - 1), false);
+  assert.equal(refreshDue(false, 0, LIVE_REFRESH_MS * 10), false);
+});
