@@ -396,9 +396,26 @@ class TimetableService:
         alloc = self.db.scalar(scoped(select(Allocation), Allocation.organisation_id, {org_id})
                                .where(Allocation.id == allocation_id,
                                       Allocation.ended_at.is_(None)))
+        if alloc is None:
+            raise NotFound("allocation or period")
+        period, room = self._place(org_id, alloc, period_id, week, room)
+        same = self._clash(alloc, period.id, week, room, moving=None)
+        if same is not None:
+            return same  # the same lesson again: idempotent
+        row = Slot(organisation_id=org_id, academic_year=period.academic_year,
+                   period_id=period.id, allocation_id=alloc.id, class_id=alloc.class_id,
+                   teacher_id=alloc.teacher_id, week=week, room=room,
+                   created_by=actor.person_id)
+        self.db.add(row)
+        self.db.flush()
+        return row
+
+    def _place(self, org_id: UUID, alloc: Allocation, period_id: UUID, week: str,
+               room: str | None) -> tuple[Period, str | None]:
+        """The period a lesson of `alloc` may go in, and the tidied room, or a refusal."""
         period = self.db.scalar(scoped(select(Period), Period.organisation_id, {org_id})
                                 .where(Period.id == period_id))
-        if alloc is None or period is None:
+        if period is None:
             raise NotFound("allocation or period")
         klass = self._class_by_id(org_id, alloc.class_id)
         if period.academic_year != klass.academic_year:
@@ -410,23 +427,45 @@ class TimetableService:
         room = " ".join(room.split()) if room else None
         if room is not None and len(room) > 40:
             raise Refused("bad_room", "A room name is at most 40 characters.")
-        same_period = list(self.db.scalars(select(Slot).where(Slot.period_id == period.id)))
-        for s in same_period:
-            if not _weeks_overlap(s.week, week):
+        return period, room
+
+    def _clash(self, alloc: Allocation, period_id: UUID, week: str, room: str | None, *,
+               moving: UUID | None) -> Slot | None:
+        """Raises Clash if the class, teacher or room is taken in that period; returns the same
+        lesson if it is already there. `moving` is a lesson being moved, which never clashes
+        with itself."""
+        for s in self.db.scalars(select(Slot).where(Slot.period_id == period_id)):
+            if s.id == moving or not _weeks_overlap(s.week, week):
                 continue
             if s.allocation_id == alloc.id:
-                return s  # the same lesson again: idempotent
+                if moving is None:
+                    return s
+                raise Clash("class")
             if s.class_id == alloc.class_id:
                 raise Clash("class")
             if s.teacher_id == alloc.teacher_id:
                 raise Clash("teacher")
             if room is not None and s.room is not None and s.room.casefold() == room.casefold():
                 raise Clash("room")
-        row = Slot(organisation_id=org_id, academic_year=period.academic_year,
-                   period_id=period.id, allocation_id=alloc.id, class_id=alloc.class_id,
-                   teacher_id=alloc.teacher_id, week=week, room=room,
-                   created_by=actor.person_id)
-        self.db.add(row)
+        return None
+
+    def move_slot(self, actor: Actor, slot_id: UUID, *, period_id: UUID,
+                  week: str | None = None) -> Slot:
+        """Move a placed lesson to another period (drag and drop on the school's week). The
+        lesson keeps its id, room and allocation, so moving it to where it already is changes
+        nothing (idempotent). The same clash rules as placing a lesson apply."""
+        row = self.db.get(Slot, slot_id)
+        if row is None or not actor.leads_school(row.organisation_id):
+            raise NotFound("slot")
+        week = week or row.week
+        if row.period_id == period_id and row.week == week:
+            return row
+        alloc = self.db.get(Allocation, row.allocation_id)
+        if alloc is None or alloc.ended_at is not None:
+            raise NotFound("allocation")
+        period, room = self._place(row.organisation_id, alloc, period_id, week, row.room)
+        self._clash(alloc, period.id, week, room, moving=row.id)
+        row.period_id, row.week = period.id, week
         self.db.flush()
         return row
 

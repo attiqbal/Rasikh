@@ -2419,7 +2419,12 @@
       "lesson": "Lesson",
       "remove": "Remove",
       "add": "Add a period",
-      "save": "Save the bell schedule"
+      "save": "Save the bell schedule",
+      "pattern": "Bell times",
+      "sameEveryDay": "Same every day",
+      "perDay": "Different on some days",
+      "day": "Day to edit",
+      "copyToAll": "Use {day}'s bells on every day"
     },
     "grid": {
       "title": "Week by class",
@@ -2432,7 +2437,12 @@
       "add": "Add a lesson",
       "addLesson": "Add a lesson on {day}, {period}",
       "remove": "Remove",
-      "removeLesson": "Remove {subject} on {day}, {period}"
+      "removeLesson": "Remove {subject} on {day}, {period}",
+      "slot": "{day}, {period}",
+      "moved": "{subject} moved to {to}.",
+      "moveLesson": "Move {subject} from {from}",
+      "moveTo": "Move to…",
+      "dragHint": "Drag a lesson to another period to move it, or use its Move to list. A move that would clash is refused."
     },
     "solver": {
       "title": "Build the timetable",

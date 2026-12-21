@@ -2419,7 +2419,12 @@
       "lesson": "حصة",
       "remove": "حذف",
       "add": "إضافة حصة",
-      "save": "حفظ جدول الحصص"
+      "save": "حفظ جدول الحصص",
+      "pattern": "مواعيد الحصص",
+      "sameEveryDay": "نفسها كل يوم",
+      "perDay": "مختلفة في بعض الأيام",
+      "day": "اليوم المراد تعديله",
+      "copyToAll": "استخدم مواعيد {day} لكل الأيام"
     },
     "grid": {
       "title": "الأسبوع حسب الصف",
@@ -2432,7 +2437,12 @@
       "add": "إضافة درس",
       "addLesson": "إضافة درس يوم {day}، {period}",
       "remove": "حذف",
-      "removeLesson": "حذف {subject} يوم {day}، {period}"
+      "removeLesson": "حذف {subject} يوم {day}، {period}",
+      "slot": "{day}، {period}",
+      "moved": "نُقلت {subject} إلى {to}.",
+      "moveLesson": "انقل {subject} من {from}",
+      "moveTo": "انقل إلى…",
+      "dragHint": "اسحب الحصة إلى حصة أخرى لنقلها، أو استخدم قائمة «انقل إلى». يُرفض النقل الذي يسبب تعارضًا."
     },
     "solver": {
       "title": "بناء الجدول",

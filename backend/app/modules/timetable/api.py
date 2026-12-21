@@ -210,6 +210,19 @@ def add_lesson(org_id: UUID, body: SlotIn, who: Me, svc: Svc, db: Db, key: Idem,
                  body.model_dump(mode="json"), run, response)
 
 
+class MoveIn(BaseModel):
+    period_id: UUID
+    week: Literal["all", "A", "B"] | None = None
+
+
+@router.post("/lessons/{slot_id}/move")
+def move_lesson(slot_id: UUID, body: MoveIn, who: Me, svc: Svc) -> dict[str, Any]:
+    """Moves a placed lesson to another period. Repeating the move changes nothing."""
+    actor = svc.schools.actor(who.user)
+    row = _call(lambda: svc.move_slot(actor, slot_id, period_id=body.period_id, week=body.week))
+    return {"id": str(row.id), "period_id": str(row.period_id), "week": row.week}
+
+
 @router.delete("/lessons/{slot_id}", status_code=204)
 def remove_lesson(slot_id: UUID, who: Me, svc: Svc) -> None:
     actor = svc.schools.actor(who.user)

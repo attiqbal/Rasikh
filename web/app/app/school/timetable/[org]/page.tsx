@@ -7,14 +7,15 @@
 import { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ErrorNote, Field, useTabTitle } from "@/components/ui";
-import { Btn, Surface } from "@/components/ui/primitives";
+import { Btn, LiveStatus, Segmented, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { MinutesChecks } from "@/components/minutes-checks";
 import { TimetableWeek, subjectName } from "@/components/timetable-week";
 import { schoolYear } from "@/lib/schools";
+import { bellsByDay, dropTarget, sameEveryDay, weekPeriods, type BellRow } from "@/lib/bells";
 import {
   WEEKDAY_KEYS, b1Code, timetableApi,
-  type ClassMinutes, type Lesson, type PeriodIn, type SchoolWeek, type SolveOut, type Subject,
+  type ClassMinutes, type Lesson, type SchoolWeek, type SolveOut, type Subject,
 } from "@/lib/timetable";
 
 export default function SchoolTimetable({ params }: { params: Promise<{ org: string }> }) {
@@ -115,25 +116,38 @@ function Subjects({ subjects, org, run }: { subjects: Subject[]; org: string; ru
   );
 }
 
-type Row = { label: string; starts_at: string; ends_at: string; kind: "lesson" | "break" };
-
 function Bells({ week, org, year, run }: { week: SchoolWeek; org: string; year: string; run: Run }) {
   const t = useT();
-  const first = week.school_days.find((d) => week.periods.some((p) => p.weekday === d));
-  const initial: Row[] = first
-    ? week.periods.filter((p) => p.weekday === first).map(({ label, starts_at, ends_at, kind }) => ({ label, starts_at, ends_at, kind }))
-    : [{ label: "1", starts_at: "07:30", ends_at: "08:15", kind: "lesson" }];
-  const [rows, setRows] = useState<Row[]>(initial);
-  const set = (i: number, patch: Partial<Row>) => setRows(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
-  function save() {
-    const periods: PeriodIn[] = week.school_days.flatMap((weekday) => rows.map((r, i) => ({ weekday, seq: i + 1, ...r })));
-    void run(() => timetableApi.setPeriods(org, year, periods));
+  const days = week.school_days;
+  const [byDay, setByDay] = useState<Record<number, BellRow[]>>(() => bellsByDay(week.periods, days));
+  const [same, setSame] = useState(() => sameEveryDay(byDay, days));
+  const [day, setDay] = useState(days[0]);
+  const editing = same ? days[0] : day;
+  const rows = byDay[editing] ?? [];
+  const setRows = (next: BellRow[]) => setByDay({ ...byDay, [editing]: next });
+  const set = (i: number, patch: Partial<BellRow>) => setRows(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+  function chooseSame(v: "same" | "perDay") {
+    if (v === "same") setSame(true);
+    else { setByDay(Object.fromEntries(days.map((d) => [d, (same ? byDay[days[0]] : byDay[d]).map((r) => ({ ...r }))]))); setSame(false); }
+  }
+  function copyToAll() {
+    setByDay(Object.fromEntries(days.map((d) => [d, rows.map((r) => ({ ...r }))])));
   }
   return (
     <Surface className="p-6">
       <h2 className="mb-1 font-semibold text-heading">{t("b1.bells.title")}</h2>
       <p className="mb-3 text-sm text-muted-foreground">{t("b1.bells.hint")}</p>
-      <ol className="flex flex-col gap-2">
+      <div className="mb-4 flex flex-col gap-3">
+        <Segmented label={t("b1.bells.pattern")} value={same ? "same" : "perDay"}
+          options={[{ value: "same", label: t("b1.bells.sameEveryDay") }, { value: "perDay", label: t("b1.bells.perDay") }]}
+          onChange={chooseSame} />
+        {!same && (
+          <Segmented label={t("b1.bells.day")} value={String(day)}
+            options={days.map((d) => ({ value: String(d), label: t(`b1.day.${WEEKDAY_KEYS[d]}`) }))}
+            onChange={(v) => setDay(Number(v))} />
+        )}
+      </div>
+      <ol className="flex flex-col gap-2" aria-label={same ? t("b1.bells.sameEveryDay") : t(`b1.day.${WEEKDAY_KEYS[editing]}`)}>
         {rows.map((r, i) => (
           <li key={i} className="grid items-end gap-2 sm:grid-cols-[1fr_8rem_8rem_9rem_auto]">
             <Field label={t("b1.bells.label")} value={r.label} required onChange={(e) => set(i, { label: e.target.value })} />
@@ -141,7 +155,7 @@ function Bells({ week, org, year, run }: { week: SchoolWeek; org: string; year: 
             <Field label={t("b1.bells.ends")} type="time" value={r.ends_at} required onChange={(e) => set(i, { ends_at: e.target.value })} dir="ltr" />
             <label className="block">
               <span className="mb-1.5 block text-sm font-medium text-heading">{t("b1.bells.kind")}</span>
-              <select value={r.kind} onChange={(e) => set(i, { kind: e.target.value as Row["kind"] })} className="min-h-12 w-full rounded-sm border border-border bg-background px-3">
+              <select value={r.kind} onChange={(e) => set(i, { kind: e.target.value as BellRow["kind"] })} className="min-h-12 w-full rounded-sm border border-border bg-background px-3">
                 <option value="lesson">{t("b1.bells.lesson")}</option>
                 <option value="break">{t("b1.week.break")}</option>
               </select>
@@ -155,7 +169,8 @@ function Bells({ week, org, year, run }: { week: SchoolWeek; org: string; year: 
           const last = rows[rows.length - 1];
           setRows([...rows, { label: String(rows.length + 1), starts_at: last?.ends_at ?? "07:30", ends_at: last?.ends_at ?? "08:15", kind: "lesson" }]);
         }}>{t("b1.bells.add")}</Btn>
-        <Btn onClick={save}>{t("b1.bells.save")}</Btn>
+        {!same && <Btn tone="outline" onClick={copyToAll}>{t("b1.bells.copyToAll", { day: t(`b1.day.${WEEKDAY_KEYS[editing]}`) })}</Btn>}
+        <Btn onClick={() => void run(() => timetableApi.setPeriods(org, year, weekPeriods(byDay, days, same)))}>{t("b1.bells.save")}</Btn>
       </div>
     </Surface>
   );
@@ -170,13 +185,35 @@ function Grid({ week, org, run }: { week: SchoolWeek; org: string; run: Run }) {
   const shown = { ...week, lessons: week.lessons.filter((l) => l.class_id === cls) };
   const allocs = week.allocations.filter((a) => a.class_id === cls);
   const className = week.classes.find((c) => c.id === cls)?.name ?? "";
+  const [dragging, setDragging] = useState<Lesson | null>(null);
+  const [over, setOver] = useState<string | null>(null);
+  const [moved, setMoved] = useState("");
+  const lessonPeriods = week.periods.filter((p) => p.kind === "lesson");
+  const where = (periodId: string) => {
+    const p = week.periods.find((x) => x.id === periodId);
+    return p ? t("b1.grid.slot", { day: t(`b1.day.${WEEKDAY_KEYS[p.weekday]}`), period: p.label }) : "";
+  };
+  function move(l: Lesson, periodId: string) {
+    void run(async () => {
+      await timetableApi.moveLesson(l.id, periodId);
+      setMoved(t("b1.grid.moved", { subject: subjectName(l.subject, locale), to: where(periodId) }));
+    });
+  }
 
   function cell(weekday: number, seq: number, here: Lesson[]) {
     const period = week.periods.find((p) => p.weekday === weekday && p.seq === seq);
+    const key = `${weekday}-${seq}`;
+    const target = dragging ? dropTarget(week.periods, dragging.period_id, weekday, seq) : null;
     return (
-      <div className="flex flex-col gap-1">
+      <div className={`flex min-h-11 flex-col gap-1 rounded-sm ${over === key && target ? "outline outline-2 outline-primary" : ""}`}
+        onDragOver={(e) => { if (target) { e.preventDefault(); setOver(key); } }}
+        onDragLeave={() => setOver((o) => (o === key ? null : o))}
+        onDrop={(e) => { e.preventDefault(); setOver(null); const l = dragging; setDragging(null); if (l && target) move(l, target); }}>
         {here.map((l) => (
-          <span key={l.id} className="flex flex-wrap items-center gap-1">
+          <span key={l.id} className={`flex flex-wrap items-center gap-1 ${week.can_edit ? "cursor-grab" : ""}`}
+            draggable={week.can_edit}
+            onDragStart={(e) => { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", l.id); setDragging(l); }}
+            onDragEnd={() => { setDragging(null); setOver(null); }}>
             <span className="font-medium text-heading">{subjectName(l.subject, locale)}</span>
             {l.week !== "all" && <span className="text-xs">{t("b1.week.weekX", { w: l.week })}</span>}
             {l.room && <span className="text-xs text-muted-foreground">{l.room}</span>}
@@ -184,6 +221,14 @@ function Grid({ week, org, run }: { week: SchoolWeek; org: string; run: Run }) {
               <Btn tone="quiet" className="px-2 text-xs underline"
                 aria-label={t("b1.grid.removeLesson", { subject: subjectName(l.subject, locale), day: t(`b1.day.${WEEKDAY_KEYS[weekday]}`), period: period?.label ?? "" })}
                 onClick={() => run(() => timetableApi.removeLesson(l.id))}>{t("b1.grid.remove")}</Btn>
+            )}
+            {week.can_edit && (
+              <select aria-label={t("b1.grid.moveLesson", { subject: subjectName(l.subject, locale), from: where(l.period_id) })}
+                value="" className="min-h-11 rounded-sm border border-border bg-background px-1 text-xs"
+                onChange={(e) => { if (e.target.value) move(l, e.target.value); }}>
+                <option value="">{t("b1.grid.moveTo")}</option>
+                {lessonPeriods.filter((p) => p.id !== l.period_id).map((p) => <option key={p.id} value={p.id}>{where(p.id)}</option>)}
+              </select>
             )}
           </span>
         ))}
@@ -224,6 +269,8 @@ function Grid({ week, org, run }: { week: SchoolWeek; org: string; run: Run }) {
             )}
           </div>
           {week.can_edit && allocs.length === 0 && <p className="mb-3 text-sm text-muted-foreground">{t("b1.grid.noAllocations")}</p>}
+          {week.can_edit && <p className="mb-3 text-sm text-muted-foreground">{t("b1.grid.dragHint")}</p>}
+          <LiveStatus>{moved}</LiveStatus>
           <TimetableWeek week={shown} caption={t("b1.overview.weekCaption", { name: className })} cell={cell} />
         </>
       )}

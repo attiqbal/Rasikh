@@ -359,3 +359,33 @@ def test_solver_repairs_by_moving_its_own_lesson() -> None:
                        [(p2.id, c2)], (7,))
     assert res.unplaced == {} and sorted(res.placed) == sorted(
         [(uuid.UUID(int=20), p2.id), (uuid.UUID(int=21), p1.id)])
+
+
+def test_moving_a_lesson_keeps_it_and_checks_clashes(w: W) -> None:
+    """Item 29: drag a lesson to another period. Same lesson id and room; a repeat changes
+    nothing; the class, teacher and room rules still hold; breaks and other schools refuse."""
+    p1, brk, p2, p3 = _bells(w)
+    leader = w.actor(w.leader)
+    a_ar = _alloc(w, w.class_a, w.teacher)
+    b_ar = _alloc(w, w.class_b, w.teacher)
+    a_ma = _alloc(w, w.class_a, w.teacher2, "maths")
+    s = w.svc.add_slot(leader, w.school, allocation_id=a_ar, period_id=p1, room="R1")
+    moved = w.svc.move_slot(leader, s.id, period_id=p2)
+    assert (moved.id, moved.period_id, moved.room) == (s.id, p2, "R1")
+    assert w.svc.move_slot(leader, s.id, period_id=p2).period_id == p2  # idempotent
+    w.svc.add_slot(leader, w.school, allocation_id=b_ar, period_id=p3)
+    with pytest.raises(Clash) as c:  # the teacher is busy with 2B then
+        w.svc.move_slot(leader, s.id, period_id=p3)
+    assert c.value.what == "teacher"
+    m = w.svc.add_slot(leader, w.school, allocation_id=a_ma, period_id=p1)
+    with pytest.raises(Clash) as c:  # 2A already has maths in P2's place
+        w.svc.move_slot(leader, m.id, period_id=p2)
+    assert c.value.what == "class"
+    with pytest.raises(Refused) as e:
+        w.svc.move_slot(leader, s.id, period_id=brk)
+    assert e.value.code == "not_a_lesson_period"
+    with pytest.raises(NotFound):
+        w.svc.move_slot(w.actor(w.outsider), s.id, period_id=p1)
+    with pytest.raises(NotFound):  # teachers read the week but do not edit it
+        w.svc.move_slot(w.actor(w.teacher), s.id, period_id=p1)
+    assert w.svc.db.get(Slot, s.id).period_id == p2  # failed moves left it where it was
