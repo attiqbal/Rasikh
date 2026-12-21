@@ -61,3 +61,11 @@ def test_public_register_shape() -> None:
     reg = features.public_register()
     assert {r["key"] for r in reg} == set(features.FEATURES)
     assert all(set(r["notice"]) == {"ar", "en"} for r in reg)  # type: ignore[arg-type]
+
+
+def test_exam_prep_tutor_speaks_as_rasikh_in_arabic_or_english() -> None:
+    """To-do item 18: the inherited SAT tutor prompt is reworded for Rasikh's pupils."""
+    for text in (prompts.SYSTEM, prompts.LESSON_SYSTEM):
+        assert "Examutor" not in text and "Rasikh" in text
+        assert "Modern Standard Arabic" in text
+    assert "not the College Board" in prompts.SYSTEM  # CLAUDE.md invariant 9
