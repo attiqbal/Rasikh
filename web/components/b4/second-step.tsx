@@ -10,6 +10,7 @@ import { ErrorNote, Field } from "@/components/ui";
 import { Btn } from "@/components/ui/primitives";
 import { useT } from "@/components/i18n-provider";
 import { PasskeyStep } from "@/components/b4/passkeys";
+import { qrPath } from "@/lib/qr";
 
 export type Challenge = { mfa: "verify" | "enrol"; challenge: string; expires_at: string; passkey?: boolean };
 type SignedIn = { csrf_token: string; recovery_codes?: string[] };
@@ -37,11 +38,22 @@ export function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () =
 
 export function SetupKey({ secret, uri }: { secret: string; uri: string }) {
   const t = useT();
+  let qr: { size: number; d: string } | null = null;
+  try { qr = qrPath(uri); } catch { qr = null; } // a very long sign-in email: the link and key still work
   return (
     <div className="flex flex-col gap-2">
       <a href={uri} className="inline-flex min-h-11 items-center font-semibold text-primary underline">
         {t("b4.enrolOpen")}
       </a>
+      {qr && (
+        <>
+          <p className="text-sm">{t("b4.enrolScan")}</p>
+          <svg role="img" aria-label={t("b4.enrolQr")} viewBox={`0 0 ${qr.size} ${qr.size}`}
+            className="size-48 rounded-sm bg-white" shapeRendering="crispEdges">
+            <path d={qr.d} fill="#000" />
+          </svg>
+        </>
+      )}
       <p className="text-sm">{t("b4.enrolKey")}</p>
       <code dir="ltr" className="break-all rounded-sm border border-border p-3 text-base">
         {secret.match(/.{1,4}/g)?.join(" ")}
