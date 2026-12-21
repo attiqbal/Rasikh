@@ -35,7 +35,7 @@ from app.modules.assignments.service import (
 from app.modules.gradebook.service import GradebookService
 from app.modules.learning_loop import service as loop
 from app.modules.learning_loop.api import Clock, IdemKey, SchoolsDep, get_loop
-from app.modules.retrieval.service import RetrievalService
+from app.modules.retrieval.service import AssignmentsTaught, RetrievalService, extra_sources
 from app.modules.schools.service import Schools
 from app.modules.standards.service import SqlStandardsService
 
@@ -60,7 +60,8 @@ def get_b3(db: Db, schools: SchoolsDep, lp: LoopDep) -> B3:
     st = SqlB3Standards(SqlStandardsService(db))
     gb = GradebookService(db, d, lp, st)
     asg = AssignmentsService(db, d, st, lp, gb)
-    return B3(asg, gb, RetrievalService(db, d, st, lp, gb, asg))
+    sources = [AssignmentsTaught(asg), *extra_sources(db, schools)]
+    return B3(asg, gb, RetrievalService(db, d, st, lp, gb, asg, sources))
 
 
 B3Dep = Annotated[B3, Depends(get_b3)]

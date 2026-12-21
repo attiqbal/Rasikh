@@ -9,11 +9,11 @@ Rules this service keeps (each has a test):
   otherwise the teacher publishes or skips it. `retrieval.weekly_sets` off: nothing is proposed.
 - Staff of the class only (invariant 7); server time (invariant 5).
 
-Taught standards come from `TaughtSource`s: B3's own assignments now, B2's lessons when B2 adds an
-adapter (no import between the streams).
+Taught standards come from `TaughtSource`s: B3's own assignments, and B2's lessons planned for
+the class (bound at start-up in `app.main`, so neither stream imports the other).
 """
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 from typing import Any, Protocol
@@ -36,6 +36,34 @@ LOOKBACK_DAYS = 7 * (max(method.GAPS_WEEKS) + 1)
 
 class TaughtSource(Protocol):
     def taught(self, class_id: UUID, since: date, until: date) -> Sequence[method.Taught]: ...
+
+
+class _LessonPlans(Protocol):
+    def taught_standards(self, class_id: UUID, since: date, until: date) -> Sequence[Any]: ...
+
+
+class LessonsTaught:
+    """Standards of lessons planned for the class (B2), on the day planned, not skipped."""
+
+    def __init__(self, lessons: _LessonPlans) -> None:
+        self.lessons = lessons
+
+    def taught(self, class_id: UUID, since: date, until: date) -> Sequence[method.Taught]:
+        return [method.Taught(t.standard_id, t.subject, t.taught_on, "lesson")
+                for t in self.lessons.taught_standards(class_id, since, until) if t.subject]
+
+
+type SourceFactory = Callable[[Session, Any], TaughtSource]
+_EXTRA: list[SourceFactory] = []
+
+
+def bind_source(factory: SourceFactory) -> None:
+    """Add a taught-standards source built per request from (db, schools)."""
+    _EXTRA.append(factory)
+
+
+def extra_sources(db: Session, schools: Any) -> list[TaughtSource]:
+    return [f(db, schools) for f in _EXTRA]
 
 
 class AssignmentsTaught:

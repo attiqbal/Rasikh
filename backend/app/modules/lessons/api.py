@@ -56,6 +56,12 @@ def starter(body: StarterIn, who: Me, svc: Svc) -> dict[str, Any]:
 
 # ---- authoring -------------------------------------------------------------------------------
 
+class SimulationIn(BaseModel):
+    source: Literal["phet", "geogebra"]
+    ref: str = Field(min_length=2, max_length=80)
+    title: dict[str, str] | None = None
+
+
 class SectionIn(BaseModel):
     code: str = Field(min_length=2, max_length=32)
     minutes: int | None = Field(default=None, ge=0, le=240)
@@ -63,6 +69,7 @@ class SectionIn(BaseModel):
     pupil_text: dict[str, str] | None = None
     checks: list[dict[str, str]] = Field(default_factory=list, max_length=10)
     resource_ids: list[UUID] = Field(default_factory=list, max_length=20)
+    simulations: list["SimulationIn"] = Field(default_factory=list, max_length=3)
 
 
 class DraftIn(BaseModel):

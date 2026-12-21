@@ -15,7 +15,7 @@ import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import {
   lessonsApi, libraryApi, pick, safeHref, withVisibility, withoutDiacritics,
-  type ClassPlan, type Folder, type Resource, type Content, type LessonSummary, type PupilLesson, type PupilLessonItem,
+  type ClassPlan, type Folder, type Resource, type Content, type LessonSummary, type PupilLesson, type PupilLessonItem, type SimulationEmbed,
 } from "@/lib/lessons";
 
 const camel = (code: string) => code.replace(/_(\w)/g, (_m, c: string) => c.toUpperCase());
@@ -175,7 +175,8 @@ function LessonReader({ classId, lesson }: { classId: string; lesson: PupilLesso
       {writing && <LessonNotes planId={lesson.plan_id} lang={locale} />}
       {lesson.sections.map((s) => {
         const text = pick(s.pupil_text, locale);
-        if (!text && s.resource_ids.length === 0) return null;
+        const sims = s.simulation_embeds ?? [];
+        if (!text && s.resource_ids.length === 0 && sims.length === 0) return null;
         const shown = text ? (marks || text.lang !== "ar" ? text.text : withoutDiacritics(text.text)) : "";
         return (
           <section key={s.code} className="flex flex-col gap-2">
@@ -194,6 +195,7 @@ function LessonReader({ classId, lesson }: { classId: string; lesson: PupilLesso
                 <ContentView content={content[rid]} />
               </div>
             ))}
+            {sims.map((sim, i) => <SimulationView key={`${sim.source}-${i}`} sim={sim} locale={locale} />)}
           </section>
         );
       })}
@@ -202,6 +204,39 @@ function LessonReader({ classId, lesson }: { classId: string; lesson: PupilLesso
           sectionTitle={(id) => t(`b2.section.${camel(id)}`)} />
       )}
     </article>
+  );
+}
+
+// An approved simulation (PhET or GeoGebra). The server builds the address, so it is never a
+// free URL; the frame is sandboxed, sends no referrer and carries no pupil data. It loads only
+// when the pupil opens it, so nothing is fetched from the outside site before that.
+function SimulationView({ sim, locale }: { sim: SimulationEmbed; locale: "ar" | "en" }) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const ar = locale === "ar";
+  const title = pick(sim.title, locale)?.text ?? (ar ? sim.source_name.ar : sim.source_name.en);
+  return (
+    <div className="flex flex-col gap-2">
+      <Btn tone="outline" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        {open ? t("b2.pupil.closeSimulation") : t("b2.pupil.openSimulation", { title })}
+      </Btn>
+      {open && (
+        <>
+          <iframe
+            title={title}
+            src={ar ? sim.url_ar : sim.url_en}
+            className="aspect-[4/3] w-full rounded border"
+            sandbox="allow-scripts allow-same-origin allow-popups"
+            referrerPolicy="no-referrer"
+            loading="lazy"
+            allowFullScreen
+          />
+          <p className="text-sm text-muted">
+            {t("b2.pupil.simulationFrom", { source: ar ? sim.source_name.ar : sim.source_name.en })}
+          </p>
+        </>
+      )}
+    </div>
   );
 }
 

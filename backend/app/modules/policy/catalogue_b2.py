@@ -39,3 +39,18 @@ PUPILS_SEE_RESOURCES = register(SettingDef(
     setting_class=SettingClass.DISPLAY, levels=ASC, owner="B2",
     description="Pupils see the resources their teacher marked as visible in the class's "
                 "resource folder."))
+
+# ---- simulations (item 22; PhET and GeoGebra approved by Atif, 21 Dec 2026, D6) ----
+# On by default because they were approved; each still needs its privacy check, and an
+# authority or school switches a source off if that check fails. Embeds carry no pupil data.
+SIM_PHET = register(SettingDef(
+    key="lessons.simulations_phet", type=bool, default=True,
+    setting_class=SettingClass.DISPLAY, levels=AS, owner="B2",
+    description="Teachers can add PhET simulations (University of Colorado Boulder, free) to "
+                "lessons. Pupils open them inside the lesson; no pupil data is sent."))
+
+SIM_GEOGEBRA = register(SettingDef(
+    key="lessons.simulations_geogebra", type=bool, default=True,
+    setting_class=SettingClass.DISPLAY, levels=AS, owner="B2",
+    description="Teachers can add GeoGebra activities (free for schools) to lessons. Pupils "
+                "open them inside the lesson; no pupil data is sent."))
