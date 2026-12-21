@@ -28,9 +28,12 @@ export function readPreferences(raw: string | null): Preferences {
   }
 }
 
-/** Attributes for <html>. Large type is on by default for KG to Grade 2 unless chosen otherwise. */
-export function htmlAttributes(p: Preferences, opts: { grade?: number; sizeChosen?: boolean } = {}): Record<string, string> {
-  const young = opts.grade !== undefined && opts.grade <= 2;
+/** Attributes for <html>. Large type is on by default up to the school's
+ * `experience.large_type_max_grade` (Grade 2 unless the school says otherwise), unless chosen. */
+export function htmlAttributes(
+  p: Preferences, opts: { grade?: number; sizeChosen?: boolean; largeTypeMaxGrade?: number } = {},
+): Record<string, string> {
+  const young = opts.grade !== undefined && opts.grade <= (opts.largeTypeMaxGrade ?? 2);
   const size = opts.sizeChosen ? p.size : young ? "large" : p.size;
   return { "data-theme": p.theme, "data-size": size, "data-contrast": p.contrast };
 }

@@ -9,6 +9,8 @@ import { ErrorNote, useTabTitle } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
 import { PathwayView, SkillsView, SubjectPicker } from "@/components/pathway";
 import { ApiError } from "@/lib/api";
+import { continuityApi } from "@/lib/continuity";
+import { useLiveRefresh } from "@/lib/live-refresh";
 import { pathwaysApi, type Pathway, type Skills } from "@/lib/pathways";
 
 export default function MyPathway({ params }: { params: Promise<{ cls: string }> }) {
@@ -24,6 +26,8 @@ export default function MyPathway({ params }: { params: Promise<{ cls: string }>
     pathwaysApi.mine(cls, subject).then(setP, (e) => setError(e instanceof ApiError && e.status === 422 ? e.message : t("rasikh.loadFailed")));
     pathwaysApi.mySkills(cls).then(setSkills, () => setSkills(null));
   }, [cls, subject, t]);
+  // Live: progress updates as new checks and practice come in, without reloading (item 21).
+  useLiveRefresh(() => { pathwaysApi.mine(cls, subject).then(setP, () => {}); });
   return (
     <div className="flex flex-col gap-6">
       <Link href="/app/pupil" className="w-fit text-sm underline">{t("pathways.back")}</Link>
@@ -31,7 +35,10 @@ export default function MyPathway({ params }: { params: Promise<{ cls: string }>
       <SubjectPicker value={subject} onChange={setSubject} />
       <ErrorNote message={error} />
       {!p && !error && <p className="text-muted-foreground">{t("common.loading")}</p>}
-      {p && <PathwayView p={p} />}
+      {p && <PathwayView p={p} onJoin={(id) => {
+        continuityApi.join(id).then(({ url }) => window.open(url, "_blank", "noopener"),
+          (e) => setError(e instanceof ApiError ? e.message : t("rasikh.loadFailed")));
+      }} />}
       {skills && <SkillsView s={skills} />}
     </div>
   );

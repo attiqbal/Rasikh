@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { SHORTCUTS, displayCombo, isCharacterShortcut, isTypingTarget, matches } from "./shortcuts.ts";
 import { canRun, findClass, findDate, interpret, normalise, registerRunner, runConfirmed } from "./commands.ts";
 import { FORBIDDEN_KEYS, inQuietHours, partOfDay, planToday, type TodayItem } from "./today.ts";
-import { htmlAttributes, inputModeFrom, layoutFor, readPreferences } from "./preferences.ts";
+import { DEFAULT_PREFERENCES, htmlAttributes, inputModeFrom, layoutFor, readPreferences } from "./preferences.ts";
 import { appendTranscript, detectVoice, speechLang, voiceAllowed } from "./voice.ts";
 
 const key = (k: string, mods: Partial<{ metaKey: boolean; ctrlKey: boolean; altKey: boolean; shiftKey: boolean }> = {}) => ({
@@ -185,4 +185,18 @@ test("light theme meets WCAG 2.2 AA contrast", () => {
   assert.ok(ratio(L["accent-foreground"], L.accent) >= 4.5, "text on accent");
   const D = block(css, ":root");
   for (const ink of ["ink-ink", "ink-blue", "ink-red", "ink-green"]) assert.ok(ratio(D[ink], D.paper) >= 4.5, `dark ${ink} on paper`);
+});
+
+test("large type follows the school's limit (item 27)", () => {
+  const p = { ...DEFAULT_PREFERENCES };
+  assert.equal(htmlAttributes(p, { grade: 4 })["data-size"], "normal");
+  assert.equal(htmlAttributes(p, { grade: 4, largeTypeMaxGrade: 4 })["data-size"], "large");
+  assert.equal(htmlAttributes(p, { grade: 1, largeTypeMaxGrade: 0 })["data-size"], "normal");
+});
+
+test("live refresh runs only in a visible tab, once per interval (item 21)", async () => {
+  const { refreshDue, LIVE_REFRESH_MS } = await import("./live-refresh.ts");
+  assert.equal(refreshDue(true, 0, LIVE_REFRESH_MS), true);
+  assert.equal(refreshDue(true, 0, LIVE_REFRESH_MS - 1), false);
+  assert.equal(refreshDue(false, 0, LIVE_REFRESH_MS * 10), false);
 });

@@ -2,7 +2,7 @@
 a school, class or pupil the caller may not see answers 404, so ids cannot be probed."""
 
 from collections.abc import Callable
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
@@ -93,7 +93,8 @@ def _pupil_classes(svc: Schools, pupil_id: UUID) -> list[dict[str, Any]]:
 
 @router.get("/me")
 def my_memberships(who: Me, svc: Svc) -> dict[str, Any]:
-    """The caller's schools, classes, authorities and children, for the home screen."""
+    """The caller's schools, classes, authorities and children, for the home screen, and the
+    display settings the web app honours (`experience`)."""
     actor = svc.actor(who.user)
     out: dict[str, Any] = {"rasikh_staff": actor.is_staff, "memberships": [
         {"role": m.role.value, "organisation_id": str(m.organisation_id),
@@ -110,6 +111,7 @@ def my_memberships(who: Me, svc: Svc) -> dict[str, Any]:
                         "consent_status": p.consent_status,
                         "classes": _pupil_classes(svc, p.id)}
                        for p in svc.children_of(who.user.id)]
+    out["experience"] = svc.experience_for(who.user.id, datetime.now(UTC))
     return out
 
 

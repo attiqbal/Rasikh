@@ -18,16 +18,20 @@ type Ctx = {
   openHelp: () => void;
   /** Pages that know the pupil's grade call this, so KG to Grade 2 get large type by default. */
   setGrade: (grade: number | undefined) => void;
+  /** The school's large-type limit (experience.large_type_max_grade), from /schools/me. */
+  setLargeTypeMaxGrade: (grade: number | undefined) => void;
 };
 
 const PrefsContext = createContext<Ctx>({
   prefs: DEFAULT_PREFERENCES, setPrefs: () => {}, mode: null, apple: false, openHelp: () => {}, setGrade: () => {},
+  setLargeTypeMaxGrade: () => {},
 });
 
 export const usePreferences = () => useContext(PrefsContext);
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [grade, setGrade] = useState<number | undefined>(undefined);
+  const [largeTypeMaxGrade, setLargeTypeMaxGrade] = useState<number | undefined>(undefined);
   const [prefs, setState] = useState<Preferences>(DEFAULT_PREFERENCES);
   const [sizeChosen, setSizeChosen] = useState(false);
   const [mode, setMode] = useState<InputMode | null>(null);
@@ -42,9 +46,9 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const attrs = htmlAttributes(prefs, { grade, sizeChosen });
+    const attrs = htmlAttributes(prefs, { grade, sizeChosen, largeTypeMaxGrade });
     for (const [k, v] of Object.entries(attrs)) document.documentElement.setAttribute(k, v);
-  }, [prefs, grade, sizeChosen]);
+  }, [prefs, grade, sizeChosen, largeTypeMaxGrade]);
 
   useEffect(() => {
     const on = (e: Event) => {
@@ -74,7 +78,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   useShortcut("help", () => setHelp(true), prefs.shortcuts, apple);
   useShortcut("today", () => { window.location.href = "/app/today"; }, prefs.shortcuts, apple);
 
-  const value = useMemo(() => ({ prefs, setPrefs, mode, apple, openHelp: () => setHelp(true), setGrade }), [prefs, setPrefs, mode, apple]);
+  const value = useMemo(() => ({ prefs, setPrefs, mode, apple, openHelp: () => setHelp(true), setGrade, setLargeTypeMaxGrade }), [prefs, setPrefs, mode, apple]);
   return (
     <PrefsContext.Provider value={value}>
       {children}

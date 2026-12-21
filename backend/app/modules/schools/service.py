@@ -9,10 +9,11 @@ import secrets
 import unicodedata
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from enum import StrEnum
-from typing import Protocol
+from typing import Any, Protocol
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -21,6 +22,7 @@ from app.modules.admin_audit import service as audit
 from app.modules.identity import security
 from app.modules.identity.models import User
 from app.modules.identity.service import IdentityService, normalise_email
+from app.modules.policy import loader
 from app.modules.policy.catalogue import LANGUAGE_PUPIL_SWITCH
 from app.modules.policy.registry import REGISTRY, Value
 from app.modules.policy.resolve import ChangeRefused, Resolved
@@ -45,6 +47,16 @@ _ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"
 JOIN_REQUEST_DAYS = 7
 MAX_GENERATED = 40
 
+
+
+SCHOOL_TZ = ZoneInfo("Asia/Qatar")  # school-local clock for quiet hours
+
+
+def in_quiet_hours(now: datetime, start_hour: int, end_hour: int) -> bool:
+    """Whether `now` falls in quiet hours on the school's clock; they may cross midnight."""
+    h = now.astimezone(SCHOOL_TZ).time()
+    start, end = time(start_hour), time(end_hour)
+    return (h >= start or h < end) if start > end else start <= h < end
 
 class SchoolType(StrEnum):
     PRIVATE = "private"  # Rasikh serves private schools only (plan, 6 Dec)
@@ -1051,6 +1063,35 @@ class Schools:
             return True
         chain = chain_for(self.db, Level.SCHOOL, pupil.organisation_id)
         return self.store.resolve(AI_HELP.key, chain).value is True
+
+    def experience_for(self, user_id: UUID, now: datetime) -> dict[str, Any]:
+        """The display settings the web app honours for this person (item 27), resolved at
+        their school: the pupil's school, else the first school they work at, else the
+        defaults. Quiet hours are the pupils' (`wellbeing.*`) for a pupil and the adults'
+        (`comms.adult_*`) for everyone else; `quiet_now` is decided here on server time."""
+        loader.load()
+        pupil = self.pupil_of(user_id)
+        org = pupil.organisation_id if pupil is not None else next(
+            (m.organisation_id for m in self.directory.memberships_for(user_id)
+             if m.organisation_id is not None), None)
+        chain = chain_for(self.db, Level.SCHOOL, org) if org is not None else None
+
+        def val(key: str) -> Value:
+            if chain is None:
+                return REGISTRY.get(key).default
+            return self.store.resolve(key, chain).value
+
+        prefix = "wellbeing.quiet_hours" if pupil is not None else "comms.adult_quiet_hours"
+        start, end = int(val(f"{prefix}_start") or 0), int(val(f"{prefix}_end") or 0)
+        quiet = in_quiet_hours(now, start, end)
+        out: dict[str, Any] = {
+            "large_type_max_grade": val("experience.large_type_max_grade"),
+            "handwriting_recognition": val("experience.handwriting_recognition") is True,
+            "quiet_hours": {"start": start, "end": end, "for": "pupil" if pupil else "adult"},
+            "quiet_now": quiet}
+        if pupil is None:
+            out["voice_staff_cloud"] = val("experience.voice_staff_cloud") is True
+        return out
 
     # ---- calendars --------------------------------------------------------------------
     def set_calendar(self, actor: Actor, level: Level, scope_id: UUID, academic_year: str,

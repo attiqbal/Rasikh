@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Note, StandardName, day } from "@/components/rasikh";
 import { Surface } from "@/components/ui/primitives";
+import { hhmm } from "@/lib/continuity";
 import type { Pathway, Skills, Step, StepStatus } from "@/lib/pathways";
 import { PATHWAY_SUBJECTS } from "@/lib/pathways";
 
@@ -33,7 +34,9 @@ export function SubjectPicker({ value, onChange }: { value: string; onChange: (s
   );
 }
 
-function StepCard({ p, step, actions }: { p: Pathway; step: Step; actions?: (s: Step) => ReactNode }) {
+type Join = (meetingId: string) => void;
+
+function StepCard({ p, step, actions, onJoin }: { p: Pathway; step: Step; actions?: (s: Step) => ReactNode; onJoin?: Join }) {
   const t = useT();
   const locale = useLocale();
   const m = step.mastery;
@@ -62,6 +65,16 @@ function StepCard({ p, step, actions }: { p: Pathway; step: Step; actions?: (s: 
               {": "}
               {mat.kind === "lesson" ? (mat.title ?? t("pathways.lesson")) : t("pathways.adaptivePractice")}
               {mat.planned_for && ` · ${day(mat.planned_for, locale)}`}
+              {(mat.live ?? []).map((lv) => (
+                <span key={lv.meeting_id} className="ms-2 inline-flex flex-wrap items-center gap-2">
+                  <span className="font-semibold">{t("pathways.liveAt", { time: hhmm(lv.starts_at, locale) })}</span>
+                  {onJoin && (
+                    <button type="button" className="target underline" onClick={() => onJoin(lv.meeting_id)}>
+                      {t("pathways.joinLive")}
+                    </button>
+                  )}
+                </span>
+              ))}
             </li>
           ))}
         </ul>
@@ -71,7 +84,8 @@ function StepCard({ p, step, actions }: { p: Pathway; step: Step; actions?: (s: 
   );
 }
 
-export function PathwayView({ p, actions }: { p: Pathway; actions?: (s: Step) => ReactNode }) {
+/** `onJoin` is passed only on the pupil's own view: pupils join a live lesson through B8. */
+export function PathwayView({ p, actions, onJoin }: { p: Pathway; actions?: (s: Step) => ReactNode; onJoin?: Join }) {
   const t = useT();
   const locale = useLocale();
   const next = p.steps.filter((s) => p.next_steps.includes(s.standard_id));
@@ -88,12 +102,12 @@ export function PathwayView({ p, actions }: { p: Pathway; actions?: (s: Step) =>
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold text-heading">{t("pathways.nextSteps")}</h2>
         {next.length === 0 ? <p className="text-muted-foreground">{t("pathways.allSecure")}</p> : (
-          <ol className="flex flex-col gap-3">{next.map((s) => <StepCard key={s.standard_id} p={p} step={s} actions={actions} />)}</ol>
+          <ol className="flex flex-col gap-3">{next.map((s) => <StepCard key={s.standard_id} p={p} step={s} actions={actions} onJoin={onJoin} />)}</ol>
         )}
       </section>
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold text-heading">{t("pathways.route")}</h2>
-        <ol className="flex flex-col gap-3">{p.steps.map((s) => <StepCard key={`${s.standard_id}-${s.catch_up_for ?? ""}`} p={p} step={s} actions={actions} />)}</ol>
+        <ol className="flex flex-col gap-3">{p.steps.map((s) => <StepCard key={`${s.standard_id}-${s.catch_up_for ?? ""}`} p={p} step={s} actions={actions} onJoin={onJoin} />)}</ol>
       </section>
       <Note>{t("pathways.rule", { percent: p.rules.secure_percent, n: p.rules.min_reported_results })}</Note>
       {p.framework.provenance !== "official" && <Note tone="warn">{t("pathways.placeholder")}</Note>}
