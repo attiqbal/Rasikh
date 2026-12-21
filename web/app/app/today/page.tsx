@@ -7,7 +7,7 @@ import { BookOpen, ChevronDown, Clock, Keyboard, Mic, NotebookPen, PenLine, Came
 import { loadToday, partOfDay, planToday, type Audience, type TodayItem } from "@/lib/today";
 import { exampleItems } from "@/lib/today-sources";
 import { newInkDocument } from "@/lib/ink";
-import { schoolsApi, staffSchools, type SchoolsMe } from "@/lib/schools";
+import { quietWindow, schoolsApi, staffSchools, type SchoolsMe } from "@/lib/schools";
 import { displayCombo } from "@/lib/shortcuts";
 import { dirFor } from "@/lib/i18n";
 import { useLocale, useT } from "@/components/i18n-provider";
@@ -26,7 +26,7 @@ function audienceOf(me: SchoolsMe | null): Audience {
 export default function TodayPage() {
   const t = useT();
   const locale = useLocale();
-  const { apple, setGrade } = usePreferences();
+  const { apple, setGrade, setLargeTypeMaxGrade } = usePreferences();
   const [me, setMe] = useState<SchoolsMe | null>(null);
   const [items, setItems] = useState<TodayItem[] | null>(null);
   const [showLater, setShowLater] = useState(false);
@@ -35,17 +35,21 @@ export default function TodayPage() {
   const audience = audienceOf(me);
 
   useEffect(() => {
-    schoolsApi.me().then((m) => { setMe(m); if (m.pupil) setGrade(m.pupil.grade); }).catch(() => setMe(null));
+    schoolsApi.me().then((m) => {
+      setMe(m);
+      if (m.experience) setLargeTypeMaxGrade(m.experience.large_type_max_grade);
+      if (m.pupil) setGrade(m.pupil.grade);
+    }).catch(() => setMe(null));
     const id = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(id);
-  }, [setGrade]);
+  }, [setGrade, setLargeTypeMaxGrade]);
 
   useEffect(() => {
     if (preview) { setItems(exampleItems(audience, new Date())); return; }
     loadToday(audience).then((r) => setItems(r.items)).catch(() => setItems([]));
   }, [audience, preview]);
 
-  const plan = useMemo(() => planToday(items ?? [], { now, audience, quiet: { start: "20:00", end: "07:00" } }), [items, now, audience]);
+  const plan = useMemo(() => planToday(items ?? [], { now, audience, quiet: quietWindow(me?.experience) }), [items, now, audience, me]);
   const name = me?.pupil?.display_name;
   const dateLine = useMemo(() => {
     const tag = locale === "ar" ? "ar-QA" : "en-GB";

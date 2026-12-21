@@ -16,7 +16,22 @@ export type SchoolsMe = {
   memberships: Membership[];
   pupil?: { id: string; display_name: string; grade: number; organisation_id: string; ai_help: boolean; classes: ClassRef[] };
   children: { id: string; display_name: string; grade: number; organisation_id: string; consent_status: ConsentStatus; classes: ClassRef[] }[];
+  /** Display settings from the school (item 27); absent from older servers. */
+  experience?: Experience;
 };
+export type Experience = {
+  large_type_max_grade: number;
+  handwriting_recognition: boolean;
+  voice_staff_cloud?: boolean;
+  quiet_hours: { start: number; end: number; for: "pupil" | "adult" };
+  quiet_now: boolean;
+};
+
+/** "HH:00" quiet-hour bounds for the Today planner; the old fixed 20:00 to 07:00 when unknown. */
+export function quietWindow(e: Experience | undefined): { start: string; end: string } {
+  const hh = (n: number) => `${String(n).padStart(2, "0")}:00`;
+  return e ? { start: hh(e.quiet_hours.start), end: hh(e.quiet_hours.end) } : { start: "20:00", end: "07:00" };
+}
 export type School = {
   id: string;
   name: string;

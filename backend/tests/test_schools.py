@@ -787,3 +787,34 @@ def test_pupils_get_no_ai_help_unless_the_school_opts_in(
                json={"value": True})
     pupil_login(client, p["username"], p["secret"])
     assert client.get(f"{API}/me").json()["pupil"]["ai_help"] is True
+
+
+def test_me_carries_the_display_settings_the_web_honours(
+        client: TestClient, world: World) -> None:
+    """Item 27: large type, handwriting, quiet hours come from the school's settings."""
+    p = world.pupils_a1[0]
+    pupil_login(client, p["username"], p["secret"])
+    exp = client.get(f"{API}/me").json()["experience"]
+    assert exp["large_type_max_grade"] == 2 and exp["handwriting_recognition"] is True
+    assert exp["quiet_hours"] == {"start": 20, "end": 7, "for": "pupil"}
+    assert isinstance(exp["quiet_now"], bool) and "voice_staff_cloud" not in exp
+    h = login(client, "admin.a@a.example.com")
+    client.put(f"{API}/settings/school/{world.a}/experience.large_type_max_grade", headers=h,
+               json={"value": 4})
+    adult = client.get(f"{API}/me", headers=h).json()["experience"]
+    assert adult["large_type_max_grade"] == 4 and adult["quiet_hours"]["for"] == "adult"
+    assert adult["voice_staff_cloud"] is False
+    pupil_login(client, p["username"], p["secret"])
+    assert client.get(f"{API}/me").json()["experience"]["large_type_max_grade"] == 4
+
+
+def test_quiet_hours_cross_midnight_on_the_school_clock() -> None:
+    from datetime import datetime
+
+    from app.modules.schools.service import SCHOOL_TZ, in_quiet_hours
+
+    def at(h: int) -> datetime:
+        return datetime(2026, 12, 21, h, 30, tzinfo=SCHOOL_TZ)
+    assert in_quiet_hours(at(21), 20, 7) and in_quiet_hours(at(3), 20, 7)
+    assert not in_quiet_hours(at(12), 20, 7)
+    assert in_quiet_hours(at(13), 12, 14) and not in_quiet_hours(at(15), 12, 14)
