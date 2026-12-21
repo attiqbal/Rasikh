@@ -77,15 +77,15 @@
   },
   {
    "code": "data_studio",
-   "status": "specified",
+   "status": "built",
    "min_grade": 3,
    "name": {
     "en": "Data studio",
     "ar": "استوديو البيانات"
    },
    "what": {
-    "en": "Tables and charts for class data and bundled open datasets (Qatar open data), with outlier and average tools.",
-    "ar": "جداول ومخططات لبيانات الصف ولمجموعات بيانات مفتوحة مرفقة (بيانات قطر المفتوحة)، مع أدوات للقيم الشاذة والمتوسطات."
+    "en": "Tables and charts for class data and labelled practice datasets, with mean, median and outlier tools (leave the outliers out and see which average moves). Qatar open data can be added once each dataset is checked.",
+    "ar": "جداول ومخططات لبيانات الصف ولمجموعات بيانات تدريبية موسومة، مع أدوات للمتوسط والوسيط والقيم الشاذة (استبعد القيم الشاذة وانظر أي متوسط يتغيّر). يمكن إضافة بيانات قطر المفتوحة بعد التحقّق من كل مجموعة."
    },
    "genai": "none",
    "on_device": true,
@@ -95,11 +95,12 @@
     "pointer",
     "ink",
     "typing"
-   ]
+   ],
+   "web": "web/lib/ai-lab/data.ts"
   },
   {
    "code": "truth_detective",
-   "status": "specified",
+   "status": "built",
    "min_grade": 3,
    "name": {
     "en": "Truth detective",
@@ -116,7 +117,8 @@
    "input": [
     "pointer",
     "ink"
-   ]
+   ],
+   "web": "web/lib/ai-lab/truth.ts"
   },
   {
    "code": "bias_lens",

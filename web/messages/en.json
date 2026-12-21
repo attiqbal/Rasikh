@@ -3212,6 +3212,61 @@
       "none": "No next words yet: add sentences, or try another word.",
       "generate": "Make a sentence",
       "question": "Is the sentence true, or just likely? How can you tell?"
+    },
+    "data": {
+      "title": "Data studio",
+      "how": "Type or paste a table: the first line is the column names, then one row per line, with commas between the columns. Pick a column of numbers to see its averages and any value far from the rest.",
+      "practice": "Practice data (made up for learning):",
+      "set": {
+        "sleep": "Our sleep",
+        "plants": "Watering plants"
+      },
+      "empty": "Start an empty table",
+      "table": "Your table",
+      "tableHint": "Commas, Arabic commas or tabs between columns. Arabic-Indic digits are fine. Nothing leaves this device.",
+      "numbers": "Numbers",
+      "column": "Column",
+      "count": "How many",
+      "mean": "Mean (add up, share out)",
+      "median": "Median (the middle value)",
+      "smallest": "Smallest",
+      "largest": "Largest",
+      "farOff": "Far from the rest",
+      "none": "none",
+      "meanMark": "mean",
+      "medianMark": "median",
+      "plot": "Dot plot of {column}: mean {mean}, median {median}",
+      "key": "Each dot is one row. Squares are values far from the rest. The dashed line is the mean, the solid line the median.",
+      "leaveOut": "Leave out the values far from the rest",
+      "moved": "The mean moved from {before} to {after}. The median moved from {mBefore} to {mAfter}.",
+      "question": "Is the far-off value a mistake or real? What would you check before you leave it out?",
+      "noNumbers": "No column of numbers yet.",
+      "words": "Words"
+    },
+    "truth": {
+      "title": "Truth detective",
+      "how": "An AI gave these answers. Some parts are right and some are wrong. Mark every claim, then point to the source card that proves it.",
+      "pick": "Choose a question",
+      "grade": "Grade {n}+",
+      "answer": "The AI's answer to: {question}",
+      "prepared": "Prepared for this lab: no AI is used and nothing is sent.",
+      "verdict": {
+        "true": "True",
+        "false": "False",
+        "unsure": "The sources do not say"
+      },
+      "whichCard": "Which card shows it?",
+      "chooseCard": "Choose a card",
+      "card": "Card {n}",
+      "cards": "Source cards",
+      "check": "Check my work",
+      "reset": "Start again",
+      "right": "Well checked.",
+      "notYet": "Look again: this one is {verdict}.",
+      "because": "The source says: {card}",
+      "noCard": "None of the cards says anything about it, so we cannot tell. Sounding sure is not evidence.",
+      "score": "{n} of {of} claims checked well.",
+      "talk": "Talk about it: which wrong claim sounded most convincing, and why?"
     }
   },
   "b3": {
