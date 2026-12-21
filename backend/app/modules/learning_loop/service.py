@@ -1094,6 +1094,42 @@ class LearningLoopService:
                             r.profile_key, r.method_version)
                 for r, kind, ended in rows if ended is not None]
 
+    def recent_assignments(self, class_id: UUID, since: datetime) -> list[dict[str, Any]]:
+        """The class's practice and checks open since `since`, newest first (for the class
+        pulse's picker). No actor: the caller authorises."""
+        c = self.directory.school_class(class_id)
+        if c is None:
+            return []
+        rows = self.db.scalars(scoped(select(Assignment).where(
+            Assignment.class_id == class_id, Assignment.closes_at >= since),
+            Assignment.organisation_id, {c.organisation_id})
+            .order_by(Assignment.opens_at.desc()).limit(30))
+        return [{"id": str(a.id), "kind": a.kind, "subject": a.subject,
+                 "opens_at": a.opens_at, "closes_at": a.closes_at} for a in rows]
+
+    def live_answers(self, class_id: UUID, assignment_id: UUID, since: datetime
+                     ) -> list[tuple[UUID, UUID, int, str, bool]]:
+        """Marked answers on one of the class's assignments since `since`, oldest first, as
+        (pupil, question version, position in the pupil's sitting, answer, correct). Check
+        answers are only marked when the sitting closes, so live answers are mostly practice.
+        No actor: the caller authorises."""
+        c = self.directory.school_class(class_id)
+        if c is None:
+            return []
+        rows = self.db.execute(scoped(
+            select(Answer, Sitting.pupil_id, Sitting.items)
+            .join(Sitting, Sitting.id == Answer.sitting_id)
+            .where(Sitting.class_id == class_id, Sitting.assignment_id == assignment_id,
+                   Answer.is_correct.is_not(None), Answer.last_changed_at >= since),
+            Answer.organisation_id, {c.organisation_id})
+            .order_by(Answer.last_changed_at, Answer.id)).all()
+        out = []
+        for a, pupil, items in rows:
+            order = next((i for i, it in enumerate(items or [])
+                          if it.get("q") == str(a.question_version_id)), 0)
+            out.append((pupil, a.question_version_id, order + 1, a.answer, bool(a.is_correct)))
+        return out
+
     def active_focus(self, organisation_id: UUID, pupil_id: UUID,
                      subject: str) -> list[FocusStandard]:
         return self._active_focus(organisation_id, pupil_id, subject)

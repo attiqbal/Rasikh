@@ -491,6 +491,33 @@ class AssignmentsService:
             select(Assignment), Assignment.organisation_id, {organisation_id})
             .order_by(Assignment.due_at, Assignment.id))]
 
+    def work_record(self, class_id: UUID, since: datetime, until: datetime
+                    ) -> dict[UUID, tuple[int, int]]:
+        """For early warning (B9): each pupil's (tasks due, tasks missed) in this class with a
+        due time in [since, until). Counts published work pupils hand in (not work marked in
+        class with nothing to hand in, nor supervised classwork). Handed in late still counts as
+        handed in; work still not handed in after its due time counts as missed. No actor: the
+        caller authorises."""
+        c = self.directory.school_class(class_id)
+        if c is None:
+            return {}
+        due = [a for a in self._for_class(c.organisation_id, class_id)
+               if a.status in ("published", "closed") and a.response_types
+               and not a.supervised and since <= a.due_at < until]
+        roster = list(self.directory.pupils_in(class_id))
+        out = {p: (0, 0) for p in roster}
+        if not due or not roster:
+            return out
+        handed: set[tuple[UUID, UUID]] = {
+            (s.assignment_id, s.pupil_id) for s in self.db.scalars(select(Submission).where(
+                Submission.assignment_id.in_([a.id for a in due]),
+                Submission.pupil_id.in_(roster)))
+            if s.submitted_at is not None or s.round > 1}
+        for p in roster:
+            missed = sum(1 for a in due if (a.id, p) not in handed)
+            out[p] = (len(due), missed)
+        return out
+
     # ---- submissions -----------------------------------------------------------------------
 
     def _submission(self, assignment_id: UUID, pupil_id: UUID) -> Submission | None:

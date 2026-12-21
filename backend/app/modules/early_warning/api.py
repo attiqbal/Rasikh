@@ -11,8 +11,9 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.api.deps import Principal, check_origin, current_principal, get_db
-from app.modules.early_warning.ports import NoSignals, SignalSource
-from app.modules.early_warning.pulse import AnswerFeed, NoAnswers
+from app.modules.early_warning import rules, sources
+from app.modules.early_warning.ports import SignalSource
+from app.modules.early_warning.pulse import PULSE_VERSION, AnswerFeed
 from app.modules.early_warning.service import EarlyWarningService, NotFound, Refused
 from app.modules.learner_intelligence.ports import SchoolsProfileDirectory
 from app.modules.learning_loop.api import Clock, IdemKey, SchoolsDep
@@ -24,12 +25,12 @@ Me = Annotated[Principal, Depends(current_principal)]
 Db = Annotated[Session, Depends(get_db)]
 
 
-def get_signals() -> SignalSource:
-    return NoSignals()  # B3 assignments + WS4 check-ins adapter once B3 merges
+def get_signals(db: Db, schools: SchoolsDep) -> SignalSource:
+    return sources.signals_for(db, schools)  # B3 handed-in work + WS4 bands, bound in app.main
 
 
-def get_answers() -> AnswerFeed:
-    return NoAnswers()  # B3 check-everyone + WS4 practice answers once B3 merges
+def get_answers(db: Db, schools: SchoolsDep) -> AnswerFeed:
+    return sources.answers_for(db, schools)  # WS4 live answers, bound in app.main
 
 
 def get_service(db: Db, schools: SchoolsDep,
@@ -49,6 +50,24 @@ def _call[T](fn: Callable[[], T]) -> T:
         raise HTTPException(404, "Not found") from exc
     except Refused as exc:
         raise HTTPException(422, str(exc)) from exc
+
+
+@router.get("/classes/{class_id}/status")
+def status(class_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
+    """Whether the school uses flags, for the class screen (staff only)."""
+    _call(lambda: svc._staff(who.user.id, class_id))
+    return {"enabled": svc.enabled(class_id), "rules_version": rules.RULES_VERSION,
+            "pulse_version": PULSE_VERSION}
+
+
+@router.get("/classes/{class_id}/pulse-sources")
+def pulse_sources(class_id: UUID, who: Me, svc: Svc, db: Db, schools: SchoolsDep,
+                  clock: Clock) -> list[dict[str, Any]]:
+    """The class's practice and checks open in the last week, to pick a pulse from."""
+    _call(lambda: svc._staff(who.user.id, class_id))
+    found: list[dict[str, Any]] = sources.sources_for(db, schools).sources(
+        class_id, clock() - timedelta(days=7))
+    return found
 
 
 @router.get("/classes/{class_id}")

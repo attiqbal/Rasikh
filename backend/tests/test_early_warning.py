@@ -45,9 +45,14 @@ def test_rules_explain_themselves() -> None:
         {"code": "missed_work", "missed": 2, "due": 4, "days": 14}]
     assert rules.reasons(_sig(p, due=4, missed=1)) == []
     assert rules.reasons(_sig(p, due=2, missed=2)) == []  # too few tasks to judge
-    assert rules.reasons(_sig(p, bands=(4, 3, 2)))[0]["code"] == "falling_checkins"
-    assert rules.reasons(_sig(p, bands=(4, 4, 2)))[0]["bands"] == [4, 4, 2]
-    assert rules.reasons(_sig(p, bands=(3, 4, 3))) == []
+    # Bands as in WS4: 1 is the most secure, so a fall is a rising band number (ew-v2).
+    assert rules.RULES_VERSION == "ew-v2"
+    assert rules.reasons(_sig(p, bands=(2, 3, 4)))[0]["code"] == "falling_checkins"
+    assert rules.reasons(_sig(p, bands=(2, 2, 4)))[0]["bands"] == [2, 2, 4]
+    assert rules.reasons(_sig(p, bands=(2, 4)))[0]["code"] == "falling_checkins"
+    assert rules.reasons(_sig(p, bands=(3, 2, 3))) == []
+    assert rules.reasons(_sig(p, bands=(4, 3, 2))) == []  # improving
+    assert rules.reasons(_sig(p, bands=(4, 2))) == []
     # No practice is only ever a supporting reason.
     assert rules.reasons(_sig(p, practice=0)) == []
     codes = [r["code"] for r in rules.reasons(_sig(p, due=3, missed=3, practice=0))]
@@ -63,7 +68,7 @@ def test_inputs_hold_nothing_about_who_the_pupil_is() -> None:
 
 def test_same_signals_same_result_for_any_pupil() -> None:
     a, b = uuid.uuid4(), uuid.uuid4()
-    for due, missed, bands in ((4, 2, ()), (0, 0, (5, 4, 3)), (6, 1, (3, 3))):
+    for due, missed, bands in ((4, 2, ()), (0, 0, (3, 4, 5)), (6, 1, (3, 3))):
         assert rules.reasons(_sig(a, due, missed, bands)) == rules.reasons(
             _sig(b, due, missed, bands))
 
@@ -161,7 +166,7 @@ def test_follow_up_is_the_human_step(env) -> None:  # type: ignore[no-untyped-de
     svc, k, t, p = env["svc"], env["k"], env["teacher"], env["pupils"]
     env["schools"].store.write("early_warning.enabled", Level.SCHOOL, env["org"], True,
                                locked=False, actor_id=env["admin"])
-    env["sig"].rows = [_sig(p[0], bands=(5, 4, 3))]
+    env["sig"].rows = [_sig(p[0], bands=(3, 4, 5))]
     flag = svc.run(t, k, NOW)[0]
     fid = uuid.UUID(flag["id"])
     with pytest.raises(Refused):

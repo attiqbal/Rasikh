@@ -39,7 +39,7 @@ generic hint, never a refusal that blocks the task.
   (support/core/stretch) and weekly parent messages. Nothing reaches a pupil or parent until the
   teacher uses the draft; we record how much they edited (edit share). Multi-step jobs
   (lesson and task, week pack, parent week) are proposed, and run only after the teacher signs off.
-- **Early warning (no AI).** Deterministic rules `ew-v1`: missed work and falling check-in bands,
+- **Early warning (no AI).** Deterministic rules `ew-v2`: missed work and falling check-in bands,
   with practice gaps as supporting reason only. Each flag says why. Off by default
   (`early_warning.enabled`); one run per class per week; the human step is the follow-up
   (talked with pupil, contacted family, adjusted teaching, referred to welfare, no action).

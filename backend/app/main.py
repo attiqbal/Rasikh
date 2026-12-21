@@ -1,4 +1,5 @@
 from collections.abc import Awaitable, Callable
+from typing import Any
 
 from fastapi import FastAPI, Request, Response
 
@@ -72,6 +73,28 @@ def _bind_retrieval_lessons() -> None:
 
 
 _bind_retrieval_lessons()
+
+
+def _bind_early_warning() -> None:
+    """Early warning reads B3's handed-in work and the learning loop's bands, practice days and
+    live answers. Bound here so the deterministic flags module imports neither."""
+    from app.modules.assignments.api import get_b3
+    from app.modules.early_warning import sources
+    from app.modules.learner_intelligence.ports import SchoolsProfileDirectory
+    from app.modules.learning_loop.api import get_loop
+
+    def signals(db: Any, schools: Any) -> sources.LearningSignals:
+        loop = get_loop(db, schools)
+        return sources.LearningSignals(SchoolsProfileDirectory(schools),
+                                       get_b3(db, schools, loop).assignments, loop)
+
+    def answers(db: Any, schools: Any) -> sources.LoopAnswers:
+        return sources.LoopAnswers(get_loop(db, schools))
+
+    sources.bind(signals, answers, answers)
+
+
+_bind_early_warning()
 
 _dev = get_settings().env == "development"
 # The interactive docs list every admin and billing endpoint: only in development.

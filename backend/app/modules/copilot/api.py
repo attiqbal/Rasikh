@@ -301,6 +301,11 @@ def propose_job(class_id: UUID, body: JobIn, who: Me, svc: Svc, key: IdemKey,
         notes=body.notes)))
 
 
+@router.get("/classes/{class_id}/jobs")
+def my_jobs(class_id: UUID, who: Me, svc: Svc) -> list[dict[str, Any]]:
+    return _call(lambda: svc.my_jobs(who.user.id, class_id))
+
+
 @router.post("/jobs/{job_id}/sign-off")
 def sign_off_job(job_id: UUID, who: Me, svc: Svc, clock: Clock) -> dict[str, Any]:
     return job_json(_call(lambda: svc.sign_off_job(who.user.id, job_id, clock())))
