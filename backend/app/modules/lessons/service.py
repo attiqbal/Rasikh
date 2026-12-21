@@ -30,6 +30,7 @@ from sqlalchemy.orm import Session
 from app.modules.contracts.standards_tags import TagStore, tag_store
 from app.modules.exemptions.models import SUBJECTS as EXEMPTABLE
 from app.modules.exemptions.service import ExemptionsService, school_year_of
+from app.modules.lessons import simulations
 from app.modules.lessons import template as templates
 from app.modules.lessons.models import TITLE_MAX, ClassPlan, Lesson, LessonVersion, VersionResource
 from app.modules.library import cross_tags
@@ -215,7 +216,11 @@ class LessonsService:
             rids = s.get("resource_ids") or []
             if not isinstance(rids, list):
                 raise Refused("resource_ids is a list")
-            seen[code] = {"code": code, "minutes": minutes,
+            try:
+                sims = simulations.clean(s.get("simulations"))
+            except simulations.BadSimulation as e:
+                raise Refused(str(e)) from e
+            seen[code] = {"code": code, "minutes": minutes, "simulations": sims,
                           "teacher_notes": self._text(s.get("teacher_notes"), "teacher notes"),
                           "pupil_text": self._text(s.get("pupil_text"), "pupil text"),
                           "checks": checks, "resource_ids": [str(UUID(str(r))) for r in rids]}
@@ -346,6 +351,12 @@ class LessonsService:
             raise Refused(str(e)) from None
         v.template, v.title, v.language = tpl, self._title(title), self._language(language)
         v.sections = self._clean_sections(tpl, sections)
+        row = self._lesson(lesson_id)
+        for sec in v.sections:
+            for sim in sec["simulations"]:
+                src = simulations.SOURCES[sim["source"]]
+                if not self.access.school_on(src.setting, row.organisation_id):
+                    raise Refused(f"{src.name_en} simulations are switched off for this school")
         v.duration_minutes, v.cross_tags, v.updated_at = duration_minutes, cross, now
         self._attach(actor_id, v)
         self._set_tags(v, standard_ids)
@@ -536,8 +547,12 @@ class LessonsService:
                "published_at": v.published_at.isoformat() if v.published_at else None,
                "standards_status": self._standards_status(row.subject),
                "drafted_by": v.drafted_by}
+        allowed = {c for c, src in simulations.SOURCES.items()
+                    if self.access.school_on(src.setting, row.organisation_id)}
         if staff:
-            out |= {"sections": v.sections, "latest_version": row.latest_version,
+            out |= {"sections": [{**s, "simulation_embeds": simulations.embeds(
+                        s.get("simulations") or [], allowed)} for s in v.sections],
+                    "latest_version": row.latest_version,
                     "published_version": row.published_version,
                     "copied_from_version_id": str(row.copied_from_version_id)
                     if row.copied_from_version_id else None}
@@ -545,9 +560,11 @@ class LessonsService:
                 out["publish_problems"] = self.publish_problems(row, v)
         else:
             out["sections"] = [{"code": s["code"], "pupil_text": s.get("pupil_text"),
-                                "resource_ids": s.get("resource_ids", [])}
+                                "resource_ids": s.get("resource_ids", []),
+                                "simulation_embeds": simulations.embeds(
+                                    s.get("simulations") or [], allowed)}
                                for s in v.sections if s.get("pupil_text")
-                               or s.get("resource_ids")]
+                               or s.get("resource_ids") or s.get("simulations")]
         return out
 
     @staticmethod

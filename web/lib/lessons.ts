@@ -7,7 +7,13 @@ import { get, newKey, patch, post, put } from "@/lib/api";
 import type { Bi } from "@/lib/lesson-text";
 
 export type { Bi };
-export type PupilSection = { code: string; pupil_text: Bi | null; resource_ids: string[] };
+export type SimulationEmbed = {
+  source: "phet" | "geogebra"; source_name: { ar: string; en: string }; title: Bi | null;
+  url_ar: string; url_en: string;
+};
+export type PupilSection = {
+  code: string; pupil_text: Bi | null; resource_ids: string[]; simulation_embeds?: SimulationEmbed[];
+};
 export type ResourceSummary = { id: string; title: string; kind: "file" | "link" | "text"; language: string; version: number };
 export type PupilLessonItem = { id: string; title: string; language: string; subject: string; planned_for: string };
 export type PupilLesson = {

@@ -19,6 +19,8 @@ const csp = [
   `font-src 'self' data:${desmos}`,
   `connect-src 'self'${desmos}`,
   "worker-src 'self' blob:",
+  // Approved lesson simulations (D6): PhET and GeoGebra only, in sandboxed frames.
+  "frame-src https://phet.colorado.edu https://www.geogebra.org",
   "object-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
