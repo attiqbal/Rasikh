@@ -68,7 +68,7 @@ export default function PupilPrivacy({ params }: { params: Promise<{ id: string 
               {data.seen_by.map((s, i) => (
                 <tr key={i} className="border-t border-border">
                   <td className="py-1">{s.you ? t("b0.view.you") : t(`b0.role.${camelKey(s.role)}`)}</td>
-                  <td className="py-1">{s.what}</td>
+                  <td className="py-1">{whatLabel(t, s.what)}</td>
                   <td className="py-1">{when(s.last_at, locale)}{s.times > 1 ? ` · ${t("b0.view.times", { n: s.times })}` : ""}</td>
                 </tr>
               ))}
@@ -80,4 +80,12 @@ export default function PupilPrivacy({ params }: { params: Promise<{ id: string 
       <p className="text-sm text-muted-foreground">{t("b0.view.rights")}</p>
     </div>
   );
+}
+
+// The access log stores a code such as "b3.gradebook"; show its translated label, or "Other
+// records" for a code this screen does not know yet, never the raw code.
+function whatLabel(t: (key: string) => string, code: string): string {
+  const key = `b0.what.${code.replace(/[._]+(.)/g, (_m, c: string) => c.toUpperCase())}`;
+  const label = t(key);
+  return label === key ? t("b0.what.other") : label;
 }
