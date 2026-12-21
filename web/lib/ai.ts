@@ -70,7 +70,7 @@ export const camelKey = (s: string) => s.replace(/_([a-z])/g, (_, c: string) => 
 // Teacher copilot (design rule 6): drafts a teacher edits and keeps or throws away, and jobs that
 // run several drafts only after the teacher signs off. Nothing reaches pupils or families until
 // the teacher uses it themselves.
-export const DRAFT_KINDS = ["lesson_plan", "differentiated_task", "parent_message"] as const;
+export const DRAFT_KINDS = ["lesson_plan", "differentiated_task", "parent_message", "lesson_recap"] as const;
 export type DraftKind = (typeof DRAFT_KINDS)[number];
 export const JOB_TEMPLATES = ["lesson_and_task", "week_pack", "parent_week"] as const;
 export type JobTemplate = (typeof JOB_TEMPLATES)[number];

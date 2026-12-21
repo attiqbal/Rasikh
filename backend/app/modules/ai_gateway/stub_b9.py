@@ -97,6 +97,16 @@ def _copilot(user: str, lang: str) -> str:
                                                      "compares two examples.",
                  "success_criteria": ["I compared two examples",
                                       "I ended with a view and a reason"]}]}
+    elif kind == "lesson_recap":
+        if lang == "ar":
+            body = {"recap": f"تعلّمنا في هذا الدرس {topic}. الفكرة الأولى أن نقرأ السؤال بعناية، "
+                             "والثانية أن نشرح طريقتنا خطوة خطوة.",
+                    "try_this": "اكتب في ثلاث جمل ما تعلّمته، ثم حلّ مثالًا واحدًا."}
+        else:
+            body = {"recap": f"In this lesson we learned {topic}. First, read the question "
+                             "carefully. Second, explain your method step by step.",
+                    "try_this": "Write three sentences on what you learned, then solve one "
+                                "example."}
     else:
         if lang == "ar":
             body = {"message": f"تعلّمنا هذا الأسبوع {topic}. أحسن [name] في المشاركة، وخطوته "

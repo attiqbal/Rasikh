@@ -7,6 +7,9 @@ Three kinds of draft, each for a teacher to read, edit and use or throw away:
   criteria, so every pupil works on the same standard;
 - `parent_message`: a short, warm, learning-focused weekly message to families, from the
   teacher's own notes (design rule 9), in the parent's language.
+- `lesson_recap`: a short recap of a remote lesson during a closure (B8), for pupils and families
+  who missed it, from the teacher's notes on what was covered. The teacher edits it and saves it
+  on the session; only then do pupils see it.
 
 What goes to the model: the kind, language, grade, subject, the standards' codes and wording,
 and the teacher's notes with emails, links and long numbers masked. Never: pupil names or ids,
@@ -25,8 +28,9 @@ from app.modules.ai_gateway import quality
 from app.modules.ai_gateway.feedback_drafts import mask_work
 from app.modules.ai_gateway.provider import AIProvider, ProviderError, ProviderRequest
 
-PROMPT_VERSION = "copilot-v2"  # v2: fixed level codes, one retry on the wrong language
-KINDS = ("lesson_plan", "differentiated_task", "parent_message")
+# v2: fixed level codes, one retry on the wrong language. v3: lesson recaps for closure lessons.
+PROMPT_VERSION = "copilot-v3"
+KINDS = ("lesson_plan", "differentiated_task", "parent_message", "lesson_recap")
 ROSENSHINE = ("review", "small_steps", "worked_example", "check_everyone",
               "independent_practice")
 OPTIONAL_SECTIONS = ("guided_practice",)
@@ -45,6 +49,8 @@ LEVEL_ALIASES = {
 MAX_NOTES_CHARS = 2000
 MAX_OUTPUT_TOKENS = 1600
 MAX_PARENT_WORDS = 140
+MAX_RECAP_WORDS = 170
+MAX_RECAP_CHARS = 1400  # under B8's 1,500-character recap field
 NAME_PLACEHOLDER = "[name]"
 
 _COMMON = (
@@ -80,6 +86,14 @@ SYSTEMS = {
         "home. Refer to the pupil only as [name]. Warm, plain, under 120 words. No marks, no "
         "comparisons with other pupils, no worries the notes do not state.\n" + _COMMON +
         "Reply as JSON: {\"message\": string, \"home_tip\": string}."),
+    "lesson_recap": (
+        "You draft a short recap of a remote lesson, for pupils (and their families) who missed "
+        "it or want to look back, for the teacher to edit and approve. From the teacher's notes "
+        "only: what the lesson was about, the two or three key points in plain words a pupil of "
+        "the grade can read, and one short thing to try (a question to answer or a task of a "
+        "few minutes). Speak to the whole class; never name or describe any pupil. Under 150 "
+        "words.\n" + _COMMON +
+        "Reply as JSON: {\"recap\": string, \"try_this\": string}."),
 }
 
 SCHEMAS: dict[str, dict[str, Any]] = {
@@ -106,6 +120,10 @@ SCHEMAS: dict[str, dict[str, Any]] = {
         "type": "object",
         "properties": {"message": {"type": "string"}, "home_tip": {"type": "string"}},
         "required": ["message", "home_tip"], "additionalProperties": False},
+    "lesson_recap": {
+        "type": "object",
+        "properties": {"recap": {"type": "string"}, "try_this": {"type": "string"}},
+        "required": ["recap", "try_this"], "additionalProperties": False},
 }
 
 
@@ -171,6 +189,8 @@ def check_draft(raw: str, b: CopilotBrief) -> tuple[dict[str, Any], str]:
             return _lesson(body, b.language)
         if b.kind == "differentiated_task":
             return _versions(body, b.language)
+        if b.kind == "lesson_recap":
+            return _recap(body, b.language)
         return _parent(body, b.language)
     except (KeyError, TypeError, AttributeError) as exc:
         raise ValueError("unreadable") from exc
@@ -229,6 +249,19 @@ def _parent(body: dict[str, Any], lang: str) -> tuple[dict[str, Any], str]:
         raise ValueError("too_long")
     _ok(msg + "\n" + tip, lang)
     return {"message": msg, "home_tip": tip}, f"{msg}\n\n{tip}"
+
+
+def _recap(body: dict[str, Any], lang: str) -> tuple[dict[str, Any], str]:
+    recap, task = str(body["recap"]).strip(), str(body["try_this"]).strip()
+    if not recap or not task:
+        raise ValueError("incomplete")
+    text = f"{recap}\n\n{task}"
+    if len(text.split()) > MAX_RECAP_WORDS or len(text) > MAX_RECAP_CHARS:
+        raise ValueError("too_long")
+    if NAME_PLACEHOLDER in text:
+        raise ValueError("names_a_pupil")  # a recap is for the whole class
+    _ok(text, lang)
+    return {"recap": recap, "try_this": task}, text
 
 
 def draft(provider: AIProvider, b: CopilotBrief) -> CopilotOutcome:

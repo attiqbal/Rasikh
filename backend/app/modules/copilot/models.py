@@ -187,8 +187,8 @@ class CopilotDraft(Base):
     __tablename__ = "copilot_drafts"
     __table_args__ = (
         UniqueConstraint("teacher_id", "client_key", name="uq_copilot_drafts_client_key"),
-        CheckConstraint("kind in ('lesson_plan','differentiated_task','parent_message')",
-                        name="kind"),
+        CheckConstraint("kind in ('lesson_plan','differentiated_task','parent_message',"
+                        "'lesson_recap')", name="kind"),
         CheckConstraint("status in ('refused','failed','draft','used','discarded')",
                         name="status"),
     )

@@ -249,7 +249,7 @@ def consent(class_id: UUID, pupil_id: UUID, who: Me, svc: Svc) -> dict[str, Any]
 # ---- teacher copilot --------------------------------------------------------------------------
 
 class DraftIn(BaseModel):
-    kind: Literal["lesson_plan", "differentiated_task", "parent_message"]
+    kind: Literal["lesson_plan", "differentiated_task", "parent_message", "lesson_recap"]
     language: Literal["ar", "en"]
     subject: str = Field(min_length=2, max_length=32)
     standard_ids: list[UUID] = Field(default_factory=list, max_length=8)
