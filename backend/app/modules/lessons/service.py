@@ -88,6 +88,7 @@ class TaughtStandard:
     taught_on: date
     lesson_id: UUID
     plan_id: UUID
+    subject: str = ""
 
 
 @dataclass
@@ -751,7 +752,8 @@ class LessonsService:
             .order_by(ClassPlan.planned_for))
         out = []
         for p in rows:
-            out += [TaughtStandard(sid, p.planned_for, p.lesson_id, p.id)
+            subject = self._lesson(p.lesson_id).subject
+            out += [TaughtStandard(sid, p.planned_for, p.lesson_id, p.id, subject)
                     for sid in self.standard_ids(p.version_id)]
         return out
 

@@ -59,6 +59,20 @@ def _bind_b9_tasks() -> None:
 
 _bind_b9_tasks()
 
+
+def _bind_retrieval_lessons() -> None:
+    """Weekly retrieval also reads lessons planned for the class (B2). Bound here so B3 and B2
+    do not import each other."""
+    from app.modules.lessons.api import get_lessons
+    from app.modules.library.api import get_library
+    from app.modules.retrieval.service import LessonsTaught, bind_source
+
+    bind_source(lambda db, schools: LessonsTaught(
+        get_lessons(db, schools, get_library(db, schools))))
+
+
+_bind_retrieval_lessons()
+
 _dev = get_settings().env == "development"
 # The interactive docs list every admin and billing endpoint: only in development.
 app = FastAPI(title="Examutor API", version="0.1.0",
