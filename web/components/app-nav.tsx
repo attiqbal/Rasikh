@@ -80,7 +80,13 @@ export function AppHeader() {
             </a>
           ))}
         </nav>
-        <AccountMenu student={student} />
+        <div className="flex items-center gap-1">
+          {/* WCAG 2.2 SC 3.2.6: help in the same place on every signed-in screen. */}
+          <a href="/how-it-works" className="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-medium hover:bg-[#333]">
+            {t("nav.helpShort")}
+          </a>
+          <AccountMenu student={student} />
+        </div>
       </div>
     </header>
   );

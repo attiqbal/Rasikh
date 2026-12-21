@@ -39,7 +39,7 @@ accessibility failure.
 | 2.4.11 Focus Not Obscured (Minimum) | Met after fix 4 | Recheck when B12 changes the header or tab bar. |
 | 2.5.7 Dragging Movements | Met | No drag-only interaction today. B12's ink canvas and any reorder lists must offer a tap or keyboard alternative. |
 | 2.5.8 Target Size (Minimum) | Met | Buttons and links are 40 to 44 px tall (`min-h-10`, `min-h-11`); axe's `target-size` rule now runs. |
-| 3.2.6 Consistent Help | Partly met | Public pages have Contact in the same place in the footer. Signed-in pages have no help link in a fixed place. Handed to B12: one help entry in the same spot of the app shell on every screen. |
+| 3.2.6 Consistent Help | Met (21 Dec 2026) | Public pages have Contact in the same place in the footer. Signed-in pages have a Help link in the same spot of the app header on every screen (hidden only during a timed exam). |
 | 3.3.7 Redundant Entry | Met | No flow asks for the same information twice in one process. B4 (SSO) and B5 (forms) must keep it so. |
 | 3.3.8 Accessible Authentication (Minimum) | Met | Email and password fields allow paste and password managers (`autoComplete`); no puzzle or CAPTCHA. Pupils sign in with a school-issued username and secret that can be pasted; B4 adds SSO, which removes the memory test entirely. |
 
