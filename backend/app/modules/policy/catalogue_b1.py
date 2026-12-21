@@ -46,7 +46,7 @@ MINUTES_RULES = register(SettingDef(
 # ---- attendance (LIC-6, Law 25 of 2001 on compulsory education) ----
 # On by default (Atif, 21 Dec 2026, decision D3): every school gets registers and absence notices
 # from day one. A school that keeps its register in its own information system switches it off,
-# so Rasikh never holds half a register. While it is on, the school gets the absence-notice workflow:
+# so Rasikh never holds half a register. While on, the school gets the absence-notice workflow:
 # the guardian is told when a child is absent without excuse, and, if it continues, a ministry
 # notice is logged as due for the school to send. Day counts pending a Qatar lawyer's reading.
 ATTENDANCE = register(SettingDef(
