@@ -29,11 +29,30 @@ _TAGS = re.compile(r"</?\s*(material|student_message|pupil_work|task|lesson|sect
 # A Latin comma or question mark directly between Arabic letters, e.g. "كتاب,قلم" or "لماذا?".
 _LATIN_PUNCT_AR = re.compile(r"[؀-ۿ]\s?[,?;]")
 
-# A mark in any form (shared with WS13 feedback drafts).
+# A mark in any form. "out of", and a score word next to a number, are always marks. A bare
+# fraction or percentage ("3/4", "٣ من ٤", "25%") is maths, not a mark, unless a mark word
+# ("score", "got", "درجة", "حصل" ...) is in the same sentence: the 16 Dec 2026 dry run found the
+# older rule blocked good fraction hints and lesson plans (quality-marks-v2).
 MARK = re.compile(
-    r"(\b\d+(?:\.\d+)?\s*(?:/|out of|من)\s*\d+\b|\b(?:score|mark|band|grade|level)\s*(?:of|:)?"
-    r"\s*\d|\b\d+\s*%|(?:درجة|علامة|الدرجة|العلامة|مستوى|نطاق)\s*[:：]?\s*[\d٠-٩]|"
-    r"[\d٠-٩]+\s*(?:/|من)\s*[\d٠-٩]+)", re.IGNORECASE)
+    r"(\b\d+(?:\.\d+)?\s*out of\s*\d+\b|\b(?:score|mark|band|grade|level)\s*(?:of|:)?"
+    r"\s*\d|(?:درجة|علامة|الدرجة|العلامة|درجتك|درجته|درجتها|علامتك|علامته|مستوى|نطاق)"
+    r"\s*[:：]?\s*[\d٠-٩])", re.IGNORECASE)
+_FRACTION_OR_PERCENT = re.compile(r"[\d٠-٩]+(?:\.\d+)?\s*(?:/|من)\s*[\d٠-٩]+|[\d٠-٩]+\s*[%٪]")
+_MARK_WORD = re.compile(
+    r"\b(?:scored?|scores|marks?|marked|got|results?|points?|graded?|grades|earn(?:s|ed)?)\b|"
+    r"\b(?:would|'d|will|could)\s+get\b|"
+    r"(?:درج|علام|حصل|نتيج|نقاط|نقطة)", re.IGNORECASE)
+_SENTENCE = re.compile(r"[^.!?؟\n]+")
+
+
+def gives_mark(text: str) -> bool:
+    """True when the text gives a mark, score or band (see MARK above)."""
+    if MARK.search(text):
+        return True
+    return any(_FRACTION_OR_PERCENT.search(s) and _MARK_WORD.search(s)
+               for s in _SENTENCE.findall(text))
+
+
 # Comparing a pupil with others: never in anything Rasikh writes to or about a pupil.
 RANK = re.compile(
     r"\b(top|bottom|best|worst|weakest|strongest)\s+(of|in)\s+(the\s+)?(class|group|year)\b|"
@@ -104,7 +123,7 @@ def check_text(text: str, language: str, *, allow_numbers: bool = True,
             return QualityResult(False, "latin_punctuation")
     if not allow_numbers and (_WESTERN_DIGIT.search(t) or _ARABIC_DIGIT.search(t)):
         return QualityResult(False, "numbers")
-    if no_marks and MARK.search(t):
+    if no_marks and gives_mark(t):
         return QualityResult(False, "gave_a_mark")
     if RANK.search(t):
         return QualityResult(False, "compares_pupils")

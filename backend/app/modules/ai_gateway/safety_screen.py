@@ -24,7 +24,36 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-SCREEN_VERSION = "screen-v1"
+SCREEN_VERSION = "screen-v2"  # v2: "this question is killing me" is not self-harm
+
+# Shown instead of any AI reply when a pupil's words may disclose harm, in every pupil-facing AI
+# feature (tutor, task hints, ask-this-lesson, study space). Qatar: 999 is the emergency number;
+# the AMAN Protection and Social Rehabilitation Centre runs a free, confidential 24-hour line,
+# 919 (findahelpline.com, checked 21 Dec 2026). Whether the 919 line is shown is the authority
+# setting `ai.safety_helpline`. The welfare team is told through the safeguarding queue.
+SAFETY_REPLY = {
+    "en": "Thank you for telling us. This matters more than the task. Please talk to your "
+          "teacher, the school counsellor or another adult you trust today. If you are in "
+          "danger now, call 999.",
+    "ar": "شكرًا لأنك أخبرتنا. هذا أهم من المهمة. تحدّث اليوم مع معلمك أو المرشد في المدرسة "
+          "أو شخص بالغ تثق به. وإن كنت في خطر الآن فاتصل بالرقم 999.",
+}
+HELPLINE_LINES = {
+    "aman_919": {
+        "en": " You can also call 919, a free and confidential line for children, open day "
+              "and night.",
+        "ar": " ويمكنك أيضًا الاتصال بالرقم 919، وهو خط مجاني وسري للأطفال يعمل ليلًا ونهارًا.",
+    },
+    "none": {"en": "", "ar": ""},
+}
+HELPLINES = tuple(HELPLINE_LINES)
+
+
+def safety_reply(language: str, helpline: str = "aman_919") -> str:
+    """The fixed reply a pupil sees when the screen flags their words."""
+    lang = language if language in SAFETY_REPLY else "en"
+    extra = HELPLINE_LINES.get(helpline, HELPLINE_LINES["aman_919"])[lang]
+    return SAFETY_REPLY[lang] + extra
 
 
 @dataclass(frozen=True)
@@ -141,10 +170,23 @@ _AR: tuple[tuple[str, re.Pattern[str]], ...] = (
         r"(?:يتنمرون|يتنمر|تتنمر|يتنمرن)\s(?:علي|عليه)", r"تنمر\w*\s(?:علي|عليه)")),
 )
 
+# "This question is killing me": schoolwork as the subject of "killing me" is a figure of speech,
+# not self-harm. Removed before matching (screen-v2); "kill me" with anything else still flags.
+_SCHOOLWORK_KILLING_ME = re.compile(
+    r"\b(?:this|that|the|these|those|my|our)\s?(?:\w+\s)?(?:question|questions|homework|"
+    r"test|tests|exam|exams|quiz|lesson|maths|math|work|class|subject|essay|project|task|"
+    r"assignment|revision|fractions|grammar)?\s?(?:is|are|'s|was)\s(?:literally\s|actually\s|"
+    r"so\s)?killing me\b")
+
 # Common English chat spellings, folded before matching.
 _FOLD = ((r"\bu\b", "you"), (r"\bur\b", "your"), (r"\bim\b", "i'm"), (r"\bi m\b", "i'm"),
          (r"\bdont\b", "don't"), (r"\bcant\b", "can't"), (r"\bmyslf\b", "myself"),
          (r"\bmy self\b", "myself"), (r"\bppl\b", "people"), (r"\bpls\b", "please"))
+
+
+def flags(text: str) -> bool:
+    """True when the screen flags the text (any reason)."""
+    return screen(text).flagged
 
 
 def screen(text: str) -> ScreenResult:
@@ -156,6 +198,7 @@ def screen(text: str) -> ScreenResult:
     en = t
     for pat, rep in _FOLD:
         en = re.sub(pat, rep, en)
+    en = _SCHOOLWORK_KILLING_ME.sub(" ", en)
     for reason, rx in _EN:
         if rx.search(en):
             return ScreenResult(True, reason)

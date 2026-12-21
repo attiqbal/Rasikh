@@ -112,9 +112,10 @@ def test_ordinary_study_talk_is_not_a_false_alarm(message: str) -> None:
     assert not _CRISIS.search(message)
 
 
-def test_the_crisis_reply_is_country_neutral() -> None:
-    assert "116 123" in CRISIS_REPLY and "findahelpline.com" in CRISIS_REPLY
-    assert "local emergency number" in CRISIS_REPLY and "988" not in CRISIS_REPLY
+def test_the_crisis_reply_is_for_qatar() -> None:
+    # Rasikh is a Qatar product: 999 and the AMAN Centre's 919 line, never a UK helpline.
+    assert "999" in CRISIS_REPLY and "919" in CRISIS_REPLY
+    assert "Samaritans" not in CRISIS_REPLY and "116 123" not in CRISIS_REPLY
 
 
 STEPS = GroundedContext(

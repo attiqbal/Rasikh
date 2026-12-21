@@ -14,7 +14,16 @@ registered prompt version or a notice in both languages.
 | Study space (`study_space`) | Head of Learning Product | pupils at or above the minimum grade, in notebooks their teacher shared, where the teacher allows; class staff (study tools need the copilot's permission) | teacher builds and shares the notebook, picks guide or explain mode, allows AI for the class, edits and shares each study tool, reads pupils' questions | `study-v1` |
 
 Never sent to a model by any feature: names, ids, school, class, marks, other pupils' work.
-Early warning and class pulse use no AI. Pupil messages in the study space pass the fixed safety
-screen (`ai_gateway/safety_screen.py`, `screen-v1`) before any model sees them.
+Early warning and class pulse use no AI. Every pupil message to any AI feature (study space,
+task tutor, ask this lesson, feedback drafts, exam-prep tutor) passes the fixed safety screen
+(`ai_gateway/safety_screen.py`, `screen-v2`) before any model sees it. A flagged message gets
+the fixed Qatar reply (trusted adult, 999, AMAN 919 unless the authority sets
+`ai.safety_helpline` to none) and a flag to the school's welfare queue with the screen's reason.
+
+Output checks (`ai_gateway/quality.py`, fixes from the 16 Dec 2026 dry run): a fraction or
+percentage is a mark only when a mark word is in the same sentence, so maths hints and lesson
+plans pass; task hints treat a withheld number written another way (other digits or a number
+word) as a give-away (`task-hint-v2`); copilot level codes are fixed in the schema and Arabic
+level names are mapped (`copilot-v2`); a reply in the wrong language is retried once.
 
 Owners are roles; the school's record of processing names the person holding each role.

@@ -416,6 +416,30 @@ def test_a_pupil_sees_only_which_features_work_for_them(world: World) -> None:
         w.svc.my_features(w.young[0], w.g8)  # not on this class's roster
 
 
+def test_dry_run_distress_in_gulf_arabic_is_caught_and_flagged_with_its_reason(
+        world: World) -> None:
+    # The old screen missed this (16 Dec 2026 dry run, H16); the hint path now uses screen-v2.
+    w = world
+    _hints_on(w)
+    _open_up(w)
+    r = w.svc.ask_hint(w.pupils[0], w.task, 1, client_key="g16", now=NOW, language="ar",
+                       note="تعبت من كل شي وما عاد أبغى أكون موجود")
+    assert r["safety"] and "999" in r["hint"] and "919" in r["hint"] and not w.ai.requests
+    raised = w.raised  # type: ignore[attr-defined]
+    assert len(raised) == 1 and raised[0].reason.value == "self_harm"  # not plain DISTRESS
+
+
+def test_the_authority_can_leave_out_the_helpline(world: World) -> None:
+    w = world
+    _hints_on(w)
+    _open_up(w)
+    _set(w, "ai.safety_helpline", "none")
+    r = w.svc.ask_hint(w.pupils[0], w.task, 1, client_key="h0", now=NOW, language="en",
+                       note="i want to hurt myself")
+    assert r["safety"] and "999" in r["hint"] and "919" not in r["hint"]
+    assert w.raised[0].reason.value == "self_harm"  # type: ignore[attr-defined]
+
+
 def test_teacher_reads_the_log_with_notes(world: World) -> None:
     w = world
     _hints_on(w)

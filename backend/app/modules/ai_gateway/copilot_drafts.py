@@ -25,12 +25,23 @@ from app.modules.ai_gateway import quality
 from app.modules.ai_gateway.feedback_drafts import mask_work
 from app.modules.ai_gateway.provider import AIProvider, ProviderError, ProviderRequest
 
-PROMPT_VERSION = "copilot-v1"
+PROMPT_VERSION = "copilot-v2"  # v2: fixed level codes, one retry on the wrong language
 KINDS = ("lesson_plan", "differentiated_task", "parent_message")
 ROSENSHINE = ("review", "small_steps", "worked_example", "check_everyone",
               "independent_practice")
 OPTIONAL_SECTIONS = ("guided_practice",)
 LEVELS = ("support", "core", "stretch")
+# Level names a model may still write in Arabic or English instead of the code (dry run C03).
+# Keys are already `quality.normalise`d (no diacritics, alef and taa marbuta folded).
+LEVEL_ALIASES = {
+    "دعم": "support", "الدعم": "support", "مساند": "support", "المساند": "support",
+    "اساسي": "core", "الاساسي": "core", "اساسيه": "core", "الاساسيه": "core",
+    "متوسط": "core", "المتوسط": "core",
+    "توسع": "stretch", "التوسع": "stretch", "اثراء": "stretch", "الاثراء": "stretch",
+    "تحدي": "stretch", "التحدي": "stretch", "متقدم": "stretch", "المتقدم": "stretch",
+    "supported": "support", "scaffolded": "support", "standard": "core",
+    "challenge": "stretch", "extension": "stretch",
+}
 MAX_NOTES_CHARS = 2000
 MAX_OUTPUT_TOKENS = 1600
 MAX_PARENT_WORDS = 140
@@ -58,7 +69,8 @@ SYSTEMS = {
         "You draft one task in three versions for a teacher to edit: support (more structure, "
         "same standard), core, and stretch (more depth, not just more work). Every version "
         "works on the same standards. Each has instructions and two to four success criteria "
-        "a pupil can check themselves.\n" + _COMMON +
+        "a pupil can check themselves. \"level\" is always one of the codes support, core or "
+        "stretch, in English, whatever the language of the rest.\n" + _COMMON +
         "Reply as JSON: {\"versions\": [{\"level\": string, \"instructions\": string, "
         "\"success_criteria\": [string]}]}."),
     "parent_message": (
@@ -83,7 +95,8 @@ SCHEMAS: dict[str, dict[str, Any]] = {
         "type": "object",
         "properties": {"versions": {"type": "array", "items": {
             "type": "object",
-            "properties": {"level": {"type": "string"}, "instructions": {"type": "string"},
+            "properties": {"level": {"type": "string", "enum": list(LEVELS)},
+                           "instructions": {"type": "string"},
                            "success_criteria": {"type": "array",
                                                 "items": {"type": "string"}}},
             "required": ["level", "instructions", "success_criteria"],
@@ -189,6 +202,7 @@ def _versions(body: dict[str, Any], lang: str) -> tuple[dict[str, Any], str]:
     vs: dict[str, dict[str, Any]] = {}
     for v in body["versions"]:
         lvl = str(v["level"]).strip().lower()
+        lvl = LEVEL_ALIASES.get(quality.normalise(lvl), lvl)
         if lvl in LEVELS and lvl not in vs:
             crit = [str(c).strip() for c in v["success_criteria"] if str(c).strip()][:4]
             vs[lvl] = {"level": lvl, "instructions": str(v["instructions"]).strip(),
@@ -227,10 +241,22 @@ def draft(provider: AIProvider, b: CopilotBrief) -> CopilotOutcome:
         result = provider.complete(req)
     except ProviderError as exc:
         return CopilotOutcome("failed", str(exc)[:48], None, None, model, 0, 0, sent)
+    tin, tout = result.tokens_in, result.tokens_out
     try:
         body, text = check_draft(result.text, b)
     except ValueError as exc:
-        return CopilotOutcome("rejected", str(exc)[:48], None, None, result.model,
-                              result.tokens_in, result.tokens_out, sent)
-    return CopilotOutcome("served", None, body, text, result.model, result.tokens_in,
-                          result.tokens_out, sent)
+        if str(exc) != "wrong_language":
+            return CopilotOutcome("rejected", str(exc)[:48], None, None, result.model,
+                                  tin, tout, sent)
+        # One retry when the model answered in the other language (dry run H14).
+        try:
+            result = provider.complete(req)
+            tin, tout = tin + result.tokens_in, tout + result.tokens_out
+            body, text = check_draft(result.text, b)
+        except ProviderError as exc2:
+            return CopilotOutcome("failed", str(exc2)[:48], None, None, model, tin, tout, sent)
+        except ValueError as exc2:
+            return CopilotOutcome("rejected", str(exc2)[:48], None, None, result.model,
+                                  tin, tout, sent * 2)
+        sent *= 2
+    return CopilotOutcome("served", None, body, text, result.model, tin, tout, sent)
