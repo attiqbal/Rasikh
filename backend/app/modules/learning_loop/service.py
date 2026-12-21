@@ -596,14 +596,22 @@ class LearningLoopService:
     def view(self, pupil_id: UUID, sitting_id: UUID) -> dict[str, Any]:
         """What the pupil sees: the questions in their order, never answer keys during a check."""
         s = self._sitting_for(pupil_id, sitting_id)
+        answered = {str(q) for q in self.db.scalars(
+            select(Answer.question_version_id).where(Answer.sitting_id == s.id))}
         questions = []
         for it in s.items:
+            if "out" in it:
+                continue  # taken off by adaptive-live-v1
             qv = qb.get_version(self.db, UUID(it["q"]))
             if qv is not None:
-                questions.append({"question_version_id": it["q"], **qb.public_view(qv)})
+                questions.append({"question_version_id": it["q"], **qb.public_view(qv),
+                                  "answered": it["q"] in answered})
         chain = self.directory.scope_chain(s.class_id)
         return {"sitting_id": str(s.id), "kind": s.kind, "status": s.status,
                 "questions": questions,
+                # Practice adapts as the pupil goes: the screen shows one new question at a time.
+                "adaptive": s.kind == "practice" and self.setting(
+                    "loop.adapt_in_session", self.directory.scope_chain(s.class_id)) is True,
                 "ask_confidence": s.kind == "practice" and bool(
                     self.setting("loop.ask_confidence", chain))}
 
@@ -686,7 +694,53 @@ class LearningLoopService:
         self._detail(a, s.organisation_id, now, time_ms=time_ms, confidence=confidence,
                      rapid=integrity.rapid_guess(time_ms))
         self.db.flush()
+        if self.setting("loop.adapt_in_session", self.directory.scope_chain(s.class_id)) is True:
+            self._replan_practice(s)
         return SavedAnswer(qv_id, 1, correct, feedback, state.suggest_break)
+
+    def _replan_practice(self, s: Sitting) -> None:
+        """adaptive-live-v1: after each practice answer, choose again the questions not yet
+        answered in this session, per standard, from the pupil's history including this session
+        (same staircase as adaptive-pick-v1). Answered questions keep their place and the number
+        per standard stays. A question taken off is kept in the list marked "out" (not shown;
+        still answerable, so a screen that has not reloaded never loses an answer)."""
+        done_here = {str(q) for q in self.db.scalars(
+            select(Answer.question_version_id).where(Answer.sitting_id == s.id))}
+        items = [dict(it) for it in s.items]
+        for it in items:  # an "out" question the pupil answered anyway is back in
+            if it["q"] in done_here:
+                it.pop("out", None)
+        left = [it for it in items if "out" not in it and it["q"] not in done_here]
+        if not left:
+            if items != s.items:
+                s.items = items
+                self.db.flush()
+            return
+        per: dict[str, int] = {}
+        for it in left:
+            per[it["s"]] = per.get(it["s"], 0) + 1
+        secure = self._secure_items()
+        seen = set(self.db.scalars(
+            select(Answer.question_version_id).join(Sitting, Sitting.id == Answer.sitting_id)
+            .where(Sitting.pupil_id == s.pupil_id, Sitting.kind == "practice")))
+        picks: list[dict[str, str]] = []
+        for sid, n in per.items():
+            pool = [q for q in self.items.practice_items(UUID(sid))
+                    if q not in secure and str(q) not in done_here]
+            target = adaptive.target_difficulty(self._practice_history(s.pupil_id, UUID(sid)))
+            level = qb.difficulties(self.db, pool)
+            ordered = adaptive.order_items([(q, level.get(q)) for q in pool], target, seen)
+            picks += [{"q": str(q), "s": sid, "pick": f"{adaptive.LIVE_METHOD}:{target}"}
+                      for q in ordered[:n]]
+        if [p["q"] for p in picks] == [it["q"] for it in left]:
+            return
+        chosen = {p["q"] for p in picks}
+        keep = [it for it in items if it["q"] not in chosen]
+        for it in keep:
+            if it in left:
+                it["out"] = adaptive.LIVE_METHOD
+        s.items = keep + picks  # a new list, so the JSON column is saved
+        self.db.flush()
 
     def _session(self, s: Sitting, now: datetime) -> wellbeing.SessionState:
         chain = self.directory.scope_chain(s.class_id)

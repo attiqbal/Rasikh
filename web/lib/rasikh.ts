@@ -23,7 +23,12 @@ export type Question = {
   question_version_id: string; stem?: string; stimulus?: string; options?: string[];
   answer_type: string; unreviewed?: boolean;
 };
-export type SittingView = { sitting_id: string; kind: string; status: string; questions: Question[]; ask_confidence: boolean };
+// `answered` and `adaptive` (practice that picks each next question from the answers so far,
+// adaptive-live-v1) were added 21 Dec 2026; older servers leave them out.
+export type SittingView = {
+  sitting_id: string; kind: string; status: string; questions: (Question & { answered?: boolean })[];
+  ask_confidence: boolean; adaptive?: boolean;
+};
 export type Saved = {
   question_version_id: string; revision: number; is_correct: boolean | null;
   feedback: { correct_answer?: string; explanation?: string } | null; suggest_break: boolean;

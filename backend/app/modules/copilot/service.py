@@ -398,6 +398,13 @@ class CopilotService:
         self.db.flush()
         return _turn_json(turn)
 
+    def my_features(self, pupil_id: UUID, class_id: UUID) -> dict[str, bool]:
+        """Which pupil AI features this pupil may use in this class right now, so screens show
+        only what works (the reasons stay with staff)."""
+        self._require_pupil(pupil_id, class_id)
+        return {f.value: self._decide(class_id, pupil_id, f).allowed
+                for f in (AiFeature.TASK_TUTOR, AiFeature.ASK_LESSON, AiFeature.STUDY_SPACE)}
+
     def my_hints(self, pupil_id: UUID, assignment_id: UUID, now: datetime) -> dict[str, Any]:
         """The pupil's own hints so far on a task, and the next level they may ask for."""
         task = self.tasks.task_for_pupil(assignment_id, pupil_id, now)

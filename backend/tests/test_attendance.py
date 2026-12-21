@@ -35,9 +35,11 @@ def _absent(svc: AttendanceService, w: W, days: list[date], status: str = "absen
             MarkIn(w.pupils[0], status), MarkIn(w.pupils[1], "present")], NOW)
 
 
-def test_off_by_default_and_tables_classified(w: W) -> None:  # noqa: F811
+def test_on_by_default_a_school_can_switch_off_and_tables_classified(w: W) -> None:  # noqa: F811
     svc = _svc(w)
     w.schools.assign_teacher(w.actor(w.admin), w.class_a, w.teacher.email)
+    svc.register(w.actor(w.teacher), w.class_a, DAYS[0])  # D3: on from day one
+    _set(w, "attendance.enabled", Level.SCHOOL, w.school, False)
     with pytest.raises(Refused) as e:
         svc.register(w.actor(w.teacher), w.class_a, DAYS[0])
     assert e.value.code == "attendance_off"
@@ -122,6 +124,8 @@ def test_register_over_http(w: W, client: TestClient, session: Session) -> None:
     w.schools.assign_teacher(w.actor(w.admin), w.class_a, w.teacher.email)
     h = _staff_login(client, session, w.teacher.id)
     url = f"/api/v1/attendance/classes/{w.class_a}/days/2026-10-04"
+    assert client.get(url, headers=h).status_code == 200  # on by default (D3)
+    _set(w, "attendance.enabled", Level.SCHOOL, w.school, False)
     r = client.get(url, headers=h)
     assert r.status_code == 422 and r.json()["detail"]["code"] == "attendance_off"
     _set(w, "attendance.enabled", Level.SCHOOL, w.school, True)

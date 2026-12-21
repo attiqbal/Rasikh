@@ -224,3 +224,56 @@ def test_switching_pathways_off_and_pdppl_erase(pw: W) -> None:
     _set(pw.w, "pathways.enabled", Level.SCHOOL, base.SCHOOL, False)
     with pytest.raises(Refused):
         pw.svc.my_pathway(pupil, base.CLASS, "arabic", NOW)
+
+
+def _live_practice(pw: W, pupil: uuid.UUID, sid: uuid.UUID, key: str):  # type: ignore[no-untyped-def]
+    for d in (1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7):
+        pw.svc.standards.s.link_item(_item(pw.db, f"live {key} {d}", difficulty=d), [sid])
+    a = pw.w.loop.assign_practice(pw.w.teacher, base.CLASS, [sid], opens_at=NOW,
+                                  closes_at=NOW + timedelta(days=2), client_key=f"live-{key}",
+                                  now=NOW + timedelta(hours=1))
+    return pw.w.loop.start(pupil, a.id, NOW + timedelta(hours=2), client_key=f"live-s-{key}")
+
+
+def test_practice_adapts_question_by_question_within_a_session(pw: W) -> None:
+    # Outcome 3 (adaptive materials): two wrong answers make the rest of the session easier,
+    # in the same session (adaptive-live-v1); answered questions keep their place.
+    pupil, sid = pw.w.pupils[1], pw.w.standards[3]
+    s = _live_practice(pw, pupil, sid, "a")
+    start = int(s.items[0]["pick"].split(":")[1])
+    for i in range(2):
+        shown = [q for q in pw.w.loop.view(pupil, s.id)["questions"] if not q["answered"]]
+        pw.w.loop.answer(pupil, s.id, uuid.UUID(shown[0]["question_version_id"]), "C",
+                         revision=1, now=NOW + timedelta(hours=2, minutes=1 + i), time_ms=30_000)
+    v = pw.w.loop.view(pupil, s.id)
+    assert v["adaptive"] is True
+    live = [it for it in s.items if "out" not in it and it["pick"].startswith("adaptive-live-v1:")]
+    targets = {int(it["pick"].split(":")[1]) for it in live}
+    assert live and max(targets) < start and min(targets) == max(1, start - 2), (start, targets)
+    assert start > 1  # so the session really moved
+    assert [q["answered"] for q in v["questions"]][:2] == [True, True]
+    assert len(v["questions"]) == len([it for it in s.items if "out" not in it])
+
+
+def test_a_question_taken_off_can_still_be_answered_and_checks_never_adapt(pw: W) -> None:
+    pupil, sid = pw.w.pupils[2], pw.w.standards[3]
+    s = _live_practice(pw, pupil, sid, "b")
+    first = [it["q"] for it in s.items]
+    pw.w.loop.answer(pupil, s.id, uuid.UUID(first[0]), "C", revision=1,
+                     now=NOW + timedelta(hours=2, minutes=1), time_ms=30_000)
+    out = [it["q"] for it in s.items if "out" in it]
+    if out:  # a screen that had not reloaded answers a question that was taken off
+        saved = pw.w.loop.answer(pupil, s.id, uuid.UUID(out[0]), "A", revision=1,
+                                 now=NOW + timedelta(hours=2, minutes=2), time_ms=30_000)
+        assert saved.is_correct is True
+        assert all("out" not in it for it in s.items if it["q"] == out[0])
+
+
+def test_teachers_can_keep_the_starting_order(pw: W) -> None:
+    pupil, sid = pw.w.pupils[0], pw.w.standards[3]
+    _set(pw.w, "loop.adapt_in_session", Level.SCHOOL, base.SCHOOL, False)
+    s = _live_practice(pw, pupil, sid, "c")
+    before = [dict(it) for it in s.items]
+    pw.w.loop.answer(pupil, s.id, uuid.UUID(before[0]["q"]), "C", revision=1,
+                     now=NOW + timedelta(hours=2, minutes=1), time_ms=30_000)
+    assert s.items == before and pw.w.loop.view(pupil, s.id)["adaptive"] is False

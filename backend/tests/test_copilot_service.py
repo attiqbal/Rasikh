@@ -404,6 +404,18 @@ def test_safety_words_are_never_sent_and_are_flagged(world: World) -> None:
     assert w.svc.tutor_log(w.teacher, w.g8)["safety"] == 1
 
 
+def test_a_pupil_sees_only_which_features_work_for_them(world: World) -> None:
+    w = world
+    assert w.svc.my_features(w.pupils[0], w.g8) == {
+        "task_tutor": False, "ask_lesson": False, "study_space": False}
+    _open_up(w)
+    got = w.svc.my_features(w.pupils[0], w.g8)
+    assert got["task_tutor"] and got["ask_lesson"] and not got["study_space"]
+    assert not w.svc.my_features(w.pupils[1], w.g8)["ask_lesson"]  # no parent consent
+    with pytest.raises(NotFound):
+        w.svc.my_features(w.young[0], w.g8)  # not on this class's roster
+
+
 def test_dry_run_distress_in_gulf_arabic_is_caught_and_flagged_with_its_reason(
         world: World) -> None:
     # The old screen missed this (16 Dec 2026 dry run, H16); the hint path now uses screen-v2.

@@ -44,15 +44,16 @@ MINUTES_RULES = register(SettingDef(
                 "ministry's 2027-28 rules (Arabic 120/300/270/240, Qatar History 45), or none."))
 
 # ---- attendance (LIC-6, Law 25 of 2001 on compulsory education) ----
-# Off by default: many schools keep the register in their own information system, and Rasikh must
-# not hold half a register. A school that switches it on gets the legal absence-notice workflow:
+# On by default (Atif, 21 Dec 2026, decision D3): every school gets registers and absence notices
+# from day one. A school that keeps its register in its own information system switches it off,
+# so Rasikh never holds half a register. While on, the school gets the absence-notice workflow:
 # the guardian is told when a child is absent without excuse, and, if it continues, a ministry
 # notice is logged as due for the school to send. Day counts pending a Qatar lawyer's reading.
 ATTENDANCE = register(SettingDef(
-    key="attendance.enabled", type=bool, default=False, setting_class=SettingClass.DISPLAY,
+    key="attendance.enabled", type=bool, default=True, setting_class=SettingClass.DISPLAY,
     levels=AS, owner="B1",
     description="Whether the school takes the register in Rasikh (with guardian and ministry "
-                "absence notices). Off by default."))
+                "absence notices). On by default; switch off if the register is kept elsewhere."))
 
 GUARDIAN_NOTICE_DAYS = register(SettingDef(
     key="attendance.guardian_notice_after_days", type=int, default=1, minimum=1, maximum=3,

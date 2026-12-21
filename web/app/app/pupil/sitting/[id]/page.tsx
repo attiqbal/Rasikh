@@ -46,6 +46,11 @@ export default function Sitting({ params }: { params: Promise<{ id: string }> })
   if (!view) return error ? <ErrorNote message={error} /> : <p className="text-muted-foreground">{t("common.loading")}</p>;
   const practice = view.kind === "practice";
   const open = view.status === "in_progress" && !ended;
+  // Adaptive practice: the questions answered so far, then just the next one, chosen by the
+  // server from the answers so far. The view reloads after each answer.
+  const live = practice && view.adaptive === true && open;
+  const firstOpen = view.questions.findIndex((q) => !q.answered);
+  const shown = live && firstOpen >= 0 ? view.questions.slice(0, firstOpen + 1) : view.questions;
   return (
     <div className="flex flex-col gap-6">
       <Link href="/app/pupil" className="w-fit text-sm underline">{t("rasikh.pupil.backHome")}</Link>
@@ -58,9 +63,10 @@ export default function Sitting({ params }: { params: Promise<{ id: string }> })
       ) : (
         <>
           <ol className="flex flex-col gap-4">
-            {view.questions.map((q, i) => (
+            {shown.map((q, i) => (
               <QuestionCard key={q.question_version_id} sitting={id} n={i + 1} q={q} practice={practice}
-                askConfidence={view.ask_confidence} disabled={!open} onEnded={setEnded} />
+                askConfidence={view.ask_confidence} disabled={!open} onEnded={setEnded}
+                onSaved={live ? load : undefined} />
             ))}
           </ol>
           {open && (
@@ -73,9 +79,9 @@ export default function Sitting({ params }: { params: Promise<{ id: string }> })
   );
 }
 
-function QuestionCard({ sitting, n, q, practice, askConfidence, disabled, onEnded }: {
+function QuestionCard({ sitting, n, q, practice, askConfidence, disabled, onEnded, onSaved }: {
   sitting: string; n: number; q: SittingView["questions"][number]; practice: boolean; askConfidence: boolean;
-  disabled: boolean; onEnded: (msg: string) => void;
+  disabled: boolean; onEnded: (msg: string) => void; onSaved?: () => Promise<void>;
 }) {
   const t = useT();
   const [chosen, setChosen] = useState<string | null>(null);
@@ -99,6 +105,7 @@ function QuestionCard({ sitting, n, q, practice, askConfidence, disabled, onEnde
       });
       setSaved(s);
       if (s.suggest_break) onEnded(t("rasikh.sitting.breakSoon"));
+      if (onSaved) await onSaved();
     } catch (e) {
       if (e instanceof ApiError && e.status === 409) onEnded(t("rasikh.sitting.breakNow"));
       else setError(e instanceof ApiError ? e.message : t("rasikh.saveFailed"));

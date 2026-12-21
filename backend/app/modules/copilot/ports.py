@@ -8,15 +8,16 @@
   `assignment_class(assignment_id)`.
 - `StandardLines`: standards' codes and wording for briefs, over WS2's standards service.
 
-Until B2 and B3 merge, `NoLessons` and `NoTasks` answer "not found", so the endpoints are safe
-and tests use fakes. The adapters are swapped in the B9 merge with B2 and B3 (one line each in
-`api.py`).
+`B3Tasks` adapts B3's assignments service; the lessons adapter is `study_space.ports.B2Lessons`.
+Both are bound in `api.py` (21 Dec 2026: until then the endpoints answered "not found", so no
+pupil could reach the task tutor or ask-this-lesson). `NoLessons` and `NoTasks` stay for tests
+and for running the AI layer without B2 or B3.
 """
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Protocol
+from typing import Any, Protocol
 from uuid import UUID
 
 from app.modules.policy.store import ScopeChain
@@ -115,3 +116,46 @@ class SqlStandardLines:
             text = (s.title_ar or s.title_en) if language == "ar" else (s.title_en or s.title_ar)
             out.append(f"{s.code}: {text or ''}".strip())
         return out
+
+
+class _B3Assignments(Protocol):
+    """The part of B3's `AssignmentsService` the tutor reads. A protocol, so this module never
+    imports B3 (which reaches the learning loop and scoring)."""
+
+    def task_for_pupil(self, assignment_id: UUID, pupil_id: UUID, now: datetime) -> Any: ...
+    def assignment_class(self, assignment_id: UUID) -> UUID | None: ...
+
+
+class B3Tasks:
+    """`TaskSource` over B3's `AssignmentsService` (the pupil must be on the class roster; the
+    service decides whether the task is open by server time)."""
+
+    def __init__(self, assignments: _B3Assignments) -> None:
+        self.assignments = assignments
+
+    def task_for_pupil(self, assignment_id: UUID, pupil_id: UUID,
+                       now: datetime) -> TaskText | None:
+        t = self.assignments.task_for_pupil(assignment_id, pupil_id, now)
+        if t is None:
+            return None
+        return TaskText(assignment_id=t.assignment_id, class_id=t.class_id,
+                        organisation_id=t.organisation_id, subject=t.subject, title=t.title,
+                        instructions=t.instructions, standard_ids=list(t.standard_ids),
+                        supervised=t.supervised, open=t.open)
+
+    def assignment_class(self, assignment_id: UUID) -> UUID | None:
+        return self.assignments.assignment_class(assignment_id)
+
+
+# The composition root (app.main) binds how to build B3's task source for a request; the AI
+# layer cannot build it itself without importing B3. Unbound (tests, AI layer alone): no task.
+type TaskFactory = Callable[[Any, Any], TaskSource]  # (db session, Schools) -> TaskSource
+_task_factory: list[TaskFactory] = []
+
+
+def bind_tasks(factory: TaskFactory) -> None:
+    _task_factory[:] = [factory]
+
+
+def tasks_for(db: Any, schools: Any) -> TaskSource:
+    return _task_factory[0](db, schools) if _task_factory else NoTasks()

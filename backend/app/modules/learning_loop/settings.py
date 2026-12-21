@@ -37,6 +37,14 @@ ASK_CONFIDENCE = register(SettingDef(
     description="Ask pupils how sure they are after a practice answer (optional to answer). "
                 "A study aid only: it never changes marks."))
 
+ADAPT_IN_SESSION = register(SettingDef(
+    key="loop.adapt_in_session", type=bool, default=True,
+    setting_class=SettingClass.DISPLAY, levels=SC, owner="WS4",
+    description="In practice, choose each next question from the pupil's answers so far in the "
+                "same session (adaptive-live-v1): two right in a row, a little harder; one "
+                "wrong, a little easier. Practice only; checks keep their fixed forms. Off "
+                "means the order chosen at the start of the session stays."))
+
 ARABIC_TRACKS = register(SettingDef(
     key="loop.arabic_tracks_offered", type=str, default="both",
     choices=("both", "native", "additional"),
