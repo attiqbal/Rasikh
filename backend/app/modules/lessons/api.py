@@ -118,6 +118,13 @@ def create(org_id: UUID, body: CreateIn, who: Me, svc: Svc, key: IdemKey,
     return _out(svc, row.id, who.user.id)
 
 
+@router.get("/schools/{org_id}/standards")
+def pickable_standards(org_id: UUID, who: Me, svc: Svc,
+                       subject: Annotated[str, Query(pattern=r"^[a-z_]{2,24}$")],
+                       grade: Annotated[int, Query(ge=0, le=12)]) -> list[dict[str, Any]]:
+    return call(lambda: svc.pickable_standards(who.user.id, org_id, subject, grade))
+
+
 @router.get("/schools/{org_id}")
 def lessons(org_id: UUID, who: Me, svc: Svc, subject: str | None = None,
             grade: Annotated[int | None, Query(ge=0, le=12)] = None,

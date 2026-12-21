@@ -2,7 +2,7 @@
 // call (anything not visible is a 404); these screens only choose what to show. Pupils never
 // receive teacher notes or check questions: the server leaves them out of the pupil view.
 
-import { get, newKey, patch, post, put } from "@/lib/api";
+import { ApiError, csrf, get, newKey, patch, post, put } from "@/lib/api";
 
 import type { Bi } from "@/lib/lesson-text";
 
@@ -80,4 +80,101 @@ export function withVisibility(r: Resource, pupil_visible: boolean): Details {
     grade_min: r.grade_min, grade_max: r.grade_max, standard_ids: r.standards.map((s) => s.id),
     cross_tags: r.cross_tags.map((c) => c.code), pupil_visible,
   };
+}
+
+// ---- lesson studio (item 30) ------------------------------------------------------------------
+
+export type TemplateSection = {
+  code: string; core: boolean; checks: boolean; suggested_minutes: number | null;
+  title: { ar: string; en: string }; guide: { ar: string; en: string };
+};
+export type LessonTemplate = { version: "rosenshine-v1" | "free-v1"; source: string; text_status: string; sections: TemplateSection[] };
+export type StudioSimulation = { source: "phet" | "geogebra"; ref: string; title?: Bi | null };
+export type StudioSection = {
+  code: string; minutes?: number | null; teacher_notes?: Bi | null; pupil_text?: Bi | null;
+  checks?: Bi[]; resource_ids?: string[]; simulations?: StudioSimulation[];
+};
+export type StandardRef = { id: string; code?: string; text_ar?: string | null; text_en?: string | null };
+export type LessonVersionView = {
+  lesson_id: string; version: number; status: "draft" | "published" | "superseded"; subject: string; grade: number;
+  template: "rosenshine-v1" | "free-v1" | null; title: string; language: "ar" | "en" | "both";
+  duration_minutes: number | null; standards: StandardRef[]; cross_tags: { code: string; name_ar: string; name_en: string }[];
+  resources: ResourceSummary[]; published_at: string | null; drafted_by: string | null;
+  sections: StudioSection[]; latest_version: number; published_version: number | null; publish_problems?: string[];
+};
+export type StudioLesson = LessonSummary & { mine: boolean };
+export type PickableStandard = { id: string; subject: string; code: string; text_ar: string | null; text_en: string | null; grade: number; provenance: string };
+export type Draft = {
+  title: string; language: "ar" | "en" | "both"; template?: "rosenshine-v1" | "free-v1" | null;
+  duration_minutes?: number | null; sections: StudioSection[]; standard_ids: string[]; cross_tags: string[];
+};
+
+export const studioApi = {
+  templates: () => get<LessonTemplate[]>(`${LE}/templates`),
+  lessons: (org: string, mine = false) => get<StudioLesson[]>(`${LE}/schools/${org}${mine ? "?mine=true" : ""}`),
+  standards: (org: string, subject: string, grade: number) =>
+    get<PickableStandard[]>(`${LE}/schools/${org}/standards?subject=${subject}&grade=${grade}`),
+  starter: (standard_ids: string[], language: "ar" | "en" | "both", template: "rosenshine-v1" | "free-v1") =>
+    post<Draft & { cross_tag_codes: string[] }>(`${LE}/starter`, { standard_ids, language, template }),
+  create: (org: string, body: { subject: string; grade: number; title: string; language: "ar" | "en" | "both";
+    template?: string; draft?: Draft; from_starter?: boolean }) => post<LessonVersionView>(`${LE}/schools/${org}`, body, newKey("lesson")),
+  view: (id: string, version?: number) => get<LessonVersionView>(`${LE}/${id}${version ? `?version=${version}` : ""}`),
+  versions: (id: string) => get<{ version: number; status: string; title: string; published_at: string | null }[]>(`${LE}/${id}/versions`),
+  save: (id: string, draft: Draft) => put<LessonVersionView>(`${LE}/${id}/draft`, draft),
+  publish: (id: string) => post<LessonVersionView>(`${LE}/${id}/publish`),
+  newVersion: (id: string) => post<LessonVersionView>(`${LE}/${id}/new-version`),
+  copy: (id: string) => post<LessonVersionView>(`${LE}/${id}/copy`, undefined, newKey("copy")),
+  archive: (id: string) => post<LessonSummary>(`${LE}/${id}/archive`),
+};
+
+/** The draft to save from a lesson as shown: sections keep only what the editor writes. */
+export function draftOf(v: LessonVersionView): Draft {
+  return {
+    title: v.title, language: v.language, template: v.template, duration_minutes: v.duration_minutes,
+    standard_ids: v.standards.map((s) => s.id), cross_tags: v.cross_tags.map((c) => c.code),
+    sections: v.sections.map(({ code, minutes, teacher_notes, pupil_text, checks, resource_ids, simulations }) =>
+      ({ code, minutes: minutes ?? null, teacher_notes: teacher_notes ?? null, pupil_text: pupil_text ?? null,
+        checks: checks ?? [], resource_ids: resource_ids ?? [], simulations: simulations ?? [] })),
+  };
+}
+
+// ---- full library (item 30) -------------------------------------------------------------------
+
+export type LibraryResource = Resource & { latest_version: number; updated_at: string; archived: boolean };
+export type ResourceVersion = { number: number; note: string | null; created_at: string; file_name?: string | null };
+export type FolderRow = Folder & { parent_id: string | null };
+
+export const libraryStudioApi = {
+  folders: (org: string) => get<FolderRow[]>(`${LI}/schools/${org}/folders`),
+  createFolder: (org: string, scope: "school" | "personal", name: string, parent_id?: string) =>
+    post<FolderRow>(`${LI}/schools/${org}/folders`, { scope, name, parent_id }, newKey("folder")),
+  rename: (folder: string, name: string) => put<FolderRow>(`${LI}/folders/${folder}/name`, { name }),
+  archiveFolder: (folder: string) => post<FolderRow>(`${LI}/folders/${folder}/archive`),
+  search: (org: string, f: { q?: string; folder_id?: string; subject?: string; grade?: number; kind?: string; language?: string }) => {
+    const qs = new URLSearchParams({ limit: "100" });
+    for (const [k, v] of Object.entries(f)) if (v !== undefined && v !== "") qs.set(k, String(v));
+    return get<LibraryResource[]>(`${LI}/schools/${org}/resources?${qs}`);
+  },
+  resource: (id: string) => get<LibraryResource & { versions: ResourceVersion[] }>(`${LI}/resources/${id}`),
+  open: (id: string, version?: number) => get<Content>(`${LI}/resources/${id}/content${version ? `?version=${version}` : ""}`),
+  addVersion: (id: string, body: { url?: string; body?: string; note?: string }) =>
+    post<ResourceVersion>(`${LI}/resources/${id}/versions`, body, newKey("ver")),
+  move: (id: string, folder_id: string) => post<LibraryResource>(`${LI}/resources/${id}/move`, { folder_id }),
+  archive: (id: string) => post<LibraryResource>(`${LI}/resources/${id}/archive`),
+  upload: (folder: string, file: File, title: string, language: "ar" | "en" | "both") =>
+    sendFile<LibraryResource>(`${LI}/folders/${folder}/files?title=${encodeURIComponent(title)}&language=${language}`, file, newKey("file")),
+  uploadVersion: (id: string, file: File, note: string) =>
+    sendFile<ResourceVersion>(`${LI}/resources/${id}/file-versions${note ? `?note=${encodeURIComponent(note)}` : ""}`, file, newKey("filever")),
+};
+
+async function sendFile<T>(path: string, file: File, key: string): Promise<T> {
+  const headers: Record<string, string> = {
+    "Content-Type": file.type || "application/octet-stream", "Idempotency-Key": key, "X-File-Name": encodeURIComponent(file.name),
+  };
+  const token = csrf.get();
+  if (token) headers["X-CSRF-Token"] = token;
+  const res = await fetch(`/api/v1${path}`, { method: "POST", headers, credentials: "same-origin", body: file });
+  const data = await res.json().catch(() => undefined);
+  if (!res.ok) throw new ApiError(res.status, data?.detail ?? "Something went wrong.");
+  return data as T;
 }

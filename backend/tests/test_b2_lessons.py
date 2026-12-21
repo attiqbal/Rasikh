@@ -229,3 +229,15 @@ def test_starter_builds_an_editable_draft_from_standards(b2: B2) -> None:
     assert svc.standard_ids(v.id) == w.standards[:2]
     with pytest.raises(Refused):
         svc.starter([uuid.uuid4()])
+
+
+def test_the_studio_picker_lists_a_subjects_standards_for_school_staff(b2: B2) -> None:
+    """Item 30: the lesson studio picks standards by subject and grade, with ids to tag."""
+    w = b2.w
+    rows = b2.lessons.pickable_standards(w.teacher, base.SCHOOL, "arabic", 5)
+    assert rows and {r["subject"] for r in rows} == {"arabic"}
+    assert {r["grade"] for r in rows} == {5}
+    assert all(uuid.UUID(r["id"]) and r["provenance"] for r in rows)
+    assert b2.lessons.pickable_standards(w.teacher, base.SCHOOL, "no_such", 5) == []
+    with pytest.raises((Forbidden, NotFound)):
+        b2.lessons.pickable_standards(w.outsider, base.SCHOOL, "arabic", 5)
