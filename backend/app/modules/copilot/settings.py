@@ -71,6 +71,14 @@ DRAFTS_PER_DAY = register(SettingDef(
     setting_class=SettingClass.DISPLAY, levels=AS, owner="B9",
     description="Most copilot drafts one teacher can ask for in a day. Keeps cost in check."))
 
+SAFETY_HELPLINE = register(SettingDef(
+    key="ai.safety_helpline", type=str, default="aman_919", choices=("aman_919", "none"),
+    setting_class=SettingClass.DISPLAY, levels=A, owner="B9",
+    description="Helpline named in the fixed reply a pupil sees when the safety screen flags "
+                "their words, after 'talk to a trusted adult' and 999. aman_919: the AMAN "
+                "Centre's free, confidential 24-hour line for children. none: 999 and trusted "
+                "adults only. The welfare team is told either way."))
+
 LOG_DAYS = register(SettingDef(
     key="ai.pupil_log_days", type=int, default=180, minimum=30, maximum=365,
     setting_class=SettingClass.DISPLAY, levels=A, owner="B9",

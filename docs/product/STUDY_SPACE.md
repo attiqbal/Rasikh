@@ -58,14 +58,18 @@ Code: `backend/app/modules/study_space/` (service, API, Leitner review),
 
 ## Safety screen
 
-`screen-v1` normalises the text (letter forms, diacritics, elongation, chat spelling) and
+`screen-v2` normalises the text (letter forms, diacritics, elongation, chat spelling) and
 matches English, MSA and Gulf Arabic patterns for self-harm, abuse, inappropriate contact,
 distress and bullying. Measured in `tests/test_safety_screen.py`: all 32 dry-run phrases (the
 older screen caught 15), 39 of 40 held-out phrases on first run (the miss, an overdose
 phrasing, was then added), no false alarms on 27 ordinary school questions. It is a screen, not
 a diagnosis; an Arabic-speaking safeguarding lead should review the patterns before pilots.
-B9's older screens (task tutor, ask this lesson, feedback drafts) still use `mentions_harm`;
-moving them to `screen-v1` is a separate change.
+Since 21 Dec 2026 every other pupil-facing AI path (task tutor, ask this lesson, feedback
+drafts, the exam-prep tutor) also runs this screen: `mentions_harm` and the tutor's check are
+the screen or the older patterns, so they can only catch more. v2 stops treating "this question
+is killing me" (schoolwork as the subject) as self-harm. The fixed reply, in Arabic and English,
+names a trusted adult, 999 and the AMAN Centre's 919 line; the authority setting
+`ai.safety_helpline` can leave out 919.
 
 ## Not yet
 
