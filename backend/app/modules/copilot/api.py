@@ -29,10 +29,9 @@ from app.modules.copilot.access import SqlAiAccess
 from app.modules.copilot.ports import (
     Directory,
     LessonSource,
-    NoLessons,
-    NoTasks,
     SqlStandardLines,
     TaskSource,
+    tasks_for,
 )
 from app.modules.copilot.service import (
     CopilotService,
@@ -45,6 +44,8 @@ from app.modules.copilot.service import (
 from app.modules.identity.service import IdentityService
 from app.modules.learner_intelligence.ports import SchoolsProfileDirectory
 from app.modules.learning_loop.api import Clock, IdemKey, SchoolsDep
+from app.modules.lessons import api as lessons_api
+from app.modules.lessons.service import LessonsService
 from app.modules.policy.store import SettingStore
 from app.modules.schools.service import Schools
 from app.modules.schools.store import DbSettingStore
@@ -73,12 +74,15 @@ def get_provider(settings: Annotated[Settings, Depends(get_settings)]) -> AIProv
                           settings.ai_timeout_s)
 
 
-def get_lessons() -> LessonSource:
-    return NoLessons()  # B2's LessonsService once merged
+def get_lessons(lessons: Annotated[LessonsService, Depends(lessons_api.get_lessons)]
+                ) -> LessonSource:
+    from app.modules.study_space.ports import B2Lessons  # study_space imports this module
+
+    return B2Lessons(lessons)
 
 
-def get_tasks() -> TaskSource:
-    return NoTasks()  # B3's AssignmentsService once merged
+def get_tasks(db: Db, schools: SchoolsDep) -> TaskSource:
+    return tasks_for(db, schools)  # B3's assignments, bound in app.main
 
 
 def get_copilot(db: Db, schools: SchoolsDep,
@@ -186,6 +190,12 @@ def usage(class_id: UUID, who: Me, svc: Svc, clock: Clock,
 class HintIn(BaseModel):
     level: int = Field(ge=1, le=3)
     note: str = Field(default="", max_length=300)
+
+
+@router.get("/me/classes/{class_id}/features")
+def my_features(class_id: UUID, who: Me, svc: Svc, schools: SchoolsDep) -> dict[str, bool]:
+    pupil = _pupil(who, schools)
+    return _call(lambda: svc.my_features(pupil, class_id))
 
 
 @router.get("/me/tasks/{assignment_id}/hints")

@@ -75,9 +75,18 @@ anything about who the pupil is; the same signals give a different result for an
 
 B9 codes against ports with fakes until their owners merge:
 `LessonSource` (B2), `TaskSource` (B3), `SignalSource` and `AnswerFeed` (B3 assignments,
-check-ins). The API binds `NoLessons`/`NoTasks`/`NoSignals` until then. At B2's merge the copilot
-lesson plan maps onto B2's `LessonsService.create(..., draft=..., drafted_by="ai")`.
+check-ins). Since 21 Dec 2026 the API reads real lessons (`study_space.ports.B2Lessons`) and real
+set tasks (`copilot.ports.B3Tasks`). The AI layer may not import B3 (it reaches the learning loop
+and scoring), so `app.main` binds the task source with `copilot.ports.bind_tasks`; unbound (tests,
+AI layer alone) it is `NoTasks`. `NoSignals` is still bound for early warning. At B2's merge the
+copilot lesson plan maps onto B2's `LessonsService.create(..., draft=..., drafted_by="ai")`.
+
+Screens (21 Dec 2026, `web/components/ai-pupil.tsx`): pupils see "Hints for this task" on an open
+set task once the teacher turns the tutor on, and "Ask about this lesson" under a released lesson
+when `GET /api/v1/ai/me/classes/{id}/features` says ask-this-lesson is allowed for them (it never
+says why not; staff see the reasons). Teachers turn the tutor on per task, write their own hints
+and list answers that must never be given away, from the class's assignments tab.
 
 Not in this stream yet: reading handwriting in the tutor and class pulse (needs B3's
 `HandwritingReader` and a vision model; the `handwriting_read` control is already in place),
-and web screens (wait for B12's design system).
+and copilot and early-warning screens.

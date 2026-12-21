@@ -8,6 +8,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ErrorNote } from "@/components/ui";
+import { TaskHints } from "@/components/ai-pupil";
 import { Btn, Surface } from "@/components/ui/primitives";
 import { InkAnswer, type InkAnswerValue } from "@/components/ui/ink-answer";
 import { useInkDraft } from "@/components/ui/ink-canvas";
@@ -145,6 +146,7 @@ function Task({ task, labels, onChange }: { task: MyAssignment; labels: Labels; 
               )}
             </label>
           )}
+          <TaskHints taskId={task.id} />
           {task.late_now && <p className="text-sm text-muted-foreground">{t("b3.pupil.lateNow")}</p>}
           <span className="flex flex-wrap gap-2">
             {canAnswer && <Btn tone="outline" onClick={() => act(save, t("b3.pupil.saved"))}>{t("b3.pupil.save")}</Btn>}

@@ -46,6 +46,19 @@ from app.modules.retrieval.api import router as retrieval_router
 
 # --- end B3 ---
 
+
+def _bind_b9_tasks() -> None:
+    """The in-task tutor reads B3's set tasks. Bound here because the AI layer may not import
+    B3 (it reaches the learning loop and scoring)."""
+    from app.modules.assignments.api import get_b3
+    from app.modules.copilot.ports import B3Tasks, bind_tasks
+    from app.modules.learning_loop.api import get_loop
+
+    bind_tasks(lambda db, schools: B3Tasks(get_b3(db, schools, get_loop(db, schools)).assignments))
+
+
+_bind_b9_tasks()
+
 _dev = get_settings().env == "development"
 # The interactive docs list every admin and billing endpoint: only in development.
 app = FastAPI(title="Examutor API", version="0.1.0",

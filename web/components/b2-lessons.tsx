@@ -5,6 +5,7 @@
 // Pupil: lessons released to the class (pupil text only), with read-aloud and, for Arabic, a
 // diacritics toggle. Nothing here ranks anyone; the server decides what each person may see.
 
+import { AskLesson, useCanAskLesson } from "@/components/ai-pupil";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { ErrorNote } from "@/components/ui";
 import { Btn, LiveStatus, Surface } from "@/components/ui/primitives";
@@ -147,6 +148,7 @@ export function PupilLessonsCard({ classId }: { classId: string }) {
 
 function LessonReader({ classId, lesson }: { classId: string; lesson: PupilLesson }) {
   const t = useT();
+  const canAsk = useCanAskLesson(classId);
   const locale = useLocale();
   const [marks, setMarks] = useState(true);
   const [writing, setWriting] = useState(false);
@@ -195,6 +197,10 @@ function LessonReader({ classId, lesson }: { classId: string; lesson: PupilLesso
           </section>
         );
       })}
+      {canAsk && (
+        <AskLesson classId={classId} lessonId={lesson.lesson_id}
+          sectionTitle={(id) => t(`b2.section.${camel(id)}`)} />
+      )}
     </article>
   );
 }

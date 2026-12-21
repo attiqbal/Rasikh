@@ -18,6 +18,7 @@ import {
 import { camel, type Labels } from "@/lib/rasikh";
 import { schoolsApi, type ClassDetail } from "@/lib/schools";
 import { useRun, type Names } from "@/components/b3-grades";
+import { TaskTutorSettings } from "@/components/ai-pupil";
 
 
 
@@ -227,6 +228,12 @@ function WorkList({ list, labels, names, onChange }: { list: Assignment[] | null
                   {a.standard_ids.map((s) => <li key={s}><StandardName labels={labels} id={s} /></li>)}
                 </ul>
                 {open === a.id && <HandIns assignmentId={a.id} names={names} />}
+                {!a.supervised && (
+                  <details>
+                    <summary className="target cursor-pointer text-sm underline">{t("b9p.tutorTitle")}</summary>
+                    <TaskTutorSettings taskId={a.id} />
+                  </details>
+                )}
               </li>
             ))}
           </ul>
