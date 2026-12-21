@@ -23,8 +23,17 @@ table (`pathways_adjustments`, r0025).
 - Skip and confirm need a reason; a confirm writes teacher evidence and is retracted on clear.
 - No AI anywhere in `pathways` or `adaptive` (import-linter).
 
+## Adapting within a practice session (adaptive-live-v1)
+
+With `loop.adapt_in_session` on (school setting, default on), each practice answer re-runs the
+staircase for that standard: questions not yet answered are chosen again, easier after a wrong
+answer and harder after a right one. A question taken off stays in the sitting marked
+`"out": "adaptive-live-v1"` and can still be answered (answering brings it back), so nothing a
+pupil has open is lost. New picks are tagged `adaptive-live-v1:<target>`. Checks and supervised
+sittings never adapt, and practice still never secures a step. The pupil screen shows answered
+questions plus the next one.
+
 ## Not yet
 
-Choosing each next question within a session; interactive simulations; listing scheduled live
-lessons under each step; push updates to open screens; recognition of the skills record by the
-authority.
+Interactive simulations; listing scheduled live lessons under each step; push updates to open
+screens; recognition of the skills record by the authority.

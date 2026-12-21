@@ -103,7 +103,7 @@ def _assignment(a: Assignment) -> dict[str, Any]:
 
 def _sitting(s: Sitting) -> dict[str, Any]:
     return {"id": str(s.id), "kind": s.kind, "status": s.status, "tier": s.tier,
-            "items": len(s.items)}
+            "items": sum(1 for it in s.items if "out" not in it)}
 
 
 # ---- staff: windows, anchors, assignments --------------------------------------------------

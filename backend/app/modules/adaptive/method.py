@@ -11,6 +11,9 @@ from collections.abc import Hashable, Sequence
 from dataclasses import dataclass
 
 METHOD = "adaptive-pick-v1"
+# Re-choosing the questions not yet answered after each practice answer, with the same staircase
+# over history that now includes this session (the learning loop's `_replan_practice`).
+LIVE_METHOD = "adaptive-live-v1"
 START = 3
 LOWEST, HIGHEST = 1, 7
 HISTORY = 12  # only recent answers steer the staircase
