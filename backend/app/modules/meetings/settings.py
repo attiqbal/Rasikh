@@ -40,4 +40,4 @@ ATTENDANCE = register(SettingDef(
     description="Offer teachers a proposed attendance list after a live lesson, built from "
                 "Rasikh join clicks and the provider's participant report. The teacher "
                 "confirms it; nothing is recorded as attendance until they do. Off by default "
-                "(attendance default is an open decision for Atif)."))
+                "(the provider list is only a proposal)."))
