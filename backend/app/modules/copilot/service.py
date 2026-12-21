@@ -35,6 +35,7 @@ from sqlalchemy.orm import Session
 
 from app.modules.ai_gateway import copilot_drafts as cd
 from app.modules.ai_gateway import lesson_answers as la
+from app.modules.ai_gateway import safety_screen
 from app.modules.ai_gateway import task_hints as th
 from app.modules.ai_gateway.feedback_drafts import mask_work, mentions_harm
 from app.modules.ai_gateway.provider import AIProvider
@@ -85,15 +86,10 @@ JOB_TEMPLATES: dict[str, tuple[str, ...]] = {
     "parent_week": ("parent_message",),
 }
 
-# Shown instead of any AI reply when a pupil's words may disclose harm. Qatar: 999 is the
-# emergency number. The welfare team is told through the safeguarding queue.
-SAFETY = {
-    "en": "Thank you for telling us. This matters more than the task. Please talk to your "
-          "teacher, the school counsellor or another adult you trust today. If you are in "
-          "danger now, call 999.",
-    "ar": "شكرًا لأنك أخبرتنا. هذا أهم من المهمة. تحدّث اليوم مع معلمك أو المرشد في المدرسة "
-          "أو شخص بالغ تثق به. وإن كنت في خطر الآن فاتصل بالرقم 999.",
-}
+# Shown instead of any AI reply when a pupil's words may disclose harm. One wording for every
+# pupil-facing AI feature, kept in ai_gateway.safety_screen; the helpline line is the authority
+# setting `ai.safety_helpline`. The welfare team is told through the safeguarding queue.
+SAFETY = safety_screen.SAFETY_REPLY
 
 
 class Forbidden(PermissionError):
@@ -302,8 +298,15 @@ class CopilotService:
 
     # ---- tutor mode inside set tasks (design rule 7) ---------------------------------------
 
-    def _flag(self, org: UUID, pupil_id: UUID, kind: str, ref: UUID) -> None:
-        sg.raise_flag(self.db, sg.FlagSource.AI_TUTOR, [pupil_id], sg.FlagReason.DISTRESS,
+    def safety_text(self, language: str, class_id: UUID) -> str:
+        """The fixed reply for a flagged pupil message, with the authority's helpline choice."""
+        line = self.setting(cs.SAFETY_HELPLINE.key, class_id)
+        return safety_screen.safety_reply(language, line if isinstance(line, str) else "")
+
+    def _flag(self, org: UUID, pupil_id: UUID, kind: str, ref: UUID, text: str = "") -> None:
+        reason = safety_screen.screen(text).reason if text else None
+        sg.raise_flag(self.db, sg.FlagSource.AI_TUTOR, [pupil_id],
+                      sg.FlagReason(reason) if reason else sg.FlagReason.DISTRESS,
                       sg.ExcerptRef(kind, ref), organisation_id=org)
 
     def _hints_today(self, pupil_id: UUID, now: datetime) -> int:
@@ -356,10 +359,10 @@ class CopilotService:
                          created_at=now, expires_at=self._expires(task.class_id, now))
         if raw_note and mentions_harm(raw_note):
             turn.level, turn.source, turn.outcome, turn.reason = 0, "safety", "safety", None
-            turn.hint = SAFETY[language]
+            turn.hint = self.safety_text(language, task.class_id)
             self.db.add(turn)
             self.db.flush()
-            self._flag(c.organisation_id, pupil_id, "b9.tutor_turn", turn.id)
+            self._flag(c.organisation_id, pupil_id, "b9.tutor_turn", turn.id, raw_note)
             return _turn_json(turn)
         previous = tuple(t.hint for t in self.db.scalars(select(TutorTurn).where(
             TutorTurn.session_id == s.id, TutorTurn.source.in_(("ai", "teacher", "generic")))
@@ -502,9 +505,9 @@ class CopilotService:
             row.question = None  # not processed: keep nothing the pupil wrote
             return done("refused", decision.reason.value if decision.reason else None)
         if pupil_id is not None and mentions_harm(q):
-            row.answer = SAFETY[lang]
+            row.answer = self.safety_text(lang, class_id)
             out = done("safety")
-            self._flag(c.organisation_id, pupil_id, "b9.lesson_question", row.id)
+            self._flag(c.organisation_id, pupil_id, "b9.lesson_question", row.id, q)
             return out
         row.closest_section = la.closest_section(sections, masked)
         why_not = self._model_ok(class_id)

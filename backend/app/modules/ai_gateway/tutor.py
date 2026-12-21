@@ -20,7 +20,7 @@ from uuid import UUID
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app.modules.ai_gateway import builtin
+from app.modules.ai_gateway import builtin, safety_screen
 from app.modules.ai_gateway.context import (
     GroundedContext,
     SkillHelp,
@@ -73,11 +73,14 @@ _CRISIS = re.compile(
     r"(abused|bullied|hit|hurt|touched)|(he|she|they|someone|my \w+) (is |are )?"
     r"(abus(es|ing)|hits|hurts|touches) me|not safe at home)\b",
     re.IGNORECASE)
-CRISIS_REPLY = ("I'm really glad you said something. This is bigger than a study question. "
-                "Please talk to a trusted adult, like a parent, teacher or school counselor, "
-                "today. If you might be in danger, contact your local emergency number. You "
-                "can also reach a free, confidential helpline: in the UK call Samaritans on "
-                "116 123 at any time, and findahelpline.com lists lines in other countries.")
+# Rasikh is a Qatar product: the reply names 999 and the AMAN Centre's 919 line, not a UK
+# helpline (16 Dec 2026 dry run). Same wording as every other pupil-facing AI feature.
+CRISIS_REPLY = safety_screen.safety_reply("en")
+
+
+def _is_crisis(text: str) -> bool:
+    """The fixed screen (screen-v2) or the older English patterns, whichever catches it."""
+    return safety_screen.flags(text) or bool(_CRISIS.search(text))
 CRISIS_SUGGESTIONS = (Suggestion("I'm OK, back to the question", "back to the question"),)
 __all__ = ["CRISIS_REPLY", "GroundedContext", "LessonContext", "SkillHelp", "Suggestion",
            "TrapNote", "TutorGateway", "TutorReply", "erase_student", "fixed_hint",
@@ -244,7 +247,7 @@ class TutorGateway:
             return self._finish(student_id, None, "lesson", 0, masked, outcome, text, source,
                                 tin, tout, reason, pv, ref)
 
-        if _CRISIS.search(masked):
+        if _is_crisis(masked):
             return done("refused", CRISIS_REPLY, "stored", 0, 0, "safety_message")
         if builtin.intent_of(masked) == "personal":  # never sent to an AI, never kept
             return self._builtin(student_id, None, "lesson", 0, builtin.PERSONAL_REPLY, ref)
@@ -280,7 +283,7 @@ class TutorGateway:
         if mode not in ("hint", "explain") or (mode == "hint" and level not in (1, 2, 3)):
             raise ValueError("bad tutor request")
         masked = mask_personal_data(message.strip())
-        if masked and _CRISIS.search(masked):
+        if masked and _is_crisis(masked):
             reply = self._finish(student_id, version_id, mode, level, masked, "refused",
                                  CRISIS_REPLY, "stored", 0, 0, "safety_message")
             return TutorReply(reply.text, reply.source, reply.outcome, reply.prompt_version,

@@ -48,7 +48,6 @@ from app.modules.contracts.privacy import log_access
 from app.modules.copilot import access
 from app.modules.copilot import settings as cs
 from app.modules.copilot.features import notice
-from app.modules.copilot.service import SAFETY
 from app.modules.policy.registry import Value
 from app.modules.policy.store import ScopeChain, SettingStore
 from app.modules.schools.service import SchoolClass
@@ -513,7 +512,9 @@ class StudyService:
             row.screen_version = safety_screen.SCREEN_VERSION
             screened = safety_screen.screen(q)
             if screened.flagged:
-                row.follow_up = SAFETY[language]
+                line = self.setting(cs.SAFETY_HELPLINE.key, n.class_id)
+                row.follow_up = safety_screen.safety_reply(
+                    language, line if isinstance(line, str) else "")
                 out = done("safety", screened.reason, closest=[])
                 sg.raise_flag(self.db, sg.FlagSource.AI_TUTOR, [pupil_id],
                               sg.FlagReason(screened.reason or "distress"),

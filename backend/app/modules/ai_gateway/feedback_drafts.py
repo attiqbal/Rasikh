@@ -23,6 +23,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+from app.modules.ai_gateway import safety_screen
 from app.modules.ai_gateway.provider import (
     AIProvider,
     ProviderError,
@@ -169,7 +170,10 @@ def mask_work(text: str) -> tuple[str, int]:
 def mentions_harm(text: str) -> bool:
     """True when writing may disclose harm to the pupil or by others, in English or Arabic.
     Such writing is never sent to an AI."""
-    return bool(_CRISIS.search(text) or _CRISIS_AR.search(text))
+    # The fixed screen (screen-v2) first; the older patterns stay as a floor, so this can only
+    # catch more than before, never less (dry run 16 Dec 2026: 6/16 EN and 9/16 AR before).
+    return (safety_screen.flags(text) or bool(_CRISIS.search(text))
+            or bool(_CRISIS_AR.search(text)))
 
 
 def _escape(text: str) -> str:
