@@ -2344,7 +2344,9 @@
       "grades": "Grades",
       "learning": "Learning",
       "pupils": "Pupils",
-      "study": "Study"
+      "study": "Study",
+      "copilot": "Copilot",
+      "support": "Who needs help"
     },
     "day": {
       "mon": "Monday",
@@ -3588,6 +3590,134 @@
       "underMinGrade": "Below the minimum grade",
       "noParentConsent": "Needs a parent's yes",
       "notInClass": "Not in this class"
+    },
+    "copilot": {
+      "pageTitle": "Copilot: {name}",
+      "title": "Teacher copilot",
+      "intro": "Ask for a first draft, then make it yours. Nothing goes to pupils or families from here: you copy what you keep into a lesson, a task or a message. Don't put pupils' names or welfare matters in your notes.",
+      "mode": "How many drafts",
+      "one": "One draft",
+      "set": "A set, after I sign off",
+      "what": "What to draft",
+      "language": "Language of the draft",
+      "arabic": "Arabic",
+      "english": "English",
+      "notes": "Your notes for the draft",
+      "notesHint": "For example the lesson's aim, what the class found hard, or what the message is about. Names and numbers are masked before anything is sent.",
+      "askDraft": "Draft it",
+      "planSet": "Show me the steps",
+      "kind": {
+        "lessonPlan": "Lesson plan",
+        "differentiatedTask": "Task at three levels",
+        "parentMessage": "Message to families"
+      },
+      "template": {
+        "lessonAndTask": "A lesson plan and its task",
+        "weekPack": "A week's pack",
+        "parentWeek": "This week's message to families"
+      },
+      "jobsTitle": "Waiting for your sign-off",
+      "jobSteps": "Nothing is sent to the AI until you sign off. It will draft, in order:",
+      "signOff": "Sign off and draft",
+      "cancel": "Cancel",
+      "signedOff": "Signed off. The drafts are below.",
+      "cancelled": "Cancelled. Nothing was sent.",
+      "proposed": "Here are the steps. Sign off to start.",
+      "drafted": "Draft ready below.",
+      "draftsTitle": "Your drafts",
+      "noDrafts": "No drafts yet.",
+      "status": {
+        "draft": "Draft",
+        "used": "Kept",
+        "discarded": "Thrown away",
+        "refused": "Not drafted",
+        "failed": "Could not draft"
+      },
+      "why": {
+        "notAvailable": "The copilot is not available here yet.",
+        "noProvider": "No AI model is connected for your school yet.",
+        "sensitiveNotes": "Your notes looked like a welfare matter, so nothing was sent. Please raise it with your welfare team.",
+        "dailyCap": "You have reached today's number of drafts. Try again tomorrow.",
+        "notPermitted": "The authority has not permitted the copilot.",
+        "schoolOff": "Your school has switched the copilot off.",
+        "classRestricted": "The copilot is restricted for this class.",
+        "underMinGrade": "Not available for this grade.",
+        "other": "The draft did not pass the checks. Try again with different notes."
+      },
+      "editLabel": "Edit the draft",
+      "edited": "You changed about {share}% of the draft.",
+      "keep": "Keep my version",
+      "keepAgain": "Save my changes",
+      "discard": "Throw away",
+      "copy": "Copy",
+      "kept": "Kept.",
+      "discarded": "Thrown away."
+    },
+    "log": {
+      "title": "What pupils asked the AI",
+      "intro": "Every hint and lesson question from this class, for you to read. What pupils find hard is a planning signal.",
+      "hints": "Hints in set tasks",
+      "levels": "Pupils whose highest hint was level 1: {l1}, level 2: {l2}, level 3: {l3}",
+      "safety": "Messages answered with the safety reply: {n}. Your welfare team has been told.",
+      "noHints": "No hints asked yet.",
+      "session": "{name}, up to level {level}, last {at}",
+      "level": "Level {level}:",
+      "questions": "Questions about lessons",
+      "noQuestions": "No questions yet.",
+      "notAnswered": "Not answered from the lesson (pointed to the closest section or the teacher)."
+    },
+    "ew": {
+      "pageTitle": "Who needs help: {name}",
+      "title": "Early warning",
+      "intro": "Each week's check looks only at learning: work not handed in and falling check-ins. A flag is a prompt to look and talk, never a label. Only this class's staff see it.",
+      "off": "Your school has not switched early warning on. A school leader can turn it on in the school settings.",
+      "run": "Run this week's check",
+      "ran": "Check done. Open flags: {n}.",
+      "showClosed": "Show flags already followed up",
+      "none": "No open flags.",
+      "week": "Week of {day}",
+      "aPupil": "A pupil",
+      "reason": {
+        "missedWork": "Did not hand in {missed} of {due} tasks due in the last {days} days",
+        "fallingCheckins": "Check-in bands went {bands} (band 1 is the most secure)",
+        "noPractice": "No practice in the last {days} days"
+      },
+      "whatDid": "What did you do about {name}?",
+      "note": "Note (optional)",
+      "save": "Record",
+      "recorded": "Recorded.",
+      "welfareNote": "This also raises a concern for your welfare team, in your name.",
+      "action": {
+        "talkedWithPupil": "Talked with the pupil",
+        "contactedFamily": "Contacted the family",
+        "adjustedTeaching": "Adjusted my teaching",
+        "referredWelfare": "Referred to the welfare team",
+        "noActionNeeded": "No action needed"
+      },
+      "method": "Rules {version}. No AI is used."
+    },
+    "pulse": {
+      "title": "Class pulse",
+      "intro": "During a lesson, see which questions the class is getting wrong and the most common wrong answer, so you can reteach now. Updates every 20 seconds.",
+      "noSources": "No practice or check set for this class in the last week.",
+      "source": "Practice or check",
+      "window": "Answers from the last",
+      "minutes": "{n} minutes",
+      "refresh": "Refresh",
+      "kind": {
+        "practice": "Practice",
+        "checkIn": "Check-in",
+        "diagnostic": "Diagnostic",
+        "recheck": "Re-check"
+      },
+      "noAnswers": "No marked answers yet. Check answers are marked when the check closes.",
+      "reteachCount": "Questions worth reteaching now: {n}",
+      "question": "Question {n}",
+      "counts": "{wrong} of {answered} wrong",
+      "reteach": "Many pupils got this wrong. Worth reteaching the idea now.",
+      "commonWrong": "Most common wrong answer: {answer} ({n} pupils)",
+      "who": "Gave it: {names}",
+      "note": "Counts each pupil's latest answer once. Not stored."
     }
   },
   "b10": {
