@@ -20,9 +20,11 @@ from app.modules.learning_loop import service as loop
 from app.modules.learning_loop.api import Clock, IdemKey, SchoolsDep, get_loop
 from app.modules.lessons.api import get_lessons
 from app.modules.lessons.service import LessonsService
+from app.modules.meetings.api import get_meetings
 from app.modules.pathways.models import REASON_MAX
 from app.modules.pathways.ports import (
     LessonMaterials,
+    MeetingLiveLessons,
     SchoolsB3Directory,
     SinkEvidenceRecord,
     SqlRouteStandards,
@@ -44,7 +46,7 @@ def get_pathways(db: Db, schools: SchoolsDep, lp: LoopDep,
                  lessons: LessonsDep) -> PathwayService:
     return PathwayService(db, SchoolsB3Directory(schools), lp,
                           SqlRouteStandards(SqlStandardsService(db)), SinkEvidenceRecord(),
-                          LessonMaterials(lessons))
+                          LessonMaterials(lessons), MeetingLiveLessons(get_meetings(db, schools)))
 
 
 Svc = Annotated[PathwayService, Depends(get_pathways)]

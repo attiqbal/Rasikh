@@ -7,7 +7,11 @@ import type { Labels } from "@/lib/rasikh";
 
 export type StepStatus = "secure" | "slipping" | "working" | "ready" | "later" | "skipped";
 export type Activity = "learn" | "relearn" | "practise" | "show" | "refresh" | "stretch" | "later";
-export type Material = { kind: "lesson" | "practice"; mode: "in_class" | "anywhere"; plan_id?: string; title?: string; planned_for?: string; adaptive?: boolean };
+export type LiveLesson = { meeting_id: string; title: string; provider: string; starts_at: string; ends_at: string };
+export type Material = {
+  kind: "lesson" | "practice"; mode: "in_class" | "anywhere"; plan_id?: string; title?: string; planned_for?: string;
+  adaptive?: boolean; live?: LiveLesson[];
+};
 export type Mastery = {
   state: "secure" | "slipping" | "developing" | "not_started"; reported_results: number;
   reported_recent: number | null; practice_results: number; practice_recent: number | null;

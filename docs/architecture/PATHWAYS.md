@@ -33,7 +33,13 @@ pupil has open is lost. New picks are tagged `adaptive-live-v1:<target>`. Checks
 sittings never adapt, and practice still never secures a step. The pupil screen shows answered
 questions plus the next one.
 
+## Live lessons per step
+
+A step's planned lesson shows any live lesson (B8 meeting) scheduled for the class on the same
+school day, from today on, with its time. Pupils join from their own pathway through B8's join
+endpoint by meeting id (checked and logged there); the join address is never in the pathway.
+
 ## Not yet
 
-Interactive simulations; listing scheduled live lessons under each step; push updates to open
-screens; recognition of the skills record by the authority.
+Push updates to open screens; recognition of the skills record by the authority.
+(Interactive simulations are in lessons: PhET and GeoGebra, `lessons.simulations_*`.)

@@ -4,10 +4,12 @@
 - RouteStandards: WS2's standards, frameworks and prerequisite links.
 - EvidenceRecord: the continuous assessment record (B7's evidence events from every stream).
 - Materials: lessons released to the pupil, per standard (B2).
+- LiveLessons: live lessons (B8 meetings) scheduled for the class, shown against the step whose
+  lesson is planned that day. Internal read; the pathway service authorises first.
 """
 
 from collections.abc import Iterable, Sequence
-from datetime import date
+from datetime import date, datetime
 from typing import Any, Protocol
 from uuid import UUID
 
@@ -17,11 +19,12 @@ from app.modules.assignments.ports import Directory, SchoolsB3Directory
 from app.modules.contracts.evidence import EvidenceEvent
 from app.modules.evidence_pack import sink as evidence_sink
 from app.modules.lessons.service import LessonsService
+from app.modules.meetings.service import MeetingsService
 from app.modules.standards.service import Framework, SqlStandardsService, Standard
 
 __all__ = ["Directory", "SchoolsB3Directory", "RouteStandards", "SqlRouteStandards",
            "EvidenceRecord", "SinkEvidenceRecord", "Materials", "LessonMaterials",
-           "NoMaterials"]
+           "NoMaterials", "LiveLessons", "MeetingLiveLessons", "NoLiveLessons"]
 
 
 class RouteStandards(Protocol):
@@ -103,3 +106,29 @@ class NoMaterials:
     def for_pupil(self, pupil_id: UUID, class_id: UUID,
                   today: date) -> dict[UUID, list[dict[str, Any]]]:
         return {}
+
+
+class LiveLessons(Protocol):
+    def scheduled(self, class_id: UUID, start: datetime, end: datetime
+                  ) -> Sequence[dict[str, Any]]: ...
+
+
+class MeetingLiveLessons:
+    """Scheduled live lessons for the class. No join address: pupils join through B8's join
+    endpoint by meeting id, which checks them and logs the click."""
+
+    def __init__(self, meetings: MeetingsService) -> None:
+        self.meetings = meetings
+
+    def scheduled(self, class_id: UUID, start: datetime, end: datetime
+                  ) -> Sequence[dict[str, Any]]:
+        return [{"meeting_id": str(m.id), "title": m.title, "provider": m.provider,
+                 "starts_at": m.starts_at.isoformat(), "ends_at": m.ends_at.isoformat()}
+                for m in self.meetings.for_class(class_id, start, end)
+                if m.status == "scheduled"]
+
+
+class NoLiveLessons:
+    def scheduled(self, class_id: UUID, start: datetime, end: datetime
+                  ) -> Sequence[dict[str, Any]]:
+        return []

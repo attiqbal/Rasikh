@@ -8,8 +8,8 @@ the access log (who saw a pupil's data). Pupils never see other pupils, and noth
 
 from collections import defaultdict
 from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from dataclasses import dataclass, field
+from datetime import date, datetime, time, timedelta
 from typing import Any
 from uuid import UUID
 
@@ -36,7 +36,14 @@ from app.modules.learning_loop.service import LearningLoopService
 from app.modules.learning_loop.wellbeing import SCHOOL_TZ
 from app.modules.pathways import method as pm
 from app.modules.pathways.models import REASON_MAX, Adjustment
-from app.modules.pathways.ports import Directory, EvidenceRecord, Materials, RouteStandards
+from app.modules.pathways.ports import (
+    Directory,
+    EvidenceRecord,
+    LiveLessons,
+    Materials,
+    NoLiveLessons,
+    RouteStandards,
+)
 from app.modules.policy.store import ScopeChain
 from app.modules.schools.service import SchoolClass
 from app.modules.standards.provenance import Provenance
@@ -86,6 +93,7 @@ class PathwayService:
     standards: RouteStandards
     evidence: EvidenceRecord
     materials: Materials
+    live: LiveLessons = field(default_factory=NoLiveLessons)
 
     # ---- settings --------------------------------------------------------------------------
 
@@ -219,9 +227,27 @@ class PathwayService:
         events = self._events_by_pupil(c.organisation_id, [pupil_id]).get(pupil_id, [])
         adj = self._adjustments(c.id, [pupil_id]).get(pupil_id, {})
         p = self._pathway(r, events, adj, rules)
-        mats = self.materials.for_pupil(pupil_id, c.id, _today(now))
+        mats = self._with_live(c.id, self.materials.for_pupil(pupil_id, c.id, _today(now)), now)
         return {"class_id": str(c.id), "pupil_id": str(pupil_id), "subject": subject,
                 "as_of": now.isoformat(), **self._view(r, p, mats)}
+
+    def _with_live(self, class_id: UUID, mats: dict[UUID, list[dict[str, Any]]],
+                   now: datetime) -> dict[UUID, list[dict[str, Any]]]:
+        """Item 20: show a scheduled live lesson against the step whose lesson is planned for
+        the same school day, from today on. Callers have authorised the class already."""
+        days = {date.fromisoformat(m["planned_for"]) for items in mats.values() for m in items
+                if m.get("kind") == "lesson" and m.get("planned_for")}
+        days = {d for d in days if d >= _today(now)}
+        if not days:
+            return mats
+        start = datetime.combine(min(days), time.min, SCHOOL_TZ)
+        end = datetime.combine(max(days) + timedelta(days=1), time.min, SCHOOL_TZ)
+        by_day: dict[date, list[dict[str, Any]]] = defaultdict(list)
+        for m in self.live.scheduled(class_id, start, end):
+            by_day[datetime.fromisoformat(m["starts_at"]).astimezone(SCHOOL_TZ).date()].append(m)
+        return {sid: [{**m, "live": by_day.get(date.fromisoformat(m["planned_for"]), [])}
+                      if m.get("kind") == "lesson" and m.get("planned_for") else m
+                      for m in items] for sid, items in mats.items()}
 
     def my_pathway(self, pupil_id: UUID, class_id: UUID, subject: str,
                    now: datetime) -> dict[str, Any]:
