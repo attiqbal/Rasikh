@@ -622,13 +622,7 @@ class SafeguardingService:
     # ---- retention and privacy -------------------------------------------------------------
 
     def purge_expired(self, now: datetime) -> int:
-        """Delete closed cases whose retention date has passed, with their logs. Run daily."""
-        ids = list(self.db.scalars(select(Concern.id).where(
-            Concern.status == "closed", Concern.retain_until <= now)))
-        if ids:
-            self.db.execute(delete(Concern).where(Concern.id.in_(ids)))
-            self.db.flush()
-        return len(ids)
+        return purge_expired(self.db, now)
 
     # ---- individual educational plans (LIC-7) ----------------------------------------------
 
@@ -812,3 +806,14 @@ class SafeguardingService:
                 "decision_reference": p.decision_reference,
                 "review_on": p.review_on.isoformat() if p.review_on else None,
                 "sections": formats.export(p.format_key, p.sections)}
+
+
+def purge_expired(db: Session, now: datetime) -> int:
+    """Delete closed cases whose retention date has passed, with their logs. Run nightly by
+    app/privacy/job.py."""
+    ids = list(db.scalars(select(Concern.id).where(
+        Concern.status == "closed", Concern.retain_until <= now)))
+    if ids:
+        db.execute(delete(Concern).where(Concern.id.in_(ids)))
+        db.flush()
+    return len(ids)

@@ -6,6 +6,7 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import lru_cache
+from typing import Any
 
 from fastapi import Depends, Header, HTTPException, Request, status
 from sqlalchemy.engine import Engine
@@ -82,11 +83,42 @@ def client_key(request: Request) -> str:
 def limit(request: Request, limiter: RateLimiter, name: str, who: str, max_hits: int,
           seconds: int) -> None:
     if not limiter.allow(f"{name}:{hashed(who)}", max_hits, seconds):
-        minutes = max(1, round(seconds / 60))
-        raise HTTPException(
-            status.HTTP_429_TOO_MANY_REQUESTS,
-            f"Too many attempts. Try again in {minutes} minute{'s' if minutes != 1 else ''}.",
-            headers={"Retry-After": str(seconds)})
+        raise _too_many(seconds)
+
+
+def _too_many(seconds: int) -> HTTPException:
+    minutes = max(1, round(seconds / 60))
+    return HTTPException(
+        status.HTTP_429_TOO_MANY_REQUESTS,
+        f"Too many attempts. Try again in {minutes} minute{'s' if minutes != 1 else ''}.",
+        headers={"Retry-After": str(seconds)})
+
+
+# A whole school usually reaches us from one address, and signs in within a few minutes of the
+# first bell. So what one network may do is bounded by its *wrong* attempts; right ones only meet
+# a ceiling far above any school's roll. Per-username and per-email limits stay as tight as ever.
+SCHOOL_NETWORK_HITS = 3000
+
+
+def network_limit(name: str, *, failures: int, seconds: int = 900,
+                  total: int = SCHOOL_NETWORK_HITS) -> Any:
+    """Per-network limit for sign-in style endpoints, as a dependency. A client error the
+    endpoint answers with (a wrong secret, an unknown code) counts as a failure."""
+
+    def guard(request: Request, limiter: RateLimiter = Depends(get_limiter)) -> Iterator[None]:
+        who = client_key(request)
+        failed = f"{name}-fail:{hashed(who)}"
+        if limiter.count(failed, seconds) >= failures:
+            raise _too_many(seconds)
+        limit(request, limiter, name, who, total, seconds)
+        try:
+            yield
+        except HTTPException as exc:
+            if 400 <= exc.status_code < 500 and exc.status_code != 429:
+                limiter.allow(failed, failures, seconds)
+            raise
+
+    return Depends(guard)
 
 
 @dataclass

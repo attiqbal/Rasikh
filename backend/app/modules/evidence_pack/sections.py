@@ -20,7 +20,8 @@ class SectionProvider(Protocol):
     def build(self, db: Session, organisation_id: UUID, school_year: int,
               min_pupils: int) -> dict[str, Any]:
         """Aggregates only: no names, no ids of pupils or staff; hide any figure from fewer
-        than `min_pupils` pupils."""
+        than `min_pupils` pupils. `has_evidence` says whether there is anything yet: an
+        empty section stays a gap."""
         ...
 
 
@@ -47,7 +48,10 @@ _PROVIDERS: dict[str, SectionProvider] = {}
 
 
 def register(provider: SectionProvider) -> SectionProvider:
-    if provider.key in _PROVIDERS and _PROVIDERS[provider.key] is not provider:
+    """Loading the app twice registers the same section again, which is harmless; two different
+    sections under one key would hide one of them, so that fails."""
+    held = _PROVIDERS.get(provider.key)
+    if held is not None and type(held) is not type(provider):
         raise ValueError(f"evidence pack section {provider.key} registered twice")
     _PROVIDERS[provider.key] = provider
     return provider

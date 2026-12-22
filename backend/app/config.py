@@ -101,6 +101,10 @@ class Settings(BaseSettings):
     # changes nothing and sends nothing. On (set at public launch, with the owner's go-ahead): it
     # deletes what docs/legal/data-retention-policy.md says must go.
     retention_enabled: bool = False
+    # Where the database and files are kept: the cloud region's code (for example "me-central1",
+    # Google Cloud's Doha region), or "qa-onprem". Shown to parents and school leaders. Empty:
+    # they are told the location is not confirmed.
+    data_region: str = ""
     result_email_enabled: bool = False
     result_email_days_after_exam: int = 14
 

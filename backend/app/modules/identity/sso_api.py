@@ -29,12 +29,12 @@ from pydantic import BaseModel, Field
 from app.api.deps import (
     Principal,
     check_origin,
-    client_key,
     current_principal,
     get_google,
     get_identity,
     get_limiter,
     limit,
+    network_limit,
 )
 from app.config import Settings, get_settings
 from app.core.ratelimit import RateLimiter
@@ -135,17 +135,16 @@ def sso_available(clients: Clients) -> dict[str, bool]:
         "national_id": national_id.CLIENT.is_bound()}
 
 
-@router.post("/auth/sso/{provider}/start")
-def sso_start(provider: Provider, request: Request, svc: Svc, clients: Clients,
-              limiter: Limiter, settings: Config) -> dict[str, str]:
-    limit(request, limiter, "sso-ip", client_key(request), 30, 900)
+@router.post("/auth/sso/{provider}/start",
+             dependencies=[network_limit("sso-ip", failures=60)])
+def sso_start(provider: Provider, svc: Svc, clients: Clients, settings: Config) -> dict[str, str]:
     return {"url": svc.sso_start(_client(clients, provider), _redirect(settings, provider))}
 
 
-@router.post("/me/sso-links/{provider}/start")
-def sso_link_start(provider: Provider, request: Request, who: Me, svc: Svc, clients: Clients,
-                   limiter: Limiter, settings: Config) -> dict[str, str]:
-    limit(request, limiter, "sso-ip", client_key(request), 30, 900)
+@router.post("/me/sso-links/{provider}/start",
+             dependencies=[network_limit("sso-ip", failures=60)])
+def sso_link_start(provider: Provider, who: Me, svc: Svc, clients: Clients,
+                   settings: Config) -> dict[str, str]:
     return {"url": svc.sso_start(_client(clients, provider), _redirect(settings, provider),
                                  linking=who.user)}
 
@@ -159,12 +158,12 @@ NOT_LINKED = ("This school account is not linked to a Rasikh staff account. Ask 
               "admin to add you, or sign in with your password and link it under Security.")
 
 
-@router.post("/auth/sso/{provider}/finish")
-def sso_finish(provider: Provider, body: FinishIn, request: Request, response: Response,
-               svc: Svc, clients: Clients, limiter: Limiter, settings: Config) -> dict[str, Any]:
+@router.post("/auth/sso/{provider}/finish",
+             dependencies=[network_limit("sso-ip", failures=60)])
+def sso_finish(provider: Provider, body: FinishIn, response: Response,
+               svc: Svc, clients: Clients, settings: Config) -> dict[str, Any]:
     """Called by the page the provider sends the person back to. For a link round trip the
     answer is {"linked": true} and the existing session is kept."""
-    limit(request, limiter, "sso-ip", client_key(request), 30, 900)
     try:
         o = svc.sso_finish(_client(clients, provider), body.state, body.code,
                            _redirect(settings, provider))
@@ -195,11 +194,11 @@ WRONG = "That code did not work. Check the time on your phone, or use a recovery
 
 
 def _mfa_limit(request: Request, limiter: RateLimiter, challenge: str) -> None:
-    limit(request, limiter, "mfa-ip", client_key(request), 60, 900)
     limit(request, limiter, "mfa-challenge", challenge[:32], 10, 900)
 
 
-@router.post("/auth/mfa/verify")
+@router.post("/auth/mfa/verify",
+             dependencies=[network_limit("mfa-ip", failures=60)])
 def mfa_verify(body: CodeIn, request: Request, response: Response, svc: Svc,
                limiter: Limiter, settings: Config) -> dict[str, Any]:
     _mfa_limit(request, limiter, body.challenge)
@@ -212,7 +211,8 @@ def mfa_verify(body: CodeIn, request: Request, response: Response, svc: Svc,
     return set_session_cookie(response, settings, issued)
 
 
-@router.post("/auth/mfa/enrol/start")
+@router.post("/auth/mfa/enrol/start",
+             dependencies=[network_limit("mfa-ip", failures=60)])
 def mfa_enrol_start(body: ChallengeIn, request: Request, svc: Svc,
                     limiter: Limiter) -> dict[str, str]:
     _mfa_limit(request, limiter, body.challenge)
@@ -231,7 +231,8 @@ class ConfirmIn(BaseModel):
     code: str = Field(min_length=6, max_length=8)
 
 
-@router.post("/auth/mfa/enrol/confirm")
+@router.post("/auth/mfa/enrol/confirm",
+             dependencies=[network_limit("mfa-ip", failures=60)])
 def mfa_enrol_confirm(body: ConfirmIn, request: Request, response: Response, svc: Svc,
                       limiter: Limiter, settings: Config) -> dict[str, Any]:
     _mfa_limit(request, limiter, body.challenge)
@@ -395,32 +396,31 @@ class NewStepPasskeyIn(StepPasskeyIn):
     name: str = Field(default="", max_length=60)
 
 
-def _pk_limit(request: Request, limiter: RateLimiter) -> None:
-    limit(request, limiter, "passkey-ip", client_key(request), 60, 900)
 
-
-@router.post("/auth/passkey/start")
-def passkey_start(request: Request, keys: Keys, limiter: Limiter) -> dict[str, Any]:
-    _pk_limit(request, limiter)
+@router.post("/auth/passkey/start",
+             dependencies=[network_limit("passkey-ip", failures=60)])
+def passkey_start(keys: Keys) -> dict[str, Any]:
     return _ceremony(keys.start_sign_in())
 
 
-@router.post("/auth/passkey/finish")
-def passkey_finish(body: PasskeyIn, request: Request, response: Response, keys: Keys,
-                   limiter: Limiter, settings: Config) -> dict[str, Any]:
-    _pk_limit(request, limiter)
+@router.post("/auth/passkey/finish",
+             dependencies=[network_limit("passkey-ip", failures=60)])
+def passkey_finish(body: PasskeyIn, response: Response, keys: Keys,
+                   settings: Config) -> dict[str, Any]:
     issued = _pk(lambda: keys.finish_sign_in(body.ceremony, body.credential))
     return set_session_cookie(response, settings, issued)
 
 
-@router.post("/auth/mfa/passkey/start")
+@router.post("/auth/mfa/passkey/start",
+             dependencies=[network_limit("mfa-ip", failures=60)])
 def mfa_passkey_start(body: ChallengeIn, request: Request, keys: Keys,
                       limiter: Limiter) -> dict[str, Any]:
     _mfa_limit(request, limiter, body.challenge)
     return _ceremony(_pk(lambda: keys.start_verify(body.challenge)))
 
 
-@router.post("/auth/mfa/passkey/finish")
+@router.post("/auth/mfa/passkey/finish",
+             dependencies=[network_limit("mfa-ip", failures=60)])
 def mfa_passkey_finish(body: StepPasskeyIn, request: Request, response: Response, keys: Keys,
                        limiter: Limiter, settings: Config) -> dict[str, Any]:
     _mfa_limit(request, limiter, body.challenge)
@@ -428,14 +428,16 @@ def mfa_passkey_finish(body: StepPasskeyIn, request: Request, response: Response
     return set_session_cookie(response, settings, issued)
 
 
-@router.post("/auth/mfa/enrol/passkey/start")
+@router.post("/auth/mfa/enrol/passkey/start",
+             dependencies=[network_limit("mfa-ip", failures=60)])
 def mfa_enrol_passkey_start(body: ChallengeIn, request: Request, keys: Keys,
                             limiter: Limiter) -> dict[str, Any]:
     _mfa_limit(request, limiter, body.challenge)
     return _ceremony(_pk(lambda: keys.start_enrolment(body.challenge)))
 
 
-@router.post("/auth/mfa/enrol/passkey/finish")
+@router.post("/auth/mfa/enrol/passkey/finish",
+             dependencies=[network_limit("mfa-ip", failures=60)])
 def mfa_enrol_passkey_finish(body: NewStepPasskeyIn, request: Request, response: Response,
                              keys: Keys, limiter: Limiter, settings: Config) -> dict[str, Any]:
     _mfa_limit(request, limiter, body.challenge)
@@ -479,27 +481,27 @@ def _national() -> SsoClient:
     return national_id.CLIENT.get()
 
 
-@router.post("/auth/national-id/start")
-def national_id_start(request: Request, svc: Svc, limiter: Limiter,
+@router.post("/auth/national-id/start",
+             dependencies=[network_limit("sso-ip", failures=60)])
+def national_id_start(svc: Svc,
                       settings: Config) -> dict[str, str]:
-    limit(request, limiter, "sso-ip", client_key(request), 30, 900)
     return {"url": svc.sso_start(_national(), _redirect(settings, "national-id"))}
 
 
-@router.post("/me/national-id/start")
-def national_id_link_start(request: Request, who: Me, svc: Svc, limiter: Limiter,
+@router.post("/me/national-id/start",
+             dependencies=[network_limit("sso-ip", failures=60)])
+def national_id_link_start(who: Me, svc: Svc,
                            settings: Config) -> dict[str, str]:
-    limit(request, limiter, "sso-ip", client_key(request), 30, 900)
     client = _national()
     if not svc.national_id_allowed(who.user):
         raise HTTPException(403, "Your school has not switched on national ID sign-in.")
     return {"url": svc.sso_start(client, _redirect(settings, "national-id"), linking=who.user)}
 
 
-@router.post("/auth/national-id/finish")
-def national_id_finish(body: FinishIn, request: Request, response: Response, svc: Svc,
-                       limiter: Limiter, settings: Config) -> dict[str, Any]:
-    limit(request, limiter, "sso-ip", client_key(request), 30, 900)
+@router.post("/auth/national-id/finish",
+             dependencies=[network_limit("sso-ip", failures=60)])
+def national_id_finish(body: FinishIn, response: Response, svc: Svc,
+                       settings: Config) -> dict[str, Any]:
     try:
         o = svc.sso_finish(_national(), body.state, body.code,
                            _redirect(settings, "national-id"))

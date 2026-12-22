@@ -14,7 +14,8 @@ export type PrepCourse = { exam_code: string; name_ar: string; name_en: string; 
 export type MyPrep = { guidance_ar: string; guidance_en: string; courses: PrepCourse[] };
 
 export const b10Api = {
-  passport: (pupil: string) => get<PassportBadge[]>(`/interop/passport/${pupil}`),
+  passport: async (pupil: string) =>
+    (await get<{ badges: PassportBadge[] }>(`/interop/passport/${pupil}`)).badges,
   credentialUrl: (award: string) => `/api/v1/interop/badges/awards/${award}/credential`,
   myPrep: () => get<MyPrep>("/exam-prep/me"),
 };

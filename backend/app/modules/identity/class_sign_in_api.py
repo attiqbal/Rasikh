@@ -20,11 +20,11 @@ from pydantic import BaseModel, Field
 from app.api.deps import (
     Principal,
     check_origin,
-    client_key,
     current_principal,
     get_identity,
     get_limiter,
     limit,
+    network_limit,
 )
 from app.config import Settings, get_settings
 from app.core.ratelimit import RateLimiter
@@ -152,20 +152,19 @@ def _pupil_session(fn: Any, response: Response, settings: Settings,
     return set_session_cookie(response, settings, identity.start_session(user))
 
 
-@router.post("/auth/class-device/pictures")
-def sign_in_pictures(body: PicturesIn, request: Request, response: Response, svc: Svc,
-                     limiter: Limiter, settings: Config,
+@router.post("/auth/class-device/pictures",
+             dependencies=[network_limit("class-device-ip", failures=120)])
+def sign_in_pictures(body: PicturesIn, response: Response, svc: Svc, settings: Config,
                      identity: Annotated[IdentityService, Depends(get_identity)],
                      device: DeviceToken = None) -> dict[str, Any]:
-    limit(request, limiter, "class-device-ip", client_key(request), 120, 900)
     return _pupil_session(lambda: svc.sign_in_pictures(device, body.pupil_id, body.pictures),
                           response, settings, identity)
 
 
-@router.post("/auth/class-device/qr")
-def sign_in_qr(body: QrIn, request: Request, response: Response, svc: Svc, limiter: Limiter,
+@router.post("/auth/class-device/qr",
+             dependencies=[network_limit("class-device-ip", failures=120)])
+def sign_in_qr(body: QrIn, response: Response, svc: Svc,
                settings: Config, identity: Annotated[IdentityService, Depends(get_identity)],
                device: DeviceToken = None) -> dict[str, Any]:
-    limit(request, limiter, "class-device-ip", client_key(request), 120, 900)
     return _pupil_session(lambda: svc.sign_in_qr(device, body.card), response, settings,
                           identity)

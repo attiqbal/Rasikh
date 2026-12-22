@@ -46,14 +46,13 @@ class SchoolsGuardians:
 
 
 class SchoolsPupilConsent:
-    """`PupilConsent` over WS3's pupil rows, as safe as possible until WS3's consent records
-    land on this branch: generated (demo) pupils only, never a pupil who has left. When WS3's
-    under-13 consent table arrives, real pupils pass once the school has real pupils enabled
-    and a parent's consent is recorded and not withdrawn."""
+    """`PupilConsent` over WS3's pupil rows: generated (demo) pupils, and real pupils whose
+    parent's consent is recorded and not withdrawn. Never a pupil who has left."""
 
     def __init__(self, db: Session) -> None:
         self.db = db
 
     def data_allowed(self, pupil_id: UUID) -> bool:
         p = self.db.get(schools_models.Pupil, pupil_id)
-        return p is not None and p.left_at is None and p.generated
+        return p is not None and p.left_at is None and (
+            p.generated or p.consent_status == "given")

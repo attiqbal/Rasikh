@@ -16,6 +16,10 @@ def hashed(*parts: str) -> str:
 class RateLimiter(Protocol):
     def allow(self, key: str, limit: int, window_seconds: int) -> bool: ...
 
+    def count(self, key: str, window_seconds: int) -> int:
+        """Hits so far in the current window, without adding one."""
+        ...
+
 
 class MemoryRateLimiter:
     def __init__(self) -> None:
@@ -30,6 +34,10 @@ class MemoryRateLimiter:
         self._hits[key] = (start, count)
         return count <= limit
 
+    def count(self, key: str, window_seconds: int) -> int:
+        start, count = self._hits.get(key, (0.0, 0))
+        return count if count and time.monotonic() - start < window_seconds else 0
+
 
 class RedisRateLimiter:
     def __init__(self, client: redis.Redis) -> None:
@@ -43,6 +51,10 @@ class RedisRateLimiter:
         self._r.set(name, 0, nx=True, ex=window_seconds)
         count = int(self._r.incr(name))
         return count <= limit
+
+    def count(self, key: str, window_seconds: int) -> int:
+        value = self._r.get(f"rl:{key}")
+        return int(value) if isinstance(value, bytes | str) else 0
 
 
 def build_rate_limiter(settings: Settings | None = None) -> RateLimiter:

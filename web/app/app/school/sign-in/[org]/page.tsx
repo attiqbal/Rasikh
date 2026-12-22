@@ -174,7 +174,7 @@ function RosterImport({ org }: { org: string }) {
       <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); preview(); }}>
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium text-heading">{t("b4.importFile")}</span>
-          <input type="file" accept=".zip,application/zip" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="min-h-12" />
+          <input type="file" accept=".zip,application/zip" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="min-h-12 w-full max-w-full" />
         </label>
         <Field label={t("b4.year")} dir="ltr" pattern="\d{4}-\d{4}" required value={year} onChange={(e) => setYear(e.target.value)} />
         <Btn type="submit" disabled={busy || !file}>{t("b4.preview")}</Btn>

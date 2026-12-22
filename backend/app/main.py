@@ -96,6 +96,20 @@ def _bind_early_warning() -> None:
 
 _bind_early_warning()
 
+def _register_evidence_sections() -> None:
+    """What B2, B3 and B5 add to the school evidence pack. Registered here so the pack imports
+    none of them and none of them imports the pack."""
+    from app.modules.assignments.evidence_section import GradebookSection
+    from app.modules.comms.evidence_section import ParentMessagesSection
+    from app.modules.evidence_pack import sections
+    from app.modules.lessons.evidence_section import LessonsSection
+
+    for section in (LessonsSection(), GradebookSection(), ParentMessagesSection()):
+        sections.register(section)
+
+
+_register_evidence_sections()
+
 _dev = get_settings().env == "development"
 # The interactive docs list every admin and billing endpoint: only in development.
 app = FastAPI(title="Examutor API", version="0.1.0",

@@ -1,5 +1,5 @@
 """Builds the school evidence pack from plain rows: deterministic, aggregates only (pack version
-`evidence-pack-v1`).
+`evidence-pack-v2`).
 
 Rules (each has a test):
 - Only reportable results count: supervised checks on official standards (red-team C1 and the
@@ -38,6 +38,8 @@ from app.modules.standards.provenance import Provenance
 MAP_PATH = CONTENT / "evidence_pack" / "criteria-map.json"
 PLAN_PATH = CONTENT / "evidence_pack" / "plan-sections.json"
 CHECKLIST_PATH = CONTENT / "evidence_pack" / "regulatory-checklist.json"
+# Compulsory subjects whose official standards Rasikh holds.
+COMPULSORY_WITH_STANDARDS = ("arabic", "islamic")
 SECTIONS = ("supervised_coverage", "supervised_outcomes", "follow_up", "oral_explanations",
             "reported_by_source")
 
@@ -274,17 +276,20 @@ def plan_drafts(sections: dict[str, Any], self_review: dict[str, Any],
     oral = sections["oral_explanations"]
     facts: dict[str, list[dict[str, str]]] = defaultdict(list)
     for r in cov:
-        if r["subject"] == "arabic" and r["standards_in_grade"]:
+        if r["subject"] in COMPULSORY_WITH_STANDARDS and r["standards_in_grade"]:
             facts["8"].append({
-                "en": f"Arabic, grade {r['grade']}: {r['standards_with_supervised_evidence']} of "
+                "en": f"{_subject_name(r['subject'], 'en')}, grade {r['grade']}: "
+                      f"{r['standards_with_supervised_evidence']} of "
                       f"{r['standards_in_grade']} official standards checked under supervision.",
-                "ar": f"اللغة العربية، الصف {r['grade']}: تُحقِّق تحت الإشراف من "
+                "ar": f"{_subject_name(r['subject'], 'ar')}، الصف {r['grade']}: "
+                      "تُحقِّق تحت الإشراف من "
                       f"{r['standards_with_supervised_evidence']} من أصل "
                       f"{r['standards_in_grade']} معيارًا رسميًا."})
     facts["8"].append({
-        "en": "Islamic education and Qatar history are not yet in Rasikh; add the school's own "
-              "evidence for them.",
-        "ar": "التربية الإسلامية وتاريخ قطر غير متوفرين في راسخ بعد؛ أضيفوا أدلة المدرسة لهما."})
+        "en": "Rasikh does not hold the official Qatar history standards yet; add the school's "
+              "own evidence for that subject.",
+        "ar": "لا تتوفر في راسخ بعد المعايير الرسمية لتاريخ قطر؛ أضيفوا أدلة المدرسة لهذه "
+              "المادة."})
     for r in out_rows:
         if r["hidden"] is None:
             sh = r["shares"]
@@ -351,6 +356,47 @@ def not_evidence(rows: Sequence[Row]) -> int:
     return sum(1 for r in rows if not r.reportable)
 
 
+def _any(rows: Any, *keys: str) -> bool:
+    return any(r.get(k) for r in rows or () for k in keys)
+
+
+def holds_evidence(key: str, value: Any) -> bool:
+    """Whether a section holds anything yet. A section that exists but is empty (a school in its
+    first week) is a gap, never evidence. Figures hidden for small groups still count: the
+    school holds the evidence, the pack only keeps the number back."""
+    if not value:
+        return False
+    match key:
+        case "coverage":
+            return any(_any(p.get("grades"), "standards_with_results") for p in value)
+        case "attainment_over_periods":
+            return _any(value, "school")
+        case "progress":
+            return _any(value, "matched_pupils")
+        case "support_loop":
+            return (any((value.get("support_plans") or {}).values())
+                    or _any(value.get("by_period"), "with_catch_up_focus", "rechecked"))
+        case "parent_reports":
+            return bool(value.get("periods_with_reports"))
+        case "self_review_actions":
+            return bool(value.get("criteria_with_actions"))
+        case "supervised_coverage":
+            return _any(value, "standards_with_supervised_evidence")
+        case _:
+            return True
+
+
+def _held_sections(rows: Sequence[Row], sections: dict[str, Any]) -> set[str]:
+    judged = [r for r in rows if r.reportable]
+    held = {k for k in ("supervised_coverage", "supervised_outcomes", "reported_by_source")
+            if holds_evidence(k, sections[k])}
+    if any(r.outcome is Outcome.NOT_YET for r in judged):
+        held.add("follow_up")
+    if any(r.kind is Kind.ORAL and r.explained is not None for r in judged):
+        held.add("oral_explanations")
+    return held
+
+
 def build(rows: Sequence[Row], *, roster: dict[tuple[str, int], int],
           standards_in_grade: dict[tuple[str, int], int], min_n: int,
           self_review: dict[str, Any], connected: dict[str, dict[str, Any]],
@@ -367,20 +413,25 @@ def build(rows: Sequence[Row], *, roster: dict[tuple[str, int], int],
         "reported_by_source": reported_by_source(events, min_n),
     }
     by_criterion: dict[str, list[str]] = defaultdict(list)
+    held_here = _held_sections(rows, sections)
     for key, meta in cmap.sections.items():
-        for code in meta["criteria"]:
+        for code in meta["criteria"] if key in held_here else ():
             by_criterion[code].append(key)
     for key, sec in connected.items():
+        if sec.get("status") != "connected" or not sec.get("has_evidence"):
+            continue
         for code in sec.get("criteria", ()):
             by_criterion[code].append(key)
     criteria = []
     for d in self_review.get("domains", ()):
         for c in d["criteria"]:
-            held = sorted(c.get("rasikh_evidence", {})) + sorted(by_criterion.get(c["code"], []))
+            reports = sorted(k for k, v in c.get("rasikh_evidence", {}).items()
+                             if holds_evidence(k, v))
+            held = reports + sorted(by_criterion.get(c["code"], []))
             lv = (levels or {}).get(c["code"])
             criteria.append({
                 "domain": d["code"], "code": c["code"], "en": c["en"], "ar": c["ar"],
-                "reports_evidence": sorted(c.get("rasikh_evidence", {})),
+                "reports_evidence": reports,
                 "b7_and_connected_evidence": sorted(by_criterion.get(c["code"], [])),
                 # Gaps shown (LIC-1): a criterion Rasikh holds nothing for says so, so the
                 # school brings its own evidence (observations, interviews, records).

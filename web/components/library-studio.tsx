@@ -213,7 +213,7 @@ function AddResource({ folderId, onDone, onError }: { folderId: string; onDone: 
         )}
         {kind === "file" && (
           <label className="flex flex-col gap-1.5"><span className="text-sm font-medium text-heading">{t("b2.library.chooseFile")}</span>
-            <input type="file" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="min-h-11" />
+            <input type="file" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="min-h-11 w-full max-w-full" />
           </label>
         )}
         <p className="text-xs text-muted-foreground">{t("b2.library.hiddenFirst")}</p>
@@ -336,7 +336,7 @@ function ResourceDetail({ r, org, folders, act, onError }: {
         }}>
           {r.kind === "link" && <Field label={t("b2.resources.linkUrl")} type="url" required dir="ltr" value={nextUrl} onChange={(e) => setNextUrl(e.target.value)} />}
           {r.kind === "text" && <textarea aria-label={t("b2.library.textBody")} required rows={4} value={nextBody} onChange={(e) => setNextBody(e.target.value)} className="rounded-sm border border-border bg-background p-3" />}
-          {r.kind === "file" && <input aria-label={t("b2.library.chooseFile")} type="file" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="min-h-11" />}
+          {r.kind === "file" && <input aria-label={t("b2.library.chooseFile")} type="file" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="min-h-11 w-full max-w-full" />}
           <Field label={t("b2.library.versionNote")} maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} />
           <Btn type="submit" tone="outline" className="w-fit">{t("b2.library.addVersion")}</Btn>
         </form>

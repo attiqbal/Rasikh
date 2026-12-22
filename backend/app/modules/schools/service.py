@@ -1067,14 +1067,21 @@ class Schools:
     def experience_for(self, user_id: UUID, now: datetime) -> dict[str, Any]:
         """The display settings the web app honours for this person (item 27), resolved at
         their school: the pupil's school, else the first school they work at, else the
-        defaults. Quiet hours are the pupils' (`wellbeing.*`) for a pupil and the adults'
-        (`comms.adult_*`) for everyone else; `quiet_now` is decided here on server time."""
+        authority they work for, else the defaults. Quiet hours are the pupils'
+        (`wellbeing.*`) for a pupil and the adults' (`comms.adult_*`) for everyone else;
+        `quiet_now` is decided here on server time."""
         loader.load()
         pupil = self.pupil_of(user_id)
-        org = pupil.organisation_id if pupil is not None else next(
-            (m.organisation_id for m in self.directory.memberships_for(user_id)
-             if m.organisation_id is not None), None)
-        chain = chain_for(self.db, Level.SCHOOL, org) if org is not None else None
+        place: tuple[Level, UUID] | None
+        if pupil is not None:
+            place = (Level.SCHOOL, pupil.organisation_id)
+        else:
+            # An authority role's organisation is the authority itself, not a school.
+            held = sorted(self.directory.memberships_for(user_id),
+                          key=lambda m: m.role is Role.AUTHORITY_ADMIN)
+            place = next(((m.scope_level, m.scope_id) if m.role is Role.AUTHORITY_ADMIN
+                          else (Level.SCHOOL, m.organisation_id) for m in held), None)
+        chain = chain_for(self.db, *place) if place is not None else None
 
         def val(key: str) -> Value:
             if chain is None:

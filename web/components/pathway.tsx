@@ -94,7 +94,7 @@ export function PathwayView({ p, actions, onJoin }: { p: Pathway; actions?: (s: 
     <div className="flex flex-col gap-6">
       <Surface className="p-5">
         <h2 className="text-xl font-semibold text-heading">{t("pathways.progress", { secure: p.progress.secure, total: p.progress.on_route })}</h2>
-        <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-surface-1" role="progressbar" aria-valuemin={0} aria-valuemax={p.progress.on_route} aria-valuenow={p.progress.secure}>
+        <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-surface-1" role="progressbar" aria-label={t("pathways.progress", { secure: p.progress.secure, total: p.progress.on_route })} aria-valuemin={0} aria-valuemax={p.progress.on_route} aria-valuenow={p.progress.secure}>
           <div className="h-full bg-primary" style={{ width: `${pct}%` }} />
         </div>
         <p className="mt-2 text-sm text-muted-foreground">{t("pathways.live", { time: new Date(p.as_of).toLocaleTimeString(locale === "ar" ? "ar-QA" : "en-GB", { timeStyle: "short" }) })}</p>

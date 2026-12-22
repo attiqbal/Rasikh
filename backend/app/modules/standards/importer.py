@@ -23,6 +23,7 @@ from uuid import UUID
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from app.modules.curriculum.exams import CONTENT
 from app.modules.standards.models import (
     CompetencyTag,
     Domain,
@@ -240,13 +241,22 @@ def _sync_prerequisites(db: Session, data: dict[str, Any], by_code: dict[str, St
                             method=link["method"]))
 
 
+def shipped() -> list[Path]:
+    """The standards files that ship with Rasikh (content/standards)."""
+    return sorted((CONTENT / "standards").glob("*.json"))
+
+
 def main() -> None:  # pragma: no cover - thin CLI
     from app.db import make_engine, session_scope
 
     engine = make_engine()
-    for arg in sys.argv[1:]:
+    # --all: every framework Rasikh ships (deploy/deploy.sh). Unchanged files are skipped.
+    files = shipped() if sys.argv[1:] == ["--all"] else [Path(a) for a in sys.argv[1:]]
+    if not files:
+        raise SystemExit("usage: python -m app.modules.standards.importer --all | FILE...")
+    for path in files:
         with session_scope(engine) as db:
-            r = import_file(db, Path(arg))
+            r = import_file(db, path)
         state = "imported" if r.changed else "unchanged"
         print(f"{r.framework_code}: {state} ({r.standards} standards, {r.outcomes} outcomes, "
               f"{r.prerequisites} prerequisite links)")

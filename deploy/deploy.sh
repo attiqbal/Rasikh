@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build and (re)start Examutor from the code in this checkout. Run as root:
-#   sudo deploy/deploy.sh            pull the latest main, build, restart, import questions
+#   sudo deploy/deploy.sh            pull the latest main, build, restart, load standards and questions
 #   sudo deploy/deploy.sh --no-pull  deploy what is checked out now
 # Database migrations run automatically when the API starts. A backup is taken first.
 source "$(dirname "$0")/lib.sh"
@@ -29,7 +29,10 @@ dc up -d --remove-orphans --wait --wait-timeout 300 || {
 say "Importing the question bank (idempotent)"
 dc exec -T api python -m app.modules.question_bank.importer
 
-say "Scheduled jobs: backup, privacy retention, monthly restore test, 90-day logs"
+say "Loading the Qatar curriculum standards (idempotent)"
+dc exec -T api python -m app.modules.standards.importer --all
+
+say "Scheduled jobs: family messages, backup, privacy retention, monthly restore test, 90-day logs"
 bash "$DEPLOY_DIR/install-jobs.sh"
 
 docker image prune -f >/dev/null
