@@ -111,9 +111,10 @@ __all__ += ["copilot_models", "early_warning_models"]
 # ---- end B9 ----
 
 # ---- Study space (notebook) ----
+from app.modules.ai_lab import models as ai_lab_models  # noqa: E402
 from app.modules.study_space import models as study_space_models  # noqa: E402
 
-__all__ += ["study_space_models"]
+__all__ += ["study_space_models", "ai_lab_models"]
 # ---- end study space ----
 
 # ---- Learning outcomes: learner pathways ----

@@ -182,26 +182,25 @@
   },
   {
    "code": "prompt_studio",
-   "status": "specified",
+   "status": "built",
    "min_grade": 5,
    "name": {
     "en": "Prompt studio",
     "ar": "استوديو الأوامر"
    },
    "what": {
-    "en": "Side-by-side prompts and answers in Arabic and English, with a rubric pupils write first. Teacher-operated below Grade 8; pupils use it only where the AI-subject permission allows.",
-    "ar": "أوامر وإجابات متجاورة بالعربية والإنجليزية مع سلّم تقدير يكتبه التلاميذ أولًا. يديره المعلّم قبل الصف الثامن، ويستخدمه التلاميذ فقط حيث يسمح إذن مادة الذكاء الاصطناعي."
+    "en": "Pupils write a prompt for a challenge, see a real model's answer in Arabic or English and compare their tries side by side; a checklist from code (not the model) shows what the prompt includes, never a score. Teacher-operated below Grade 8; pupils use it only where the AI-subject permission allows.",
+    "ar": "يكتب التلاميذ أمرًا لتحدٍّ، ويرون إجابة نموذج حقيقي بالعربية أو الإنجليزية، ويقارنون محاولاتهم جنبًا إلى جنب؛ وتبيّن قائمة يعدّها البرنامج (لا النموذج) ما يتضمنه الأمر، وليست درجة أبدًا. يديره المعلّم قبل الصف الثامن، ويستخدمه التلاميذ فقط حيث يسمح إذن مادة الذكاء الاصطناعي."
    },
    "genai": "via_gateway",
    "on_device": false,
    "stores_pupil_data": true,
    "biometrics": false,
    "input": [
-    "typing",
-    "voice",
-    "ink"
+    "typing"
    ],
-   "ai_access_feature": "ai_subject_genai"
+   "ai_access_feature": "ai_subject_genai",
+   "web": "web/components/ai-lab/prompt-studio.tsx"
   },
   {
    "code": "agent_sandbox",

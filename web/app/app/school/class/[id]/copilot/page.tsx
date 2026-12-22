@@ -4,6 +4,7 @@
 // drafts after sign-off, and what pupils asked the AI in this class.
 
 import { use, useEffect, useState } from "react";
+import Link from "next/link";
 import { ErrorNote, useTabTitle } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
 import { CopilotPanel } from "@/components/copilot";
@@ -20,5 +21,10 @@ export default function ClassCopilot({ params }: { params: Promise<{ id: string 
     schoolsApi.klass(id).then(setKlass, (e) => setError(e instanceof ApiError && e.status === 404 ? t("rasikh.notFound") : t("rasikh.loadFailed")));
   }, [id, t]);
   if (!klass) return error ? <ErrorNote message={error} /> : <p className="text-muted-foreground">{t("common.loading")}</p>;
-  return <CopilotPanel classId={id} names={new Map(klass.pupils.map((p) => [p.id, p.display_name]))} />;
+  return (
+    <div className="flex flex-col gap-4">
+      <Link href={`/app/ai-lab/prompts/${id}`} className="w-fit underline">{t("b11.prompts.teacherLink")}</Link>
+      <CopilotPanel classId={id} names={new Map(klass.pupils.map((p) => [p.id, p.display_name]))} />
+    </div>
+  );
 }
