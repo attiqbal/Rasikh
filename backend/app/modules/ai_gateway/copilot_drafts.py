@@ -47,7 +47,10 @@ LEVEL_ALIASES = {
     "challenge": "stretch", "extension": "stretch",
 }
 MAX_NOTES_CHARS = 2000
-MAX_OUTPUT_TOKENS = 1600
+# Complete lesson plans took 1,514 to 1,766 tokens and 8.9 to 10.2 s with Haiku 5.5 (real-model
+# test, 22 Dec 2026): room for both, so a full plan is never cut off by the cap or the clock.
+MAX_OUTPUT_TOKENS = 2400
+TIMEOUT_S = 30.0
 MAX_PARENT_WORDS = 140
 MAX_RECAP_WORDS = 170
 MAX_RECAP_CHARS = 1400  # under B8's 1,500-character recap field
@@ -167,7 +170,7 @@ def build_request(b: CopilotBrief) -> ProviderRequest:
     user = (f"KIND: {b.kind}\nLANGUAGE: {b.language}\nGRADE: {b.grade}\nSUBJECT: {b.subject}\n"
             f"STANDARDS:\n{stds}\n<notes>{_esc(b.notes[:MAX_NOTES_CHARS])}</notes>")
     return ProviderRequest(SYSTEMS[b.kind], user, "copilot", 0, MAX_OUTPUT_TOKENS,
-                           SCHEMAS[b.kind])
+                           SCHEMAS[b.kind], timeout_s=TIMEOUT_S)
 
 
 def _ok(text: str, language: str) -> None:

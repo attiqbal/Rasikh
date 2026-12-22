@@ -52,7 +52,7 @@ Only Claude (Anthropic) is wired in so far; another provider is one more adapter
 ```
 EXAMUTOR_AI_PROVIDER=anthropic
 EXAMUTOR_AI_API_KEY=<the key, from the provider's console>   # secret: never commit or log it
-EXAMUTOR_AI_MODEL=                                             # empty = claude-haiku-5-5; claude-sonnet-5-5 costs less
+EXAMUTOR_AI_MODEL=                                             # empty = claude-haiku-5-5 ($0.10/$0.50 per M tokens in/out); claude-sonnet-5-5 is $2/$10, 20x (list prices checked 22 Dec 2026)
 EXAMUTOR_AI_TUTOR_ACCESS=off                                   # off = only students who bought or were given the AI tutor; all = everyone (private test)
 ```
 

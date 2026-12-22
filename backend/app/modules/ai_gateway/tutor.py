@@ -13,14 +13,14 @@ import json
 import logging
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app.modules.ai_gateway import builtin, safety_screen
+from app.modules.ai_gateway import builtin, quality, safety_screen
 from app.modules.ai_gateway.context import (
     GroundedContext,
     SkillHelp,
@@ -84,7 +84,20 @@ def _is_crisis(text: str) -> bool:
 CRISIS_SUGGESTIONS = (Suggestion("I'm OK, back to the question", "back to the question"),)
 __all__ = ["CRISIS_REPLY", "GroundedContext", "LessonContext", "SkillHelp", "Suggestion",
            "TrapNote", "TutorGateway", "TutorReply", "erase_student", "fixed_hint",
-           "hint_source", "mask_personal_data", "purge_expired"]
+           "hint_source", "mask_personal_data", "purge_expired", "reply_language"]
+
+
+def reply_language(message: str, material: str) -> str:
+    """The language to answer in: the pupil's own, or the lesson's when the message has no
+    words (a formula such as "6CO2 + 6H2O", or a number)."""
+    for text in (message, material):
+        if _ARABIC_LETTER.search(text) or _LATIN_WORD3.search(text):
+            return "ar" if quality.script_share(text, "ar") >= 0.5 else "en"
+    return "en"
+
+
+_ARABIC_LETTER = re.compile(r"[\u0621-\u064a]")
+_LATIN_WORD3 = re.compile(r"[A-Za-z]{3,}")
 
 
 @dataclass(frozen=True)
@@ -258,14 +271,29 @@ class TutorGateway:
             return done("capped", _builtin_lesson(ctx, masked), "stored", 0, 0, capped)
         if self._ai_unavailable():
             return self._builtin(student_id, None, "lesson", 0, _builtin_lesson(ctx, masked), ref)
+        lang = reply_language(masked, f"{ctx.notes} {ctx.current}")
         material = (f"<material>\nLESSON: {ctx.title}\nNOTES SO FAR: {ctx.notes}\n"
                     f"CURRENT: {ctx.current}\n</material>\n"
+                    f"REPLY LANGUAGE: {lang}\n"
                     f"<student_message>{escape_message(masked)}</student_message>")
         try:
-            result = self._call(ProviderRequest(LESSON_SYSTEM, material, "lesson", 0,
-                                                REPLY_MAX_TOKENS))
+            request = ProviderRequest(LESSON_SYSTEM, material, "lesson", 0, REPLY_MAX_TOKENS)
+            result = self._call(request)
             data = json.loads(result.text)
             reply, stated = data["reply"], data.get("stated_answer")
+            if isinstance(reply, str) and reply.strip() and not quality.in_language(reply, lang):
+                # The real-model test (22 Dec 2026) got Arabic answers to English questions
+                # about Arabic-language notes: ask once more, then fall back.
+                again = self._call(replace(request, user=material + (
+                    f"\nYour last reply was not in the reply language. Reply in "
+                    f"{'Arabic' if lang == 'ar' else 'English'} only.")))
+                tin, tout = result.tokens_in + again.tokens_in, result.tokens_out + again.tokens_out
+                result = replace(again, tokens_in=tin, tokens_out=tout)
+                data = json.loads(result.text)
+                reply, stated = data["reply"], data.get("stated_answer")
+                if isinstance(reply, str) and not quality.in_language(reply, lang):
+                    return done("fell_back", _builtin_lesson(ctx, masked), "stored",
+                                result.tokens_in, result.tokens_out, "wrong_language")
             if not isinstance(reply, str) or not reply.strip():
                 raise ValueError("empty reply")
             if stated is not None and not (

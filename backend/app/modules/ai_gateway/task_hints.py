@@ -135,6 +135,9 @@ _ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "0123
 _NUM = re.compile(r"\d+(?:[.,]\d+)?")
 
 
+_GLUED = re.compile(r"[^\W\d_]\d|\d[^\W\d_]")
+
+
 def _numbers(norm: str) -> set[str]:
     """Whole numbers in a normalised text, from digits in either script and from number words
     (with the Arabic "و"/"ال" prefixes taken off)."""
@@ -166,6 +169,10 @@ def gives_away(reply: str, withheld: Sequence[str]) -> bool:
                 return True
         elif n in norm:
             return True
+        # A number glued to letters is part of a name or formula ("CO2", "H2O", "x2"), not a
+        # value: "CO2" must not match every "2" or "two" (real-model test, 22 Dec 2026).
+        if _GLUED.search(n):
+            continue
         w_numbers = _numbers(n)
         # A short withheld value with exactly one number in it ("40", "x = 7", "٤٠ سم²",
         # "خمسة") is that number, however the reply writes it.

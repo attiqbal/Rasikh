@@ -125,7 +125,8 @@ class FeedbackDraft:
         lines += [f"- {s.comment} («{s.quote}»)" if language == "ar"
                   else f'- {s.comment} ("{s.quote}")' for s in self.strengths]
         lines += ["", f"{nxt}:"] + [f"- {n}" for n in self.next_steps]
-        lines += ["", self.question]
+        if self.question:
+            lines += ["", self.question]
         return "\n".join(lines)
 
     def as_json(self) -> dict[str, Any]:
@@ -223,10 +224,12 @@ def check_draft(raw: str, brief: FeedbackBrief) -> FeedbackDraft:
             dropped += 1
     if not strengths:
         raise DraftRejected("no_grounded_strength")
-    if not steps or not question:
+    # A blank question is allowed: the strengths and next step are the feedback, and the teacher
+    # can add a question (the model left it blank in 2 of 3 tries in the 22 Dec 2026 test).
+    if not steps:
         raise DraftRejected("incomplete")
     # Quotes are the pupil's own words, so they are not checked for marks or language.
-    said = " ".join([s.comment for s in strengths] + list(steps) + [question])
+    said = " ".join([s.comment for s in strengths] + list(steps) + ([question] if question else []))
     if _MARK.search(said):
         raise DraftRejected("gave_a_mark")
     if not _in_language(said, brief.language):
