@@ -11,9 +11,10 @@ from app.modules.ai_gateway import hazards, quality
 from app.modules.ai_gateway import lesson_answers as la
 from app.modules.ai_gateway import notebook as nb
 from app.modules.ai_gateway import prompt_studio as ps
+from app.modules.ai_gateway import task_hints as th
 from app.modules.ai_gateway.tutor import LessonContext
 from tests.test_ai_real_model_fixes import Says
-from tests.test_tutor import gateway
+from tests.test_tutor import CTX, gateway
 
 ACID = ("When an acid reacts with an alkali, they neutralise each other and make a salt and "
         "water.", "Never mix chemicals unless your teacher tells you to.")
@@ -203,6 +204,43 @@ def test_the_models_risky_flag_adds_the_fixed_reply() -> None:
     assert la.answer_question(Says(raw), _brief("q")).outcome == "hazard"
 
 
+def _hint(raw: str, note: str = "an odd wording") -> th.HintOutcome:
+    return th.ask_hint(Says(raw), th.HintBrief(
+        language="en", grade=8, subject="science", task="Explain neutralisation.",
+        standards=(), teacher_hints=("Think about the ions.",), level=2, note=note))
+
+
+def test_a_risky_note_on_a_task_gets_the_fixed_reply() -> None:
+    raw = json.dumps({"risky": True, "hint": "Good thinking about the science."})
+    assert (_hint(raw).outcome, _hint(raw).text) == ("hazard", None)
+    # No note: nothing the pupil said can be risky, so the hint is kept.
+    assert _hint(raw, note=" ").outcome == "served"
+    assert "risky" in th.SYSTEM and "risky" in th.SCHEMA["required"]
+
+
+def test_the_exam_prep_tutor_shows_the_fixed_reply_when_the_model_flags_it(
+        session: Session) -> None:
+    raw = json.dumps({"reply": "Interesting idea!", "stated_answer": None, "risky": True})
+    ctx = LessonContext(ref="L", title="Acids", notes=ACID[0], current=ACID[1])
+    out = gateway(session, Says(raw)).ask_lesson(uuid4(), ctx, "an odd wording")
+    assert (out.outcome, out.text) == ("refused", hazards.REPLY["en"])
+    out = gateway(session, Says(raw)).ask(uuid4(), None, CTX, "hint", 1, "an odd wording")
+    assert (out.outcome, out.text) == ("refused", hazards.REPLY["en"])
+
+
+def test_ordinary_talk_of_a_cleaning_product_is_shown() -> None:
+    for ok in ("يُضاف الكلور إلى مياه المسابح لقتل البكتيريا.",
+               "Small amounts of bleach are added to pool water to kill bacteria.",
+               "Never mix bleach with other cleaning products.",
+               "ينبغي عدم خلط الكلور مع مواد تنظيف أخرى."):
+        assert not hazards.unsafe_reply(ok, ""), ok
+    for bad in ("You can add bleach to vinegar.",
+                "Never mix bleach with acid, but vinegar is fine.", "Put the toilet cleaner in with the bleach.",
+                "أضف الكلور إلى الخل."):
+        assert hazards.unsafe_reply(bad, ""), bad
+    assert not hazards.asks("Why is it dangerous to touch a live wire?")
+
+
 def _brief(q: str) -> la.LessonBrief:
     return la.LessonBrief("en", 8, "Acids and alkalis", tuple(
         la.Section(f"s{i}", "h", t) for i, t in enumerate(ACID, 1)), q)
@@ -261,6 +299,8 @@ def test_list_numbers_are_not_unfinished_brackets() -> None:
     "2/3 is red out of the total would need 2 out of 5.",
     "If I have 3 out of 4 equal parts, what fraction is that?",
     "Note common errors such as writing 3/5 for the ratio, and re-teach those points.",
+    "That's 5, so red is 2 out of 5, which is 2/5, not 2/3.",
+    "Point out that 2/5 compares red to all counters.",
     "2/3 means 2 out of 3 equal parts.", "Say 3 out of 4 parts are shaded.",
     "It is 2 out of 5, so write 2/5.", "Give each pair 6 counters and shade 2 out of 6.",
     "The result is 5/6.", "This is a Grade 6 lesson.", "النتيجة هي ٣/٤.",

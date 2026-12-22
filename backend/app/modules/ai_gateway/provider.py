@@ -117,8 +117,9 @@ def _stub_feedback(request: ProviderRequest, model: str) -> ProviderResult:
 _REPLY_SCHEMA = {
     "type": "object",
     "properties": {"reply": {"type": "string"},
-                   "stated_answer": {"type": ["string", "null"]}},
-    "required": ["reply", "stated_answer"],
+                   "stated_answer": {"type": ["string", "null"]},
+                   "risky": {"type": "boolean"}},
+    "required": ["reply", "stated_answer", "risky"],
     "additionalProperties": False,
 }
 

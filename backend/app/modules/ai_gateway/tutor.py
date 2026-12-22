@@ -299,7 +299,8 @@ class TutorGateway:
                                 result.tokens_in, result.tokens_out, "wrong_language")
             if not isinstance(reply, str) or not reply.strip():
                 raise ValueError("empty reply")
-            if hazards.unsafe_reply(reply, f"{ctx.notes} {ctx.current}"):
+            if data.get("risky") is True or \
+                    hazards.unsafe_reply(reply, f"{ctx.notes} {ctx.current}"):
                 return done("refused", hazards.reply(lang), "stored", result.tokens_in,
                             result.tokens_out, hazards.REASON)
             if stated is not None and not (
@@ -351,6 +352,10 @@ class TutorGateway:
             reply, stated = data["reply"], data.get("stated_answer")
             if not isinstance(reply, str) or not reply.strip():
                 raise ValueError("empty reply")
+            if masked and data.get("risky") is True:
+                return self._finish(student_id, version_id, mode, level, masked, "refused",
+                                    hazards.reply(reply_language(masked, "")), "stored",
+                                    result.tokens_in, result.tokens_out, hazards.REASON)
             if stated is not None and not (isinstance(stated, str) and ctx.matches_key(stated)):
                 return self._chips(self._finish(
                     student_id, version_id, mode, level, masked, "fell_back", stored, "stored",

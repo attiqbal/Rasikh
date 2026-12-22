@@ -339,6 +339,18 @@ def test_the_model_sees_no_personal_data_and_no_withheld_answer(world: World) ->
     assert str(w.pupils[0]) not in sent and "8A" not in sent and "School A" not in sent
 
 
+def test_a_note_the_model_calls_risky_gets_the_fixed_reply_and_uses_no_hint(world: World) -> None:
+    w = world
+    _hints_on(w)
+    _open_up(w)
+    w.ai.reply = json.dumps({"risky": True, "hint": "Good thinking about the science."})
+    r = w.svc.ask_hint(w.pupils[0], w.task, 1, client_key="rk", now=NOW, language="en",
+                       note="an odd wording")
+    assert r["hint"] == hazards.REPLY["en"] and r["source"] == "safety"
+    assert w.svc.my_hints(w.pupils[0], w.task, NOW)["next_level"] == 1
+    assert w.svc._hints_today(w.pupils[0], NOW) == 1  # the model was called, so it counts
+
+
 def test_a_reply_giving_the_answer_falls_back_to_the_teacher(world: World) -> None:
     w = world
     _hints_on(w, withheld=["glucose and oxygen"])
