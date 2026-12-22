@@ -4,6 +4,8 @@ through `tenancy.query.scoped()`.
 - `evidence_checks`: one supervised check a teacher ran with a class (in class or oral).
 - `evidence_check_results`: one pupil on one standard of a check. Corrections add a new row and
   stamp the old one `superseded_at`, so the history stays (no silent edits).
+- `evidence_oral_transcripts` (r0030): what a pupil said in an oral check, as the teacher
+  confirmed it (typed, or a speech-to-text draft the teacher edited). Staff only; no audio.
 - `evidence_packs`: a frozen, versioned school evidence pack: aggregates only, no pupil names,
   with a SHA-256 of its content so a copy sent to an inspector can be checked.
 """
@@ -21,6 +23,7 @@ from sqlalchemy import (
     Index,
     SmallInteger,
     String,
+    Text,
     UniqueConstraint,
     Uuid,
 )
@@ -190,6 +193,33 @@ class SchoolEntry(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class OralTranscript(Base):
+    """One pupil's words in one oral check, confirmed by the class teacher. The audio is never
+    stored. Staff only: never in a pack, a report, a prompt or the pupil's profile."""
+
+    __tablename__ = "evidence_oral_transcripts"
+    __table_args__ = (
+        UniqueConstraint("check_id", "pupil_id"),
+        CheckConstraint("language in ('ar','en')", name="language"),
+        CheckConstraint("char_length(text) between 1 and 4000", name="text_length"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    check_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("evidence_checks.id", ondelete="CASCADE"), index=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORGS), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL, ondelete="CASCADE"),
+                                                index=True)
+    text: Mapped[str] = mapped_column(Text)
+    language: Mapped[str] = mapped_column(String(2))
+    # "typed", or the speech engine and model that made the draft (invariant 3)
+    engine: Mapped[str] = mapped_column(String(64))
+    edited: Mapped[bool] = mapped_column(Boolean)  # the teacher changed the draft
+    method_version: Mapped[str] = mapped_column(String(32))
+    confirmed_by: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
+    confirmed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 # ---- data classification and PDPPL export/erase (B0 contracts.privacy) ---------------------
 classify("evidence_checks", Classification.C2,
          "school operations: kept while the school uses Rasikh; deleted with the school")
@@ -204,3 +234,6 @@ classify("evidence_packs", Classification.C2,
          "aggregates only, no pupil data: kept for the licence cycle (5 years)")
 register_personal_data("evidence_check_results", "pupil_id")
 register_personal_data("evidence_profile_events", "pupil_id")
+classify("evidence_oral_transcripts", Classification.C3,
+         "children's data (their words, no audio): kept with the check; erased with the pupil")
+register_personal_data("evidence_oral_transcripts", "pupil_id")

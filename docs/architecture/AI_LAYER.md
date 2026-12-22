@@ -10,8 +10,8 @@ every switch is kept (append-only `copilot_class_controls`).
 ## Who decides whether AI is on (`contracts.ai_access`)
 
 `copilot.access.SqlAiAccess` implements B0's `ai_allowed(db, class_id, pupil_id, feature)`.
-Other streams (B3 handwriting reading, B11 generative AI in AI-subject lessons) call the
-contract, never this module. The first refusal wins:
+Other streams (B3 handwriting reading, B11 generative AI in AI-subject lessons, B7 speech drafts
+of oral checks, `oral_transcribe`) call the contract, never this module. The first refusal wins:
 
 | Step | Setting or rule | Refusal |
 |---|---|---|

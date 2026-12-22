@@ -17,6 +17,40 @@ Module `app/modules/evidence_pack`, migration `r0020`, settings `policy/catalogu
   stops its results counting. Both retract the evidence events.
 - Results on placeholder standards are kept for the teacher and never reported.
 
+## What the pupil said in an oral check (item 33)
+
+Code: `evidence_pack/oral.py`, table `evidence_oral_transcripts` (r0030), speech adapter
+`app/modules/speech/engine.py`, screen: "What they said" under an oral check on the class's
+supervised-checks page.
+
+- The class teacher keeps what each pupil said: typed, or a draft from the server's speech
+  engine that the teacher checks against what they heard, corrects and confirms. Nothing is kept
+  until the teacher confirms; the transcript stores whether it was typed, drafted and confirmed, or
+  drafted and corrected, with the engine and model (`oral-transcript-v1`).
+- The speech engine is a swappable adapter set by the server operator, off by default:
+  open-source Whisper (faster-whisper) running on Rasikh's own server, so no audio leaves it.
+  A hosted engine would be another adapter, and would also need the authority's
+  `feedback.ai_transfer_permitted`.
+- A draft needs B9's gate for the class feature `oral_transcribe`, checked for every pupil every
+  time: the authority's pupil-AI permission, the school's switch, the teacher's switch for the
+  class, `ai.pupil_min_grade` (Grade 8 unless the authority lowers it, minimum Grade 4) and the
+  parent's yes. Typing is always open to the teacher.
+- Audio is recorded on the teacher's device, sent once for a draft (three minutes at most) and
+  never stored: Whisper reads it from a private temporary file deleted when the call ends. No
+  voiceprint, speaker identification, tone or emotion is ever worked out. Each draft is written to
+  the pupil's access log ("who had whose voice transcribed").
+- A transcript never changes a judgement, outcome or score. Staff of the class only: never in a
+  pack, a report, a prompt or the pupil's profile. Erased with the pupil (C3).
+
+Turning drafts on (operator, not a school): install the extra (`uv sync --extra speech`), set
+`EXAMUTOR_SPEECH_ENGINE=whisper` and `EXAMUTOR_SPEECH_MODEL` (default `small`; Arabic is much
+better with `large-v3-turbo` on a GPU), and let the server fetch the model once from Hugging Face
+or point `EXAMUTOR_SPEECH_MODEL` at a local copy. If the engine cannot start, drafts are off and
+teachers type.
+
+Open: an Arabic accuracy check with a Qatari teacher (Gulf dialect, children's voices) before a
+school relies on drafts; the model has not been run against real pupils' speech.
+
 ## Learner profile
 B7 binds `contracts.evidence.SINK` to `evidence_profile_events`. Every stream's evidence events
 land there. The profile (`learner_intelligence`) shows the latest reported evidence per standard

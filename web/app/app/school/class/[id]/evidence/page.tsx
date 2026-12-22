@@ -15,6 +15,7 @@ import { ApiError } from "@/lib/api";
 import { camel } from "@/lib/rasikh";
 import { evidenceApi, newCheckKey, type ClassEvidence, type Kind, type Mode, type Outcome, type PickStandard } from "@/lib/evidence";
 import { schoolsApi, type ClassDetail } from "@/lib/schools";
+import { OralTranscripts } from "@/components/oral-transcripts";
 
 const SUBJECTS = ["arabic", "islamic", "qatar_history", "english", "maths", "science", "computing"] as const;
 type Subject = (typeof SUBJECTS)[number];
@@ -68,7 +69,7 @@ export default function ClassEvidencePage({ params }: { params: Promise<{ id: st
       <ErrorNote message={error} />
       <RecordCheck classId={id} pupils={klass.pupils} standards={standards} title={title} onSaved={load} />
       {view && <FollowUp view={view} names={names} codes={codes} title={title} />}
-      {view && <RecentChecks view={view} />}
+      {view && <RecentChecks view={view} names={names} />}
     </div>
   );
 }
@@ -233,19 +234,25 @@ function FollowUp({ view, names, codes, title }: {
   );
 }
 
-function RecentChecks({ view }: { view: ClassEvidence }) {
+function RecentChecks({ view, names }: { view: ClassEvidence; names: Map<string, string> }) {
   const t = useT();
   const locale = useLocale();
+  const [open, setOpen] = useState<string | null>(null);
   return (
     <section aria-labelledby="b7-recent" className="flex flex-col gap-3">
       <h2 id="b7-recent" className="text-2xl font-semibold text-heading">{t("b7.recent.title")}</h2>
       {view.checks.length === 0 ? <p className="text-sm">{t("b7.recent.none")}</p> : (
-        <ul className="flex flex-col gap-1 text-sm">
+        <ul className="flex flex-col gap-2 text-sm">
           {view.checks.map((c) => (
             <li key={c.check_id} className={c.voided ? "line-through" : ""}>
               {c.title} · {t(`b7.kind.${camel(c.kind)}`)} · {new Date(c.held_at).toLocaleDateString(locale === "ar" ? "ar-QA" : "en-GB")}
               {!c.reportable && !c.voided && <span className="ms-2 text-muted-foreground">({t("b7.recent.notReported")})</span>}
               {c.voided && <span className="sr-only"> {t("b7.recent.voided")}</span>}
+              {c.kind === "oral" && !c.voided && (
+                <button type="button" aria-expanded={open === c.check_id} onClick={() => setOpen(open === c.check_id ? null : c.check_id)}
+                  className="target ms-3 underline">{t(open === c.check_id ? "b7.oral.hide" : "b7.oral.open")}</button>
+              )}
+              {open === c.check_id && <div className="mt-2"><OralTranscripts checkId={c.check_id} names={names} /></div>}
             </li>
           ))}
         </ul>

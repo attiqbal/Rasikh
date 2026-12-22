@@ -3,7 +3,7 @@ import { get, newKey, post, put } from "@/lib/api";
 
 const A = "/api/v1/ai";
 
-export const CLASS_AI_FEATURES = ["task_tutor", "ask_lesson", "handwriting_read", "ai_subject_genai", "study_space"] as const;
+export const CLASS_AI_FEATURES = ["task_tutor", "ask_lesson", "handwriting_read", "ai_subject_genai", "study_space", "oral_transcribe"] as const;
 export type ClassAiFeature = (typeof CLASS_AI_FEATURES)[number];
 
 export type FeatureState = {
