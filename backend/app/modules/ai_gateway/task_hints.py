@@ -22,7 +22,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-from app.modules.ai_gateway import quality
+from app.modules.ai_gateway import hazards, quality
 from app.modules.ai_gateway.provider import (
     AIProvider,
     ProviderError,
@@ -194,6 +194,8 @@ def check_hint(raw: str, b: HintBrief) -> str:
         raise ValueError("too_long")
     if gives_away(hint, b.withheld):
         raise ValueError("gave_answer")
+    if hazards.unsafe_reply(hint, b.task):
+        raise ValueError(hazards.REASON)
     q = quality.check_text(hint, b.language)
     if not q.ok:
         raise ValueError(q.reason or "quality")

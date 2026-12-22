@@ -163,8 +163,11 @@ def test_other_rejections_are_not_retried() -> None:
 
 def test_copilot_retries_the_wrong_language_once() -> None:
     b = cd.CopilotBrief("parent_message", "ar", 8, "science", (), "")
-    en = json.dumps({"message": "This week we learned about plants.", "home_tip": "Ask them."})
-    ar = json.dumps({"message": "تعلّمنا هذا الأسبوع عن النباتات.", "home_tip": "اسألوه عن الدرس."},
+    none = {"strength": "", "strength_from_notes": ""}
+    en = json.dumps({"learned": "This week we learned about plants.", **none,
+                     "next_step": "Next we name the parts.", "home_tip": "Ask them."})
+    ar = json.dumps({"learned": "تعلّمنا هذا الأسبوع عن النباتات.", **none,
+                     "next_step": "سنسمّي الأجزاء لاحقًا.", "home_tip": "اسألوه عن الدرس."},
                     ensure_ascii=False)
     p = _Scripted(en, ar)
     out = cd.draft(p, b)

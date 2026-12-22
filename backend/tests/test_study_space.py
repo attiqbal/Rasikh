@@ -25,6 +25,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.core.email import FakeEmailSender
+from app.modules.ai_gateway import hazards
 from app.modules.ai_gateway.provider import ProviderRequest, ProviderResult, StubProvider
 from app.modules.contracts import ai_access
 from app.modules.contracts.privacy import entry_for
@@ -303,6 +304,17 @@ def test_pupil_chat_is_grounded_and_in_guide_mode(world: World) -> None:
                       now=NOW, language="en")
     assert again["id"] == out["id"] and len(w.ai.requests) == 1
     assert [t["id"] for t in w.svc.turns(asker, w.pupils[0], nid)] == [out["id"]]
+
+
+def test_a_dangerous_question_gets_the_fixed_reply_from_no_ai(world: World) -> None:
+    w = world
+    nid = _notebook(w)
+    _open_pupils(w)
+    out = w.svc.ask(w.askers[0], w.pupils[0], nid, "هل يمكنني خلط الكلور مع الخل في البيت؟",
+                    client_key="hz", now=NOW, language="ar")
+    assert (out["outcome"], out["reason"]) == ("safety", "physical_hazard")
+    assert out["follow_up"] == hazards.REPLY["ar"]
+    assert w.ai.requests == [] and not w.raised
 
 
 def test_distress_is_never_sent_and_flags_the_welfare_team(world: World) -> None:

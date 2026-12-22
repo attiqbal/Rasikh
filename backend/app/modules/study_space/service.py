@@ -38,8 +38,8 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.modules.ai_gateway import hazards, safety_screen
 from app.modules.ai_gateway import notebook as nb
-from app.modules.ai_gateway import safety_screen
 from app.modules.ai_gateway.feedback_drafts import mask_work
 from app.modules.ai_gateway.provider import AIProvider
 from app.modules.contracts import safeguarding as sg
@@ -542,6 +542,9 @@ class StudyService:
         if not decision.allowed:
             row.question = None  # not sent anywhere: keep nothing the pupil wrote
             return done("refused", decision.reason.value if decision.reason else None)
+        if pupil_id is not None and hazards.asks(q):
+            row.follow_up = hazards.reply(language)
+            return done("safety", hazards.REASON, closest=[])
         if not texts:
             return done("not_covered", "no_sources", closest=[])
         why_not = self._model_ok(n.class_id)

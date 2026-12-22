@@ -18,8 +18,8 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.modules.ai_gateway import hazards, safety_screen
 from app.modules.ai_gateway import prompt_studio as ps
-from app.modules.ai_gateway import safety_screen
 from app.modules.ai_gateway.feedback_drafts import mask_work
 from app.modules.ai_gateway.provider import AIProvider
 from app.modules.ai_lab import settings as als
@@ -195,6 +195,9 @@ class PromptStudio:
         if not decision.allowed:
             row.prompt = None  # not sent anywhere: keep nothing the pupil wrote
             return done("refused", decision.reason.value if decision.reason else None)
+        if pupil_id is not None and hazards.asks(text):
+            row.reply = hazards.reply(language)
+            return done("safety", hazards.REASON)
         why_not = self._model_ok(c.id)
         if why_not is not None or self.provider is None:
             return done("fell_back", why_not or "no_provider")

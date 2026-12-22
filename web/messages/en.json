@@ -4015,7 +4015,10 @@
       "discard": "Throw away",
       "copy": "Copy",
       "kept": "Kept.",
-      "discarded": "Thrown away."
+      "discarded": "Thrown away.",
+      "praiseFrom": "The praise comes from your note:",
+      "praiseNone": "Your notes did not name something the pupil did well, so this draft has no praise. Add one real thing before you send it.",
+      "praiseUnsure": "This draft may praise something your notes do not say. Check it before you send it."
     },
     "log": {
       "title": "What pupils asked the AI",
@@ -4291,7 +4294,9 @@
       "choose": "Choose a PDF (up to 10 MB, 200 pages)",
       "reading": "Reading the PDF…",
       "page": "Page {n}"
-    }
+    },
+    "checkTerms": "Check that each meaning says the same as its source before you share it.",
+    "sourceSays": "The source says:"
   },
   "pathways": {
     "liveAt": "Live lesson at {time}",

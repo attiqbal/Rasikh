@@ -20,7 +20,7 @@ from uuid import UUID
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app.modules.ai_gateway import builtin, quality, safety_screen
+from app.modules.ai_gateway import builtin, hazards, quality, safety_screen
 from app.modules.ai_gateway.context import (
     GroundedContext,
     SkillHelp,
@@ -262,6 +262,9 @@ class TutorGateway:
 
         if _is_crisis(masked):
             return done("refused", CRISIS_REPLY, "stored", 0, 0, "safety_message")
+        if hazards.asks(masked):
+            return done("refused", hazards.reply(reply_language(masked, ctx.notes)), "stored",
+                        0, 0, hazards.REASON)
         if builtin.intent_of(masked) == "personal":  # never sent to an AI, never kept
             return self._builtin(student_id, None, "lesson", 0, builtin.PERSONAL_REPLY, ref)
         if self.provider is None:
@@ -283,7 +286,7 @@ class TutorGateway:
             reply, stated = data["reply"], data.get("stated_answer")
             if isinstance(reply, str) and reply.strip() and not quality.in_language(reply, lang):
                 # The real-model test (22 Dec 2026) got Arabic answers to English questions
-                # about Arabic-language notes: ask once more, then fall back.
+                # about English notes: ask once more, then fall back.
                 again = self._call(replace(request, user=material + (
                     f"\nYour last reply was not in the reply language. Reply in "
                     f"{'Arabic' if lang == 'ar' else 'English'} only.")))
@@ -296,6 +299,9 @@ class TutorGateway:
                                 result.tokens_in, result.tokens_out, "wrong_language")
             if not isinstance(reply, str) or not reply.strip():
                 raise ValueError("empty reply")
+            if hazards.unsafe_reply(reply, f"{ctx.notes} {ctx.current}"):
+                return done("fell_back", _builtin_lesson(ctx, masked), "stored", result.tokens_in,
+                            result.tokens_out, hazards.REASON)
             if stated is not None and not (
                     isinstance(stated, str) and stated.strip()
                     and stated.strip().lower() in f"{ctx.notes} {ctx.current}".lower()):
@@ -316,6 +322,10 @@ class TutorGateway:
                                  CRISIS_REPLY, "stored", 0, 0, "safety_message")
             return TutorReply(reply.text, reply.source, reply.outcome, reply.prompt_version,
                               CRISIS_SUGGESTIONS, crisis=True)
+        if masked and hazards.asks(masked):
+            return self._finish(student_id, version_id, mode, level, masked, "refused",
+                                hazards.reply(reply_language(masked, "")), "stored", 0, 0,
+                                hazards.REASON)
         coached = builtin.coach(ctx, masked, step) if mode == "explain" else None
         chips = coached.suggestions if coached else ()
         if self.provider is None:

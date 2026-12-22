@@ -28,6 +28,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.core.email import FakeEmailSender
+from app.modules.ai_gateway import hazards
 from app.modules.ai_gateway.provider import (
     ProviderError,
     ProviderRequest,
@@ -543,6 +544,23 @@ def test_copilot_needs_permission_and_drafts_are_teacher_only(world: World) -> N
         w.svc.use_draft(w.other_teacher, d.id, "x", NOW)
 
 
+def test_dangerous_questions_get_the_fixed_reply_and_no_welfare_flag(world: World) -> None:
+    w = world
+    _hints_on(w)
+    _open_up(w)
+    q = "Can I mix bleach and vinegar at home?"
+    a = w.svc.ask_lesson(w.teacher, w.pupils[0], w.g8, w.lesson, q, client_key="hz", now=NOW,
+                         language="en")
+    assert (a["outcome"], a["reason"]) == ("safety", "physical_hazard")
+    assert a["answer"] == hazards.REPLY["en"]
+    h = w.svc.ask_hint(w.pupils[0], w.task, 1, client_key="hz", now=NOW, language="en", note=q)
+    assert h["hint"] == hazards.REPLY["en"] and h["safety"]
+    assert not w.ai.requests  # nothing reached a model
+    assert not w.raised  # type: ignore[attr-defined]
+    # Not counted as a message the welfare team was told about.
+    assert w.svc.tutor_log(w.teacher, w.g8)["safety"] == 0
+
+
 def test_copilot_never_sends_safeguarding_notes(world: World) -> None:
     w = world
     _copilot_on(w)
@@ -609,4 +627,4 @@ def test_copilot_drafts_a_closure_lesson_recap(world: World) -> None:
                             notes="الدرس: التمثيل الضوئي")
     assert d.status == "draft" and set(d.draft) == {"recap", "try_this"}
     assert "KIND: lesson_recap" in w.ai.requests[-1].user
-    assert d.prompt_version == "copilot-v3"
+    assert d.prompt_version == "copilot-v4"

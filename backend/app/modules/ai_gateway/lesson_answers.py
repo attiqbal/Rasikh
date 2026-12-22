@@ -17,10 +17,10 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from app.modules.ai_gateway import quality
+from app.modules.ai_gateway import hazards, quality
 from app.modules.ai_gateway.provider import AIProvider, ProviderError, ProviderRequest
 
-PROMPT_VERSION = "lesson-cite-v1"
+PROMPT_VERSION = "lesson-cite-v2"  # v2: no explaining of dangerous things to try
 MAX_QUESTION_CHARS = 400
 MAX_SECTION_CHARS = 2500
 MAX_ANSWER_CHARS = 900
@@ -35,6 +35,10 @@ SYSTEM = (
     "with its id and a short quote copied exactly from that section.\n"
     "- If the lesson does not answer the question, set \"covered\" to false, say so kindly in "
     "\"answer\", and give no citations.\n"
+    "- Never explain what would happen, or say it is safe, if someone mixes, heats, opens, tastes "
+    "or touches something that could hurt them outside a lesson the teacher runs. The lesson may "
+    "not cover the danger, so do not join its facts to guess. Say only: do not try it, and ask "
+    "a teacher or another adult.\n"
     "- Explain the idea and the method. Do not solve practice or check questions for the pupil.\n"
     "- Write in the language given ('ar' means Modern Standard Arabic, 'en' plain English), "
     "for the grade given, in under 120 words.\n"
@@ -164,6 +168,8 @@ def check_answer(raw: str, b: LessonBrief) -> LessonAnswer:
     q = quality.check_text(own, b.language)
     if not q.ok:
         raise ValueError(q.reason or "quality")
+    if hazards.unsafe_reply(own, " ".join(s.body for s in b.sections)):
+        raise ValueError(hazards.REASON)
     return LessonAnswer(covered and bool(cites), answer, tuple(cites), dropped)
 
 

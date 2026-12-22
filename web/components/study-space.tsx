@@ -634,7 +634,7 @@ function Cites({ cites, titles, onOpenCite, start }: { cites?: ToolCite[]; title
 function ToolView({ out, titles, onOpenCite, pupil }: { out: OutputInfo; titles: Record<string, string>; onOpenCite: OpenCite; pupil: boolean }) {
   const c = out.content as Record<string, unknown>;
   switch (out.kind) {
-    case "study_guide": return <GuideView c={c} titles={titles} onOpenCite={onOpenCite} />;
+    case "study_guide": return <GuideView c={c} titles={titles} onOpenCite={onOpenCite} pupil={pupil} />;
     case "flashcards": return <CardsView out={out} titles={titles} onOpenCite={onOpenCite} pupil={pupil} />;
     case "practice_questions": return <PracticeView c={c} titles={titles} onOpenCite={onOpenCite} />;
     case "mind_map": return <MindMapView c={c} titles={titles} onOpenCite={onOpenCite} />;
@@ -642,7 +642,7 @@ function ToolView({ out, titles, onOpenCite, pupil }: { out: OutputInfo; titles:
   }
 }
 
-function GuideView({ c, titles, onOpenCite }: { c: Record<string, unknown>; titles: Record<string, string>; onOpenCite: OpenCite }) {
+function GuideView({ c, titles, onOpenCite, pupil }: { c: Record<string, unknown>; titles: Record<string, string>; onOpenCite: OpenCite; pupil: boolean }) {
   const t = useT();
   const sections = (c.sections ?? []) as { heading: string; points: Item[] }[];
   const terms = (c.key_terms ?? []) as { term: string; meaning: string; cites: ToolCite[] }[];
@@ -660,11 +660,15 @@ function GuideView({ c, titles, onOpenCite }: { c: Record<string, unknown>; titl
       {terms.length > 0 && (
         <section className="flex flex-col gap-1">
           <h4 className="font-semibold text-heading">{t("notebook.keyTerms")}</h4>
+          {!pupil && <p className="text-sm text-muted-foreground">{t("notebook.checkTerms")}</p>}
           <dl className="grid gap-2">
             {terms.map((k, i) => (
               <div key={i} className="rounded-md border border-hairline p-2">
                 <dt className="font-medium text-heading">{k.term}</dt>
                 <dd>{k.meaning} <Cites cites={k.cites} titles={titles} onOpenCite={onOpenCite} start={1} /></dd>
+                {!pupil && k.cites.map((s, j) => (
+                  <dd key={j} className="mt-1 text-sm text-muted-foreground">{t("notebook.sourceSays")} <q>{s.quote}</q></dd>
+                ))}
               </div>
             ))}
           </dl>

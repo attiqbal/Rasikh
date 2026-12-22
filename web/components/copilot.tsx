@@ -175,6 +175,13 @@ function DraftCard({ d, locale, onUse, onDiscard }: { d: Draft; locale: string; 
       {open && (
         <>
           {d.notice && <p className="mt-2 text-xs text-muted-foreground">{d.notice}</p>}
+          {d.kind === "parent_message" && d.draft?.praise_note !== undefined && (
+            <p className="mt-2 text-sm">
+              {d.draft.praise_unsure ? t("b9.copilot.praiseUnsure")
+                : d.draft.praise_note ? <>{t("b9.copilot.praiseFrom")} <q dir="auto">{d.draft.praise_note}</q></>
+                : t("b9.copilot.praiseNone")}
+            </p>
+          )}
           <label className="mt-3 flex flex-col gap-1.5">
             <span className="sr-only">{t("b9.copilot.editLabel")}</span>
             <textarea dir={d.language === "ar" ? "rtl" : "ltr"} rows={10} value={text} onChange={(e) => setText(e.target.value)}

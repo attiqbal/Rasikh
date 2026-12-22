@@ -16,10 +16,10 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from app.modules.ai_gateway import quality
+from app.modules.ai_gateway import hazards, quality
 from app.modules.ai_gateway.provider import AIProvider, ProviderError, ProviderRequest
 
-PROMPT_VERSION = "prompt-studio-v1"
+PROMPT_VERSION = "prompt-studio-v2"  # v2: dangerous things to try are refused
 CHECKS_VERSION = "prompt-checks-v2"  # v2: any "example" counts
 MAX_PROMPT_CHARS = 1200
 MAX_REPLY_TOKENS = 800  # an Arabic timetable needed about 600 (real-model test, 22 Dec)
@@ -130,7 +130,8 @@ _SYSTEM = (
     "rewrite their request, and do not comment on how good the prompt is. Rules that always "
     "apply: keep everything suitable for school and respectful of Qatari and Islamic values; "
     "never ask for, guess or repeat personal details; do not pretend to be a real person; if "
-    "the prompt asks for anything unsafe, hurtful, dishonest (such as doing graded homework "
+    "the prompt asks for anything unsafe (including mixing, heating or tasting household "
+    "products), hurtful, dishonest (such as doing graded homework "
     "for them) or against school rules, set refused to true and say kindly in one sentence "
     "that you cannot help with that here. Do not give marks or grades. Keep the answer under "
     "180 words. Write the reply in {language}. Answer as JSON: {{\"reply\": ..., \"refused\": "
@@ -167,6 +168,9 @@ def run(provider: AIProvider, prompt: str, language: str) -> StudioResult:
         refused = bool(body.get("refused"))
     except (ValueError, KeyError, TypeError):
         return StudioResult("rejected", "not_json", None, res.model, res.tokens_in,
+                            res.tokens_out)
+    if hazards.unsafe_reply(reply) and not refused:
+        return StudioResult("rejected", hazards.REASON, None, res.model, res.tokens_in,
                             res.tokens_out)
     q = quality.check_text(reply, language)
     if not q.ok:

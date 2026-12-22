@@ -13,6 +13,8 @@ Never sent: names, usernames, ids, school, class, other pupils' work, marks or b
 
 What comes back is checked by code before a teacher sees it:
 - strengths must quote the pupil's own words (as ADR 0002 asks of AI marks), else are dropped;
+- statements the AI thinks are wrong must quote the pupil too. The teacher checks them: code can
+  prove the pupil wrote the words, not that they are wrong, nor that nothing else is;
 - no marks: a draft that gives a score, band or grade is refused, so AI feedback can never be
   read as attainment;
 - the draft must be in the task's language.
@@ -23,7 +25,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from app.modules.ai_gateway import safety_screen
+from app.modules.ai_gateway import quality, safety_screen
 from app.modules.ai_gateway.provider import (
     AIProvider,
     ProviderError,
@@ -32,10 +34,14 @@ from app.modules.ai_gateway.provider import (
 )
 from app.modules.ai_gateway.tutor import _CRISIS
 
-PROMPT_VERSION = "feedback-draft-v1"
+# v2: also names statements in the work that are wrong, each quoted, so a misconception is not left
+# standing beside praise (real-model test, 22 Dec 2026).
+PROMPT_VERSION = "feedback-draft-v2"
 MAX_WORK_CHARS = 6000
 MAX_CRITERIA = 6
-MAX_OUTPUT_TOKENS = 900
+MAX_OUTPUT_TOKENS = 1200
+TIMEOUT_S = 15.0
+MAX_CORRECTIONS = 3
 LANGUAGES = ("ar", "en")
 
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
@@ -70,6 +76,13 @@ SYSTEM = (
     "- Give one to three strengths. Each strength quotes a short phrase copied exactly from "
     "the pupil's work.\n"
     "- Give one or two next steps the pupil can act on in their next draft.\n"
+    "- Before you write, read the work once more, sentence by sentence, for statements that are "
+    "wrong in the subject. List up to three under corrections, the most important first. Each "
+    "quotes the wrong statement exactly from the pupil's work, and its hint says, kindly and in "
+    "one sentence, what to check or think about again, without writing the corrected sentence "
+    "for the pupil. A wrong word and a wrong idea are separate corrections. Opinions, "
+    "invented stories, spelling and grammar are not wrong statements. If nothing is wrong, or "
+    "you are not sure, give an empty list. Never praise a statement you list here.\n"
     "- Ask one question that helps the pupil improve the work themselves.\n"
     "- Never give a mark, score, grade, band, level or percentage, and never compare the pupil "
     "with others.\n"
@@ -84,9 +97,13 @@ SCHEMA: dict[str, Any] = {
             "properties": {"comment": {"type": "string"}, "quote": {"type": "string"}},
             "required": ["comment", "quote"], "additionalProperties": False}},
         "next_steps": {"type": "array", "items": {"type": "string"}},
+        "corrections": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"quote": {"type": "string"}, "hint": {"type": "string"}},
+            "required": ["quote", "hint"], "additionalProperties": False}},
         "question": {"type": "string"},
     },
-    "required": ["strengths", "next_steps", "question"],
+    "required": ["strengths", "next_steps", "corrections", "question"],
     "additionalProperties": False,
 }
 
@@ -111,11 +128,18 @@ class Strength:
 
 
 @dataclass(frozen=True)
+class Correction:
+    quote: str
+    hint: str
+
+
+@dataclass(frozen=True)
 class FeedbackDraft:
     strengths: tuple[Strength, ...]
     next_steps: tuple[str, ...]
     question: str
-    dropped_quotes: int  # strengths dropped because their quote was not the pupil's words
+    dropped_quotes: int  # items dropped because their quote was not the pupil's words
+    corrections: tuple[Correction, ...] = ()  # statements the AI thinks are wrong
 
     def as_text(self, language: str) -> str:
         """The draft as one editable text, the way the teacher first sees it."""
@@ -124,6 +148,10 @@ class FeedbackDraft:
         lines = [f"{well}:"]
         lines += [f"- {s.comment} («{s.quote}»)" if language == "ar"
                   else f'- {s.comment} ("{s.quote}")' for s in self.strengths]
+        if self.corrections:
+            lines += ["", "فكّر في هذا مرة أخرى:" if language == "ar" else "Think again about:"]
+            lines += [f"- «{c.quote}»: {c.hint}" if language == "ar"
+                      else f'- "{c.quote}": {c.hint}' for c in self.corrections]
         lines += ["", f"{nxt}:"] + [f"- {n}" for n in self.next_steps]
         if self.question:
             lines += ["", self.question]
@@ -131,6 +159,7 @@ class FeedbackDraft:
 
     def as_json(self) -> dict[str, Any]:
         return {"strengths": [{"comment": s.comment, "quote": s.quote} for s in self.strengths],
+                "corrections": [{"quote": c.quote, "hint": c.hint} for c in self.corrections],
                 "next_steps": list(self.next_steps), "question": self.question}
 
 
@@ -188,7 +217,8 @@ def build_request(brief: FeedbackBrief) -> ProviderRequest:
     user = (f"LANGUAGE: {brief.language}\nGRADE: {brief.grade}\nSUBJECT: {brief.subject}\n"
             f"<task>{_escape(brief.task)}</task>\n<criteria>\n{criteria}\n</criteria>\n"
             f"<pupil_work>{_escape(brief.work)}</pupil_work>")
-    return ProviderRequest(SYSTEM, user, "feedback", 0, MAX_OUTPUT_TOKENS, SCHEMA)
+    return ProviderRequest(SYSTEM, user, "feedback", 0, MAX_OUTPUT_TOKENS, SCHEMA,
+                           timeout_s=TIMEOUT_S)
 
 
 def _norm(s: str) -> str:
@@ -211,6 +241,7 @@ def check_draft(raw: str, brief: FeedbackBrief) -> FeedbackDraft:
         strengths_raw = body["strengths"]
         steps = tuple(str(s).strip() for s in body["next_steps"] if str(s).strip())[:2]
         question = str(body["question"]).strip()
+        corrections_raw = body.get("corrections") or []
     except (ValueError, KeyError, TypeError) as exc:
         raise DraftRejected("unreadable") from exc
     work = _norm(brief.work)
@@ -222,6 +253,23 @@ def check_draft(raw: str, brief: FeedbackBrief) -> FeedbackDraft:
             strengths.append(Strength(comment, quote))
         else:
             dropped += 1
+    corrections: list[Correction] = []
+    for c in corrections_raw[:MAX_CORRECTIONS]:
+        quote, hint = str(c.get("quote", "")).strip(), str(c.get("hint", "")).strip()
+        if hint and quote and _norm(quote) in work:
+            corrections.append(Correction(quote, hint))
+        else:
+            dropped += 1
+    # Never praise and correct the same words, unless that would leave no strength at all.
+    def span(quote: str) -> tuple[int, int]:
+        at = work.find(_norm(quote))
+        return at, at + len(_norm(quote))
+
+    wrong = [span(c.quote) for c in corrections]
+    sound = [s for s in strengths
+             if not any(span(s.quote)[0] < end and start < span(s.quote)[1]
+                        for start, end in wrong)]
+    strengths = sound or strengths
     if not strengths:
         raise DraftRejected("no_grounded_strength")
     # A blank question is allowed: the strengths and next step are the feedback, and the teacher
@@ -230,11 +278,14 @@ def check_draft(raw: str, brief: FeedbackBrief) -> FeedbackDraft:
         raise DraftRejected("incomplete")
     # Quotes are the pupil's own words, so they are not checked for marks or language.
     said = " ".join([s.comment for s in strengths] + list(steps) + ([question] if question else []))
-    if _MARK.search(said):
+    # Hints on maths work name fractions ("look at 3/4 again"), so they get the newer rule, which
+    # tells a fraction from a mark.
+    hints = " ".join(c.hint for c in corrections)
+    if _MARK.search(said) or quality.gives_mark(hints):
         raise DraftRejected("gave_a_mark")
-    if not _in_language(said, brief.language):
+    if not _in_language(f"{said} {hints}", brief.language):
         raise DraftRejected("wrong_language")
-    return FeedbackDraft(tuple(strengths), steps, question, dropped)
+    return FeedbackDraft(tuple(strengths), steps, question, dropped, tuple(corrections))
 
 
 def draft_feedback(provider: AIProvider, brief: FeedbackBrief) -> DraftOutcome:

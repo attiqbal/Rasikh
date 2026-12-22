@@ -29,6 +29,8 @@ _TAGS = re.compile(r"</?\s*(material|student_message|pupil_work|task|lesson|sect
 # A Latin comma or question mark directly between Arabic letters, e.g. "كتاب,قلم" or "لماذا?".
 _LATIN_PUNCT_AR = re.compile(r"[؀-ۿ]\s?[,?;]")
 
+# quality-marks-v4 (rerun of the real-model test, 22 Dec 2026): "2 out of 5 counters" is maths like
+# 2/5, and "Grade: 8" or "a level 4 answer" is a mark.
 # "Grade 6" (a school year) and "Level 3" (a task's level) are not marks; "your level is 3" is
 # (real-model test, 22 Dec 2026: quality-marks-v3).
 # A mark in any form. "out of", and a score word next to a number, are always marks. A bare
@@ -36,15 +38,27 @@ _LATIN_PUNCT_AR = re.compile(r"[؀-ۿ]\s?[,?;]")
 # ("score", "got", "درجة", "حصل" ...) is in the same sentence: the 16 Dec 2026 dry run found the
 # older rule blocked good fraction hints and lesson plans (quality-marks-v2).
 MARK = re.compile(
-    r"(\b\d+(?:\.\d+)?\s*out of\s*\d+\b|\b(?:score|mark|band)\s*(?:of|:)?\s*\d|"
+    r"(\b(?:score|mark|band)\s*(?:of|:)?\s*\d|"
     r"\b(?:your|his|her|their)\s+(?:grade|level)\s*(?:is|was|of|:)?\s*\d|"
+    r"\b(?:grade|level)\s*[:=]\s*\d|\b(?:overall|final)\s+(?:grade|level)\s*\d|"
+    r"\b(?:grade|level)\s*\d+\s+(?:answers?|responses?|writing|essay|piece|paragraph)\b|"
+    r"\b(?:give|gives|gave|giving|award\w*)\b[^.!?\n]{0,30}\b(?:grade|level)\s*\d|"
+    r"(?:المستوى|مستوى)\s*[:：]\s*[\d٠-٩]|"
+    r"(?:إجابة|كتابة|إجابتك|كتابتك|أعطي\w*|أمنح\w*)\s+(?:\S+\s+){0,3}(?:ال|لل)?مستوى\s*[\d٠-٩]|"
     r"(?:درجة|علامة|الدرجة|العلامة|درجتك|درجته|درجتها|علامتك|علامته|مستواك|مستواه|مستواها|نطاق)"
     r"\s*[:：]?\s*[\d٠-٩])", re.IGNORECASE)
-_FRACTION_OR_PERCENT = re.compile(r"[\d٠-٩]+(?:\.\d+)?\s*(?:/|من)\s*[\d٠-٩]+|[\d٠-٩]+\s*[%٪]")
+_FRACTION_OR_PERCENT = re.compile(r"[\d٠-٩]+(?:\.\d+)?\s*(?:/|من|out of)\s*[\d٠-٩]+|"
+                                  r"[\d٠-٩]+\s*[%٪]", re.IGNORECASE)
+_OUT_OF = re.compile(r"\b\d+(?:\.\d+)?\s*out of\s*\d+\b", re.IGNORECASE)
+# "This is 8 out of 10", "I'd say 8 out of 10", or nothing else in the sentence: a mark.
+_RATES = re.compile(r"\b(?:this|that|it)(?:'s| is)\b|\b(?:rate|say|give|overall|solid)\b",
+                    re.IGNORECASE)
 _MARK_WORD = re.compile(
-    r"\b(?:scored?|scores|marks?|marked|got|results?|points?|graded?|grades|earn(?:s|ed)?)\b|"
+    r"\b(?:scored?|scores|marks?|marked|got|graded?|grades|earn(?:s|ed)?)\b|"
+    r"\b(?:your|his|her|their|quiz|test|exam) results?\b|\d\s*points?\b|\bpoints? (?:for|out)\b|"
     r"\b(?:would|'d|will|could)\s+get\b|"
-    r"(?:درج|علام|حصل|نتيج|نقاط|نقطة)", re.IGNORECASE)
+    r"(?:درج(?!\w*\s+(?:ال)?(?:حرار|غليان|تجمّ?د|انصهار))|علام|حصل|نتيج|"
+    r"[\d٠-٩]\s*(?:نقاط|نقطة))", re.IGNORECASE)
 _SENTENCE = re.compile(r"[^.!?؟\n]+")
 
 
@@ -58,14 +72,24 @@ _VERDICT = re.compile(
     r"(?:أحسنت|ممتاز|رائع|أنت\s+في|حققت|وصلت|بلغت|عملك)", re.IGNORECASE)
 
 
-def gives_mark(text: str) -> bool:
-    """True when the text gives a mark, score or band (see MARK above)."""
+_NOT_THEIRS = "".join(f"(?<!{w} )" for w in ("overall", "final", "your", "their", "his", "her"))
+
+
+def gives_mark(text: str, school_grade: int | None = None) -> bool:
+    """True when the text gives a mark, score or band (see MARK above). "Grade: 8" is the class's
+    own year, not a mark, when `school_grade` is 8 (a lesson plan's heading)."""
+    if school_grade is not None:
+        text = re.sub(rf"{_NOT_THEIRS}\bgrade\s*[:=]\s*{school_grade}\b", " ", text,
+                      flags=re.IGNORECASE)
     if MARK.search(text):
         return True
-    return any((_FRACTION_OR_PERCENT.search(s) and _MARK_WORD.search(s))
+    return any((_OUT_OF.search(s) and (_RATES.search(s) or len(_WORDS.findall(s)) <= 3))
+               or (_FRACTION_OR_PERCENT.search(s) and _MARK_WORD.search(s))
                or (_LEVEL.search(s) and _VERDICT.search(s))
                for s in re.split(r"[.!?؟\n]+", text))
 
+
+_WORDS = re.compile(r"[^\W\d_]+")
 
 # Comparing a pupil with others: never in anything Rasikh writes to or about a pupil.
 RANK = re.compile(
@@ -105,15 +129,28 @@ def in_language(text: str, language: str, threshold: float = 0.6) -> bool:
     return script_share(text, language) >= threshold
 
 
+_LIST_NUMBER = re.compile(r"(?:^|[\s:،,;؛])(?:[\d٠-٩]{1,2}|[A-Za-zء-ي])$")
+
+
 def _balanced(text: str) -> bool:
-    for o, c in ("()", "[]", "«»", "{}"):
-        if text.count(o) != text.count(c):
-            return False
-    return True
+    if any(text.count(o) != text.count(c) for o, c in ("[]", "«»", "{}")):
+        return False
+    # Round brackets are walked, so the one in a list number ("1)", "٢)", "a)") outside any
+    # bracket is not taken for an unfinished one.
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            if depth:
+                depth -= 1
+            elif not _LIST_NUMBER.search(text[max(0, i - 4):i]):
+                return False
+    return depth == 0
 
 
 def check_text(text: str, language: str, *, allow_numbers: bool = True,
-               no_marks: bool = True) -> QualityResult:
+               no_marks: bool = True, school_grade: int | None = None) -> QualityResult:
     """Check one AI-written text a person will read. Quotes of a pupil's own words should be
     removed by the caller first: they are the pupil's language, not ours."""
     if language not in LANGUAGES:
@@ -141,7 +178,7 @@ def check_text(text: str, language: str, *, allow_numbers: bool = True,
             return QualityResult(False, "latin_punctuation")
     if not allow_numbers and (_WESTERN_DIGIT.search(t) or _ARABIC_DIGIT.search(t)):
         return QualityResult(False, "numbers")
-    if no_marks and gives_mark(t):
+    if no_marks and gives_mark(t, school_grade):
         return QualityResult(False, "gave_a_mark")
     if RANK.search(t):
         return QualityResult(False, "compares_pupils")

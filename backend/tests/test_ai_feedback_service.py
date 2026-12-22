@@ -227,7 +227,7 @@ def test_only_the_masked_brief_is_sent_and_the_log_holds_no_text(world: World,
     assert preview["user"] == req.user and preview["will_send"] is True
     log = session.get(AIRequest, r.request_id)
     assert log is not None and log.masked_count == 1 and log.chars_sent == len(sent)
-    assert log.prompt_version == "feedback-draft-v1" and log.model == "stub-1"
+    assert log.prompt_version == "feedback-draft-v2" and log.model == "stub-1"
     cols = {c.key for c in inspect(AIRequest).columns}
     assert not cols & {"text", "prompt", "reply", "body", "pupil_id"}
 
