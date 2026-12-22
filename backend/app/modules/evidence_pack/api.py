@@ -6,6 +6,8 @@ Anything the caller may not see answers 404 (invariant 7). The clock is the serv
 anything to the ministry: leaders download the pack and submit it themselves (LIC-8).
 """
 
+import base64
+import binascii
 import csv
 import io
 from collections.abc import Callable
@@ -18,6 +20,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.api.deps import Principal, check_origin, current_principal, get_db
+from app.modules.evidence_pack import oral as oral_mod
 from app.modules.evidence_pack import service as ev
 from app.modules.evidence_pack.outcomes import Explained, Kind, Mode, Outcome
 from app.modules.evidence_pack.ports import (
@@ -28,6 +31,7 @@ from app.modules.evidence_pack.ports import (
 from app.modules.learning_loop.api import Clock, SchoolsDep
 from app.modules.reports import service as rep
 from app.modules.reports.api import get_reports
+from app.modules.speech import engine as speech
 from app.modules.standards.service import SqlStandardsService
 
 router = APIRouter(prefix="/api/v1/evidence", tags=["evidence"],
@@ -47,6 +51,19 @@ def get_evidence(db: Db, schools: SchoolsDep, reports: ReportsDep) -> ev.Evidenc
 
 
 Svc = Annotated[ev.EvidenceService, Depends(get_evidence)]
+
+
+def get_transcriber() -> speech.Transcriber:
+    return speech.configured()
+
+
+def get_oral(svc: Annotated[ev.EvidenceService, Depends(get_evidence)],
+             transcriber: Annotated[speech.Transcriber, Depends(get_transcriber)]
+             ) -> oral_mod.OralTranscripts:
+    return oral_mod.OralTranscripts(svc, transcriber)
+
+
+Oral = Annotated[oral_mod.OralTranscripts, Depends(get_oral)]
 
 
 def _call[T](fn: Callable[[], T]) -> T:
@@ -133,6 +150,51 @@ class VoidBody(BaseModel):
 def void_check(check_id: UUID, body: VoidBody, who: Me, svc: Svc, clock: Clock
                ) -> dict[str, Any]:
     return _call(lambda: svc.void_check(who.user.id, check_id, body.reason, clock()))
+
+
+# ---- oral check transcripts (item 33): drafts from the server's speech engine, teacher-confirmed
+
+class DraftBody(BaseModel):
+    audio_base64: str = Field(min_length=8, max_length=(speech.MAX_AUDIO_BYTES * 4) // 3 + 8)
+    language: Literal["ar", "en"]
+
+
+class TranscriptBody(BaseModel):
+    text: str = Field(min_length=1, max_length=oral_mod.TEXT_MAX)
+    language: Literal["ar", "en"]
+    engine: str = Field(min_length=1, max_length=64)  # "typed" or the engine that drafted it
+    edited: bool
+
+
+@router.get("/checks/{check_id}/transcripts")
+def oral_transcripts(check_id: UUID, who: Me, oral: Oral) -> dict[str, Any]:
+    return _call(lambda: oral.status(who.user.id, check_id))
+
+
+@router.post("/checks/{check_id}/transcripts/{pupil_id}/draft")
+def oral_draft(check_id: UUID, pupil_id: UUID, body: DraftBody, who: Me, oral: Oral
+               ) -> dict[str, Any]:
+    """Makes a draft and stores nothing but the access log, so a retry is harmless."""
+    try:
+        audio = base64.b64decode(body.audio_base64, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise HTTPException(422, "not_audio") from exc
+    return _call(lambda: oral.draft(who.user.id, check_id, pupil_id, audio=audio,
+                                    language=body.language))
+
+
+@router.put("/checks/{check_id}/transcripts/{pupil_id}")
+def confirm_transcript(check_id: UUID, pupil_id: UUID, body: TranscriptBody, who: Me,
+                       oral: Oral, clock: Clock) -> dict[str, Any]:
+    return _call(lambda: oral.confirm(who.user.id, check_id, pupil_id, text=body.text,
+                                      language=body.language, engine=body.engine,
+                                      edited=body.edited, now=clock()))
+
+
+@router.delete("/checks/{check_id}/transcripts/{pupil_id}", status_code=204)
+def remove_transcript(check_id: UUID, pupil_id: UUID, who: Me, oral: Oral) -> Response:
+    _call(lambda: oral.remove(who.user.id, check_id, pupil_id))
+    return Response(status_code=204)
 
 
 # ---- school leaders -------------------------------------------------------------------------

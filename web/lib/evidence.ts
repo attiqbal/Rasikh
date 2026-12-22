@@ -1,7 +1,7 @@
 // B7: supervised in-class and oral checks, and the school evidence pack. The server authorises
 // every call (anything not visible is a 404) and decides every score; these pages only show.
 
-import { get, newKey, post, put } from "@/lib/api";
+import { api, get, newKey, post, put } from "@/lib/api";
 import type { Json } from "@/lib/rasikh";
 
 export type Outcome = "secure" | "developing" | "not_yet" | "absent";
@@ -54,6 +54,12 @@ export type Tracker = Json & {
   };
 };
 
+export type Transcript = { text: string; language: "ar" | "en"; engine: string; edited: boolean; method_version: string; confirmed_at: string };
+export type OralPupil = { pupil_id: string; draft_available: boolean; draft_reason: string | null; transcript: Transcript | null };
+export type OralStatus = { check_id: string; engine: string; max_seconds: number; pupils: OralPupil[] };
+export type OralDraft = { pupil_id: string; draft: string; language: "ar" | "en"; seconds: number; engine: string; empty: boolean };
+export type TranscriptIn = { text: string; language: "ar" | "en"; engine: string; edited: boolean };
+
 const E = "/evidence";
 
 export const evidenceApi = {
@@ -67,6 +73,12 @@ export const evidenceApi = {
   packCsvUrl: (pack: string) => `/api/v1${E}/packs/${pack}/csv`,
   saveLevel: (org: string, code: string, body: { school_year: number; level: number; revision: number }) =>
     put<{ revision: number }>(`${E}/orgs/${org}/entries/criterion_level/${code}`, body),
+  oral: (check: string) => get<OralStatus>(`${E}/checks/${check}/transcripts`),
+  oralDraft: (check: string, pupil: string, body: { audio_base64: string; language: "ar" | "en" }) =>
+    post<OralDraft>(`${E}/checks/${check}/transcripts/${pupil}/draft`, body),
+  confirmTranscript: (check: string, pupil: string, body: TranscriptIn) =>
+    put<Transcript>(`${E}/checks/${check}/transcripts/${pupil}`, body),
+  removeTranscript: (check: string, pupil: string) => api<void>("DELETE", `${E}/checks/${check}/transcripts/${pupil}`),
   entries: (org: string, year: number) => get<Json & { entries: { kind: string; code: string; level: number | null; revision: number }[] }>(`${E}/orgs/${org}/entries?school_year=${year}`),
 };
 
@@ -74,3 +86,4 @@ export const evidenceApi = {
 export function newCheckKey(): string {
   return newKey("check");
 }
+

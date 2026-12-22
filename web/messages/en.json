@@ -3791,6 +3791,50 @@
       "b2Lessons": "Lessons",
       "b3Gradebook": "Gradebook",
       "b5ParentMessages": "Parent messages"
+    },
+    "oral": {
+      "open": "What they said",
+      "hide": "Hide what they said",
+      "intro": "Keep what each pupil said in this oral check. Type it, or record the pupil on this device and get a draft from the school's own speech engine, then check it against what you heard and confirm. No recording is kept, and what you keep never changes your judgement. Only the class's teachers see it.",
+      "noEngine": "Speech drafts are not set up on this server, so type what the pupil said.",
+      "pupil": "Pupil",
+      "whatTheySaid": "What {name} said",
+      "language": "Language",
+      "arabic": "Arabic",
+      "english": "English",
+      "record": "Record for a draft",
+      "stop": "Stop ({time})",
+      "recordingNow": "Recording. Press stop when the pupil has finished.",
+      "drafting": "Making a draft…",
+      "draftReady": "Draft ready. Check it against what you heard, correct it, then confirm.",
+      "heardNothing": "No words were picked up. Try again closer to the pupil, or type it.",
+      "checkDraft": "This is a machine draft. It is kept only when you confirm it.",
+      "confirm": "Confirm and keep",
+      "remove": "Remove",
+      "saved": "Kept.",
+      "removed": "Removed.",
+      "keptTyped": "Typed by the teacher.",
+      "keptEdited": "From a speech draft, corrected by the teacher.",
+      "keptDraft": "From a speech draft, confirmed by the teacher.",
+      "noRecorder": "This browser cannot record audio. Type what the pupil said instead.",
+      "noMicrophone": "The microphone is not available. Allow it in the browser, or type what the pupil said.",
+      "refusal": {
+        "noEngine": "Speech drafts are not set up on this server.",
+        "noTransferPermission": "This speech service is outside Qatar and the authority has not permitted that.",
+        "notAvailable": "Drafts are not available.",
+        "notPermitted": "The authority has not permitted AI for pupils.",
+        "schoolOff": "The school has switched AI for pupils off.",
+        "classRestricted": "Switch on speech drafts for this class in its AI settings first.",
+        "underMinGrade": "Not for this grade: below the minimum grade for AI.",
+        "noParentConsent": "Needs a parent's yes to AI first.",
+        "notInClass": "This pupil is not in the class.",
+        "language": "Choose Arabic or English.",
+        "audioEmpty": "The recording was empty. Try again.",
+        "audioTooLarge": "The recording is too long. Keep it under three minutes.",
+        "audioTooLong": "The recording is too long. Keep it under three minutes.",
+        "notAudio": "That is not a recording the server can read.",
+        "audioUnreadable": "The recording could not be read. Try again."
+      }
     }
   },
   "b8": {
@@ -3898,7 +3942,8 @@
       "handwritingRead": "Reading handwriting",
       "aiSubjectGenai": "Generative AI in AI lessons",
       "copilot": "Teacher copilot",
-      "studySpace": "Study notebooks"
+      "studySpace": "Study notebooks",
+      "oralTranscribe": "Drafts of oral-check transcripts"
     },
     "reason": {
       "notAvailable": "Not available",

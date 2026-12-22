@@ -34,12 +34,14 @@ class AiFeature(StrEnum):
     HANDWRITING_READ = "handwriting_read"  # OCR of a pupil's photographed work for the teacher (B3)
     AI_SUBJECT_GENAI = "ai_subject_genai"  # pupils use GenAI inside AI-subject lessons (B11)
     STUDY_SPACE = "study_space"  # pupils ask a teacher's shared notebook, with checked citations
+    ORAL_TRANSCRIBE = "oral_transcribe"  # a draft transcript of a pupil's oral check (B7)
 
 
 # Features that send a pupil's words or work to a model, whoever sees the result.
 PUPIL_FACING = frozenset({AiFeature.TASK_TUTOR, AiFeature.ASK_LESSON,
                           AiFeature.FEEDBACK_DRAFTS, AiFeature.HANDWRITING_READ,
-                          AiFeature.AI_SUBJECT_GENAI, AiFeature.STUDY_SPACE})
+                          AiFeature.AI_SUBJECT_GENAI, AiFeature.STUDY_SPACE,
+                          AiFeature.ORAL_TRANSCRIBE})
 
 
 class AiRefusal(StrEnum):

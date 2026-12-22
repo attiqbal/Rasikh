@@ -77,6 +77,14 @@ class Settings(BaseSettings):
     # Rasikh sends pupils' words to a model only where the authority has recorded the PDPPL
     # permission to process children's data outside Qatar (feedback.ai_transfer_permitted).
     ai_model_in_qatar: bool = False
+    # Speech to text for oral-check transcripts that a teacher confirms (item 33):
+    #   speech_engine: "off" (default), "whisper" (open-source, on this server; needs the
+    #   optional `speech` extra: uv sync --extra speech), "stub" (tests only).
+    #   speech_model: a Whisper size ("small", "medium", "large-v3-turbo") or a local path.
+    speech_engine: str = "off"
+    speech_model: str = "small"
+    speech_device: str = "auto"  # "cpu", "cuda" or "auto"
+    speech_threads: int = 2
     # Database pool per worker. The AI call runs while a connection is held, so give the pool
     # room for a provider slowdown.
     db_pool_size: int = 10

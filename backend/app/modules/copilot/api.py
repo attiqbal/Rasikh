@@ -130,7 +130,7 @@ def class_status(class_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
 
 class ControlIn(BaseModel):
     feature: Literal["task_tutor", "ask_lesson", "handwriting_read", "ai_subject_genai",
-                     "study_space"]
+                     "study_space", "oral_transcribe"]
     allowed: bool
     reason: str | None = Field(default=None, max_length=300)
 

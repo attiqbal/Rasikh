@@ -7,7 +7,7 @@ The decision, stopping at the first refusal:
      `feedback.ai_drafts_enabled`;
   3. for pupil features (task tutor, ask-this-lesson, handwriting reading for B3,
      generative AI in AI-subject lessons for B11, which also never opens below Grade 8,
-     and the study space's notebook chat):
+     the study space's notebook chat, and B7's draft transcripts of oral checks):
      the teacher's latest control for this class and feature. No control means restricted:
      AI reaches a class only once its teacher says yes;
   4. with a pupil: on the class roster, the class grade at or above `ai.pupil_min_grade`, and a
@@ -38,7 +38,7 @@ from app.modules.policy.store import ScopeChain, SettingStore
 from app.modules.tenancy.query import scoped
 
 CLASS_FEATURES = (AiFeature.TASK_TUTOR, AiFeature.ASK_LESSON, AiFeature.HANDWRITING_READ,
-                  AiFeature.AI_SUBJECT_GENAI, AiFeature.STUDY_SPACE)
+                  AiFeature.AI_SUBJECT_GENAI, AiFeature.STUDY_SPACE, AiFeature.ORAL_TRANSCRIBE)
 # Generative AI in AI-subject lessons (B11) is never open below this grade, whatever an
 # authority sets: Grade 8 pupils are 13 or 14 (D4: no open chat under 13).
 GENAI_FLOOR_GRADE = 8
@@ -49,6 +49,7 @@ _STEPS: dict[AiFeature, tuple[str, str]] = {
     AiFeature.HANDWRITING_READ: (cs.PUPIL_AI_PERMITTED.key, cs.SCHOOL_AI_HELP_KEY),
     AiFeature.AI_SUBJECT_GENAI: (cs.PUPIL_AI_PERMITTED.key, cs.SCHOOL_AI_HELP_KEY),
     AiFeature.STUDY_SPACE: (cs.PUPIL_AI_PERMITTED.key, cs.SCHOOL_AI_HELP_KEY),
+    AiFeature.ORAL_TRANSCRIBE: (cs.PUPIL_AI_PERMITTED.key, cs.SCHOOL_AI_HELP_KEY),
     AiFeature.COPILOT: (cs.COPILOT_PERMITTED.key, cs.COPILOT_ENABLED.key),
     AiFeature.FEEDBACK_DRAFTS: (cs.FEEDBACK_PERMITTED_KEY, cs.FEEDBACK_ENABLED_KEY),
 }

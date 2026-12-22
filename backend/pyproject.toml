@@ -22,6 +22,10 @@ dependencies = [
   "pypdf>=5",
 ]
 
+[project.optional-dependencies]
+# Open-source speech to text on Rasikh's own server, for oral-check drafts (item 33).
+speech = ["faster-whisper>=1.1"]
+
 [dependency-groups]
 dev = ["sympy>=1.13", "jsonschema>=4.23", "pytest>=8", "httpx>=0.27", "ruff>=0.6", "mypy>=1.11", "import-linter>=2.0"]
 
@@ -552,3 +556,16 @@ source_modules = [
 ]
 forbidden_modules = ["app.modules.ai_lab"]
 ignore_imports = ["app.modules.national.seed -> app.models"]
+
+[[tool.importlinter.contracts]]
+name = "speech to text stays a plain adapter: no scoring, assessment, billing or AI gateway"
+type = "forbidden"
+source_modules = ["app.modules.speech"]
+forbidden_modules = [
+  "app.modules.scoring",
+  "app.modules.assessment",
+  "app.modules.billing",
+  "app.modules.ai_gateway",
+  "app.modules.evidence_pack",
+  "app.modules.learning_loop",
+]
