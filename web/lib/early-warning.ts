@@ -4,7 +4,7 @@
 // practice as they come in, so the teacher can reteach now. Neither uses AI.
 import { get, newKey, post } from "@/lib/api";
 
-const E = "/api/v1/early-warning";
+const E = "/early-warning"; // the client adds /api/v1
 
 import type { Reason } from "@/lib/early-warning-text";
 
