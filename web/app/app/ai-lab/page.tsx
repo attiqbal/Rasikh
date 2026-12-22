@@ -13,6 +13,8 @@ import { useLocale, useT } from "@/components/i18n-provider";
 import { newInkDocument, type InkDocument } from "@/lib/ink";
 import { commonestMistake, evaluate, predict, rasterize, split, strokesFromInk, type Example, type Prediction } from "@/lib/ai-lab/sketch";
 import { generate, nextWords, train } from "@/lib/ai-lab/ngram";
+import { DataStudio } from "@/components/ai-lab/data-studio";
+import { TruthDetective } from "@/components/ai-lab/truth-detective";
 
 export default function AiLab() {
   const t = useT();
@@ -25,6 +27,8 @@ export default function AiLab() {
       </header>
       <TeachTheMachine />
       <NextWordMachine />
+      <DataStudio />
+      <TruthDetective />
     </div>
   );
 }

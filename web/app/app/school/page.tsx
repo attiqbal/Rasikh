@@ -113,6 +113,9 @@ function SchoolPanel({ orgId }: { orgId: string }) {
           )}
           {/* B1 timetable */}
           <Link href={`/app/school/timetable/${orgId}`} className="text-sm underline">{t("b1.school.title")}</Link>
+          {/* B2 lessons and library */}
+          <Link href={`/app/school/lessons/${orgId}`} className="text-sm underline">{t("b2.studio.title")}</Link>
+          <Link href={`/app/school/library/${orgId}`} className="text-sm underline">{t("b2.library.title")}</Link>
           <Link href="/app/timetable" className="text-sm underline">{t("b1.me.title")}</Link>
           {isAdmin && (
             <Link href={`/app/school/sign-in/${orgId}`} className="text-sm underline">{t("b4.adminTitle")}</Link>

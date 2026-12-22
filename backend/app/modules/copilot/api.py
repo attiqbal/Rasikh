@@ -249,7 +249,7 @@ def consent(class_id: UUID, pupil_id: UUID, who: Me, svc: Svc) -> dict[str, Any]
 # ---- teacher copilot --------------------------------------------------------------------------
 
 class DraftIn(BaseModel):
-    kind: Literal["lesson_plan", "differentiated_task", "parent_message"]
+    kind: Literal["lesson_plan", "differentiated_task", "parent_message", "lesson_recap"]
     language: Literal["ar", "en"]
     subject: str = Field(min_length=2, max_length=32)
     standard_ids: list[UUID] = Field(default_factory=list, max_length=8)
@@ -299,6 +299,11 @@ def propose_job(class_id: UUID, body: JobIn, who: Me, svc: Svc, key: IdemKey,
         who.user.id, class_id, body.template, client_key=key, now=clock(),
         language=body.language, subject=body.subject, standard_ids=body.standard_ids,
         notes=body.notes)))
+
+
+@router.get("/classes/{class_id}/jobs")
+def my_jobs(class_id: UUID, who: Me, svc: Svc) -> list[dict[str, Any]]:
+    return _call(lambda: svc.my_jobs(who.user.id, class_id))
 
 
 @router.post("/jobs/{job_id}/sign-off")

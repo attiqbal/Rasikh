@@ -54,3 +54,12 @@ SIM_GEOGEBRA = register(SettingDef(
     setting_class=SettingClass.DISPLAY, levels=AS, owner="B2",
     description="Teachers can add GeoGebra activities (free for schools) to lessons. Pupils "
                 "open them inside the lesson; no pupil data is sent."))
+
+# ---- handwriting (r0027) ----
+LETTER_FORMATION_MAX_GRADE = register(SettingDef(
+    key="lessons.letter_formation_max_grade", type=int, default=3, minimum=-1, maximum=12,
+    setting_class=SettingClass.DISPLAY, levels=ASC, owner="B2",
+    description="Classes up to this grade (0 is KG) get letter-formation practice: pupils "
+                "trace Arabic and English letters with a pencil, finger or mouse, and their "
+                "teacher sees each pupil's latest try per letter. Practice only: never marked "
+                "or reported. -1 switches it off."))

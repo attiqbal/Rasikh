@@ -39,13 +39,21 @@ generic hint, never a refusal that blocks the task.
   (support/core/stretch) and weekly parent messages. Nothing reaches a pupil or parent until the
   teacher uses the draft; we record how much they edited (edit share). Multi-step jobs
   (lesson and task, week pack, parent week) are proposed, and run only after the teacher signs off.
-- **Early warning (no AI).** Deterministic rules `ew-v1`: missed work and falling check-in bands,
+- **Early warning (no AI).** Deterministic rules `ew-v2`: missed work and falling check-in bands,
   with practice gaps as supporting reason only. Each flag says why. Off by default
   (`early_warning.enabled`); one run per class per week; the human step is the follow-up
   (talked with pupil, contacted family, adjusted teaching, referred to welfare, no action).
-  Referral raises a B6 safeguarding flag.
+  Referral raises a B6 safeguarding flag. Signals (since 21 Dec 2026): B3 work due and not
+  handed in over 14 days (`AssignmentsService.work_record`), the last three check-in sittings'
+  bands (lower median of each sitting's standards, low-n standards left out; band 1 is the most
+  secure, hence `ew-v2`) and practice days over 28 days, bound in `app.main`.
 - **Class pulse (no AI).** During a lesson, the teacher sees the most common wrong answers and
   which pupils gave them, and a reteach suggestion when at least 3 answered and 40% were wrong.
+  Answers come from the learning loop's practice and checks (`live_answers`); check answers are
+  only marked when the check closes, so the pulse is mostly practice.
+- **Screens.** Class tabs "Copilot" (drafts, sign-off jobs, what pupils asked the AI) and "Who
+  needs help" (class pulse refreshing every 20 seconds while visible, then early-warning flags in
+  roster order with the follow-up form). Class staff only.
 
 ## Safety
 

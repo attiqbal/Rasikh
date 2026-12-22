@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import Principal, check_origin, current_principal, get_db
 from app.modules.lessons import template as templates
+from app.modules.lessons.ink import LessonInkService
 from app.modules.lessons.service import LessonsService, lesson_json
 from app.modules.library.api import Clock, IdemKey, Lib, SchoolsDep, call, pupil_id_of
 from app.modules.library.ports import SchoolsLibraryDirectory
@@ -116,6 +117,13 @@ def create(org_id: UUID, body: CreateIn, who: Me, svc: Svc, key: IdemKey,
         language=body.language, client_key=key, now=clock(), template=body.template,
         draft=draft, drafted_by="starter" if body.from_starter and draft else None))
     return _out(svc, row.id, who.user.id)
+
+
+@router.get("/schools/{org_id}/standards")
+def pickable_standards(org_id: UUID, who: Me, svc: Svc,
+                       subject: Annotated[str, Query(pattern=r"^[a-z_]{2,24}$")],
+                       grade: Annotated[int, Query(ge=0, le=12)]) -> list[dict[str, Any]]:
+    return call(lambda: svc.pickable_standards(who.user.id, org_id, subject, grade))
 
 
 @router.get("/schools/{org_id}")
@@ -245,3 +253,118 @@ def my_lesson_resource(class_id: UUID, plan_id: UUID, resource_id: UUID, who: Me
     pupil = pupil_id_of(who, schools)
     return call(lambda: svc.pupil_open_resource(pupil, class_id, plan_id, resource_id,
                                                 clock().date()))
+
+
+# ---- handwriting: worksheets, letter formation, live slide annotation (r0027) -------------
+
+def get_ink(svc: Svc) -> LessonInkService:
+    return LessonInkService(svc)
+
+
+Ink = Annotated[LessonInkService, Depends(get_ink)]
+
+
+class InkIn(BaseModel):
+    ink: dict[str, Any]
+
+
+class PresentIn(BaseModel):
+    section: str | None = Field(default=None, max_length=32)
+
+
+Since = Annotated[int | None, Query(ge=0)]
+
+
+@router.get("/classes/{class_id}/me/{plan_id}/ink")
+def my_worksheets(class_id: UUID, plan_id: UUID, who: Me, ink: Ink, schools: SchoolsDep,
+                  clock: Clock) -> list[dict[str, Any]]:
+    pupil = pupil_id_of(who, schools)
+    return call(lambda: ink.my_worksheets(pupil, class_id, plan_id, clock().date()))
+
+
+@router.get("/classes/{class_id}/me/{plan_id}/ink/{section}")
+def my_worksheet(class_id: UUID, plan_id: UUID, section: str, who: Me, ink: Ink,
+                 schools: SchoolsDep, clock: Clock) -> dict[str, Any]:
+    pupil = pupil_id_of(who, schools)
+    return call(lambda: ink.my_worksheet(pupil, class_id, plan_id, section, clock().date()))
+
+
+@router.put("/classes/{class_id}/me/{plan_id}/ink/{section}")
+def save_my_worksheet(class_id: UUID, plan_id: UUID, section: str, body: InkIn, who: Me,
+                      ink: Ink, schools: SchoolsDep, clock: Clock) -> dict[str, Any]:
+    pupil = pupil_id_of(who, schools)
+    now = clock()
+    return call(lambda: ink.save_worksheet(pupil, who.user.id, class_id, plan_id, section,
+                                           body.ink, today=now.date(), now=now))
+
+
+@router.get("/classes/{class_id}/me/{plan_id}/live")
+def my_live(class_id: UUID, plan_id: UUID, who: Me, ink: Ink, schools: SchoolsDep,
+            clock: Clock, since: Since = None) -> dict[str, Any]:
+    pupil = pupil_id_of(who, schools)
+    return call(lambda: ink.my_live(pupil, class_id, plan_id, since=since,
+                                    today=clock().date()))
+
+
+@router.get("/classes/{class_id}/letters/me")
+def my_letters(class_id: UUID, who: Me, ink: Ink, schools: SchoolsDep) -> dict[str, Any]:
+    pupil = pupil_id_of(who, schools)
+    if not call(lambda: ink.letters_open(pupil, class_id)):
+        return {"open": False, "letters": []}
+    return {"open": True, "letters": call(lambda: ink.my_letters(pupil, class_id))}
+
+
+@router.get("/classes/{class_id}/letters/me/{code}")
+def my_letter(class_id: UUID, code: str, who: Me, ink: Ink,
+              schools: SchoolsDep) -> dict[str, Any]:
+    pupil = pupil_id_of(who, schools)
+    return call(lambda: ink.my_letter(pupil, class_id, code))
+
+
+@router.put("/classes/{class_id}/letters/me/{code}")
+def save_my_letter(class_id: UUID, code: str, body: InkIn, who: Me, ink: Ink,
+                   schools: SchoolsDep, clock: Clock) -> dict[str, Any]:
+    pupil = pupil_id_of(who, schools)
+    return call(lambda: ink.save_letter(pupil, who.user.id, class_id, code, body.ink, clock()))
+
+
+@router.get("/classes/{class_id}/letters")
+def class_letters(class_id: UUID, who: Me, ink: Ink) -> list[dict[str, Any]]:
+    return call(lambda: ink.class_letters(who.user.id, class_id))
+
+
+@router.get("/classes/{class_id}/letters/{pupil_id}/{code}")
+def pupil_letter(class_id: UUID, pupil_id: UUID, code: str, who: Me,
+                 ink: Ink) -> dict[str, Any]:
+    return call(lambda: ink.pupil_letter(who.user.id, class_id, pupil_id, code))
+
+
+@router.get("/classes/{class_id}/plans/{plan_id}/ink")
+def class_worksheets(class_id: UUID, plan_id: UUID, who: Me, ink: Ink) -> list[dict[str, Any]]:
+    return call(lambda: ink.class_worksheets(who.user.id, class_id, plan_id))
+
+
+@router.get("/classes/{class_id}/plans/{plan_id}/ink/{pupil_id}/{section}")
+def pupil_worksheet(class_id: UUID, plan_id: UUID, pupil_id: UUID, section: str, who: Me,
+                    ink: Ink) -> dict[str, Any]:
+    return call(lambda: ink.pupil_worksheet(who.user.id, class_id, plan_id, pupil_id, section))
+
+
+@router.put("/classes/{class_id}/plans/{plan_id}/live")
+def present(class_id: UUID, plan_id: UUID, body: PresentIn, who: Me,
+            ink: Ink) -> dict[str, Any]:
+    return call(lambda: ink.present(who.user.id, class_id, plan_id, body.section))
+
+
+@router.put("/classes/{class_id}/plans/{plan_id}/live/{section}")
+def annotate(class_id: UUID, plan_id: UUID, section: str, body: InkIn, who: Me, ink: Ink,
+             clock: Clock) -> dict[str, Any]:
+    return call(lambda: ink.annotate(who.user.id, class_id, plan_id, section, body.ink,
+                                     clock()))
+
+
+@router.get("/classes/{class_id}/plans/{plan_id}/live")
+def live(class_id: UUID, plan_id: UUID, who: Me, ink: Ink, since: Since = None,
+         section: Annotated[str | None, Query(max_length=32)] = None) -> dict[str, Any]:
+    return call(lambda: ink.live(who.user.id, class_id, plan_id, since=since,
+                                 section=section))

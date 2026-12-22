@@ -19,5 +19,6 @@ export default function ClassClassLessonsSectionPage({ params }: { params: Promi
     schoolsApi.klass(id).then(setKlass, (e) => setError(e instanceof ApiError && e.status === 404 ? t("rasikh.notFound") : t("rasikh.loadFailed")));
   }, [id, t]);
   if (!klass) return error ? <ErrorNote message={error} /> : <p className="text-muted-foreground">{t("common.loading")}</p>;
-  return <ClassLessonsSection classId={id} orgId={klass.organisation_id} />;
+  return <ClassLessonsSection classId={id} orgId={klass.organisation_id}
+    names={new Map(klass.pupils.map((p) => [p.id, p.display_name]))} />;
 }

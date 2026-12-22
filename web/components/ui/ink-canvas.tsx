@@ -9,7 +9,7 @@
 // - zoom with two fingers, Ctrl/Cmd + wheel, or the zoom buttons;
 // - accessible: the canvas has a name and a live stroke count, and every task that offers ink
 //   also offers typing and voice (see InkAnswer), so nobody depends on the pencil.
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { Eraser, Highlighter, Lasso, Minus, PenLine, Plus, Redo2, Trash2, Undo2 } from "lucide-react";
 import {
   addStroke, emptyHistory, eraseStrokes, moveStrokes, pointerIntent, record, redo, simplify, smooth,
@@ -67,9 +67,11 @@ export type InkCanvasProps = {
   readOnly?: boolean;
   /** Visible height in CSS px; the document can be taller and scrolls/zooms. */
   height?: number;
+  /** Drawn under the ink and ignored by the pen, for example a letter to trace over. */
+  underlay?: ReactNode;
 };
 
-export function InkCanvas({ value, onChange, label, readOnly, height = 420 }: InkCanvasProps) {
+export function InkCanvas({ value, onChange, label, readOnly, height = 420, underlay }: InkCanvasProps) {
   const t = useT();
   const { apple } = usePreferences();
   const wrap = useRef<HTMLDivElement>(null);
@@ -401,6 +403,7 @@ export function InkCanvas({ value, onChange, label, readOnly, height = 420 }: In
         style={{ height }}
         onWheel={(e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.1 : 1 / 1.1); } }}
       >
+        {underlay && <div aria-hidden className="pointer-events-none absolute inset-0">{underlay}</div>}
         <canvas ref={base} aria-hidden className="absolute inset-0" />
         <canvas
           ref={live}

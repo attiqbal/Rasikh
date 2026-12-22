@@ -673,6 +673,15 @@ class CopilotService:
         self.db.flush()
         return job
 
+    def my_jobs(self, teacher_id: UUID, class_id: UUID) -> list[dict[str, Any]]:
+        """This teacher's jobs for the class, newest first (a proposed job waits for sign-off
+        across visits)."""
+        self._require_staff(teacher_id, class_id)
+        rows = self.db.scalars(select(CopilotJob).where(
+            CopilotJob.teacher_id == teacher_id, CopilotJob.class_id == class_id)
+            .order_by(CopilotJob.proposed_at.desc()).limit(30))
+        return [job_json(j) for j in rows]
+
     def _own_job(self, teacher_id: UUID, job_id: UUID) -> CopilotJob:
         job = self.db.get(CopilotJob, job_id)
         if job is None or job.teacher_id != teacher_id:

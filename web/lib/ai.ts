@@ -66,3 +66,47 @@ export const pupilAiApi = {
 
 /** "under_min_grade" -> "underMinGrade", for message keys. */
 export const camelKey = (s: string) => s.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase());
+
+// Teacher copilot (design rule 6): drafts a teacher edits and keeps or throws away, and jobs that
+// run several drafts only after the teacher signs off. Nothing reaches pupils or families until
+// the teacher uses it themselves.
+export const DRAFT_KINDS = ["lesson_plan", "differentiated_task", "parent_message", "lesson_recap"] as const;
+export type DraftKind = (typeof DRAFT_KINDS)[number];
+export const JOB_TEMPLATES = ["lesson_and_task", "week_pack", "parent_week"] as const;
+export type JobTemplate = (typeof JOB_TEMPLATES)[number];
+
+export type Draft = {
+  id: string; kind: DraftKind; language: "ar" | "en";
+  status: "draft" | "used" | "discarded" | "refused" | "failed";
+  reason: string | null; draft_text: string | null; final_text: string | null;
+  edit_share: number | null; requested_at: string; notice: string | null;
+};
+export type JobStep = { kind: DraftKind; status: string; reason?: string | null; draft_id: string | null };
+export type Job = {
+  id: string; template: JobTemplate; status: "proposed" | "done" | "cancelled";
+  steps: JobStep[]; language: "ar" | "en"; proposed_at: string; signed_off_at: string | null;
+};
+export type DraftBrief = { language: "ar" | "en"; subject: string; standard_ids: string[]; notes: string };
+
+export type TutorTurnLog = HintTurn & { note: string | null; outcome: string; reason: string | null };
+export type TutorLog = {
+  pupils_by_top_level: Record<string, number>;
+  safety: number;
+  sessions: { assignment_id: string; pupil_id: string; top_level: number; last_at: string; turns: TutorTurnLog[] }[];
+};
+export type PupilQuestion = LessonAnswer & { pupil_id: string; question: string; at: string; lesson_version?: string };
+
+export const copilotApi = {
+  drafts: (cls: string) => get<Draft[]>(`${A}/classes/${cls}/drafts`),
+  requestDraft: (cls: string, kind: DraftKind, brief: DraftBrief) =>
+    post<Draft>(`${A}/classes/${cls}/drafts`, { kind, ...brief }, newKey("draft")),
+  use: (draft: string, text: string) => post<Draft>(`${A}/drafts/${draft}/use`, { text }),
+  discard: (draft: string) => post<Draft>(`${A}/drafts/${draft}/discard`),
+  jobs: (cls: string) => get<Job[]>(`${A}/classes/${cls}/jobs`),
+  proposeJob: (cls: string, template: JobTemplate, brief: DraftBrief) =>
+    post<Job>(`${A}/classes/${cls}/jobs`, { template, ...brief }, newKey("job")),
+  signOff: (job: string) => post<Job>(`${A}/jobs/${job}/sign-off`),
+  cancel: (job: string) => post<Job>(`${A}/jobs/${job}/cancel`),
+  tutorLog: (cls: string) => get<TutorLog>(`${A}/classes/${cls}/hints`),
+  lessonQuestions: (cls: string) => get<PupilQuestion[]>(`${A}/classes/${cls}/lesson-questions`),
+};

@@ -3,7 +3,7 @@
 // not visible is a 404); these pages only choose what to show. Kept thin until the B12 design
 // system lands.
 
-import { get, newKey, post } from "@/lib/api";
+import { get, newKey, post, put } from "@/lib/api";
 
 const C = "/continuity";
 
@@ -44,6 +44,7 @@ export const continuityApi = {
   buildPack: (cls: string, body: { start: string; end: string; language: "ar" | "en" | "both" }) =>
     post<Pack>(`${C}/classes/${cls}/packs`, body, newKey("pack")),
   packLink: (pack: string, pupil?: string) => get<{ url: string }>(`${C}/packs/${pack}/link?${q(pupil)}`),
+  setRecap: (session: string, text: string | null) => put<RemoteSession>(`${C}/sessions/${session}/recap`, { text }),
   join: (meeting: string, pupil?: string) => post<{ url: string }>(`/meetings/meetings/${meeting}/join?${q(pupil)}`),
 };
 

@@ -599,3 +599,14 @@ def test_logs_are_purged_after_retention(world: World) -> None:
     out = cs.purge_expired(w.svc.db, NOW + timedelta(days=181))
     assert out["tutor_turns"] == 1 and out["tutor_sessions"] == 1
     assert w.svc.db.scalar(select(func.count()).select_from(TutorSession)) == 0
+
+
+def test_copilot_drafts_a_closure_lesson_recap(world: World) -> None:
+    w = world
+    _copilot_on(w)
+    d = w.svc.request_draft(w.teacher, w.g8, "lesson_recap", client_key="r1", now=NOW,
+                            language="ar", subject="science", standard_ids=[],
+                            notes="الدرس: التمثيل الضوئي")
+    assert d.status == "draft" and set(d.draft) == {"recap", "try_this"}
+    assert "KIND: lesson_recap" in w.ai.requests[-1].user
+    assert d.prompt_version == "copilot-v3"

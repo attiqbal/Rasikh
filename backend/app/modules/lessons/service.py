@@ -491,6 +491,18 @@ class LessonsService:
         return list(self.db.scalars(select(VersionResource).where(
             VersionResource.version_id == version_id).order_by(VersionResource.position)))
 
+    def pickable_standards(self, actor_id: UUID, organisation_id: UUID, subject: str,
+                           grade: int) -> list[dict[str, Any]]:
+        """The standards a school's staff can tag a lesson with, for one subject and grade
+        (the lesson studio's picker). Placeholder frameworks are labelled by provenance."""
+        self.access.require_staff(actor_id, organisation_id)
+        svc = self.library.standards
+        return [{"id": str(st.id), "subject": f.subject, "code": st.code,
+                 "text_ar": st.title_ar, "text_en": st.title_en, "grade": st.grade,
+                 "provenance": f.provenance.value}
+                for f in svc.frameworks() if f.subject == subject
+                for st in svc.standards_for(f.id, grade)]
+
     def lessons(self, actor_id: UUID, organisation_id: UUID, *, subject: str | None = None,
                 grade: int | None = None, mine_only: bool = False) -> list[Lesson]:
         self.access.require_staff(actor_id, organisation_id)

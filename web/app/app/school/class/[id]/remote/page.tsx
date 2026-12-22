@@ -11,6 +11,7 @@ import { Btn, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Note, day } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
+import { RecapEditor } from "@/components/closure-recap";
 import { continuityApi, hhmm, span, type Pack, type Reach, type RemoteSession } from "@/lib/continuity";
 
 export default function RemoteClass({ params }: { params: Promise<{ id: string }> }) {
@@ -24,13 +25,15 @@ export default function RemoteClass({ params }: { params: Promise<{ id: string }
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [start, end] = span(6);
+  // The last week too, so a teacher can add a recap to a lesson already taught (item 34).
+  const [since] = span(0, new Date(Date.now() - 7 * 86_400_000));
 
   const fail = useCallback((e: unknown) => setError(e instanceof ApiError && e.status === 404 ? t("rasikh.notFound") : t("rasikh.loadFailed")), [t]);
   const load = useCallback(() => {
-    continuityApi.timetable(id, start, end).then(setSessions, fail);
+    continuityApi.timetable(id, since, end).then(setSessions, fail);
     continuityApi.reach(id).then(setReach, () => setReach(null));
     continuityApi.packs(id).then(setPacks, () => setPacks([]));
-  }, [id, start, end, fail]);
+  }, [id, since, end, fail]);
   useEffect(load, [load]);
 
   async function contact(pupil: string, outcome: "reached" | "no_answer") {
@@ -60,6 +63,11 @@ export default function RemoteClass({ params }: { params: Promise<{ id: string }
                 <span className="font-semibold text-heading">{day(s.day, locale)} {hhmm(s.starts_at, locale)}</span>
                 <span>{s.title}</span>
                 <span className="text-sm text-muted-foreground">{t(s.mode === "live" ? "b8.mode.live" : "b8.mode.selfPaced")}{s.needs_link ? ` · ${t("b8.timetable.needsLink")}` : ""}</span>
+                {s.recap && <p className="basis-full text-sm text-muted-foreground">{s.recap}</p>}
+                {new Date(s.starts_at) <= new Date() && (
+                  <RecapEditor session={s} classId={id}
+                    onSaved={(n) => setSessions((all) => all && all.map((x) => (x.id === n.id ? { ...x, recap: n.recap } : x)))} />
+                )}
               </li>
             ))}
           </ul>

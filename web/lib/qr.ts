@@ -1,15 +1,19 @@
 // B4: a small QR code encoder (ISO/IEC 18004) for the printed sign-in cards of the youngest pupils.
-// Byte mode, error correction level M, versions 1 to 6 (up to 106 bytes): enough for a card token
-// and no third-party code on a page that holds credentials. Follows the structure of Project
+// Byte mode, error correction level M, versions 1 to 10 (up to 213 bytes): enough for a card token
+// or an authenticator set-up link, and no third-party code on a page that holds credentials. Follows the structure of Project
 // Nayuki's public-domain reference. Checked against a real decoder (see qr.test.ts).
 
 type Matrix = boolean[][];
 
-// Level M, versions 1-6: [total codewords, ECC codewords per block, number of blocks].
+// Level M, versions 1-10: [total codewords, ECC codewords per block, number of blocks].
 const TABLE: [number, number, number][] = [
   [26, 10, 1], [44, 16, 1], [70, 26, 1], [100, 18, 2], [134, 24, 2], [172, 16, 4],
+  [196, 18, 4], [242, 22, 4], [292, 22, 5], [346, 26, 5],
 ];
-const ALIGN: number[][] = [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34]];
+const ALIGN: number[][] = [
+  [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+  [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+];
 
 function gfMul(x: number, y: number): number {
   let z = 0;
@@ -48,11 +52,12 @@ function codewords(bytes: Uint8Array): { version: number; data: number[] } {
   for (let v = 1; v <= TABLE.length; v++) {
     const [raw, ecc, blocks] = TABLE[v - 1];
     const capacity = (raw - ecc * blocks) * 8;
-    if (4 + 8 + bytes.length * 8 > capacity) continue;
+    const countBits = v < 10 ? 8 : 16; // byte-mode length field grows at version 10
+    if (4 + countBits + bytes.length * 8 > capacity) continue;
     const bits: number[] = [];
     const put = (val: number, len: number) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
     put(0b0100, 4);
-    put(bytes.length, 8);
+    put(bytes.length, countBits);
     bytes.forEach((b) => put(b, 8));
     put(0, Math.min(4, capacity - bits.length));
     put(0, (8 - (bits.length % 8)) % 8);
@@ -61,7 +66,7 @@ function codewords(bytes: Uint8Array): { version: number; data: number[] } {
     for (let i = 0; i < bits.length; i += 8) data.push(bits.slice(i, i + 8).reduce((a, b) => (a << 1) | b, 0));
     return { version: v, data: interleave(data, raw, ecc, blocks) };
   }
-  throw new Error("Too long for a sign-in card");
+  throw new Error("Too long for a QR code");
 }
 
 function interleave(data: number[], raw: number, ecc: number, numBlocks: number): number[] {
@@ -126,6 +131,18 @@ function build(version: number, data: number[], mask: number): Matrix {
   for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i));
   for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
   set(8, size - 8, true);
+
+  // Version information (versions 7+): BCH(18,6) with generator 0x1F25, two 6x3 blocks.
+  if (version >= 7) {
+    let r = version;
+    for (let k = 0; k < 12; k++) r = (r << 1) ^ ((r >>> 11) * 0x1f25);
+    const v = (version << 12) | r;
+    for (let k = 0; k < 18; k++) {
+      const dark = ((v >>> k) & 1) !== 0;
+      const a = size - 11 + (k % 3), b = Math.floor(k / 3);
+      set(a, b, dark); set(b, a, dark);
+    }
+  }
 
   let i = 0;
   for (let right = size - 1; right >= 1; right -= 2) {

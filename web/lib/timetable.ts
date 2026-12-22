@@ -50,6 +50,8 @@ export const timetableApi = {
   addLesson: (org: string, body: { allocation_id: string; period_id: string; week: string; room?: string }) =>
     post<{ id: string }>(`${T}/schools/${org}/lessons`, body, newKey("lesson")),
   removeLesson: (id: string) => api<void>("DELETE", `${T}/lessons/${id}`),
+  moveLesson: (id: string, period_id: string, week?: "all" | "A" | "B") =>
+    post<{ id: string; period_id: string; week: string }>(`${T}/lessons/${id}/move`, { period_id, week }),
   solve: (org: string, year: string, apply: boolean) => post<SolveOut>(`${T}/schools/${org}/solve?${y(year)}`, { apply }),
   minutes: (org: string, year: string) => get<{ academic_year: string; method: string; classes: ClassMinutes[]; short: number }>(`${T}/schools/${org}/minutes?${y(year)}`),
   klass: (cls: string) => get<Week & { class_id: string; class_name: string }>(`${T}/classes/${cls}`),

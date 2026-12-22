@@ -62,9 +62,9 @@ def gateway(session: Session, provider: object, cap: int = 30,
 
 def test_a_hint_is_served_and_recorded_with_versions(session: Session) -> None:
     reply = gateway(session, StubProvider()).ask(STUDENT, None, CTX, "hint", 1)
-    assert (reply.outcome, reply.source, reply.prompt_version) == ("served", "ai", "tutor-v2")
+    assert (reply.outcome, reply.source, reply.prompt_version) == ("served", "ai", "tutor-v3")
     row = session.scalars(select(TutorInteraction)).one()
-    assert row.prompt_version == "tutor-v2" and row.model == "test-model"
+    assert row.prompt_version == "tutor-v3" and row.model == "test-model"
     assert row.expires_at - row.created_at <= timedelta(days=90, seconds=5)
 
 

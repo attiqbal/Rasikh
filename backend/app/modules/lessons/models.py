@@ -38,6 +38,7 @@ from app.modules.library.authorship import register_authorship
 USERS = "identity_users.id"
 ORG = "schools_organisations.id"
 CLASS = "schools_classes.id"
+PUPIL = "schools_pupils.id"
 TITLE_MAX = 200
 TEMPLATES = ("rosenshine-v1", "free-v1")
 
@@ -156,6 +157,64 @@ class ClassPlan(Base):
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     taught_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Live presenting (r0027): the section the teacher is showing now (None when not
+    # presenting) and a counter that goes up on every change, so pupils' screens ask only for
+    # what is new.
+    live_section: Mapped[str | None] = mapped_column(String(32))
+    live_seq: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+
+
+INK_KINDS = ("worksheet", "letter")
+
+
+class PupilInk(Base):
+    """A pupil's handwriting saved on the server (r0027): their ink on a lesson section's
+    worksheet, or their latest try at forming a letter (KG-3). The strokes are a B12 ink
+    document in the Doha file store (`file_id`); this row says whose and where. Practice and
+    classwork only: never marked, never reported evidence."""
+
+    __tablename__ = "lessons_pupil_ink"
+    __table_args__ = (
+        CheckConstraint("kind in ('worksheet','letter')", name="kind"),
+        CheckConstraint("(kind = 'worksheet') = (plan_id is not null)", name="plan"),
+        Index("uq_lessons_pupil_ink_worksheet", "pupil_id", "plan_id", "ref", unique=True,
+              postgresql_where=text("kind = 'worksheet'")),
+        Index("uq_lessons_pupil_ink_letter", "pupil_id", "class_id", "ref", unique=True,
+              postgresql_where=text("kind = 'letter'")),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
+    class_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(CLASS), index=True)
+    pupil_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(PUPIL), index=True)
+    kind: Mapped[str] = mapped_column(String(9))
+    plan_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("lessons_class_plans.id"),
+                                                      index=True)
+    # The lesson section's code for a worksheet; the letter's code for a letter.
+    ref: Mapped[str] = mapped_column(String(32))
+    file_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    strokes: Mapped[int] = mapped_column(Integer)
+    tries: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class LiveInk(Base):
+    """The teacher's pen marks on one section of a lesson while presenting it to the class
+    (r0027). Inline B12 ink JSON, capped in size; staff work, no pupil data."""
+
+    __tablename__ = "lessons_live_ink"
+    __table_args__ = (UniqueConstraint("plan_id", "section_code",
+                                       name="uq_lessons_live_ink_section"),)
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    plan_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("lessons_class_plans.id", ondelete="CASCADE"))
+    section_code: Mapped[str] = mapped_column(String(32))
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORG), index=True)
+    ink: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    seq: Mapped[int] = mapped_column(Integer)
+    updated_by: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey(USERS))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 # B0 data classification (contracts.privacy); staff authorship is personal data of the author.
@@ -166,7 +225,15 @@ classify("lessons_version_resources", Classification.C2, _KEEP)
 classify("lessons_class_plans", Classification.C2,
          "Kept for the school year plus two years (curriculum coverage evidence for licensing), "
          "then deleted.")
+classify("lessons_pupil_ink", Classification.C3,
+         "A child's handwriting: kept while the pupil is at the school, then erased with the "
+         "pupil (privacy.pupil_retention_days_after_leaving) or on consent withdrawal; the "
+         "strokes are deleted from the Doha-region store.")
+classify("lessons_live_ink", Classification.C2, "Kept with the class plan; deleted with it.")
 register_authorship(Lesson.__table__, ["owner_id"], "subject")  # type: ignore[arg-type]
 register_authorship(LessonVersion.__table__, ["created_by", "published_by"],  # type: ignore[arg-type]
                     "title")
 register_authorship(ClassPlan.__table__, ["created_by"], "planned_for")  # type: ignore[arg-type]
+register_authorship(LiveInk.__table__, ["updated_by"], "section_code")  # type: ignore[arg-type]
+
+from app.modules.lessons import privacy as _privacy  # noqa: E402,F401
