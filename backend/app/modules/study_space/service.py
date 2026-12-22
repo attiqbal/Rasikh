@@ -51,7 +51,7 @@ from app.modules.copilot.features import notice
 from app.modules.policy.registry import Value
 from app.modules.policy.store import ScopeChain, SettingStore
 from app.modules.schools.service import SchoolClass
-from app.modules.study_space import review
+from app.modules.study_space import pdf_text, review
 from app.modules.study_space import settings as ss
 from app.modules.study_space.models import CardReview, Notebook, Output, Source, Turn
 from app.modules.study_space.ports import Directory, LessonSource, ResourceSource, StandardLines
@@ -63,7 +63,7 @@ STAFF = (Role.TEACHER, Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN)
 LEADERS = (Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN)
 DOHA = timezone(timedelta(hours=3))
 LANGS = ("ar", "en")
-KINDS = ("lesson", "resource", "standard", "note")
+KINDS = ("lesson", "resource", "standard", "note", "pdf")
 MAX_SOURCES = 30
 MAX_NOTE_CHARS = 20000
 MAX_NOTEBOOK_CHARS = 200_000
@@ -339,7 +339,7 @@ class StudyService:
 
     def add_source(self, actor_id: UUID, notebook_id: UUID, *, kind: str, client_key: str,
                    now: datetime, ref_id: UUID | None = None, title: str | None = None,
-                   body: str | None = None,
+                   body: str | None = None, pdf: bytes | None = None,
                    standard_ids: Sequence[UUID] = ()) -> Source:
         n, c = self._staff_notebook(actor_id, notebook_id)
         old = self.db.scalar(select(Source).where(Source.notebook_id == n.id,
@@ -352,6 +352,7 @@ class StudyService:
         if len(current) >= MAX_SOURCES:
             raise Refused("too_many_sources")
         passages: list[nb.Passage] = []
+        page_of: list[int] = []
         ref_version: int | None = None
         sids: list[UUID] = []
         if kind == "lesson":
@@ -381,6 +382,20 @@ class StudyService:
             passages = [nb.Passage(f"p{i + 1}", line) for i, line in enumerate(lines)]
             t = title or ("المعايير" if n.language == "ar" else "Standards")
             lang = n.language
+        elif kind == "pdf":
+            if not pdf:
+                raise Refused("pdf file needed")
+            try:
+                pages = pdf_text.pdf_pages(pdf)
+            except pdf_text.PdfRefused as exc:
+                raise Refused(str(exc)) from None
+            for pg in pages:  # masked like a note: a PDF can carry names and numbers too
+                for p in nb.split_passages(_mask_note(pg.text)):
+                    passages.append(nb.Passage(f"p{len(passages) + 1}", p.text))
+                    page_of.append(pg.number)
+            passages = passages[:nb.MAX_PASSAGES_PER_SOURCE]
+            t = title or ("ملف PDF" if n.language == "ar" else "PDF")
+            lang, ref_version = n.language, len(pages)
         else:
             text = (body or "").strip()
             if not text or len(text) > MAX_NOTE_CHARS:
@@ -396,7 +411,9 @@ class StudyService:
         row = Source(organisation_id=n.organisation_id, notebook_id=n.id, client_key=client_key,
                      kind=kind, ref_id=ref_id, ref_version=ref_version,
                      title=(title or t).strip()[:MAX_TITLE] or t[:MAX_TITLE], language=lang,
-                     passages=[{"id": p.passage_id, "text": p.text} for p in passages],
+                     passages=[{"id": p.passage_id, "text": p.text,
+                                **({"page": str(page_of[i])} if kind == "pdf" else {})}
+                               for i, p in enumerate(passages)],
                      standard_ids=[str(x) for x in sids], chars=chars, enabled=True,
                      added_by=actor_id, added_at=now)
         n.updated_at = now

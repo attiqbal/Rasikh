@@ -19,6 +19,7 @@ dependencies = [
   "webauthn>=2.5",
   "pyjwt[crypto]>=2.10",
   "defusedxml>=0.7.1",
+  "pypdf>=5",
 ]
 
 [dependency-groups]

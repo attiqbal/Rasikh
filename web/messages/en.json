@@ -4075,7 +4075,8 @@
       "lesson": "Lesson",
       "resource": "Resource",
       "note": "Your notes",
-      "standard": "Standards"
+      "standard": "Standards",
+      "pdf": "PDF"
     },
     "sourceKind": "Kind of source",
     "lessonHelp": "Lessons released to this class. Pupils see only the pupil text, never your notes or check answers.",
@@ -4174,7 +4175,19 @@
       "noProvider": "No AI is set up for the school yet.",
       "noTransferPermission": "AI is waiting for the authority's data permission.",
       "explainModeNotAllowed": "The school keeps pupils in guide mode.",
-      "editRejected": "Some words did not pass our checks (for example a mark, or the wrong language). Change them and save again."
+      "editRejected": "Some words did not pass our checks (for example a mark, or the wrong language). Change them and save again.",
+      "pdfTooLarge": "This PDF is larger than 10 MB. Try a smaller file or split it.",
+      "notAPdf": "This file is not a PDF.",
+      "pdfLocked": "This PDF is locked with a password. Remove the password and add it again.",
+      "pdfTooLong": "This PDF has more than 200 pages. Add the part your class needs.",
+      "pdfUnreadable": "This PDF could not be read. Try saving it again as a PDF.",
+      "pdfNoText": "No text was found. The pages look like pictures (a scan). Add a PDF with text in it."
+    },
+    "pdf": {
+      "help": "Add a PDF with text in it, such as a worksheet or a reading. Only its words are kept, page by page, so answers can say which page they come from. The file itself is not kept. Scanned pages (pictures of text) cannot be read.",
+      "choose": "Choose a PDF (up to 10 MB, 200 pages)",
+      "reading": "Reading the PDF…",
+      "page": "Page {n}"
     }
   },
   "pathways": {

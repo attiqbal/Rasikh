@@ -71,7 +71,7 @@ class Source(Base):
     __tablename__ = "study_sources"
     __table_args__ = (
         UniqueConstraint("notebook_id", "client_key", name="uq_study_sources_client_key"),
-        CheckConstraint("kind in ('lesson','resource','standard','note')", name="kind"),
+        CheckConstraint("kind in ('lesson','resource','standard','note','pdf')", name="kind"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
