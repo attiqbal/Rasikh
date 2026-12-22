@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 from uuid import UUID
 
-from sqlalchemy import Column, MetaData, Select, String, Table, Uuid, func, select
+from sqlalchemy import Column, MetaData, Select, String, Table, Uuid, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.modules.standards import models as m
@@ -49,7 +49,11 @@ class GradeCoverage:
 # The question version table is question_bank's; read only its id and status, by table name,
 # so standards does not import question_bank's models (module boundary rule).
 _QV = Table("question_bank_question_versions", MetaData(),
-            Column("id", Uuid, primary_key=True), Column("status", String(12)))
+            Column("id", Uuid, primary_key=True), Column("status", String(12)),
+            Column("question_id", String(40)))
+_Q = Table("question_bank_questions", MetaData(),
+           Column("id", String(40), primary_key=True), Column("scope_id", Uuid),
+           Column("use", String(8)))
 
 
 class LinkError(ValueError):
@@ -189,13 +193,30 @@ class SqlStandardsService:
             .group_by(m.Prerequisite.prerequisite_id)).all()
         return {sid: int(n) for sid, n in rows}
 
-    def items_for_standard(self, standard_id: UUID, *, published_only: bool = True
+    def by_codes(self, codes: Iterable[str]) -> dict[str, list[Standard]]:
+        """Standards with these codes in any framework (a code may exist in more than one)."""
+        wanted = list(set(codes))
+        out: dict[str, list[Standard]] = {}
+        if wanted:
+            for s in self._rows(select(m.Standard).where(m.Standard.code.in_(wanted))
+                                .order_by(m.Standard.code, m.Standard.framework_id)):
+                out.setdefault(s.code, []).append(s)
+        return out
+
+    def items_for_standard(self, standard_id: UUID, *, scopes: Iterable[UUID] = (),
+                           use: str = "practice", published_only: bool = True
                            ) -> Sequence[UUID]:
         """Item versions linked to a standard (published only by default), primary links
-        first, in a stable order. Used by the learning loop (WS4) to pick practice items."""
+        first, in a stable order. Used by the learning loop (WS4) to pick practice items.
+
+        `scopes` are the places the reader sits under (nation, region, school): questions one
+        school wrote never reach another. Shared content has no scope and is always included.
+        Questions kept for checks come only with `use="check"`."""
         stmt = (select(m.ItemStandard.question_version_id)
                 .join(_QV, _QV.c.id == m.ItemStandard.question_version_id)
-                .where(m.ItemStandard.standard_id == standard_id))
+                .join(_Q, _Q.c.id == _QV.c.question_id)
+                .where(m.ItemStandard.standard_id == standard_id, _Q.c.use == use,
+                       or_(_Q.c.scope_id.is_(None), _Q.c.scope_id.in_(list(scopes)))))
         if published_only:
             stmt = stmt.where(_QV.c.status == "published")
         stmt = stmt.order_by(m.ItemStandard.primary.desc(), m.ItemStandard.question_version_id)

@@ -157,7 +157,7 @@ export const surveysApi = {
 };
 
 /** A file goes up as the raw request body with its own Content-Type (the server takes no forms). */
-async function upload<T>(path: string, file: Blob): Promise<T> {
+export async function upload<T>(path: string, file: Blob): Promise<T> {
   const headers: Record<string, string> = { "Content-Type": file.type.split(";")[0] || "application/octet-stream" };
   const token = csrf.get();
   if (token) headers["X-CSRF-Token"] = token;

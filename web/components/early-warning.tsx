@@ -105,7 +105,7 @@ function FollowUpForm({ name, onSave }: { name: string; onSave: (a: FollowUpActi
       <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-heading">{t("b9.ew.whatDid", { name })}</span>
         <select required value={action} onChange={(e) => setAction(e.target.value as FollowUpAction)}
-          className="min-h-11 rounded-sm border border-border bg-surface-1 px-3">
+          className="min-h-11 w-full min-w-0 rounded-sm border border-border bg-surface-1 px-3">
           <option value="">{t("b1.overview.choose")}</option>
           {FOLLOW_UPS.map((a) => <option key={a} value={a}>{t(`b9.ew.action.${camelKey(a)}`)}</option>)}
         </select>
@@ -149,9 +149,9 @@ export function ClassPulse({ classId, names }: { classId: string; names: Map<str
         : sources.length === 0 ? <p className="text-muted-foreground">{t("b9.pulse.noSources")}</p> : (
           <>
             <div className="flex flex-wrap items-end gap-4">
-              <label className="flex flex-col gap-1.5">
+              <label className="flex min-w-0 max-w-full flex-col gap-1.5">
                 <span className="text-sm font-medium text-heading">{t("b9.pulse.source")}</span>
-                <select value={source} onChange={(e) => setSource(e.target.value)} className="min-h-11 rounded-sm border border-border bg-surface-1 px-3">
+                <select value={source} onChange={(e) => setSource(e.target.value)} className="min-h-11 w-full min-w-0 rounded-sm border border-border bg-surface-1 px-3">
                   {sources.map((s) => (
                     <option key={s.id} value={s.id}>
                       {t(`b9.pulse.kind.${camelKey(s.kind)}`)} · {t(`b7.subjects.${camelKey(s.subject)}`)} · {when(s.opens_at, locale)}
@@ -159,9 +159,9 @@ export function ClassPulse({ classId, names }: { classId: string; names: Map<str
                   ))}
                 </select>
               </label>
-              <label className="flex flex-col gap-1.5">
+              <label className="flex min-w-0 max-w-full flex-col gap-1.5">
                 <span className="text-sm font-medium text-heading">{t("b9.pulse.window")}</span>
-                <select value={minutes} onChange={(e) => setMinutes(Number(e.target.value))} className="min-h-11 rounded-sm border border-border bg-surface-1 px-3">
+                <select value={minutes} onChange={(e) => setMinutes(Number(e.target.value))} className="min-h-11 w-full min-w-0 rounded-sm border border-border bg-surface-1 px-3">
                   {[30, 60, 90, 240].map((m) => <option key={m} value={m}>{t("b9.pulse.minutes", { n: m })}</option>)}
                 </select>
               </label>

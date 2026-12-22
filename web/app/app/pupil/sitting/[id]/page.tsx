@@ -7,10 +7,11 @@
 
 import { use, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
 import { Band, Note, StandardName } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
+import { itemLang } from "@/lib/item-lang";
 import { loopApi, type Results, type Saved, type SittingView, camel } from "@/lib/rasikh";
 
 export default function Sitting({ params }: { params: Promise<{ id: string }> }) {
@@ -84,17 +85,19 @@ function QuestionCard({ sitting, n, q, practice, askConfidence, disabled, onEnde
   disabled: boolean; onEnded: (msg: string) => void; onSaved?: () => Promise<void>;
 }) {
   const t = useT();
-  const [chosen, setChosen] = useState<string | null>(null);
+  // A check opened again shows the pupil's own earlier answer; the next change counts on from it.
+  const [chosen, setChosen] = useState<string | null>(q.answer ?? null);
+  const [typed, setTyped] = useState(q.answer ?? "");
   const [saved, setSaved] = useState<Saved | null>(null);
   const [hint, setHint] = useState<string | null>(null);
   const [confidence, setConfidence] = useState<string | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
-  const revision = useRef(0);
+  const revision = useRef(q.revision ?? 0);
   const shownAt = useRef(Date.now());
   const letters = ["A", "B", "C", "D", "E", "F"];
 
   async function choose(letter: string) {
-    if (disabled || (practice && saved)) return;
+    if (disabled || (practice && (saved || q.answered))) return;
     setChosen(letter);
     setError(null);
     revision.current += 1;
@@ -126,8 +129,15 @@ function QuestionCard({ sitting, n, q, practice, askConfidence, disabled, onEnde
       <Card>
         <p className="mb-1 text-sm text-muted-foreground">{t("rasikh.sitting.question", { n })}</p>
         {q.unreviewed && <p className="mb-2 text-xs text-muted-foreground">{t("rasikh.sitting.placeholderItem")}</p>}
-        {q.stimulus && <p className="mb-3 whitespace-pre-line">{q.stimulus}</p>}
-        {q.stem && <p className="mb-3 font-semibold text-heading">{q.stem}</p>}
+        {q.stimulus && <p {...itemLang(q)} className="mb-3 whitespace-pre-line">{q.stimulus}</p>}
+        {q.stem && <p {...itemLang(q)} className="mb-3 whitespace-pre-line font-semibold text-heading">{q.stem}</p>}
+        {q.answer_type === "numeric_entry" && (
+          <form className="flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); if (typed.trim()) void choose(typed.trim()); }}>
+            <Field label={t("rasikh.sitting.typeAnswer")} dir="ltr" inputMode="decimal" autoComplete="off" maxLength={12} value={typed}
+              disabled={disabled || (practice && (!!saved || !!q.answered))} onChange={(e) => setTyped(e.target.value)} />
+            <Button type="submit" variant="accent" disabled={disabled || !typed.trim() || typed.trim() === chosen || (practice && (!!saved || !!q.answered))}>{t("rasikh.sitting.saveAnswer")}</Button>
+          </form>
+        )}
         <fieldset disabled={disabled} className="flex flex-col gap-2">
           <legend className="sr-only">{t("rasikh.sitting.chooseAnswer")}</legend>
           {(q.options ?? []).map((opt, i) => {
@@ -138,7 +148,7 @@ function QuestionCard({ sitting, n, q, practice, askConfidence, disabled, onEnde
               <button key={letter} type="button" onClick={() => choose(letter)} aria-pressed={picked}
                 className={`flex min-h-11 items-center gap-3 rounded-sm border px-3 text-start ${picked ? "border-primary" : "border-border"} ${right ? "bg-[#1f3a1f]" : ""}`}>
                 <span className="font-mono">{t(`rasikh.letter.${letter.toLowerCase()}`)}</span>
-                <span>{opt}</span>
+                <span {...itemLang(q)}>{opt}</span>
               </button>
             );
           })}
@@ -160,6 +170,7 @@ function QuestionCard({ sitting, n, q, practice, askConfidence, disabled, onEnde
         {practice && saved && saved.is_correct !== null && (
           <div role="status" className="mt-3">
             <p className="font-semibold text-heading">{saved.is_correct ? t("rasikh.sitting.right") : t("rasikh.sitting.notYet")}</p>
+            {!saved.is_correct && q.answer_type === "numeric_entry" && saved.feedback?.correct_answer && <p>{t("questions.answerIs")} <bdi dir="ltr">{saved.feedback.correct_answer}</bdi></p>}
             {saved.feedback?.explanation && <p className="text-sm text-muted-foreground">{saved.feedback.explanation}</p>}
           </div>
         )}

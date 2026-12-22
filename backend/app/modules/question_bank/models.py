@@ -35,8 +35,14 @@ class Question(Base):
             "'quantitative_reasoning','data_insights',"
             "'ETH','QM','ECO','FSA','CF','EQ','FI','DER','AI','PC','AA','PM','DRM',"
             "'PMP','PMK','PWP',"
-            "'ar_word_sentence','ar_listening_speaking','ar_reading','ar_writing')",
+            "'ar_word_sentence','ar_listening_speaking','ar_reading','ar_writing',"
+            "'school')",
             name="section"),
+        CheckConstraint("use in ('practice','check')", name="use"),
+        CheckConstraint("scope_level in (1,2,3)", name="scope_level"),
+        CheckConstraint("(scope_level is null) = (scope_id is null)", name="scope_pair"),
+        CheckConstraint("(scope_level = 3) = (organisation_id is not null) or "
+                        "(scope_level is null and organisation_id is null)", name="school_org"),
     )
 
     id: Mapped[str] = mapped_column(String(40), primary_key=True)  # for example EX-M-ALG01-0001
@@ -46,6 +52,16 @@ class Question(Base):
     section: Mapped[str] = mapped_column(String(24))
     domain: Mapped[str] = mapped_column(String(48))
     skill_id: Mapped[str] = mapped_column(String(40), index=True)
+    # Questions schools and authorities write (school_questions). Who they belong to: a nation,
+    # region or school (as learning_loop windows); empty for Rasikh's own content.
+    scope_level: Mapped[int | None] = mapped_column(SmallInteger)
+    scope_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, index=True)
+    organisation_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("schools_organisations.id"), index=True)
+    # "check" questions are kept for checks from the day they are written: never practised.
+    use: Mapped[str] = mapped_column(String(8), default="practice", server_default="practice")
+    created_by: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("identity_users.id", ondelete="SET NULL"))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
 
 

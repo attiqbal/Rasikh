@@ -32,6 +32,7 @@ from app.modules.readiness.api import router as readiness_router
 from app.modules.reports.api import router as reports_router
 from app.modules.roster_import.api import router as roster_import_router  # b2031/B4
 from app.modules.safeguarding.api import router as safeguarding_router  # B6
+from app.modules.school_questions.api import router as school_questions_router
 from app.modules.schools.api import router as schools_router
 from app.modules.standards.api import router as standards_router
 from app.modules.study_planner.api import router as study_plan_router
@@ -184,6 +185,7 @@ app.include_router(assignments_router)
 app.include_router(gradebook_router)
 app.include_router(retrieval_router)
 app.include_router(pathways_router)
+app.include_router(school_questions_router)
 # --- end B3 ---
 # --- B6 safeguarding (Rasikh 2031) ---
 app.include_router(safeguarding_router)

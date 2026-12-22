@@ -21,12 +21,12 @@ export type MyWork = {
 };
 export type Question = {
   question_version_id: string; stem?: string; stimulus?: string; options?: string[];
-  answer_type: string; unreviewed?: boolean;
+  answer_type: string; unreviewed?: boolean; lang?: "en" | "ar";
 };
 // `answered` and `adaptive` (practice that picks each next question from the answers so far,
 // adaptive-live-v1) were added 21 Dec 2026; older servers leave them out.
 export type SittingView = {
-  sitting_id: string; kind: string; status: string; questions: (Question & { answered?: boolean })[];
+  sitting_id: string; kind: string; status: string; questions: (Question & { answered?: boolean; answer?: string; revision?: number })[];
   ask_confidence: boolean; adaptive?: boolean;
 };
 export type Saved = {

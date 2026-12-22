@@ -68,7 +68,7 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
       const s = await loopApi.start(assignment, newSittingKey(assignment));
       window.location.href = `/app/pupil/sitting/${s.id}`;
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : t("rasikh.saveFailed"));
+      setError(e instanceof ApiError ? (e.code === "no_questions" ? t("questions.pupilNone") : e.message) : t("rasikh.saveFailed"));
     }
   }
 

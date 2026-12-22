@@ -67,6 +67,8 @@ def _http(exc: Exception) -> HTTPException:
         return HTTPException(404, "Not found")
     if isinstance(exc, loop.SessionEnded):
         return HTTPException(409, str(exc))
+    if isinstance(exc, loop.NoQuestions):
+        return HTTPException(422, {"error": "no_questions", "message": str(exc)})
     if isinstance(exc, loop.Refused):
         return HTTPException(422, str(exc))
     raise exc

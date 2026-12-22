@@ -36,7 +36,8 @@ class RouteStandards(Protocol):
     def labels(self, ids: Iterable[UUID]) -> dict[str, dict[str, Any]]: ...
     def competencies(self, standard_id: UUID) -> Sequence[str]: ...
     def subjects_of(self, standard_ids: Iterable[UUID]) -> dict[UUID, str]: ...
-    def items_for_standard(self, standard_id: UUID) -> Sequence[UUID]: ...
+    def items_for_standard(self, standard_id: UUID, scopes: Sequence[UUID] = ()
+                           ) -> Sequence[UUID]: ...
 
 
 class SqlRouteStandards:
@@ -67,8 +68,9 @@ class SqlRouteStandards:
     def subjects_of(self, standard_ids: Iterable[UUID]) -> dict[UUID, str]:
         return self.s.subjects_of(standard_ids)
 
-    def items_for_standard(self, standard_id: UUID) -> Sequence[UUID]:
-        return self.s.items_for_standard(standard_id)
+    def items_for_standard(self, standard_id: UUID, scopes: Sequence[UUID] = ()
+                           ) -> Sequence[UUID]:
+        return self.s.items_for_standard(standard_id, scopes=scopes)
 
 
 class EvidenceRecord(Protocol):

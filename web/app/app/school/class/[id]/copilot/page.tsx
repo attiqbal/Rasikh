@@ -5,7 +5,8 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { ErrorNote, useTabTitle } from "@/components/ui";
+import { ErrorNote } from "@/components/ui";
+import { PageHead } from "@/components/ui/page";
 import { useT } from "@/components/i18n-provider";
 import { CopilotPanel } from "@/components/copilot";
 import { ApiError } from "@/lib/api";
@@ -16,13 +17,13 @@ export default function ClassCopilot({ params }: { params: Promise<{ id: string 
   const t = useT();
   const [klass, setKlass] = useState<ClassDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
-  useTabTitle(klass ? t("b9.copilot.pageTitle", { name: klass.name }) : null);
   useEffect(() => {
     schoolsApi.klass(id).then(setKlass, (e) => setError(e instanceof ApiError && e.status === 404 ? t("rasikh.notFound") : t("rasikh.loadFailed")));
   }, [id, t]);
   if (!klass) return error ? <ErrorNote message={error} /> : <p className="text-muted-foreground">{t("common.loading")}</p>;
   return (
     <div className="flex flex-col gap-4">
+      <PageHead title={t("b9.copilot.pageTitle", { name: klass.name })} />
       <Link href={`/app/ai-lab/prompts/${id}`} className="w-fit underline">{t("b11.prompts.teacherLink")}</Link>
       <CopilotPanel classId={id} names={new Map(klass.pupils.map((p) => [p.id, p.display_name]))} />
     </div>

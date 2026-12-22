@@ -22,7 +22,7 @@ export function TextArea({ label, hint, className = "", ...props }: TextareaHTML
   return (
     <label className="block">
       <span className="mb-1.5 block text-sm font-medium text-heading">{label}</span>
-      <textarea rows={3} dir="auto" {...props} className={`w-full rounded-sm border border-border bg-background px-3 py-2 text-base text-heading ${className}`} />
+      <textarea rows={3} dir="auto" {...props} className={`w-full rounded-md border border-border bg-background px-4 py-3 text-base text-heading ${className}`} />
       {hint && <span className="mt-1 block text-sm text-muted-foreground">{hint}</span>}
     </label>
   );

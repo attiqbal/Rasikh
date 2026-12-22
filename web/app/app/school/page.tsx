@@ -23,11 +23,25 @@ export default function SchoolHome() {
   if (error) return <ErrorNote message={error} />;
   if (!me) return <p className="text-muted-foreground">{t("common.loading")}</p>;
   const schools = [...staffSchools(me).keys()];
+  const authorities = me.memberships.filter((m) => m.role === "authority_admin");
   return (
     <div className="flex flex-col gap-8">
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("school.title")}</h1>
       {me.children.length > 0 && <Children me={me} onChange={async () => setMe(await schoolsApi.me())} />}
-      {schools.length === 0 && me.children.length === 0 && <p className="text-muted-foreground">{t("school.noSchool")}</p>}
+      {schools.length === 0 && authorities.length === 0 && me.children.length === 0 && <p className="text-muted-foreground">{t("school.noSchool")}</p>}
+      {authorities.length > 0 && (
+        <Card>
+          <h2 className="mb-2 text-2xl font-semibold text-heading">{t("questions.authority")}</h2>
+          <ul className="flex flex-col gap-1">
+            {authorities.map((m) => (
+              <li key={m.scope_id} className="flex flex-wrap gap-x-5">
+                <Link href={`/app/questions/${m.scope_level}/${m.scope_id}`} className="inline-flex min-h-11 items-center underline">{t("questions.title")}</Link>
+                <Link href={`/app/questions/${m.scope_level}/${m.scope_id}/checks`} className="inline-flex min-h-11 items-center underline">{t("questions.checksTitle")}</Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
       {schools.map((id) => <SchoolPanel key={id} orgId={id} />)}
     </div>
   );
@@ -116,6 +130,7 @@ function SchoolPanel({ orgId }: { orgId: string }) {
           {/* B2 lessons and library */}
           <Link href={`/app/school/lessons/${orgId}`} className="text-sm underline">{t("b2.studio.title")}</Link>
           <Link href={`/app/school/library/${orgId}`} className="text-sm underline">{t("b2.library.title")}</Link>
+          {(leads || school.my_roles.includes("teacher")) && <Link href={`/app/questions/school/${orgId}`} className="text-sm underline">{t("questions.title")}</Link>}
           <Link href="/app/timetable" className="text-sm underline">{t("b1.me.title")}</Link>
           {/* B5 families */}
           <Link href={`/app/school/notices/${orgId}`} className="text-sm underline">{t("b5.notices.title")}</Link>

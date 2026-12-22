@@ -19,6 +19,9 @@ import {
   loopApi, profileApi, reportsApi,
   type ClassProfile, type Json, type Picture, type Plan, type Snapshot, type Window, camel } from "@/lib/rasikh";
 import { schoolsApi, type ClassDetail } from "@/lib/schools";
+import { StandardChooser, useSay } from "@/components/questions/bits";
+import { Select } from "@/components/ui/page";
+import { QUESTION_SUBJECTS, questionsApi } from "@/lib/questions";
 
 export default function ClassLearning({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -36,6 +39,7 @@ export default function ClassLearning({ params }: { params: Promise<{ id: string
       <Link href={`/app/school/class/${id}`} className="w-fit text-sm underline">{t("rasikh.teacher.backToClass")}</Link>
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("rasikh.teacher.title", { name: klass.name })}</h1>
       <Checks classId={id} names={names} />
+      <PracticeForm classId={id} orgId={klass.organisation_id} />
       <ProfileSection classId={id} />
       <ThinkingSection classId={id} names={names} />
       <AiSection classId={id} />
@@ -59,7 +63,7 @@ function Checks({ classId, names }: { classId: string; names: Map<string, string
   async function run(action: () => Promise<unknown>, ok: string) {
     setError(null);
     setDone(null);
-    try { await action(); setDone(ok); } catch (e) { setError(e instanceof ApiError ? e.message : t("rasikh.saveFailed")); }
+    try { await action(); setDone(ok); } catch (e) { setError(e instanceof ApiError ? (e.code === "no_questions" ? t("questions.err.noQuestions") : e.message) : t("rasikh.saveFailed")); }
   }
 
   async function practise(standard: string) {
@@ -127,6 +131,42 @@ function Checks({ classId, names }: { classId: string; names: Map<string, string
           )}
         </Card>
       )}
+    </section>
+  );
+}
+
+/** Practice on standards the teacher picks. Standards with no question yet cannot be ticked. */
+function PracticeForm({ classId, orgId }: { classId: string; orgId: string }) {
+  const t = useT();
+  const say = useSay();
+  const [subject, setSubject] = useState<string>("arabic");
+  const [chosen, setChosen] = useState<string[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  async function go() {
+    setError(null); setDone(false);
+    const opens = new Date();
+    try {
+      await loopApi.assignPractice(classId, chosen, opens.toISOString(), new Date(opens.getTime() + 7 * 86_400_000).toISOString());
+      setChosen([]); setDone(true);
+    } catch (e) { setError(say(e)); }
+  }
+  return (
+    <section aria-labelledby="practice" className="flex flex-col gap-3">
+      <h2 id="practice" className="text-2xl font-semibold text-heading">{t("questions.setPractice")}</h2>
+      <Card>
+        <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); void go(); }}>
+          <p className="text-muted-foreground">{t("questions.setPracticeHow")}</p>
+          <Select label={t("questions.subject")} value={subject} onChange={(e) => { setSubject(e.target.value); setChosen([]); setDone(false); }}>
+            {QUESTION_SUBJECTS.map((s) => <option key={s} value={s}>{t(`b7.subjects.${s}`)}</option>)}
+          </Select>
+          <StandardChooser load={async () => questionsApi.forClass(classId, subject)} deps={[classId, subject]} chosen={chosen} onChange={(ids) => { setChosen(ids); setDone(false); }} max={5} use="practice" need={1} empty={t("questions.nonePractice")} />
+          <Link href={`/app/questions/school/${orgId}`} className="inline-flex min-h-11 w-fit items-center underline">{t("questions.goWrite")}</Link>
+          <ErrorNote message={error} />
+          {done && <p role="status">{t("rasikh.teacher.practiceSet")}</p>}
+          <Button type="submit" className="w-fit" disabled={chosen.length === 0}>{t("questions.setPracticeGo")}</Button>
+        </form>
+      </Card>
     </section>
   );
 }

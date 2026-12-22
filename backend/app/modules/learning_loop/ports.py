@@ -26,7 +26,8 @@ class ItemsByStandard(Protocol):
     """Published practice items linked to a standard, and its prerequisites. `StandardsItems`
     below implements it over WS2's standards service."""
 
-    def practice_items(self, standard_id: UUID) -> Sequence[UUID]: ...
+    def practice_items(self, standard_id: UUID, scopes: Sequence[UUID] = ()
+                       ) -> Sequence[UUID]: ...
     def prerequisites(self, standard_id: UUID) -> Sequence[UUID]: ...
     def subjects_of(self, standard_ids: Sequence[UUID]) -> dict[UUID, str]: ...
     def standards_by_id(self, standard_ids: Sequence[UUID]) -> Sequence[Standard]: ...
@@ -38,8 +39,8 @@ class StandardsItems:
     def __init__(self, standards: SqlStandardsService) -> None:
         self.standards = standards
 
-    def practice_items(self, standard_id: UUID) -> Sequence[UUID]:
-        return self.standards.items_for_standard(standard_id)
+    def practice_items(self, standard_id: UUID, scopes: Sequence[UUID] = ()) -> Sequence[UUID]:
+        return self.standards.items_for_standard(standard_id, scopes=scopes)
 
     def prerequisites(self, standard_id: UUID) -> Sequence[UUID]:
         return [s.id for s in self.standards.prerequisites(standard_id)]
