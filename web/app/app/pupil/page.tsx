@@ -18,6 +18,7 @@ import { ClassNotebooks } from "@/components/study-space"; // study space
 import { PupilAssignments } from "@/components/pupil-assignments"; // b2031 B3
 import { ApiError } from "@/lib/api";
 import { loopApi, newSittingKey, profileApi, type MyWork, type OwnProfile, camel } from "@/lib/rasikh";
+import { portfolioApi } from "@/lib/family";
 import { schoolsApi, type SchoolsMe } from "@/lib/schools";
 
 export default function PupilHome() {
@@ -36,7 +37,11 @@ export default function PupilHome() {
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">
         {t("rasikh.pupil.hello", { name: me.pupil.display_name })}
       </h1>
-      <Link href="/app/timetable" className="w-fit underline">{t("b1.me.pupilLink")}</Link>
+      <nav aria-label={t("screens.moreLinks")} className="flex flex-wrap gap-x-5">
+        <Link href="/app/timetable" className="inline-flex min-h-11 items-center underline">{t("b1.me.pupilLink")}</Link>
+        <Link href="/app/notices" className="inline-flex min-h-11 items-center underline">{t("b5.notices.title")}</Link>
+        <Link href="/app/surveys" className="inline-flex min-h-11 items-center underline">{t("b5.surveys.title")}</Link>
+      </nav>
       {me.pupil.classes.length === 0 && <p className="text-muted-foreground">{t("rasikh.pupil.noClasses")}</p>}
       {me.pupil.classes.map((c) => <ClassWork key={c.id} classId={c.id} name={c.name} />)}
       {/* B10 (Rasikh 2031) */}
@@ -71,6 +76,7 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
     <section aria-labelledby={`c-${classId}`} className="flex flex-col gap-4">
       <h2 id={`c-${classId}`} className="text-2xl font-semibold text-heading">{name}</h2>
       {/* learner pathways */}<Link href={`/app/pupil/pathway/${classId}`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("pathways.mine.link")}</Link>
+      <PortfolioLink classId={classId} />
       <ErrorNote message={error} />
       <Card>
         <h3 className="mb-3 font-semibold text-heading">{t("rasikh.pupil.openNow")}</h3>
@@ -126,4 +132,12 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
       {profile && <OwnProfileCard profile={profile} />}
     </section>
   );
+}
+
+/** Shown only where this class keeps a portfolio (younger grades, school setting). */
+function PortfolioLink({ classId }: { classId: string }) {
+  const t = useT();
+  const [on, setOn] = useState(false);
+  useEffect(() => { portfolioApi.list(classId, null).then(() => setOn(true), () => setOn(false)); }, [classId]);
+  return on ? <Link href={`/app/pupil/portfolio/${classId}`} className="inline-flex min-h-11 w-fit items-center underline">{t("b5.portfolio.mine")}</Link> : null;
 }

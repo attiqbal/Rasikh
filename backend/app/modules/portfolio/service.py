@@ -353,11 +353,13 @@ class PortfolioService:
                 "items": [self._json(i, staff=False) for i in rows]}
 
     def for_pupil(self, pupil_id: UUID, class_id: UUID) -> dict[str, Any]:
-        self._open_class(class_id, pupil_id)
+        _, chain = self._open_class(class_id, pupil_id)
         rows = self.db.scalars(select(Item).where(
             Item.pupil_id == pupil_id, Item.status.in_(("published", "pending")))
             .order_by(Item.created_at.desc(), Item.id))
-        return {"items": [{**self._json(i, staff=False), "waiting": i.status == "pending"}
+        return {"can_add": self.setting("portfolio.pupils_can_add", chain) is True,
+                "media_consent": self.media_consent(pupil_id),
+                "items": [{**self._json(i, staff=False), "waiting": i.status == "pending"}
                           for i in rows]}
 
     # ---- family notes ----------------------------------------------------------------------

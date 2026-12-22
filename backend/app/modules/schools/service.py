@@ -898,6 +898,46 @@ class Schools:
                      str(link.id), None)
         return link
 
+    def parent_links(self, actor: Actor, class_id: UUID) -> list[tuple[models.ParentLink, str]]:
+        """Active parent links of the class's pupils with the parent's email, for the class's
+        staff: the admin who manages links and the teacher who writes to a family."""
+        klass = self.class_for(actor, class_id)
+        ids = [p.id for p in self.roster(actor, class_id)]
+        stmt = (scoped(select(models.ParentLink, User.email), models.ParentLink.organisation_id,
+                       {klass.organisation_id})
+                .join(User, User.id == models.ParentLink.parent_user_id)
+                .where(models.ParentLink.pupil_id.in_(ids),
+                       models.ParentLink.revoked_at.is_(None))
+                .order_by(models.ParentLink.created_at, models.ParentLink.id))
+        return [(link, email) for link, email in self.db.execute(stmt)]
+
+    def unlink_parent(self, actor: Actor, org_id: UUID, link_id: UUID) -> None:
+        """End a parent's link (a mistake, or a court order). Idempotent. Their parent role at
+        the school ends with their last link there, so nothing about the child stays open."""
+        self._school(actor, org_id, manage=True)
+        link = self.db.scalar(scoped(select(models.ParentLink), models.ParentLink.organisation_id,
+                                     {org_id}).where(models.ParentLink.id == link_id))
+        if link is None:
+            raise NotFound
+        if link.revoked_at is not None:
+            return
+        link.revoked_at = _now()
+        self.db.flush()
+        left = self.db.scalar(scoped(select(models.ParentLink.id),
+                                     models.ParentLink.organisation_id, {org_id})
+                              .where(models.ParentLink.parent_user_id == link.parent_user_id,
+                                     models.ParentLink.revoked_at.is_(None)).limit(1))
+        if left is None:
+            for m in self.db.scalars(select(models.MembershipRow).where(
+                    models.MembershipRow.person_id == link.parent_user_id,
+                    models.MembershipRow.organisation_id == org_id,
+                    models.MembershipRow.role == Role.PARENT.value,
+                    models.MembershipRow.revoked_at.is_(None))):
+                m.revoked_at = link.revoked_at
+        audit.record(self.db, actor.person_id, "parent_unlinked", "schools_parent_link",
+                     str(link.id), None)
+        self.db.flush()
+
     # --- b2031/B4: used by roster_import (OneRoster enrolments of an existing pupil) ---
     def enrol_pupil(self, actor: Actor, class_id: UUID, pupil_id: UUID) -> bool:
         """Put an existing pupil of the same school on another class's roster. Idempotent:

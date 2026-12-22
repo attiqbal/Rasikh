@@ -33,6 +33,12 @@ export default function Child({ params }: { params: Promise<{ id: string }> }) {
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{child.display_name}</h1>
       <Link href={`/app/child/${id}/timetable`} className="w-fit underline">{t("b1.child.link")}</Link>
       <Link href={`/app/child/${id}/week`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("b5.week.open")}</Link>
+      <nav aria-label={t("b5.families.parentNav")} className="flex flex-wrap gap-x-5">
+        <Link href="/app/messages" className="inline-flex min-h-11 items-center underline">{t("b5.threads.title")}</Link>
+        <Link href="/app/notices" className="inline-flex min-h-11 items-center underline">{t("b5.notices.title")}</Link>
+        <Link href={`/app/child/${id}/portfolio`} className="inline-flex min-h-11 items-center underline">{t("b5.portfolio.title")}</Link>
+        <Link href="/app/surveys" className="inline-flex min-h-11 items-center underline">{t("b5.surveys.title")}</Link>
+      </nav>
       {child.classes.map((c) => <ChildClass key={c.id} pupil={id} classId={c.id} name={c.name} />)}
       <Reports pupil={id} />
     </div>
