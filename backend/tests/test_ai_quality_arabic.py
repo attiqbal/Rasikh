@@ -163,7 +163,8 @@ def test_lesson_plan_needs_every_rosenshine_part() -> None:
 
 def test_parent_message_may_not_give_marks() -> None:
     b = cd.CopilotBrief("parent_message", "ar", 8, "science", (), "")
-    raw = json.dumps({"message": "حصل [name] على ٩ من ١٠ هذا الأسبوع.",
+    raw = json.dumps({"learned": "حصل [name] على ٩ من ١٠ هذا الأسبوع.", "strength": "",
+                      "strength_from_notes": "", "next_step": "سنراجع الدرس.",
                       "home_tip": "اسألوه عن الدرس."}, ensure_ascii=False)
     with pytest.raises(ValueError, match="gave_a_mark"):
         cd.check_draft(raw, b)

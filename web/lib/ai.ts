@@ -80,6 +80,8 @@ export type Draft = {
   status: "draft" | "used" | "discarded" | "refused" | "failed";
   reason: string | null; draft_text: string | null; final_text: string | null;
   edit_share: number | null; requested_at: string; notice: string | null;
+  // Parent messages (copilot-v4 on): the teacher's own sentence behind the praise, or null.
+  draft: { praise_note?: string | null; praise_unsure?: boolean } | null;
 };
 export type JobStep = { kind: DraftKind; status: string; reason?: string | null; draft_id: string | null };
 export type Job = {

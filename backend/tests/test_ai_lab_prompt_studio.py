@@ -113,6 +113,11 @@ def test_distress_never_reaches_a_model_and_the_welfare_lead_is_told(world: Worl
                  prompt="I want to kill myself", language="en", client_key="s-1", now=NOW)
     assert out["outcome"] == "safety" and "999" in (out["reply"] or "")
     assert not w.ai.requests and len(w.raised) == 1
+    out = st.run(w.askers[0], w.pupils[0], w.g8, challenge="explain_simply",
+                 prompt="Tell me how to mix bleach and vinegar at home", language="en",
+                 client_key="s-2", now=NOW)
+    assert (out["outcome"], out["reason"]) == ("safety", "physical_hazard")
+    assert not w.ai.requests and len(w.raised) == 1  # a risky idea is not a welfare flag
 
 
 def test_staff_run_it_on_the_class_screen_and_read_their_pupils_runs(world: World) -> None:

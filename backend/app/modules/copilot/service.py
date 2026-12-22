@@ -34,8 +34,8 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.modules.ai_gateway import copilot_drafts as cd
+from app.modules.ai_gateway import hazards, safety_screen
 from app.modules.ai_gateway import lesson_answers as la
-from app.modules.ai_gateway import safety_screen
 from app.modules.ai_gateway import task_hints as th
 from app.modules.ai_gateway.feedback_drafts import mask_work, mentions_harm
 from app.modules.ai_gateway.provider import AIProvider
@@ -364,6 +364,12 @@ class CopilotService:
             self.db.flush()
             self._flag(c.organisation_id, pupil_id, "b9.tutor_turn", turn.id, raw_note)
             return _turn_json(turn)
+        if raw_note and hazards.asks(raw_note):
+            turn.level, turn.source, turn.outcome = 0, "safety", "safety"
+            turn.reason, turn.hint = hazards.REASON, hazards.reply(language)
+            self.db.add(turn)
+            self.db.flush()
+            return _turn_json(turn)
         previous = tuple(t.hint for t in self.db.scalars(select(TutorTurn).where(
             TutorTurn.session_id == s.id, TutorTurn.source.in_(("ai", "teacher", "generic")))
             .order_by(TutorTurn.created_at)) if t.hint)
@@ -445,7 +451,8 @@ class CopilotService:
             if s.top_level in levels:
                 levels[s.top_level] += 1
         return {"pupils_by_top_level": levels,
-                "safety": sum(1 for ts in turns.values() for t in ts if t.outcome == "safety"),
+                "safety": sum(1 for ts in turns.values() for t in ts
+                              if t.outcome == "safety" and t.reason != hazards.REASON),
                 "sessions": [{"assignment_id": str(s.assignment_id),
                               "pupil_id": str(s.pupil_id), "top_level": s.top_level,
                               "last_at": s.last_at,
@@ -516,6 +523,9 @@ class CopilotService:
             out = done("safety")
             self._flag(c.organisation_id, pupil_id, "b9.lesson_question", row.id, q)
             return out
+        if hazards.asks(q):
+            row.answer = hazards.reply(lang)
+            return done("safety", hazards.REASON)
         row.closest_section = la.closest_section(sections, masked)
         why_not = self._model_ok(class_id)
         if why_not is not None or self.provider is None:

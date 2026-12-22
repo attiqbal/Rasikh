@@ -103,13 +103,13 @@ def _stub_feedback(request: ProviderRequest, model: str) -> ProviderResult:
     if arabic:
         body = {"strengths": [{"comment": "بداية واضحة تشدّ القارئ.", "quote": first}],
                 "next_steps": [f"راجع نصّك مرة أخرى في ضوء هذا المعيار: {criterion}".strip()],
-                "question": "ما الجملة التي تريد أن تحسّنها أولًا، ولماذا؟"}
+                "corrections": [], "question": "ما الجملة التي تريد أن تحسّنها أولًا، ولماذا؟"}
     else:
         body = {"strengths": [{"comment": "A clear opening that draws the reader in.",
                                "quote": first}],
                 "next_steps": [f"Read your work again against this criterion: {criterion}"
                                .strip()],
-                "question": "Which sentence would you improve first, and why?"}
+                "corrections": [], "question": "Which sentence would you improve first, and why?"}
     out = json.dumps(body, ensure_ascii=False)
     return ProviderResult(out, model, len(user) // 4, len(out) // 4)
 

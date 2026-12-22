@@ -109,11 +109,13 @@ def _copilot(user: str, lang: str) -> str:
                                 "example."}
     else:
         if lang == "ar":
-            body = {"message": f"تعلّمنا هذا الأسبوع {topic}. أحسن [name] في المشاركة، وخطوته "
-                               "التالية أن يشرح طريقته بصوت عالٍ.",
+            body = {"learned": f"تعلّمنا هذا الأسبوع {topic}.",
+                    "strength": "", "strength_from_notes": "",
+                    "next_step": "الخطوة التالية لـ [name] أن يشرح طريقته بصوت عالٍ.",
                     "home_tip": "اطلبوا من [name] أن يشرح لكم ما تعلّمه في دقيقتين."}
         else:
-            body = {"message": f"This week we learned {topic}. [name] took part well, and the "
-                               "next step is explaining their method aloud.",
+            body = {"learned": f"This week we learned {topic}.",
+                    "strength": "", "strength_from_notes": "",
+                    "next_step": "The next step for [name] is explaining their method aloud.",
                     "home_tip": "Ask [name] to explain what they learned in two minutes."}
     return json.dumps(body, ensure_ascii=False)
