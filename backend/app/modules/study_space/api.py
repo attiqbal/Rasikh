@@ -9,6 +9,8 @@ Anything the caller may not see answers 404 (invariant 7). The clock is the serv
 (invariant 5). Creating calls take an Idempotency-Key (invariant 6).
 """
 
+import base64
+import binascii
 from collections.abc import Callable
 from datetime import datetime
 from typing import Annotated, Any, Literal
@@ -137,11 +139,22 @@ def archive_notebook(notebook_id: UUID, who: Me, svc: Svc, clock: Clock) -> dict
 # ---- sources -------------------------------------------------------------------------------
 
 class SourceIn(BaseModel):
-    kind: Literal["lesson", "resource", "standard", "note"]
+    kind: Literal["lesson", "resource", "standard", "note", "pdf"]
     ref_id: UUID | None = None
     title: str | None = Field(default=None, max_length=200)
     body: str | None = Field(default=None, max_length=20000)
     standard_ids: list[UUID] = Field(default_factory=list, max_length=20)
+    # A PDF (kind "pdf"), base64; at most 10 MB once decoded. Only its text is kept.
+    pdf_base64: str | None = Field(default=None, max_length=14_000_000)
+
+
+def _pdf(b64: str | None) -> bytes | None:
+    if b64 is None:
+        return None
+    try:
+        return base64.b64decode(b64, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise HTTPException(422, "pdf is not valid base64") from exc
 
 
 @router.post("/notebooks/{notebook_id}/sources", status_code=201)
@@ -149,7 +162,7 @@ def add_source(notebook_id: UUID, body: SourceIn, who: Me, svc: Svc, key: IdemKe
                clock: Clock) -> dict[str, Any]:
     return source_json(_call(lambda: svc.add_source(
         who.user.id, notebook_id, kind=body.kind, client_key=key, now=_now(clock),
-        ref_id=body.ref_id, title=body.title, body=body.body,
+        ref_id=body.ref_id, title=body.title, body=body.body, pdf=_pdf(body.pdf_base64),
         standard_ids=body.standard_ids)), staff=True)
 
 

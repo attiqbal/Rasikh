@@ -13,7 +13,7 @@ import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import { lessonsApi, libraryApi, type ClassPlan, type Resource } from "@/lib/lessons";
 import {
-  TOOL_KINDS, camelKey, highlight, pickVoices, removeAt, setAt, studyApi, textFields,
+  MAX_PDF_BYTES, TOOL_KINDS, camelKey, toBase64, highlight, pickVoices, removeAt, setAt, studyApi, textFields,
   type Cite, type DueCards, type Insights, type Notebook, type NotebookSummary, type OutputInfo,
   type PassageRef, type SourceText, type ToolCite, type ToolKind, type Turn,
 } from "@/lib/study";
@@ -233,7 +233,7 @@ function SourcesPane({ nb, reload, onOpen }: { nb: Notebook; reload: () => Promi
 function AddSourceSheet({ nb, open, onClose, onAdded }: { nb: Notebook; open: boolean; onClose: () => void; onAdded: () => Promise<void> }) {
   const t = useT();
   const err = useErr();
-  const [kind, setKind] = useState<"lesson" | "resource" | "note">("lesson");
+  const [kind, setKind] = useState<"lesson" | "resource" | "note" | "pdf">("lesson");
   const [plans, setPlans] = useState<ClassPlan[] | null>(null);
   const [orgId, setOrgId] = useState<string | null>(null);
   const [q, setQ] = useState("");
@@ -247,9 +247,18 @@ function AddSourceSheet({ nb, open, onClose, onAdded }: { nb: Notebook; open: bo
     import("@/lib/schools").then(({ schoolsApi }) => schoolsApi.klass(nb.class_id)).then((c) => setOrgId(c.organisation_id), () => setOrgId(null));
   }, [open, plans, nb.class_id]);
 
+  const [busy, setBusy] = useState(false);
   async function add(payload: Parameters<typeof studyApi.addSource>[1]) {
     setError(null);
+    setBusy(true);
     try { await studyApi.addSource(nb.id, payload); setTitle(""); setBody(""); await onAdded(); } catch (e) { setError(err(e)); }
+    finally { setBusy(false); }
+  }
+  async function addPdf(file: File | undefined) {
+    if (!file) return;
+    if (file.size > MAX_PDF_BYTES) { setError(t("notebook.refusal.pdfTooLarge")); return; }
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    await add({ kind: "pdf", title: title.trim() || file.name.replace(/\.pdf$/i, "").slice(0, 200), pdf_base64: toBase64(bytes) });
   }
   async function search() {
     if (!orgId || !q.trim()) return;
@@ -264,7 +273,7 @@ function AddSourceSheet({ nb, open, onClose, onAdded }: { nb: Notebook; open: bo
     <Sheet open={open} onClose={onClose} title={t("notebook.addSource")} wide>
       <div className="flex flex-col gap-4">
         <Segmented label={t("notebook.sourceKind")} value={kind} onChange={setKind}
-          options={[{ value: "lesson", label: t("notebook.kind.lesson") }, { value: "resource", label: t("notebook.kind.resource") }, { value: "note", label: t("notebook.kind.note") }]} />
+          options={[{ value: "lesson", label: t("notebook.kind.lesson") }, { value: "resource", label: t("notebook.kind.resource") }, { value: "note", label: t("notebook.kind.note") }, { value: "pdf", label: t("notebook.kind.pdf") }]} />
         <ErrorNote message={error} />
         {kind === "lesson" && (
           <div className="flex flex-col gap-2">
@@ -298,6 +307,20 @@ function AddSourceSheet({ nb, open, onClose, onAdded }: { nb: Notebook; open: bo
                 </li>
               ))}
             </ul>
+          </div>
+        )}
+        {kind === "pdf" && (
+          <div className="flex flex-col gap-2">
+            <p className="text-sm text-muted-foreground">{t("notebook.pdf.help")}</p>
+            <input value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} aria-label={t("notebook.noteTitle")} placeholder={t("notebook.noteTitle")}
+              className="min-h-11 rounded-md border border-border bg-background px-3 text-heading" />
+            <label className="flex flex-col gap-1 text-sm">
+              <span>{t("notebook.pdf.choose")}</span>
+              <input type="file" accept="application/pdf,.pdf" disabled={busy}
+                onChange={(e) => { void addPdf(e.target.files?.[0]); e.target.value = ""; }}
+                className="min-h-11 rounded-md border border-border bg-background p-2 text-heading" />
+            </label>
+            {busy && <p className="text-sm text-muted-foreground" role="status">{t("notebook.pdf.reading")}</p>}
           </div>
         )}
         {kind === "note" && (
@@ -336,7 +359,7 @@ function PassageSheet({ notebookId, cite, onClose }: { notebookId: string; cite:
             return (
               <p key={p.id} ref={cite?.passage === p.id ? target : undefined} dir="auto"
                 className={`whitespace-pre-wrap rounded-md p-2 leading-relaxed ${here ? "bg-surface-3 ring-1 ring-primary" : ""}`}>
-                <span className="me-2 text-xs text-muted-foreground">{p.id}</span>
+                <span className="me-2 text-xs text-muted-foreground">{p.page ? t("notebook.pdf.page", { n: p.page }) : p.id}</span>
                 {(here ? highlight(p.text, cite.quote) : [{ text: p.text, hit: false }]).map((part, i) =>
                   part.hit ? <mark key={i} className="rounded bg-primary px-0.5 text-primary-foreground">{part.text}</mark> : <span key={i}>{part.text}</span>)}
               </p>

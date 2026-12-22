@@ -5,7 +5,7 @@ import { api, get, newKey, patch, post, put } from "@/lib/api";
 const S = "/study";
 
 export type PupilMode = "guide" | "explain";
-export type SourceKind = "lesson" | "resource" | "standard" | "note";
+export type SourceKind = "lesson" | "resource" | "standard" | "note" | "pdf";
 export type ToolKind = "study_guide" | "flashcards" | "practice_questions" | "mind_map" | "listen";
 export const TOOL_KINDS: ToolKind[] = ["study_guide", "flashcards", "practice_questions", "mind_map", "listen"];
 
@@ -42,7 +42,7 @@ export type Turn = {
   points: { text: string; cites: Cite[] }[]; follow_up: string | null; closest: PassageRef[];
 };
 
-export type SourceText = SourceInfo & { passages: { id: string; text: string }[] };
+export type SourceText = SourceInfo & { passages: { id: string; text: string; page?: string }[] };
 
 export type Insights = {
   questions: number; pupils: number; outcomes: Record<string, number>;
@@ -64,7 +64,7 @@ export const studyApi = {
   update: (id: string, body: Partial<{ title: string; pupil_mode: PupilMode; shared: boolean }>) =>
     patch<NotebookSummary>(`${S}/notebooks/${id}`, body),
   archive: (id: string) => post<NotebookSummary>(`${S}/notebooks/${id}/archive`),
-  addSource: (id: string, body: { kind: SourceKind; ref_id?: string; title?: string; body?: string; standard_ids?: string[] }) =>
+  addSource: (id: string, body: { kind: SourceKind; ref_id?: string; title?: string; body?: string; standard_ids?: string[]; pdf_base64?: string }) =>
     post<SourceInfo>(`${S}/notebooks/${id}/sources`, body, newKey("src")),
   setSource: (id: string, src: string, enabled: boolean) => patch<SourceInfo>(`${S}/notebooks/${id}/sources/${src}`, { enabled }),
   removeSource: (id: string, src: string) => api<SourceInfo>("DELETE", `${S}/notebooks/${id}/sources/${src}`),
@@ -87,3 +87,12 @@ export const studyApi = {
 };
 
 export { camelKey, highlight, pickVoices, removeAt, setAt, textFields } from "./study-helpers.ts";
+
+/** Largest PDF the server reads (10 MB); checked here too so a teacher is told before uploading. */
+export const MAX_PDF_BYTES = 10 * 1024 * 1024;
+/** Bytes as base64, in chunks so a large file does not overflow the call stack. */
+export function toBase64(bytes: Uint8Array): string {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}

@@ -1,7 +1,7 @@
 # Study space (Rasikh's notebook)
 
 A teacher gathers sources for a unit in a notebook: released lessons, text resources from the
-library, standards wording and their own notes. Pupils of the class ask the notebook questions
+library, standards wording, their own notes and PDFs. Pupils of the class ask the notebook questions
 and study with the tools the teacher shares. Every answer and every study-tool item cites the
 exact passage it comes from, and a tap opens that passage with the quoted words marked.
 
@@ -56,6 +56,18 @@ Code: `backend/app/modules/study_space/` (service, API, Leitner review),
 - `import-linter`: the study space never reaches scoring, assessment, billing or the loop's
   services; nothing that decides attainment or reports reads it.
 
+## PDFs as sources
+
+A teacher can add a PDF (at most 10 MB and 200 pages). The server reads its text once with
+deterministic code (`study_space/pdf_text.py`, pypdf, no AI), page by page. The text is masked
+like a teacher's note (emails, links and numbers that look personal) and kept as passages, each
+with its page number, so a citation opens on the right page. The file itself is not stored:
+only the words are. Arabic presentation forms are folded to ordinary letters (NFKC). Scanned
+PDFs (pictures of text), password-locked and broken files are refused with a reason the teacher
+can act on. Some PDFs store Arabic in visual order, so the words can come out reversed. The
+teacher should open the source after adding it and check that it reads correctly. Migration
+`r0028` widens the source kinds.
+
 ## Safety screen
 
 `screen-v2` normalises the text (letter forms, diacritics, elongation, chat spelling) and
@@ -73,7 +85,7 @@ names a trusted adult, 999 and the AMAN Centre's 919 line; the authority setting
 
 ## Not yet
 
-- Reading PDFs and other files as sources (needs text extraction in Qatar-hosted storage).
+- Reading other files (Word, slides) as sources; reading scanned PDFs (needs on-server OCR).
 - Pupils' own private notebooks and notes as sources.
 - A real-model evaluation in Arabic with a teacher (the stub and checks are tested; the model
   is not).

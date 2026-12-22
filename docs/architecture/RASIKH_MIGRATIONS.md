@@ -42,3 +42,4 @@ Rules:
 | r0025 | Learner pathways (learning outcomes) | Teachers' changes to one pupil's route (pin, skip, confirm secure, clear), append-only with who, when and why; the pathway itself is worked out live and never stored |
 | r0026 | Copilot lesson recaps | Widens copilot draft kinds with `lesson_recap` (B8 closure lessons, teacher-approved) |
 | r0027 | Lessons ink | Pupils' handwriting on lesson worksheets and KG-3 letter formation (strokes in the Doha file store), the teacher's live pen marks per lesson section, the class plan's live-presenting state |
+| r0028 | Study space PDF sources | Widens study source kinds with `pdf` (text read on the server, kept as passages with page numbers; the file is not stored) |
