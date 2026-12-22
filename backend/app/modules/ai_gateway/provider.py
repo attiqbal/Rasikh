@@ -55,6 +55,11 @@ class StubProvider:
 
             out = notebook.stub_reply(request)
             return ProviderResult(out, self.model, len(request.user) // 4, len(out) // 4)
+        if request.mode == "prompt_studio":
+            from app.modules.ai_gateway import prompt_studio  # imports this module
+
+            out = prompt_studio.stub_reply(request)
+            return ProviderResult(out, self.model, len(request.user) // 4, len(out) // 4)
         if request.mode in ("task_hint", "lesson_cite", "copilot"):
             out = stub_b9.reply(request)
             return ProviderResult(out, self.model, len(request.user) // 4, len(out) // 4)

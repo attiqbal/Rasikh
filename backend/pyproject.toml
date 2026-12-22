@@ -513,3 +513,42 @@ source_modules = [
 forbidden_modules = ["app.modules.study_space"]
 ignore_imports = ["app.modules.national.seed -> app.models"]
 # ---- Study space (notebook): end ----
+
+# ---- AI lab prompt studio (B11) ----
+[[tool.importlinter.contracts]]
+name = "the AI lab stays out of attainment and billing"
+type = "forbidden"
+source_modules = ["app.modules.ai_lab"]
+forbidden_modules = [
+  "app.modules.scoring",
+  "app.modules.assessment",
+  "app.modules.billing",
+  "app.modules.essay_marking",
+  "app.modules.learning_loop.service",
+  "app.modules.learner_intelligence.service",
+  "app.modules.readiness",
+  "app.modules.early_warning",
+]
+# The API wires the schools directory and shared dependencies (no loop logic), as B9 does.
+ignore_imports = [
+  "app.modules.ai_lab.api -> app.modules.learner_intelligence.ports",
+  "app.modules.copilot.api -> app.modules.learning_loop.api",
+  "app.modules.copilot.api -> app.modules.learner_intelligence.ports",
+]
+
+[[tool.importlinter.contracts]]
+name = "attainment and reports never read the AI lab"
+type = "forbidden"
+source_modules = [
+  "app.modules.scoring",
+  "app.modules.assessment",
+  "app.modules.learning_loop",
+  "app.modules.learner_intelligence",
+  "app.modules.readiness",
+  "app.modules.reports",
+  "app.modules.national",
+  "app.modules.gradebook",
+  "app.modules.evidence_pack",
+]
+forbidden_modules = ["app.modules.ai_lab"]
+ignore_imports = ["app.modules.national.seed -> app.models"]

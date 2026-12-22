@@ -208,9 +208,11 @@ app.include_router(exam_prep_router)
 # ---- B10 (Rasikh 2031) open standards and exam prep: end ----
 
 # ---- Study space (notebook) ----
+from app.modules.ai_lab.api import router as ai_lab_router  # noqa: E402
 from app.modules.study_space.api import router as study_space_router  # noqa: E402
 
 app.include_router(study_space_router)
+app.include_router(ai_lab_router)
 # ---- end study space ----
 
 

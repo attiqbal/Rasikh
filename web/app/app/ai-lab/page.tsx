@@ -5,7 +5,8 @@
 // so it is safe for every age. Works with a pencil, a finger, a mouse or a keyboard.
 // Activities and standards: content/curriculum/ai/. Built on B12's components and ink canvas.
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useTabTitle } from "@/components/ui";
 import { Btn, LiveStatus, Surface } from "@/components/ui/primitives";
 import { InkCanvas } from "@/components/ui/ink-canvas";
@@ -15,6 +16,7 @@ import { commonestMistake, evaluate, predict, rasterize, split, strokesFromInk, 
 import { generate, nextWords, train } from "@/lib/ai-lab/ngram";
 import { DataStudio } from "@/components/ai-lab/data-studio";
 import { TruthDetective } from "@/components/ai-lab/truth-detective";
+import { schoolsApi } from "@/lib/schools";
 
 export default function AiLab() {
   const t = useT();
@@ -29,7 +31,30 @@ export default function AiLab() {
       <NextWordMachine />
       <DataStudio />
       <TruthDetective />
+      <PromptStudioLinks />
     </div>
+  );
+}
+
+// The prompt studio calls a real model, so it lives on its own page per class, behind the
+// server's checks (B9's permission; Grade 8 and up for pupils). This page itself sends nothing.
+function PromptStudioLinks() {
+  const t = useT();
+  const [classes, setClasses] = useState<{ id: string; name: string }[]>([]);
+  useEffect(() => {
+    schoolsApi.me().then((me) => setClasses((me.pupil?.classes ?? []).filter((c) => c.grade >= 8)), () => setClasses([]));
+  }, []);
+  if (classes.length === 0) return null;
+  return (
+    <Surface className="flex flex-col gap-3 rounded-2xl p-5">
+      <h2 className="text-2xl font-semibold text-heading">{t("b11.prompts.title")}</h2>
+      <p className="text-muted-foreground">{t("b11.prompts.linkNote")}</p>
+      <ul className="flex flex-wrap gap-2">
+        {classes.map((c) => (
+          <li key={c.id}><Link href={`/app/ai-lab/prompts/${c.id}`} className="target inline-flex items-center rounded-full border px-4 underline">{t("b11.prompts.openFor", { name: c.name })}</Link></li>
+        ))}
+      </ul>
+    </Surface>
   );
 }
 

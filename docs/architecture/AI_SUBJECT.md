@@ -40,12 +40,33 @@ So B11 drafts a framework from public international frameworks and labels it hon
 | `content/standards/qa-ai-rasikh-2031.json` | 89 standards and 178 outcomes, KG to Grade 12, Arabic and English. Codes `AI.<KG\|G01..G12>.<strand>.<n>[.<outcome>]`. Five strands: CON what AI is, USE using AI well, CRE creating with AI, BLD building AI and data, ETH AI, people and society. Prerequisites one grade down (unofficial mapping). Built by `content/standards/tools/build_ai_subject.py`. |
 | `content/curriculum/ai/activities.json` | 68 hands-on activities, each tied to standards, with the lab it uses, who may use generative AI, inputs, minutes and an Arabic and English title and summary. |
 | `content/curriculum/ai/scope_sequence.json` | 38 units (2-3 a grade) with big questions and suggested hours (6 a year in KG rising to 30 in Grade 12). AI is not a timetabled ministry subject, so a school runs it as a short course or teaches the units inside computing, science or life skills, tagged with B2's cross-subject tags. |
-| `content/curriculum/ai/labs.json` | The AI lab tools: five built, six specified (bias lens, energy meter, Python notebook, prompt studio, agent sandbox, robot kit). |
+| `content/curriculum/ai/labs.json` | The AI lab tools: six built, five specified (bias lens, energy meter, Python notebook, agent sandbox, robot kit). |
 | `web/lib/ai-lab/` and `web/app/app/ai-lab/` | The AI lab page: **Teach the machine** (draw examples with a pencil, finger or mouse, train a classifier that shows which of your own drawings it compared with, test it on held-back drawings, see what it mixes up), the **Next-word machine** (a tiny Arabic or English language model from the class's sentences, with next-word probabilities), the **Data studio** (a typed or pasted class table, Arabic-Indic digits read; mean, median, range and Tukey outliers on a dot plot, with a switch to leave the outliers out and see which average moves; two labelled made-up practice tables) and the **Truth detective** (four prepared "AI answers" with source cards; pupils mark each claim true, false or not settled by the sources and point to the card; no live AI; `lib/ai-lab/truth.ts`). Built on B12's ink canvas and components; reachable from the command bar ("AI lab"). `perceptron.ts` is the logic for the neuron explorer. |
 | `backend/tests/test_ai_subject.py`, `web/lib/ai-lab.test.ts` | The checks below. |
 
 Arabic wording is a first draft: every standard carries `review: ["arabic_needs_review"]` until a
 Qatari teacher has read it.
+
+## Prompt studio (the first lab that calls a model)
+
+`/app/ai-lab/prompts/[class]`, code in `backend/app/modules/ai_lab/` (service, API, log table
+`ai_lab_prompt_runs`, migration `r0029`) and `backend/app/modules/ai_gateway/prompt_studio.py`
+(challenges, the school system prompt `prompt-studio-v1`, the checklist `prompt-checks-v1`).
+A pupil picks a challenge (explain to a younger pupil, summarise a Qatar text, ask for a format,
+make it say what it is unsure of), writes a prompt and sees a real model's answer. They keep their
+tries side by side to compare. The checklist (who it is for, format, limit, example, asks what it
+is unsure of) is worked out by code on the server, never by the model, and is not a score.
+
+- Pupils: only where `ai_allowed(..., "ai_subject_genai")` says yes (authority, school, the
+  class teacher's switch, the parent's yes, never below Grade 8), checked on every run.
+- Staff: may run it on the class screen for any grade (teacher operated), under the copilot gate.
+- Every pupil prompt passes the safety screen first: distress is never sent to a model, the pupil
+  gets the safety reply and the welfare lead gets a flag. Prompts are masked (emails, links,
+  numbers) before sending. Replies pass `quality.check_text` (no marks, right language, no
+  contact requests); a reply that fails is not shown.
+- Every run is logged with both versions, kept for `ai.pupil_log_days`; the class's teachers
+  see their pupils' runs. A daily cap per person: `ai_lab.prompt_runs_per_day` (15).
+- Runs are never evidence and never reach the learning loop or reports (import-linter).
 
 ## Safety rules (each one is a test)
 
@@ -78,9 +99,9 @@ warnings), and it costs teachers no set-up: everything runs in the browser.
 
 - Arabic proof-reading by a Qatari teacher; then drop `arabic_needs_review`.
 - Data studio: add checked Qatar open datasets (each dataset's licence and figures checked first).
-- Prompt studio next (needs the AI gateway and the `ai_subject_genai` gate); then the other specified labs,
-  on B12's components and ink canvas.
-- Prompt studio and agent sandbox need B9's gateway and logs; the AI-subject call log will be
-  B11's own table with a read function for the teacher's AI log (B9 asked for that shape).
+- The other specified labs, on B12's components and ink canvas; the agent sandbox reuses the
+  prompt studio's gate, log and checks.
+- Prompt studio: a real-model Arabic review with a Qatari teacher once the AI key is in use;
+  more challenges per grade band.
 - Whether AI joins the learning loop (practice checks) is Atif's call.
 - Map to the ministry's AI standards when published.

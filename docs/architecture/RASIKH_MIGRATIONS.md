@@ -43,3 +43,4 @@ Rules:
 | r0026 | Copilot lesson recaps | Widens copilot draft kinds with `lesson_recap` (B8 closure lessons, teacher-approved) |
 | r0027 | Lessons ink | Pupils' handwriting on lesson worksheets and KG-3 letter formation (strokes in the Doha file store), the teacher's live pen marks per lesson section, the class plan's live-presenting state |
 | r0028 | Study space PDF sources | Widens study source kinds with `pdf` (text read on the server, kept as passages with page numbers; the file is not stored) |
+| r0029 | AI lab prompt studio | The log of prompt-studio runs (pupils Grade 8 and up with B9's permission, and class staff), with prompt and checklist versions, kept for the AI log period |

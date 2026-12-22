@@ -3324,6 +3324,64 @@
       "noCard": "None of the cards says anything about it, so we cannot tell. Sounding sure is not evidence.",
       "score": "{n} of {of} claims checked well.",
       "talk": "Talk about it: which wrong claim sounded most convincing, and why?"
+    },
+    "prompts": {
+      "title": "Prompt studio",
+      "back": "Back to the AI lab",
+      "about": "Write a prompt for the challenge and see what a real AI model writes. Change your wording and try again to see what difference it makes. The checklist shows what your prompt includes; it is not a mark. Your teacher can see your tries.",
+      "linkNote": "The prompt studio uses a real AI model, so it opens only when your teacher, your school and your parent have said yes.",
+      "openFor": "Open for {name}",
+      "teacherLink": "Open the prompt studio for this class",
+      "challenges": "Challenges",
+      "yourPrompt": "Your prompt",
+      "answerIn": "Answer in",
+      "lang": {
+        "ar": "Arabic",
+        "en": "English"
+      },
+      "run": "Run my prompt",
+      "running": "The AI is writing…",
+      "perDay": "Up to {n} tries a day.",
+      "tooLong": "Your prompt is empty or too long (1,200 characters at most).",
+      "tries": "Your tries",
+      "compare": "Put two tries side by side: what did you change, and what changed in the answer?",
+      "tryN": "Try {n}",
+      "checklist": "What your prompt includes",
+      "has": "included",
+      "missing": "not included",
+      "check": {
+        "audience": "Who it is for",
+        "format": "The shape of the answer",
+        "limit": "A length or limit",
+        "example": "An example or the text to use",
+        "check": "Asks what it is unsure of"
+      },
+      "replyLabel": "What the AI wrote",
+      "safetyLabel": "A message for you",
+      "outcome": {
+        "served": "The AI answered.",
+        "refusedByModel": "The AI said it cannot help with that here.",
+        "rejected": "The answer did not pass Rasikh's checks (for example it was in the wrong language), so it is not shown. Try changing your prompt.",
+        "failed": "The AI did not answer this time. Try again in a moment.",
+        "refused": "The prompt studio is not open for you in this class, so nothing was sent.",
+        "capped": "You have used today's tries. Look back at your tries and compare them.",
+        "safety": "Your message was not sent to the AI.",
+        "fellBack": "The AI is not available at this school right now, so nothing was sent."
+      },
+      "off": {
+        "notAvailable": "The prompt studio is not available yet.",
+        "notPermitted": "Pupils' use of AI is not permitted here yet.",
+        "schoolOff": "Your school has not switched pupils' AI on.",
+        "classRestricted": "Your teacher has not opened the prompt studio for this class.",
+        "underMinGrade": "The prompt studio is for Grade 8 and up. Your teacher can run it on the class screen.",
+        "noParentConsent": "Your parent has not said yes to AI yet.",
+        "notInClass": "You are not in this class.",
+        "noProvider": "No AI model is set up for this school yet.",
+        "noTransferPermission": "The school has not allowed AI that runs outside Qatar."
+      },
+      "pupilsTitle": "What pupils tried",
+      "pupilsNote": "Pupils' prompts (personal details masked) and the AI's answers, kept for the AI log period. Nothing is marked.",
+      "none": "No pupil has tried the prompt studio yet."
     }
   },
   "b3": {
