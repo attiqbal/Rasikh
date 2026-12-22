@@ -27,10 +27,10 @@ CTX = LessonContext(
 
 def test_a_lesson_question_is_served_from_the_notes_and_recorded(session: Session) -> None:
     reply = gateway(session, StubProvider()).ask_lesson(STUDENT, CTX, "Why subtract 4 first?")
-    assert (reply.outcome, reply.source, reply.prompt_version) == ("served", "ai", "lesson-ask-v2")
+    assert (reply.outcome, reply.source, reply.prompt_version) == ("served", "ai", "lesson-ask-v3")
     row = session.scalars(select(TutorInteraction)).one()
     assert (row.mode, row.context_ref, row.question_version_id) == ("lesson", "LESSON-X", None)
-    assert row.prompt_version == "lesson-ask-v2"
+    assert row.prompt_version == "lesson-ask-v3"
 
 
 def test_the_model_only_sees_the_lesson_notes_and_the_fenced_message(session: Session) -> None:
@@ -107,7 +107,7 @@ def test_asking_in_a_lesson_works_and_is_recorded(
     assert detail["ask"] == {"available": True, "reason": None, "ai": True}
     r = post_ask(client, sid, lid, csrf)
     assert r.status_code == 200 and r.json()["outcome"] == "served"  # type: ignore[attr-defined]
-    assert r.json()["prompt_version"] == "lesson-ask-v2"  # type: ignore[attr-defined]
+    assert r.json()["prompt_version"] == "lesson-ask-v3"  # type: ignore[attr-defined]
     assert session.scalars(select(TutorInteraction)).one().context_ref == lid
     again = post_ask(client, sid, lid, csrf)  # same key: one interaction
     assert again.json() == r.json()  # type: ignore[attr-defined]

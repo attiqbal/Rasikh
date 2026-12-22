@@ -40,7 +40,7 @@ Rules:
 Reply as JSON: {"reply": string, "stated_answer": string or null}."""
 
 
-LESSON_PROMPT_VERSION = "lesson-ask-v2"  # v2: Rasikh wording, Arabic or English replies
+LESSON_PROMPT_VERSION = "lesson-ask-v3"  # v3: the reply language is stated and checked by code
 
 LESSON_SYSTEM = """You are Rasikh's exam-prep tutor answering a pupil's question about a lesson.
 Rules:

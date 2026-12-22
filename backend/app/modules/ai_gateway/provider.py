@@ -24,6 +24,9 @@ class ProviderRequest:
     max_output_tokens: int = 700
     # JSON schema the reply must follow; None means the tutor's {"reply", "stated_answer"}.
     schema: dict[str, Any] | None = None
+    # Seconds to wait for this call; None uses the provider's default (EXAMUTOR_AI_TIMEOUT_S).
+    # Long teacher drafts (copilot plans) need more than a pupil's hint.
+    timeout_s: float | None = None
 
 
 @dataclass(frozen=True)
@@ -130,6 +133,7 @@ class AnthropicProvider:
         self._anthropic = anthropic
         # No retry: a slow provider must not hold a request and its DB connection twice.
         self._client = anthropic.Anthropic(api_key=api_key, timeout=timeout_s, max_retries=0)
+        self._timeout_s = timeout_s
         self.model = model
 
     def complete(self, request: ProviderRequest) -> ProviderResult:
@@ -140,6 +144,10 @@ class AnthropicProvider:
                 max_tokens=request.max_output_tokens,
                 system=request.system,
                 messages=[{"role": "user", "content": request.user}],
+                # Off: thinking tokens count towards max_tokens, and with Haiku 5.5's adaptive
+                # thinking on, short replies were cut off (real-model test, 22 Dec 2026).
+                thinking={"type": "disabled"},
+                timeout=request.timeout_s or self._timeout_s,
                 output_config={"effort": "low",
                                "format": {"type": "json_schema",
                                           "schema": request.schema or _REPLY_SCHEMA}},

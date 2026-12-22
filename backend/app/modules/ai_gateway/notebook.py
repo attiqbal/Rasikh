@@ -524,15 +524,27 @@ def check_studio(raw: str, b: StudioBrief) -> tuple[dict[str, Any], int]:
             raise ValueError("quality")
         count, content = len(branches), {"centre": centre, "branches": branches}
     else:  # listen
-        lines = []
+        # A learner's line goes in only with the guide line that answers it: when an uncited
+        # guide line is dropped, the question before it goes too, so no question is left
+        # hanging (real-model test, 22 Dec 2026).
+        lines: list[dict[str, Any]] = []
+        waiting: list[dict[str, Any]] = []
         for ln in (body.get("lines") or [])[:30]:
             voice = ln.get("voice") if isinstance(ln, dict) else None
             if voice not in ("guide", "learner"):
                 dropped += 1
                 continue
             node = keep(ln, "text", need_cite=voice == "guide")
-            if node:
-                lines.append({"voice": voice, **node})
+            if voice == "learner":
+                if node:
+                    waiting.append({"voice": voice, **node})
+            elif node:
+                lines += waiting + [{"voice": voice, **node}]
+                waiting = []
+            else:
+                dropped += len(waiting)
+                waiting = []
+        lines += waiting
         count = sum(1 for x in lines if x["voice"] == "guide")
         content = {"lines": lines}
     if count < STUDIO[b.kind]["min"]:

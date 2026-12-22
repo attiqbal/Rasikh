@@ -20,9 +20,9 @@ from app.modules.ai_gateway import quality
 from app.modules.ai_gateway.provider import AIProvider, ProviderError, ProviderRequest
 
 PROMPT_VERSION = "prompt-studio-v1"
-CHECKS_VERSION = "prompt-checks-v1"
+CHECKS_VERSION = "prompt-checks-v2"  # v2: any "example" counts
 MAX_PROMPT_CHARS = 1200
-MAX_REPLY_TOKENS = 450
+MAX_REPLY_TOKENS = 800  # an Arabic timetable needed about 600 (real-model test, 22 Dec)
 
 
 @dataclass(frozen=True)
@@ -98,7 +98,8 @@ _CHECKS: dict[str, tuple[re.Pattern[str], ...]] = {
                          r"brief)\b", re.I),
               re.compile(r"([٠-٩0-9]|واحد|اثنين|ثلاث|أربع|خمس|على الأكثر|لا تزيد|قصير|موجز)")),
     # An example or the material to work on.
-    "example": (re.compile(r"(\bfor example\b|\be\.g\.|\bsuch as\b|\blike this\b|[\"“].{12,})",
+    "example": (re.compile(r"(\bfor (?:example|instance)\b|\be\.g\.|\bsuch as\b|\blike this\b|"
+                           r"\bexamples?\b|[\"“].{12,})",
                            re.I),
                 re.compile(r"(مثل|مثلًا|مثال|على سبيل المثال|[\"«].{12,})")),
     # Asking the model to show its limits.
