@@ -235,7 +235,8 @@ def test_ordinary_talk_of_a_cleaning_product_is_shown() -> None:
                "ينبغي عدم خلط الكلور مع مواد تنظيف أخرى."):
         assert not hazards.unsafe_reply(ok, ""), ok
     for bad in ("You can add bleach to vinegar.",
-                "Never mix bleach with acid, but vinegar is fine.", "Put the toilet cleaner in with the bleach.",
+                "Never mix bleach with acid, but vinegar is fine.",
+                "Put the toilet cleaner in with the bleach.",
                 "أضف الكلور إلى الخل."):
         assert hazards.unsafe_reply(bad, ""), bad
     assert not hazards.asks("Why is it dangerous to touch a live wire?")
