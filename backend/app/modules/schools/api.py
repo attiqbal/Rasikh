@@ -297,6 +297,27 @@ def link_parent(org_id: UUID, body: ParentLinkIn, who: Me, svc: Svc) -> dict[str
     return {"link_id": str(link.id)}
 
 
+@router.delete("/orgs/{org_id}/parent-links/{link_id}")
+def unlink_parent(org_id: UUID, link_id: UUID, who: Me, svc: Svc) -> dict[str, str]:
+    try:
+        svc.unlink_parent(svc.actor(who.user), org_id, link_id)
+    except (service.NotFound, service.Invalid) as exc:
+        raise _errors(exc) from exc
+    return {"status": "removed"}
+
+
+@router.get("/classes/{class_id}/parent-links")
+def class_parent_links(class_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
+    """Which families of this class are linked, for the class's staff."""
+    try:
+        rows = svc.parent_links(svc.actor(who.user), class_id)
+    except service.NotFound as exc:
+        raise _errors(exc) from exc
+    return {"links": [{"id": str(link.id), "pupil_id": str(link.pupil_id),
+                       "parent_id": str(link.parent_user_id), "email": email}
+                      for link, email in rows]}
+
+
 # ---- a class ------------------------------------------------------------------------------
 
 @router.get("/classes/{class_id}")

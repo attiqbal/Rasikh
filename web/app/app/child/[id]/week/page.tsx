@@ -52,10 +52,10 @@ export default function ChildWeek({ params }: { params: Promise<{ id: string }> 
       </Surface>
       <Surface className="p-5">
         <ul className="flex flex-col gap-2">
-          <li>{t("b5.week.portfolioAdded", { n: week.portfolio.added_this_week })}</li>
-          <li>{t("b5.week.noticesUnread", { n: week.notices_unread })}</li>
+          <li><Link href={`/app/child/${id}/portfolio`} className="inline-flex min-h-11 items-center underline">{t("b5.week.portfolioAdded", { n: week.portfolio.added_this_week })}</Link></li>
+          <li><Link href="/app/notices" className="inline-flex min-h-11 items-center underline">{t("b5.week.noticesUnread", { n: week.notices_unread })}</Link></li>
           {week.notices_to_acknowledge > 0 && <li className="font-semibold">{t("b5.week.noticesToAck", { n: week.notices_to_acknowledge })}</li>}
-          <li>{t("b5.week.messagesUnread", { n: week.messages_unread })}</li>
+          <li><Link href="/app/messages" className="inline-flex min-h-11 items-center underline">{t("b5.week.messagesUnread", { n: week.messages_unread })}</Link></li>
         </ul>
       </Surface>
     </div>

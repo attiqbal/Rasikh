@@ -49,7 +49,7 @@ function Children({ me, onChange }: { me: SchoolsMe; onChange: () => Promise<voi
         {me.children.map((c) => (
           <li key={c.id} className="flex flex-wrap items-center justify-between gap-3">
             <span>
-              {c.display_name} · {t("school.gradeShort", { grade: c.grade })}{" "}
+              <Link href={`/app/child/${c.id}`} className="font-semibold underline">{c.display_name}</Link> · {t("school.gradeShort", { grade: c.grade })}{" "}
               <Link href={`/app/privacy/pupil/${c.id}`} className="text-sm underline">{t("b0.view.link")}</Link>
             </span>
             {c.consent_status === "pending" && (
@@ -117,6 +117,10 @@ function SchoolPanel({ orgId }: { orgId: string }) {
           <Link href={`/app/school/lessons/${orgId}`} className="text-sm underline">{t("b2.studio.title")}</Link>
           <Link href={`/app/school/library/${orgId}`} className="text-sm underline">{t("b2.library.title")}</Link>
           <Link href="/app/timetable" className="text-sm underline">{t("b1.me.title")}</Link>
+          {/* B5 families */}
+          <Link href={`/app/school/notices/${orgId}`} className="text-sm underline">{t("b5.notices.title")}</Link>
+          {leads && <Link href={`/app/school/messages/${orgId}`} className="text-sm underline">{t("b5.threads.schoolTitle")}</Link>}
+          {leads && <Link href={`/app/school/surveys/${orgId}`} className="text-sm underline">{t("b5.surveys.title")}</Link>}
           {isAdmin && (
             <Link href={`/app/school/sign-in/${orgId}`} className="text-sm underline">{t("b4.adminTitle")}</Link>
           )}

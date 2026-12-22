@@ -3,7 +3,7 @@
 // The class page shell (Rasikh 2031 B1): one set of tabs for everything about a class. Tabs that
 // another stream has not shipped yet show as "coming" and are not links (lib/class-tabs.ts).
 
-import { use, type ReactNode } from "react";
+import { use, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useT } from "@/components/i18n-provider";
@@ -14,10 +14,13 @@ export default function ClassLayout({ children, params }: { children: ReactNode;
   const t = useT();
   const path = usePathname();
   const base = `/app/school/class/${id}`;
+  // On a narrow screen the open tab can sit outside the strip: bring it into view.
+  const list = useRef<HTMLUListElement>(null);
+  useEffect(() => { list.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" }); }, [path]);
   return (
     <div className="flex flex-col gap-6">
       <nav aria-label={t("b1.tabs.label")} className="overflow-x-auto border-b border-border">
-        <ul className="flex min-w-max gap-1">
+        <ul ref={list} className="flex min-w-max gap-1">
           {CLASS_TABS.map((tab) => {
             const href = `${base}${tab.path}`;
             const active = tab.path === "" ? path === base : path?.startsWith(href);
