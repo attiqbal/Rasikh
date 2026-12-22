@@ -48,7 +48,10 @@ _PROVIDERS: dict[str, SectionProvider] = {}
 
 
 def register(provider: SectionProvider) -> SectionProvider:
-    if provider.key in _PROVIDERS and _PROVIDERS[provider.key] is not provider:
+    """Loading the app twice registers the same section again, which is harmless; two different
+    sections under one key would hide one of them, so that fails."""
+    held = _PROVIDERS.get(provider.key)
+    if held is not None and type(held) is not type(provider):
         raise ValueError(f"evidence pack section {provider.key} registered twice")
     _PROVIDERS[provider.key] = provider
     return provider
