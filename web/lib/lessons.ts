@@ -5,6 +5,7 @@
 import { ApiError, csrf, get, newKey, patch, post, put } from "@/lib/api";
 
 import type { Bi } from "@/lib/lesson-text";
+import type { PackedInk } from "@/lib/ink";
 
 export type { Bi };
 export type SimulationEmbed = {
@@ -178,3 +179,39 @@ async function sendFile<T>(path: string, file: File, key: string): Promise<T> {
   if (!res.ok) throw new ApiError(res.status, data?.detail ?? "Something went wrong.");
   return data as T;
 }
+
+// ---- pupil ink (worksheets, letter formation) and live slide annotation ------------------------
+// The pupil's own pages are stored on the server so they follow the pupil between devices and
+// their teacher can look at them (each look is logged). Nothing here is marked or reported.
+
+export type InkSummary = { pupil_id: string; ref: string; strokes: number; tries: number; updated_at: string };
+export type InkPage = { ref: string; strokes: number; tries: number; updated_at: string; ink: PackedInk };
+export type LiveState = { seq: number; changed: boolean; section: string | null; ink?: PackedInk | null };
+
+export const inkApi = {
+  myPages: (cls: string, plan: string) => get<InkSummary[]>(`${LE}/classes/${cls}/me/${plan}/ink`),
+  myPage: (cls: string, plan: string, section: string) => get<InkPage>(`${LE}/classes/${cls}/me/${plan}/ink/${section}`),
+  savePage: (cls: string, plan: string, section: string, ink: PackedInk) =>
+    put<InkSummary>(`${LE}/classes/${cls}/me/${plan}/ink/${section}`, { ink }),
+  myLive: (cls: string, plan: string, since?: number) =>
+    get<LiveState>(`${LE}/classes/${cls}/me/${plan}/live${since !== undefined ? `?since=${since}` : ""}`),
+  classPages: (cls: string, plan: string) => get<InkSummary[]>(`${LE}/classes/${cls}/plans/${plan}/ink`),
+  pupilPage: (cls: string, plan: string, pupil: string, section: string) =>
+    get<InkPage>(`${LE}/classes/${cls}/plans/${plan}/ink/${pupil}/${section}`),
+  present: (cls: string, plan: string, section: string | null) =>
+    put<LiveState>(`${LE}/classes/${cls}/plans/${plan}/live`, { section }),
+  annotate: (cls: string, plan: string, section: string, ink: PackedInk) =>
+    put<{ section: string; seq: number }>(`${LE}/classes/${cls}/plans/${plan}/live/${section}`, { ink }),
+  live: (cls: string, plan: string, opts: { since?: number; section?: string } = {}) => {
+    const q = new URLSearchParams();
+    if (opts.since !== undefined) q.set("since", String(opts.since));
+    if (opts.section) q.set("section", opts.section);
+    const s = q.toString();
+    return get<LiveState>(`${LE}/classes/${cls}/plans/${plan}/live${s ? `?${s}` : ""}`);
+  },
+  myLetters: (cls: string) => get<{ open: boolean; letters: InkSummary[] }>(`${LE}/classes/${cls}/letters/me`),
+  myLetter: (cls: string, code: string) => get<InkPage>(`${LE}/classes/${cls}/letters/me/${code}`),
+  saveLetter: (cls: string, code: string, ink: PackedInk) => put<InkSummary>(`${LE}/classes/${cls}/letters/me/${code}`, { ink }),
+  classLetters: (cls: string) => get<InkSummary[]>(`${LE}/classes/${cls}/letters`),
+  pupilLetter: (cls: string, pupil: string, code: string) => get<InkPage>(`${LE}/classes/${cls}/letters/${pupil}/${code}`),
+};

@@ -60,6 +60,27 @@ covered by the privacy export and erase hook of whichever module stores it.
 - `parseInk` rejects unknown versions, bad colours, empty strokes and oversize files.
 - No marks, scores or recognition inside an ink file.
 
+### Ink kept on the server (B2, migration r0027)
+
+`lessons_pupil_ink` (C3) holds where each pupil page lives in the file store; the page itself is
+an ink file (purpose `b2.worksheet_ink` or `b2.letter_ink`). Two kinds:
+
+- **Worksheet page**: one per pupil, lesson plan and section ("Write on this" under each section
+  of a released lesson). Saved a moment after the pupil stops writing; the same page twice leaves
+  the same page. Private notes (`useInkDraft`) stay on the device as before.
+- **Letter practice** (KG to Grade 3; setting `lessons.letter_formation_max_grade`, -1 turns it
+  off): the latest try per letter, with a try count. The pupil traces over the letter drawn in the
+  system font; "Check" compares the ink with the letter's shape on the device (`web/lib/letters.ts`)
+  and says one kind sentence. That guidance is never stored, marked or reported.
+
+A teacher opening a pupil's page or letter is written to the pupil's access log
+(`b2.pupil_ink`). Export and erasure go through the privacy registry (`lessons/privacy.py`).
+
+**Live slide annotation**: a teacher picks a section to show (`PUT .../plans/{plan}/live`) and
+writes on it; the marks are kept per plan and section in `lessons_live_ink` (C2, inline JSON, at
+most 200 KB). Each change bumps the plan's `live_seq`; pupils' lesson screens poll with `since`
+every 3 seconds while visible and get the full marks only when something changed.
+
 ## 5. Handwriting adapter (`web/lib/handwriting.ts`)
 
 - `HandwritingAdapter.recognise` returns `Recognition`: candidate text only, `status: "unconfirmed"`.

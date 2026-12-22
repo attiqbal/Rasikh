@@ -13,6 +13,7 @@ import { StandardName, when } from "@/components/rasikh";
 import { OwnProfileCard } from "@/components/own-profile";
 import { ThinkingCard } from "@/components/thinking-card";
 import { PupilLessonsCard } from "@/components/b2-lessons";
+import { LettersCard } from "@/components/letters";
 import { ClassNotebooks } from "@/components/study-space"; // study space
 import { PupilAssignments } from "@/components/pupil-assignments"; // b2031 B3
 import { ApiError } from "@/lib/api";
@@ -115,6 +116,7 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
       )}
 
       <PupilLessonsCard classId={classId} />
+      <LettersCard classId={classId} />
       <ClassNotebooks classId={classId} canCreate={false} hideWhenEmpty />
       {/* b2031 B3: assignments, feedback and knowledge map */}
       <PupilAssignments classId={classId} />

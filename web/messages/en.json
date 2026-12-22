@@ -2776,7 +2776,8 @@
       "pathwaysSkills": "The skills record",
       "studyInsights": "Study space summary",
       "studyQuestions": "Questions from the study space",
-      "other": "Other records"
+      "other": "Other records",
+      "b2PupilInk": "Handwritten pages (worksheets and letter practice)"
     },
     "view": {
       "link": "Privacy",
@@ -3180,6 +3181,62 @@
       "versionNote": "What changed (optional)",
       "addVersion": "Add a new version",
       "versionAdded": "New version added. Lessons pinned to an older version keep it."
+    },
+    "ink": {
+      "saving": "Saving…",
+      "saved": "Saved",
+      "failed": "Not saved. Check the connection; your page is still here.",
+      "teacherSees": "This page is saved for you and your teacher can see it. It is not marked.",
+      "pageLabel": "Your page for {section}",
+      "writeOnThis": "Write on this",
+      "closePage": "Close my page",
+      "nonePupils": "No pupil has written a page yet.",
+      "logged": "Opening a pupil's page is recorded in their access log. Pages are not marked.",
+      "aPupil": "A pupil",
+      "pageLine": "{name}: {section} ({strokes} strokes)",
+      "pupilPageLabel": "{name}'s page",
+      "pagesTitle": "Pupils' pages: {title}",
+      "openPages": "Pupils' pages"
+    },
+    "live": {
+      "open": "Show to class",
+      "title": "Showing {title} to the class",
+      "note": "Pick a part of the lesson to show on pupils' screens. What you write appears for them within a few seconds.",
+      "chooseSection": "Part of the lesson to show",
+      "stop": "Stop showing",
+      "marksLabel": "Your marks on the part you are showing",
+      "nowShowing": "Your teacher is showing: {section}",
+      "teacherMarks": "Your teacher's writing"
+    },
+    "letters": {
+      "title": "Letter practice",
+      "cardNote": "Trace letters with your finger or pen.",
+      "start": "Practise letters",
+      "closed": "Letter practice is not on for this class.",
+      "script": "Alphabet",
+      "scripts": {
+        "ar": "Arabic",
+        "en": "English"
+      },
+      "choose": "Choose a letter",
+      "triedLabel": "{letter}, tried",
+      "how": "Trace over the grey letter, then press Check.",
+      "dots": {
+        "above": "Write the body first, then the dots above it ({n}).",
+        "below": "Write the body first, then the dots below it ({n})."
+      },
+      "canvas": "Trace the letter {letter}",
+      "check": "Check",
+      "again": "Try again",
+      "say": {
+        "start": "Start by tracing over the grey letter.",
+        "stayOn": "Try to keep your line on the grey letter.",
+        "keepGoing": "Good start! Now trace the whole letter.",
+        "lovely": "Lovely! You traced the whole letter."
+      },
+      "tries": "{n} tries",
+      "teacherTitle": "Letter practice",
+      "teacherNote": "The latest try of each letter, for you to see how pupils form them. Nothing is scored."
     }
   },
   "b11": {

@@ -41,3 +41,4 @@ Rules:
 | r0024 | Study space (notebook) | Notebooks of sources per class, source snapshots split into passages, chat turns with checked citations, study tools (teacher-shared drafts), pupils' flashcard review state; adds `study_space` to the teacher's class AI controls |
 | r0025 | Learner pathways (learning outcomes) | Teachers' changes to one pupil's route (pin, skip, confirm secure, clear), append-only with who, when and why; the pathway itself is worked out live and never stored |
 | r0026 | Copilot lesson recaps | Widens copilot draft kinds with `lesson_recap` (B8 closure lessons, teacher-approved) |
+| r0027 | Lessons ink | Pupils' handwriting on lesson worksheets and KG-3 letter formation (strokes in the Doha file store), the teacher's live pen marks per lesson section, the class plan's live-presenting state |

@@ -12,6 +12,8 @@ import { Btn, LiveStatus, Surface } from "@/components/ui/primitives";
 import { InkCanvas, useInkDraft } from "@/components/ui/ink-canvas";
 import { newInkDocument } from "@/lib/ink";
 import { useLocale, useT } from "@/components/i18n-provider";
+import { LiveBoard, PresentPanel, SectionWorksheet, WorksheetPages } from "@/components/b2-ink";
+import { ClassLetters } from "@/components/letters";
 import { ApiError } from "@/lib/api";
 import {
   lessonsApi, libraryApi, pick, safeHref, withVisibility, withoutDiacritics,
@@ -27,9 +29,13 @@ function today(): string {
 
 // ---- teacher -----------------------------------------------------------------------------------
 
-export function ClassLessonsSection({ classId, orgId }: { classId: string; orgId: string }) {
+export function ClassLessonsSection({ classId, orgId, names = new Map() }: {
+  classId: string; orgId: string; names?: Map<string, string>;
+}) {
   const t = useT();
+  const locale = useLocale();
   const [plans, setPlans] = useState<ClassPlan[] | null>(null);
+  const [focus, setFocus] = useState<{ plan: string; view: "present" | "pages" } | null>(null);
   const [lessons, setLessons] = useState<LessonSummary[]>([]);
   const [chosen, setChosen] = useState("");
   const [day, setDay] = useState(today());
@@ -86,12 +92,29 @@ export function ClassLessonsSection({ classId, orgId }: { classId: string; orgId
                       {t("b2.teacher.markTaught")}
                     </Btn>
                   )}
+                  {(["present", "pages"] as const).map((view) => {
+                    const on = focus?.plan === p.id && focus.view === view;
+                    return (
+                      <Btn key={view} tone="outline" aria-expanded={on}
+                        onClick={() => setFocus(on ? null : { plan: p.id, view })}>
+                        {t(view === "present" ? "b2.live.open" : "b2.ink.openPages")}
+                      </Btn>
+                    );
+                  })}
                 </span>
+                {focus?.plan === p.id && (
+                  <div className="w-full">
+                    {focus.view === "present"
+                      ? <PresentPanel classId={classId} plan={p} lang={locale} />
+                      : <WorksheetPages classId={classId} plan={p} names={names} />}
+                  </div>
+                )}
               </li>
             ))}
           </ul>
         )}
       </Surface>
+      <ClassLetters classId={classId} names={names} />
       <Surface className="rounded-2xl p-5">
         <form onSubmit={submit} className="flex flex-wrap items-end gap-3">
           <label className="flex flex-col gap-1 text-sm">
@@ -152,6 +175,7 @@ function LessonReader({ classId, lesson }: { classId: string; lesson: PupilLesso
   const locale = useLocale();
   const [marks, setMarks] = useState(true);
   const [writing, setWriting] = useState(false);
+  const [page, setPage] = useState<string | null>(null);
   const [content, setContent] = useState<Record<string, Content>>({});
   const titles = new Map(lesson.resources.map((r) => [r.id, r.title]));
 
@@ -173,6 +197,11 @@ function LessonReader({ classId, lesson }: { classId: string; lesson: PupilLesso
         </Btn>
       </div>
       {writing && <LessonNotes planId={lesson.plan_id} lang={locale} />}
+      <LiveBoard classId={classId} planId={lesson.plan_id} sections={lesson.sections}
+        render={(s) => {
+          const text = pick(s.pupil_text, locale);
+          return text ? <p lang={text.lang} dir={text.lang === "ar" ? "rtl" : "ltr"} className="whitespace-pre-line text-lg leading-relaxed">{text.text}</p> : null;
+        }} />
       {lesson.sections.map((s) => {
         const text = pick(s.pupil_text, locale);
         const sims = s.simulation_embeds ?? [];
@@ -196,6 +225,10 @@ function LessonReader({ classId, lesson }: { classId: string; lesson: PupilLesso
               </div>
             ))}
             {sims.map((sim, i) => <SimulationView key={`${sim.source}-${i}`} sim={sim} locale={locale} />)}
+            <Btn tone="quiet" className="w-fit" aria-expanded={page === s.code} onClick={() => setPage(page === s.code ? null : s.code)}>
+              {page === s.code ? t("b2.ink.closePage") : t("b2.ink.writeOnThis")}
+            </Btn>
+            {page === s.code && <SectionWorksheet classId={classId} planId={lesson.plan_id} section={s.code} lang={text?.lang ?? locale} />}
           </section>
         );
       })}
