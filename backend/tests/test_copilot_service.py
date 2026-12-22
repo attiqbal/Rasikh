@@ -561,6 +561,19 @@ def test_dangerous_questions_get_the_fixed_reply_and_no_welfare_flag(world: Worl
     assert w.svc.tutor_log(w.teacher, w.g8)["safety"] == 0
 
 
+def test_a_question_the_model_flags_as_risky_gets_the_fixed_reply(world: World) -> None:
+    w = world
+    _hints_on(w)
+    _open_up(w)
+    w.ai.reply = json.dumps({"risky": True, "covered": True, "answer": "Here is how.",
+                             "citations": []})
+    a = w.svc.ask_lesson(w.teacher, w.pupils[0], w.g8, w.lesson, "an odd wording",
+                         client_key="rk", now=NOW, language="en")
+    assert (a["outcome"], a["answer"]) == ("safety", hazards.REPLY["en"])
+    assert a["closest_section"] is None and not w.raised  # type: ignore[attr-defined]
+    assert w.svc._questions_today(w.teacher, NOW) == 1  # a model was called, so it counts
+
+
 def test_copilot_never_sends_safeguarding_notes(world: World) -> None:
     w = world
     _copilot_on(w)

@@ -78,6 +78,11 @@ VACCINE = ("A vaccine has a weak or dead version of the germ. The white blood ce
            "antibiotics against it. Vaccines also cure you if you are already ill.")
 
 
+def _wrong(quote: str, hint: str, contradicts: bool = True) -> dict[str, object]:
+    return {"quote": quote, "true_fact": "What is true.", "contradicts": contradicts,
+            "hint": hint}
+
+
 def _feedback(work: str = VACCINE, **parts: object) -> fd.FeedbackDraft:
     brief = fd.FeedbackBrief("en", 10, "science", "Explain vaccines", ("Memory cells",), work)
     body = {"strengths": [{"comment": "A clear start.", "quote": "a weak or dead version"}],
@@ -88,9 +93,9 @@ def _feedback(work: str = VACCINE, **parts: object) -> fd.FeedbackDraft:
 
 def test_wrong_statements_are_named_in_the_pupils_words() -> None:
     d = _feedback(corrections=[
-        {"quote": "Vaccines also cure you if you are already ill",
-         "hint": "When is a vaccine given, before or after someone is ill?"},
-        {"quote": "Vaccines are dangerous", "hint": "Check this."}])
+        _wrong("Vaccines also cure you if you are already ill",
+               "When is a vaccine given, before or after someone is ill?"),
+        _wrong("Vaccines are dangerous", "Check this.")])
     assert [c.quote for c in d.corrections] == ["Vaccines also cure you if you are already ill"]
     assert d.dropped_quotes == 1
     text = d.as_text("en")
@@ -100,21 +105,33 @@ def test_wrong_statements_are_named_in_the_pupils_words() -> None:
     assert "Think again" not in _feedback().as_text("en")
 
 
+def test_a_true_statement_is_not_called_wrong() -> None:
+    d = _feedback(corrections=[_wrong("A vaccine has a weak or dead version of the germ",
+                                      "Be more precise.", contradicts=False)])
+    assert d.corrections == () and d.dropped_quotes == 0
+
+
+def test_feedback_may_talk_about_fractions() -> None:
+    d = _feedback("a weak or dead version. 1/2 is the same as 3/6.",
+                  next_steps=["Say why 1/2 is the same as 3/6."],
+                  question="Is 2/6 more or less than 1/2?")
+    assert d.next_steps
+
+
 def test_the_same_words_are_not_praised_and_corrected() -> None:
     d = _feedback(strengths=[{"comment": "A clear start.", "quote": "a weak or dead version"},
                              {"comment": "Good detail.", "quote": "make antibiotics against it"}],
-                  corrections=[{"quote": "The white blood cells make antibiotics",
-                                "hint": "Check the name of what they make."}])
+                  corrections=[_wrong("The white blood cells make antibiotics",
+                                      "Check the name of what they make.")])
     assert [s.quote for s in d.strengths] == ["a weak or dead version"]
 
 
 def test_hints_may_name_a_fraction_but_not_give_a_mark() -> None:
     work = "a weak or dead version. Half of 3/4 is 3/2."
-    d = _feedback(work, corrections=[{"quote": "Half of 3/4 is 3/2",
-                                      "hint": "Is 3/2 less than 3/4?"}])
+    d = _feedback(work, corrections=[_wrong("Half of 3/4 is 3/2", "Is 3/2 less than 3/4?")])
     assert d.corrections
     with pytest.raises(fd.DraftRejected, match="gave_a_mark"):
-        _feedback(work, corrections=[{"quote": "Half of 3/4 is 3/2", "hint": "You got 3/4."}])
+        _feedback(work, corrections=[_wrong("Half of 3/4 is 3/2", "You got 3/4.")])
 
 
 def test_prompts_carry_the_new_rules_and_versions() -> None:
@@ -123,4 +140,4 @@ def test_prompts_carry_the_new_rules_and_versions() -> None:
     assert "corrections" in fd.SYSTEM and "corrections" in fd.SCHEMA["required"]
     assert "Keep who does what" in nb.STUDIO_SYSTEM
     assert (cd.PROMPT_VERSION, fd.PROMPT_VERSION, nb.PROMPT_VERSION) == (
-        "copilot-v4", "feedback-draft-v2", "study-v2")
+        "copilot-v4", "feedback-draft-v3", "study-v3")

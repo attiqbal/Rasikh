@@ -51,7 +51,7 @@ Qatari teacher has read it.
 
 `/app/ai-lab/prompts/[class]`, code in `backend/app/modules/ai_lab/` (service, API, log table
 `ai_lab_prompt_runs`, migration `r0029`) and `backend/app/modules/ai_gateway/prompt_studio.py`
-(challenges, the school system prompt `prompt-studio-v2`, the checklist `prompt-checks-v2`).
+(challenges, the school system prompt `prompt-studio-v3`, the checklist `prompt-checks-v2`).
 A pupil picks a challenge (explain to a younger pupil, summarise a Qatar text, ask for a format,
 make it say what it is unsure of), writes a prompt and sees a real model's answer. They keep their
 tries side by side to compare. The checklist (who it is for, format, limit, example, asks what it

@@ -35,7 +35,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.modules.ai_gateway import hazards, safety_screen
@@ -486,7 +486,9 @@ class StudyService:
     def _asked_today(self, asker_id: UUID, now: datetime) -> int:
         n = self.db.scalar(select(func.count()).select_from(Turn).where(
             Turn.asked_by == asker_id, Turn.created_at >= _today_start(now),
-            Turn.outcome.in_(MODEL_CALLED)))
+            # A model call that ended in the fixed safety reply counts too.
+            or_(Turn.outcome.in_(MODEL_CALLED),
+                and_(Turn.outcome == "safety", Turn.model != "none"))))
         return int(n or 0)
 
     def ask(self, asker_id: UUID, pupil_id: UUID | None, notebook_id: UUID, question: str, *,
@@ -567,11 +569,14 @@ class StudyService:
                 for x in p.cites]} for p in res.answer.points]
             row.follow_up = res.answer.follow_up
             return done("served", None, closest=[])
+        if res.outcome == "hazard" and pupil_id is not None:
+            row.follow_up = hazards.reply(language)
+            return done("safety", res.reason, closest=[])
         if res.outcome == "not_covered":
             row.follow_up = nb.NOT_COVERED[language]
             return done("not_covered", res.reason, closest=res.closest)
-        return done("rejected" if res.outcome == "rejected" else "fell_back", res.reason,
-                    closest=res.closest)
+        return done("rejected" if res.outcome in ("rejected", "hazard") else "fell_back",
+                    res.reason, closest=res.closest)
 
     def _turn_json(self, t: Turn) -> dict[str, Any]:
         titles = {str(s.id): s.title for s in self._sources(t.notebook_id, enabled_only=False)}

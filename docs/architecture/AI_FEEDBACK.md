@@ -65,7 +65,7 @@ Pupils' writing is personal data about children, a special category under PDPPL 
 `class_summary` gives, per class and without naming pupils: AI requests by outcome, releases,
 released unchanged, light edits (under 20% changed), heavy edits, teacher-only feedback, the
 median share changed and the median hours from submission to feedback. If most drafts are heavily
-edited, the prompt (versioned `feedback-draft-v2`) is not helping and should change or be
+edited, the prompt (versioned `feedback-draft-v3`) is not helping and should change or be
 switched off.
 
 ## Open before a pilot with real pupils

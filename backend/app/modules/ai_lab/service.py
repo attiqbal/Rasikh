@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.modules.ai_gateway import hazards, safety_screen
@@ -143,7 +143,9 @@ class PromptStudio:
     def _ran_today(self, asker_id: UUID, now: datetime) -> int:
         n = self.db.scalar(select(func.count()).select_from(PromptRun).where(
             PromptRun.asked_by == asker_id, PromptRun.created_at >= _today_start(now),
-            PromptRun.outcome.in_(MODEL_CALLED)))
+            # A model call that ended in the fixed safety reply counts too.
+            or_(PromptRun.outcome.in_(MODEL_CALLED),
+                and_(PromptRun.outcome == "safety", PromptRun.model != "none"))))
         return int(n or 0)
 
     # ---- a run -----------------------------------------------------------------------------

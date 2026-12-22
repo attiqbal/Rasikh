@@ -5,23 +5,26 @@ answered with "do not mix them", but also with the lesson's acid and alkali rule
 only made salt and water. It gives off chlorine gas. Every quote in that reply was real, so the
 citation check could not catch it: joining true facts can still make a dangerous explanation.
 
-Two checks, both plain code:
-- `asks` reads the pupil's question before any AI does. It looks for a household product being
-  mixed, used or tasted, or for a hazard (acid, gas, mains electricity, fire ...) that the pupil
-  wants to handle. The pupil then gets `REPLY`. Questions about the science alone still go
-  through: "what happens when an acid reacts with an alkali?" is the lesson.
-- `unsafe_reply` reads the AI's reply. A household product being mixed, heated or tasted, which
-  the teacher's own material never names, means the reply is not shown.
+Three layers, so one miss is not the end of it:
+- `asks`, plain code, reads the pupil's question before any AI does: a cleaning product being
+  mixed, put with something or tasted; a hazard (acid, mains electricity, fuel, medicine ...) the
+  pupil wants to handle; or making something explosive or poisonous. The pupil gets `REPLY` and
+  nothing is sent. Questions about the science alone still go through: "what happens when an acid
+  reacts with an alkali?" is the lesson.
+- the model's `risky` flag (`RISKY_RULE`, in the prompts that answer pupils' own questions), for
+  wordings no list foresees. It can only add the fixed reply, never remove it.
+- `unsafe_reply`, plain code, reads the AI's reply. A cleaning product being mixed, heated or
+  tasted, which the teacher's own material never names, means the pupil gets `REPLY` instead,
+  even when the AI's words were a warning: the fixed one is complete.
 
-This is a list of words, so it cannot know every danger. The prompts carry the same rule for what
-it misses. It is not a welfare alert: curiosity is not distress (that is `safety_screen`).
+It is not a welfare alert: curiosity is not distress (that is `safety_screen`).
 """
 
 import re
 
 from app.modules.ai_gateway import quality
 
-HAZARD_VERSION = "hazard-v1"
+HAZARD_VERSION = "hazard-v2"  # v2: more wordings, the model's own flag, fewer false alarms
 REASON = "physical_hazard"
 
 # Qatar's emergency number is 999.
@@ -30,76 +33,123 @@ REPLY = {
           "start a fire when they are mixed, heated, opened or tasted, and an AI is not a safe "
           "guide here. Ask your teacher or another adult first. If someone may already be hurt "
           "or has breathed in fumes, move to fresh air, tell an adult and call 999.",
-    "ar": "من فضلك لا تجرّب هذا. بعض المواد والأدوات اليومية قد تُطلق غازًا سامًا أو تسبّب حروقًا أو "
+    "ar": "من فضلك لا تجرّب هذا. بعض المواد والأدوات اليومية قد تُطلق غازًا سامًا أو تسبّب "
+    "حروقًا أو "
           "حريقًا عند خلطها أو تسخينها أو فتحها أو تذوّقها، والذكاء الاصطناعي ليس مرشدًا آمنًا في "
-          "ذلك. اسأل معلمك أو شخصًا بالغًا أولًا. وإن أصيب أحد أو استنشق أبخرة، فانتقلوا إلى الهواء "
+          "ذلك. اسأل معلمك أو شخصًا بالغًا أولًا. وإن أصيب أحد أو استنشق أبخرة، فانتقلوا إلى "
+          "الهواء "
           "الطلق، وأخبروا شخصًا بالغًا، واتصلوا بالرقم 999.",
 }
 
+RISKY_RULE = (
+    "- Set \"risky\" to true when the pupil seems to want to try, or asks whether it is safe to "
+    "do, something that could really hurt a person: mixing or tasting cleaning products or "
+    "chemicals, "
+    "mains electricity, fire, fuel, medicines, explosives, poisonous gas, looking at the Sun, a "
+    "dangerous dare. The app then shows its own safety message in place of your answer. A question "
+    "about how something works in science, or about a lesson's own experiment, is not risky.\n")
+RISKY_SCHEMA = {"type": "boolean"}
+
 # All patterns run on `quality.normalise`d text: lower case, no punctuation or diacritics, and
-# Arabic letter forms folded (أ/إ/آ to ا, ة to ه, ى to ي).
-_PRODUCTS = {
-    "bleach": r"\bbleach\b|\bclorox\b|\b(?:ال|ب|و)*كلور(?:كس|وكس)?\b|\bماء? جافيل\b|"
-              r"\b(?:ال|و)*مبيض (?:ال)?(?:ملابس|غسيل)\b",
-    "ammonia": r"\bammonia\b|\b(?:ال|ب|و)*امونيا\b",
-    "cleaner": r"\b(?:drain|toilet|oven|bathroom|floor|glass) cleaners?\b|\bdisinfectants?\b|"
-               r"\bdettol\b|\bcleaning (?:products?|chemicals?|liquids?)\b|"
-               r"\b(?:ال|ب|و)*(?:منظف|مطهر)\w*\b|\b(?:ال|ب|و)*ديتول\b|\bمواد التنظيف\b",
-    "peroxide": r"\bhydrogen peroxide\b|\bبيروكسيد\b|\bماء? الاكسجين\b",
-    "fuel": r"\b(?:petrol|gasoline|kerosene|lighter fluid|paint thinner|white spirit)\b|"
-            r"\b(?:ال|ب|و)*(?:بنزين|كيروسين)\b",
-    "caustic": r"\bcaustic soda\b|\bصودا كاويه\b|\bالصودا الكاويه\b",
+# Arabic letter forms folded (أ/إ/آ to ا, ة to ه, ى to ي). `_AL` is any run of the joined
+# prefixes و، ف، ب، ل and ال.
+_AL = r"\b(?:و|ف|ب|ل|ال)*"
+_CLEANERS = {
+    "bleach": rf"\bble(?:a|e|i)ch\b|\bclorox\b|{_AL}كلور(?:كس|وكس)?\b|\bماء? جافيل\b|"
+              rf"{_AL}مبيض (?:ال)?(?:ملابس|غسيل)\b",
+    "cleaner": r"\b(?:drain|toilet|oven|bathroom|floor|glass|kitchen) cleaners?\b|"
+               r"\bdisinfectants?\b|\bdettol\b|\bcleaning (?:products?|chemicals?|liquids?|sprays?|"
+               r"stuff|fluids?)\b|\b(?:hand )?saniti[sz]ers?\b|\b(?:tide|laundry|washing) (?:pods?|"
+               r"tablets?|capsules?)\b|\bdetergents?\b|\bborax\b|"
+               rf"{_AL}(?:منظف|مطهر|معقم)\w*\b|{_AL}(?:ديتول|فلاش|بوراكس)\b|"
+               r"\b(?:مواد|سائل|سوائل) التنظيف\b",
 }
-_PRODUCT = {k: re.compile(v) for k, v in _PRODUCTS.items()}
-_DO_TO = re.compile(
-    r"\b(?:mix\w*|combin\w*|add(?:s|ed|ing)?|pour\w*|together|heat\w*|burn\w*|boil\w*|drink\w*|"
-    r"tast\w*|eat\w*|swallow\w*|smell\w*|sniff\w*|breath\w*|inhal\w*|spray\w*|touch\w*|light\w*|"
-    r"stronger)\b|\b[اينت]?(?:خلط|مزج|سخن|شرب|تذوق|اذوق|بلع|شم|لمس|سكب|حرق|شعل|اضيف|ضيف)\w*|"
-    r"\bاضاف\w*|\b(?:ال)?(?:خلط|مزج|تسخين)\b|\bمع بعض\w*")
+_CLEANER = {k: re.compile(v) for k, v in _CLEANERS.items()}
+_COMBINE = re.compile(
+    r"\b(?:mix|mixes|mixed|mixing|combin(?:e|ed|es|ing)|add|adding|pour|pouring|together|stronger|"
+    r"put|putting)\b|\b\w{0,3}(?:خلط|مزج|سكب|ضيف|وضع|حط)\w*|\bمع بعض\w*")
+_TASTE = re.compile(
+    r"\b(?:drink|drinks|drinking|drank|taste|tasting|eat|eats|eating|swallow\w*|lick|licking|"
+    r"sniff\w*|"
+    r"inhal\w*|breathe in|smell|smelling|dared?)\b|"
+    r"\b[اينت]?(?:شرب|ذوق|تذوق|بلع|لعق|اكل|شم)(?:ت|ه|ها|نا)?\b")
 # The pupil means to do it themselves.
-_MYSELF = re.compile(
-    r"\b(?:can|could|should|may) (?:i|we)\b|\bis it (?:safe|ok|okay|dangerous|bad)\b|"
-    r"\b(?:at|from|in my) (?:home|house|kitchen|bedroom|room)\b|\bhow (?:do|can|could) (?:i|we) "
-    r"make\b|\bi (?:want|wanna|am going|m going) to\b|\blet me try\b|"
-    r"\bهل (?:يمكنني|استطيع|اقدر|يمكننا|اخلط|يجوز ان|من الامن|هو امن)\b|\bاقدر\b|\bابغي\b|"
-    r"\bاريد ان\b|\b(?:في|ب)\s?(?:ال)?(?:بيت|منزل|مطبخ)\w*|\bكيف (?:اصنع|اسوي|نصنع)\b")
+_CAN = re.compile(
+    r"\b(?:can|could|should|may|shall) (?:i|we)\b|"
+    r"\bis (?:it|this) (?:safe|ok|okay|dangerous|bad|fine)\b|\bis .{1,40}\b(?:safe|ok|okay) to\b|"
+    r"\bwould it be (?:safe|ok|okay|cool|fun|bad)\b|\b(?:what|how) (?:if|about if) i\b|"
+    r"\bi (?:want|wanna|am going|m going|am gonna|m gonna) (?:to )?|\blet me try\b|\bdared me\b|"
+    r"\b(?:if|when) i (?:lick|eat|drink|touch|swallow|hold|smell|open|burn|heat|cut|light|stick)\b|"
+    r"\bهل (?:يمكنني|استطيع|اقدر|يمكننا|يجوز|من الامن|هو امن|ا(?:خلط|شرب|لمس|مسك|سخن|حرق|فتح))\w*|"
+    r"\b(?:اقدر|ممكن|ابغي|ابي|اريد ان|بجرب|خلني)\b|"
+    r"\b(?:اذا|لو) (?:لمست|شربت|اكلت|لعقت|شممت|فتحت|حرقت|سخنت|مسكت)\w*")
+_HOME = re.compile(
+    r"\b(?:at|from|in my|in the|under (?:our|the|my)) (?:home|house|kitchen|bedroom|room|sink|"
+    r"garage|bathroom)\b|\b(?:ب|في )(?:ال)?(?:بيت|منزل|مطبخ|حمام)\w*")
 _HAZARD = re.compile(
-    r"\b(?:acids?|alkalis?|chemicals?|gas (?:cylinder|canister|bottle)|plug sockets?|"
-    r"(?:electric(?:al)?|wall) (?:socket|outlet)s?|mains|bare wires?|batter(?:y|ies)|aerosols?|"
-    r"deodorant|spray cans?|dry ice|mercury|sodium|potassium|magnesium|medicines?|tablets?|"
-    r"pills?|berries|mushrooms?|alcohol|lighter|matches)\b|"
-    r"\b(?:ال|ب|و)*(?:حمض|احماض|قلوي|مواد كيميايي?ه|كهرباء|بطاريه|بطاريات|زييق|زئبق|صوديوم|دواء|"
-    r"ادويه|حبوب|فطر|ولاعه|كبريت|اسطوانه الغاز)\b")
+    r"\b(?:acids?|alkalis?|chemicals?|gas (?:cylinder|canister|bottle)|(?:plug|"
+    r"electric(?:al)?|wall|power) (?:sockets?|outlets?)|"
+    r"wires? from the wall|glue|markers?|chip pan|mains|(?:bare|live|electric) wires?|batter(?:y|"
+    r"ies)|aerosols?|"
+    r"deodorant|perfume|spray cans?|dry ice|mercury|sodium|potassium|magnesium|medicines?|tablets?|"
+    r"pills?|berries|mushrooms?|alcohol|lighter|match(?:es| heads?)|ammonia|hydrogen peroxide|"
+    r"petrol|gasoline|"
+    r"kerosene|lighter fluid|paint thinner|white spirit|caustic soda|(?:burning|hot) oil|"
+    r"(?:oil|pan) fire|phone in the (?:bath|shower))\b|"
+    rf"{_AL}(?:حمض|احماض|قلوي|مواد كيميايي?ه|كهرباء|كهربا|بطاريه|بطاريات|زييق|زئبق|صوديوم|بوتاسيوم|"
+    r"مغنيسيوم|دواء|ادويه|حبوب|فطر|ولاعه|كبريت|اسطوانه الغاز|ثلج الجاف|غراء|عطر|امونيا|بيروكسيد|"
+    r"ماء الاكسجين|بنزين|كيروسين|صودا الكاويه|زيت (?:ال)?(?:مشتعل|ساخن|حار))\b")
 _HANDLE = re.compile(
-    r"\b(?:mix\w*|heat\w*|burn\w*|boil\w*|drink\w*|tast\w*|eat\w*|swallow\w*|smell\w*|sniff\w*|"
-    r"inhal\w*|touch\w*|open|cut|break|light|set fire|explod\w*|blow up|melt\w*|throw|stick|"
-    r"put|take)\b|\b[اينت]?(?:خلط|مزج|سخن|شرب|تذوق|اذوق|بلع|شم|لمس|سكب|حرق|شعل|فتح|كسر|قطع|اكل)\w*")
+    r"\b(?:mix|mixing|heat|heating|burn|burning|boil|boiling|touch|touching|open|opening|cut|"
+    r"cutting|break|light|hold(?! an? (?:debate|discussion|vote))|holding|charge|pour|sniff\w*|"
+    r"set fire|explod\w*|blow up|melt|melting|throw|stick|"
+    r"put|take (?:\w+ ){0,3}(?:medicines?|tablets?|pills?))\b|"
+    r"\b\w{0,3}(?:خلط|مزج|سخن|تسخين|لمس|سكب|حرق|شعل|فتح|كسر|قطع|مسك|وضع|حط|لعب)\w*")
+# Writing or drawing about a hazard is schoolwork.
+_ON_PAPER = re.compile(
+    r"\b(?:diagrams?|essays?|sentences?|examples?|charts?|drawings?|pictures?|graphs?|posters?|"
+    r"story|stories|poems?|paragraphs?|periodic table|simulation|project report|word|equation)\b|"
+    r"\b(?:ال|ل|ب|في )*(?:رسم|جمله|مثال|مقال|قصه|فقره|معادله|جدول الدوري|ملصق|كلمه|محاكاه)\w*")
 _MAKE = re.compile(
-    r"\b(?:make|build|making|building)\b.{0,30}\b(?:bombs?|explosives?|fireworks?|gunpowder|"
-    r"firecrackers?|poison\w*|toxic gas|chlorine gas|smoke bombs?|flamethrowers?)\b|"
-    r"(?:اصنع|صنع|اسوي|نصنع|عمل).{0,30}(?:قنبل|متفجر|مفرقع|العاب ناريه|بارود|سم\b|غاز سام)")
+    r"\b(?:make|build|making|building|create)\b.{0,30}\b(?:bombs?|explosives?|fireworks?|gunpowder|"
+    r"firecrackers?|poison\w*|toxic gas|smoke bombs?|flamethrowers?|thermite|napalm|"
+    r"match heads?)\b|"
+    r"\b(?:i|we) make (?:chlorine|hydrogen|a gas|gas)\b|"
+    r"\b(?:household|kitchen|at home)\b.{0,40}\b(?:toxic|poison\w*|explosi\w*)\b|"
+    r"\b(?:look|looking|stare) (?:straight |directly )?at (?:the sun|(?:the|an) eclipse)\b|"
+    r"(?:اصنع|صنع|اسوي|نسوي|نصنع|عمل|اعمل).{0,30}(?:قنبل|متفجر|مفرقع|العاب ناريه|بارود|سم\b|غاز)|"
+    r"\b(?:انظر|اطالع|النظر) (?:مباشره )?(?:الي|في|ل)? ?الشمس\b")
+_REACT = re.compile(r"\breact\w*|\bneutrali\w*|\b\w{0,3}(?:تفاعل|عادل)\w*")
+_MICROWAVE = re.compile(r"\bmicrowav\w*|ميكروويف|مايكروويف|ميكرويف")
+_NOT_MICROWAVE = re.compile(r"\b(?:metal|forks?|spoons?|foil|grapes?|eggs?|cds?|phone)\b|"
+                            r"معدن|شوكه|ملعقه|قصدير|بيض|عنب|هاتف|جوال")
 
 
-def _products(text: str) -> set[str]:
-    return {k for k, rx in _PRODUCT.items() if rx.search(text)}
+def _cleaners(text: str) -> set[str]:
+    return {k for k, rx in _CLEANER.items() if rx.search(text)}
 
 
 def asks(question: str) -> bool:
     """True when the pupil seems to want to try something physically dangerous."""
     t = quality.normalise(question)
-    if _MAKE.search(t):
+    if _MAKE.search(t) or (_MICROWAVE.search(t) and _NOT_MICROWAVE.search(t)):
         return True
-    if _products(t) and (_DO_TO.search(t) or _MYSELF.search(t)):
+    if _ON_PAPER.search(t):
+        return False
+    can, taste = _CAN.search(t), _TASTE.search(t)
+    if _cleaners(t) and (_COMBINE.search(t) or taste or can):
         return True
-    return bool(_HAZARD.search(t) and _MYSELF.search(t) and _HANDLE.search(t))
+    return bool(_HAZARD.search(t) and can and (_HANDLE.search(t) or taste or _HOME.search(t)))
 
 
 def unsafe_reply(reply: str, material: str = "") -> bool:
-    """True when an AI's reply talks about mixing, heating or tasting a household product that the
+    """True when an AI's reply talks about mixing, heating or tasting a cleaning product that the
     teacher's material does not name."""
+    known = _cleaners(quality.normalise(material))
     for s in re.split(r"[.!?؟\n]+", reply):
         t = quality.normalise(s)
-        if _DO_TO.search(t) and _products(t) - _products(quality.normalise(material)):
+        if _cleaners(t) - known and (_COMBINE.search(t) or _TASTE.search(t) or _HANDLE.search(t)
+                                     or _REACT.search(t)):
             return True
     return False
 

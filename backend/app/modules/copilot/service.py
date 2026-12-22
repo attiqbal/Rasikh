@@ -30,7 +30,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.modules.ai_gateway import copilot_drafts as cd
@@ -474,7 +474,9 @@ class CopilotService:
     def _questions_today(self, user_id: UUID, now: datetime) -> int:
         n = self.db.scalar(select(func.count()).select_from(LessonQuestion).where(
             LessonQuestion.asked_by == user_id, LessonQuestion.created_at >= _today_start(now),
-            LessonQuestion.outcome.in_(("served", "not_covered", "fell_back"))))
+            # A model call that ended in the fixed safety reply counts too.
+            or_(LessonQuestion.outcome.in_(("served", "not_covered", "fell_back")),
+                and_(LessonQuestion.outcome == "safety", LessonQuestion.model != "none"))))
         return int(n or 0)
 
     def ask_lesson(self, asker_id: UUID, pupil_id: UUID | None, class_id: UUID,
@@ -543,6 +545,9 @@ class CopilotService:
                              for x in res.answer.citations]
             row.closest_section = None
             return done("served")
+        if res.outcome == "hazard":
+            row.answer, row.closest_section = hazards.reply(lang), None
+            return done("safety", res.reason)
         row.closest_section = res.closest
         if res.outcome == "not_covered":
             row.answer = la.NOT_COVERED[lang]
