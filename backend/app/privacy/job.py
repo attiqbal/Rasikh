@@ -32,13 +32,16 @@ from app.modules.admin_audit import service as audit
 from app.modules.admin_audit.models import AuditEvent
 from app.modules.ai_gateway import tutor
 from app.modules.billing import housekeeping as billing_housekeeping
+from app.modules.copilot import service as copilot
 from app.modules.files import retention as files_retention
 from app.modules.identity import sso_service  # b2031/B4
 from app.modules.identity.models import StudentProfile, User
 from app.modules.identity.retention import AccountRetention
 from app.modules.identity.service import IdentityService
+from app.modules.interop import lti
 from app.modules.privacy import access as privacy_access
 from app.modules.privacy import breaches as privacy_breaches
+from app.modules.safeguarding.service import purge_expired as safeguarding_purge
 from app.modules.schools import retention as school_retention
 from app.privacy import notices
 
@@ -75,6 +78,9 @@ def run(db: Session, mailer: EmailSender, settings: Settings,
         ("access_log_entries_deleted", lambda: privacy_access.purge_old(db, t)),
         ("breaches_needing_action", lambda: len(privacy_breaches.overdue(db, t))),
         # ---- B0 (Rasikh 2031): end ----
+        ("copilot_logs_deleted", lambda: copilot.purge_expired(db, t)),
+        ("welfare_cases_deleted", lambda: safeguarding_purge(db, t)),
+        ("lti_login_states_deleted", lambda: lti.purge_expired(db, t)),
         # --- b2031/B4 ---
         ("sso_mfa_housekeeping", lambda: sso_service.housekeeping(db, t)),
         # --- end B4 ---

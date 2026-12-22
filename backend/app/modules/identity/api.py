@@ -22,6 +22,7 @@ from app.api.deps import (
     get_identity,
     get_limiter,
     limit,
+    network_limit,
 )
 from app.config import Settings, get_settings
 from app.core import idempotency
@@ -227,10 +228,10 @@ def resend_verification(body: EmailIn, request: Request, identity: Identity,
     return {"status": "check_your_email"}
 
 
-@router.post("/auth/login")
+@router.post("/auth/login",
+             dependencies=[network_limit("login-ip", failures=30)])
 def login(body: LoginIn, request: Request, response: Response, identity: Identity,
           limiter: Limiter, settings: Annotated[Settings, Depends(get_settings)]) -> dict[str, Any]:
-    limit(request, limiter, "login-ip", client_key(request), 30, 900)
     email_key = body.email.strip().lower()
     # Per email AND address: a stranger guessing at someone's email from elsewhere cannot lock
     # the real owner out. A looser ceiling per email still stops a spread-out attack.
@@ -259,12 +260,12 @@ def google_available(google: Google) -> dict[str, bool]:
     return {"enabled": google is not None}
 
 
-@router.post("/auth/google/start")
-def google_start(body: GoogleStartIn, request: Request, identity: Identity, google: Google,
-                 limiter: Limiter, settings: Config) -> dict[str, str]:
+@router.post("/auth/google/start",
+             dependencies=[network_limit("google-ip", failures=30)])
+def google_start(body: GoogleStartIn, identity: Identity, google: Google,
+                 settings: Config) -> dict[str, str]:
     if google is None:
         raise HTTPException(404, "Google sign-in is not set up.")
-    limit(request, limiter, "google-ip", client_key(request), 30, 900)
     try:
         url = identity.google_start(google, body.intent, _google_redirect(settings),
                                     body.model_dump(exclude={"intent"}))
@@ -275,14 +276,14 @@ def google_start(body: GoogleStartIn, request: Request, identity: Identity, goog
     return {"url": url}
 
 
-@router.post("/auth/google/finish")
-def google_finish(body: GoogleFinishIn, request: Request, response: Response,
-                  identity: Identity, google: Google, limiter: Limiter,
+@router.post("/auth/google/finish",
+             dependencies=[network_limit("google-ip", failures=30)])
+def google_finish(body: GoogleFinishIn, response: Response,
+                  identity: Identity, google: Google,
                   settings: Config) -> dict[str, Any]:
     """Called by the web page Google sends the person back to, with Google's code."""
     if google is None:
         raise HTTPException(404, "Google sign-in is not set up.")
-    limit(request, limiter, "google-ip", client_key(request), 30, 900)
     try:
         issued = identity.google_finish(google, body.state, body.code, _google_redirect(settings))
     except InvalidToken as exc:
@@ -313,10 +314,10 @@ def invite_peek(body: TokenIn, identity: Identity) -> dict[str, Any]:
                                  "send a new one.") from exc
 
 
-@router.post("/invites/accept")
-def invite_accept(body: AcceptInviteIn, request: Request, response: Response,
-                  identity: Identity, limiter: Limiter, settings: Config) -> dict[str, Any]:
-    limit(request, limiter, "invite-ip", client_key(request), 20, 900)
+@router.post("/invites/accept",
+             dependencies=[network_limit("invite-ip", failures=20)])
+def invite_accept(body: AcceptInviteIn, response: Response,
+                  identity: Identity, settings: Config) -> dict[str, Any]:
     try:
         issued = identity.accept_invite(body.token, body.password, body.accepted_terms)
     except InvalidToken as exc:
@@ -340,7 +341,7 @@ def logout(request: Request, response: Response, me: Me, identity: Identity,
 @router.post("/auth/password-reset/request", status_code=status.HTTP_202_ACCEPTED)
 def reset_request(body: EmailIn, request: Request, identity: Identity,
                   limiter: Limiter) -> dict[str, str]:
-    limit(request, limiter, "reset-ip", client_key(request), 10, 3600)
+    limit(request, limiter, "reset-ip", client_key(request), 100, 3600)
     limit(request, limiter, "reset-email", body.email.strip().lower(), 5, 3600)
     identity.request_password_reset(body.email)
     return {"status": "check_your_email"}  # same answer whether or not the account exists

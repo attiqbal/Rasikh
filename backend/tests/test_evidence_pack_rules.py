@@ -18,6 +18,13 @@ from app.modules.evidence_pack.outcomes import (
 )
 from app.modules.reports import domains
 
+
+@pytest.fixture(autouse=True)
+def _no_providers(monkeypatch: pytest.MonkeyPatch) -> None:
+    """These are rules on plain rows: no database, so no stream's own section."""
+    monkeypatch.setattr(sections, "_PROVIDERS", {})
+
+
 T0 = datetime(2026, 10, 4, 6, 0, tzinfo=UTC)
 S1, S2 = uuid.uuid4(), uuid.uuid4()
 
@@ -107,8 +114,13 @@ def test_all_16_criteria_are_laid_out_with_gaps_shown() -> None:
     codes = {c["code"] for c in crit}
     assert codes == {"1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "3.1", "3.2", "3.3",
                      "3.4", "4.1", "4.2", "4.3", "4.4", "4.5"}
+    # Nothing recorded yet: every criterion is a gap, however many sections could speak to it.
+    assert set(out["gaps"]) == codes  # type: ignore[arg-type]
+    ps = [uuid.uuid4() for _ in range(4)]
+    out = _build([_row(p, S1, Outcome.SECURE) for p in ps])
+    crit = out["criteria"]  # type: ignore[index]
     gaps = set(out["gaps"])  # type: ignore[arg-type]
-    assert "1.1" in gaps and "2.1" not in gaps and "3.2" not in gaps
+    assert "1.1" in gaps and "2.1" not in gaps and "3.2" not in gaps and "3.3" in gaps
     assert {c["code"] for c in crit if c["gap"]} == gaps
 
 
@@ -144,7 +156,7 @@ def test_plan_has_20_sections_and_drafts_only_the_data_sections() -> None:
     assert drafted == {"8", "9", "10", "11", "12"}
     assert all(not s["rasikh_facts"] for s in secs if not s["drafted_by_rasikh"])
     s8 = next(s for s in secs if s["code"] == "8")
-    assert any("Islamic education" in f["en"] for f in s8["rasikh_facts"])
+    assert any("Qatar history" in f["en"] for f in s8["rasikh_facts"])
     assert all(f["ar"] for s in secs for f in s["rasikh_facts"])
 
 

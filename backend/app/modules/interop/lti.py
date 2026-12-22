@@ -323,10 +323,7 @@ class LtiService:
         return urlparse(row.target_link_uri).path or "/"
 
     def purge(self) -> int:
-        """Delete expired login states (nightly)."""
-        cutoff = self.now() - STATE_TTL - HANDOFF_TTL
-        result = self.db.execute(delete(LtiLoginState).where(LtiLoginState.expires_at < cutoff))
-        return int(getattr(result, "rowcount", 0) or 0)
+        return purge_expired(self.db, self.now())
 
     # ---- tool configuration for the school's LMS admin ------------------------------------
 
@@ -335,3 +332,10 @@ class LtiService:
         return {"login_initiation_url": f"{api}/login", "redirect_uri": f"{api}/launch",
                 "target_link_uri": f"{self.tool_base}/", "jwks_url": f"{api}/jwks",
                 "note": "Open in a new window: Rasikh signs people in on its own site."}
+
+
+def purge_expired(db: Session, now: datetime) -> int:
+    """Delete expired login states. Run nightly by app/privacy/job.py."""
+    cutoff = now - STATE_TTL - HANDOFF_TTL
+    result = db.execute(delete(LtiLoginState).where(LtiLoginState.expires_at < cutoff))
+    return int(getattr(result, "rowcount", 0) or 0)

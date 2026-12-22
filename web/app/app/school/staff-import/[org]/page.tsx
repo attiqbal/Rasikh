@@ -39,7 +39,7 @@ export default function StaffImportPage({ params }: { params: Promise<{ org: str
         <pre dir="ltr" className="mb-4 overflow-x-auto rounded-sm border border-border p-3 text-xs">{EXAMPLE}</pre>
         <label className="mb-3 block">
           <span className="mb-1.5 block text-sm font-medium text-heading">{t("b1.import.file")}</span>
-          <input type="file" accept=".csv,text/csv" onChange={(e) => void readFile(e.target.files?.[0])} className="min-h-11" />
+          <input type="file" accept=".csv,text/csv" onChange={(e) => void readFile(e.target.files?.[0])} className="min-h-11 w-full max-w-full" />
         </label>
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium text-heading">{t("b1.import.paste")}</span>

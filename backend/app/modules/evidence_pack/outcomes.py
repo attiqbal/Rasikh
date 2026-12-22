@@ -12,7 +12,9 @@ from enum import StrEnum
 from uuid import UUID
 
 METHOD_VERSION = "teacher-judgement-v1"
-PACK_VERSION = "evidence-pack-v1"
+# v2: a section counts towards a criterion only once it holds something (v1 counted empty ones),
+# and lessons, feedback and weekly family messages are connected.
+PACK_VERSION = "evidence-pack-v2"
 
 
 class Kind(StrEnum):

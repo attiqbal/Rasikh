@@ -43,8 +43,24 @@ Db = Annotated[Session, Depends(get_db)]
 Limiter = Annotated[RateLimiter, Depends(get_limiter)]
 IdemKey = Annotated[str, Header(alias="Idempotency-Key", min_length=8, max_length=128)]
 
-STORAGE = {"ar": "قطر، منطقة الدوحة (Google Cloud me-central1)",
-           "en": "Qatar, Doha region (Google Cloud me-central1)"}
+# Cloud regions inside Qatar. The operator states where the server runs
+# (EXAMUTOR_DATA_REGION); Rasikh never claims Qatar storage on its own.
+QATAR_REGIONS = {"me-central1": "Google Cloud me-central1", "qatarcentral": "Azure Qatar Central",
+                 "qa-onprem": "on-premises"}
+
+
+def storage() -> dict[str, str]:
+    region = get_settings().data_region.strip().lower()
+    if region in QATAR_REGIONS:
+        return {"ar": f"قطر ({QATAR_REGIONS[region]})", "en": f"Qatar ({QATAR_REGIONS[region]})"}
+    if region:
+        return {"ar": f"خارج قطر ({region})", "en": f"Outside Qatar ({region})"}
+    return {"ar": "لم يؤكد مشغّل راسخ موقع الخادم بعد",
+            "en": "The server's location has not been confirmed by Rasikh's operator yet"}
+
+
+def stored_in_qatar() -> bool:
+    return get_settings().data_region.strip().lower() in QATAR_REGIONS
 
 
 def _actor(db: Session, who: Principal) -> Actor:
@@ -107,7 +123,7 @@ def privacy_view(pupil_id: UUID, who: Me, db: Db) -> dict[str, Any]:
                   "consent_status": pupil.consent_status},
         "controller": org.controller_name if org else None,
         "processor": get_settings().legal_entity,
-        "stored_in": STORAGE,
+        "stored_in": storage(),
         "held": {table: len(rows) for table, rows in data.items() if rows},
         "seen_by": seen,
         "seen_window_days": 90,
@@ -129,7 +145,7 @@ def export(pupil_id: UUID, request: Request, response: Response, who: Me, db: Db
                    organisation_id=pupil.organisation_id)
     response.headers["Content-Disposition"] = 'attachment; filename="rasikh-pupil-data.json"'
     return {"format": "rasikh-pupil-export-v1", "exported_at": datetime.now(UTC).isoformat(),
-            "stored_in": STORAGE, "about": ABOUT, "tables": data}
+            "stored_in": storage(), "about": ABOUT, "tables": data}
 
 
 @router.get("/schools/{org_id}/status")
@@ -160,7 +176,8 @@ def school_status(org_id: UUID, who: Me, db: Db) -> dict[str, Any]:
          "detail": {"enabled": real_on, "real_pupils": pupils}},
         {"key": "consents_pending", "status": "ok" if not pending else "todo",
          "detail": {"pending": pending}},
-        {"key": "storage_in_qatar", "status": "ok", "detail": STORAGE},
+        {"key": "storage_in_qatar", "status": "ok" if stored_in_qatar() else "todo",
+         "detail": storage()},
         {"key": "retention_days", "status": "ok", "detail": {
             "days": store.resolve("privacy.pupil_retention_days_after_leaving", chain).value}},
         {"key": "breaches_open", "status": "ok" if not open_breaches else "todo",

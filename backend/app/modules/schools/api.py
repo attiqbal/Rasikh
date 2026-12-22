@@ -13,12 +13,12 @@ from sqlalchemy.orm import Session
 from app.api.deps import (
     Principal,
     check_origin,
-    client_key,
     current_principal,
     get_db,
     get_identity,
     get_limiter,
     limit,
+    network_limit,
 )
 from app.config import Settings, get_settings
 from app.core import idempotency
@@ -481,9 +481,9 @@ class PupilSignInIn(BaseModel):
     secret: str = Field(min_length=4, max_length=32)
 
 
-@router.post("/join")
-def request_join(body: JoinIn, request: Request, svc: Svc, limiter: Limiter) -> dict[str, str]:
-    limit(request, limiter, "class-join", client_key(request), 10, 3600)
+@router.post("/join",
+             dependencies=[network_limit("class-join", failures=30, seconds=3600)])
+def request_join(body: JoinIn, svc: Svc) -> dict[str, str]:
     try:
         ticket, status = svc.request_join(body.code, body.display_name)
     except (service.Forbidden, service.Invalid, service.NotYet) as exc:
@@ -491,10 +491,11 @@ def request_join(body: JoinIn, request: Request, svc: Svc, limiter: Limiter) -> 
     return {"ticket": ticket, "status": status}
 
 
-@router.post("/join/collect")
-def collect_join(body: TicketIn, request: Request, svc: Svc, limiter: Limiter
+@router.post("/join/collect",
+             dependencies=[network_limit("class-join-collect", failures=60, seconds=3600,
+                                         total=20_000)])
+def collect_join(body: TicketIn, svc: Svc
                  ) -> dict[str, Any]:
-    limit(request, limiter, "class-join-collect", client_key(request), 60, 3600)
     try:
         status, issued = svc.collect_join(body.ticket)
     except service.NotFound as exc:
@@ -502,11 +503,11 @@ def collect_join(body: TicketIn, request: Request, svc: Svc, limiter: Limiter
     return {"status": status, "sign_in": _sign_in(issued) if issued else None}
 
 
-@router.post("/pupil-sign-in")
+@router.post("/pupil-sign-in",
+             dependencies=[network_limit("pupil-sign-in", failures=120)])
 def pupil_sign_in(body: PupilSignInIn, request: Request, response: Response, svc: Svc,
                   limiter: Limiter, settings: Annotated[Settings, Depends(get_settings)]
                   ) -> dict[str, Any]:
-    limit(request, limiter, "pupil-sign-in", client_key(request), 30, 900)
     limit(request, limiter, "pupil-sign-in-user", body.username.lower(), 10, 900)
     try:
         user = svc.pupil_sign_in(body.username, body.secret)

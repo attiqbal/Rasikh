@@ -20,7 +20,8 @@ class SectionProvider(Protocol):
     def build(self, db: Session, organisation_id: UUID, school_year: int,
               min_pupils: int) -> dict[str, Any]:
         """Aggregates only: no names, no ids of pupils or staff; hide any figure from fewer
-        than `min_pupils` pupils."""
+        than `min_pupils` pupils. `has_evidence` says whether there is anything yet: an
+        empty section stays a gap."""
         ...
 
 
