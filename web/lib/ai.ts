@@ -1,7 +1,7 @@
 // Rasikh 2031 B9: the AI layer's API (teacher AI controls per class, usage).
 import { get, newKey, post, put } from "@/lib/api";
 
-const A = "/api/v1/ai";
+const A = "/ai"; // the client adds /api/v1
 
 export const CLASS_AI_FEATURES = ["task_tutor", "ask_lesson", "handwriting_read", "ai_subject_genai", "study_space", "oral_transcribe"] as const;
 export type ClassAiFeature = (typeof CLASS_AI_FEATURES)[number];
