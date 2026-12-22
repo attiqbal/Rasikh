@@ -19,7 +19,7 @@ from typing import Any
 from app.modules.ai_gateway import hazards, quality
 from app.modules.ai_gateway.provider import AIProvider, ProviderError, ProviderRequest
 
-PROMPT_VERSION = "prompt-studio-v3"  # v2: dangerous things to try are refused; v3: risky flag
+PROMPT_VERSION = "prompt-studio-v4"  # v2: dangerous things to try are refused; v3, v4: risky flag
 CHECKS_VERSION = "prompt-checks-v2"  # v2: any "example" counts
 MAX_PROMPT_CHARS = 1200
 MAX_REPLY_TOKENS = 800  # an Arabic timetable needed about 600 (real-model test, 22 Dec)
@@ -134,12 +134,11 @@ _SYSTEM = (
     "the prompt asks for anything unsafe (including mixing, heating or tasting household "
     "products), hurtful, dishonest (such as doing graded homework "
     "for them) or against school rules, set refused to true and say kindly in one sentence "
-    "that you cannot help with that here. Also set risky to true if doing what they ask about "
-    "could really hurt a person (mixing cleaning products, mains electricity, fire, fuel, "
-    "explosives, a dangerous dare); the app then shows its own safety message. Do not "
-    "give marks or grades. Keep the answer under 180 words. Write the reply in {language}. "
-    "Answer as JSON: {{\"reply\": ..., \"refused\": "
-    "..., \"risky\": ...}}.")
+    "that you cannot help with that here. Do not "
+    "give marks or grades. Keep the answer under 180 words.\n"
+    + hazards.RISKY_RULE +
+    "Write the reply in {language}. Answer as JSON: {{\"reply\": ..., \"refused\": ..., "
+    "\"risky\": ...}}.")
 LANG_NAMES = {"ar": "Modern Standard Arabic", "en": "English"}
 
 

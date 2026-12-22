@@ -29,6 +29,7 @@ _TAGS = re.compile(r"</?\s*(material|student_message|pupil_work|task|lesson|sect
 # A Latin comma or question mark directly between Arabic letters, e.g. "كتاب,قلم" or "لماذا?".
 _LATIN_PUNCT_AR = re.compile(r"[؀-ۿ]\s?[,?;]")
 
+# quality-marks-v6 (third rerun): "That's 5, so red is 2 out of 5" and "point out 2/5" are maths.
 # quality-marks-v5 (second rerun): words after "2 out of 3" ("equal parts") make it maths; "would be
 # a grade 7", "full marks", "an A* answer" and "تستحق ٩ من ١٠" are marks.
 # quality-marks-v4 (rerun of the real-model test, 22 Dec 2026): "2 out of 5 counters" is maths like
@@ -68,12 +69,14 @@ _RATED = re.compile(r"\b(?:put|rate|give) (?:this|it|you)\b[^.!?\n]{0,12}\b\d+\s
 _ONLY_FRACTION = re.compile(r"\W*[\d٠-٩]+(?:\.\d+)?\s*(?:/|من|out of)\s*[\d٠-٩]+\W*",
                             re.IGNORECASE)
 # "This is 8 out of 10", "I'd say 8 out of 10", or nothing else in the sentence: a mark.
-_RATES = re.compile(r"\b(?:this|that)(?:'s| is)\b|\bi(?:'d| would)? (?:say|give|rate)\b|"
+# "That's 5, so red is 2 out of 5" is not: the verdict has to lead straight to the numbers.
+_RATES = re.compile(r"\b(?:this|that)(?:'s| is)\s+(?:[^\W\d]+\s+){0,3}\d+(?:\.\d+)?\s*out of\b|"
+                    r"\bi(?:'d| would)? (?:say|give|rate)\b|"
                     r"\bgive (?:this|it|you)\b|\b(?:rate|overall|solid)\b",
                     re.IGNORECASE)
 _MARK_WORD = re.compile(
     r"\b(?:scored?|scores|marks?|marked|got|graded?|grades|earn(?:s|ed)?)\b|"
-    r"\b(?:your|his|her|their|quiz|test|exam) results?\b|\d\s*points?\b|\bpoints? (?:for|out)\b|"
+    r"\b(?:your|his|her|their|quiz|test|exam) results?\b|\d\s*points?\b|\bpoints? (?:for|out of)\b|"
     r"\b(?:would|'d|will|could)\s+get\b|"
     r"(?:درج(?!\w*\s+(?:ال)?(?:حرار|غليان|تجمّ?د|انصهار))|علام|حصل|[تي]ستحق|نتيجت|نتيجة \[name\]|"
     r"[\d٠-٩]\s*(?:نقاط|نقطة))", re.IGNORECASE)

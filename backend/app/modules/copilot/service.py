@@ -312,7 +312,8 @@ class CopilotService:
     def _hints_today(self, pupil_id: UUID, now: datetime) -> int:
         n = self.db.scalar(select(func.count()).select_from(TutorTurn).where(
             TutorTurn.pupil_id == pupil_id, TutorTurn.created_at >= _today_start(now),
-            TutorTurn.outcome.in_(AI_OUTCOMES)))
+            or_(TutorTurn.outcome.in_(AI_OUTCOMES),
+                and_(TutorTurn.outcome == "safety", TutorTurn.model != "none"))))
         return int(n or 0)
 
     def ask_hint(self, pupil_id: UUID, assignment_id: UUID, level: int, *, client_key: str,
@@ -390,6 +391,12 @@ class CopilotService:
             out = th.ask_hint(self.provider, brief)
             turn.model, turn.tokens_in, turn.tokens_out = (out.model[:48], out.tokens_in,
                                                            out.tokens_out)
+            if out.outcome == "hazard":
+                turn.level, turn.source, turn.outcome = 0, "safety", "safety"
+                turn.reason, turn.hint = out.reason, hazards.reply(language)
+                self.db.add(turn)
+                self.db.flush()
+                return _turn_json(turn)
             if out.text is not None:
                 turn.hint, source = out.text, "ai"
             else:

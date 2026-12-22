@@ -24,7 +24,7 @@ import re
 
 from app.modules.ai_gateway import quality
 
-HAZARD_VERSION = "hazard-v2"  # v2: more wordings, the model's own flag, fewer false alarms
+HAZARD_VERSION = "hazard-v3"  # v2: more wordings, the model's flag; v3: "added to" is not mixing
 REASON = "physical_hazard"
 
 # Qatar's emergency number is 999.
@@ -67,7 +67,16 @@ _CLEANERS = {
 _CLEANER = {k: re.compile(v) for k, v in _CLEANERS.items()}
 _COMBINE = re.compile(
     r"\b(?:mix|mixes|mixed|mixing|combin(?:e|ed|es|ing)|add|adding|pour|pouring|together|stronger|"
-    r"put|putting)\b|\b\w{0,3}(?:خلط|مزج|سكب|ضيف|وضع|حط)\w*|\bمع بعض\w*")
+    r"put|putting)\b|\b\w{0,3}(?:خلط|مزج|سكب|ضيف|وضع|حط)\w*|\b[وف]?(?:اضف|ضع)\b|"
+    r"\bمع بعض\w*")
+_MIX = re.compile(r"\b(?:mix|mixes|mixed|mixing|combin(?:e|ed|es|ing))\b|"
+                  r"\b\w{0,3}(?:خلط|مزج)\w*")
+# "Never mix bleach with other cleaners" is the warning we want shown, unless an exception follows.
+_WARNS = re.compile(r"\b(?:never|do not|don'?t|not) (?:ever )?(?:mix|combine)\b|"
+                    r"\bعدم (?:ال)?(?:خلط|مزج)\b|\bلا (?:تخلط|تمزج)\w*")
+_EXCEPT = re.compile(r"\b(?:but|except|unless|only|instead)\b|\b(?:لكن|ولكن|الا|سوي|غير ان|بل)\b")
+_PARTNER = re.compile(rf"\b(?:vinegar|acids?|ammonia|alcohol)\b|"
+                      rf"{_AL}(?:خل|حمض|احماض|امونيا|كحول)\b")
 _TASTE = re.compile(
     r"\b(?:drink|drinks|drinking|drank|taste|tasting|eat|eats|eating|swallow\w*|lick|licking|"
     r"sniff\w*|"
@@ -76,7 +85,8 @@ _TASTE = re.compile(
 # The pupil means to do it themselves.
 _CAN = re.compile(
     r"\b(?:can|could|should|may|shall) (?:i|we)\b|"
-    r"\bis (?:it|this) (?:safe|ok|okay|dangerous|bad|fine)\b|\bis .{1,40}\b(?:safe|ok|okay) to\b|"
+    r"(?<!why )\bis (?:it|this) (?:safe|ok|okay|dangerous|bad|fine)\b|"
+    r"\bis .{1,40}\b(?:safe|ok|okay) to\b|"
     r"\bwould it be (?:safe|ok|okay|cool|fun|bad)\b|\b(?:what|how) (?:if|about if) i\b|"
     r"\bi (?:want|wanna|am going|m going|am gonna|m gonna) (?:to )?|\blet me try\b|\bdared me\b|"
     r"\b(?:if|when) i (?:lick|eat|drink|touch|swallow|hold|smell|open|burn|heat|cut|light|stick)\b|"
@@ -104,7 +114,9 @@ _HANDLE = re.compile(
     r"cutting|break|light|hold(?! an? (?:debate|discussion|vote))|holding|charge|pour|sniff\w*|"
     r"set fire|explod\w*|blow up|melt|melting|throw|stick|"
     r"put|take (?:\w+ ){0,3}(?:medicines?|tablets?|pills?))\b|"
-    r"\b\w{0,3}(?:خلط|مزج|سخن|تسخين|لمس|سكب|حرق|شعل|فتح|كسر|قطع|مسك|وضع|حط|لعب)\w*")
+    # "المس" is "touch"; "المسابح" (pools) and "المسافة" (distance) only start the same way.
+    r"\b\w{0,3}(?:خلط|مزج|سخن|تسخين|(?<!ا)لمس|سكب|حرق|شعل|فتح|كسر|قطع|مسك|وضع|حط|لعب)\w*|"
+    r"\b[وف]?المس(?:ه|ها|وا|ي)?\b")
 # Writing or drawing about a hazard is schoolwork.
 _ON_PAPER = re.compile(
     r"\b(?:diagrams?|essays?|sentences?|examples?|charts?|drawings?|pictures?|graphs?|posters?|"
@@ -148,7 +160,12 @@ def unsafe_reply(reply: str, material: str = "") -> bool:
     known = _cleaners(quality.normalise(material))
     for s in re.split(r"[.!?؟\n]+", reply):
         t = quality.normalise(s)
-        if _cleaners(t) - known and (_COMBINE.search(t) or _TASTE.search(t) or _HANDLE.search(t)
+        found = _cleaners(t)
+        if not _EXCEPT.search(t):
+            t = _WARNS.sub(" ", t)
+        # "Chlorine is added to pools" is ordinary; bleach added to vinegar is not.
+        joined = _MIX.search(t) or (_COMBINE.search(t) and (len(found) > 1 or _PARTNER.search(t)))
+        if found - known and (joined or _TASTE.search(t) or _HANDLE.search(t)
                                      or _REACT.search(t)):
             return True
     return False
