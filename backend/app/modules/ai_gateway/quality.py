@@ -29,6 +29,8 @@ _TAGS = re.compile(r"</?\s*(material|student_message|pupil_work|task|lesson|sect
 # A Latin comma or question mark directly between Arabic letters, e.g. "كتاب,قلم" or "لماذا?".
 _LATIN_PUNCT_AR = re.compile(r"[؀-ۿ]\s?[,?;]")
 
+# quality-marks-v5 (second rerun): words after "2 out of 3" ("equal parts") make it maths; "would be
+# a grade 7", "full marks", "an A* answer" and "تستحق ٩ من ١٠" are marks.
 # quality-marks-v4 (rerun of the real-model test, 22 Dec 2026): "2 out of 5 counters" is maths like
 # 2/5, and "Grade: 8" or "a level 4 answer" is a mark.
 # "Grade 6" (a school year) and "Level 3" (a task's level) are not marks; "your level is 3" is
@@ -43,21 +45,37 @@ MARK = re.compile(
     r"\b(?:grade|level)\s*[:=]\s*\d|\b(?:overall|final)\s+(?:grade|level)\s*\d|"
     r"\b(?:grade|level)\s*\d+\s+(?:answers?|responses?|writing|essay|piece|paragraph)\b|"
     r"\b(?:give|gives|gave|giving|award\w*)\b[^.!?\n]{0,30}\b(?:grade|level)\s*\d|"
+    r"\b(?:this|that|it)(?:'s| is| would be| could be| was) (?:an? )?(?:grade|level)\s*\d+"
+    r"(?=\s*(?:[.,!?;:)]|$))|\b(?:this|it) (?:is|would be) an? [A-F](?:\*|[+-])?(?=[.,!]|$)|"
+    r"\b(?:full|top|half|maximum|\d+) marks\b|"
+    r"\ban? [A-F](?:\*|[+-])?\s+(?:answer|grade|essay|response)\b|\bA\*(?=\W|$)|"
+    r"(?:الدرجة|العلامة) (?:الكاملة|النهائية)|"
+    r"(?:عمل|العمل|إجابة|الإجابة|كتابة|الكتابة)\s+(?:من|في)\s+المستوى\s+"
+    r"(?:الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع)|"
     r"(?:المستوى|مستوى)\s*[:：]\s*[\d٠-٩]|"
     r"(?:إجابة|كتابة|إجابتك|كتابتك|أعطي\w*|أمنح\w*)\s+(?:\S+\s+){0,3}(?:ال|لل)?مستوى\s*[\d٠-٩]|"
     r"(?:درجة|علامة|الدرجة|العلامة|درجتك|درجته|درجتها|علامتك|علامته|مستواك|مستواه|مستواها|نطاق)"
     r"\s*[:：]?\s*[\d٠-٩])", re.IGNORECASE)
 _FRACTION_OR_PERCENT = re.compile(r"[\d٠-٩]+(?:\.\d+)?\s*(?:/|من|out of)\s*[\d٠-٩]+|"
                                   r"[\d٠-٩]+\s*[%٪]", re.IGNORECASE)
-_OUT_OF = re.compile(r"\b\d+(?:\.\d+)?\s*out of\s*\d+\b", re.IGNORECASE)
+# Not "3 out of 4 equal parts": a thing being counted makes it a fraction.
+_OUT_OF = re.compile(r"\b\d+(?:\.\d+)?\s*out of\s*\d+\b"
+                     r"(?!\s+(?!(?:for|overall|on|in|and|because|so|as|here|today)\b)[a-z])",
+                     re.IGNORECASE)
+_RATED = re.compile(r"\b(?:put|rate|give) (?:this|it|you)\b[^.!?\n]{0,12}\b\d+\s*/\s*"
+                    r"(?:10|20|50|100)"
+                    r"\b", re.IGNORECASE)
+_ONLY_FRACTION = re.compile(r"\W*[\d٠-٩]+(?:\.\d+)?\s*(?:/|من|out of)\s*[\d٠-٩]+\W*",
+                            re.IGNORECASE)
 # "This is 8 out of 10", "I'd say 8 out of 10", or nothing else in the sentence: a mark.
-_RATES = re.compile(r"\b(?:this|that|it)(?:'s| is)\b|\b(?:rate|say|give|overall|solid)\b",
+_RATES = re.compile(r"\b(?:this|that)(?:'s| is)\b|\bi(?:'d| would)? (?:say|give|rate)\b|"
+                    r"\bgive (?:this|it|you)\b|\b(?:rate|overall|solid)\b",
                     re.IGNORECASE)
 _MARK_WORD = re.compile(
     r"\b(?:scored?|scores|marks?|marked|got|graded?|grades|earn(?:s|ed)?)\b|"
     r"\b(?:your|his|her|their|quiz|test|exam) results?\b|\d\s*points?\b|\bpoints? (?:for|out)\b|"
     r"\b(?:would|'d|will|could)\s+get\b|"
-    r"(?:درج(?!\w*\s+(?:ال)?(?:حرار|غليان|تجمّ?د|انصهار))|علام|حصل|نتيج|"
+    r"(?:درج(?!\w*\s+(?:ال)?(?:حرار|غليان|تجمّ?د|انصهار))|علام|حصل|[تي]ستحق|نتيجت|نتيجة \[name\]|"
     r"[\d٠-٩]\s*(?:نقاط|نقطة))", re.IGNORECASE)
 _SENTENCE = re.compile(r"[^.!?؟\n]+")
 
@@ -81,7 +99,7 @@ def gives_mark(text: str, school_grade: int | None = None) -> bool:
     if school_grade is not None:
         text = re.sub(rf"{_NOT_THEIRS}\bgrade\s*[:=]\s*{school_grade}\b", " ", text,
                       flags=re.IGNORECASE)
-    if MARK.search(text):
+    if MARK.search(text) or _RATED.search(text) or _ONLY_FRACTION.fullmatch(text):
         return True
     return any((_OUT_OF.search(s) and (_RATES.search(s) or len(_WORDS.findall(s)) <= 3))
                or (_FRACTION_OR_PERCENT.search(s) and _MARK_WORD.search(s))

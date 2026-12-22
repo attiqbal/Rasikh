@@ -300,7 +300,7 @@ class TutorGateway:
             if not isinstance(reply, str) or not reply.strip():
                 raise ValueError("empty reply")
             if hazards.unsafe_reply(reply, f"{ctx.notes} {ctx.current}"):
-                return done("fell_back", _builtin_lesson(ctx, masked), "stored", result.tokens_in,
+                return done("refused", hazards.reply(lang), "stored", result.tokens_in,
                             result.tokens_out, hazards.REASON)
             if stated is not None and not (
                     isinstance(stated, str) and stated.strip()

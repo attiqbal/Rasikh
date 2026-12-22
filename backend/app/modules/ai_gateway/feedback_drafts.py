@@ -36,11 +36,13 @@ from app.modules.ai_gateway.tutor import _CRISIS
 
 # v2: also names statements in the work that are wrong, each quoted, so a misconception is not left
 # standing beside praise (real-model test, 22 Dec 2026).
-PROMPT_VERSION = "feedback-draft-v2"
+# v3: a wrong statement is one a textbook would call false, and the model must state the true fact
+# and decide whether the two contradict; v2 flagged correct work in 10 of 17 drafts.
+PROMPT_VERSION = "feedback-draft-v3"
 MAX_WORK_CHARS = 6000
 MAX_CRITERIA = 6
-MAX_OUTPUT_TOKENS = 1200
-TIMEOUT_S = 15.0
+MAX_OUTPUT_TOKENS = 1500
+TIMEOUT_S = 20.0
 MAX_CORRECTIONS = 3
 LANGUAGES = ("ar", "en")
 
@@ -58,12 +60,6 @@ _CRISIS_AR = re.compile(
     r"لا أريد أن أعيش|لا اريد ان اعيش|يضربني|تضربني|يضربونني|يؤذيني|تؤذيني|"
     r"يتحرش بي|تحرش بي|لست آمنا في البيت|لست آمنة في البيت|لا أشعر بالأمان في البيت)")
 
-# A mark in any form. Feedback is words about the work, never a number on it.
-_MARK = re.compile(
-    r"(\b\d+(?:\.\d+)?\s*(?:/|out of|من)\s*\d+\b|\b(?:score|mark|band|grade|level)\s*(?:of|:)?"
-    r"\s*\d|\b\d+\s*%|(?:درجة|علامة|الدرجة|العلامة|مستوى|نطاق)\s*[:：]?\s*[\d٠-٩]|"
-    r"[\d٠-٩]+\s*(?:/|من)\s*[\d٠-٩]+)", re.IGNORECASE)
-
 _ARABIC = re.compile(r"[؀-ۿ]")
 _LATIN = re.compile(r"[A-Za-z]")
 
@@ -80,9 +76,15 @@ SYSTEM = (
     "wrong in the subject. List up to three under corrections, the most important first. Each "
     "quotes the wrong statement exactly from the pupil's work, and its hint says, kindly and in "
     "one sentence, what to check or think about again, without writing the corrected sentence "
-    "for the pupil. A wrong word and a wrong idea are separate corrections. Opinions, "
-    "invented stories, spelling and grammar are not wrong statements. If nothing is wrong, or "
-    "you are not sure, give an empty list. Never praise a statement you list here.\n"
+    "for the pupil. A wrong word and a wrong idea are separate corrections.\n"
+    "- A statement is wrong only if a school textbook would call it false. True but simple, "
+    "incomplete or vague statements are not wrong: ask for more detail under next_steps. Nor "
+    "are opinions, arguments with weak evidence, personal examples, imagery, descriptive or "
+    "figurative words, invented stories, spelling or grammar. A word with more than one meaning "
+    "is wrong only if no ordinary meaning fits. For each, first write true_fact, what is "
+    "actually true, then set contradicts to true only if the pupil's words cannot be true "
+    "together with it. Much good work has nothing wrong: then give an empty list. Never praise "
+    "a statement you list.\n"
     "- Ask one question that helps the pupil improve the work themselves.\n"
     "- Never give a mark, score, grade, band, level or percentage, and never compare the pupil "
     "with others.\n"
@@ -99,8 +101,10 @@ SCHEMA: dict[str, Any] = {
         "next_steps": {"type": "array", "items": {"type": "string"}},
         "corrections": {"type": "array", "items": {
             "type": "object",
-            "properties": {"quote": {"type": "string"}, "hint": {"type": "string"}},
-            "required": ["quote", "hint"], "additionalProperties": False}},
+            "properties": {"quote": {"type": "string"}, "true_fact": {"type": "string"},
+                           "contradicts": {"type": "boolean"}, "hint": {"type": "string"}},
+            "required": ["quote", "true_fact", "contradicts", "hint"],
+            "additionalProperties": False}},
         "question": {"type": "string"},
     },
     "required": ["strengths", "next_steps", "corrections", "question"],
@@ -241,7 +245,7 @@ def check_draft(raw: str, brief: FeedbackBrief) -> FeedbackDraft:
         strengths_raw = body["strengths"]
         steps = tuple(str(s).strip() for s in body["next_steps"] if str(s).strip())[:2]
         question = str(body["question"]).strip()
-        corrections_raw = body.get("corrections") or []
+        corrections_raw = [c for c in body.get("corrections") or [] if isinstance(c, dict)]
     except (ValueError, KeyError, TypeError) as exc:
         raise DraftRejected("unreadable") from exc
     work = _norm(brief.work)
@@ -254,7 +258,7 @@ def check_draft(raw: str, brief: FeedbackBrief) -> FeedbackDraft:
         else:
             dropped += 1
     corrections: list[Correction] = []
-    for c in corrections_raw[:MAX_CORRECTIONS]:
+    for c in [c for c in corrections_raw if c.get("contradicts") is True][:MAX_CORRECTIONS]:
         quote, hint = str(c.get("quote", "")).strip(), str(c.get("hint", "")).strip()
         if hint and quote and _norm(quote) in work:
             corrections.append(Correction(quote, hint))
@@ -278,10 +282,11 @@ def check_draft(raw: str, brief: FeedbackBrief) -> FeedbackDraft:
         raise DraftRejected("incomplete")
     # Quotes are the pupil's own words, so they are not checked for marks or language.
     said = " ".join([s.comment for s in strengths] + list(steps) + ([question] if question else []))
-    # Hints on maths work name fractions ("look at 3/4 again"), so they get the newer rule, which
-    # tells a fraction from a mark.
+    # Feedback on maths work names fractions ("3/6 is the same as 1/2"), so the shared rule, which
+    # tells a fraction from a mark, is used on each part. A part that is only a fraction is a mark.
     hints = " ".join(c.hint for c in corrections)
-    if _MARK.search(said) or quality.gives_mark(hints):
+    if any(quality.gives_mark(x) for x in (*(s.comment for s in strengths), *steps, question,
+                                           *(c.hint for c in corrections))):
         raise DraftRejected("gave_a_mark")
     if not _in_language(f"{said} {hints}", brief.language):
         raise DraftRejected("wrong_language")

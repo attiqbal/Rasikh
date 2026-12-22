@@ -16,6 +16,7 @@ Done when:
 - every call is idempotent on its key; PDPPL erase covers the study tables.
 """
 
+import json
 import uuid
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
@@ -315,6 +316,19 @@ def test_a_dangerous_question_gets_the_fixed_reply_from_no_ai(world: World) -> N
     assert (out["outcome"], out["reason"]) == ("safety", "physical_hazard")
     assert out["follow_up"] == hazards.REPLY["ar"]
     assert w.ai.requests == [] and not w.raised
+
+
+def test_a_question_the_model_flags_as_risky_gets_the_fixed_reply(
+        world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    w = world
+    nid = _notebook(w)
+    _open_pupils(w)
+    raw = json.dumps({"risky": True, "covered": False, "points": [], "follow_up": ""})
+    monkeypatch.setattr(w.ai, "complete", lambda r: ProviderResult(raw, "m", 10, 10))
+    out = w.svc.ask(w.askers[0], w.pupils[0], nid, "an odd wording", client_key="rk", now=NOW,
+                    language="en")
+    assert (out["outcome"], out["follow_up"]) == ("safety", hazards.REPLY["en"])
+    assert not w.raised and w.svc._asked_today(w.askers[0], NOW) == 1
 
 
 def test_distress_is_never_sent_and_flags_the_welfare_team(world: World) -> None:
