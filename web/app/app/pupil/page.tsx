@@ -16,6 +16,8 @@ import { ThinkingCard } from "@/components/thinking-card";
 import { PupilLessonsCard } from "@/components/b2-lessons";
 import { LettersCard } from "@/components/letters";
 import { ClassNotebooks } from "@/components/study-space"; // study space
+import { LiveJoin } from "@/components/live-lessons";
+import { RemoteToday } from "@/components/remote-day";
 import { PupilAssignments } from "@/components/pupil-assignments"; // b2031 B3
 import { ApiError } from "@/lib/api";
 import { loopApi, newSittingKey, profileApi, type MyWork, type OwnProfile, camel } from "@/lib/rasikh";
@@ -80,6 +82,7 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
     <section aria-labelledby={`c-${classId}`} className="flex flex-col gap-4">
       <h2 id={`c-${classId}`} className="text-2xl font-semibold text-heading">{name}</h2>
       {/* learner pathways */}<Link href={`/app/pupil/pathway/${classId}`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("pathways.mine.link")}</Link>
+      <RemoteToday cls={classId} />
       <PortfolioLink classId={classId} />
       <ErrorNote message={error} />
       <Card>
@@ -132,6 +135,7 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
       <LettersCard classId={classId} />
       <ClassNotebooks classId={classId} canCreate={false} hideWhenEmpty />
       {/* b2031 B3: assignments, feedback and knowledge map */}
+      <LiveJoin classId={classId} />
       <PupilAssignments classId={classId} />
 
       <ThinkingCard classId={classId} />

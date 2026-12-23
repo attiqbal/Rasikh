@@ -161,6 +161,20 @@ class ContinuityService:
                                       Closure.ends_on >= day))
         return next((r for r in rows if self._covers(r, class_id, day)), None)
 
+    def last_for(self, class_id: UUID, day: date, within: int = 30) -> Closure | None:
+        """The class's latest closure that is over, if it ended in the last `within` days: the
+        time to plan the return to school."""
+        c = self.directory.school_class(class_id)
+        if c is None:
+            return None
+        rows = self.db.scalars(scoped(select(Closure), Closure.organisation_id,
+                                      {c.organisation_id})
+                               .where(Closure.starts_on <= day,
+                                      Closure.ends_on >= day - timedelta(days=within))
+                               .order_by(Closure.starts_on.desc()))
+        return next((r for r in rows if class_id in self.classes_of(r)
+                     and (r.status != "active" or r.ends_on < day)), None)
+
     def declare(self, actor_id: UUID, org_id: UUID, *, starts_on: date, ends_on: date,
                 reason: str, class_ids: Sequence[UUID], client_key: str,
                 now: datetime) -> Closure:
