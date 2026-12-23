@@ -36,7 +36,7 @@ function Row({ f }: { f: Framework }) {
   return (
     <Surface className="p-5">
       <h2 className="text-xl font-semibold text-heading">{f.subject === "ai" ? t("standardsAdmin.ai") : subject(f.subject)} <bdi className="font-mono text-sm font-normal text-muted-foreground">{f.code}</bdi></h2>
-      <p className="text-sm text-muted-foreground">{t(`standardsAdmin.provenance.${camel(f.provenance)}`)}{f.source && <> · <bdi>{f.source}</bdi></>}</p>
+      <p className="text-sm text-muted-foreground">{t(`standardsAdmin.provenance.${camel(f.provenance)}`)}{f.source && <> · <bdi className="[overflow-wrap:anywhere]">{f.source}</bdi></>}</p>
       <div className="mt-3 flex flex-wrap gap-3">
         {!cover && <Btn tone="outline" onClick={() => get<Coverage>(`/admin/standards/${encodeURIComponent(f.code)}/coverage`).then(setCover, () => setFailed(true))}>{t("standardsAdmin.coverage")}</Btn>}
         <a href={`/api/v1/interop/case/${encodeURIComponent(f.code)}/download`} download className="inline-flex min-h-11 items-center underline">{t("standardsAdmin.download")}</a>

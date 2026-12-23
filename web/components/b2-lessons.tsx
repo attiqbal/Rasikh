@@ -63,7 +63,7 @@ export function ClassLessonsSection({ classId, orgId, names = new Map() }: {
 
   return (
     <section aria-labelledby="b2-lessons" className="flex flex-col gap-3">
-      <h2 id="b2-lessons" className="text-2xl font-semibold text-heading">{t("b2.teacher.title")}</h2>
+      <h1 id="b2-lessons" className="text-2xl font-semibold text-heading">{t("b2.teacher.title")}</h1>
       <p className="text-sm text-muted-foreground">{t("b2.teacher.templateNote")}</p>
       <ErrorNote message={error} />
       <LiveStatus>{done}</LiveStatus>
@@ -366,7 +366,7 @@ export function ClassResourcesSection({ classId, orgId, className: name }: { cla
 
   return (
     <section aria-labelledby="b2-resources" className="flex flex-col gap-3">
-      <h2 id="b2-resources" className="text-2xl font-semibold text-heading">{t("b2.resources.title")}</h2>
+      <h1 id="b2-resources" className="text-2xl font-semibold text-heading">{t("b2.resources.title")}</h1>
       <ErrorNote message={error} />
       <LiveStatus>{done}</LiveStatus>
       <Surface className="rounded-2xl p-5">

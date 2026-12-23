@@ -6167,5 +6167,15 @@
       "someone": "A member of staff",
       "concern": "Worried about a child's safety? Raise a concern"
     }
+  },
+  "paperConsent": {
+    "open": "Record a signed consent form for {name}",
+    "hint": "For a parent who signed on paper. Keep the form at the school and enter its reference here. It works only where the school accepts signed forms.",
+    "reference": "Reference of the signed form",
+    "save": "Record the consent",
+    "withdraw": "Record that a parent has withdrawn consent for {name}",
+    "withdrawHint": "Use this when a parent tells the school they no longer agree. The pupil can no longer sign in from now, and everything Rasikh holds about them is erased tonight. This cannot be undone.",
+    "withdrawSave": "Record the withdrawal",
+    "sure": "The parent has told the school, and I understand the data is erased"
   }
 }

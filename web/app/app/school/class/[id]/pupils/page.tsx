@@ -6,7 +6,7 @@
 import { use, useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
-import { TextArea, useWhen } from "@/components/ui/page";
+import { TextArea, Tick, useWhen } from "@/components/ui/page";
 import { useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import { schoolsApi, type ClassDetail, type SignIn } from "@/lib/schools";
@@ -82,6 +82,10 @@ export default function ClassPage({ params }: { params: Promise<{ id: string }> 
                   </button>
                 )}
               </span>
+              {klass.can_manage && !p.generated && (
+                <PaperConsent name={p.display_name} status={p.consent_status}
+                  onSave={(give, reference) => run(async () => { await schoolsApi.schoolConsent(p.id, give, reference); })} />
+              )}
             </li>
           ))}
         </ul>
@@ -127,6 +131,25 @@ export default function ClassPage({ params }: { params: Promise<{ id: string }> 
       <Teachers klass={klass} onChange={load} />
       <Link href={`/app/school/settings/class/${id}`} className="w-fit text-sm underline">{t("school.classSettings")}</Link>
     </div>
+  );
+}
+
+/** For a parent who signs on paper, or tells the school they have changed their mind. */
+function PaperConsent({ name, status, onSave }: { name: string; status: ClassDetail["pupils"][number]["consent_status"]; onSave: (give: boolean, reference: string | null) => Promise<void> }) {
+  const t = useT();
+  const [reference, setReference] = useState("");
+  const [sure, setSure] = useState(false);
+  const given = status === "given";
+  return (
+    <details className="w-full">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm underline">{t(given ? "paperConsent.withdraw" : "paperConsent.open", { name })}</summary>
+      <form className="flex flex-col gap-3 pb-3" onSubmit={(e) => { e.preventDefault(); void onSave(!given, given ? null : reference.trim()); }}>
+        <p className="text-sm text-muted-foreground">{t(given ? "paperConsent.withdrawHint" : "paperConsent.hint")}</p>
+        {!given && <Field label={t("paperConsent.reference")} required maxLength={80} value={reference} onChange={(e) => setReference(e.target.value)} />}
+        {given && <Tick label={t("paperConsent.sure")} checked={sure} onChange={setSure} />}
+        <Button type="submit" variant={given ? "danger" : undefined} className="w-fit" disabled={given ? !sure : !reference.trim()}>{t(given ? "paperConsent.withdrawSave" : "paperConsent.save")}</Button>
+      </form>
+    </details>
   );
 }
 

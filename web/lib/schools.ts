@@ -104,6 +104,8 @@ export const schoolsApi = {
   addPupils: (id: string, names: string[]) =>
     post<{ sign_ins: SignIn[] }>(`${S}/classes/${id}/pupils`, { names }, newKey("pupils")),
   leave: (pupil: string) => post(`${S}/pupils/${pupil}/leave`),
+  /** A school admin records a signed paper form, or that a parent has withdrawn. */
+  schoolConsent: (pupil: string, give: boolean, reference: string | null) => put<{ consent_status: ConsentStatus }>(`${S}/pupils/${pupil}/consent`, { give, reference }),
   parentConsent: (pupil: string, give: boolean) => put<{ consent_status: ConsentStatus }>(`${S}/children/${pupil}/consent`, { give }),
   joinCode: (id: string) => post<{ code: string; expires_at: string }>(`${S}/classes/${id}/join-codes`, undefined, newKey("code")),
   revokeCodes: (id: string) => api<{ revoked: number }>("DELETE", `${S}/classes/${id}/join-codes`),
