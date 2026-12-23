@@ -12,6 +12,7 @@ import { Card, ErrorNote, Field } from "@/components/ui";
 import { Btn, LiveStatus, Segmented } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
+import { TagPicker } from "@/components/tag-picker";
 import { camelKey } from "@/lib/ai";
 import {
   draftOf, studioApi,
@@ -248,6 +249,15 @@ export function LessonEditor({ org, lessonId }: { org: string; lessonId: string 
           <>
             <h2 className="mb-2 font-semibold text-heading">{t("b2.studio.standards", { n: view.standards.length, max: 20 })}</h2>
             <ul className="text-sm">{view.standards.map((s) => <li key={s.id}><span dir="ltr" className="font-mono text-xs">{s.code}</span> {locale === "en" ? s.text_en ?? s.text_ar : s.text_ar ?? s.text_en}</li>)}</ul>
+          </>
+        )}
+      </Card>
+
+      <Card>
+        {editable ? <TagPicker chosen={draft.cross_tags} onChange={(cross_tags) => edit({ cross_tags })} /> : (
+          <>
+            <h2 className="mb-2 font-semibold text-heading">{t("b2.tags.title")}</h2>
+            <p className="text-sm">{view.cross_tags.map((c) => (locale === "en" ? c.name_en : c.name_ar)).join(t("common.listJoin")) || t("b2.tags.none")}</p>
           </>
         )}
       </Card>

@@ -11,6 +11,7 @@ import { Btn, LiveStatus } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { when } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
+import { TagPicker } from "@/components/tag-picker";
 import { camelKey } from "@/lib/ai";
 import { LESSON_SUBJECTS, StandardsPicker } from "@/components/lesson-studio";
 import {
@@ -258,6 +259,7 @@ function ResourceDetail({ r, org, folders, act, onError }: {
   const [gmin, setGmin] = useState<number | "">(r.grade_min ?? "");
   const [gmax, setGmax] = useState<number | "">(r.grade_max ?? "");
   const [std, setStd] = useState(r.standards.map((s) => s.id));
+  const [tags, setTags] = useState(r.cross_tags.map((c) => c.code));
   const [visible, setVisible] = useState(r.pupil_visible);
   const [note, setNote] = useState("");
   const [nextUrl, setNextUrl] = useState("");
@@ -285,7 +287,7 @@ function ResourceDetail({ r, org, folders, act, onError }: {
         void act(async () => libraryApi.setDetails(r.id, {
           title, language: r.language, description: description || null, subject: subject || null,
           grade_min: gmin === "" ? null : gmin, grade_max: gmax === "" ? null : gmax, standard_ids: std,
-          cross_tags: r.cross_tags.map((c) => c.code), pupil_visible: visible }), t("b2.saved"));
+          cross_tags: tags, pupil_visible: visible }), t("b2.saved"));
       }}>
         <h3 className="font-semibold text-heading">{t("b2.library.details")}</h3>
         <Field label={t("b2.resources.linkTitle")} required maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -313,6 +315,7 @@ function ResourceDetail({ r, org, folders, act, onError }: {
           </label>
         </div>
         {subject && gmin !== "" && <StandardsPicker org={org} subject={subject} grade={gmin} chosen={std} onChange={setStd} max={20} />}
+        <TagPicker chosen={tags} onChange={setTags} />
         <Btn type="submit" className="w-fit">{t("b2.studio.save")}</Btn>
       </form>
 

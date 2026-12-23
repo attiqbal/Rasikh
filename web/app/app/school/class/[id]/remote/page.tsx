@@ -13,6 +13,8 @@ import { Note, day } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
 import { AddSession, ReturnPlan, SessionTools } from "@/components/closure-sessions";
 import { RecapEditor } from "@/components/closure-recap";
+import { ClassPages } from "@/components/pack-work";
+import { schoolsApi, type ClassDetail } from "@/lib/schools";
 import { continuityApi, hhmm, span, type Pack, type Reach, type RemoteSession } from "@/lib/continuity";
 
 export default function RemoteClass({ params }: { params: Promise<{ id: string }> }) {
@@ -31,6 +33,8 @@ export default function RemoteClass({ params }: { params: Promise<{ id: string }
   const [since] = span(0, new Date(Date.now() - 7 * 86_400_000));
 
   const fail = useCallback((e: unknown) => setError(e instanceof ApiError && e.status === 404 ? t("rasikh.notFound") : t("rasikh.loadFailed")), [t]);
+  const [klass, setKlass] = useState<ClassDetail | null>(null);
+  useEffect(() => { schoolsApi.klass(id).then(setKlass, () => setKlass(null)); }, [id]);
   const load = useCallback(() => {
     continuityApi.timetable(id, since, end).then(setSessions, fail);
     continuityApi.reach(id).then(setReach, () => setReach(null));
@@ -115,6 +119,7 @@ export default function RemoteClass({ params }: { params: Promise<{ id: string }
               <button type="button" className="min-h-11 underline" onClick={() => open(p.id)}>
                 {t("b8.packs.item", { from: day(p.from_day, locale), to: day(p.to_day, locale), n: p.lessons })}
               </button>
+              {klass && <ClassPages pack={p.id} pupils={klass.pupils} />}
             </li>
           ))}
         </ul>

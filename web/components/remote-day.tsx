@@ -11,6 +11,7 @@ import { Btn, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { day } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
+import { SendPages } from "@/components/pack-work";
 import { continuityApi, hhmm, span, type Need, type Pack, type RemoteSession } from "@/lib/continuity";
 
 /** `pupil` is set when a parent does this for their child. */
@@ -85,6 +86,7 @@ export function RemoteDay({ cls, pupil }: { cls: string; pupil?: string }) {
                 <button type="button" className="min-h-11 underline" onClick={() => open(p.id)}>
                   {t("b8.packs.item", { from: day(p.from_day, locale), to: day(p.to_day, locale), n: p.lessons })}
                 </button>
+                <SendPages pack={p.id} pupil={pupil} />
               </li>
             ))}
           </ul>

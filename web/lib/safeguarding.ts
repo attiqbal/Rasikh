@@ -29,6 +29,7 @@ export type Stage = (typeof STAGES)[number];
 export type Escalation = { to: EscalateTo; to_person?: string; agency_key?: Agency; agency?: string; reference?: string; note: string };
 export type Opened = { person: string | null; at: string; why: string };
 export type Case = Row & {
+  excerpt_ref?: { kind: string; id: string } | null;
   summary: string; raised_by: string | null; outcome: Outcome | null; access: string; can_manage: boolean;
   chronology: { kind: string; at: string; by: string | null; note: string | null; data?: { stage?: Stage } }[];
   report_now: boolean; investigation: Stage[]; contacts: { key: string; phone: string }[]; about_person?: string | null;

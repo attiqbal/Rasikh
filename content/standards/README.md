@@ -62,6 +62,10 @@ University to redevelop the books in November 2023; no newer standards document 
 | `review` reasons | — | 22 standards where the Quran-verse font came out garbled or the two printed copies differ: proof-read these first. The text layer scrambles word order in places. |
 | `prerequisites` | unofficial_mapping | Rasikh's derivation; never a score. |
 
+Verses quoted in the PDF come out of its font as stray letters and signs.
+`tools/clean_islamic_verses.py` (run after the extraction) replaces each with ﴿…﴾ and never
+guesses the verse; the surah and verse numbers beside it say where to read it.
+
 Islamic education is compulsory for Muslim pupils in private schools, KG to Grade 12.
 
 ## Qatar History and Citizenship: tracked source gap (B2)

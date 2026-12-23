@@ -51,6 +51,16 @@ export type Criterion = {
   gap: boolean; school_level: number | null; school_judgement: string; school_actions: string;
 };
 
+export type EntryKind = "criterion_level" | "plan_section" | "checklist";
+export type ChecklistStatus = "in_place" | "in_progress" | "not_started" | "not_applicable";
+export const CHECKLIST_STATUSES: ChecklistStatus[] = ["in_place", "in_progress", "not_started", "not_applicable"];
+export type Entry = { kind: EntryKind; code: string; level: number | null; status: ChecklistStatus | null; text: string | null; revision: number };
+export type Entries = Json & {
+  plan_sections: { code: string; en: string; ar: string; drafted: boolean }[];
+  checklist: { code: string; en: string; ar: string; items: { code: string; en: string; ar: string }[] }[];
+  entries: Entry[];
+};
+
 export type Tracker = Json & {
   criteria: Criterion[];
   criteria_count: number;
@@ -81,6 +91,9 @@ export const evidenceApi = {
   tracker: (org: string, year: number) => get<Tracker>(`${E}/orgs/${org}/tracker?school_year=${year}`),
   packs: (org: string, year: number) => get<PackHeader[]>(`${E}/orgs/${org}/packs?school_year=${year}`),
   build: (org: string, year: number) => post<PackHeader>(`${E}/orgs/${org}/packs?school_year=${year}`, {}, newKey("pack")),
+  withdraw: (pack: string) => post<PackHeader>(`${E}/packs/${pack}/withdraw`),
+  saveEntry: (org: string, kind: EntryKind, code: string, body: { school_year: number; status?: ChecklistStatus; text?: string | null; revision: number }) =>
+    put<Entry>(`${E}/orgs/${org}/entries/${kind}/${code}`, body),
   packJsonUrl: (pack: string) => `/api/v1${E}/packs/${pack}`,
   packCsvUrl: (pack: string) => `/api/v1${E}/packs/${pack}/csv`,
   saveLevel: (org: string, code: string, body: { school_year: number; level: number; revision: number }) =>
@@ -91,7 +104,7 @@ export const evidenceApi = {
   confirmTranscript: (check: string, pupil: string, body: TranscriptIn) =>
     put<Transcript>(`${E}/checks/${check}/transcripts/${pupil}`, body),
   removeTranscript: (check: string, pupil: string) => api<void>("DELETE", `${E}/checks/${check}/transcripts/${pupil}`),
-  entries: (org: string, year: number) => get<Json & { entries: { kind: string; code: string; level: number | null; revision: number }[] }>(`${E}/orgs/${org}/entries?school_year=${year}`),
+  entries: (org: string, year: number) => get<Entries>(`${E}/orgs/${org}/entries?school_year=${year}`),
 };
 
 /** One key per check form in this tab, so a double tap or a retry records one check. */

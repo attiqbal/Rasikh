@@ -978,6 +978,13 @@ class LearningLoopService:
         c = self._require_pupil(pupil_id, class_id)
         return self._active_focus(c.organisation_id, pupil_id, subject)
 
+    def pupil_focus(self, actor_id: UUID, class_id: UUID, pupil_id: UUID,
+                    subject: str) -> list[FocusStandard]:
+        """Staff: the pupil's current focus in one subject."""
+        c = self._require_staff(actor_id, class_id)
+        self._require_pupil(pupil_id, class_id)
+        return self._active_focus(c.organisation_id, pupil_id, subject)
+
     def set_focus(self, actor_id: UUID, class_id: UUID, pupil_id: UUID,
                   standard_ids: Sequence[UUID], now: datetime,
                   subject: str | None = None) -> list[FocusStandard]:
@@ -1196,6 +1203,16 @@ class LearningLoopService:
         self.db.add(t)
         self.db.flush()
         return t
+
+    def pupil_track(self, actor_id: UUID, class_id: UUID, pupil_id: UUID,
+                    subject: str) -> tuple[TrackChange | None, str]:
+        """Staff: the pupil's current track in a subject and the school's "tracks offered"
+        setting (both | native | additional)."""
+        c = self._require_staff(actor_id, class_id)
+        self._require_pupil(pupil_id, class_id)
+        return (self.current_track(c.organisation_id, pupil_id, subject),
+                str(self.setting("loop.arabic_tracks_offered",
+                                 self.directory.scope_chain(class_id))))
 
     def current_track(self, organisation_id: UUID, pupil_id: UUID,
                       subject: str) -> TrackChange | None:

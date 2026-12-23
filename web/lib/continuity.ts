@@ -27,6 +27,8 @@ export type ReachRow = {
 export type Reach = { closure: string | null; day: string; late?: boolean; pupils: ReachRow[] };
 export type Pack = { id: string; from_day: string; to_day: string; language: "ar" | "en" | "both"; lessons: number; size_bytes: number };
 
+export type PackPage = { item_key: string; version: number; work_format: string; synced_at: string; url: string };
+
 export type ReturnSummary = {
   school_days: number; standards: { framework_id: string; standard_code: string }[];
   pupils: { pupil_id: string; name: string; reached_days: number; needs: Need[]; catch_up: boolean }[];
@@ -39,6 +41,8 @@ export const continuityApi = {
   declare: (org: string, body: { starts_on: string; ends_on: string; reason: Reason; class_ids: string[] }) =>
     post<Closure>(`${C}/schools/${org}/closures`, body, newKey("closure")),
   end: (id: string) => post<Closure>(`${C}/closures/${id}/end`),
+  raiseFlags: (id: string) => post<{ raised: number }>(`${C}/closures/${id}/raise-flags`),
+  flag: (id: string) => get<{ starts_on: string; reason: Reason; unreached_school_days: number; raised_at: string }>(`${C}/flags/${id}`),
   timetable: (cls: string, start: string, end: string, pupil?: string) =>
     get<RemoteSession[]>(`${C}/classes/${cls}/timetable?start=${start}&end=${end}&${q(pupil)}`),
   closure: (cls: string, pupil?: string) => get<{ closure: { reason: Reason; starts_on: string; ends_on: string } | null; returning_from?: string | null }>(`${C}/classes/${cls}/closure?${q(pupil)}`),
@@ -56,6 +60,9 @@ export const continuityApi = {
   buildPack: (cls: string, body: { start: string; end: string; language: "ar" | "en" | "both" }) =>
     post<Pack>(`${C}/classes/${cls}/packs`, body, newKey("pack")),
   packLink: (pack: string, pupil?: string) => get<{ url: string }>(`${C}/packs/${pack}/link?${q(pupil)}`),
+  sendWork: (pack: string, items: { item_key: string; base_version: number; data_base64: string; work_format: "photo"; content_type: "image/jpeg"; client_saved_at: string }[], pupil?: string) =>
+    post<{ item_key: string; status: "saved" | "unchanged" | "conflict"; version: number }[]>(`${C}/packs/${pack}/work?${q(pupil)}`, { items }),
+  work: (pack: string, pupil: string) => get<PackPage[]>(`${C}/packs/${pack}/work/${pupil}`),
   setRecap: (session: string, text: string | null) => put<RemoteSession>(`${C}/sessions/${session}/recap`, { text }),
   join: (meeting: string, pupil?: string) => post<{ url: string }>(`/meetings/meetings/${meeting}/join?${q(pupil)}`),
 };

@@ -2,7 +2,7 @@
 // plain node): the open synthetic demo, and an authority's own releases.
 
 import { get, post } from "@/lib/api";
-import type { Overview, RegionView, ReleaseHeader } from "@/lib/national";
+import type { Figure, Overview, RegionView, ReleaseHeader } from "@/lib/national";
 
 const calls = (base: string) => ({
   releases: () => get<{ releases: ReleaseHeader[] }>(`${base}/releases`),
@@ -14,3 +14,6 @@ export const nationalDemo: NationalCalls = calls("/national/demo");
 export const nationalReal: NationalCalls = calls("/national");
 export const takeRelease = (body: { nation_id: string; subject: string; school_year: number; period_seq: number; client_key: string }) =>
   post<{ id: string; version: number }>("/national/releases", body);
+/** For a school's leaders: the country, schools with the same curriculum and their own region. */
+export const benchmark = (org: string, subject: string, year: number, period: number) =>
+  get<{ release: ReleaseHeader; figures: Figure[] }>(`/national/benchmark/${org}?subject=${subject}&school_year=${year}&period_seq=${period}`);

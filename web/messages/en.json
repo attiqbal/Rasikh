@@ -14,7 +14,8 @@
     "minutes": "{n} min",
     "brand": "Rasikh",
     "brandBoth": "راسخ Rasikh",
-    "listJoin": ", "
+    "listJoin": ", ",
+    "cancel": "Cancel"
   },
   "nav": {
     "helpShort": "Help",
@@ -3446,6 +3447,11 @@
       "tries": "{n} tries",
       "teacherTitle": "Letter practice",
       "teacherNote": "The latest try of each letter, for you to see how pupils form them. Nothing is scored."
+    },
+    "tags": {
+      "title": "Competencies",
+      "none": "None chosen",
+      "intro": "Choose up to {n} that this really teaches. They label teaching material and never score a pupil."
     }
   },
   "b11": {
@@ -3749,7 +3755,8 @@
         "notYet": "Not yet",
         "growing": "Growing",
         "secure": "Secure"
-      }
+      },
+      "childTitle": "What your child has secured"
     },
     "gradesTitle": "{name}: grades",
     "competencies": {
@@ -4275,7 +4282,11 @@
       "status": {
         "built": "built",
         "withdrawn": "withdrawn"
-      }
+      },
+      "withdraw": "Withdraw",
+      "withdrawOne": "Withdraw version {version}",
+      "withdrawSure": "Withdraw version {version}? It stays on record, marked as withdrawn.",
+      "withdrawn": "Version {version} withdrawn."
     },
     "levels": {
       "l1": "1 Ineffective",
@@ -4375,7 +4386,12 @@
       "reason": "Reason",
       "whatHappens": "Families get an urgent notice, teachers get the remote timetable, and live lessons get a meeting link where the school has a provider connected.",
       "switchOn": "Switch on closure mode",
-      "past": "Past closures"
+      "past": "Past closures",
+      "checkReach": "Check who has not been reached",
+      "checkReachHint": "Rasikh does this every night. A pupil nobody has reached for several school days is passed to the welfare team.",
+      "raisedNone": "Nobody new needs to be passed to the welfare team.",
+      "raised": "Passed to the welfare team: {n}",
+      "flag": "Not reached for {n} school days during the closure that began on {date} ({reason})."
     },
     "reason": {
       "weather": "Weather",
@@ -4916,6 +4932,31 @@
       "skip": "Take off route",
       "confirm": "Confirm secure",
       "clear": "Undo my change"
+    },
+    "focus": {
+      "title": "This week's focus",
+      "intro": "Up to {n} standards for this pupil to work on first. The pupil sees them on their page.",
+      "none": "No focus chosen in this subject yet.",
+      "byTeacher": "chosen by the teacher",
+      "byRasikh": "suggested from the last check",
+      "change": "Change the focus",
+      "save": "Save the focus"
+    },
+    "track": {
+      "title": "Arabic track",
+      "native": "Arabic for native speakers",
+      "additional": "Arabic as an additional language",
+      "none": "No track recorded yet.",
+      "change": "Record the track",
+      "reason": "Why? (parents can be told this)",
+      "save": "Save the track"
+    },
+    "changes": {
+      "title": "Changes to this route",
+      "pin": "Made a next step",
+      "skip": "Taken off the route",
+      "confirm": "Confirmed as secure",
+      "clear": "Change undone"
     }
   },
   "b9p": {
@@ -5645,7 +5686,8 @@
     "kindsHint": "For example names, marks, support plans.",
     "people": "People affected, if known",
     "schoolsAffected": "Schools affected",
-    "saveBreach": "Record incident"
+    "saveBreach": "Record incident",
+    "standardsTitle": "Standards"
   },
   "badges": {
     "title": "Badges",
@@ -5882,5 +5924,182 @@
     "parentTitle": "Recording your child reading",
     "parentIntro": "The school may record short readings so the teacher can listen again. Only your child's teachers hear them, they are never sent to an AI, and they are deleted after a few weeks. If you say no, nothing changes for your child.",
     "parentYes": "The school may record my child reading"
+  },
+  "readiness": {
+    "title": "After school: readiness and pathways",
+    "intro": "What teacher-supervised checks show so far, and where each route can lead.",
+    "classTitle": "Readiness and tracks",
+    "classIntro": "Which standards the class still needs before the certificate, from supervised checks only.",
+    "note": "This is guidance from supervised checks. It does not predict a certificate result, and it closes no route.",
+    "later": "This page opens in a later grade.",
+    "classLater": "Readiness guidance starts in a later grade. Tracks can be recorded now.",
+    "yourTrack": "Track: {track}",
+    "noTrack": "The school has not recorded a track yet, so only the standards every track shares are counted.",
+    "noStandards": "No standards are loaded for these grades yet.",
+    "track": {
+      "scientific": "Scientific",
+      "humanities": "Humanities",
+      "technological": "Technological"
+    },
+    "trackNone": "No track recorded",
+    "tracks": "Tracks",
+    "tracksIntro": "Record the track each pupil and family chose. The choice is theirs.",
+    "record": "Record track",
+    "recordFor": "Record the track of {name}",
+    "trackLabel": "Track",
+    "reason": "Note, such as the family's choice at enrolment",
+    "saveTrack": "Save track",
+    "guidance": {
+      "notEnoughEvidence": "Not enough checked yet to say.",
+      "secureSoFar": "Everything checked so far is secure.",
+      "mostlySecure": "Most of what was checked is secure.",
+      "needsSupport": "Several standards still need work."
+    },
+    "counts": "{secure} of {total} secure, {working} still being worked on, {unchecked} not clearly checked yet",
+    "next": "What to do next",
+    "why": {
+      "workingTowards": "Work on this first",
+      "planACheck": "Ask for a check on this"
+    },
+    "interests": "Pathways that interest me",
+    "interestsHint": "Choose up to {n} to read about. This decides nothing.",
+    "saveInterests": "Save my choices",
+    "saved": "Saved.",
+    "helps": "School subjects that matter most: {subjects}",
+    "opensFrom": "Usually opens from: {tracks}",
+    "bars": "Published entry requirements",
+    "average": "{n}% school average",
+    "notConfirmed": "not confirmed",
+    "bridges": "Another way in",
+    "certificate": "About the certificate",
+    "asOf": "Published information as seen on {date}. Check the source before you decide.",
+    "stem": "Science, technology and maths routes",
+    "secured": "{subject}: {n} of {total} Grade {grade} standards secure in supervised checks",
+    "classFocus": "What the class needs most",
+    "classFocusNone": "No standard is showing as needing work yet.",
+    "pupilsNeed": "Pupils still working on it: {n}",
+    "pupils": "Pupil by pupil"
+  },
+  "evidenceEntries": {
+    "plan": "School educational plan",
+    "planIntro": "Write each section in the school's own words. Section titles follow a published ministry template; Rasikh sends nothing to the ministry.",
+    "written": "written",
+    "drafted": "Rasikh has figures for this",
+    "empty": "not written yet",
+    "schoolWords": "The school's words",
+    "draftedHint": "The figures Rasikh holds for this section are added when you build the pack.",
+    "save": "Save",
+    "saved": "Saved.",
+    "leadersOnly": "Only school leaders can write here.",
+    "checklist": "Self-review checklist",
+    "checklistIntro": "For the school's own use, based on the published themes of the ministry's guide for private schools. It is not the ministry's checklist or an inspection result.",
+    "status": "Where we are",
+    "notAnswered": "Choose",
+    "is": {
+      "inPlace": "In place",
+      "inProgress": "In progress",
+      "notStarted": "Not started",
+      "notApplicable": "Does not apply"
+    },
+    "addNote": "Add a note",
+    "seeNote": "See or change the note",
+    "note": "Note: what is in place, and where to find it"
+  },
+  "packWork": {
+    "send": "Send photos of my finished pages",
+    "sendChild": "Send photos of finished pages",
+    "sending": "Sending…",
+    "sent": "Pages sent to the teacher: {n}",
+    "failed": "That did not work. Check your connection and try again.",
+    "seeMine": "See pages already sent",
+    "none": "No pages sent yet.",
+    "page": "Page {n}",
+    "whose": "Pages sent in by",
+    "choose": "Choose a pupil"
+  },
+  "benchmark": {
+    "title": "How the country is doing",
+    "intro": "Figures the education authority has published for the country, schools with your curriculum and your region. No other school is named.",
+    "none": "The education authority has not published figures for this subject and year yet.",
+    "nation": "Whole country",
+    "curriculum": "Schools with the same curriculum",
+    "region": "Your region",
+    "allGrades": "All grades",
+    "hidden": "too few pupils or schools to show",
+    "reaching": "{share} of pupils reach the standard (likely {lo} to {hi}), schools: {schools}"
+  },
+  "standardsAdmin": {
+    "intro": "Every set of standards in Rasikh, how many have published questions, and a copy in the open CASE format.",
+    "ai": "Artificial intelligence",
+    "provenance": {
+      "official": "Official",
+      "placeholder": "Placeholder, not official",
+      "unofficialMapping": "Unofficial, mapped by Rasikh"
+    },
+    "coverage": "See questions by grade",
+    "download": "Download (CASE)",
+    "grade": "Grade",
+    "gradeN": "Grade {g}",
+    "standards": "Standards",
+    "withQuestions": "With published questions",
+    "stream": {
+      "literary": "Humanities",
+      "scientific": "Scientific",
+      "technical": "Technological"
+    }
+  },
+  "aiUse": {
+    "title": "How Rasikh uses AI",
+    "intro": "Every feature that uses AI, what it is given, and who stays in charge.",
+    "back": "Back to privacy",
+    "rules": "The rules for all of them",
+    "rule": {
+      "never": "AI is never sent a pupil's name, school, class, marks or other pupils' work.",
+      "decides": "AI never decides a mark, a level, a pathway or what a pupil may open.",
+      "checked": "Fixed checks run on every reply before anyone sees it.",
+      "off": "The authority, the school and the teacher can each switch it off."
+    },
+    "what": "What it does",
+    "who": "Who can use it",
+    "sent": "What the AI is given",
+    "control": "Who is in charge",
+    "notice": "The label people see with it",
+    "feature": {
+      "taskTutor": {
+        "name": "Hints in a task",
+        "what": "Gives one hint at a time in a task the teacher set, never the answer.",
+        "who": "Pupils old enough under the authority's rule, where their teacher allows it.",
+        "sent": "The task, the standard, the teacher's own hints, the grade and language, and the pupil's short note with names hidden.",
+        "control": "The teacher switches it on for each class and task, and can read every hint."
+      },
+      "askLesson": {
+        "name": "Questions about a lesson",
+        "what": "Answers a question using only the lesson the teacher released, and quotes the part it used.",
+        "who": "Pupils old enough under the authority's rule, where their teacher allows it.",
+        "sent": "The lesson text pupils can see, the grade and language, and the question with names hidden.",
+        "control": "The teacher allows it for each class and can read the questions and answers."
+      },
+      "copilot": {
+        "name": "Drafts for teachers",
+        "what": "Drafts lesson plans, tasks at different levels and weekly family messages for a teacher to edit.",
+        "who": "Teachers.",
+        "sent": "The kind of draft, the standard, the grade, subject and language, and the teacher's notes with names hidden.",
+        "control": "Nothing reaches a pupil or parent until the teacher has read it and used it."
+      },
+      "feedbackDrafts": {
+        "name": "Feedback drafts",
+        "what": "Drafts feedback on a pupil's writing for the teacher to edit and release.",
+        "who": "Teachers. Pupils and parents see only what the teacher releases.",
+        "sent": "The task, the success criteria, the grade, subject and language, and the pupil's writing with names hidden.",
+        "control": "The teacher asks for it on each piece of work and decides every word that is released."
+      },
+      "studySpace": {
+        "name": "Study notebooks",
+        "what": "Answers questions and makes study guides, flashcards and practice questions from sources the teacher chose, showing where each point came from.",
+        "who": "Pupils old enough under the authority's rule, in notebooks their teacher shared, and class staff.",
+        "sent": "Passages from the notebook's sources, the grade and language, and the question and the two before it with names hidden.",
+        "control": "The teacher builds and shares the notebook, allows AI for the class and can read pupils' questions."
+      }
+    }
   }
 }

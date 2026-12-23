@@ -319,3 +319,13 @@ def test_every_mini_lesson_outline_has_words_in_both_languages() -> None:
         for key in set(OUTLINE.values()):
             first, *rest = key.removeprefix("profile.outline.").split("_")
             assert words[first + "".join(w.title() for w in rest)]
+
+
+def test_no_islamic_standard_shows_a_verse_as_stray_letters() -> None:
+    """The PDF's verse font comes out as Latin letters and signs. Such a run is taken out, never
+    rebuilt: a wrong verse would be far worse than none (tools/clean_islamic_verses.py)."""
+    data = json.loads((CONTENT / "qa-islamic-moehe-2012.json").read_text(encoding="utf-8"))
+    texts = [t for s in data["standards"]
+             for t in (s["text_ar"], *(o["text_ar"] for o in s["outcomes"]))]
+    assert not [t for t in texts if re.search(r"[A-Za-z]", t)]
+    assert sum("﴿…﴾" in t for t in texts) == 38
