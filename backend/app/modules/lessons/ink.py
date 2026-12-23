@@ -34,7 +34,7 @@ from app.modules.library.access import NotFound, Refused
 from app.modules.tenancy.query import scoped
 
 INK_FORMAT = "rasikh.ink/v1"
-INK_TYPE = "application/vnd.rasikh.ink+json"
+INK_TYPE = cfiles.INK_TYPE
 PUPIL_INK_MAX_BYTES = 400_000
 LIVE_INK_MAX_BYTES = 200_000
 MAX_STROKES = 4000

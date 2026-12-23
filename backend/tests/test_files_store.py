@@ -9,7 +9,13 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from app.config import Settings
-from app.modules.contracts.files import FileError, FileNotFound, FileScope
+from app.modules.contracts.files import (
+    INK_TYPE,
+    LESSON_PACK_TYPE,
+    FileError,
+    FileNotFound,
+    FileScope,
+)
 from app.modules.files import backends
 from app.modules.files.backends import LocalDisk, ResidencyError, S3Compatible
 from app.modules.files.service import DbFileStore, clean_filename
@@ -42,7 +48,7 @@ def test_production_refuses_storage_outside_doha() -> None:
 
 def test_store_rules(session: Session, tmp_path: Path) -> None:
     org = _org(session)
-    store = DbFileStore(session, LocalDisk(str(tmp_path), "", "k"))
+    store = DbFileStore(session, LocalDisk(str(tmp_path)))
     f = store.put(organisation_id=org, owner_id=None, filename="sheet.pdf",
                   content_type="application/pdf; charset=binary", data=b"%PDF-1",
                   scope=FileScope.CLASS, purpose="b2.resource", retention_days=30)
@@ -56,6 +62,10 @@ def test_store_rules(session: Session, tmp_path: Path) -> None:
         with pytest.raises(FileError):
             store.put(organisation_id=org, owner_id=None, filename="x", content_type=ctype,
                       data=b"<x>", scope=FileScope.CLASS, purpose="b2.resource")
+    for ctype in (INK_TYPE, LESSON_PACK_TYPE, "application/json"):  # what Rasikh itself saves
+        assert store.put(organisation_id=org, owner_id=None, filename="x", content_type=ctype,
+                         data=b"{}", scope=FileScope.CLASS,
+                         purpose="b2.resource").content_type == ctype
     with pytest.raises(FileNotFound):
         store.get(f.id, organisation_id=uuid.uuid4())
     assert store.delete(f.id, organisation_id=uuid.uuid4(), actor_id=None) is False
@@ -73,7 +83,7 @@ def test_clean_filename_keeps_arabic_and_drops_paths() -> None:
 def test_local_signed_link_downloads_once_signed_and_not_after_tampering(
         client: TestClient, session: Session, tmp_path: Path,
         monkeypatch: pytest.MonkeyPatch) -> None:
-    disk = LocalDisk(str(tmp_path), "", backends.DEV_SIGNING_KEY)
+    disk = LocalDisk(str(tmp_path))
     import app.modules.files.api as files_api
     monkeypatch.setattr(files_api, "backend", lambda: disk)
     org = _org(session)
@@ -86,9 +96,26 @@ def test_local_signed_link_downloads_once_signed_and_not_after_tampering(
     assert r.headers["content-disposition"].startswith("attachment")
     assert "sandbox" in r.headers["content-security-policy"]
     assert client.get(url.replace("sig=", "sig=0")).status_code == 404
+    # Safari asks for sound and video a range at a time.
+    part = client.get(url, headers={"Range": "bytes=1-2"})
+    assert part.status_code == 206 and part.content == b"el"
+    assert part.headers["content-range"] == "bytes 1-2/5"
+    assert client.get(url, headers={"Range": "bytes=3-"}).content == b"lo"
+    assert client.get(url, headers={"Range": "bytes=-2"}).content == b"lo"
+    assert client.get(url, headers={"Range": "bytes=9-"}).status_code == 416
 
 
-def test_s3_requests_are_sigv4_signed_and_links_expire() -> None:
+def test_links_never_point_at_the_bucket_and_production_has_its_own_key() -> None:
+    prod = Settings(env="production", files_backend="s3", files_secret_key="bucket-secret")  # noqa: S106
+    key = backends.link_key(prod)
+    assert key not in (backends.DEV_SIGNING_KEY, "bucket-secret")
+    link = backends.download_link(key, uuid.uuid4(), 300, "واجب.pdf")
+    assert link.startswith("/api/v1/files/")
+    with pytest.raises(RuntimeError):
+        backends.link_key(Settings(env="production"))
+
+
+def test_s3_requests_are_sigv4_signed() -> None:
     seen: list[httpx.Request] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -102,6 +129,3 @@ def test_s3_requests_are_sigv4_signed_and_links_expire() -> None:
     auth = seen[0].headers["authorization"]
     assert auth.startswith("AWS4-HMAC-SHA256 Credential=GOOGKEY/")
     assert "/me-central1/s3/aws4_request" in auth and "authorization" not in auth.lower()[30:]
-    url = s3.signed_url("org/abc", uuid.uuid4(), 300, "واجب.pdf")
-    assert "X-Amz-Expires=300" in url and "X-Amz-Signature=" in url
-    assert url.startswith("https://storage.googleapis.com/rasikh-files/org/abc?")

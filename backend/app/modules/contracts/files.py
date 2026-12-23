@@ -34,6 +34,32 @@ if TYPE_CHECKING:
 MAX_BYTES = 50 * 1024 * 1024  # one upload; larger needs a streaming upload (not in B0)
 SIGNED_URL_SECONDS = 300
 
+INK_TYPE = "application/vnd.rasikh.ink+json"  # B12 pen strokes
+# A page Rasikh wrote itself (escaped). No browser knows the type, so it is always downloaded
+# under its .html name and never runs on our own address.
+LESSON_PACK_TYPE = "application/vnd.rasikh.lesson-pack"
+# Types a browser will not run as a page. HTML, SVG, XML and scripts are refused (stored XSS).
+ALLOWED_TYPES = frozenset({
+    "application/pdf", "text/plain", "text/csv", "application/json",
+    "image/png", "image/jpeg", "image/webp", "image/gif", "image/heic",
+    "audio/mpeg", "audio/mp4", "audio/webm", "audio/ogg", "audio/wav",
+    "video/mp4", "video/webm",
+    "application/msword", "application/vnd.ms-excel", "application/vnd.ms-powerpoint",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "application/zip",  # QTI and roster files
+    INK_TYPE, LESSON_PACK_TYPE,
+})
+
+
+def allowed_type(content_type: str) -> str:
+    """The type without its parameters, or `FileError`. Every store uses this one check."""
+    ctype = content_type.split(";")[0].strip().lower()
+    if ctype not in ALLOWED_TYPES:
+        raise FileError("this kind of file is not accepted")
+    return ctype
+
 
 class FileScope(StrEnum):
     """Who the owning module may show the file to. A hint for that module's checks and for the

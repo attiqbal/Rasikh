@@ -54,7 +54,7 @@ def test_every_pupil_table_is_in_export_and_erase() -> None:
 
 @pytest.fixture
 def blobs(tmp_path: Path) -> LocalDisk:
-    return LocalDisk(str(tmp_path), "", "test-key")
+    return LocalDisk(str(tmp_path))
 
 
 def _school(session: Session) -> tuple[schools.Organisation, schools.SchoolClass]:

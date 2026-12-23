@@ -31,7 +31,7 @@ export function ReviewAnswers({ question: q, yours, correct }: { question: Quest
           {part.label && <p className="font-medium text-heading">{part.label}</p>}
           <ul className="flex flex-col gap-1">
             {part.options.map((o) => (
-              <li key={o.code} className={`flex items-start gap-2 rounded-sm px-2 py-1 ${o.right ? "bg-muted font-semibold" : ""}`}>
+              <li key={o.code} className={`flex items-start gap-2 rounded-md px-2 py-1 ${o.right ? "bg-muted font-semibold" : ""}`}>
                 <span className="w-5 shrink-0 font-semibold">{o.code}</span>
                 <RichText text={o.text} math={math} inline className="flex-1" />
                 {(o.yours || o.right) && (

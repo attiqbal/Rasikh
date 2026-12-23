@@ -49,7 +49,7 @@ export function StandardsPicker({ org, subject, grade, chosen, onChange, max = 5
         : rows.length === 0 ? <p className="text-sm text-muted-foreground">{t("b2.studio.noStandards")}</p> : (
           <>
             <Field label={t("b2.studio.findStandard")} value={q} onChange={(e) => setQ(e.target.value)} />
-            <ul className="max-h-72 overflow-y-auto rounded-sm border border-border p-2">
+            <ul className="max-h-72 overflow-y-auto rounded-md border border-border p-2">
               {shown.slice(0, 200).map((s) => {
                 const on = chosen.includes(s.id);
                 return (

@@ -43,7 +43,7 @@ from app.modules.continuity.models import (
 )
 from app.modules.continuity.ports import LESSONS, TIMETABLE
 from app.modules.contracts import notify, safeguarding
-from app.modules.contracts.files import FileScope, file_store
+from app.modules.contracts.files import LESSON_PACK_TYPE, FileScope, file_store
 from app.modules.contracts.privacy import log_access
 from app.modules.contracts.standards_tags import StandardTag, tag_object
 from app.modules.learning_loop.wellbeing import SCHOOL_TZ
@@ -640,7 +640,7 @@ class ContinuityService:
         f = file_store(self.db).put(
             organisation_id=c.organisation_id, owner_id=actor_id,
             filename=f"rasikh-lessons-{start.isoformat()}-{end.isoformat()}.html",
-            content_type="text/html", data=pack.html, scope=FileScope.CLASS,
+            content_type=LESSON_PACK_TYPE, data=pack.html, scope=FileScope.CLASS,
             purpose="b8.lesson_pack")
         closure = self.active_for(class_id, start)
         row = LessonPack(organisation_id=c.organisation_id, class_id=class_id,

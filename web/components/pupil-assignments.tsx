@@ -128,7 +128,7 @@ function Task({ task, labels, onChange }: { task: MyAssignment; labels: Labels; 
       {task.criteria && <Criteria criteria={task.criteria} levels={feedback?.at(-1)?.levels ?? null} />}
       {task.required_input && <p className="text-sm text-muted-foreground">{t("b3.pupil.required", { input: t(`b3.input.${task.required_input}`) })}</p>}
       <ErrorNote message={error} />
-      {note && <p role="status" className="text-sm">{note}</p>}
+      {note && !(handedIn && !again && note === t("b3.pupil.handedIn")) && <p role="status" className="text-sm">{note}</p>}
       {handedIn && !again ? (
         <>
           <p className="text-sm text-muted-foreground">{task.submission?.late ? t("b3.pupil.handedInLate") : t("b3.pupil.handedIn")}</p>
@@ -190,7 +190,7 @@ function FeedbackView({ feedback, onAnswered }: { feedback: Feedback; onAnswered
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-sm border border-border p-3">
+    <div className="flex flex-col gap-2 rounded-md border border-border p-3">
       <p className="font-medium text-heading">{t("b3.pupil.feedback")}</p>
       {feedback.comment && <p className="whitespace-pre-wrap">{feedback.comment}</p>}
       <TeacherMedia feedback={feedback} />

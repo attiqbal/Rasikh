@@ -34,4 +34,4 @@ HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=5 \
 # Migrations run on every start (single server, single API container), then the API.
 # --proxy-headers: the real visitor IP comes from Caddy (used for rate limits). The API port is
 # never published outside the private Docker network, so trusting the forwarded header is safe.
-CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2 --proxy-headers --forwarded-allow-ips='*' --no-server-header"]
+CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2 --proxy-headers --forwarded-allow-ips='*' --no-server-header --no-access-log"]

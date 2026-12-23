@@ -35,9 +35,9 @@ function ItemCard({ i, view, act, name }: { i: PortfolioItem; view: "family" | "
       {i.file_url && (i.kind === "photo" ? (
         // The address is signed and short-lived, so the image optimiser cannot fetch it.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={i.file_url} alt={i.caption ?? kind} className="mt-3 max-h-80 w-full rounded-sm object-contain" />
+        <img src={i.file_url} alt={i.caption ?? kind} className="mt-3 max-h-80 w-full rounded-md object-contain" />
       ) : i.kind === "audio" ? <audio controls src={i.file_url} className="mt-3 w-full" />
-        : i.kind === "video" ? <video controls src={i.file_url} className="mt-3 w-full rounded-sm" />
+        : i.kind === "video" ? <video controls src={i.file_url} className="mt-3 w-full rounded-md" />
         : <a href={i.file_url} className="mt-3 inline-flex min-h-11 items-center underline">{t("b5.portfolio.openFile")}</a>)}
       {i.caption && <p dir="auto" lang={i.caption_language ?? undefined} className="mt-3 whitespace-pre-line text-heading">{i.caption}</p>}
       {i.waiting && <p className="mt-2 text-sm">{t("b5.portfolio.waiting")}</p>}

@@ -25,22 +25,11 @@ from app.modules.contracts.files import (
     FileNotFound,
     FileScope,
     StoredFile,
+    allowed_type,
 )
-from app.modules.files.backends import BlobBackend, build_backend
+from app.modules.files.backends import BlobBackend, build_backend, download_link, link_key
 from app.modules.files.models import StoredObject
 
-# Types a browser will not run as a page. HTML, SVG, XML and scripts are refused (stored XSS).
-ALLOWED_TYPES = frozenset({
-    "application/pdf", "text/plain", "text/csv",
-    "image/png", "image/jpeg", "image/webp", "image/gif", "image/heic",
-    "audio/mpeg", "audio/mp4", "audio/webm", "audio/ogg", "audio/wav",
-    "video/mp4", "video/webm",
-    "application/msword", "application/vnd.ms-excel", "application/vnd.ms-powerpoint",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-    "application/zip",  # QTI and offline lesson packs
-})
 PURPOSE_RE = re.compile(r"^[a-z0-9]+\.[a-z0-9_]+$")
 MAX_SIGNED_URL_SECONDS = 3600
 
@@ -86,9 +75,7 @@ class DbFileStore:
             raise FileError("empty file")
         if len(data) > MAX_BYTES:
             raise FileError("file too large")
-        ctype = content_type.split(";")[0].strip().lower()
-        if ctype not in ALLOWED_TYPES:
-            raise FileError("this kind of file is not accepted")
+        ctype = allowed_type(content_type)
         if not PURPOSE_RE.match(purpose):
             raise FileError("purpose must look like 'b3.submission'")
         if retention_days is not None and retention_days < 1:
@@ -125,7 +112,7 @@ class DbFileStore:
         row = self._row(file_id, organisation_id)
         expires_in = max(30, min(expires_in, MAX_SIGNED_URL_SECONDS))
         name = clean_filename(download_name) if download_name else row.filename
-        return self.blobs.signed_url(row.storage_key, row.id, expires_in, name)
+        return download_link(link_key(get_settings()), row.id, expires_in, name)
 
     def delete(self, file_id: uuid.UUID, *, organisation_id: uuid.UUID,
                actor_id: uuid.UUID | None) -> bool:
