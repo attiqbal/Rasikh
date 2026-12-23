@@ -4,6 +4,7 @@
 // says yes; a parent can change their mind at any time and it takes effect straight away.
 
 import { use } from "react";
+import Link from "next/link";
 import { Card, ErrorNote } from "@/components/ui";
 import { Btn } from "@/components/ui/primitives";
 import { PageHead } from "@/components/ui/page";
@@ -44,6 +45,7 @@ export default function ChildAi({ params }: { params: Promise<{ id: string }> })
             </Card>
           </>
         ) : <Card><p>{t("aiConsent.noClass")}</p></Card>)}
+      <Link href="/app/ai-use" className="inline-flex min-h-11 w-fit items-center underline">{t("aiUse.title")}</Link>
     </div>
   );
 }

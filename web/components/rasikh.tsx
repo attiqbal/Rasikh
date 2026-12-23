@@ -15,7 +15,7 @@ export function StandardName({ labels, id }: { labels: Labels; id: string }) {
   return (
     <span>
       <span dir="ltr" className="font-mono text-sm text-muted-foreground">{s.code}</span>{" "}
-      <span>{s.text}</span>
+      <span dir="auto">{s.text}</span>
     </span>
   );
 }

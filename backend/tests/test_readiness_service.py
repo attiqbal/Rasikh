@@ -302,6 +302,7 @@ def test_the_class_view_lists_pupils_by_id_and_what_the_class_needs(world: World
     view = w.svc.class_view(w.teacher, G12, NOW)
     assert [p["pupil_id"] for p in view["pupils"]] == sorted(str(p) for p in w.pupils)
     top = view["class_focus"][0]
+    assert top.pop("standard_id") == str(w.std["T6.G12S.02"])
     assert top == {"subject": "maths", "code": "T6.G12S.02", "pupils_working_towards": 2}
     assert view["no_track_recorded"] == []
 

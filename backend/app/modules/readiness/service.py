@@ -161,6 +161,15 @@ class ReadinessService:
         self.db.flush()
         return stream
 
+    def tracks(self, actor_id: UUID, class_id: UUID) -> list[dict[str, Any]]:
+        """Staff: every pupil's recorded track, or none yet (Grade 10 onward)."""
+        c = self._require_staff(actor_id, class_id)
+        if c.grade < SECONDARY_FROM:
+            raise Refused("tracks start in grade 10")
+        return [{"pupil_id": str(p), "track": TRACK_OF_STREAM.get(st) if (
+            st := self.current_stream(c.organisation_id, p)) else None}
+            for p in sorted(self.directory.pupils_in(class_id), key=str)]
+
     def current_stream(self, organisation_id: UUID, pupil_id: UUID) -> str | None:
         row = self.db.scalar(scoped(
             select(StreamChange).where(StreamChange.pupil_id == pupil_id)
@@ -332,10 +341,12 @@ class ReadinessService:
         pupils = sorted(self.directory.pupils_in(class_id), key=str)
         res = self._assess(c, chain, pupils, now)
         reteach: dict[tuple[str, str], int] = {}
+        ids: dict[str, str] = {}
         for rows in res.values():
             for r in rows:
                 for s in r.standards:
                     if s.status is method.Status.WORKING_TOWARDS:
+                        ids[s.code] = str(s.standard_id)
                         reteach[(r.subject, s.code)] = reteach.get((r.subject, s.code), 0) + 1
         top = sorted(reteach.items(), key=lambda kv: (-kv[1], kv[0]))[:10]
         return {
@@ -347,7 +358,8 @@ class ReadinessService:
                        for p in pupils],
             "no_track_recorded": [str(p) for p in pupils
                                   if self.current_stream(c.organisation_id, p) is None],
-            "class_focus": [{"subject": s, "code": code, "pupils_working_towards": n}
+            "class_focus": [{"subject": s, "standard_id": ids[code], "code": code,
+                             "pupils_working_towards": n}
                             for (s, code), n in top],
             "catalogue": catalogue().view(audience="staff"),
             "placeholder_note": self._placeholder(chain, self._profile(chain)),

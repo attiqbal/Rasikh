@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Download, ShieldCheck, Trash2, UserX } from "lucide-react";
 import { ApiError, api, csrf, get, post, put, type Student } from "@/lib/api";
@@ -57,6 +58,8 @@ export default function PrivacyAndData() {
       )}
 
       <AccountData email={me.email} hasPassword={me.has_password ?? true} childLogin={childLogin} staff={me.role !== "guardian" && me.role !== "student"} />
+
+      <Link href="/app/ai-use" className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("aiUse.title")}</Link>
 
       <Card className="flex flex-col gap-3">
         <h2 className="flex items-center gap-2 text-xl font-semibold text-heading">

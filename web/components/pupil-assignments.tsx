@@ -54,22 +54,43 @@ export function PupilAssignments({ classId }: { classId: string }) {
         )}
       </Surface>
       <OwnMarks classId={classId} />
-      {map && map.standards.length > 0 && (
-        <Surface className="p-5">
-          <h3 className="mb-1 font-semibold text-heading">{t("b3.map.title")}</h3>
-          <p className="mb-3 text-sm text-muted-foreground">{t("b3.map.secure", { n: map.secure })}</p>
-          <ul className="flex flex-col gap-2">
-            {map.standards.map((s) => (
-              <li key={s.standard_id} className="flex flex-wrap items-center justify-between gap-2">
-                <StandardName labels={labels} id={s.standard_id} />
-                <span className="rounded-full border border-border px-3 py-1 text-sm">{t(`b3.map.state.${camel(s.state)}`)}</span>
-              </li>
-            ))}
-          </ul>
-        </Surface>
-      )}
+      {map && <KnowledgeMapCard map={map} labels={labels} />}
     </>
   );
+}
+
+export function KnowledgeMapCard({ map, labels, title }: { map: KnowledgeMap; labels: Labels; title?: string }) {
+  const t = useT();
+  if (map.standards.length === 0) return null;
+  return (
+    <Surface className="p-5">
+      <h3 className="mb-1 font-semibold text-heading">{title ?? t("b3.map.title")}</h3>
+      <p className="mb-3 text-sm text-muted-foreground">{t("b3.map.secure", { n: map.secure })}</p>
+      <ul className="flex flex-col gap-2">
+        {map.standards.map((s) => (
+          <li key={s.standard_id} className="flex flex-wrap items-center justify-between gap-2">
+            <StandardName labels={labels} id={s.standard_id} />
+            <span className="rounded-full border border-border px-3 py-1 text-sm">{t(`b3.map.state.${camel(s.state)}`)}</span>
+          </li>
+        ))}
+      </ul>
+    </Surface>
+  );
+}
+
+/** A parent's view of their child's map: nothing is shown where the school keeps it to itself. */
+export function ChildKnowledgeMap({ classId, pupil }: { classId: string; pupil: string }) {
+  const t = useT();
+  const [state, setState] = useState<{ map: KnowledgeMap; labels: Labels } | null>(null);
+  useEffect(() => {
+    void (async () => {
+      try {
+        const map = await b3Api.childMap(classId, pupil);
+        setState({ map, labels: map.standards.length ? await b3Api.labels(map.standards.map((s) => s.standard_id)) : {} });
+      } catch { setState(null); }
+    })();
+  }, [classId, pupil]);
+  return state && <KnowledgeMapCard map={state.map} labels={state.labels} title={t("b3.map.childTitle")} />;
 }
 
 function Task({ task, labels, onChange }: { task: MyAssignment; labels: Labels; onChange: () => Promise<void> }) {

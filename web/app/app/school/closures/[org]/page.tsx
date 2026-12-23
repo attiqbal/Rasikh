@@ -24,6 +24,7 @@ export default function Closures({ params }: { params: Promise<{ org: string }> 
   const [[start, end], setDates] = useState(() => span(2));
   const [reason, setReason] = useState<Reason>("weather");
   const [busy, setBusy] = useState(false);
+  const [raised, setRaised] = useState<number | null>(null);
 
   const fail = useCallback((e: unknown) => {
     setError(e instanceof ApiError && e.status === 404 ? t("rasikh.notFound")
@@ -47,6 +48,12 @@ export default function Closures({ params }: { params: Promise<{ org: string }> 
     try { await continuityApi.end(id); load(); } catch (e) { fail(e); } finally { setBusy(false); }
   }
 
+  async function check(id: string) {
+    setBusy(true);
+    setRaised(null);
+    try { setRaised((await continuityApi.raiseFlags(id)).raised); } catch (e) { fail(e); } finally { setBusy(false); }
+  }
+
   const active = rows?.find((c) => c.status === "active");
   return (
     <div className="flex flex-col gap-6">
@@ -59,7 +66,12 @@ export default function Closures({ params }: { params: Promise<{ org: string }> 
           <h2 className="mb-2 text-xl font-semibold text-heading">{t("b8.closures.active")}</h2>
           <p>{t("b8.closures.range", { from: day(active.starts_on, locale), to: day(active.ends_on, locale) })} · {t(`b8.reason.${active.reason}`)}</p>
           <p className="text-sm text-muted-foreground">{t("b8.closures.familiesTold", { n: active.families_notified })}</p>
-          <Btn tone="danger" className="mt-3" disabled={busy} onClick={() => finish(active.id)}>{t("b8.closures.reopen")}</Btn>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <Btn tone="danger" disabled={busy} onClick={() => finish(active.id)}>{t("b8.closures.reopen")}</Btn>
+            <Btn tone="outline" disabled={busy} onClick={() => check(active.id)}>{t("b8.closures.checkReach")}</Btn>
+          </div>
+          <p className="mt-2 text-sm text-muted-foreground">{t("b8.closures.checkReachHint")}</p>
+          {raised !== null && <p role="status" className="mt-2">{raised === 0 ? t("b8.closures.raisedNone") : t("b8.closures.raised", { n: raised })}</p>}
         </Surface>
       ) : (
         <Surface className="p-5">

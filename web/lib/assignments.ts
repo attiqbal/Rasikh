@@ -132,6 +132,7 @@ export const b3Api = {
   createGroup: (cls: string, body: { kind: Group["kind"]; standard_id: string; pupil_ids: string[] }) =>
     post<Group>(`${G}/classes/${cls}/groups`, body, newKey("group")),
   groupDone: (cls: string, id: string) => post<Group>(`${G}/classes/${cls}/groups/${id}/done`),
+  childMap: (cls: string, pupil: string) => get<KnowledgeMap>(`${G}/classes/${cls}/pupils/${pupil}/map`),
   myMap: (cls: string) => get<KnowledgeMap>(`${G}/classes/${cls}/me/map`),
   // retrieval
   week: (cls: string) => get<Week>(`/retrieval/classes/${cls}/week`),

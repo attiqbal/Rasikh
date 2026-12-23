@@ -12,6 +12,7 @@ import { useLocale, useT } from "@/components/i18n-provider";
 import { Note, day } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
 import { CaseActions } from "@/components/support/case-actions";
+import { ClosureFlag } from "@/components/closure-flag";
 import { useSaySupport } from "@/components/support/bits";
 import { Contacts } from "@/components/support/protection";
 import { OUTCOMES, key, safeguardingApi, type Case, type Outcome } from "@/lib/safeguarding";
@@ -48,6 +49,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
           {t(`b6.category.${key(c.category)}`)} · {t(`b6.urgency.${key(c.urgency)}`)} · {t(`b6.status.${key(c.status)}`)} · {t(`b6.source.${key(c.source)}`)}
         </p>
         <p className="mt-2 whitespace-pre-wrap text-heading">{c.summary}</p>
+        {c.excerpt_ref?.kind === "b8.unreached" && <ClosureFlag id={c.excerpt_ref.id} />}
         {c.about_person && <p className="mt-2 text-sm">{t("b6.case.aboutPerson")} <bdi>{c.about_person}</bdi></p>}
       </Surface>
       <Surface className="p-5">

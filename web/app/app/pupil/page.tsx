@@ -47,14 +47,14 @@ export default function PupilHome() {
         <Link href="/app/pupil/help" className="inline-flex min-h-11 items-center font-semibold underline">{t("protection.pupil.link")}</Link>
       </nav>
       {me.pupil.classes.length === 0 && <p className="text-muted-foreground">{t("rasikh.pupil.noClasses")}</p>}
-      {me.pupil.classes.map((c) => <ClassWork key={c.id} classId={c.id} name={c.name} />)}
+      {me.pupil.classes.map((c) => <ClassWork key={c.id} classId={c.id} name={c.name} grade={c.grade} />)}
       {/* B10 (Rasikh 2031) */}
       <Link href="/app/passport" className="inline-flex min-h-11 w-fit items-center underline">{t("b10.passport.link")}</Link>
     </div>
   );
 }
 
-function ClassWork({ classId, name }: { classId: string; name: string }) {
+function ClassWork({ classId, name, grade }: { classId: string; name: string; grade: number }) {
   const t = useT();
   const locale = useLocale();
   const subjectName = useSubjectName();
@@ -83,6 +83,7 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
       <h2 id={`c-${classId}`} className="text-2xl font-semibold text-heading">{name}</h2>
       {/* learner pathways */}<Link href={`/app/pupil/pathway/${classId}`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("pathways.mine.link")}</Link>
       <RemoteToday cls={classId} />
+      {grade >= 7 && <Link href={`/app/pupil/readiness/${classId}`} className="inline-flex min-h-11 w-fit items-center underline">{t("readiness.title")}</Link>}
       <PortfolioLink classId={classId} />
       <ErrorNote message={error} />
       <Card>

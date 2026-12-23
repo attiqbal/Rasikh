@@ -11,6 +11,7 @@ import { Btn, Surface } from "@/components/ui/primitives";
 import { useT } from "@/components/i18n-provider";
 import { StandardName } from "@/components/rasikh";
 import { PathwayView } from "@/components/pathway";
+import { ArabicTrackCard, FocusCard, SkillsAndChanges } from "@/components/pathway-teacher";
 import { SubjectPicker, useSubject } from "@/components/subject-picker";
 import { ApiError } from "@/lib/api";
 import { pathwaysApi, type Board, type Change, type Pathway, type Step, type StepStatus } from "@/lib/pathways";
@@ -123,7 +124,10 @@ export default function PathwayBoard({ params }: { params: Promise<{ id: string 
       {pupil && detail && (
         <section className="flex flex-col gap-3">
           <h2 className="text-2xl font-semibold text-heading">{name(pupil)}</h2>
+          <FocusCard key={`f-${pupil}-${subject}`} classId={id} pupil={pupil} p={detail} />
+          {subject === "arabic" && <ArabicTrackCard key={`t-${pupil}`} classId={id} pupil={pupil} />}
           <PathwayView p={detail} actions={actions} />
+          <SkillsAndChanges key={`s-${pupil}`} classId={id} pupil={pupil} stamp={detail.as_of} />
         </section>
       )}
     </div>

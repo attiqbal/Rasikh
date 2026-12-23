@@ -170,7 +170,7 @@ export function newSittingKey(assignment: string): string {
 export function standardText(labels: Labels, id: string, locale: string): { code: string; text: string } {
   const l = labels[id];
   if (!l) return { code: "", text: "" };
-  return { code: l.code, text: locale === "ar" ? l.text_ar : l.text_en ?? l.text_ar };
+  return { code: l.code, text: (locale === "ar" ? l.text_ar || l.text_en : l.text_en || l.text_ar) ?? "" };
 }
 
 /** The school year (as the starting calendar year) a date falls in: 1 July starts a new one. */

@@ -11,6 +11,7 @@ import { useLocale, useT } from "@/components/i18n-provider";
 import { Band, Note } from "@/components/rasikh";
 import { LiveJoin } from "@/components/live-lessons";
 import { ChildFeedbackList } from "@/components/handed-in";
+import { ChildKnowledgeMap } from "@/components/pupil-assignments";
 import { OwnMarks } from "@/components/own-marks";
 import { OwnProfileCard } from "@/components/own-profile";
 import { RecordingConsent } from "@/components/reading-check";
@@ -21,6 +22,7 @@ import { ChildReflections } from "@/components/thinking-card";
 import { StandardTitle } from "@/components/report-bits";
 import { ApiError } from "@/lib/api";
 import { profileApi, reportsApi, type Header, type Json, type OwnProfile, camel } from "@/lib/rasikh";
+import { readinessApi } from "@/lib/readiness";
 import { schoolsApi, type SchoolsMe } from "@/lib/schools";
 
 export default function Child({ params }: { params: Promise<{ id: string }> }) {
@@ -48,7 +50,7 @@ export default function Child({ params }: { params: Promise<{ id: string }> }) {
         <Link href={`/app/child/${id}/ai`} className="inline-flex min-h-11 items-center underline">{t("aiConsent.title")}</Link>
         <Link href={`/app/child/${id}/safety`} className="inline-flex min-h-11 items-center underline">{t("protection.parent.title")}</Link>
       </nav>
-      {child.classes.map((c) => <ChildClass key={c.id} pupil={id} classId={c.id} name={c.name} />)}
+      {child.classes.map((c) => <ChildClass key={c.id} pupil={id} classId={c.id} name={c.name} grade={c.grade} />)}
       <Reports pupil={id} />
       <RecordingConsent pupil={id} />
       <Badges pupil={id} />
@@ -56,7 +58,7 @@ export default function Child({ params }: { params: Promise<{ id: string }> }) {
   );
 }
 
-function ChildClass({ pupil, classId, name }: { pupil: string; classId: string; name: string }) {
+function ChildClass({ pupil, classId, name, grade }: { pupil: string; classId: string; name: string; grade: number }) {
   const t = useT();
   const [subject, setSubject] = useSubject();
   const [profile, setProfile] = useState<OwnProfile | null>(null);
@@ -66,15 +68,25 @@ function ChildClass({ pupil, classId, name }: { pupil: string; classId: string; 
     <section aria-labelledby={`c-${classId}`} className="flex flex-col gap-3">
       <h2 id={`c-${classId}`} className="text-2xl font-semibold text-heading">{name}</h2>
       {/* learner pathways */}<Link href={`/app/child/${pupil}/pathway/${classId}`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("pathways.child.link")}</Link>
+      {grade >= 10 && <ReadinessLink pupil={pupil} classId={classId} />}
       <RemoteToday cls={classId} pupil={pupil} />
       <LiveJoin classId={classId} pupil={pupil} />
       <SubjectPicker value={subject} onChange={setSubject} />
       {failed ? <p className="text-muted-foreground">{t("rasikh.loadFailed")}</p> : profile ? <OwnProfileCard profile={profile} /> : <p className="text-muted-foreground">{t("common.loading")}</p>}
       <OwnMarks classId={classId} pupil={pupil} />
+      <ChildKnowledgeMap classId={classId} pupil={pupil} />
       <ChildFeedbackList classId={classId} pupil={pupil} />
       <ChildReflections pupil={pupil} classId={classId} />
     </section>
   );
+}
+
+/** Shown only where the education authority lets parents see readiness guidance. */
+function ReadinessLink({ pupil, classId }: { pupil: string; classId: string }) {
+  const t = useT();
+  const [on, setOn] = useState(false);
+  useEffect(() => { readinessApi.child(pupil, classId).then(() => setOn(true), () => setOn(false)); }, [pupil, classId]);
+  return on ? <Link href={`/app/child/${pupil}/readiness/${classId}`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("readiness.title")}</Link> : null;
 }
 
 function Reports({ pupil }: { pupil: string }) {

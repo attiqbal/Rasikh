@@ -36,6 +36,7 @@ export default function Admin() {
       <p className="mt-2 text-muted-foreground">{t("admin.intro")}</p>
       <p className="mt-2 flex flex-wrap gap-x-6">
         <Link href="/app/admin/schools" className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("staff.schoolsTitle")}</Link>
+        <Link href="/app/admin/standards" className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("staff.standardsTitle")}</Link>
         <Link href="/app/admin/privacy" className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("staff.privacyTitle")}</Link>
       </p>
       <div role="tablist" aria-label={t("admin.title")} className="-mx-1 mt-6 flex gap-2 overflow-x-auto px-1 pb-1">

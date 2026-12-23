@@ -12,7 +12,8 @@ import { ErrorNote, useTabTitle } from "@/components/ui";
 import { Btn, LiveStatus, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
-import { evidenceApi, type PackHeader, type Tracker } from "@/lib/evidence";
+import { SchoolPlan, RegulatoryChecklist } from "@/components/evidence-entries";
+import { evidenceApi, type Entries, type PackHeader, type Tracker } from "@/lib/evidence";
 import { camel, schoolYearStart } from "@/lib/rasikh";
 
 export default function EvidencePackPage({ params }: { params: Promise<{ org: string }> }) {
@@ -24,6 +25,7 @@ export default function EvidencePackPage({ params }: { params: Promise<{ org: st
   const [tracker, setTracker] = useState<Tracker | null>(null);
   const [packs, setPacks] = useState<PackHeader[]>([]);
   const [revisions, setRevisions] = useState<Record<string, number>>({});
+  const [entries, setEntries] = useState<Entries | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -38,6 +40,7 @@ export default function EvidencePackPage({ params }: { params: Promise<{ org: st
       const [tr, ps, en] = await Promise.all([evidenceApi.tracker(org, year), evidenceApi.packs(org, year), evidenceApi.entries(org, year)]);
       setTracker(tr);
       setPacks(ps);
+      setEntries(en);
       setRevisions(Object.fromEntries(en.entries.filter((e) => e.kind === "criterion_level").map((e) => [e.code, e.revision])));
     } catch (e) {
       fail(e, t("rasikh.loadFailed"));
@@ -55,6 +58,13 @@ export default function EvidencePackPage({ params }: { params: Promise<{ org: st
     } catch (e) {
       fail(e, t("rasikh.saveFailed"));
     }
+  }
+
+  async function withdraw(p: PackHeader) {
+    if (!window.confirm(t("b7.pack.withdrawSure", { version: p.version }))) return;
+    setError(null);
+    try { await evidenceApi.withdraw(p.pack_id); setStatus(t("b7.pack.withdrawn", { version: p.version })); await load(); }
+    catch (e) { fail(e, t("rasikh.saveFailed")); }
   }
 
   async function build() {
@@ -135,6 +145,9 @@ export default function EvidencePackPage({ params }: { params: Promise<{ org: st
         </section>
       )}
 
+      {entries && <SchoolPlan key={`p-${year}`} org={org} year={year} entries={entries} />}
+      {entries && <RegulatoryChecklist key={`c-${year}`} org={org} year={year} entries={entries} />}
+
       <section aria-labelledby="b7-packs" className="flex flex-col gap-3">
         <h2 id="b7-packs" className="text-2xl font-semibold text-heading">{t("b7.pack.packs")}</h2>
         <p className="text-sm text-muted-foreground">{t("b7.pack.submission")}</p>
@@ -147,6 +160,7 @@ export default function EvidencePackPage({ params }: { params: Promise<{ org: st
                 {p.status !== "built" && <span className="text-muted-foreground">({t(`b7.pack.status.${p.status}`)})</span>}
                 <a className="underline" href={evidenceApi.packJsonUrl(p.pack_id)} download>{t("b7.pack.json")}</a>
                 <a className="underline" href={evidenceApi.packCsvUrl(p.pack_id)} download>{t("b7.pack.csv")}</a>
+                {p.status === "built" && <button type="button" className="min-h-11 underline" aria-label={t("b7.pack.withdrawOne", { version: p.version })} onClick={() => withdraw(p)}>{t("b7.pack.withdraw")}</button>}
               </li>
             ))}
           </ul>

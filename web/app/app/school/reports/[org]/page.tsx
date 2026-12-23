@@ -11,6 +11,7 @@ import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Note } from "@/components/rasikh";
 import { FiguresRow, ReportHeader, StandardTitle, type Figures } from "@/components/report-bits";
+import { NationalBenchmark } from "@/components/national-benchmark";
 import { PeriodSittings } from "@/components/period-sittings";
 import { SubjectPicker, useSubject, useSubjectName } from "@/components/subject-picker";
 import { ApiError } from "@/lib/api";
@@ -112,6 +113,7 @@ export default function SchoolReports({ params }: { params: Promise<{ org: strin
         ))}
       </section>
 
+      <NationalBenchmark org={org} year={year} subject={subject} />
       <PeriodSittings org={org} year={year} subject={subject} />
       <Readiness org={org} year={year} />
       <SelfReview org={org} year={year} subject={subject} />
