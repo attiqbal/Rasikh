@@ -123,7 +123,7 @@ function SetWork({ classId, orgId, picker, onMade }: { classId: string; orgId: s
           <Field label={t("b3.set.name")} name="title" required maxLength={200} />
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-heading">{t("b3.set.instructions")}</span>
-            <textarea name="instructions" required rows={4} className="w-full rounded-sm border border-border bg-background p-3 text-base text-heading" />
+            <textarea name="instructions" required rows={4} className="w-full rounded-md border border-border bg-background p-3 text-base text-heading" />
           </label>
           <fieldset>
             <legend className="mb-1 text-sm font-medium text-heading">{t("b3.set.standards")}</legend>
@@ -272,7 +272,7 @@ function HandIns({ assignmentId, names }: { assignmentId: string; names: Names }
       {done && <p role="status" className="text-sm">{done}</p>}
       <ul className="flex flex-col gap-3">
         {data.pupils.map((p) => (
-          <li key={p.pupil_id} className="rounded-sm border border-border p-3">
+          <li key={p.pupil_id} className="rounded-md border border-border p-3">
             <p className="font-semibold text-heading">{names.get(p.pupil_id) ?? t("b3.unknownPupil")}</p>
             {!p.submission || p.submission.status === "draft" ? (
               <p className="text-sm text-muted-foreground">{t("b3.handIns.notYet")}</p>
@@ -356,7 +356,7 @@ function FeedbackForm({ assignment, pupilId, current, inkId, onSaved, onError }:
       </fieldset>
       <label className="block">
         <span className="mb-1.5 block text-sm font-medium text-heading">{t("b3.feedback.comment")}</span>
-        <textarea name="comment" rows={2} defaultValue={current?.comment ?? ""} className="w-full rounded-sm border border-border bg-background p-3" />
+        <textarea name="comment" rows={2} defaultValue={current?.comment ?? ""} className="w-full rounded-md border border-border bg-background p-3" />
       </label>
       {assignment.max_points && !assignment.rubric_id && (
         <Field label={t("b3.feedback.points", { max: assignment.max_points })} name="points" type="number" min={0} max={assignment.max_points} defaultValue={current?.points ?? undefined} />

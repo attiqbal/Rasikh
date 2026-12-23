@@ -65,7 +65,7 @@ from app.modules.tenancy.query import scoped
 KINDS = ("classwork", "homework")
 RESPONSE_TYPES = ("text", "ink", "file")
 # B12 owns the stroke format; B3 stores it as an opaque file of this type.
-INK_TYPE = "application/vnd.rasikh.ink+json"
+INK_TYPE = cfiles.INK_TYPE
 INK_MAX_BYTES = 2 * 1024 * 1024
 MAX_INK_PAGES = 10
 MAX_FILES = 5

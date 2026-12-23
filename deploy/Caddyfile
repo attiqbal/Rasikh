@@ -64,7 +64,7 @@
 	}
 
 	# Access log. One-time links carry ?token= (reset, verify, consent, invite) and Google sign-in
-	# carries code and state: those values, and credentials in headers, are replaced before writing.
+	# carries code and state, and file links carry sig: those values, and credentials in headers, are replaced before writing.
 	log {
 		output stdout
 		format filter {
@@ -74,6 +74,7 @@
 					replace token REDACTED
 					replace code REDACTED
 					replace state REDACTED
+					replace sig REDACTED
 				}
 				request>headers>Authorization delete
 				request>headers>Cookie delete

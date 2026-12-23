@@ -189,7 +189,7 @@ function AddResource({ folderId, onDone, onError }: { folderId: string; onDone: 
     } catch (err) { onError(err); } finally { setBusy(false); }
   }
   return (
-    <details className="rounded-sm border border-border p-3">
+    <details className="rounded-md border border-border p-3">
       <summary className="min-h-11 cursor-pointer content-center font-medium text-heading">{t("b2.library.add")}</summary>
       <form onSubmit={submit} className="mt-3 flex flex-col gap-3">
         <div className="flex flex-wrap items-end gap-3">
@@ -347,7 +347,7 @@ function ResourceDetail({ r, org, folders, act, onError }: {
 
 function ContentPreview({ content }: { content: Content }) {
   const t = useT();
-  if (content.kind === "text") return <pre className="whitespace-pre-wrap rounded-sm bg-surface-2 p-3 text-sm">{content.body}</pre>;
+  if (content.kind === "text") return <pre className="whitespace-pre-wrap rounded-md bg-surface-2 p-3 text-sm">{content.body}</pre>;
   const href = safeHref(content.url);
   if (!href) return null;
   return (

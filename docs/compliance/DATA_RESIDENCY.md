@@ -17,7 +17,8 @@ Qatar.
 - **Keys.** HMAC keys for the S3-compatible API come only from the environment
   (`EXAMUTOR_FILES_ACCESS_KEY`, `EXAMUTOR_FILES_SECRET_KEY`), held by a service account limited
   to this bucket.
-- **Links.** Downloads use presigned links that expire in 5 minutes by default (1 hour at most),
+- **Links.** Files are always served through Rasikh's own address, never straight from the
+  bucket. Downloads use signed links that expire in 5 minutes by default (1 hour at most),
   generated only after the owning feature has checked the person (invariant 7).
 - **Outside Qatar.** Only optional processors (AI model provider, meeting providers, email) may
   receive data outside Qatar, each listed in the record of processing with its terms and only

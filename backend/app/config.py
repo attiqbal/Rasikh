@@ -170,7 +170,7 @@ class Settings(BaseSettings):
     files_allowed_regions: list[str] = ["me-central1"]
     files_access_key: str = ""  # secret: set only through the environment, never committed
     files_secret_key: str = ""  # secret: set only through the environment, never committed
-    # Signs download links for the local backend. Must be set outside development.
+    # Signs download links. Left empty, a key is derived from files_secret_key.
     files_url_signing_key: str = ""  # secret: set only through the environment
     # ---- B0 (Rasikh 2031) files: end ----
 

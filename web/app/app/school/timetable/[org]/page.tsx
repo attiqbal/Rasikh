@@ -205,7 +205,7 @@ function Grid({ week, org, run }: { week: SchoolWeek; org: string; run: Run }) {
     const key = `${weekday}-${seq}`;
     const target = dragging ? dropTarget(week.periods, dragging.period_id, weekday, seq) : null;
     return (
-      <div className={`flex min-h-11 flex-col gap-1 rounded-sm ${over === key && target ? "outline outline-2 outline-primary" : ""}`}
+      <div className={`flex min-h-11 flex-col gap-1 rounded-md ${over === key && target ? "outline outline-2 outline-primary" : ""}`}
         onDragOver={(e) => { if (target) { e.preventDefault(); setOver(key); } }}
         onDragLeave={() => setOver((o) => (o === key ? null : o))}
         onDrop={(e) => { e.preventDefault(); setOver(null); const l = dragging; setDragging(null); if (l && target) move(l, target); }}>
