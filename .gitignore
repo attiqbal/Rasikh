@@ -17,3 +17,6 @@ node_modules/
 
 # Lecture video files (never committed; see scripts/videos/import.sh)
 /web/public/videos/
+
+# Files the app saves locally (EXAMUTOR_FILES_LOCAL_DIR default); never committed
+/backend/var/
