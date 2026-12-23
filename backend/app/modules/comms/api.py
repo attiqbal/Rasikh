@@ -38,6 +38,7 @@ from app.modules.portfolio import service as ps
 from app.modules.portfolio.models import CAPTION_MAX, COMMENT_MAX, FAMILY_NOTE_MAX
 from app.modules.schools.service import Schools
 from app.modules.standards.service import SqlStandardsService
+from app.modules.standards.subjects import LoopSubject
 
 router = APIRouter(prefix="/api/v1/family", tags=["families and messages"],
                    dependencies=[Depends(check_origin)])
@@ -323,7 +324,7 @@ def school_threads(organisation_id: UUID, who: Me, svc: Svc) -> list[dict[str, A
 
 # ---- staff: the weekly family message -------------------------------------------------------
 
-Subject = Literal["arabic", "english", "maths", "science", "computing"]
+Subject = LoopSubject
 
 
 @router.post("/classes/{class_id}/weekly/build")
@@ -546,6 +547,17 @@ def answer_survey(survey_id: UUID, body: AnswersIn, who: Me, svc: Surveys,
 
 class SurveyConsentIn(BaseModel):
     give: bool
+
+
+@router.get("/children/{pupil_id}/survey-consent")
+def survey_consent_state(pupil_id: UUID, who: Me, svc: Surveys,
+                         schools: SchoolsDep) -> dict[str, Any]:
+    """Whether this child needs a parent's agreement to answer surveys, and what was said."""
+    child = next((c for c in schools.children_of(who.user.id) if c.id == pupil_id), None)
+    if child is None:
+        raise HTTPException(404, "Not found")
+    return {"needed": svc.enabled(child.organisation_id) and child.grade <= sv.UNDER_13_MAX_GRADE,
+            "consent": svc.consent(pupil_id)}
 
 
 @router.post("/children/{pupil_id}/survey-consent")

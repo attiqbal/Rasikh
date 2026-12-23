@@ -39,7 +39,7 @@ export const post: BlogPost = {
     ] },
     { t: "h2", text: "If you have more or less time" },
     { t: "p", text: "With four weeks, do the baseline, two weeks of skill repair and one mock in the middle, then taper. With twelve weeks, add a skills round and a fourth mock, and slow the pace. The structure stays the same: measure, repair, test again." },
-    { t: "p", text: "Examutor's study plans build this calendar for you from your starting check and show a missed day as catch-up work, but you can follow the outline above with any good materials." },
+    { t: "p", text: "Rasikh's study plans build this calendar for you from your starting check and show a missed day as catch-up work, but you can follow the outline above with any good materials." },
   ],
   sources: [{ label: "College Board: SAT test structure", url: "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure" }],
   related: ["sat-time-per-question", "learn-from-your-mistakes", "choosing-a-target-sat-score"],

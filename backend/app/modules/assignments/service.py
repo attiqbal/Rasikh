@@ -65,7 +65,7 @@ from app.modules.tenancy.query import scoped
 KINDS = ("classwork", "homework")
 RESPONSE_TYPES = ("text", "ink", "file")
 # B12 owns the stroke format; B3 stores it as an opaque file of this type.
-INK_TYPE = "application/vnd.rasikh.ink+json"
+INK_TYPE = cfiles.INK_TYPE
 INK_MAX_BYTES = 2 * 1024 * 1024
 MAX_INK_PAGES = 10
 MAX_FILES = 5
@@ -429,6 +429,11 @@ class AssignmentsService:
         c = require_staff(self.directory, actor_id, class_id)
         return self._for_class(c.organisation_id, class_id)
 
+    def _criteria_of(self, a: Assignment) -> list[dict[str, Any]] | None:
+        """What the work is marked on, shown to the pupil before they start and to the teacher
+        while marking. The version the assignment was set with, never a later one."""
+        return self._rubric(a.organisation_id, a.rubric_id).criteria if a.rubric_id else None
+
     def _for_class(self, organisation_id: UUID, class_id: UUID) -> list[Assignment]:
         return list(self.db.scalars(scoped(select(Assignment).where(
             Assignment.class_id == class_id), Assignment.organisation_id, {organisation_id})
@@ -454,7 +459,8 @@ class AssignmentsService:
                 continue
             s = self._submission(a.id, pupil_id)
             accepting, late = self._accepting(a, now)
-            out.append({**assignment_json(a), "accepting": accepting, "late_now": late,
+            out.append({**assignment_json(a), "criteria": self._criteria_of(a),
+                        "accepting": accepting, "late_now": late,
                         "submission": submission_json(s) if s else None})
         return out
 
@@ -687,7 +693,8 @@ class AssignmentsService:
         log_access(self.db, viewer_id=actor_id, pupil_ids=list(self.directory.pupils_in(
             a.class_id)), what="b3.submissions", organisation_id=a.organisation_id,
             object_id=a.id)
-        return {"assignment": assignment_json(a), "pupils": rows}
+        return {"assignment": {**assignment_json(a), "criteria": self._criteria_of(a)},
+                "pupils": rows}
 
     def read_handwriting(self, actor_id: UUID, assignment_id: UUID, pupil_id: UUID,
                          file_id: UUID, now: datetime) -> dict[str, Any]:
@@ -981,6 +988,22 @@ class AssignmentsService:
             out.append(feedback_json(f, rs, show_points=self._show_points(a, f, rs,
                                                                           parent=True)))
         return out
+
+    def child_class_feedback(self, parent_id: UUID, class_id: UUID,
+                             pupil_id: UUID) -> list[dict[str, Any]]:
+        """A parent's child's released feedback in one class, newest first, with the title of
+        the work: what was said and what the child did next."""
+        c = require_parent(self.directory, parent_id, pupil_id, class_id)
+        out = []
+        for a in self._for_class(c.organisation_id, class_id):
+            if a.status == "draft":
+                continue
+            for f in self._released(a, pupil_id):
+                rs = self._responses(f.id)
+                out.append({**feedback_json(f, rs, show_points=self._show_points(
+                    a, f, rs, parent=True)), "assignment_id": str(a.id), "title": a.title,
+                    "subject": a.subject})
+        return sorted(out, key=lambda f: str(f["released_at"]), reverse=True)
 
     def respond(self, pupil_id: UUID, feedback_id: UUID, step: int,
                 response: str) -> NextStepResponse:

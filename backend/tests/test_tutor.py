@@ -169,7 +169,7 @@ WITH_WHY = GroundedContext(
 def test_the_built_in_tutor_opens_with_why_the_choice_was_wrong(session: Session) -> None:
     reply = gateway(session, None).ask(STUDENT, None, WITH_WHY, "explain", 1)
     assert (reply.outcome, reply.source, reply.prompt_version) == (
-        "served", "builtin", "builtin-v2")
+        "served", "builtin", "builtin-v3")
     assert 'You picked C ("9"). What went wrong: added 2 twice.' in reply.text
     assert 'The answer is B ("7")' in reply.text
     # The page already shows the explanation, so the opener coaches instead of repeating it.

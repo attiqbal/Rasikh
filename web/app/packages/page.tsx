@@ -8,7 +8,6 @@ import { ClosingCta, SitePage } from "@/components/marketing";
 import { loadOffer, usd } from "@/lib/packages";
 import { getT } from "@/lib/i18n-server";
 import { richT } from "@/components/rich-t";
-import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta("/packages", "Packages and prices", "Start free. Sprint, Prep and Mastery study plans are one payment, never a subscription. Add the AI tutor or use a voucher code.");
 
@@ -33,7 +32,7 @@ export default async function Packages() {
   const plans = packages.filter((p) => p.kind === "plan");
   const cheapest = plans.length ? Math.min(...plans.map((p) => p.price_cents)) : 0;
   const t = await getT();
-  const f = (k: string, v: Record<string, string | number> = {}) => ({ q: t(`pkgs.faq.${k}.q`), a: t(`pkgs.faq.${k}.a`, { site: SITE_NAME, ...v }) });
+  const f = (k: string, v: Record<string, string | number> = {}) => ({ q: t(`pkgs.faq.${k}.q`), a: t(`pkgs.faq.${k}.a`, { site: t("common.brand"), ...v }) });
   const faqs = [
     f("sub"),
     f("free"),
@@ -56,7 +55,7 @@ export default async function Packages() {
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground">
               {richT(t("pkgs.page.intro"), {
-                try: <a href="/#look-inside" className="font-medium text-heading underline underline-offset-4">{t("pkgs.page.tryFirst")}</a>,
+                try: <a href="/exam-prep#look-inside" className="font-medium text-heading underline underline-offset-4">{t("pkgs.page.tryFirst")}</a>,
               })}
             </p>
           </div>

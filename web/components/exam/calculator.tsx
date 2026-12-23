@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { LocalCalculator } from "./local-calculator";
 import { useT } from "@/components/i18n-provider";
 
-// The calculator panel (Math only). Examutor's own calculator (local-calculator.tsx) is the default
+// The calculator panel (Math only). Rasikh's own calculator (local-calculator.tsx) is the default
 // and always works. When a Desmos key is configured (NEXT_PUBLIC_DESMOS_API_KEY, a public config
 // value) a "Try Desmos" button offers the Desmos graphing calculator as an extra. If Desmos cannot be
 // used (script blocked or slow to load, no internet, or an error while starting) the panel goes

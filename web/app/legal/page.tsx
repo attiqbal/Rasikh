@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { SitePage } from "@/components/marketing";
 import { legalDocs, legalHref } from "@/lib/legal";
-import { SITE_NAME, pageMeta } from "@/lib/site";
+import { pageMeta } from "@/lib/site";
 import { getLocale, getT } from "@/lib/i18n-server";
 import { richT } from "@/components/rich-t";
 
-export const metadata: Metadata = pageMeta("/legal", "Legal", "Examutor's terms of service, privacy policy, cookie notice and the other documents that cover your account, in one place.");
+export const metadata: Metadata = pageMeta("/legal", "Legal", "Rasikh's terms of service, privacy policy, cookie notice and the other documents that cover your account, in one place.");
 
 export default async function Legal() {
   const t = await getT();
@@ -17,7 +17,7 @@ export default async function Legal() {
         <p className="eyebrow text-primary">{t("site.footer.legal")}</p>
         <h1 className="mt-4 font-display text-4xl uppercase leading-[0.9] tracking-[-0.03em] text-heading md:text-6xl">{t("legal.title")}</h1>
         <p className="mt-4 text-muted-foreground">
-          {t("legal.intro", { site: SITE_NAME })}
+          {t("legal.intro", { site: t("common.brand") })}
         </p>
         {locale !== "en" && <p className="mt-3 text-sm text-muted-foreground">{t("legal.englishOnly")}</p>}
         <ul className="mt-8 grid gap-3">

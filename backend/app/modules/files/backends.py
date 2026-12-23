@@ -1,10 +1,14 @@
 """Where file bytes live.
 
-- LocalDisk: a folder (development and tests). Download links point at the API's own
-  `/api/v1/files/download` endpoint and carry an HMAC signature and an expiry.
+- LocalDisk: a folder (development and tests).
 - S3Compatible: any S3-compatible bucket, signed with AWS Signature V4 (standard library only).
   Production uses a bucket in Google Cloud's Doha region (me-central1) through the XML API with
-  HMAC keys. Download links are presigned GET URLs that expire.
+  HMAC keys.
+
+Download links for both point at our own `/api/v1/files/{id}/download` and carry an HMAC
+signature and an expiry. The bucket itself is never opened to browsers: the site's security
+policy allows media and data only from its own address, so a bucket link could not play a voice
+note, show a photo or read a page of handwriting.
 
 Neither backend logs keys, URLs or file names (invariant 8).
 """
@@ -32,9 +36,6 @@ class BlobBackend(Protocol):
         """Idempotent: removing a missing key is not an error."""
         ...
 
-    def signed_url(self, key: str, file_id: uuid.UUID, expires_in: int,
-                   download_name: str | None) -> str: ...
-
 
 class ResidencyError(RuntimeError):
     """The configured bucket is outside the allowed (Doha) regions."""
@@ -52,11 +53,17 @@ def sign_download(secret: str, file_id: uuid.UUID, expires: int, name: str | Non
     return hmac.new(secret.encode(), msg, hashlib.sha256).hexdigest()
 
 
+def download_link(secret: str, file_id: uuid.UUID, expires_in: int, name: str | None) -> str:
+    expires = int(time.time()) + expires_in
+    query = {"exp": str(expires), "sig": sign_download(secret, file_id, expires, name)}
+    if name:
+        query["name"] = name
+    return f"/api/v1/files/{file_id}/download?{urlencode(query)}"
+
+
 class LocalDisk:
-    def __init__(self, root: str, public_base: str, signing_key: str) -> None:
+    def __init__(self, root: str) -> None:
         self.root = Path(root)
-        self.public_base = public_base.rstrip("/")
-        self.signing_key = signing_key
 
     def _path(self, key: str) -> Path:
         return self.root / _safe_key(key)
@@ -74,18 +81,9 @@ class LocalDisk:
     def remove(self, key: str) -> None:
         self._path(key).unlink(missing_ok=True)
 
-    def signed_url(self, key: str, file_id: uuid.UUID, expires_in: int,
-                   download_name: str | None) -> str:
-        expires = int(time.time()) + expires_in
-        query = {"exp": str(expires),
-                 "sig": sign_download(self.signing_key, file_id, expires, download_name)}
-        if download_name:
-            query["name"] = download_name
-        return f"{self.public_base}/api/v1/files/{file_id}/download?{urlencode(query)}"
-
 
 class S3Compatible:
-    """Minimal SigV4 client: PUT, GET, DELETE and presigned GET. Path-style addressing."""
+    """Minimal SigV4 client: PUT, GET and DELETE. Path-style addressing."""
 
     def __init__(self, endpoint: str, bucket: str, region: str, access_key: str,
                  secret_key: str, client: httpx.Client | None = None) -> None:
@@ -154,25 +152,21 @@ class S3Compatible:
         if r.status_code >= 300 and r.status_code != 404:
             raise RuntimeError(f"file store delete failed ({r.status_code})")
 
-    def signed_url(self, key: str, file_id: uuid.UUID, expires_in: int,
-                   download_name: str | None) -> str:
-        now = datetime.now(UTC)
-        path = self._path(key)
-        scope = f"{now.strftime('%Y%m%d')}/{self.region}/s3/aws4_request"
-        query = {"X-Amz-Algorithm": "AWS4-HMAC-SHA256",
-                 "X-Amz-Credential": f"{self.access_key}/{scope}",
-                 "X-Amz-Date": now.strftime("%Y%m%dT%H%M%SZ"),
-                 "X-Amz-Expires": str(expires_in), "X-Amz-SignedHeaders": "host"}
-        if download_name:
-            safe = download_name.replace('"', "")
-            query["response-content-disposition"] = (
-                f"attachment; filename*=UTF-8''{quote(safe)}")
-        sig = self._sign("GET", path, query, {"host": self.host}, "UNSIGNED-PAYLOAD", now)
-        query["X-Amz-Signature"] = sig
-        return f"{self.endpoint}{path}?{urlencode(sorted(query.items()), quote_via=quote)}"
-
 
 DEV_SIGNING_KEY = "development-only-file-link-key"  # noqa: S105 - refused outside development
+
+
+def link_key(settings: Settings) -> str:
+    """The key that signs download links: its own setting, else one derived from the bucket's
+    secret (which only the server holds), else the development key."""
+    if settings.files_url_signing_key:
+        return settings.files_url_signing_key
+    if settings.files_secret_key:
+        return hmac.new(settings.files_secret_key.encode(), b"rasikh-file-links",
+                        hashlib.sha256).hexdigest()
+    if settings.env not in ("development", "test"):
+        raise RuntimeError("file links need a signing key")
+    return DEV_SIGNING_KEY
 
 
 def build_backend(settings: Settings) -> BlobBackend:
@@ -190,5 +184,4 @@ def build_backend(settings: Settings) -> BlobBackend:
         raise RuntimeError("files_backend must be 'local' or 's3'")
     if not dev:
         raise ResidencyError("local file storage is for development only")
-    return LocalDisk(settings.files_local_dir, "",
-                     settings.files_url_signing_key or DEV_SIGNING_KEY)
+    return LocalDisk(settings.files_local_dir)

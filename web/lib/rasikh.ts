@@ -15,18 +15,18 @@ export type Window = {
 };
 export type Assignment = { id: string; class_id: string; kind: string; window_id: string | null; opens_at: string; closes_at: string };
 export type MyWork = {
-  assignments: { assignment_id: string; kind: string; closes_at: string; sittings: { sitting_id: string; status: string }[] }[];
+  assignments: { assignment_id: string; kind: string; subject: string; closes_at: string; sittings: { sitting_id: string; status: string }[] }[];
   focus: { standard_id: string; reason: string }[];
   labels: Labels;
 };
 export type Question = {
   question_version_id: string; stem?: string; stimulus?: string; options?: string[];
-  answer_type: string; unreviewed?: boolean;
+  answer_type: string; unreviewed?: boolean; lang?: "en" | "ar";
 };
 // `answered` and `adaptive` (practice that picks each next question from the answers so far,
 // adaptive-live-v1) were added 21 Dec 2026; older servers leave them out.
 export type SittingView = {
-  sitting_id: string; kind: string; status: string; questions: (Question & { answered?: boolean })[];
+  sitting_id: string; kind: string; status: string; questions: (Question & { answered?: boolean; answer?: string; revision?: number })[];
   ask_confidence: boolean; adaptive?: boolean;
 };
 export type Saved = {
@@ -53,7 +53,7 @@ export const loopApi = {
   assignPractice: (cls: string, standard_ids: string[], opens_at: string, closes_at: string) =>
     post<Assignment>(`${L}/classes/${cls}/practice`, { standard_ids, opens_at, closes_at }, newKey("practice")),
   picture: (cls: string, win: string) => get<Picture>(`${L}/classes/${cls}/windows/${win}/picture`),
-  mine: (cls: string) => get<MyWork>(`${L}/classes/${cls}/mine`),
+  mine: (cls: string, subject: string) => get<MyWork>(`${L}/classes/${cls}/mine?subject=${subject}`),
   start: (assignment: string, key: string) => post<{ id: string; kind: string; status: string }>(`${L}/assignments/${assignment}/sittings`, undefined, key),
   sitting: (id: string) => get<SittingView>(`${L}/sittings/${id}`),
   answer: (id: string, q: string, body: { answer: string; revision: number; time_ms?: number; confidence?: string }) =>
@@ -90,13 +90,13 @@ export type ClassProfile = {
 
 const P = "/profile";
 export const profileApi = {
-  klass: (cls: string) => get<ClassProfile>(`${P}/classes/${cls}`),
-  refresh: (cls: string) => post<{ ok: boolean }>(`${P}/classes/${cls}/refresh`),
-  decideFocus: (cls: string, pupil: string, week: string, approve: boolean) =>
-    put(`${P}/classes/${cls}/pupils/${pupil}/focus-decision`, { week, approve }),
+  klass: (cls: string, subject: string) => get<ClassProfile>(`${P}/classes/${cls}?subject=${subject}`),
+  refresh: (cls: string, subject: string) => post<{ ok: boolean }>(`${P}/classes/${cls}/refresh?subject=${subject}`),
+  decideFocus: (cls: string, pupil: string, week: string, approve: boolean, subject: string) =>
+    put(`${P}/classes/${cls}/pupils/${pupil}/focus-decision`, { week, approve, subject }),
   decideSuggestion: (id: string, status: "approved" | "dismissed") => put(`${P}/suggestions/${id}`, { status }),
-  mine: (cls: string) => get<OwnProfile>(`${P}/classes/${cls}/mine`),
-  child: (pupil: string, cls: string) => get<OwnProfile>(`${P}/children/${pupil}/classes/${cls}`),
+  mine: (cls: string, subject: string) => get<OwnProfile>(`${P}/classes/${cls}/mine?subject=${subject}`),
+  child: (pupil: string, cls: string, subject: string) => get<OwnProfile>(`${P}/children/${pupil}/classes/${cls}?subject=${subject}`),
 };
 
 // ---- reports -------------------------------------------------------------------------------
@@ -106,34 +106,49 @@ export type Snapshot = {
   evidence: "reported" | "placeholder_preview"; method_version: string; locally_configured: string[]; taken_at: string;
 };
 export type Header = {
-  snapshot_id: string; version: number; school_year: number; period: Period; evidence: string;
+  snapshot_id: string; version: number; subject: string; school_year: number; period: Period; evidence: string;
   method_version: string; stamp_en: string | null; stamp_ar: string | null; placeholder_note: string | null;
 };
 export type Plan = {
-  plan_id: string; pupil_id: string; name?: string; level: number; standards: string[]; actions: string;
+  plan_id: string; pupil_id: string; name?: string; subject: string; level: number; standards: string[]; actions: string;
   review_on: string; parent_agreed_on: string | null; awaiting_parent_agreement?: boolean; status?: string;
+  can_change?: boolean; is_welfare?: boolean;
+};
+export type PlanEvent = { kind: string; detail: Record<string, unknown>; by_name: string; at: string };
+export type ExclusionReason = "absent_or_ill" | "accommodation_not_given" | "technical_problem" | "new_arrival" | "other";
+export type PeriodSitting = {
+  sitting_id: string; pupil_id: string; name: string; class: string; kind: string; status: string; started_at: string;
+  exclusion: { id: string; reason: ExclusionReason } | null;
 };
 // Report bodies are rich and versioned by the server; pages read the fields they show.
 export type Json = Record<string, unknown>;
 
 const R = "/reports";
 export const reportsApi = {
-  snapshots: (org: string, preview = false) => get<Snapshot[]>(`${R}/orgs/${org}/snapshots?include_preview=${preview}`),
-  take: (org: string, body: { school_year: number; period_seq: number; preview: boolean }) =>
-    post<Snapshot>(`${R}/orgs/${org}/snapshots`, { subject: "arabic", ...body }, newKey("snap")),
-  summary: (org: string, year: number) => get<Json>(`${R}/orgs/${org}/summary?school_year=${year}`),
+  snapshots: (org: string, subject: string, preview = false) => get<Snapshot[]>(`${R}/orgs/${org}/snapshots?subject=${subject}&include_preview=${preview}`),
+  closePeriod: (org: string, body: { school_year: number; period_seq: number; preview: boolean }) =>
+    post<Snapshot[]>(`${R}/orgs/${org}/period-snapshots`, body, newKey("snap")),
+  summary: (org: string, year: number, subject: string) => get<Json>(`${R}/orgs/${org}/summary?school_year=${year}&subject=${subject}`),
   readiness: (org: string, year: number) => get<Json>(`${R}/orgs/${org}/readiness?school_year=${year}`),
   teachers: (org: string, snap: string) => get<Json>(`${R}/orgs/${org}/snapshots/${snap}/teachers`),
-  selfReview: (org: string, year: number) => get<Json>(`${R}/orgs/${org}/self-review?school_year=${year}`),
+  selfReview: (org: string, year: number, subject: string) => get<Json>(`${R}/orgs/${org}/self-review?school_year=${year}&subject=${subject}`),
   saveSelfReview: (org: string, criterion: string, body: { school_year: number; judgement: string; actions: string; revision: number }) =>
     put<{ revision: number }>(`${R}/orgs/${org}/self-review/${criterion}`, body),
   welfare: (org: string) => get<Json>(`${R}/orgs/${org}/welfare`),
   classReport: (cls: string, snap: string) => get<Json>(`${R}/classes/${cls}/snapshots/${snap}`),
   packUrl: (cls: string, snap: string, format: "csv" | "html") => `/api/v1${R}/classes/${cls}/snapshots/${snap}/pack?format=${format}`,
   plans: (cls: string) => get<Plan[]>(`${R}/classes/${cls}/plans`),
-  openPlan: (cls: string, body: { pupil_id: string; level: number; actions: string; review_on: string; standard_ids: string[] }) =>
-    post<Plan>(`${R}/classes/${cls}/plans`, { subject: "arabic", ...body }, newKey("plan")),
+  openPlan: (cls: string, body: { pupil_id: string; subject: string; level: number; actions: string; review_on: string; standard_ids: string[] }) =>
+    post<Plan>(`${R}/classes/${cls}/plans`, body, newKey("plan")),
   closePlan: (plan: string, reason: "met" | "moved_school" | "escalated" | "other") => put<Plan>(`${R}/plans/${plan}/closed`, { reason }),
+  reviewPlan: (plan: string, body: { actions: string; review_on: string }) => put<Plan>(`${R}/plans/${plan}/review`, body),
+  planLevel: (plan: string, level: number) => put<Plan>(`${R}/plans/${plan}/level`, { level }),
+  planAgreed: (plan: string, agreed_on: string) => put<Plan>(`${R}/plans/${plan}/parent-agreement`, { agreed_on }),
+  planHistory: (plan: string) => get<PlanEvent[]>(`${R}/plans/${plan}/history`),
+  periodSittings: (org: string, seq: number, year: number, subject: string) =>
+    get<{ sittings: PeriodSitting[] }>(`${R}/orgs/${org}/periods/${seq}/sittings?school_year=${year}&subject=${subject}`),
+  exclude: (sitting: string, reason: ExclusionReason) => put<unknown>(`${R}/sittings/${sitting}/exclusion`, { reason }),
+  putBack: (exclusion: string) => api<unknown>("DELETE", `${R}/exclusions/${exclusion}`),
   childReports: (pupil: string) => get<Header[]>(`${R}/children/${pupil}`),
   childReport: (pupil: string, snap: string) => get<Json>(`${R}/children/${pupil}/snapshots/${snap}`),
   childReportUrl: (pupil: string, snap: string) => `/api/v1${R}/children/${pupil}/snapshots/${snap}?format=html`,
@@ -155,7 +170,7 @@ export function newSittingKey(assignment: string): string {
 export function standardText(labels: Labels, id: string, locale: string): { code: string; text: string } {
   const l = labels[id];
   if (!l) return { code: "", text: "" };
-  return { code: l.code, text: locale === "ar" ? l.text_ar : l.text_en ?? l.text_ar };
+  return { code: l.code, text: (locale === "ar" ? l.text_ar || l.text_en : l.text_en || l.text_ar) ?? "" };
 }
 
 /** The school year (as the starting calendar year) a date falls in: 1 July starts a new one. */

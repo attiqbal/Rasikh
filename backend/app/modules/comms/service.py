@@ -56,6 +56,7 @@ from app.modules.policy.registry import REGISTRY, Value
 from app.modules.policy.resolve import resolve
 from app.modules.policy.store import ScopeChain, SettingStore
 from app.modules.schools.service import SchoolClass
+from app.modules.standards.subjects import LOOP_SUBJECTS
 from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.query import scoped
 from app.modules.tenancy.scopes import Level
@@ -64,7 +65,6 @@ STAFF = (Role.TEACHER, Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN)
 LEADERS = (Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN)
 NOTICE_AUDIENCES = ("families", "parents", "pupils", "staff")
 SKIP_REASONS = ("teacher_choice", "absent_week", "spoke_in_person", "no_family_linked")
-LOOP_SUBJECTS = ("arabic", "english", "maths", "science", "computing")
 VOICE_PURPOSE = "b5.voice_note"
 VOICE_TYPES = ("audio/mpeg", "audio/mp4", "audio/webm", "audio/ogg", "audio/wav")
 VOICE_MAX_BYTES = 5 * 1024 * 1024  # about five minutes of compressed speech
@@ -298,7 +298,9 @@ class CommsService:
         classes = [c.id for c in self.directory.classes(organisation_id)
                    if self.is_staff_of_class(actor_id, c.id)]
         rows = self._visible_notices(organisation_id, classes, NOTICE_AUDIENCES, now)
-        return self._with_receipts(rows, actor_id)
+        leads = self.is_leader(actor_id, organisation_id)
+        return [{**j, "can_manage": leads or n.author_id == actor_id}
+                for n, j in zip(rows, self._with_receipts(rows, actor_id), strict=True)]
 
     def _with_receipts(self, rows: Sequence[Notice], user_id: UUID) -> list[dict[str, Any]]:
         got = {r.notice_id: r for r in self.db.scalars(select(NoticeReceipt).where(
@@ -582,9 +584,8 @@ class CommsService:
                 if m.sender_id != actor_id and m.read_at is None:
                     m.read_at = now
         self.db.flush()
-        names = self.directory.staff_labels([t.staff_id])
         chain = self.directory.school_chain(t.organisation_id)
-        return {**thread_json(t), "viewer": role, "staff_label": names.get(t.staff_id),
+        return {**self._named(t), "viewer": role,
                 "reply_within_school_days": self.setting("comms.reply_within_school_days", chain),
                 "messages": [message_json(m, actor_id, now) for m in shown]}
 
@@ -601,8 +602,17 @@ class CommsService:
             unread = self.db.scalar(select(func.count()).select_from(Message).where(
                 Message.thread_id == t.id, Message.sender_id != actor_id,
                 Message.deliver_at <= now, Message.read_at.is_(None)))
-            out.append({**thread_json(t), "unread": int(unread or 0)})
-        return out
+            out.append((t, int(unread or 0)))
+        return [{**self._named(t), "unread": n, "mine_as": "parent" if t.parent_id == actor_id
+                 else "staff"} for t, n in out]
+
+    def _named(self, t: Thread) -> dict[str, Any]:
+        """A thread with the names both sides already know: the child's, and who is writing."""
+        labels = self.directory.staff_labels([t.staff_id, t.parent_id])
+        return {**thread_json(t),
+                "pupil_name": self.directory.pupil_names(t.organisation_id,
+                                                         [t.pupil_id]).get(t.pupil_id),
+                "staff_label": labels.get(t.staff_id), "parent_label": labels.get(t.parent_id)}
 
     def school_threads(self, actor_id: UUID, organisation_id: UUID) -> list[dict[str, Any]]:
         """For leaders' oversight: every thread of the school, without message text."""
@@ -616,7 +626,7 @@ class CommsService:
         pupils = sorted({t.pupil_id for t in rows}, key=str)
         log_access(self.db, viewer_id=actor_id, pupil_ids=pupils, what="b5.school_threads",
                    organisation_id=organisation_id)
-        return [thread_json(t) for t in rows]
+        return [self._named(t) for t in rows]
 
     def close_thread(self, actor_id: UUID, thread_id: UUID, now: datetime) -> Thread:
         t = self._thread(thread_id)

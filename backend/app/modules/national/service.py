@@ -26,10 +26,10 @@ from app.modules.policy import loader
 from app.modules.policy.resolve import resolve
 from app.modules.policy.store import ScopeChain
 from app.modules.standards.service import SqlStandardsService
+from app.modules.standards.subjects import LOOP_SUBJECTS
 from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.scopes import Level
 
-SUBJECTS = ("arabic",)
 DEMO_NATION = uuid5(synthetic.NAMESPACE, "nation:demo")
 DEMO_FRAMEWORK = "qa-arabic-moehe-2018"
 SYNTHETIC_BANNER = {
@@ -199,7 +199,7 @@ class NationalService:
                      period_seq: int, client_key: str, now: datetime) -> Release:
         """Pool every school's latest reported snapshot for a period (real data)."""
         self._require_nation_admin(actor_id, nation_id)
-        if subject not in SUBJECTS:
+        if subject not in LOOP_SUBJECTS:
             raise Refused(f"{subject}: not a Rasikh subject yet")
         found = self.db.scalar(select(Release).where(Release.nation_id == nation_id,
                                                      Release.client_key == client_key))

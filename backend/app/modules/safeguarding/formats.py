@@ -101,6 +101,12 @@ def clean(format_key: str, raw: Mapping[str, Any]) -> dict[str, Any]:
     return out
 
 
+def shape(format_key: str) -> list[dict[str, Any]]:
+    """The format's sections in order, for the form that writes a plan."""
+    return [{"key": s.key, "kind": s.kind, "required": s.required, "label_en": s.label_en,
+             "label_ar": s.label_ar} for s in FORMATS[format_key]]
+
+
 def missing(format_key: str, sections: Mapping[str, Any]) -> list[str]:
     """Required sections still empty; a plan is ready only when this is empty."""
     return [s.key for s in FORMATS[format_key] if s.required and not sections.get(s.key)]

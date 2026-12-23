@@ -19,6 +19,9 @@ def family_week(comms: CommsService, portfolio: PortfolioService, parent_id: UUI
     weekly = comms.weekly_for_parent(parent_id, pupil_id, now)  # checks the parent link
     week = quiet.week_start(now)
     recent = [w for w in weekly if w["week_start"] >= (week - timedelta(days=7)).isoformat()]
+    latest: dict[str, dict[str, Any]] = {}  # one message per subject, its newest
+    for w in recent:
+        latest.setdefault(w["subject"], w)
     items = portfolio.for_family(parent_id, pupil_id)["items"]
     since = datetime.combine(week, datetime.min.time(), quiet.SCHOOL_TZ)
     this_week = [i for i in items if datetime.fromisoformat(i["created_at"]) >= since]
@@ -30,6 +33,7 @@ def family_week(comms: CommsService, portfolio: PortfolioService, parent_id: UUI
         "pupil_id": str(pupil_id), "pupil_name": names.get(pupil_id),
         "week_start": week.isoformat(),
         "weekly_message": recent[0] if recent else None,
+        "weekly_messages": [latest[s] for s in sorted(latest)],
         "portfolio": {"added_this_week": len(this_week), "latest": this_week[:3]},
         "notices_unread": sum(1 for n in notices if not n["read"]),
         "notices_to_acknowledge": sum(1 for n in notices if n["needs_ack"]

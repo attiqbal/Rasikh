@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Copy, Pencil, Plus, Power, Search, Trash2, X } from "lucide-react";
 import { ApiError, api, get, newKey, post, put } from "@/lib/api";
@@ -33,6 +34,11 @@ export default function Admin() {
     <div className="relative left-1/2 w-[min(72rem,calc(100vw-2rem))] -translate-x-1/2"> {/* i18n-lint-ignore: centring, not direction */}
       <h1 className="font-display text-6xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">{t("admin.title")}</h1>
       <p className="mt-2 text-muted-foreground">{t("admin.intro")}</p>
+      <p className="mt-2 flex flex-wrap gap-x-6">
+        <Link href="/app/admin/schools" className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("staff.schoolsTitle")}</Link>
+        <Link href="/app/admin/standards" className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("staff.standardsTitle")}</Link>
+        <Link href="/app/admin/privacy" className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("staff.privacyTitle")}</Link>
+      </p>
       <div role="tablist" aria-label={t("admin.title")} className="-mx-1 mt-6 flex gap-2 overflow-x-auto px-1 pb-1">
         {TABS.map((key) => (
           <button

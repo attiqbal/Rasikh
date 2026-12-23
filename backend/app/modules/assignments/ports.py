@@ -56,8 +56,10 @@ class SchoolsB3Directory(SchoolsProfileDirectory):
 class Standards(Protocol):
     def subjects_of(self, standard_ids: Sequence[UUID]) -> dict[UUID, str]: ...
     def tags_of(self, standard_ids: Iterable[UUID]) -> dict[UUID, StandardTag]: ...
-    def practice_items(self, standard_id: UUID) -> Sequence[UUID]: ...
+    def practice_items(self, standard_id: UUID, scopes: Sequence[UUID] = ()
+                       ) -> Sequence[UUID]: ...
     def competencies(self, standard_id: UUID) -> Sequence[str]: ...
+    def competency_names(self) -> dict[str, tuple[str, str]]: ...
 
 
 class SqlB3Standards:
@@ -73,11 +75,14 @@ class SqlB3Standards:
         return {s.id: StandardTag(s.framework_id, s.code)
                 for s in self.standards.by_ids(standard_ids)}
 
-    def practice_items(self, standard_id: UUID) -> Sequence[UUID]:
-        return self.standards.items_for_standard(standard_id)
+    def practice_items(self, standard_id: UUID, scopes: Sequence[UUID] = ()) -> Sequence[UUID]:
+        return self.standards.items_for_standard(standard_id, scopes=scopes)
 
     def competencies(self, standard_id: UUID) -> Sequence[str]:
         return self.standards.competencies(standard_id)
+
+    def competency_names(self) -> dict[str, tuple[str, str]]:
+        return self.standards.competency_names()
 
 
 # ---- reading photographed or handwritten work (B9 binds a model-backed reader) --------------

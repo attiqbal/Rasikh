@@ -69,7 +69,5 @@ group yet; the report says so.
 
 - API endpoints and web screens: a follow-up PR (the WS3 adapter, `SchoolsReportsDirectory`, is
   in place; screens use WS1's `t()`).
-- The wellbeing check-in: the setting exists (off, needs authority permission); building it
-  changes what Rasikh collects about children, so it waits for Atif's go-ahead.
 - Teacher licence areas: no official source yet.
 - AI-drafted feedback (P4): a later follow-up, as planned.

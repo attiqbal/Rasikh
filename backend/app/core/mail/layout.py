@@ -34,18 +34,18 @@ DISPLAY = "'Arial Black','Archivo Black',Impact,Helvetica,Arial,sans-serif"
 CATEGORIES = {
     "security": "You are getting this because of a security-related action on your account. "
     "We send these even if you turn other emails off.",
-    "account": "You are getting this because of something you did on Examutor, such as "
+    "account": "You are getting this because of something you did on Rasikh, such as "
     "creating an account or adding a student.",
     "billing": "You are getting this because of a purchase, code or refund on your account.",
-    "learning": "You are getting this study email because you have an Examutor account. "
+    "learning": "You are getting this study email because you have a Rasikh account. "
     "You can change which study emails you get in your account.",
 }
 NO_OFFICIAL_SCORE = (
-    "Mock results are Examutor estimates, never official scores. We will never ask you for your "
+    "Mock results are Rasikh estimates, never official scores. We will never ask you for your "
     "official score."
 )
 GENERAL_DISCLAIMER = (
-    "Examutor is an independent practice service. It is not affiliated with or endorsed by "
+    "Rasikh's exam preparation is independent. It is not affiliated with or endorsed by "
     "College Board, ETS, GMAC or CFA Institute."
 )
 
@@ -186,7 +186,7 @@ def footer_lines(spec: Spec, brand: Brand) -> list[str]:
     lines.append(f"Questions? Write to {brand.support_email}. Privacy: {brand.privacy_email}.")
     entity = brand.legal_entity
     if entity and brand.company_number:
-        entity = (f"Examutor is a trading name of {entity}, a company registered in England and "
+        entity = (f"Rasikh is run by {entity}, a company registered in England and "
                   f"Wales (company number {brand.company_number})")
     legal = " · ".join(x for x in (entity, brand.legal_address) if x)
     if legal:
@@ -218,7 +218,7 @@ def render_text(spec: Spec, brand: Brand) -> str:
         out += [p, ""]
     if spec.note:
         out += [f"{spec.note[0]}: {spec.note[1]}", ""]
-    out += ["--", "Examutor", *footer_lines(spec, brand)]
+    out += ["--", "Rasikh", *footer_lines(spec, brand)]
     return "\n".join(out) + "\n"
 
 
@@ -290,8 +290,8 @@ def render_html(spec: Spec, brand: Brand) -> str:
 <table role="presentation" class="wrap" cellpadding="0" cellspacing="0" border="0" width="600" style="width:600px;max-width:600px;">
   <tr><td style="padding:0 4px 20px;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-      <td valign="middle"><img src="{logo}" width="44" height="44" alt="Examutor" style="display:block;border:0;border-radius:11px;"></td>
-      <td valign="middle" style="padding-left:12px;font:400 20px/1 {DISPLAY};letter-spacing:-0.02em;color:{CREAM};text-transform:uppercase;">Examutor</td>
+      <td valign="middle"><img src="{logo}" width="44" height="44" alt="Rasikh" style="display:block;border:0;border-radius:11px;"></td>
+      <td valign="middle" style="padding-left:12px;font:400 20px/1 {DISPLAY};letter-spacing:-0.02em;color:{CREAM};text-transform:uppercase;">Rasikh</td>
     </tr></table>
   </td></tr>
   <tr><td class="card" bgcolor="{CREAM}" style="background:{CREAM};border-radius:20px;overflow:hidden;">

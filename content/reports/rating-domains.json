@@ -2,7 +2,7 @@
   "provenance": "unofficial_mapping",
   "label_en": "Unofficial, mapped by Rasikh. Not a ministry format and not a prediction of any rating.",
   "label_ar": "ربط غير رسمي أعدّه راسخ. ليس نموذجًا وزاريًا ولا توقعًا لأي تقييم.",
-  "version": "qni-2025-map-v1",
+  "version": "qni-2025-map-v2",
   "source": {
     "title": "MoEHE National Identity Promotion Quality Rating, school evaluation report 2025 (areas and criteria, as published by a school)",
     "url": "https://dohaacademy.sch.qa/wp-content/uploads/2025/05/MOEHE-Report-_-QNI-School-Evaluation-2025-English.pdf",
@@ -38,7 +38,7 @@
   ],
   "compulsory_subjects": [
     {"code": "arabic", "name_en": "Arabic", "name_ar": "اللغة العربية", "in_rasikh": true},
-    {"code": "islamic", "name_en": "Islamic education", "name_ar": "التربية الإسلامية", "in_rasikh": false},
+    {"code": "islamic", "name_en": "Islamic education", "name_ar": "التربية الإسلامية", "in_rasikh": true},
     {"code": "qatar_history", "name_en": "Qatar history", "name_ar": "تاريخ قطر", "in_rasikh": false}
   ],
   "teacher_licence_areas": {

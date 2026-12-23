@@ -35,6 +35,7 @@ from app.modules.gradebook.privacy import erase_audit, erase_groups
 from app.modules.gradebook.service import GradebookService
 from app.modules.learning_loop.service import Forbidden, NotFound, Refused
 from app.modules.retrieval.service import RetrievalService
+from app.modules.standards.models import CompetencyTag, StandardTag
 from app.modules.standards.service import SqlStandardsService
 from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.scopes import Level
@@ -208,6 +209,14 @@ def test_hand_in_feedback_next_steps_and_marks(b3: B3, session: Session) -> None
     assert b3.asg.my_feedback(me, a)[0]["points"] == 4
     # Parents see their own child's feedback with points; nobody else's.
     assert b3.asg.child_feedback(w.parent, a, me)[0]["points"] == 4
+    # The parent's list of what was said; the pupil and the teacher see what it was marked on.
+    [said] = b3.asg.child_class_feedback(w.parent, base.CLASS, me)
+    assert said["assignment_id"] == str(a) and said["title"] and said["released_at"]
+    with pytest.raises(Forbidden):
+        b3.asg.child_class_feedback(w.parent, base.CLASS, w.pupils[1])
+    mine = next(x for x in b3.asg.my_assignments(me, base.CLASS, NOW) if x["id"] == str(a))
+    marked_on = b3.asg.submissions(w.teacher, a)["assignment"]["criteria"]
+    assert mine["criteria"] == marked_on and len(marked_on) == 2
     with pytest.raises(Forbidden):
         b3.asg.child_feedback(w.parent, a, w.pupils[1])
     with pytest.raises(NotFound):
@@ -367,7 +376,16 @@ def test_groups_and_knowledge_map_come_from_marks(b3: B3, session: Session) -> N
                                "state": "secure"}]  # 60% meets the class's new 60% bar
     assert b3.gb.my_map(w.pupils[5], base.CLASS, b3.asg)["standards"][0]["state"] == "not_yet"
     assert "percent" not in json.dumps(m)
+    tag = CompetencyTag(code="critical_thinking", name_ar="التفكير الناقد",
+                        name_en="Critical thinking")
+    session.add(tag)
+    session.flush()
+    session.add(StandardTag(standard_id=w.standards[0], tag_id=tag.id))
+    session.flush()
     comp = b3.gb.competency_progress(w.teacher, base.CLASS, b3.asg)
+    assert comp["competencies"] == [{"code": "critical_thinking", "name_en": "Critical thinking",
+                                     "name_ar": "التفكير الناقد", "pupils_with_evidence": 4,
+                                     "at_or_above_bar": 3}]
     assert comp["pisa_style_tasks"] == 0 and "predict" not in json.dumps(comp)
     # Erasing a pupil takes them out of groups and removes their gradebook rows.
     assert erase_groups(session, w.pupils[0]) == 1

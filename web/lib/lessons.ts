@@ -41,6 +41,8 @@ export type Resource = {
   cross_tags: { code: string; name_ar: string; name_en: string }[];
 };
 
+export type TagGroup = { code: string; provenance: string; title: Bi; tags: { code: string; ar: string; en: string }[] };
+
 const LE = "/lessons";
 const LI = "/library";
 export const lessonsApi = {
@@ -60,6 +62,7 @@ export type Details = {
   grade_min?: number | null; grade_max?: number | null; standard_ids?: string[]; cross_tags?: string[]; pupil_visible: boolean;
 };
 export const libraryApi = {
+  tags: () => get<{ groups: TagGroup[] }>(`${LI}/cross-tags`),
   folders: (org: string, cls?: string) => get<Folder[]>(`${LI}/schools/${org}/folders${cls ? `?class_id=${cls}` : ""}`),
   createClassFolder: (org: string, cls: string, name: string) =>
     post<Folder>(`${LI}/schools/${org}/folders`, { scope: "class", class_id: cls, name }, newKey("folder")),

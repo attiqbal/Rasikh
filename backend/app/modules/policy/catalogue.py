@@ -25,7 +25,7 @@ PRACTICE_CAP = register(SettingDef(
     key="wellbeing.practice_session_cap_minutes", type=int, default=30, minimum=10, maximum=60,
     setting_class=SettingClass.DISPLAY, levels=ASC, owner="WS0",
     description="After this many minutes of practice in one sitting, Rasikh suggests a break and "
-                "ends the session. Separate from WS4's session length guide."))
+                "ends the session. Separate from the suggested practice length."))
 
 # No notifications late in the evening. Hours are school-local (Asia/Qatar by default).
 QUIET_START = register(SettingDef(
@@ -51,4 +51,31 @@ CHECKIN_ENABLED = register(SettingDef(
     setting_class=SettingClass.DISPLAY, levels=frozenset({Level.SCHOOL}), owner="WS0",
     requires="wellbeing.checkin_permitted",
     description="The school's switch for the few-question pupil check-in (belonging, worry, "
-                "sleep), shown to the class teacher and welfare team only. Built in Phase 2."))
+                "sleep), shown to the class teacher and welfare team only."))
+
+CHECKIN_PARENT_YES = register(SettingDef(
+    key="wellbeing.checkin_needs_parent_yes", type=bool, default=True,
+    setting_class=SettingClass.DISPLAY, levels=A, owner="WS0",
+    description="A pupil is asked only once a parent has said yes. Turned off, every pupil the "
+                "school may hold data about is asked unless a parent says no."))
+
+CHECKIN_TEACHERS_SEE = register(SettingDef(
+    key="wellbeing.checkin_teachers_see", type=bool, default=True,
+    setting_class=SettingClass.DISPLAY, levels=AS, owner="WS0",
+    description="Whether a pupil's class teachers read the check-in as well as the welfare team. "
+                "Turned off, only the welfare team does."))
+
+CHECKIN_MIN_GRADE = register(SettingDef(
+    key="wellbeing.checkin_min_grade", type=int, default=4, minimum=1, maximum=12,
+    setting_class=SettingClass.DISPLAY, levels=AS, owner="WS0",
+    description="The youngest grade offered the wellbeing check-in."))
+
+CHECKIN_EVERY = register(SettingDef(
+    key="wellbeing.checkin_every_weeks", type=int, default=2, minimum=1, maximum=8,
+    setting_class=SettingClass.DISPLAY, levels=AS, owner="WS0",
+    description="How many weeks pass before a pupil is offered the wellbeing check-in again."))
+
+CHECKIN_KEEP = register(SettingDef(
+    key="wellbeing.checkin_keep_weeks", type=int, default=26, minimum=4, maximum=52,
+    setting_class=SettingClass.DISPLAY, levels=AS, owner="WS0",
+    description="Wellbeing answers are deleted after this many weeks."))

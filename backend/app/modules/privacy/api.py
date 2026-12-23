@@ -336,5 +336,5 @@ ABOUT = ("This file is a copy of the personal data Rasikh holds about one pupil,
          "Each list is one kind of record: schools_* is the pupil's place in the school, "
          "learning_loop_* are check-ins and answers, reports_* are reports and support plans, "
          "files_objects lists uploaded files (ask the school for the files themselves). "
-         "Sign-in secrets are not included. The data is stored in Qatar (Doha region).")
+         "Sign-in secrets are not included. `stored_in` says where the data is kept.")
 

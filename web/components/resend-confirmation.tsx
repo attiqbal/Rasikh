@@ -4,7 +4,6 @@ import { useState } from "react";
 import { ApiError, post } from "@/lib/api";
 import { Button, ErrorNote, Field } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
-import { SITE_NAME } from "@/lib/site";
 
 /** "Send it again" for a sign-up confirmation; the answer is the same for any address. */
 export function ResendConfirmation({ initialEmail = "" }: { initialEmail?: string }) {
@@ -19,7 +18,7 @@ export function ResendConfirmation({ initialEmail = "" }: { initialEmail?: strin
       await post("/auth/verify-email/resend", { email });
       setSent(true);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : t("resend.unreachable", { name: SITE_NAME }));
+      setError(err instanceof ApiError ? err.message : t("resend.unreachable", { name: t("common.brand") }));
     }
   }
   if (sent) {

@@ -57,7 +57,7 @@ def export_student(student_id: UUID, request: Request, response: Response, who: 
         summary = identity.export_student(who.user, student_id)
     except NotFound as exc:
         raise HTTPException(404, "Not found") from exc
-    _download(response, "examutor-student-data.json")
+    _download(response, "rasikh-student-data.json")
     return {**summary, **export.student_export(identity.db, student_id)}
 
 
@@ -69,7 +69,7 @@ def export_account(request: Request, response: Response, who: Me, identity: Iden
     mine = [p.id for p in identity.list_students(who.user)
             if p.guardian_user_id == who.user.id
             or (p.age_band == "18+" and p.login_user_id == who.user.id)]
-    _download(response, "examutor-account-data.json")
+    _download(response, "rasikh-account-data.json")
     return export.account_export(identity.db, who.user.id, mine)
 
 

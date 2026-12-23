@@ -22,7 +22,7 @@ from app.modules.identity.models import User
 from app.modules.national import api, synthetic
 from app.modules.national.models import Cell, Release
 from app.modules.national.ports import DefaultSettings, Names
-from app.modules.national.service import DEMO_NATION, Forbidden, NationalService, NotFound
+from app.modules.national.service import DEMO_NATION, Forbidden, NationalService, NotFound, Refused
 from app.modules.policy.resolve import SettingRecord
 from app.modules.policy.store import ScopeChain
 from app.modules.reports.models import Snapshot, SnapshotCell
@@ -218,6 +218,16 @@ def test_a_real_release_pools_national_aggregates_only(world: World, session: Se
                                 "rapid_guesses_not_scored": 0, "retakes": 0,
                                 "unsupervised_sittings": 0}
     assert _take(world).id == rel.id  # idempotent on client_key (invariant 6)
+
+
+def test_each_subject_has_its_own_national_figures(world: World) -> None:
+    _take(world)
+    with pytest.raises(Refused, match="no school has"):  # no school closed maths
+        world.svc.take_release(world.nation_admin, NATION, subject="maths", school_year=2026,
+                               period_seq=1, client_key="release-maths", now=NOW)
+    with pytest.raises(Refused, match="not a Rasikh subject"):
+        world.svc.take_release(world.nation_admin, NATION, subject="ai", school_year=2026,
+                               period_seq=1, client_key="release-ai", now=NOW)
 
 
 def test_small_regions_are_hidden_with_no_numbers(world: World, session: Session) -> None:

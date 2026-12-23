@@ -1,4 +1,4 @@
-// Examutor service worker (installable app, docs/product/PWA.md).
+// Rasikh service worker (installable app, docs/product/PWA.md).
 //
 // Safety rules, in order:
 //  1. Never touch the API (/api/), videos, sign-in or anything that is not a plain same-origin GET.

@@ -3,6 +3,8 @@
 The point of most of these tests is invariant 7: school A can never read or change school B, a
 teacher sees only their classes, a pupil only their own work, an authority only aggregates."""
 
+import json
+import re
 import uuid
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -231,6 +233,20 @@ def test_only_rasikh_staff_create_schools_and_authority_admins(
     assert r.status_code == 422
 
 
+def test_only_rasikh_staff_list_every_authority_and_school(
+        client: TestClient, world: World) -> None:
+    for email in ("admin.a@a.example.com", "ministry@gov.example.com"):
+        login(client, email)
+        assert client.get(f"{API}/admin/directory").status_code == 403
+    login(client, "staff@rasikh.example.com")
+    out = client.get(f"{API}/admin/directory").json()
+    nation = next(a for a in out["authorities"] if a["id"] == world.nation)
+    assert nation["level"] == "nation" and nation["admins"] == ["ministry@gov.example.com"]
+    school = next(s for s in out["schools"] if s["id"] == world.a)
+    assert school["admins"] == ["admin.a@a.example.com"] and school["nation_id"] == world.nation
+    assert "pupils" not in school
+
+
 def test_rasikh_staff_cannot_see_a_schools_pupils(client: TestClient, world: World) -> None:
     login(client, "staff@rasikh.example.com")
     assert client.get(f"{API}/classes/{world.class_a1}").status_code == 404
@@ -454,6 +470,7 @@ def test_a_national_lock_binds_schools_and_every_change_is_audited(
     hist = client.get(f"{API}/settings/nation/{world.nation}/{key}/history").json()["history"]
     assert len(hist) == 1 and hist[0]["new"]["locked"] is True
     assert hist[0]["reason"] == "Arabic-first pilot"
+    assert hist[0]["by"] == "ministry@gov.example.com"
 
     h = login(client, "admin.a@a.example.com")
     view = {s["key"]: s for s in client.get(f"{API}/settings/school/{world.a}").json()[
@@ -468,6 +485,31 @@ def test_a_national_lock_binds_schools_and_every_change_is_audited(
         with session.begin_nested():
             session.execute(text("delete from schools_setting_audit"))
     assert session.scalar(select(SettingAudit).where(SettingAudit.key == key)) is not None
+
+
+def test_every_setting_has_plain_names_in_both_languages(
+        client: TestClient, world: World) -> None:
+    """Policy is set from a screen, so no setting may reach it as a bare key or a code."""
+    from app.modules.policy.labels import PATH, group_order
+    from app.modules.policy.registry import REGISTRY
+
+    stored = json.loads(PATH.read_text(encoding="utf-8"))
+    keys = {d.key for d in REGISTRY}
+    assert set(stored["settings"]) == keys, "add or remove the label in policy/labels.json"
+    arabic = re.compile("[\u0600-\u06ff]")
+    for d in REGISTRY:
+        words = stored["settings"][d.key]
+        assert d.key.split(".")[0] in group_order(), d.key
+        assert words["name"] and arabic.search(words["name_ar"]), d.key
+        assert arabic.search(words["description_ar"]), d.key
+        if d.type is str and d.choices:
+            assert set(words["choices"]) == set(d.choices), d.key
+    login(client, "admin.a@a.example.com")
+    view = {s["key"]: s for s in client.get(f"{API}/settings/school/{world.a}").json()[
+        "settings"]}
+    row = view["timetable.school_days"]
+    assert row["name"] == "Teaching days" and row["group"]["key"] == "timetable"
+    assert row["choice_labels"]["sun_thu"]["name"] == "Sunday to Thursday"
 
 
 def test_ranges_narrowed_above_hold_below(client: TestClient, world: World) -> None:

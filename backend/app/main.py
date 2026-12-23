@@ -32,6 +32,7 @@ from app.modules.readiness.api import router as readiness_router
 from app.modules.reports.api import router as reports_router
 from app.modules.roster_import.api import router as roster_import_router  # b2031/B4
 from app.modules.safeguarding.api import router as safeguarding_router  # B6
+from app.modules.school_questions.api import router as school_questions_router
 from app.modules.schools.api import router as schools_router
 from app.modules.standards.api import router as standards_router
 from app.modules.study_planner.api import router as study_plan_router
@@ -43,6 +44,7 @@ from app.modules.timetable.api import router as timetable_router  # B1
 from app.modules.assignments.api import router as assignments_router
 from app.modules.gradebook.api import router as gradebook_router
 from app.modules.pathways.api import router as pathways_router
+from app.modules.reading_fluency.api import router as reading_router  # P5
 from app.modules.retrieval.api import router as retrieval_router
 
 # --- end B3 ---
@@ -112,7 +114,7 @@ _register_evidence_sections()
 
 _dev = get_settings().env == "development"
 # The interactive docs list every admin and billing endpoint: only in development.
-app = FastAPI(title="Examutor API", version="0.1.0",
+app = FastAPI(title="Rasikh API", version="0.1.0",
               docs_url="/api/v1/docs" if _dev else None,
               redoc_url=None,
               openapi_url="/api/v1/openapi.json" if _dev else None)
@@ -184,7 +186,10 @@ app.include_router(assignments_router)
 app.include_router(gradebook_router)
 app.include_router(retrieval_router)
 app.include_router(pathways_router)
+app.include_router(reading_router)
+app.include_router(school_questions_router)
 # --- end B3 ---
+
 # --- B6 safeguarding (Rasikh 2031) ---
 app.include_router(safeguarding_router)
 # --- end B6 ---
@@ -200,6 +205,12 @@ app.include_router(evidence_router)
 app.include_router(meetings_router)
 app.include_router(continuity_router)
 # ---- B8 (Rasikh 2031) routers: end ----
+
+# ---- Wellbeing check-in ----
+from app.modules.wellbeing.api import router as wellbeing_router  # noqa: E402
+
+app.include_router(wellbeing_router)
+# ---- end wellbeing check-in ----
 
 # ---- B9 (Rasikh 2031 AI layer) ----
 from app.modules.copilot.api import router as copilot_router  # noqa: E402

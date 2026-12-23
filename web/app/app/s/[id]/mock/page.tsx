@@ -16,7 +16,6 @@ import { ContinueCard, UnitCard, VideoShelf } from "@/components/path-cards";
 import { watchHref } from "@/lib/learning-path";
 import { useT } from "@/components/i18n-provider";
 import { richT } from "@/components/rich-t";
-import { SITE_NAME } from "@/lib/site";
 
 // Who publishes the official practice tests for each course. Students trust the official tests
 // most (docs/product/COMPETITOR_REVIEW_2026-12-03.md), so we point to them and never claim to
@@ -113,7 +112,7 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
             {busy === "practice" ? t("mock.building") : t("mock.startPractice")}
           </Button>
         )}
-        <p className="text-sm text-muted-foreground">{t("mock.notOfficial", { name: SITE_NAME, exam: course.short })}</p>
+        <p className="text-sm text-muted-foreground">{t("mock.notOfficial", { name: t("common.brand"), exam: course.short })}</p>
       </Card>}
       <MockTrendCard studentId={id} exam={course.exam} short={course.short} />
       <Card className="flex flex-col gap-3">
@@ -131,7 +130,7 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
           <Tip icon={<DoorOpen />}>{t("mock.tipStop")}</Tip>
           <Tip icon={<ListChecks />}>{t("mock.tipAfter")}</Tip>
           <Tip icon={<Award />}>
-            {t("mock.tipOfficial", { name: SITE_NAME, body: t(`mock.official.${OFFICIAL[course.exam] ?? "other"}`) })}
+            {t("mock.tipOfficial", { name: t("common.brand"), body: t(`mock.official.${OFFICIAL[course.exam] ?? "other"}`) })}
           </Tip>
         </ul>
       </Card>
@@ -159,14 +158,14 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
             ))}
           </ol>
           <VideoShelf
-            name={t("mock.howToUse", { name: SITE_NAME })}
+            name={t("mock.howToUse", { name: t("common.brand") })}
             blurb={t("mock.howToUseBlurb")}
             videos={lessons.library?.app ?? []}
             href={(l) => watchHref(id, l, "mock")}
           />
           <VideoShelf
-            name={t("mock.about", { name: SITE_NAME })}
-            blurb={t("mock.aboutBlurb", { name: SITE_NAME })}
+            name={t("mock.about", { name: t("common.brand") })}
+            blurb={t("mock.aboutBlurb", { name: t("common.brand") })}
             videos={lessons.library?.promo ?? []}
             href={(l) => watchHref(id, l, "mock")}
           />

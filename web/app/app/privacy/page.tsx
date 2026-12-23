@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Download, ShieldCheck, Trash2, UserX } from "lucide-react";
 import { ApiError, api, csrf, get, post, put, type Student } from "@/lib/api";
@@ -8,7 +9,6 @@ import { PageTitle } from "@/components/app-nav";
 import { Button, Card, ErrorNote, Field, PasswordField } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { richT } from "@/components/rich-t";
-import { SITE_NAME } from "@/lib/site";
 
 // "Privacy and data": everything the privacy policy says an account holder can do, in one place.
 // See and download what is held, change the optional consents, delete a student, close the
@@ -44,7 +44,7 @@ export default function PrivacyAndData() {
   return (
     <div className="flex flex-col gap-5">
       <PageTitle eyebrow={t("nav.account")} title={t("nav.privacy")}>
-        {t("privacy.intro", { name: SITE_NAME })}
+        {t("privacy.intro", { name: t("common.brand") })}
       </PageTitle>
 
       {mine.map((s) => (
@@ -58,6 +58,8 @@ export default function PrivacyAndData() {
       )}
 
       <AccountData email={me.email} hasPassword={me.has_password ?? true} childLogin={childLogin} staff={me.role !== "guardian" && me.role !== "student"} />
+
+      <Link href="/app/ai-use" className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("aiUse.title")}</Link>
 
       <Card className="flex flex-col gap-3">
         <h2 className="flex items-center gap-2 text-xl font-semibold text-heading">
@@ -248,7 +250,7 @@ function AccountData({ email, hasPassword, childLogin, staff }: { email: string;
     setError(null);
     setBusy(true);
     try {
-      await download("/account/export", "examutor-account-data.json");
+      await download("/account/export", "rasikh-account-data.json");
     } catch (err) {
       setError(problem(err, t("privacy.copyFailed")));
     } finally {
@@ -277,7 +279,7 @@ function AccountData({ email, hasPassword, childLogin, staff }: { email: string;
         <p className="text-muted-foreground">
           {t("privacy.closedBody", { date: closed.data_deleted_on_text, email, support: "support@examutor.com" })}
         </p>
-        <a href="/" className="font-medium text-primary underline underline-offset-4">{t("privacy.backHome", { name: SITE_NAME })}</a>
+        <a href="/" className="font-medium text-primary underline underline-offset-4">{t("privacy.backHome", { name: t("common.brand") })}</a>
       </Card>
     );
   }

@@ -40,7 +40,7 @@ export const post: BlogPost = {
       "**Data Insights:** reading data from tables, graphs and several sources, with an on-screen calculator available. See [the five Data Insights question types](/blog/gmat-data-insights-question-types).",
     ] },
     { t: "p", text: "Scores for each section run from 60 to 90, and the total runs from 205 to 805. As with any test, treat practice scores as estimates, not predictions." },
-    { t: "note", text: "Rules change. Check the official GMAT pages before you register. GMAT is a trademark of GMAC, which is not affiliated with Examutor." },
+    { t: "note", text: "Rules change. Check the official GMAT pages before you register. GMAT is a trademark of GMAC, which is not affiliated with Rasikh." },
   ],
   sources: [{ label: "GMAC: GMAT exam structure", url: "https://www.mba.com/exams/gmat-exam/about/exam-structure" }],
   related: ["gmat-data-insights-question-types", "gre-or-gmat", "learn-from-your-mistakes"],

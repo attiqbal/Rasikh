@@ -155,8 +155,8 @@ export default async function Course({ params }: { params: Promise<{ exam: strin
 
       <section className="band-dark px-4 pt-4 text-center text-sm text-muted-foreground sm:px-6">
         <p className="mx-auto max-w-2xl">
-          All questions and lessons are written by Examutor. None are copied from the test maker&apos;s material. Mock
-          results are Examutor estimates, not official {exam.short} scores. {exam.disclaimer}
+          All questions and lessons are written by Rasikh. None are copied from the test maker&apos;s material. Mock
+          results are Rasikh estimates, not official {exam.short} scores. {exam.disclaimer}
         </p>
       </section>
       <GuidesBand posts={postsFor(id as BlogExam)} title={`${exam.short} study guides`} />

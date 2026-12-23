@@ -87,6 +87,10 @@ class Refused(ValueError):
     """A request the rules do not allow, with a reason a person can read."""
 
 
+class NoQuestions(Refused):
+    """Nothing to practise: nobody has written questions for these standards yet."""
+
+
 class SessionEnded(Refused):
     pass
 
@@ -398,6 +402,11 @@ class LearningLoopService:
             raise Refused("closes before it opens")
         subject = self._subject_of(standard_ids)
         chain = self.directory.scope_chain(class_id)
+        scopes, secure = list(chain.ids().values()), self._secure_items()
+        if not any(q not in secure for s in standard_ids
+                   for q in self.items.practice_items(s, scopes)):
+            raise NoQuestions("there are no practice questions for these standards yet: write or "
+                              "import some first")
         detail: dict[str, Any] = {"standards": [str(s) for s in standard_ids]}
         if pupil_ids is not None:
             roster = set(self.directory.pupils_in(class_id))
@@ -466,7 +475,7 @@ class LearningLoopService:
             mine = list(self.db.scalars(select(Sitting).where(
                 Sitting.assignment_id == a.id, Sitting.pupil_id == pupil_id)
                 .order_by(Sitting.started_at)))
-            out.append({"assignment_id": str(a.id), "kind": a.kind,
+            out.append({"assignment_id": str(a.id), "kind": a.kind, "subject": a.subject,
                         "closes_at": a.closes_at.isoformat(),
                         "sittings": [{"sitting_id": str(x.id), "status": x.status}
                                      for x in mine]})
@@ -553,9 +562,10 @@ class LearningLoopService:
             .where(Sitting.pupil_id == pupil_id, Sitting.kind == "practice")))
         standards = [UUID(s) for s in a.detail["standards"]]
         per = max(1, PRACTICE_ITEMS // len(standards))
+        scopes = list(self.directory.scope_chain(a.class_id).ids().values())
         out: list[dict[str, str]] = []
         for sid in standards:
-            fresh = [q for q in self.items.practice_items(sid) if q not in secure]
+            fresh = [q for q in self.items.practice_items(sid, scopes) if q not in secure]
             # Individualised order (adaptive-pick-v1): unseen items nearest the difficulty the
             # pupil's own recent practice on this standard points to. Stored on each item.
             target = adaptive.target_difficulty(self._practice_history(pupil_id, sid))
@@ -564,7 +574,7 @@ class LearningLoopService:
             out += [{"q": str(q), "s": str(sid), "pick": f"{adaptive.METHOD}:{target}"}
                     for q in ordered[:per]]
         if not out:
-            raise Refused("no practice items for these standards yet")
+            raise NoQuestions("there are no practice questions here yet; tell your teacher")
         return out
 
     def _practice_history(self, pupil_id: UUID, standard_id: UUID) -> list[adaptive.Past]:
@@ -596,8 +606,8 @@ class LearningLoopService:
     def view(self, pupil_id: UUID, sitting_id: UUID) -> dict[str, Any]:
         """What the pupil sees: the questions in their order, never answer keys during a check."""
         s = self._sitting_for(pupil_id, sitting_id)
-        answered = {str(q) for q in self.db.scalars(
-            select(Answer.question_version_id).where(Answer.sitting_id == s.id))}
+        given = {str(a.question_version_id): a for a in self.db.scalars(
+            select(Answer).where(Answer.sitting_id == s.id))}
         questions = []
         for it in s.items:
             if "out" in it:
@@ -605,7 +615,7 @@ class LearningLoopService:
             qv = qb.get_version(self.db, UUID(it["q"]))
             if qv is not None:
                 questions.append({"question_version_id": it["q"], **qb.public_view(qv),
-                                  "answered": it["q"] in answered})
+                                  "answered": it["q"] in given, **_own_answer(given.get(it["q"]))})
         chain = self.directory.scope_chain(s.class_id)
         return {"sitting_id": str(s.id), "kind": s.kind, "status": s.status,
                 "questions": questions,
@@ -724,8 +734,9 @@ class LearningLoopService:
             select(Answer.question_version_id).join(Sitting, Sitting.id == Answer.sitting_id)
             .where(Sitting.pupil_id == s.pupil_id, Sitting.kind == "practice")))
         picks: list[dict[str, str]] = []
+        scopes = list(self.directory.scope_chain(s.class_id).ids().values())
         for sid, n in per.items():
-            pool = [q for q in self.items.practice_items(UUID(sid))
+            pool = [q for q in self.items.practice_items(UUID(sid), scopes)
                     if q not in secure and str(q) not in done_here]
             target = adaptive.target_difficulty(self._practice_history(s.pupil_id, UUID(sid)))
             level = qb.difficulties(self.db, pool)
@@ -967,6 +978,13 @@ class LearningLoopService:
         c = self._require_pupil(pupil_id, class_id)
         return self._active_focus(c.organisation_id, pupil_id, subject)
 
+    def pupil_focus(self, actor_id: UUID, class_id: UUID, pupil_id: UUID,
+                    subject: str) -> list[FocusStandard]:
+        """Staff: the pupil's current focus in one subject."""
+        c = self._require_staff(actor_id, class_id)
+        self._require_pupil(pupil_id, class_id)
+        return self._active_focus(c.organisation_id, pupil_id, subject)
+
     def set_focus(self, actor_id: UUID, class_id: UUID, pupil_id: UUID,
                   standard_ids: Sequence[UUID], now: datetime,
                   subject: str | None = None) -> list[FocusStandard]:
@@ -1186,6 +1204,16 @@ class LearningLoopService:
         self.db.flush()
         return t
 
+    def pupil_track(self, actor_id: UUID, class_id: UUID, pupil_id: UUID,
+                    subject: str) -> tuple[TrackChange | None, str]:
+        """Staff: the pupil's current track in a subject and the school's "tracks offered"
+        setting (both | native | additional)."""
+        c = self._require_staff(actor_id, class_id)
+        self._require_pupil(pupil_id, class_id)
+        return (self.current_track(c.organisation_id, pupil_id, subject),
+                str(self.setting("loop.arabic_tracks_offered",
+                                 self.directory.scope_chain(class_id))))
+
     def current_track(self, organisation_id: UUID, pupil_id: UUID,
                       subject: str) -> TrackChange | None:
         stmt = scoped(select(TrackChange).where(TrackChange.pupil_id == pupil_id,
@@ -1217,6 +1245,12 @@ def _chain_field(level: Level) -> str:
 def _rules(w: Window) -> WindowRules:
     return WindowRules(WindowKind(w.kind), Level(w.scope_level), w.opens_at, w.closes_at,
                        w.supervised, w.locked, w.measurement_profile)
+
+
+def _own_answer(a: Answer | None) -> dict[str, Any]:
+    """What the pupil gave last time, so a reopened check shows it and the next change is saved
+    (a lower revision counts as a repeat). Never says whether it was right."""
+    return {} if a is None else {"answer": a.answer, "revision": a.revision}
 
 
 def _hint_key(sitting_id: UUID, question_version_id: UUID) -> UUID:

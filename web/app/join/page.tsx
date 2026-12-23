@@ -8,7 +8,6 @@ import { Button, ErrorNote, PasswordField, Shell } from "@/components/ui";
 import { GoogleButton } from "@/components/google-button";
 import { useT } from "@/components/i18n-provider";
 import { richT } from "@/components/rich-t";
-import { SITE_NAME } from "@/lib/site";
 
 // A child opens the invite their parent sent to their own email and chooses how to sign in:
 // a password, or Continue with Google with that same email.
@@ -51,10 +50,10 @@ function Inner() {
 
   if (bad) {
     return (
-      <Shell title={t("join.title", { site: SITE_NAME })}>
+      <Shell title={t("join.title", { site: t("common.brand") })}>
         <p role="alert">{bad}</p>
         <p className="text-sm text-muted-foreground">
-          {t("join.once", { site: SITE_NAME })}
+          {t("join.once", { site: t("common.brand") })}
         </p>
         <a href="/sign-in" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
           {t("auth.signIn")}
@@ -64,7 +63,7 @@ function Inner() {
   }
   if (!invite) {
     return (
-      <Shell title={t("join.title", { site: SITE_NAME })}>
+      <Shell title={t("join.title", { site: t("common.brand") })}>
         <p>{t("join.checking")}</p>
       </Shell>
     );
@@ -73,7 +72,7 @@ function Inner() {
   return (
     <Shell title={t("join.hi", { name: invite.nickname })}>
       <p className="text-muted-foreground">
-        {richT(t("join.intro", { site: SITE_NAME }), { email: <strong dir="ltr">{invite.email}</strong> })}
+        {richT(t("join.intro", { site: t("common.brand") }), { email: <strong dir="ltr">{invite.email}</strong> })}
       </p>
       {!existing && (
         <label className="flex items-start gap-3 text-sm">
@@ -89,7 +88,7 @@ function Inner() {
       <GoogleButton start={{ intent: "accept_invite", token, accepted_terms: terms }} disabled={!existing && !terms} />
       <form onSubmit={submit} className="flex flex-col gap-4">
         <PasswordField
-          label={existing ? t("join.yourPassword", { site: SITE_NAME }) : t("join.choosePassword")}
+          label={existing ? t("join.yourPassword", { site: t("common.brand") }) : t("join.choosePassword")}
           autoComplete={existing ? "current-password" : "new-password"}
           required
           minLength={existing ? undefined : 15}

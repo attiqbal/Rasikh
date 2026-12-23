@@ -2,7 +2,7 @@
 
 import { useT } from "@/components/i18n-provider";
 
-// A reference of standard formulas, written for Examutor in our own layout. Students may look
+// A reference of standard formulas, written for Rasikh in our own layout. Students may look
 // at one on the real exam's math sections; this is for practice and mock screens only.
 // Words come from messages (formulas.*); each formula itself stays left-to-right.
 type Line = { k?: string; f?: string };

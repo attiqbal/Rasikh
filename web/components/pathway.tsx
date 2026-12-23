@@ -11,7 +11,6 @@ import { Note, StandardName, day } from "@/components/rasikh";
 import { Surface } from "@/components/ui/primitives";
 import { hhmm } from "@/lib/continuity";
 import type { Pathway, Skills, Step, StepStatus } from "@/lib/pathways";
-import { PATHWAY_SUBJECTS } from "@/lib/pathways";
 
 const STATUS_TONE: Record<StepStatus, string> = {
   secure: "border-primary bg-primary/10",
@@ -21,18 +20,6 @@ const STATUS_TONE: Record<StepStatus, string> = {
   later: "border-hairline opacity-70",
   skipped: "border-hairline opacity-50",
 };
-
-export function SubjectPicker({ value, onChange }: { value: string; onChange: (s: string) => void }) {
-  const t = useT();
-  return (
-    <label className="flex w-fit items-center gap-2">
-      <span>{t("pathways.subject")}</span>
-      <select className="min-h-11 rounded-sm border border-border bg-surface-1 px-3" value={value} onChange={(e) => onChange(e.target.value)}>
-        {PATHWAY_SUBJECTS.map((s) => <option key={s} value={s}>{t(`b7.subjects.${s}`)}</option>)}
-      </select>
-    </label>
-  );
-}
 
 type Join = (meetingId: string) => void;
 

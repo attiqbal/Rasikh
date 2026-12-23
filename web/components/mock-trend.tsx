@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { TrendingUp } from "lucide-react";
 import { get, type MockTrend } from "@/lib/api";
 import { deltaKey, noArrowNoteKey, trendDeltas } from "@/lib/mock-pace";
-import { SITE_NAME } from "@/lib/site";
 import { Card } from "@/components/ui";
 import { Bar } from "@/components/progress";
 import { useLocale, useT } from "@/components/i18n-provider";
@@ -61,7 +60,7 @@ export function MockTrendCard({ studentId, exam, short }: { studentId: string; e
         ))}
       </ol>
       <p className="text-sm text-muted-foreground">
-        {t("trend.footer", { name: SITE_NAME, short })}
+        {t("trend.footer", { name: t("common.brand"), short })}
       </p>
     </Card>
   );

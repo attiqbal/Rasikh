@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { SitePage } from "@/components/marketing";
-import { liveExams, courseHref } from "@/lib/catalogue";
 import { getT } from "@/lib/i18n-server";
 import { richT } from "@/components/rich-t";
 
@@ -11,10 +10,9 @@ export default async function NotFound() {
   const t = await getT();
   const links = [
     { href: "/", label: t("notFound.home") },
-    { href: "/courses", label: t("notFound.courses") },
-    ...liveExams.map((e) => ({ href: courseHref(e.id), label: e.name })),
-    { href: "/packages", label: t("notFound.packages") },
-    { href: "/sign-in", label: t("auth.signIn") },
+    { href: "/pupil-sign-in", label: t("home.pupilSignIn") },
+    { href: "/sign-in", label: t("home.signIn") },
+    { href: "/help", label: t("schoolSite.help") },
   ];
   return (
     <SitePage current="">

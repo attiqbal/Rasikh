@@ -1,4 +1,4 @@
-// The Examutor blog: original study guides and explainers. Posts are typed data (lib/blog-posts/),
+// The Rasikh blog: original study guides and explainers. Posts are typed data (lib/blog-posts/),
 // so they are server-rendered, built into the sitemap and llms.txt, and checked by blog.test.ts.
 //
 // Rules (CLAUDE.md invariant 9; docs/product/SEO_BLOG.md): no score promises, no invented
@@ -22,7 +22,7 @@ export type BlogPost = {
   slug: string;
   /** The H1. */
   title: string;
-  /** Short title tag; the layout adds " | Examutor". Keep it under about 52 characters. */
+  /** Short title tag; the layout adds " | Rasikh". Keep it under about 52 characters. */
   metaTitle: string;
   /** Meta description, 70 to 160 characters. */
   description: string;

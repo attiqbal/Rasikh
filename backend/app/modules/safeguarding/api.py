@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import Principal, check_origin, current_principal, get_db
 from app.modules.learning_loop.api import Clock, SchoolsDep
+from app.modules.safeguarding import protection as pr
 from app.modules.safeguarding import service as sg
 from app.modules.safeguarding.ports import SchoolsSafeguardingDirectory
 
@@ -32,7 +33,8 @@ Me = Annotated[Principal, Depends(current_principal)]
 Db = Annotated[Session, Depends(get_db)]
 IdemKey = Annotated[str, Header(alias="Idempotency-Key", min_length=8, max_length=64)]
 Category = Literal["self_harm", "abuse", "bullying", "distress", "inappropriate_contact",
-                   "attendance", "other", "behaviour"]
+                   "attendance", "other", "behaviour", "neglect", "peer_abuse",
+                   "inappropriate_content", "staff_allegation", "critical_incident"]
 Urgency = Literal["routine", "urgent", "immediate"]
 
 
@@ -43,13 +45,20 @@ def get_service(db: Db, schools: SchoolsDep) -> sg.SafeguardingService:
 Svc = Annotated[sg.SafeguardingService, Depends(get_service)]
 
 
+def get_protection(svc: Svc) -> pr.ProtectionService:
+    return pr.ProtectionService(svc)
+
+
+Protect = Annotated[pr.ProtectionService, Depends(get_protection)]
+
+
 def _call[T](fn: Callable[[], T]) -> T:
     try:
         return fn()
     except (sg.NotFound, sg.Forbidden) as exc:
         raise HTTPException(404, "Not found") from exc
     except sg.Refused as exc:
-        raise HTTPException(422, str(exc)) from exc
+        raise HTTPException(422, {"error": exc.code, "message": str(exc)}) from exc
 
 
 # ---- raising -------------------------------------------------------------------------------
@@ -59,6 +68,7 @@ class ConcernIn(BaseModel):
     category: Category
     urgency: Urgency = "routine"
     summary: str = Field(min_length=sg.SUMMARY_MIN, max_length=sg.SUMMARY_MAX)
+    about_person: UUID | None = None  # an allegation about this member of staff
 
 
 @router.post("/orgs/{org_id}/concerns", status_code=201)
@@ -66,7 +76,26 @@ def raise_concern(org_id: UUID, body: ConcernIn, who: Me, svc: Svc, clock: Clock
                   key: IdemKey) -> dict[str, Any]:
     return _call(lambda: svc.raise_concern(
         who.user.id, org_id, pupil_ids=body.pupil_ids, category=body.category,
-        urgency=body.urgency, summary=body.summary, now=clock(), client_key=key))
+        urgency=body.urgency, summary=body.summary, now=clock(), client_key=key,
+        about_person=body.about_person))
+
+
+@router.get("/orgs/{org_id}/staff")
+def staff_of_school(org_id: UUID, who: Me, svc: Svc) -> list[dict[str, str]]:
+    return _call(lambda: svc.staff_of_school(who.user.id, org_id))
+
+
+class AskIn(BaseModel):
+    category: Literal["abuse", "bullying", "distress", "inappropriate_content", "other"]
+    danger_now: bool = False
+    words: str = Field(min_length=1, max_length=sg.SUMMARY_MAX)
+
+
+@router.post("/me/ask", status_code=201)
+def pupil_asks(body: AskIn, who: Me, svc: Svc, clock: Clock, key: IdemKey) -> dict[str, Any]:
+    return _call(lambda: svc.pupil_asks(who.user.id, category=body.category,
+                                        danger_now=body.danger_now, words=body.words,
+                                        now=clock(), client_key=key))
 
 
 @router.get("/orgs/{org_id}/concerns/mine")
@@ -122,6 +151,8 @@ def add_note(concern_id: UUID, body: NoteIn, who: Me, svc: Svc, clock: Clock,
 class EscalateIn(BaseModel):
     to: Literal["welfare_lead", "school_leader", "external_agency"]
     to_person: UUID | None = None
+    agency_key: Literal["scap", "police", "aman", "hmc", "phcc", "ministry", "other"] | None = (
+        None)
     agency: str | None = Field(default=None, max_length=120)
     reference: str | None = Field(default=None, max_length=80)
     note: str = Field(min_length=1, max_length=sg.NOTE_MAX)
@@ -132,8 +163,21 @@ def escalate(concern_id: UUID, body: EscalateIn, who: Me, svc: Svc, clock: Clock
              key: IdemKey) -> dict[str, Any]:
     return _call(lambda: svc.escalate(who.user.id, concern_id, clock(), to=body.to,
                                       to_person=body.to_person, agency=body.agency,
+                                      agency_key=body.agency_key,
                                       reference=body.reference, note=body.note,
                                       client_key=key))
+
+
+class InvestigationIn(BaseModel):
+    stage: Literal["started", "ministry_told", "ministry_approved", "finished"]
+    note: str = Field(min_length=1, max_length=sg.NOTE_MAX)
+
+
+@router.post("/concerns/{concern_id}/investigation")
+def investigation(concern_id: UUID, body: InvestigationIn, who: Me, svc: Svc, clock: Clock,
+                  key: IdemKey) -> dict[str, Any]:
+    return _call(lambda: svc.investigation(who.user.id, concern_id, clock(), stage=body.stage,
+                                           note=body.note, client_key=key))
 
 
 class CloseIn(BaseModel):
@@ -206,6 +250,21 @@ def create_plan(org_id: UUID, body: PlanIn, who: Me, svc: Svc, clock: Clock,
         support_plan_id=body.support_plan_id))
 
 
+@router.get("/orgs/{org_id}/pupils")
+def pupils_of_school(org_id: UUID, who: Me, svc: Svc) -> list[dict[str, str]]:
+    return _call(lambda: svc.pupils_of_school(who.user.id, org_id))
+
+
+@router.get("/orgs/{org_id}/plans")
+def plans_for_school(org_id: UUID, who: Me, svc: Svc) -> list[dict[str, Any]]:
+    return _call(lambda: svc.plans_for_school(who.user.id, org_id))
+
+
+@router.get("/classes/{class_id}/plans")
+def plans_for_class(class_id: UUID, who: Me, svc: Svc) -> list[dict[str, Any]]:
+    return _call(lambda: svc.plans_for_class(who.user.id, class_id))
+
+
 class PlanEditIn(BaseModel):
     sections: dict[str, Any]
     review_on: date | None = None
@@ -245,3 +304,78 @@ def plan_export(plan_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
 @router.get("/pupils/{pupil_id}/plans")
 def plans_for_pupil(pupil_id: UUID, who: Me, svc: Svc) -> list[dict[str, Any]]:
     return _call(lambda: svc.plans_for_pupil(who.user.id, pupil_id))
+
+
+# ---- the student protection policy (MoEHE circular 15 of 2025) -----------------------------
+
+class OfficerFields(BaseModel):
+    name: str | None = Field(default=None, max_length=80)
+    phone: str | None = Field(default=None, max_length=24, pattern=r"^[0-9+ ()\-]*$")
+    covers: str | None = Field(default=None, max_length=120)
+    accreditation: str | None = Field(default=None, max_length=120)
+    trained_on: date | None = None
+    ministry_told_on: date | None = None
+
+
+class OfficerIn(OfficerFields):
+    person_id: UUID
+    kind: Literal["officer", "deputy"]
+
+
+class YearIn(BaseModel):
+    shared_with_staff_on: date | None = None
+    shared_with_families_on: date | None = None
+    pupils_taught_on: date | None = None
+    staff_trained_on: date | None = None
+    staff_trained: int | None = Field(default=None, ge=0, le=5000)
+    backgrounds_checked_on: date | None = None
+    policy_reviewed_on: date | None = None
+
+
+@router.get("/orgs/{org_id}/officers")
+def officers(org_id: UUID, who: Me, p: Protect) -> dict[str, Any]:
+    return _call(lambda: p.for_staff(who.user.id, org_id))
+
+
+@router.post("/orgs/{org_id}/officers", status_code=201)
+def appoint_officer(org_id: UUID, body: OfficerIn, who: Me, p: Protect, clock: Clock,
+                    key: IdemKey) -> dict[str, Any]:
+    return _call(lambda: p.appoint(
+        who.user.id, org_id, person_id=body.person_id, kind=body.kind,
+        values=body.model_dump(exclude={"person_id", "kind"}, exclude_unset=True),
+        now=clock(), client_key=key))
+
+
+@router.put("/officers/{officer_id}")
+def change_officer(officer_id: UUID, body: OfficerFields, who: Me, p: Protect,
+                   clock: Clock) -> dict[str, Any]:
+    return _call(lambda: p.change(who.user.id, officer_id, body.model_dump(exclude_unset=True),
+                                  clock()))
+
+
+@router.delete("/officers/{officer_id}")
+def end_officer(officer_id: UUID, who: Me, p: Protect, clock: Clock) -> dict[str, Any]:
+    return _call(lambda: p.end(who.user.id, officer_id, clock()))
+
+
+@router.get("/me/help")
+def my_help(who: Me, p: Protect) -> dict[str, Any]:
+    return _call(lambda: p.for_me(who.user.id))
+
+
+@router.get("/pupils/{pupil_id}/help")
+def family_help(pupil_id: UUID, who: Me, p: Protect) -> dict[str, Any]:
+    return _call(lambda: p.for_family(who.user.id, pupil_id))
+
+
+@router.get("/orgs/{org_id}/protection-report")
+def protection_report(org_id: UUID, who: Me, p: Protect, clock: Clock,
+                      school_year: str | None = None) -> dict[str, Any]:
+    return _call(lambda: p.report(who.user.id, org_id, school_year, clock()))
+
+
+@router.put("/orgs/{org_id}/protection-years/{school_year}")
+def record_protection_year(org_id: UUID, school_year: str, body: YearIn, who: Me, p: Protect,
+                           clock: Clock) -> dict[str, Any]:
+    return _call(lambda: p.record_year(who.user.id, org_id, school_year, body.model_dump(),
+                                       clock()))

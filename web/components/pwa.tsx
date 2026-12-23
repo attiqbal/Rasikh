@@ -8,7 +8,6 @@ import { isStandalone, platformOf, type Platform } from "@/lib/pwa";
 import type { T } from "@/lib/i18n";
 import { useT } from "@/components/i18n-provider";
 import { richT } from "@/components/rich-t";
-import { SITE_NAME } from "@/lib/site";
 
 // Installable app (PWA), docs/product/PWA.md.
 //  - PwaSetup (root layout) registers the service worker (public/sw.js) and keeps Chrome's
@@ -76,7 +75,7 @@ export function PwaSetup() {
   return null;
 }
 
-/** "Install the app" in the account menu. Renders nothing once Examutor runs as an app. */
+/** "Install the app" in the account menu. Renders nothing once Rasikh runs as an app. */
 export function InstallMenuItem() {
   const { canPrompt, done } = useInstallState();
   const t = useT();
@@ -135,7 +134,7 @@ export function InstallGuide({ onClose, platform }: { onClose: () => void; platf
           <div className="flex items-center gap-3">
             <LogoMark className="size-12" />
             <div>
-              <h2 id="install-title" className="font-display text-2xl uppercase leading-[0.9] text-heading">{t("pwa.title", { site: SITE_NAME })}</h2>
+              <h2 id="install-title" className="font-display text-2xl uppercase leading-[0.9] text-heading">{t("pwa.title", { site: t("common.brand") })}</h2>
               <p className="text-sm text-muted-foreground">{t("pwa.sub")}</p>
             </div>
           </div>
@@ -162,7 +161,7 @@ export function InstallGuide({ onClose, platform }: { onClose: () => void; platf
 function steps(p: Platform, t: T): React.ReactNode[] {
   // Browser button names come from the browser's own menus, so they are translated as the
   // Arabic browser shows them (needs review on a real device).
-  const b = (k: string) => <b>{t(`pwa.ui.${k}`, { site: SITE_NAME })}</b>;
+  const b = (k: string) => <b>{t(`pwa.ui.${k}`, { site: t("common.brand") })}</b>;
   const icon = { share: <Share aria-label={t("pwa.icon.share")} className="inline size-4 align-[-2px]" />,
     add: <SquarePlus aria-label={t("pwa.icon.add")} className="inline size-4 align-[-2px]" />,
     install: <Download aria-label={t("pwa.icon.install")} className="inline size-4 align-[-2px]" /> };
@@ -175,7 +174,7 @@ function steps(p: Platform, t: T): React.ReactNode[] {
     installSite: b("installSite"), cast: b("cast"), installPage: b("installPage"), file: b("file"), addDock: b("addDock"),
     shareIcon: icon.share, addIcon: icon.add, installIcon: icon.install,
   };
-  const r = (k: string) => richT(t(`pwa.steps.${k}`, { site: SITE_NAME }), v);
+  const r = (k: string) => richT(t(`pwa.steps.${k}`, { site: t("common.brand") }), v);
   if (p === "ios-inapp") return [r("inapp1"), r("inapp2"), r("inapp3")];
   if (p === "ios") return [r("ios1"), r("ios2"), r("ios3")];
   if (p === "android") return [r("android1"), r("android2"), r("android3")];

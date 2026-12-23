@@ -108,7 +108,7 @@ def test_footer_links_the_sites_legal_pages_unless_configured_otherwise() -> Non
     plain = build(CTX, "deletion_complete", "a@x.test")
     assert "Terms: https://examutor.test/legal/terms" in plain.text
     assert "https://examutor.test/legal/privacy" in plain.text
-    assert ("Examutor is a trading name of Maiz AI Ltd, a company registered in England and Wales "
+    assert ("Rasikh is run by Maiz AI Ltd, a company registered in England and Wales "
             "(company number 17579512)") in plain.text
     assert "Maiz AI Ltd" in plain.html
     full = MailContext.from_settings(Settings(
@@ -141,7 +141,7 @@ def test_live_emails_are_branded_html_with_text_twin(client: TestClient,
     """Sign-up goes out through the new templates (HTML plus plain text)."""
     signup(client, mail, "brand@example.com")  # asserts the 202 and the token link
     msg = mail.sent[0]
-    assert msg.subject == "Confirm your Examutor email"
+    assert msg.subject == "Confirm your Rasikh email"
     assert msg.html and "Confirm my email" in msg.html and "/verify-email?token=" in msg.text
     assert "College Board, ETS, GMAC or CFA Institute" in msg.text
-    assert 'alt="Examutor"' in msg.html
+    assert 'alt="Rasikh"' in msg.html

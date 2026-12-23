@@ -3,7 +3,7 @@
 // now glow; the next few things follow; the rest folds away. No streaks, points or rankings.
 // Pupils also get their notebook: a page to write on with the pencil, kept on the device.
 import { useEffect, useMemo, useState } from "react";
-import { BookOpen, ChevronDown, Clock, Keyboard, Mic, NotebookPen, PenLine, Camera } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Clock, Keyboard, Mic, NotebookPen, PenLine, Camera } from "lucide-react";
 import { loadToday, partOfDay, planToday, type Audience, type TodayItem } from "@/lib/today";
 import { exampleItems } from "@/lib/today-sources";
 import { newInkDocument } from "@/lib/ink";
@@ -76,6 +76,27 @@ export default function TodayPage() {
         </p>
         {preview && <p className="self-start rounded-full bg-warning px-3 py-1 text-sm font-semibold text-background">{t("b12.today.examples")}</p>}
       </header>
+
+      {/* A parent opens Rasikh for their child, often in the evening when Today itself is quiet. */}
+      {audience === "parent" && me && me.children.length > 0 && (
+        <nav aria-label={t("schoolNav.children")}>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {me.children.map((c) => (
+              <li key={c.id}>
+                <a href={`/app/child/${c.id}`} className="block rounded-[var(--radius-lg)]">
+                  <Surface level={1} className="flex items-center justify-between gap-3 p-5">
+                    <span>
+                      <span className="block text-xl font-semibold text-heading">{c.display_name}</span>
+                      <span className="text-sm text-muted-foreground">{t("school.gradeShort", { grade: c.grade })}</span>
+                    </span>
+                    <ArrowRight aria-hidden className="size-5 text-primary" />
+                  </Surface>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {/* Phone: one column. Tablet landscape and laptop: today's list beside the notebook. */}
       <div className={`grid gap-6 ${audience === "pupil" ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] landscape:md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : ""}`}>

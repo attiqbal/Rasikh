@@ -1,5 +1,5 @@
 {
- "note": "Every exam Examutor teaches or plans to teach. Add an exam here first; see docs/architecture/ADDING_AN_EXAM.md. Only 'live' exams can be enrolled in. 'listed' controls whether a planned exam is named on the public site. 'stage' (university-entry, graduate-entry, profession, skill-certs) and 'subject' place an exam in the catalogue grid; the subject shelves are provisional until the navigation plan is final.",
+ "note": "Every exam Rasikh teaches or plans to teach. Add an exam here first; see docs/architecture/ADDING_AN_EXAM.md. Only 'live' exams can be enrolled in. 'listed' controls whether a planned exam is named on the public site. 'stage' (university-entry, graduate-entry, profession, skill-certs) and 'subject' place an exam in the catalogue grid; the subject shelves are provisional until the navigation plan is final.",
  "exams": [
   {
    "id": "sat",
@@ -11,7 +11,7 @@
    "audience": "High-school students applying to US universities",
    "tagline": "Reading and Writing plus Math, adaptive, 2 hours 14 minutes.",
    "score_label": "400 to 1600",
-   "disclaimer": "SAT is a trademark registered by the College Board, which is not affiliated with Examutor.",
+   "disclaimer": "SAT is a trademark registered by the College Board, which is not affiliated with Rasikh.",
    "stage": "university-entry",
    "subject": "academic-skills"
   },
@@ -25,7 +25,7 @@
    "audience": "Graduate school applicants",
    "tagline": "Verbal, Quantitative and Analytical Writing.",
    "score_label": "130 to 170 per section",
-   "disclaimer": "GRE is a registered trademark of ETS, which is not affiliated with Examutor.",
+   "disclaimer": "GRE is a registered trademark of ETS, which is not affiliated with Rasikh.",
    "stage": "graduate-entry",
    "subject": "academic-skills"
   },
@@ -39,7 +39,7 @@
    "audience": "Business school applicants",
    "tagline": "Quantitative, Verbal and Data Insights.",
    "score_label": "205 to 805",
-   "disclaimer": "GMAT is a trademark of GMAC, which is not affiliated with Examutor.",
+   "disclaimer": "GMAT is a trademark of GMAC, which is not affiliated with Rasikh.",
    "stage": "graduate-entry",
    "subject": "academic-skills"
   },
@@ -53,7 +53,7 @@
    "audience": "Investment professionals",
    "tagline": "Ten topic areas, 180 multiple-choice questions in two sessions.",
    "score_label": "Pass or fail",
-   "disclaimer": "CFA and Chartered Financial Analyst are registered trademarks owned by CFA Institute. CFA Institute does not endorse, promote or warrant the accuracy or quality of Examutor.",
+   "disclaimer": "CFA and Chartered Financial Analyst are registered trademarks owned by CFA Institute. CFA Institute does not endorse, promote or warrant the accuracy or quality of Rasikh.",
    "stage": "profession",
    "subject": "finance"
   },
@@ -67,7 +67,7 @@
    "audience": "Investment professionals",
    "tagline": "22 case-study item sets, two sessions.",
    "score_label": "Pass or fail",
-   "disclaimer": "CFA and Chartered Financial Analyst are registered trademarks owned by CFA Institute. CFA Institute does not endorse, promote or warrant the accuracy or quality of Examutor.",
+   "disclaimer": "CFA and Chartered Financial Analyst are registered trademarks owned by CFA Institute. CFA Institute does not endorse, promote or warrant the accuracy or quality of Rasikh.",
    "stage": "profession",
    "subject": "finance"
   },
@@ -81,7 +81,7 @@
    "audience": "Investment professionals",
    "tagline": "Item sets and essay answers, with a pathway of your choice.",
    "score_label": "Pass or fail",
-   "disclaimer": "CFA and Chartered Financial Analyst are registered trademarks owned by CFA Institute. CFA Institute does not endorse, promote or warrant the accuracy or quality of Examutor.",
+   "disclaimer": "CFA and Chartered Financial Analyst are registered trademarks owned by CFA Institute. CFA Institute does not endorse, promote or warrant the accuracy or quality of Rasikh.",
    "stage": "profession",
    "subject": "finance"
   },

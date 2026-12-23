@@ -131,7 +131,7 @@ class PaymentsService:
                     "currency": order.currency,
                     "unit_amount": amount,
                     "product_data": {
-                        "name": f"Examutor {pkg.name}",
+                        "name": f"Rasikh {pkg.name}",
                         "tax_code": self.settings.stripe_tax_code,
                         "description": (pkg.summary or pkg.label or pkg.name)[:200],
                     },

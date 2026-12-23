@@ -6,6 +6,7 @@
 import { use, useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
+import { TextArea, Tick, useWhen } from "@/components/ui/page";
 import { useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import { schoolsApi, type ClassDetail, type SignIn } from "@/lib/schools";
@@ -13,6 +14,7 @@ import { schoolsApi, type ClassDetail, type SignIn } from "@/lib/schools";
 export default function ClassPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const t = useT();
+  const when = useWhen();
   const [klass, setKlass] = useState<ClassDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [issued, setIssued] = useState<SignIn[]>([]);
@@ -80,6 +82,10 @@ export default function ClassPage({ params }: { params: Promise<{ id: string }> 
                   </button>
                 )}
               </span>
+              {klass.can_manage && !p.generated && (
+                <PaperConsent name={p.display_name} status={p.consent_status}
+                  onSave={(give, reference) => run(async () => { await schoolsApi.schoolConsent(p.id, give, reference); })} />
+              )}
             </li>
           ))}
         </ul>
@@ -95,16 +101,18 @@ export default function ClassPage({ params }: { params: Promise<{ id: string }> 
       <Card>
         <h2 className="mb-3 font-semibold text-heading">{t("school.joinTitle")}</h2>
         <p className="mb-3 text-sm text-muted-foreground">{t("school.joinHint")}</p>
+        <p className="mb-3 text-sm">{t("classCode.where")} <bdi dir="ltr" className="font-mono text-heading">{typeof window === "undefined" ? "" : window.location.host}/class-code</bdi></p>
         {code && (
           <p className="mb-3">
             {t("school.codeIs")} <strong dir="ltr" className="font-mono text-2xl tracking-widest text-heading">{code.code}</strong>
-            <span className="ms-2 text-sm text-muted-foreground">{t("school.codeExpires", { date: new Date(code.expires_at).toLocaleDateString() })}</span>
+            <span className="ms-2 text-sm text-muted-foreground">{t("school.codeExpires", { date: when(code.expires_at) })}</span>
           </p>
         )}
         <div className="flex flex-wrap gap-3">
           <Button variant="ghost" onClick={() => run(async () => setCode(await schoolsApi.joinCode(id)))}>{t("school.newCode")}</Button>
           <Button variant="danger" onClick={() => run(async () => { await schoolsApi.revokeCodes(id); setCode(null); })}>{t("school.stopCodes")}</Button>
         </div>
+        <Expected classId={id} />
         {klass.join_requests.length > 0 && (
           <ul className="mt-5 flex flex-col gap-2 border-t border-border pt-5">
             {klass.join_requests.map((r) => (
@@ -123,6 +131,51 @@ export default function ClassPage({ params }: { params: Promise<{ id: string }> 
       <Teachers klass={klass} onChange={load} />
       <Link href={`/app/school/settings/class/${id}`} className="w-fit text-sm underline">{t("school.classSettings")}</Link>
     </div>
+  );
+}
+
+/** For a parent who signs on paper, or tells the school they have changed their mind. */
+function PaperConsent({ name, status, onSave }: { name: string; status: ClassDetail["pupils"][number]["consent_status"]; onSave: (give: boolean, reference: string | null) => Promise<void> }) {
+  const t = useT();
+  const [reference, setReference] = useState("");
+  const [sure, setSure] = useState(false);
+  const given = status === "given";
+  return (
+    <details className="w-full">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm underline">{t(given ? "paperConsent.withdraw" : "paperConsent.open", { name })}</summary>
+      <form className="flex flex-col gap-3 pb-3" onSubmit={(e) => { e.preventDefault(); void onSave(!given, given ? null : reference.trim()); }}>
+        <p className="text-sm text-muted-foreground">{t(given ? "paperConsent.withdrawHint" : "paperConsent.hint")}</p>
+        {!given && <Field label={t("paperConsent.reference")} required maxLength={80} value={reference} onChange={(e) => setReference(e.target.value)} />}
+        {given && <Tick label={t("paperConsent.sure")} checked={sure} onChange={setSure} />}
+        <Button type="submit" variant={given ? "danger" : undefined} className="w-fit" disabled={given ? !sure : !reference.trim()}>{t(given ? "paperConsent.withdrawSave" : "paperConsent.save")}</Button>
+      </form>
+    </details>
+  );
+}
+
+/** Names the teacher expects: a pupil who types the code with one of them is let in at once. */
+function Expected({ classId }: { classId: string }) {
+  const t = useT();
+  const [text, setText] = useState("");
+  const [added, setAdded] = useState<number | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const names = text.split("\n").map((n) => n.trim()).filter(Boolean);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setAdded(null); setError(null);
+    try { setAdded((await schoolsApi.expected(classId, names)).added); setText(""); }
+    catch (err) { setError(err instanceof ApiError ? err.message : t("school.saveFailed")); }
+  }
+  return (
+    <details className="mt-4">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium underline">{t("classCode.expect")}</summary>
+      <form onSubmit={submit} className="mt-2 flex flex-col gap-3">
+        <TextArea label={t("classCode.expectLabel")} hint={t("classCode.expectHint")} value={text} onChange={(e) => setText(e.target.value)} />
+        <Button type="submit" className="w-fit" disabled={names.length === 0 || names.length > 60}>{t("classCode.expectSave")}</Button>
+        <p role="status">{added !== null && t("classCode.expectSaved", { count: added })}</p>
+        <ErrorNote message={error} />
+      </form>
+    </details>
   );
 }
 

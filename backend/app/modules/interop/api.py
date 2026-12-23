@@ -30,6 +30,7 @@ from app.modules.interop.keys import api_base, keys_for
 from app.modules.interop.lti import HttpJwks, JwksSource, LtiService
 from app.modules.interop.models import AgentClient, LtiUserLink, QtiItem
 from app.modules.interop.service import InteropService
+from app.modules.schools import service as schools_service
 from app.modules.schools.service import Schools
 from app.modules.standards.service import FrameworkExport
 
@@ -205,7 +206,7 @@ def qti_export_engine(body: EngineExportIn, who: Me, db: Db, a: AccessDep) -> Re
     data = _call(lambda: InteropService(db, a).export_engine_items(a.actor(who.user),
                                                                     body.version_ids))
     return Response(data, media_type="application/zip", headers={
-        "Content-Disposition": 'attachment; filename="examutor-qti.zip"'})
+        "Content-Disposition": 'attachment; filename="rasikh-qti.zip"'})
 
 
 # ---- LTI 1.3 -------------------------------------------------------------------------------
@@ -305,7 +306,8 @@ def lti_register(org_id: UUID, body: PlatformIn, who: Me, lti: Lti, a: AccessDep
 @router.get("/schools/{org_id}/lti/platforms")
 def lti_platforms(org_id: UUID, who: Me, lti: Lti, a: AccessDep) -> dict[str, Any]:
     rows = _call(lambda: lti.platforms(a.actor(who.user), org_id))
-    return {"platforms": [_platform(p) for p in rows], "tool": lti.tool_configuration()}
+    return {"enabled": a.setting(org_id, "interop.lti_enabled") is True,
+            "platforms": [_platform(p) for p in rows], "tool": lti.tool_configuration()}
 
 
 @router.post("/lti/platforms/{platform_id}/disable")
@@ -373,7 +375,8 @@ def badge_define(org_id: UUID, body: AchievementIn, who: Me, b: Badges, a: Acces
 @router.get("/schools/{org_id}/badges/achievements")
 def badge_list(org_id: UUID, who: Me, b: Badges, a: AccessDep) -> dict[str, Any]:
     rows = _call(lambda: b.achievements(a.actor(who.user), org_id))
-    return {"achievements": [{"id": str(r.id), "standard_code": r.standard_code,
+    return {"enabled": a.setting(org_id, "interop.badges_enabled") is True,
+            "achievements": [{"id": str(r.id), "standard_code": r.standard_code,
                               "name_ar": r.name_ar, "name_en": r.name_en} for r in rows]}
 
 
@@ -381,6 +384,14 @@ class AwardIn(BaseModel):
     pupil_id: UUID
     evidence_source: str = Field(max_length=12)
     evidence_ref: str | None = Field(default=None, max_length=100)
+
+
+@router.get("/classes/{class_id}/badges")
+def badge_class(class_id: UUID, who: Me, b: Badges, a: AccessDep) -> dict[str, Any]:
+    try:
+        return b.class_awards(a.actor(who.user), class_id)
+    except schools_service.NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
 
 
 @router.post("/badges/achievements/{achievement_id}/awards", status_code=201)
@@ -466,7 +477,8 @@ def agent_register(org_id: UUID, body: AgentIn, who: Me, db: Db, a: AccessDep,
 @router.get("/schools/{org_id}/agents")
 def agent_list(org_id: UUID, who: Me, db: Db, a: AccessDep) -> dict[str, Any]:
     rows = _call(lambda: AgentService(db, a).clients(a.actor(who.user), org_id))
-    return {"agents": [_agent(c) for c in rows]}
+    return {"enabled": a.setting(org_id, "interop.agent_api_enabled") is True,
+            "agents": [_agent(c) for c in rows]}
 
 
 @router.post("/agents/{client_id}/revoke")

@@ -37,7 +37,7 @@ export const post: BlogPost = {
       "For every miss, record which step of the routine failed.",
     ] },
     { t: "p", text: "See [how the whole GMAT Focus Edition fits together](/blog/gmat-focus-format)." },
-    { t: "note", text: "GMAT is a trademark of GMAC, which is not affiliated with Examutor. Check the official GMAT pages for the rules in force on your test date." },
+    { t: "note", text: "GMAT is a trademark of GMAC, which is not affiliated with Rasikh. Check the official GMAT pages for the rules in force on your test date." },
   ],
   sources: [{ label: "GMAC: GMAT exam structure", url: "https://www.mba.com/exams/gmat-exam/about/exam-structure" }],
   related: ["gmat-focus-format", "gre-or-gmat", "learn-from-your-mistakes"],

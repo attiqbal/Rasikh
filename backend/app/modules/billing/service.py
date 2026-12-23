@@ -437,7 +437,7 @@ class BillingService:
         g = self._grant(profile.id, pkg, "admin", granted_by=user.id)
         audit.record(self.db, user.id, "billing.package_given", "student_profile",
                      str(profile.id), {"package": pkg.id})
-        self._tell_access(profile, g, "Given by Examutor")
+        self._tell_access(profile, g, "Given by Rasikh")
         return g.as_dict()
 
     def take_back(self, user: User, grant_id: UUID) -> None:

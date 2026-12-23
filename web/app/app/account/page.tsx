@@ -7,7 +7,6 @@ import { PageTitle } from "@/components/app-nav";
 import { Button, Card, ErrorNote, Field, PasswordField } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
 import { richT } from "@/components/rich-t";
-import { SITE_NAME } from "@/lib/site";
 import { StaffSecurity } from "@/components/b4/staff-security";
 
 // "Sign-in and security": change the password or the sign-in email. Both ask for the current
@@ -32,7 +31,7 @@ export default function Account() {
         <Card className="flex flex-col gap-2">
           <h2 className="text-xl font-semibold text-heading">{t("account.google")}</h2>
           <p className="text-muted-foreground">
-            {richT(t("account.googleBody", { name: SITE_NAME }), {
+            {richT(t("account.googleBody", { name: t("common.brand") }), {
               forgot: <a href="/reset-password" className="font-semibold text-primary underline">{t("account.forgot")}</a>,
               email: <span dir="ltr">{me.email}</span>,
             })}

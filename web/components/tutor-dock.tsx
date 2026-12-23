@@ -6,6 +6,10 @@ import { MessageCircle, X } from "lucide-react";
 import { get, type Lesson } from "@/lib/api";
 import { LessonAsk } from "./lesson-ask";
 import { useT } from "@/components/i18n-provider";
+import { tabFor } from "@/components/app-nav";
+import { useSchoolMe } from "@/lib/school-me";
+import { useMe } from "@/lib/session";
+import { usesSchool } from "@/lib/school-nav";
 
 // A floating "Ask tutor" chat that stays on every app page, like a chat window. Pages say what the
 // student is looking at (a lesson, or a video of a lesson) and the dock asks about that lesson.
@@ -32,6 +36,8 @@ export function useTutorPage(next: TutorPage) {
 export function TutorDock() {
   const here = useSyncExternalStore((cb) => { listeners.add(cb); return () => { listeners.delete(cb); }; }, () => page, () => null);
   const pathname = usePathname();
+  const school = useSchoolMe();
+  const { me } = useMe();
   const t = useT();
   const [open, setOpen] = useState(false);
   const [lesson, setLesson] = useState<Lesson | null>(null);
@@ -52,6 +58,9 @@ export function TutorDock() {
   // Never on Rasikh pupil screens: a pupil's words go to an AI only where their school has
   // turned AI help on (WS3 pupils.ai_help_enabled), and checks are never helped.
   if (pathname.startsWith("/app/pupil")) return null;
+  // This tutor teaches exam preparation. People here through a school (and anyone we are still
+  // looking up, or who studies nothing here yet) see it only inside exam preparation.
+  if ((school === undefined || usesSchool(school) || me.students.length === 0) && tabFor(pathname) === null) return null;
   return (
     <div className="tutor-dock fixed end-4 z-40 flex flex-col items-end gap-3 md:end-6">
       {open && (

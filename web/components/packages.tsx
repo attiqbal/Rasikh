@@ -5,7 +5,7 @@ import type { T } from "@/lib/i18n";
 
 // Package cards and add-on rows for the Packages page and the landing page, laid out like Mock
 // Test Room's: an eyebrow label, the name, a big price, one line on access, the features as
-// chips and one button at the bottom. Colours are Examutor's own (Poster palette).
+// chips and one button at the bottom. Colours are Rasikh's own (Poster palette).
 
 export async function PackageCards({ packages, cta = "sign-up" }: { packages: SitePackage[]; cta?: "sign-up" | "app" }) {
   const t = await getT();

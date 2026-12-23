@@ -1,4 +1,4 @@
-"""Make or repair Examutor accounts on the private server, without email.
+"""Make or repair Rasikh accounts on the private server, without email.
 
 Until an email provider is chosen, verification and reset emails are never delivered, so the
 server owner creates accounts for approved people here (wrapped by deploy/account.sh). It goes
@@ -127,7 +127,7 @@ def main(argv: list[str]) -> None:
         else:
             raise SystemExit(usage)
         db.commit()
-    print(f"\n  Examutor sign-in: {normalise_email(argv[1])}\n  Password: {password}\n"
+    print(f"\n  Rasikh sign-in: {normalise_email(argv[1])}\n  Password: {password}\n"
           "  (shown once; send it privately)\n")
 
 

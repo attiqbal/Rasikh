@@ -375,6 +375,7 @@ class PathwayService:
         adj = self._adjustments(class_id, pupils)
         groups: dict[tuple[UUID, ...], list[UUID]] = defaultdict(list)
         with_items: dict[UUID, bool] = {}
+        scopes = list(self._chain(class_id).ids().values())
         for pid in pupils:
             p = self._pathway(r, events.get(pid, []), adj.get(pid, {}), rules)
             acts = {st.standard_id: st.activity for st in p.steps}
@@ -383,7 +384,7 @@ class PathwayService:
                 if acts.get(sid) not in PRACTICE_ACTIVITIES:
                     continue
                 if sid not in with_items:
-                    with_items[sid] = bool(self.standards.items_for_standard(sid))
+                    with_items[sid] = bool(self.standards.items_for_standard(sid, scopes))
                 if with_items[sid]:
                     steps.append(sid)
             if steps:

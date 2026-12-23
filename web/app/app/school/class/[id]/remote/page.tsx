@@ -11,7 +11,10 @@ import { Btn, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Note, day } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
+import { AddSession, ReturnPlan, SessionTools } from "@/components/closure-sessions";
 import { RecapEditor } from "@/components/closure-recap";
+import { ClassPages } from "@/components/pack-work";
+import { schoolsApi, type ClassDetail } from "@/lib/schools";
 import { continuityApi, hhmm, span, type Pack, type Reach, type RemoteSession } from "@/lib/continuity";
 
 export default function RemoteClass({ params }: { params: Promise<{ id: string }> }) {
@@ -24,14 +27,18 @@ export default function RemoteClass({ params }: { params: Promise<{ id: string }
   const [packs, setPacks] = useState<Pack[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [returning, setReturning] = useState<string | null>(null);
   const [start, end] = span(6);
   // The last week too, so a teacher can add a recap to a lesson already taught (item 34).
   const [since] = span(0, new Date(Date.now() - 7 * 86_400_000));
 
   const fail = useCallback((e: unknown) => setError(e instanceof ApiError && e.status === 404 ? t("rasikh.notFound") : t("rasikh.loadFailed")), [t]);
+  const [klass, setKlass] = useState<ClassDetail | null>(null);
+  useEffect(() => { schoolsApi.klass(id).then(setKlass, () => setKlass(null)); }, [id]);
   const load = useCallback(() => {
     continuityApi.timetable(id, since, end).then(setSessions, fail);
     continuityApi.reach(id).then(setReach, () => setReach(null));
+    continuityApi.closure(id).then((r) => setReturning(r.returning_from ?? null), () => setReturning(null));
     continuityApi.packs(id).then(setPacks, () => setPacks([]));
   }, [id, since, end, fail]);
   useEffect(load, [load]);
@@ -63,6 +70,7 @@ export default function RemoteClass({ params }: { params: Promise<{ id: string }
                 <span className="font-semibold text-heading">{day(s.day, locale)} {hhmm(s.starts_at, locale)}</span>
                 <span>{s.title}</span>
                 <span className="text-sm text-muted-foreground">{t(s.mode === "live" ? "b8.mode.live" : "b8.mode.selfPaced")}{s.needs_link ? ` · ${t("b8.timetable.needsLink")}` : ""}</span>
+                {s.status === "planned" && new Date(s.ends_at) > new Date() && <SessionTools session={s} onSaved={load} />}
                 {s.recap && <p className="basis-full text-sm text-muted-foreground">{s.recap}</p>}
                 {new Date(s.starts_at) <= new Date() && (
                   <RecapEditor session={s} classId={id}
@@ -73,6 +81,8 @@ export default function RemoteClass({ params }: { params: Promise<{ id: string }
           </ul>
         )}
       </Surface>
+      {reach?.closure && <AddSession classId={id} onSaved={load} />}
+      {returning && <ReturnPlan closure={returning} classId={id} />}
       {reach?.closure && (
         <Surface className="p-5">
           <h2 className="mb-2 text-xl font-semibold text-heading">{t("b8.reach.title")}</h2>
@@ -109,6 +119,7 @@ export default function RemoteClass({ params }: { params: Promise<{ id: string }
               <button type="button" className="min-h-11 underline" onClick={() => open(p.id)}>
                 {t("b8.packs.item", { from: day(p.from_day, locale), to: day(p.to_day, locale), n: p.lessons })}
               </button>
+              {klass && <ClassPages pack={p.id} pupils={klass.pupils} />}
             </li>
           ))}
         </ul>

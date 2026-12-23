@@ -15,8 +15,8 @@ ASC = AS | {Level.CLASS}
 CORE_SECTIONS_REQUIRED = register(SettingDef(
     key="lessons.core_sections_required", type=bool, default=False,
     setting_class=SettingClass.DISPLAY, levels=AS, owner="B2",
-    description="Off by default: schools keep their own teaching methods (regulatory guide, "
-                "LIC-5), so the Rosenshine parts are suggestions and a free plan is always "
+    description="Off by default: schools keep their own teaching methods (regulatory "
+                "guide), so the Rosenshine parts are suggestions and a free plan is always "
                 "allowed. On: a lesson on the Rosenshine template is published only when its "
                 "core parts are filled in (daily review, small steps, worked example, check "
                 "everyone with at least one question, independent practice)."))

@@ -25,11 +25,10 @@ from app.modules.learning_loop.tracks import Track
 from app.modules.learning_loop.windows import WindowKind
 from app.modules.schools.service import Schools
 from app.modules.standards.service import SqlStandardsService
+from app.modules.standards.subjects import LoopSubject
 from app.modules.tenancy.scopes import Level
 
-# The subjects the loop runs in (app.modules.standards.subjects.LOOP_SUBJECTS); a test keeps
-# the two lists the same.
-Subject = Literal["arabic", "english", "maths", "science", "computing", "islamic"]
+Subject = LoopSubject
 
 router = APIRouter(prefix="/api/v1/loop", tags=["learning loop"],
                    dependencies=[Depends(check_origin)])
@@ -67,6 +66,8 @@ def _http(exc: Exception) -> HTTPException:
         return HTTPException(404, "Not found")
     if isinstance(exc, loop.SessionEnded):
         return HTTPException(409, str(exc))
+    if isinstance(exc, loop.NoQuestions):
+        return HTTPException(422, {"error": "no_questions", "message": str(exc)})
     if isinstance(exc, loop.Refused):
         return HTTPException(422, str(exc))
     raise exc
@@ -207,6 +208,24 @@ def set_track(class_id: UUID, pupil_id: UUID, body: TrackIn, who: Me, svc: Svc,
                                     Track(body.track), body.reason, clock()))
     return {"track": t.track, "method": t.method, "reason": t.reason,
             "set_at": t.set_at.isoformat()}
+
+
+@router.get("/classes/{class_id}/pupils/{pupil_id}/focus")
+def pupil_focus(class_id: UUID, pupil_id: UUID, who: Me, svc: Svc,
+                subject: Subject = "arabic") -> list[dict[str, Any]]:
+    """This week's focus as staff see it: which standards, and who chose them."""
+    rows = _call(lambda: svc.pupil_focus(who.user.id, class_id, pupil_id, subject))
+    return [{"standard_id": str(f.standard_id), "reason": f.reason, "set_by": f.set_by}
+            for f in rows]
+
+
+@router.get("/classes/{class_id}/pupils/{pupil_id}/track")
+def pupil_track(class_id: UUID, pupil_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
+    """The pupil's Arabic track as staff see it: which one, why, and which tracks are offered."""
+    current, offered = _call(lambda: svc.pupil_track(who.user.id, class_id, pupil_id, "arabic"))
+    return {"offered": offered, "track": current.track if current else None,
+            "reason": current.reason if current else None,
+            "set_at": current.set_at.isoformat() if current else None}
 
 
 # ---- pupils -------------------------------------------------------------------------------

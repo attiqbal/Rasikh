@@ -253,7 +253,7 @@ def test_after_a_miss_the_tutor_offers_taps_and_links(
     r = client.post(f"/api/v1/practice-sets/{set_id}/items/1/tutor",
                     json={"mode": "explain", "message": ""},
                     headers={"Idempotency-Key": "coach-open-1", **csrf}).json()
-    assert r["source"] == "builtin" and r["prompt_version"] == "builtin-v2"
+    assert r["source"] == "builtin" and r["prompt_version"] == "builtin-v3"
     assert r["reply"].startswith(f"You picked {wrong} (")
     kinds = [link["kind"] for link in r["links"]]
     assert kinds[-2:] == ["lesson", "practice"] and r["links"][-1]["skill_id"] == "RW-SEC-01"

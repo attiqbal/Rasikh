@@ -7,7 +7,6 @@ import { useMe } from "@/lib/session";
 import { PageTitle } from "@/components/app-nav";
 import { Button, Card, ErrorNote } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
-import { SITE_NAME } from "@/lib/site";
 
 // "How did your exam go?" Opened from the feedback email. Answering is optional and only helps us
 // check whether practice matches real results; it never changes scores or access (invariant 1).
@@ -50,7 +49,7 @@ export default function Results() {
   return (
     <div className="flex flex-col gap-5">
       <PageTitle eyebrow={examName(exam)} title={t("results.title")}>
-        {t("results.intro", { exam: examName(exam), name: SITE_NAME })}
+        {t("results.intro", { exam: examName(exam), name: t("common.brand") })}
       </PageTitle>
       <ErrorNote message={error} />
       {students.length === 0 && (

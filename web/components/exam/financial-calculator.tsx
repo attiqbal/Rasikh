@@ -6,7 +6,7 @@ import {
   nominalRate, npv, payback, regression, solveTvm, stats1, type TvmKey,
 } from "@/lib/fincalc";
 
-// Examutor's financial calculator for the CFA courses and a free public tool. All maths is in
+// Rasikh's financial calculator for the CFA courses and a free public tool. All maths is in
 // lib/fincalc.ts (tested against an independent reference). This file is only the screen.
 // Sign convention: money you pay out is negative, money you receive is positive.
 

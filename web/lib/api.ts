@@ -1,22 +1,30 @@
-// Thin client for the Examutor API. Every state-changing call carries the CSRF token and, where
+// Thin client for the Rasikh API. Every state-changing call carries the CSRF token and, where
 // the server requires one, an Idempotency-Key so a retry cannot repeat the action.
+
+import { readable } from "@/lib/server-errors";
 
 const CSRF_KEY = "examutor.csrf";
 
+const arabicPage = () => typeof document !== "undefined" && document.documentElement.lang === "ar";
+
+/** What the server said, before it is put in the reader's language. */
+function rawMessage(status: number, detail: unknown): string {
+  if (Array.isArray(detail)) return "Check the form and try again.";
+  if (typeof detail === "string") return detail;
+  const m = (detail as { message?: unknown } | undefined)?.message;
+  return typeof m === "string" ? m : `Request failed (${status})`;
+}
+
+/** `message` is ready to show, in the page's language. `raw` is the server's own text or code. */
 export class ApiError extends Error {
+  readonly raw: string;
   constructor(
     public status: number,
     public detail: unknown,
   ) {
-    super(
-      Array.isArray(detail)
-        ? "Check the form and try again."
-        : typeof detail === "string"
-        ? detail
-        : typeof (detail as { message?: unknown } | undefined)?.message === "string"
-          ? (detail as { message: string }).message
-          : `Request failed (${status})`,
-    );
+    const raw = rawMessage(status, detail);
+    super(readable(raw, status, arabicPage()));
+    this.raw = raw;
   }
   /** The `error` code when the server sent {error: "..."} */
   get code(): string | undefined {
@@ -36,8 +44,9 @@ export const csrf = {
  * A link cut short by an email app fails validation, which would otherwise read as a form error.
  */
 export function linkError(err: unknown): string {
-  if (!(err instanceof ApiError)) return "We could not reach Examutor. Check your connection and open the link again.";
-  if (err.status === 422 && Array.isArray(err.detail)) return "This link is incomplete. Open it again from the email, or copy the whole address.";
+  const say = (m: string) => readable(m, 0, arabicPage());
+  if (!(err instanceof ApiError)) return say("We could not reach Rasikh. Check your connection and open the link again.");
+  if (err.status === 422 && Array.isArray(err.detail)) return say("This link is incomplete. Open it again from the email, or copy the whole address.");
   return err.message;
 }
 
@@ -71,7 +80,7 @@ export async function api<T>(method: string, path: string, opts: Opts = {}): Pro
 export const get = <T,>(path: string) => api<T>("GET", path);
 export const post = <T,>(path: string, body?: unknown, key?: string) =>
   api<T>("POST", path, { body, key });
-export const put = <T,>(path: string, body?: unknown) => api<T>("PUT", path, { body });
+export const put = <T,>(path: string, body?: unknown, key?: string) => api<T>("PUT", path, { body, key });
 export const patch = <T,>(path: string, body?: unknown) => api<T>("PATCH", path, { body });
 
 // ---- shapes returned by the API ------------------------------------------------------------

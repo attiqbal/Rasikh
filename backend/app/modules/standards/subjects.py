@@ -12,6 +12,7 @@ Only Arabic has tracks (native speakers, or Arabic as an additional language).
 
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import Literal
 
 
 class Status(StrEnum):
@@ -68,6 +69,10 @@ SUBJECTS: dict[str, Subject] = {s.code: s for s in (
 )}
 
 LOOP_SUBJECTS: tuple[str, ...] = tuple(c for c, s in SUBJECTS.items() if s.in_loop)
+
+# The same list for API parameters, so every endpoint accepts every loop subject; a test keeps
+# the two the same.
+LoopSubject = Literal["arabic", "english", "maths", "science", "computing", "islamic"]
 
 
 class UnknownSubject(ValueError):

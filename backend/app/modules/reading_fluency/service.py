@@ -147,6 +147,44 @@ class ReadingFluencyService:
         self.db.flush()
         return w
 
+    def weeks_at(self, actor_id: UUID, level: Level, scope_id: UUID, now: datetime
+                 ) -> list[Window]:
+        """The reading weeks this authority or school set that have not ended."""
+        self._require_scope_role(actor_id, level, scope_id, WINDOW_ROLES.get(level, ()))
+        return list(self.db.scalars(select(Window).where(
+            Window.scope_level == int(level), Window.scope_id == scope_id,
+            Window.deleted_at.is_(None), Window.closes_at > now).order_by(Window.opens_at)))
+
+    def remove_week(self, actor_id: UUID, window_id: UUID, now: datetime) -> None:
+        """Only before it opens: readings taken in a week keep the week they counted for."""
+        w = self.db.get(Window, window_id)
+        if w is None or w.deleted_at is not None:
+            raise NotFound("reading week")
+        level = Level(w.scope_level)
+        try:
+            self._require_scope_role(actor_id, level, w.scope_id, WINDOW_ROLES.get(level, ()))
+        except Forbidden:
+            raise NotFound("reading week") from None
+        if w.opens_at <= now:
+            raise Refused("this reading week has already opened")
+        w.deleted_at = now
+        self.db.flush()
+
+    def open_weeks(self, actor_id: UUID, class_id: UUID, now: datetime) -> list[Window]:
+        """The reading weeks open now for this class, the authority's first."""
+        c = self._require_staff(actor_id, class_id)
+        ids = {int(k): v for k, v in self.directory.scope_chain(class_id).ids().items()}
+        rows = self.db.scalars(select(Window).where(
+            Window.scope_id.in_(list(ids.values())), Window.grade == c.grade,
+            Window.deleted_at.is_(None), Window.opens_at <= now, Window.closes_at > now)
+            .order_by(Window.scope_level, Window.opens_at))
+        return [w for w in rows if ids.get(w.scope_level) == w.scope_id]
+
+    def kinds_for(self, grade: int) -> list[Kind]:
+        """What a pupil in this grade can be asked to read."""
+        return [k for k in Kind if any(p.kind is k and grade in p.grades
+                                       for p in probes.bank().values())]
+
     def _window_for(self, window_id: UUID, class_id: UUID, c: SchoolClass,
                     now: datetime) -> Window:
         w = self.db.get(Window, window_id)
@@ -417,6 +455,32 @@ class ReadingFluencyService:
         self.db.add(rec)
         self.db.flush()
         return rec
+
+    def record(self, actor_id: UUID, reading_id: UUID, now: datetime, *, content_type: str,
+               data: bytes) -> Recording:
+        """Store and attach a recording. Every yes is checked before a byte is stored."""
+        r, _ = self._reading(actor_id, reading_id)
+        if not self.audio_allowed(r.class_id, r.pupil_id):
+            raise Refused("recording is not allowed for this pupil")
+        found = self.db.scalar(select(Recording).where(Recording.reading_id == r.id))
+        if found:
+            return found
+        if now - r.started_at > timedelta(hours=1):
+            raise Refused("a recording is attached during the reading, not later")
+        days = self._int("fluency.audio_retention_days", self.directory.scope_chain(r.class_id))
+        ref = self.audio.save(organisation_id=r.organisation_id, teacher_id=actor_id,
+                              pupil_id=r.pupil_id, content_type=content_type, data=data,
+                              days=days)
+        return self.attach_recording(actor_id, reading_id, ref, now)
+
+    def audio_choice(self, parent_id: UUID, pupil_id: UUID) -> dict[str, Any]:
+        """A parent's own choice, and whether any of the child's classes records at all."""
+        if not self.guardians.is_parent_of(parent_id, pupil_id):
+            raise NotFound("pupil")
+        asked = any(self.setting("fluency.audio_recording_enabled",
+                                 self.directory.scope_chain(c)) is True
+                    for c in self.guardians.classes_of(pupil_id))
+        return {"asked": asked, "granted": self.audio_consented(pupil_id)}
 
     def recording_ref(self, actor_id: UUID, reading_id: UUID) -> str | None:
         """For the class's teachers only, to listen back. Parents and pupils never get it."""

@@ -12,7 +12,7 @@ from datetime import date
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, Header, HTTPException, Path, Query, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -23,6 +23,7 @@ from app.modules.reports import service as rep
 from app.modules.reports.models import Exclusion, Snapshot, SupportPlan
 from app.modules.reports.ports import SchoolsReportsDirectory, SqlStandards
 from app.modules.standards.service import SqlStandardsService
+from app.modules.standards.subjects import LoopSubject
 
 router = APIRouter(prefix="/api/v1/reports", tags=["reports"],
                    dependencies=[Depends(check_origin)])
@@ -30,7 +31,7 @@ router = APIRouter(prefix="/api/v1/reports", tags=["reports"],
 Me = Annotated[Principal, Depends(current_principal)]
 Db = Annotated[Session, Depends(get_db)]
 IdemKey = Annotated[str, Header(alias="Idempotency-Key", min_length=8, max_length=64)]
-Subject = Annotated[Literal["arabic"], Query()]
+Subject = Annotated[LoopSubject, Query()]
 SchoolYear = Annotated[int, Query(ge=2020, le=2100)]
 
 
@@ -63,8 +64,9 @@ def _snapshot(s: Snapshot) -> dict[str, Any]:
 
 def _plan(p: SupportPlan) -> dict[str, Any]:
     return {"plan_id": str(p.id), "pupil_id": str(p.pupil_id), "class_id": str(p.class_id),
-            "level": p.level, "status": p.status, "standards": list(p.standard_ids),
-            "actions": p.actions, "review_on": p.review_on.isoformat(),
+            "subject": p.subject, "level": p.level, "status": p.status,
+            "standards": list(p.standard_ids), "actions": p.actions,
+            "review_on": p.review_on.isoformat(),
             "parent_agreed_on": p.parent_agreed_on.isoformat() if p.parent_agreed_on else None}
 
 
@@ -76,7 +78,7 @@ def _exclusion(e: Exclusion) -> dict[str, Any]:
 # ---- snapshots -----------------------------------------------------------------------------
 
 class SnapshotIn(BaseModel):
-    subject: Literal["arabic"] = "arabic"
+    subject: LoopSubject = "arabic"
     school_year: int = Field(ge=2020, le=2100)
     period_seq: int = Field(ge=1, le=6)
     preview: bool = False
@@ -90,6 +92,21 @@ def take_snapshot(org_id: UUID, body: SnapshotIn, who: Me, svc: Svc, key: IdemKe
         period_seq=body.period_seq, client_key=key, now=clock(), preview=body.preview)))
 
 
+class PeriodIn(BaseModel):
+    school_year: int = Field(ge=2020, le=2100)
+    period_seq: int = Field(ge=1, le=6)
+    preview: bool = False
+
+
+@router.post("/orgs/{org_id}/period-snapshots", status_code=201)
+def take_period(org_id: UUID, body: PeriodIn, who: Me, svc: Svc, key: IdemKey,
+                clock: Clock) -> list[dict[str, Any]]:
+    """Close a period in one step: a snapshot for every subject that had a check in it."""
+    return [_snapshot(s) for s in _call(lambda: svc.take_period(
+        who.user.id, org_id, school_year=body.school_year, period_seq=body.period_seq,
+        client_key=key, now=clock(), preview=body.preview))]
+
+
 @router.get("/orgs/{org_id}/snapshots")
 def snapshots(org_id: UUID, who: Me, svc: Svc, subject: Subject = "arabic",
               school_year: Annotated[int | None, Query(ge=2020, le=2100)] = None,
@@ -101,6 +118,14 @@ def snapshots(org_id: UUID, who: Me, svc: Svc, subject: Subject = "arabic",
 class ExclusionIn(BaseModel):
     reason: Literal["absent_or_ill", "accommodation_not_given", "technical_problem",
                     "new_arrival", "other"]
+
+
+@router.get("/orgs/{org_id}/periods/{period_seq}/sittings")
+def period_sittings(org_id: UUID, period_seq: Annotated[int, Path(ge=1, le=6)],
+                    school_year: SchoolYear, who: Me, svc: Svc, clock: Clock,
+                    subject: Subject = "arabic") -> dict[str, Any]:
+    return _call(lambda: svc.period_sittings(who.user.id, org_id, subject, school_year,
+                                             period_seq, clock()))
 
 
 @router.put("/sittings/{sitting_id}/exclusion")
@@ -187,10 +212,10 @@ def welfare(org_id: UUID, who: Me, svc: Svc, clock: Clock) -> dict[str, Any]:
 
 class PlanIn(BaseModel):
     pupil_id: UUID
-    subject: Literal["arabic"] = "arabic"
+    subject: LoopSubject = "arabic"
     level: int = Field(ge=1, le=3)
     standard_ids: list[UUID] = Field(default_factory=list, max_length=20)
-    actions: str = Field(min_length=1, max_length=2000)
+    actions: str = Field(min_length=1, max_length=500)
     review_on: date
 
 
@@ -219,7 +244,7 @@ def change_level(plan_id: UUID, body: LevelIn, who: Me, svc: Svc,
 
 
 class ReviewIn(BaseModel):
-    actions: str = Field(min_length=1, max_length=2000)
+    actions: str = Field(min_length=1, max_length=500)
     review_on: date
 
 

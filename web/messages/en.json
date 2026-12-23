@@ -11,7 +11,11 @@
     "homeOf": "{name} home",
     "backToSite": "Back to the {name} website",
     "loading": "Loading…",
-    "minutes": "{n} min"
+    "minutes": "{n} min",
+    "brand": "Rasikh",
+    "brandBoth": "راسخ Rasikh",
+    "listJoin": ", ",
+    "cancel": "Cancel"
   },
   "nav": {
     "helpShort": "Help",
@@ -60,12 +64,16 @@
   "signUp": {
     "paths": {
       "learner": {
-        "title": "I want to study",
-        "body": "For learners aged 18 or older. You go straight to lessons, practice and mocks."
+        "title": "I am preparing for an exam",
+        "body": "SAT, GRE or GMAT, for learners aged 18 or older. You go straight to lessons, practice and mocks."
       },
       "parent": {
-        "title": "I'm a parent or guardian",
+        "title": "My child is preparing for an exam",
         "body": "Add your children (13 or older), follow each one's progress and choose their plans."
+      },
+      "school": {
+        "title": "I am with a school",
+        "body": "For parents, teachers and school leaders. Use the email your school has for you."
       }
     },
     "startFree": "Start free",
@@ -104,7 +112,12 @@
     "sendLink": "Send them the link",
     "ageLimit": "{name} is for learners aged 13 and older.",
     "back": "Back",
-    "haveAccount": "Already have an account?"
+    "haveAccount": "Already have an account?",
+    "createSchool": "Create your account",
+    "schoolIntro": "Your school then links this email to your child or your classes. Pupils do not sign up: they use the username their school gave them.",
+    "thenSchool": "Then ask your school to link this email address.",
+    "titleNew": "Create an account",
+    "pupilLink": "Pupil sign-in"
   },
   "question": {
     "readingTools": "Reading tools",
@@ -245,7 +258,48 @@
     "openLesson": "Open the lesson",
     "lessonAndVideo": "Open the lesson and 1 video",
     "lessonAndVideos": "Open the lesson and {n} videos",
-    "openSkillMap": "Open skill map"
+    "openSkillMap": "Open skill map",
+    "eyebrow": "For schools in Qatar",
+    "title": "Learning that {word}",
+    "titleWord": "takes root",
+    "intro": "Lessons, practice, supervised checks and clear reports in one place, in Arabic and English. Teachers lead, families follow along, and every pupil can see their next step.",
+    "signIn": "Staff and families: sign in",
+    "pupilSignIn": "Pupils: sign in",
+    "whoTitle": "What each person gets",
+    "whoEyebrow": "One school, one place",
+    "pupils": {
+      "title": "Pupils",
+      "body": "A calm page for today, practice that adjusts to each answer, feedback in plain words, and someone to turn to when something is wrong."
+    },
+    "teachers": {
+      "title": "Teachers",
+      "body": "Lessons, tasks, marking and groups for each class. AI can draft; the teacher decides what is sent, and whether pupils may use AI at all."
+    },
+    "families": {
+      "title": "Families",
+      "body": "What the child is learning this week, how to help at home, notices to sign, and messages with the teacher."
+    },
+    "leaders": {
+      "title": "School leaders",
+      "body": "Progress against the national standards from supervised checks only, support plans, attendance, and the evidence a school review asks for."
+    },
+    "promiseEyebrow": "What does not change",
+    "promiseTitle": "Our promises",
+    "promise": {
+      "rank": "No pupil is ever ranked. There are no leaderboards, and no school can switch them on.",
+      "marks": "Reported scores follow fixed, checked rules, never an AI's opinion.",
+      "practice": "Practice is for learning. Only supervised checks count in reports.",
+      "wellbeing": "What a child says about their wellbeing never leaves the school."
+    },
+    "joinTitle": "How to get in",
+    "joinEyebrow": "Your school opens the door",
+    "join": {
+      "pupil": "Pupils use the username and secret their school gave them. No email is needed.",
+      "family": "Parents make an account with the email the school holds, then the school links it to the child.",
+      "staff": "Staff make an account with their school email, then a school administrator adds them.",
+      "cta": "Create an account",
+      "help": "More help"
+    }
   },
   "tutor": {
     "hintOf": "Hint {n} of 3",
@@ -578,12 +632,79 @@
     "onBreak": "On the break",
     "mockInProgress": "Mock exam in progress",
     "practiceInProgress": "Practice exam in progress",
-    "where": "{where}.",
+    "where": "Where it happens",
     "whereLeft": "{where}: about {n} minutes left on the clock.",
     "whereLeftOne": "{where}: about 1 minute left on the clock.",
     "timerKept": "The timer kept running while you were away.",
     "resume": "Resume",
-    "endTest": "End this test"
+    "endTest": "End this test",
+    "title": "Live lessons",
+    "classTitle": "Live lessons: {name}",
+    "intro": "Plan an online lesson on any day, for a pupil at home or a joint class. Pupils join through Rasikh, so their names are not sent to the video service.",
+    "failed": "That did not work. Try again.",
+    "join": "Join",
+    "opensLater": "Opens 15 minutes before",
+    "plan": "Plan a live lesson",
+    "name": "Lesson name",
+    "noNames": "Leave pupils' names out: the video service sees this name.",
+    "date": "Date",
+    "time": "Start time (Qatar)",
+    "length": "Length",
+    "link": "Meeting link",
+    "planButton": "Plan lesson",
+    "planned": "Lesson planned. Pupils and parents can see it.",
+    "coming": "Coming up",
+    "noneComing": "No live lessons planned.",
+    "past": "Last two weeks",
+    "recorded": "recorded",
+    "start": "Start as host",
+    "move": "Move",
+    "moveSave": "Save new time",
+    "cancel": "Cancel lesson",
+    "cancelSure": "Yes, cancel it",
+    "provider": {
+      "manual": "A link you paste",
+      "zoom": "Zoom",
+      "teams": "Microsoft Teams",
+      "meet": "Google Meet"
+    },
+    "recordings": {
+      "open": "Recordings",
+      "none": "No recording is ready yet.",
+      "recording": "Recording",
+      "transcript": "Transcript",
+      "until": "kept until {date}",
+      "where": "Open it from your account with the video service."
+    },
+    "attendance": {
+      "open": "Attendance",
+      "check": "Rasikh suggests this list from who joined. Correct it, then confirm.",
+      "confirmed": "Confirmed.",
+      "confirm": "Confirm attendance",
+      "unmatched": "Joined under names Rasikh could not match: {names}. They are not kept once you confirm."
+    },
+    "connections": {
+      "link": "Video services",
+      "title": "Video services",
+      "intro": "Teachers can always paste a meeting link. Connect a service and Rasikh makes the meeting for them.",
+      "manual": "Always available. The teacher makes the meeting and pastes its link.",
+      "on": "Connected. Terms: {terms}. Data kept in: {region}.",
+      "off": "Not connected.",
+      "connect": "Connect",
+      "change": "Change",
+      "disconnect": "Disconnect",
+      "disconnected": "Disconnected.",
+      "ref": "Name of the secret on the server",
+      "refHint": "The Rasikh operator puts the service's keys on the server and gives you this name. Never type a password or key here.",
+      "terms": "Data agreement with the service",
+      "region": "Where the service keeps data",
+      "save": "Save connection",
+      "saved": "Connected.",
+      "account": "Your account with this service, if it is not your Rasikh email",
+      "accountSave": "Save account",
+      "accountSaved": "Account saved."
+    },
+    "linkHint": "Use a Zoom, Teams or Google Meet link that starts with https."
   },
   "trend": {
     "title": "Your mocks so far",
@@ -1216,7 +1337,13 @@
     "saved": "Saved",
     "dateFailed": "Could not save the date.",
     "examDate": "Exam date",
-    "examDateHelp": "Optional. When you know the day of the real exam, add it here and we email you a few days after it to ask how it went."
+    "examDateHelp": "Optional. When you know the day of the real exam, add it here and we email you a few days after it to ask how it went.",
+    "waitTitle": "Waiting for your school",
+    "waitBody": "Your account is ready. Give your school the email below. Once the school links it, your child or your classes appear here.",
+    "waitCheck": "Check again",
+    "prepTitle": "Preparing for the SAT, GRE or GMAT?",
+    "prepBody": "Exam preparation is separate from school. Add a child aged 13 or older, or study yourself.",
+    "welcomeTitle": "Welcome"
   },
   "account": {
     "intro": "Change your password or the email you sign in with. Students and children are looked after from your family page.",
@@ -1780,7 +1907,7 @@
       "allLegal": "All legal documents"
     },
     "tagline": "Online testing and tuition.",
-    "operator": "{site} is a trading name of {name}, a company registered in England and Wales (company number {number}).",
+    "operator": "{site} is run by {name}, a company registered in England and Wales (company number {number}).",
     "original": "Practice content is original.",
     "disclaimer": "SAT is a trademark registered by the College Board, GRE is a registered trademark of ETS and GMAT is a trademark of GMAC. None of them is affiliated with or endorses {site}. Mock results are {site} estimates, not official scores.",
     "cta": {
@@ -1812,7 +1939,12 @@
     "intro": "{site} is run by a small team. Email is the way to reach us, and every message is read.",
     "whoEyebrow": "Who to write to",
     "need": "What do you need?",
-    "operator": "{site} is a trading name of {name}, registered in England and Wales (company number {number}), 20 Wenlock Road, London N1 7GU."
+    "operator": "{site} is run by {name}, registered in England and Wales (company number {number}), 20 Wenlock Road, London N1 7GU.",
+    "school": {
+      "title": "Your school account",
+      "body": "Your school holds the accounts of its pupils, families and staff, so it can fix sign-in and links fastest. The {help} says who to ask.",
+      "help": "help page"
+    }
   },
   "legal": {
     "title": "The small print, in plain words",
@@ -1952,7 +2084,14 @@
     "gradeShort": "Grade {grade}",
     "giveConsent": "I agree",
     "consentGiven": "You agreed",
-    "withdrawConsent": "Withdraw"
+    "withdrawConsent": "Withdraw",
+    "nav": {
+      "label": "School pages",
+      "learning": "Teaching and learning",
+      "care": "Looking after pupils",
+      "families": "Families",
+      "running": "Running the school"
+    }
   },
   "rasikh": {
     "band": "Band {n}",
@@ -2019,7 +2158,8 @@
       "focusNow": "practising this now",
       "noReports": "No period reports yet. The school sends one after each term or semester.",
       "print": "Print",
-      "reports": "Reports from school"
+      "reports": "Reports from school",
+      "backToChild": "Back to my child"
     },
     "plans": {
       "actions": "What we will do",
@@ -2036,7 +2176,37 @@
       "openButton": "Open plan",
       "reviewDate": "Review on",
       "reviewOn": "review on {date}",
-      "title": "Support plans"
+      "title": "Support plans",
+      "openIn": "Open a support plan in {subject}",
+      "review": "Review",
+      "changeLevel": "Change level",
+      "recordAgreement": "Record parent agreement",
+      "close": "Close",
+      "history": "History",
+      "nextReview": "Next review on",
+      "saveReview": "Save review",
+      "saveLevel": "Save level",
+      "agreementAgain": "This level needs the parents' agreement. Record it once you have it.",
+      "agreedDate": "The parents agreed on",
+      "saveAgreement": "Save agreement",
+      "agreedOn": "parents agreed on {date}",
+      "whyClose": "Why the plan is closing",
+      "closeButton": "Close plan",
+      "closed": {
+        "met": "The goal is met",
+        "movedSchool": "The pupil moved school",
+        "escalated": "Passed to a specialist",
+        "other": "Another reason"
+      },
+      "welfareKeeps": "The welfare team or a school leader keeps this plan.",
+      "event": {
+        "opened": "Plan opened",
+        "levelChanged": "Level changed from {from} to {to}",
+        "reviewed": "Reviewed, next review on {date}",
+        "parentAgreed": "Parents agreed on {date}",
+        "closed": "Closed: {reason}"
+      },
+      "levelNotYours": "The welfare team or a school leader opens plans at levels 2 and 3. Ask them, or open level 1."
     },
     "profile": {
       "bandNow": "You are at band {band} overall.",
@@ -2046,7 +2216,11 @@
       "myStudy": "My study",
       "noStudyYet": "Nothing here yet. Do a little practice and it will fill in.",
       "percentile": "(percentile {p} in the group)",
-      "reviewDue": "time to review"
+      "reviewDue": "time to review",
+      "childStudy": "Study so far",
+      "childBandNow": "At band {band} overall.",
+      "childMovedBands": "Moved from band {from} to band {to}.",
+      "childNoStudyYet": "No practice to show in this subject yet."
     },
     "pupil": {
       "backHome": "Back to my learning",
@@ -2096,16 +2270,20 @@
       "selfReview": "Self-review",
       "selfReviewIntro": "The evidence Rasikh holds, set against each rating criterion. The judgement and actions are the school's own words; Rasikh never writes or predicts them.",
       "smallGroup": "small group: read with care",
-      "snapshotIntro": "Take a period's snapshot once the term or semester has ended. Reports are built from it and never change; a new snapshot makes a new version.",
+      "snapshotIntro": "Close a period once the term has ended. Rasikh then makes a report for every subject that had a check. Reports never change: closing the period again makes a new version.",
       "snapshotLine": "{period}, version {version}",
-      "snapshots": "Period snapshots",
+      "snapshots": "Close a period",
       "summary": "Summary by grade",
-      "takePeriod": "Take period {n}",
+      "takePeriod": "Close period {n}",
       "takePreview": "Placeholder preview",
-      "taken": "Snapshot taken.",
+      "taken": "Reports made for: {subjects}.",
       "teacherResults": "Results by teacher",
       "teacherResultsOff": "Results by teacher are off for this school (the default).",
-      "unofficialMap": "The link to rating criteria is Rasikh's own mapping, not an official one."
+      "unofficialMap": "The link to rating criteria is Rasikh's own mapping, not an official one.",
+      "teacherResultsNote": "Results depend on who is in a class, so read them with their ranges. They are never a ranking, and each teacher sees their own results first.",
+      "teacherWaiting": "Shown once this teacher has seen their own report, or after a week.",
+      "teacherTooFew": "Not shown: fewer than {n} pupils with results.",
+      "nothingCounts": "No results count yet. Either the checks used sample questions, or the ministry's official level boundaries are not in Rasikh. Sample results are never reported."
     },
     "sitting": {
       "breakNow": "That's enough for one sitting. Take a break and come back later.",
@@ -2123,7 +2301,9 @@
       "question": "Question {n}",
       "resultsTitle": "How you did",
       "right": "Right!",
-      "saved": "Saved"
+      "saved": "Saved",
+      "typeAnswer": "Your answer (a number)",
+      "saveAnswer": "Save answer"
     },
     "teacher": {
       "approveFocus": "Use this focus",
@@ -2162,7 +2342,6 @@
       "windowDates": "{from} to {to}"
     },
     "welfare": {
-      "checkinNotBuilt": "The optional wellbeing check-in is not built yet. It needs the authority's permission and its answers will never leave the school.",
       "falling": "Practice falling off",
       "individualPlans": "Pupils on individual plans",
       "intro": "For the school's welfare team only. Practice here is a reason to check in with a child, never evidence, and nothing on this page leaves the school.",
@@ -2170,7 +2349,8 @@
       "nobody": "Nobody right now.",
       "parentAgreed": "parent agreed",
       "reviewsDue": "Plan reviews due",
-      "title": "Welfare"
+      "title": "Welfare",
+      "classPlans": "Support in class (level 1)"
     },
     "thinking": {
       "cardTitle": "Thinking about my learning",
@@ -2231,17 +2411,43 @@
       "markSkipped": "Skipped",
       "parentTitle": "Thinking about learning",
       "parentSummary": "Made {plans} plans before practice; said their plan helped {helped} times."
+    },
+    "outline": {
+      "reteach": "Ten minutes to teach it again: show one worked example and say each step aloud. Do the next one together. Pupils try one alone while you watch, then each explains one step.",
+      "guidedPractice": "Ten minutes of guided practice: start with one example pupils finish off, then two they do in pairs, then one alone. Give feedback at each step and stop to clear up any mistake two pupils share.",
+      "bridgeFromPrerequisite": "Ten minutes to build the bridge: check the earlier skill with two quick questions, teach again whatever is missing, then show how the new skill grows out of it with one example.",
+      "quickReview": "Ten minutes of review: pupils answer three questions from memory with no notes, check with a partner, then correct their own work."
+    },
+    "sittings": {
+      "title": "Who took the checks",
+      "intro": "Leave a sitting out of the report when something went wrong on the day. Scores are not shown here, and the report counts every sitting left out with its reason. Close the period again afterwards to update its report.",
+      "period": "Period",
+      "choose": "Choose a period",
+      "periodN": "Period {n}",
+      "none": "No pupil took a check in this subject and period.",
+      "noPeriod": "The school calendar has no such period this year.",
+      "leaveOut": "Leave out because…",
+      "leaveOutFor": "Leave out {name}'s sitting",
+      "leftOut": "Left out: {reason}",
+      "putBack": "Put back",
+      "reason": {
+        "absentOrIll": "absent or ill",
+        "accommodationNotGiven": "agreed support was not given",
+        "technicalProblem": "technical problem",
+        "newArrival": "new to the school",
+        "other": "another reason"
+      }
     }
   },
   "national": {
     "title": "National view (demo)",
     "loadFailed": "We could not load the national view. Try again.",
-    "noDemo": "No demo data yet. Run the national demo seeder first.",
+    "noDemo": "There are no demo figures to show yet.",
     "period": "Period",
     "grade": "Grade",
     "allGrades": "All grades",
     "gradeN": "Grade {n}",
-    "headline": "Arabic across the country",
+    "headline": "{subject} across the country",
     "hiddenFigure": "This figure is hidden because the group is too small.",
     "reaching": "Reaching the expected band",
     "meanScore": "Mean score",
@@ -2331,7 +2537,8 @@
     "school": "School",
     "sinceLast": "Since last period",
     "regionLevers": "Levers for a region",
-    "trackInGrade": "{track}, grade {n}"
+    "trackInGrade": "{track}, grade {n}",
+    "noRows": "No figures to show here for this period."
   },
   "b1": {
     "tabs": {
@@ -2346,7 +2553,8 @@
       "pupils": "Pupils",
       "study": "Study",
       "copilot": "Copilot",
-      "support": "Who needs help"
+      "support": "Who needs help",
+      "families": "Families"
     },
     "day": {
       "mon": "Monday",
@@ -2777,7 +2985,9 @@
       "studyInsights": "Study space summary",
       "studyQuestions": "Questions from the study space",
       "other": "Other records",
-      "b2PupilInk": "Handwritten pages (worksheets and letter practice)"
+      "b2PupilInk": "Handwritten pages (worksheets and letter practice)",
+      "b10BadgesClass": "Class badges",
+      "b6WellbeingCheckins": "The wellbeing check-in"
     },
     "view": {
       "link": "Privacy",
@@ -3237,6 +3447,11 @@
       "tries": "{n} tries",
       "teacherTitle": "Letter practice",
       "teacherNote": "The latest try of each letter, for you to see how pupils form them. Nothing is scored."
+    },
+    "tags": {
+      "title": "Competencies",
+      "none": "None chosen",
+      "intro": "Choose up to {n} that this really teaches. They label teaching material and never score a pupil."
     }
   },
   "b11": {
@@ -3465,7 +3680,20 @@
       "pupil": "Pupil",
       "marked": "Marked",
       "missing": "Missing",
-      "excused": "Excused"
+      "excused": "Excused",
+      "noMark": "no mark",
+      "change": "{pupil}, {task}: {mark}. Change or see history",
+      "sheet": "{pupil}: {task}",
+      "firstMark": "A mark appears here when you release feedback on the work. Until then you can mark it missing or excused.",
+      "whatChanges": "Mark",
+      "points": "Points",
+      "pointsOf": "Points out of {max}",
+      "reason": "Reason for the change",
+      "reasonOptional": "Reason (optional)",
+      "save": "Save",
+      "history": "History",
+      "fromTo": "from {from} to {to}",
+      "released": "feedback released"
     },
     "groups": {
       "title": "Catch-up and enrichment groups",
@@ -3527,9 +3755,20 @@
         "notYet": "Not yet",
         "growing": "Growing",
         "secure": "Secure"
-      }
+      },
+      "childTitle": "What your child has secured"
     },
-    "gradesTitle": "{name}: grades"
+    "gradesTitle": "{name}: grades",
+    "competencies": {
+      "title": "National curriculum competencies",
+      "intro": "How many pupils reach the mastery bar ({bar}%) in marked work linked to each competency. Counts only, never a predicted score.",
+      "count": "{n} of {of} pupils"
+    },
+    "marks": {
+      "child": "Marks",
+      "mine": "My marks",
+      "outOf": "{points} out of {max}"
+    }
   },
   "b6": {
     "title": "Safeguarding",
@@ -3542,22 +3781,31 @@
       "pupils": "Which pupils",
       "category": "What it is about",
       "urgency": "How urgent",
-      "immediateNote": "If a child is in danger now, also tell the welfare lead in person or by phone straight away.",
+      "immediateNote": "If a child is in danger now, call Sidra child protection (S-CAP) or the police straight away, and tell the protection officer in person.",
       "summary": "What you saw or heard",
       "summaryHint": "At least 10 characters. You cannot edit it later; add to it through the welfare team.",
       "send": "Send to the welfare team",
       "received": "Received. The welfare team has been told. Thank you.",
-      "checkForm": "Check the pupils and what you wrote."
+      "checkForm": "Check the pupils and what you wrote.",
+      "aboutPerson": "Who the allegation is about",
+      "aboutPersonHint": "The person you choose will never see this, even if they are on the welfare team.",
+      "aboutOther": "Someone not in this list (say who below)",
+      "unread": "Recorded, but nobody at the school can read it: there is no welfare team member or leader free to act on it. Call one of these now, and tell the school's leaders to add someone."
     },
     "category": {
       "selfHarm": "Self-harm",
-      "abuse": "Abuse or neglect",
+      "abuse": "Abuse or violence",
       "bullying": "Bullying",
       "distress": "Distress or low mood",
       "inappropriateContact": "Inappropriate contact",
       "attendance": "Attendance",
       "behaviour": "Behaviour note",
-      "other": "Something else"
+      "other": "Something else",
+      "neglect": "Neglect",
+      "peerAbuse": "Abuse by another pupil",
+      "inappropriateContent": "Sharing inappropriate pictures or content",
+      "staffAllegation": "Allegation about an adult at school",
+      "criticalIncident": "Critical incident"
     },
     "urgency": {
       "routine": "Routine",
@@ -3596,7 +3844,8 @@
       "accessGrant": "Access given",
       "accessRevoke": "Access removed",
       "close": "Closed",
-      "reopen": "Reopened"
+      "reopen": "Reopened",
+      "investigation": "Investigation"
     },
     "queue": {
       "title": "Concern queue",
@@ -3620,7 +3869,11 @@
       "saveNote": "Save note",
       "triage": "Mark as triaged",
       "outcome": "Outcome",
-      "close": "Close the case"
+      "close": "Close the case",
+      "escalations": "Referrals",
+      "reference": "reference",
+      "reportNow": "Marked as immediate danger and not yet reported. The ministry requires a report to S-CAP or the police at once. Call, then record it under \"Refer it\".",
+      "aboutPerson": "About:"
     },
     "newConcern": "A new safeguarding concern needs triage.",
     "assigned": "A safeguarding case was assigned to you.",
@@ -3629,6 +3882,59 @@
     "today": {
       "open": "{open} open safeguarding concerns",
       "overdue": "{overdue} safeguarding concerns overdue for triage ({open} open)"
+    },
+    "link": "Report a worry about a pupil",
+    "to": {
+      "externalAgency": "Outside agency",
+      "schoolLeader": "School leader",
+      "welfareLead": "Welfare lead"
+    },
+    "act": {
+      "title": "Do more with this case",
+      "open": {
+        "refer": "Refer it",
+        "assign": "Assign it",
+        "access": "Let someone see it",
+        "log": "Who has opened it",
+        "investigate": "Record the investigation"
+      },
+      "choosePerson": "Choose a person",
+      "referTo": "Refer to",
+      "agency": "Which agency",
+      "reference": "Their reference number (optional)",
+      "referenceHint": "The number they gave you when you called or wrote.",
+      "person": "Who",
+      "referWhy": "Why, and what was agreed",
+      "referNote": "Rasikh keeps the record. It does not contact the agency, so call or write to them yourself first.",
+      "refer": "Record the referral",
+      "assignedNow": "Assigned to",
+      "assignTo": "Assign to",
+      "assign": "Assign",
+      "until": "until {date}",
+      "revoke": "Stop access",
+      "letSee": "Who needs to know",
+      "whySee": "Why they need to know",
+      "give": "Give access",
+      "why": {
+        "welfareTeam": "welfare team",
+        "leader": "school leader",
+        "grant": "given access"
+      },
+      "reopenTitle": "Reopen this case",
+      "reopenWhy": "Why it is being reopened",
+      "reopen": "Reopen",
+      "investigateRule": "The school's internal complaints committee must start an investigation at once. The case can be closed only after that is recorded.",
+      "stage": "Step",
+      "stageNote": "What was done, and by whom",
+      "recordStage": "Record this step",
+      "approvalFirst": "A criminal case about a member of staff goes to the authorities after the ministry approves. A child in danger is always reported at once.",
+      "agencyName": "Name of the agency"
+    },
+    "stage": {
+      "started": "Internal investigation started",
+      "ministryTold": "Ministry told",
+      "ministryApproved": "Ministry approved referral to the authorities",
+      "finished": "Investigation finished"
     }
   },
   "b5": {
@@ -3653,13 +3959,17 @@
       "back": "Back to the class",
       "title": "This week's family messages",
       "intro": "Rasikh drafts each message from this week's learning. Nothing reaches a family until you approve it.",
-      "subject": "Subject",
       "draft": "Draft this week's messages",
       "approveAll": "Approve all drafts ({n})",
       "approved": "Approved {n}. They go out on the school's send day.",
       "none": "No messages yet. Draft them first.",
       "skip": "Do not send this week",
-      "open": "Weekly family messages"
+      "open": "Weekly family messages",
+      "edit": "Edit this message",
+      "noTip": "No tip this week",
+      "noteAr": "Your note in Arabic (optional)",
+      "noteEn": "Your note in English (optional)",
+      "save": "Save the message"
     },
     "status": {
       "draft": "Draft",
@@ -3667,12 +3977,216 @@
       "sent": "Sent",
       "skipped": "Not sent"
     },
-    "subject": {
-      "arabic": "Arabic",
-      "english": "English",
-      "maths": "Maths",
-      "science": "Science",
-      "computing": "Computing"
+    "audience": {
+      "families": "Families (parents and pupils)",
+      "parents": "Parents",
+      "pupils": "Pupils",
+      "staff": "Staff"
+    },
+    "families": {
+      "title": "Families",
+      "intro": "Parents linked to each pupil. A linked parent sees their own child only: the weekly message, notices, the portfolio and reports.",
+      "back": "Back to families",
+      "parentNav": "Home and school",
+      "linked": "Linked parents",
+      "howTo": "The parent creates a Rasikh account with their own email first. Then check who they are and link that email here.",
+      "noParent": "No parent linked yet.",
+      "add": "Link a parent",
+      "addFor": "Link a parent of {name}",
+      "email": "Email of {name}'s parent",
+      "link": "Link",
+      "removeOne": "Remove {email} from {name}",
+      "write": "Write to the family",
+      "writeAbout": "Write about {name}",
+      "reachTitle": "This week's message",
+      "reach": "{reached} of {linked} linked families opened it. The class has {pupils} pupils."
+    },
+    "notices": {
+      "title": "School notices",
+      "intro": "Write once, in Arabic, English or both. Parents get it outside quiet hours. You see how many read it, never who did not.",
+      "none": "No notices.",
+      "new": "New",
+      "urgent": "Urgent",
+      "waiting": "Please confirm",
+      "acknowledge": "I have read this",
+      "acknowledged": "You confirmed you read this.",
+      "write": "Write a notice",
+      "where": "Send to",
+      "wholeSchool": "The whole school",
+      "who": "Who reads it",
+      "languages": "Each language needs a title and a text. Readers see their own language when both are there.",
+      "titleAr": "Title in Arabic",
+      "bodyAr": "Text in Arabic",
+      "titleEn": "Title in English",
+      "bodyEn": "Text in English",
+      "needsAck": "Ask readers to confirm they read it",
+      "urgentTick": "Urgent and about safety: send now, even in quiet hours",
+      "publish": "Publish",
+      "published": "Published.",
+      "sent": "Published notices",
+      "whoRead": "How many read it?",
+      "reach": "Read by {read} of {all} parents.",
+      "readCount": "Read by {read}.",
+      "reachAck": "Confirmed by {n}.",
+      "withdraw": "Withdraw"
+    },
+    "threads": {
+      "title": "Messages",
+      "intro": "Messages between home and school. They arrive outside quiet hours and are kept.",
+      "none": "No messages yet.",
+      "unread": "{n} new",
+      "closed": "Closed",
+      "start": "Write to the school",
+      "about": "About",
+      "staff": "Member of staff",
+      "nobody": "There is nobody to write to yet.",
+      "to": "To",
+      "topic": "Subject",
+      "message": "Message",
+      "send": "Send",
+      "kept": "Messages are kept and cannot be edited or deleted.",
+      "back": "All messages",
+      "between": "About {child}. {staff} and {parent}.",
+      "leaderNote": "You are reading this as a school leader. Your visit is recorded.",
+      "replyTime": "Staff answer within {n} school days.",
+      "closedNote": "This conversation is closed. You can start a new one.",
+      "close": "Close this conversation",
+      "you": "You",
+      "parent": "Parent",
+      "listen": "Listen to the voice note",
+      "translationChecked": "Translation checked by the sender",
+      "translationAuto": "Automatic translation, may contain mistakes",
+      "held": "Will arrive {when}, after quiet hours",
+      "read": "Read",
+      "delivered": "Delivered",
+      "translate": "Translate",
+      "report": "Tell the welfare team about this message",
+      "reported": "The welfare team has been told.",
+      "reply": "Your reply",
+      "addTranslation": "Add a translation",
+      "noAi": "Rasikh cannot draft a translation here. You can write it yourself.",
+      "translation": "Translation",
+      "translationHint": "Check it before you send. The family sees both.",
+      "record": "Record a voice note",
+      "stop": "Stop recording",
+      "discard": "Remove the recording",
+      "noRecorder": "This device cannot record here. Check the microphone permission.",
+      "schoolTitle": "All home and school messages",
+      "schoolIntro": "Every conversation between parents and staff. Opening one is recorded."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "intro": "What is new for you. Nothing arrives in quiet hours unless it is urgent.",
+      "none": "Nothing new.",
+      "readAll": "Mark all as read",
+      "kind": {
+        "notice": "A new notice from the school",
+        "urgentNotice": "Urgent notice from the school",
+        "message": "A new message",
+        "weekly": "This week's message from the teacher",
+        "portfolio": "New work in your child's portfolio",
+        "assignment": "New assignment: {title}",
+        "feedback": "Feedback is ready: {title}",
+        "absence": "Your child was marked absent",
+        "closure": "The school is closed. See the plan for learning at home",
+        "closureEnded": "The school is open again",
+        "welfare": "Something needs the welfare team",
+        "other": "Something new at school",
+        "asksToTalk": "A pupil would like to talk. Open the wellbeing check-in."
+      }
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "mine": "My portfolio",
+      "familyIntro": "Work the teacher chose to share with you.",
+      "staffIntro": "Collect work that shows how a pupil is growing. The family sees what you share.",
+      "none": "Nothing here yet.",
+      "kinds": {
+        "note": "Note",
+        "photo": "Photo",
+        "document": "Document",
+        "audio": "Audio",
+        "video": "Video"
+      },
+      "areas": {
+        "learning": "Learning",
+        "activity": "School activity",
+        "sport": "Sport",
+        "communityService": "Community service",
+        "arts": "Arts"
+      },
+      "by": {
+        "teacher": "added by the teacher",
+        "pupil": "added by the pupil"
+      },
+      "openFile": "Open the file",
+      "waiting": "Waiting for your teacher.",
+      "teacherSays": "Teacher: {text}",
+      "familySays": "Family: {text}",
+      "addNote": "Add a note for your child",
+      "noteLabel": "Your note. Your child and the teacher see it.",
+      "saveNote": "Add the note",
+      "status": {
+        "pending": "Waiting for you to check it",
+        "published": "In the portfolio",
+        "hidden": "Hidden"
+      },
+      "notShared": "not shared with the family",
+      "comment": "Your comment (optional)",
+      "saveComment": "Save the comment",
+      "publish": "Add to the portfolio",
+      "hide": "Hide",
+      "add": "Add work",
+      "addMine": "Add my work",
+      "kind": "Kind",
+      "area": "Area",
+      "language": "Language of the words",
+      "noConsent": "Photos, audio and video need a parent's agreement first. A parent gives it on the portfolio page.",
+      "file": "File",
+      "note": "Note",
+      "caption": "What does it show? (optional)",
+      "share": "Share with the family",
+      "added": "Added.",
+      "addedMine": "Added. Your teacher will look at it.",
+      "addButton": "Add",
+      "pending": "Added by pupils, waiting for you ({n})",
+      "choose": "Pupil",
+      "choosePupil": "Choose a pupil",
+      "consentTitle": "Photos, audio and video",
+      "consent": {
+        "none": "The school asks before it keeps photos, audio or video of your child in the portfolio. Written work does not need this.",
+        "given": "You agreed. You can change your mind at any time.",
+        "withdrawn": "You took your agreement back. No photos, audio or video are kept."
+      },
+      "agree": "I agree",
+      "withdraw": "Take back my agreement",
+      "withdrawWarning": "This deletes every photo, recording and video of your child in the portfolio. It cannot be undone.",
+      "withdrawYes": "Take it back and delete them"
+    },
+    "surveys": {
+      "title": "School surveys",
+      "intro": "Tell the school what you think. Answers are counted without your name.",
+      "none": "No survey is open for you now.",
+      "thanks": "Thank you. Your answers were counted.",
+      "closes": "Open until {when}",
+      "skip": "You can leave out any question.",
+      "send": "Send my answers",
+      "childTitle": "May {name} answer school surveys?",
+      "childYes": "You said yes. Answers are counted without a name.",
+      "childNo": "Children in grade 7 or below answer only if a parent agrees.",
+      "allow": "Yes, allow it",
+      "stop": "No longer allow it",
+      "staffIntro": "Short, anonymous surveys. You see counts only, and only once enough people have answered.",
+      "open": "Open a survey",
+      "who": "Who answers",
+      "until": "Last day",
+      "openButton": "Open it now",
+      "opened": "The survey is open.",
+      "noResults": "No surveys yet.",
+      "period": "{from} to {to}. {n} answered.",
+      "tooFew": "Results appear once {n} people have answered, so nobody can be recognised.",
+      "agree": "{pct}% agree",
+      "noAnswer": "No answers"
     }
   },
   "b7": {
@@ -3684,7 +4198,8 @@
       "english": "English",
       "maths": "Mathematics",
       "science": "Science",
-      "computing": "Computing and IT"
+      "computing": "Computing and IT",
+      "ai": "Artificial intelligence"
     },
     "kind": {
       "inClass": "In-class check",
@@ -3768,7 +4283,11 @@
       "status": {
         "built": "built",
         "withdrawn": "withdrawn"
-      }
+      },
+      "withdraw": "Withdraw",
+      "withdrawOne": "Withdraw version {version}",
+      "withdrawSure": "Withdraw version {version}? It stays on record, marked as withdrawn.",
+      "withdrawn": "Version {version} withdrawn."
     },
     "levels": {
       "l1": "1 Ineffective",
@@ -3835,6 +4354,23 @@
         "notAudio": "That is not a recording the server can read.",
         "audioUnreadable": "The recording could not be read. Try again."
       }
+    },
+    "results": {
+      "open": "Results",
+      "hide": "Hide results",
+      "correctUntil": "You can correct a result until {date}. The first judgement is kept in the record.",
+      "tooLate": "Results can be corrected for 14 days after the check. That time has passed.",
+      "corrected": "corrected",
+      "nextStep": "Next step: {step}",
+      "correct": "Correct",
+      "newJudgement": "Judgement",
+      "save": "Save correction",
+      "saved": "Correction saved.",
+      "cancel": "Cancel",
+      "withdraw": "Withdraw this check",
+      "withdrawExplained": "Withdraw a check that should not count, for example one recorded for the wrong class. Its results stop counting everywhere, and this cannot be undone.",
+      "withdrawReason": "Reason",
+      "withdrawConfirm": "Withdraw check"
     }
   },
   "b8": {
@@ -3851,7 +4387,12 @@
       "reason": "Reason",
       "whatHappens": "Families get an urgent notice, teachers get the remote timetable, and live lessons get a meeting link where the school has a provider connected.",
       "switchOn": "Switch on closure mode",
-      "past": "Past closures"
+      "past": "Past closures",
+      "checkReach": "Check who has not been reached",
+      "checkReachHint": "Rasikh does this every night. A pupil nobody has reached for several school days is passed to the welfare team.",
+      "raisedNone": "Nobody new needs to be passed to the welfare team.",
+      "raised": "Passed to the welfare team: {n}",
+      "flag": "Not reached for {n} school days during the closure that began on {date} ({reason})."
     },
     "reason": {
       "weather": "Weather",
@@ -3902,7 +4443,10 @@
       "today": "Today's lessons",
       "join": "Join the lesson",
       "watch": "Watch the explanation",
-      "packsIntro": "Open a pack to work offline. Write, type or take a photo; your work is saved and sent when you are online."
+      "packsIntro": "Open a pack to work offline. Write, type or take a photo; your work is saved and sent when you are online.",
+      "closedToday": "School is closed today. Lessons are at home.",
+      "childHere": "My child is here today",
+      "childThanks": "Thank you. The teacher can see your child is here."
     },
     "recap": {
       "add": "Add a recap",
@@ -3919,6 +4463,27 @@
       "clear": "Remove the recap",
       "cleared": "Recap removed.",
       "close": "Close"
+    },
+    "tools": {
+      "open": "Change",
+      "addLink": "Add the meeting link",
+      "link": "Meeting link",
+      "saveLink": "Save link",
+      "video": "Recorded explanation (link)",
+      "saveVideo": "Save explanation",
+      "makeSelfPaced": "Make self-paced",
+      "makeLive": "Make live",
+      "mode": "How it runs",
+      "add": "Add a remote lesson",
+      "addButton": "Add lesson"
+    },
+    "return": {
+      "title": "Back to school: where to start",
+      "taught": "Taught at home, worth checking again",
+      "noStandards": "No standards were recorded for these days.",
+      "catchUp": "Pupils who were rarely reached",
+      "nobody": "Everyone was reached on most days.",
+      "reached": "reached on {n} of {of} days"
     }
   },
   "b9": {
@@ -4368,6 +4933,31 @@
       "skip": "Take off route",
       "confirm": "Confirm secure",
       "clear": "Undo my change"
+    },
+    "focus": {
+      "title": "This week's focus",
+      "intro": "Up to {n} standards for this pupil to work on first. The pupil sees them on their page.",
+      "none": "No focus chosen in this subject yet.",
+      "byTeacher": "chosen by the teacher",
+      "byRasikh": "suggested from the last check",
+      "change": "Change the focus",
+      "save": "Save the focus"
+    },
+    "track": {
+      "title": "Arabic track",
+      "native": "Arabic for native speakers",
+      "additional": "Arabic as an additional language",
+      "none": "No track recorded yet.",
+      "change": "Record the track",
+      "reason": "Why? (parents can be told this)",
+      "save": "Save the track"
+    },
+    "changes": {
+      "title": "Changes to this route",
+      "pin": "Made a next step",
+      "skip": "Taken off the route",
+      "confirm": "Confirmed as secure",
+      "clear": "Change undone"
     }
   },
   "b9p": {
@@ -4393,5 +4983,1199 @@
     "withheldLabel": "Answers the hints must never give away, one per line (checked by code, never sent to the AI)",
     "saved": "Saved.",
     "save": "Save"
+  },
+  "screens": {
+    "loadFailed": "Could not load this. Try again.",
+    "notFound": "This page is not there, or it is not open to you.",
+    "saveFailed": "Could not save. Try again.",
+    "cancel": "Cancel",
+    "arabic": "Arabic",
+    "english": "English",
+    "backToLearning": "Back to my learning",
+    "moreLinks": "More for you"
+  },
+  "questions": {
+    "title": "Questions",
+    "back": "Back to questions",
+    "tab": {
+      "list": "Questions",
+      "import": "Import",
+      "checks": "Checks"
+    },
+    "intro": "Questions your school writes for its own pupils. Only your school sees them.",
+    "introAuthority": "Questions you write here reach every school under you.",
+    "write": "Write a question",
+    "subject": "Subject",
+    "anySubject": "All subjects",
+    "anyGrade": "All grades",
+    "statusLabel": "Status",
+    "anyStatus": "Any status",
+    "status": {
+      "draft": "Draft",
+      "inReview": "Waiting for a check",
+      "published": "In use",
+      "retired": "Withdrawn"
+    },
+    "empty": "No questions yet. Write the first one, or import a spreadsheet of them. Pupils can practise a standard once it has a question.",
+    "emptyFilter": "No questions match these choices.",
+    "all": "All questions ({n})",
+    "coverage": "{n} of {all} standards have practice questions",
+    "coverageTable": "Questions for each standard",
+    "standard": "Standard",
+    "use": {
+      "practice": "Practice",
+      "check": "Kept for checks"
+    },
+    "waiting": "Waiting for your check ({n})",
+    "waitingHow": "Read each question. Is the right answer right, is it the only one, and does it fit the standard?",
+    "iChecked": "I have checked this one",
+    "whatToChange": "What should change?",
+    "accept": "Accept the ticked questions ({n})",
+    "askChange": "Ask for a change",
+    "sendBack": "Send back with this note",
+    "right": "right answer",
+    "answerIs": "Answer:",
+    "fromAbove": "From your authority",
+    "changeAsked": "Your colleague asked for a change:",
+    "change": "Change this question",
+    "retire": "Withdraw",
+    "retireSure": "Yes, take it away from pupils",
+    "newVersion": "Pupils are using this question now. Your change becomes a new version and replaces it once it is accepted.",
+    "what": "What it assesses",
+    "words": "The question",
+    "language": "Language",
+    "answerType": "How pupils answer",
+    "typeChoice": "Choose one",
+    "typeNumber": "Type a number",
+    "passage": "Text to read first (optional)",
+    "passageHint": "For example a short story the question is about.",
+    "stem": "Question",
+    "choices": "Choices. Mark the right one.",
+    "choice": "Choice {letter}",
+    "rightOne": "Choice {letter} is right",
+    "addChoice": "Add a choice",
+    "dropChoice": "Remove the last choice",
+    "number": "Right answer",
+    "numberHint": "A number such as 12, 3.5 or 3/4. Put | between answers if more than one form is right.",
+    "explanation": "Why it is right (optional)",
+    "explanationHint": "Pupils see this after they answer in practice.",
+    "hint": "A hint for practice (optional)",
+    "levelLabel": "How hard",
+    "level": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "useLabel": "Used for",
+    "useHint": "A question kept for checks never appears in practice.",
+    "sendForCheck": "Send for a second check",
+    "publish": "Give it to pupils",
+    "saveDraft": "Save as a draft",
+    "standards": "Standards ({n} of up to {max})",
+    "standardList": "List of standards",
+    "findStandard": "Find a standard by code or words",
+    "noStandards": "No standards are loaded for this subject and grade.",
+    "noMatch": "No standard matches.",
+    "none": "No questions yet",
+    "havePractice": "Practice questions: {n}",
+    "haveCheck": "Kept for checks: {n}",
+    "importTitle": "Import questions",
+    "importIntro": "Bring in many questions at once from a spreadsheet, or a QTI 3 package from another question bank.",
+    "template": "Download the spreadsheet to fill in",
+    "importHow": "Write one question on each row, with the code of its standard. The two example rows show how.",
+    "importSave": "Save it as CSV UTF-8 and choose it below.",
+    "file": "File (CSV, or QTI as ZIP or XML)",
+    "importGo": "Import",
+    "importing": "Importing…",
+    "imported": "Questions added: {n}. They wait for a second person to check them.",
+    "alreadyThere": "Already here, so left alone: {n}",
+    "seeWaiting": "See the questions",
+    "leftOut": "Rows left out ({n})",
+    "line": "Row {n}",
+    "checksTitle": "Checks",
+    "checksIntro": "Set up a short check from the questions kept for checks. Half of each class gets one form and half the other, so neighbours see different questions.",
+    "leadersSetUp": "A school leader or admin sets up checks. You can then set one for your class from its Learning page.",
+    "checksMade": "Checks set up",
+    "noChecks": "No checks yet.",
+    "checkSize": "Questions for each pupil: {n}, on {standards} standards",
+    "supervised": "Sat in class with a teacher",
+    "unsupervised": "Not supervised, so never reported",
+    "locked": "Same dates for every school",
+    "dropCheck": "Cancel this check",
+    "setUp": "Set up a check",
+    "kindLabel": "Kind of check",
+    "kindHint": {
+      "diagnostic": "For the start of a period: what does each pupil already know?",
+      "recheck": "Only for pupils who missed a standard in an earlier check. They get the form they did not sit.",
+      "checkIn": "The same check across your schools."
+    },
+    "repeats": "Which check does it repeat?",
+    "chooseCheck": "Choose a check",
+    "perStandard": "Questions on each standard",
+    "twoForms": "The two forms use different questions, so each standard needs at least {need} kept for checks.",
+    "opens": "Opens (Doha time)",
+    "closes": "Closes (Doha time)",
+    "openFor": "Between 30 minutes and 6 weeks after it opens.",
+    "supervisedTick": "Pupils sit it in class with a teacher watching",
+    "lockedTick": "Schools cannot change the dates",
+    "setUpGo": "Set up the check",
+    "checkReady": "The check is ready. Teachers can now set it for their classes.",
+    "authority": "Your authority",
+    "err": {
+      "questionText": "Write the question.",
+      "options": "Fill in two to six choices, with no empty one between them.",
+      "sameOptions": "Two of the choices are the same.",
+      "oneRight": "Mark one of the choices as the right one.",
+      "number": "The answer must be a number, such as 12, 3.5 or 3/4.",
+      "tooLong": "The text, explanation or hint is too long.",
+      "standard": "Choose at least one standard.",
+      "oneSubject": "The standards must be from one subject, and for a check from one grade.",
+      "unknownStandard": "No standard has this code.",
+      "notYours": "Only the person who wrote it, or a school leader, can change this question.",
+      "fixedUse": "Pupils may have seen this question, so its subject and use stay as they are. Write a new question instead.",
+      "ownQuestion": "Someone else needs to check a question you wrote.",
+      "sayWhy": "Say what to change.",
+      "file": "The file could not be read. Save it as CSV UTF-8, up to 5 MB.",
+      "columns": "The file needs columns named standard, question and answer. Use the spreadsheet from this page.",
+      "tooMany": "A file can hold up to 500 questions.",
+      "level": "The level must be easy, medium or hard.",
+      "language": "The language must be ar or en.",
+      "use": "The use must be practice or check.",
+      "leadersOnly": "A school leader or admin sets up checks.",
+      "repeatOf": "Choose the check this one repeats.",
+      "checkSize": "Choose up to 10 standards, and no more than 30 questions in all.",
+      "tooFew": "Some of these standards need more questions kept for checks.",
+      "noQuestions": "There are no practice questions for this yet."
+    },
+    "pupilNone": "Your teacher has not added questions for this yet. Try again later.",
+    "setPractice": "Set practice",
+    "setPracticeHow": "Choose up to five standards. Each pupil gets questions at their own level, for a week.",
+    "setPracticeGo": "Set a week of practice",
+    "nonePractice": "No standard here has practice questions yet. Write or import some first.",
+    "goWrite": "Go to the school's questions",
+    "exportTitle": "Take your questions out",
+    "exportIntro": "Your published questions as a QTI 3 package, with their answers and standards, for another system.",
+    "exportGo": "Download our questions"
+  },
+  "support": {
+    "pupil": "Pupil",
+    "choosePupil": "Choose a pupil",
+    "noPupils": "No class has pupils yet.",
+    "classTitle": "Plan for these pupils",
+    "classIntro": "Goals and accommodations from agreed individual plans, and who is exempt from a compulsory subject. Reasons are never shown here.",
+    "err": {
+      "noParentConsent": "The parent has not yet given consent for this pupil's data, so a plan cannot be started.",
+      "sectionsMissing": "Fill in the required sections first.",
+      "notVoucher": "Only plans for voucher pupils go to the ministry.",
+      "ministryApproves": "The ministry approves the plan of a voucher pupil.",
+      "wrongRole": "That person no longer holds this role. Choose someone else.",
+      "notStaff": "Only this school's staff can be given access.",
+      "caseClosed": "This case is closed. Reopen it first.",
+      "alreadyExempt": "This pupil already has this exemption for that school year.",
+      "reference": "The ministry reference can have up to 64 letters, digits and - / .",
+      "namedInCase": "The case is about that person, so they cannot be given it.",
+      "investigationNeeded": "Record that the internal investigation has started first.",
+      "notWelfare": "Give them the welfare team role first.",
+      "alreadyOfficer": "That person already has a post.",
+      "futureDate": "That date is in the future.",
+      "nameNeeded": "Write the officer's name.",
+      "ended": "That post has ended."
+    }
+  },
+  "plans": {
+    "title": "Individual plans",
+    "intro": "Plans for pupils who need more than the class's usual support. The welfare team writes them, leaders can read them, and class teachers see only the goals and accommodations of an agreed plan.",
+    "list": "Plans ({n})",
+    "showEnded": "Show ended plans",
+    "none": "No individual plans yet.",
+    "of": "Individual plan: {name}",
+    "back": "Back to individual plans",
+    "voucher": "Voucher pupil",
+    "voucherTick": "This pupil has a voucher, so the ministry approves the plan",
+    "newTitle": "Start a plan",
+    "needLabel": "Main area of need",
+    "needHint": "Choose the area only. Do not write a diagnosis.",
+    "start": "Start the plan",
+    "consentNote": "A plan holds sensitive information, so it can be started only once a parent has given consent for this pupil. Every opening of a plan is recorded.",
+    "need": {
+      "learning": "Learning",
+      "communication": "Communication",
+      "sensory": "Sight or hearing",
+      "physical": "Physical",
+      "socialEmotional": "Social and emotional",
+      "other": "Other"
+    },
+    "status": {
+      "draft": "Draft",
+      "ready": "Agreed in school",
+      "submitted": "Sent to the ministry",
+      "approved": "Approved",
+      "returned": "Returned by the ministry",
+      "ended": "Ended"
+    },
+    "event": {
+      "created": "Plan started",
+      "edited": "Plan edited"
+    },
+    "version": "Version {n}",
+    "reviewOn": "review on {date}",
+    "ministryRef": "Ministry reference:",
+    "placeholder": "The ministry's own form is not published yet. This is Rasikh's working format, and it will be replaced by the ministry's form when the school or authority provides it.",
+    "returnedWhy": "Why the ministry returned it",
+    "reviewLabel": "Review the plan on",
+    "empty": "Nothing written yet.",
+    "saved": "Saved.",
+    "stillNeeds": "Before it can be agreed, it still needs: {list}",
+    "save": "Save draft",
+    "agree": "Mark as agreed in school",
+    "submitted": "Record that it went to the ministry",
+    "approve": "Approve for the school",
+    "reopen": "Change it again",
+    "ministryYes": "The ministry approved it",
+    "ministryNo": "The ministry returned it",
+    "print": "Print",
+    "end": "End this plan",
+    "refLabel": "The ministry's reference",
+    "endWhy": "Why the plan is ending",
+    "returnedNote": "What the ministry asked to change",
+    "confirm": {
+      "approved": "Record the approval",
+      "returned": "Record that it came back",
+      "ended": "End the plan"
+    },
+    "history": "History",
+    "halfRow": "One row is only partly filled. Finish it or remove it.",
+    "optional": "{label} (optional)",
+    "numbered": "{label} {n}",
+    "goal": "Goal {n}",
+    "measure": "How you will know it is met",
+    "measuredBy": "Met when:",
+    "standard": "Standard code (optional)",
+    "goalReview": "Check this goal on (optional)",
+    "what": "Support",
+    "who": "Given by",
+    "howOften": "How often",
+    "remove": "Remove {n}",
+    "addRow": "Add another"
+  },
+  "exemptions": {
+    "title": "Exempt from a compulsory subject",
+    "intro": "Pupils the ministry has exempted from Arabic, Islamic education or Qatar History. Their teachers see the subject only.",
+    "year": "School year",
+    "list": "Exemptions ({n})",
+    "none": "No exemptions recorded for this year.",
+    "withdrawnList": "Withdrawn ({n})",
+    "ref": "Ministry reference:",
+    "decided": "Decided on {date}",
+    "withdraw": "Withdraw",
+    "withdrawOne": "Withdraw the exemption of {name}",
+    "withdrawYes": "Yes, withdraw it",
+    "newTitle": "Record an exemption for {year}",
+    "subjectLabel": "Subject",
+    "subject": {
+      "arabic": "Arabic",
+      "islamic": "Islamic education",
+      "qatarHistory": "Qatar History and Citizenship"
+    },
+    "refLabel": "Ministry reference (optional)",
+    "onLabel": "Date of the decision (optional)",
+    "noReason": "Do not write the reason anywhere in Rasikh. The ministry's decision holds it.",
+    "record": "Record the exemption"
+  },
+  "aiConsent": {
+    "title": "AI and my child",
+    "intro": "Your child can use AI at school only if you say yes. You can change your answer at any time.",
+    "whatTitle": "What you are agreeing to",
+    "what": {
+      "hints": "AI can give hints on set work, answer questions about a lesson from that lesson's own pages, and turn handwriting or a spoken answer into text for the teacher.",
+      "never": "It never decides a mark or a report, and it does not give the answer first.",
+      "who": "The authority, the school and the class teacher must each switch it on as well. Any of them can switch it off.",
+      "sent": "What your child writes or says to it is sent to an AI service. Your child's name is not added to it.",
+      "safe": "If your child writes something that suggests they are in danger, they see where to get help and the school's welfare team is told."
+    },
+    "answerTitle": "Your answer for {name}",
+    "now": {
+      "none": "You have not answered yet, so AI is off for your child.",
+      "yes": "You said yes. Your child can use AI where the school allows it.",
+      "no": "You said no. AI is off for your child."
+    },
+    "yes": "Yes, my child can use AI",
+    "no": "No",
+    "takeBack": "Take back my yes",
+    "noClass": "Your child is not in a class yet. You can answer once the school adds them to one."
+  },
+  "protection": {
+    "title": "Student protection",
+    "intro": "Who looks after pupils' safety at this school, and what the ministry's Student Protection and Care Policy (circular 15 of 2025) asks for each year.",
+    "officersTitle": "Student protection officers",
+    "noOfficer": "The school has not named a student protection officer yet. The ministry requires one at all times.",
+    "callTitle": "Who to call",
+    "contact": {
+      "police": "Police and ambulance, any time",
+      "scapSchools": "Sidra child protection (S-CAP), line for schools, 8:00 to midnight",
+      "scapHelpline": "Sidra child helpline",
+      "aman": "Aman Centre, protection from violence"
+    },
+    "kind": {
+      "officer": "Protection officer",
+      "deputy": "Deputy"
+    },
+    "agency": {
+      "scap": "Sidra child protection (S-CAP)",
+      "police": "Police",
+      "aman": "Aman Centre",
+      "hmc": "Hamad Medical Corporation",
+      "phcc": "Primary Health Care Corporation",
+      "ministry": "Ministry of Education and Higher Education",
+      "other": "Another agency"
+    },
+    "manageTitle": "Name the officers",
+    "manageIntro": "One officer, and a deputy for trips and days away, so someone is always responsible. Staff, pupils and families see the name and phone you write here.",
+    "form": {
+      "person": "Member of the welfare team",
+      "personHint": "Only the welfare team can open cases, so officers come from it.",
+      "kind": "Post",
+      "name": "Name people know them by",
+      "nameHint": "Shown to staff, pupils and families.",
+      "phone": "School phone",
+      "phoneHint": "A school number, not a private one.",
+      "covers": "When they cover",
+      "coversHint": "For example: school trips.",
+      "accreditation": "Accreditation or training",
+      "trainedOn": "Date trained",
+      "ministryToldOn": "Date their details went to the ministry",
+      "ministryToldHint": "Rasikh does not send them for you."
+    },
+    "ministryTold": "Details sent to the ministry on {date}",
+    "ministryNotTold": "Details not yet sent to the ministry",
+    "leftTeam": "No longer on the welfare team, so not shown to anyone. End the post or give the role back.",
+    "add": "Name an officer",
+    "appoint": "Save the officer",
+    "edit": "Change",
+    "end": "End the post",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Saved.",
+    "noTeam": "Everyone on the welfare team already has a post. Add people to the team in the staff list first.",
+    "past": "Earlier officers ({n})",
+    "fromTo": "{from} to {to}",
+    "since": "since {date}",
+    "year": "School year",
+    "datesTitle": "What the school did this year",
+    "datesIntro": "Fill in the date each was last done. Leave a box empty if it has not happened yet.",
+    "date": {
+      "sharedWithStaffOn": "Policy shared with all staff",
+      "sharedWithFamiliesOn": "Policy shared with families",
+      "pupilsTaughtOn": "Pupils taught how to stay safe and report",
+      "staffTrainedOn": "Staff training workshop",
+      "staffTrained": "Number of staff trained",
+      "backgroundsCheckedOn": "Background checks finished for staff, substitutes, volunteers and contractors",
+      "policyReviewedOn": "Policy reviewed"
+    },
+    "reportTitle": "Student protection report",
+    "school": "School",
+    "madeOn": "made on {date}",
+    "print": "Print or save as PDF",
+    "csv": "Download the figures",
+    "reportNote": "Counts and dates only, with no pupil's name. Small numbers can still point to a child, so share this only with the ministry and those who need it. Rasikh does not send it to anyone.",
+    "dutiesTitle": "What the policy asks for",
+    "duty": {
+      "officerNamed": "Protection officer named",
+      "ministryTold": "Officers' details sent to the ministry",
+      "sharedWithStaff": "Policy shared with staff",
+      "sharedWithFamilies": "Policy shared with families",
+      "pupilsTaught": "Pupils taught how to report",
+      "staffTrained": "Staff trained",
+      "backgroundsChecked": "Background checks finished",
+      "policyReviewed": "Policy reviewed in the last three years",
+      "dangerReported": "Every child in immediate danger reported to S-CAP or the police",
+      "allegationsInvestigated": "Every allegation against an adult investigated"
+    },
+    "state": {
+      "done": "Done",
+      "missing": "Not done",
+      "none": "No cases"
+    },
+    "figuresTitle": "Concerns this year",
+    "n": {
+      "total": "Concerns raised",
+      "open": "Still open",
+      "askedByPupils": "Raised by pupils themselves",
+      "readLate": "First read late",
+      "median": "Typical hours until first read",
+      "immediate": "Immediate danger",
+      "immediateReported": "Of these, reported to S-CAP or the police",
+      "allegations": "Allegations against an adult at school",
+      "allegationsInvestigated": "Of these, investigation started"
+    },
+    "by": {
+      "category": "By kind",
+      "agency": "Referred to",
+      "outcome": "How they ended"
+    },
+    "noneYet": "None",
+    "pupil": {
+      "link": "I need help",
+      "title": "I need help",
+      "intro": "If something is wrong, you can tell someone. You are not in trouble, and it is not your fault.",
+      "back": "Back to my page",
+      "callNow": "If you are in danger now, call one of these or tell an adult near you.",
+      "talkTo": "People you can talk to at school",
+      "tellTitle": "Tell the school",
+      "about": "What is it about?",
+      "words": "Tell us in your own words",
+      "wordsHint": "A few words are enough.",
+      "danger": "I am in danger now",
+      "dangerNote": "Please also call one of the numbers above or go to an adult now. The school may not read this straight away.",
+      "whoReads": "The school's welfare team will read this. Your teachers and classmates will not see it. If you are not safe, the team may need to tell someone who can help.",
+      "send": "Send",
+      "sent": "Sent. You did the right thing. Someone from the welfare team will talk to you.",
+      "sentDanger": "If you are in danger now, call one of the numbers above.",
+      "failed": "It was not sent. Try again, or tell an adult you trust.",
+      "unread": "Nobody at school can read this yet. Please call one of the numbers above, or tell an adult you trust now."
+    },
+    "worry": {
+      "abuse": "Someone is hurting me or making me feel unsafe",
+      "bullying": "Bullying",
+      "distress": "I feel very sad or worried",
+      "inappropriateContent": "Something online or a picture",
+      "other": "Something else, or a friend"
+    },
+    "parent": {
+      "title": "Keeping my child safe",
+      "intro": "Who looks after pupils' safety at the school, and who to call if you are worried about a child.",
+      "back": "Back to my child",
+      "none": "Ask the school office for the student protection officer.",
+      "callNow": "If a child is in danger now, call the police first."
+    }
+  },
+  "schoolNav": {
+    "today": "Today",
+    "school": "School",
+    "timetable": "Timetable",
+    "messages": "Messages",
+    "learning": "My learning",
+    "help": "I need help",
+    "child": "My child",
+    "children": "My children",
+    "notices": "Notices",
+    "examPrep": "Exam preparation"
+  },
+  "schoolSite": {
+    "tagline": "Learning that takes root, for schools in Qatar.",
+    "help": "Help",
+    "examPrep": "Exam preparation (SAT, GRE, GMAT)",
+    "app": "Open Rasikh",
+    "pupils": "Pupils"
+  },
+  "help": {
+    "metaTitle": "Help",
+    "eyebrow": "Help",
+    "title": "Who can {word}",
+    "titleWord": "help you",
+    "intro": "Most answers are at your school, because the school holds the accounts. Find your case below.",
+    "what": "What do you need?",
+    "whatEyebrow": "Find your case",
+    "pupilSignIn": {
+      "title": "I am a pupil and cannot sign in",
+      "body": "Ask your teacher. They can give you a new secret in a minute. Use the pupil sign-in page, not the one for adults."
+    },
+    "worry": {
+      "title": "Something is worrying me or a child",
+      "body": "Pupils: sign in and press I need help. Families: open your child's page, then “{safety}”. In danger now, call 999."
+    },
+    "parent": {
+      "title": "I am a parent and cannot see my child",
+      "body": "Give the school office the email you sign in with. Only the school can link a parent to a child, so that nobody else can."
+    },
+    "staff": {
+      "title": "I am a teacher and cannot see my classes",
+      "body": "Ask your school administrator to add the email you sign in with and give you your classes."
+    },
+    "password": {
+      "title": "I forgot my password",
+      "body": "Adults can {reset}. We email a link that works for one hour.",
+      "reset": "choose a new one"
+    },
+    "privacy": {
+      "title": "I want to see or correct our data",
+      "body": "Sign in and open Privacy. For a school pupil, the school decides, and the request goes to it."
+    },
+    "wrong": {
+      "title": "Something is broken",
+      "body": "Write to {email} and say what you were doing and what you saw. Please leave out pupils' names."
+    }
+  },
+  "settingsPage": {
+    "find": "Find a setting",
+    "onlyMine": "Only what I can change here",
+    "none": "No setting matches.",
+    "count": "Settings: {count}",
+    "local": "Your school has set its own value for a measure, so its figures are marked as set locally.",
+    "lock": "Lock for everyone below",
+    "locked": "locked",
+    "reason": "Reason (kept in the history)",
+    "saved": "Saved.",
+    "history": "History",
+    "hideHistory": "Hide history",
+    "noHistory": "Never changed here.",
+    "inherited": "the value from above",
+    "change": "From {from} to {to}"
+  },
+  "nationalReal": {
+    "title": "National and regional figures",
+    "empty": "There are no figures yet. They appear here once the ministry has collected a period's results.",
+    "emptyNation": "There are no figures yet. When schools have closed their results for a period, collect them below.",
+    "takeTitle": "Collect a period's results",
+    "takeIntro": "This adds up the results schools have closed for one period of {year}, in every subject that has any. Only totals leave a school. Collecting the same period again makes a new version and keeps the old one.",
+    "periodN": "Period {n}",
+    "take": "Collect results",
+    "taken": "Collected: {subjects}. The figures above are the new ones.",
+    "noSnapshots": "No school has closed its results for this period yet."
+  },
+  "authority": {
+    "schools": "Your schools ({count})",
+    "schoolsIntro": "In name order, with counts only. No pupil or teacher is named here, and schools are never ranked.",
+    "noSchools": "No schools have been added yet.",
+    "classes": "classes: {count}"
+  },
+  "classCode": {
+    "title": "Join your class",
+    "link": "I have a class code from my teacher",
+    "intro": "Type the code your teacher gave you, and your name.",
+    "code": "Class code",
+    "name": "Your name",
+    "nameHint": "First name and an initial, for example Noor K. No numbers.",
+    "join": "Join",
+    "joining": "Joining…",
+    "haveSignIn": "I already have a username",
+    "waitingTitle": "Waiting for your teacher",
+    "waiting": "Your teacher needs to let you in. Keep this page open: your username appears here. If you close it, ask your teacher for your username.",
+    "checkNow": "Check now",
+    "readyTitle": "Welcome, {name}",
+    "readyIntro": "This is how you sign in from now on. Write both down and keep them safe. They are shown only once.",
+    "parentFirst": "If your parent has not said yes yet, your sign-in starts working once they do.",
+    "goSignIn": "Go to sign-in",
+    "refusedTitle": "Your teacher did not add you",
+    "refused": "Check the name and the code with your teacher, then try again.",
+    "again": "Try again",
+    "badCode": "That code does not work. Ask your teacher for a new one.",
+    "badName": "Use your first name and an initial only, with no numbers.",
+    "notOpen": "Your school is not open for pupils to join yet. Tell your teacher.",
+    "expired": "That request has ended. Type the code again.",
+    "alreadyShown": "Your username was already shown. If you did not write it down, ask your teacher.",
+    "offline": "We could not connect. Try again in a moment.",
+    "where": "Pupils type it at",
+    "expect": "List the names you expect",
+    "expectLabel": "Names, one on each line",
+    "expectHint": "A pupil who types the code with one of these names is let in at once. Write each name the way the pupil will.",
+    "expectSave": "Save names",
+    "expectSaved": "Names saved: {count}."
+  },
+  "staff": {
+    "only": "This page is for Rasikh staff.",
+    "schoolsTitle": "Authorities and schools",
+    "schoolsIntro": "Set up a ministry, region or school and name the first person who runs it. They do the rest. You cannot see a school's pupils from here.",
+    "authorities": "Authorities",
+    "noAuthorities": "Add the ministry first. Every school belongs to one.",
+    "kind": {
+      "nation": "Ministry",
+      "region": "Region",
+      "group": "School group"
+    },
+    "kindLabel": "Kind",
+    "partOf": "Part of",
+    "newAuthority": "Add an authority",
+    "nameEn": "Name in English",
+    "nameAr": "Name in Arabic",
+    "add": "Add",
+    "runBy": "Run by",
+    "noAdmin": "Nobody runs this yet.",
+    "addAdmin": "Add someone to run it",
+    "adminEmail": "Their email",
+    "adminHint": "They need a Rasikh account first.",
+    "schools": "Schools ({count})",
+    "findSchool": "Find a school",
+    "noSchools": "No schools to show.",
+    "change": "Change region, curriculum or vouchers",
+    "changeHint": "These group the national figures, so change them only on the school's or ministry's word. Every change is recorded.",
+    "region": "Region or group",
+    "noRegion": "None",
+    "nation": "Ministry",
+    "curriculum": "Curriculum",
+    "voucher": "Takes education vouchers",
+    "controller": "Legal name of the school's data controller",
+    "controllerHint": "The body that decides how pupils' data is used, usually the school's owner.",
+    "newSchool": "Add a school",
+    "addSchool": "Add school",
+    "privacyTitle": "Permits and data incidents",
+    "privacyIntro": "The official permission to hold children's data, and the record of anything that went wrong with data.",
+    "permits": "Permits for children's data",
+    "permitsIntro": "Real pupils can be added only where a valid permit is recorded here (Law 13 of 2016, Article 16). Without one, a school can use made-up pupils only.",
+    "noPermits": "No permit has been recorded.",
+    "permitState": {
+      "valid": "in force",
+      "expired": "expired",
+      "revoked": "withdrawn"
+    },
+    "permitLine": "Held by {holder}. Covers {covers}. From {from}.",
+    "permitUntil": "Until {date}.",
+    "permitNoEnd": "No end date.",
+    "everySchool": "every school on Rasikh",
+    "allIn": "All schools in {name}",
+    "revoke": "Withdraw this permit",
+    "revokeWarn": "Real pupils at the schools it covers can no longer sign in, from the moment you press this.",
+    "why": "Why",
+    "newPermit": "Record a permit",
+    "reference": "Reference number",
+    "referenceHint": "Exactly as written on the official letter.",
+    "holder": "Who holds it",
+    "grantedOn": "Granted on",
+    "expiresOn": "Expires on (if it does)",
+    "coversLabel": "What it covers",
+    "choose": "Choose",
+    "savePermit": "Record permit",
+    "breaches": "Data incidents",
+    "breachesIntro": "Record every suspected incident, even a small one. Schools are told without delay. Where serious harm is likely, the National Cyber Security Agency and families must be told within 72 hours of finding it.",
+    "noBreaches": "No incidents recorded.",
+    "newBreach": "Record an incident",
+    "breachHead": "Found {date}, severity: {severity}",
+    "severity": {
+      "low": "low",
+      "medium": "medium",
+      "high": "high"
+    },
+    "severityLabel": "Severity",
+    "breachState": {
+      "open": "Open",
+      "contained": "Contained",
+      "closed": "Closed"
+    },
+    "deadline": "72 hours end {date}",
+    "deadlinePassed": "The 72 hours ended {date}",
+    "notAssessed": "Not decided yet: is serious harm likely?",
+    "harmYes": "Serious harm is likely.",
+    "harmNo": "Serious harm is not likely.",
+    "harmLabel": "Is serious harm to anyone likely?",
+    "harmWhy": "Why you decided this",
+    "yes": "Yes",
+    "no": "No",
+    "saveAssessment": "Save decision",
+    "done": {
+      "controllersTold": "Schools told {date}.",
+      "ncsaNotified": "The Agency told {date}.",
+      "peopleNotified": "Families told {date}."
+    },
+    "todo": {
+      "controllersTold": "Schools have not been told yet.",
+      "ncsaNotified": "The Agency has not been told yet.",
+      "peopleNotified": "Families have not been told yet."
+    },
+    "mark": {
+      "controllersTold": "We have told the schools",
+      "ncsaNotified": "We have told the Agency",
+      "peopleNotified": "Families have been told",
+      "contained": "It has been stopped",
+      "closed": "Close the incident"
+    },
+    "ncsaReference": "The Agency's reference",
+    "foundAt": "When it was found",
+    "foundAtHint": "Doha time. The 72 hours start here.",
+    "what": "What happened",
+    "whatHint": "Do not write anyone's name or details here.",
+    "kinds": "Kinds of data",
+    "kindsHint": "For example names, marks, support plans.",
+    "people": "People affected, if known",
+    "schoolsAffected": "Schools affected",
+    "saveBreach": "Record incident",
+    "standardsTitle": "Standards"
+  },
+  "badges": {
+    "title": "Badges",
+    "classTitle": "Badges: {name}",
+    "intro": "A badge records one Qatar standard a pupil secured in work a teacher checked. Practice never earns one, and a badge is not a qualification.",
+    "ours": "Our badges",
+    "noneYet": "No badges yet. Add the first one below.",
+    "add": "Add a badge",
+    "nameAr": "Name in Arabic",
+    "nameEn": "Name in English",
+    "criteriaAr": "What it takes, in Arabic (optional)",
+    "criteriaEn": "What it takes, in English (optional)",
+    "save": "Save badge",
+    "leaderFirst": "A school leader adds the school's badges first.",
+    "award": "Give a badge",
+    "which": "Badge",
+    "how": "How you checked it",
+    "howHint": "Practice on its own does not count.",
+    "source": {
+      "supervised": "A supervised check",
+      "oral": "An oral check",
+      "project": "A project",
+      "teacher": "Class work I marked"
+    },
+    "who": "Pupils",
+    "has": "has it",
+    "awardButton": "Give badge",
+    "awarded": "Given. The pupils and their parents can see it.",
+    "given": "Badges given",
+    "noneGiven": "None in this class yet.",
+    "withdraw": "Withdraw",
+    "why": "Why it is withdrawn"
+  },
+  "prep": {
+    "none": "No exam is ready to prepare for yet.",
+    "exam": "Exam",
+    "on": "preparing",
+    "start": "Start preparing",
+    "end": "Stop",
+    "later": "Planned, not ready yet: {exams}."
+  },
+  "connect": {
+    "title": "Connections to other systems",
+    "intro": "Let people open Rasikh from your school's own learning system, and let approved software read data that names no one.",
+    "off": "This is switched off for your school. A leader can switch it on in",
+    "lms": {
+      "title": "Open Rasikh from your learning system",
+      "intro": "Works with systems that support LTI 1.3, such as Moodle, Canvas and Blackboard. People sign in to Rasikh once, and after that one click opens it.",
+      "give": "Give these addresses to your learning system",
+      "login": "Login initiation address",
+      "redirect": "Redirect address",
+      "target": "Target link address",
+      "keys": "Public keys address",
+      "add": "Add your learning system",
+      "name": "Name",
+      "issuer": "Issuer (platform ID)",
+      "client": "Client ID",
+      "auth": "Sign-in address",
+      "jwks": "Its public keys address",
+      "deployments": "Deployment IDs, separated by commas",
+      "save": "Save",
+      "on": "Connected",
+      "offNow": "Stopped",
+      "people": "Linked accounts: {n}",
+      "unlink": "Unlink",
+      "stop": "Stop this connection",
+      "stopSure": "Yes, stop it"
+    },
+    "agents": {
+      "title": "Software that may read from Rasikh",
+      "intro": "For example a planning assistant. It can read the standards and the list of classes. It can never read anything about a pupil or a parent, and every request is logged.",
+      "once": "Copy this key now. It is shown only once.",
+      "copied": "I have copied it",
+      "add": "Allow new software",
+      "name": "Name",
+      "purpose": "What it is for",
+      "may": "It may read",
+      "scope": {
+        "standards": "The curriculum standards",
+        "classes": "Class names, grades and how many pupils, with no pupil names"
+      },
+      "save": "Make a key",
+      "until": "Works until {date}",
+      "ended": "Ended {date}",
+      "log": "What it has read",
+      "noCalls": "Nothing yet.",
+      "allowed": "allowed",
+      "refused": "refused",
+      "stop": "Stop access"
+    }
+  },
+  "lti": {
+    "title": "Opening Rasikh",
+    "opening": "One moment.",
+    "expired": "This link has run out. Open Rasikh from your learning system again.",
+    "linkIntro": "This is your first time here from your learning system. Sign in to Rasikh once, and next time it opens straight away.",
+    "staff": "Sign in as staff or a parent",
+    "or": "or",
+    "pupil": "sign in as a pupil",
+    "comeBack": "Come back to this page and press the button.",
+    "link": "I have signed in",
+    "signInFirst": "You are not signed in yet. Use one of the links first.",
+    "notYours": "This account does not belong to that school, or the link has run out. Open Rasikh from your learning system again."
+  },
+  "rubric": {
+    "title": "Mark schemes",
+    "intro": "Say in words what good work looks like and what each level is worth. Pupils see the same words before they start.",
+    "new": "New mark scheme",
+    "noneYet": "No mark schemes yet.",
+    "name": "Name",
+    "criterion": "What you look for, {n}",
+    "ar": "In Arabic",
+    "en": "In English",
+    "level": "Level {n}",
+    "levelAr": "Level {n} in Arabic",
+    "levelEn": "Level {n} in English",
+    "pts": "Points",
+    "points": "{n} points",
+    "version": "version {n}",
+    "addLevel": "Add a level",
+    "dropLevel": "Remove the last level",
+    "addCriterion": "Look for something else too",
+    "dropCriterion": "Remove this",
+    "rising": "Each level must be worth more than the one before.",
+    "versionNote": "This makes a new version. Work already set keeps the version it was set with.",
+    "save": "Save draft",
+    "publish": "Publish",
+    "edit": "Edit",
+    "newVersion": "Make a new version",
+    "status": {
+      "draft": "Draft",
+      "published": "Published"
+    },
+    "use": "Mark scheme",
+    "useHint": "It sets the points.",
+    "none": "None",
+    "whatGoodLooksLike": "What good work looks like",
+    "levelLine": "{points}: {text}",
+    "yours": "your level"
+  },
+  "handed": {
+    "openFile": "Open file {n}",
+    "failed": "That could not be opened. Try again.",
+    "read": "Help me read the writing",
+    "machine": "Read by the computer. Check it against the page.",
+    "openInk": "Handwritten page {n}",
+    "inkOf": "Page {n} written by {name}",
+    "markPage": "Write on the pupil's page",
+    "dropMarks": "Discard my pen marks",
+    "listen": "Listen to the teacher's message",
+    "seeMarks": "See the teacher's marks on the page",
+    "remove": "Remove",
+    "removeFile": "Remove file {n}",
+    "removed": "File removed.",
+    "childFeedback": "What the teacher said",
+    "nextSteps": "Next steps",
+    "notYet": "Not answered yet",
+    "again": "Improve it and hand in again"
+  },
+  "reading": {
+    "title": "Reading checks",
+    "intro": "Listen to one pupil read for a minute, tap what they misread, and see what to practise next. For KG to grade 3.",
+    "link": "Reading checks",
+    "gradesOnly": "Reading checks are for KG to grade 3.",
+    "class": "Your class",
+    "due": "Due a listen",
+    "none": "No readings yet.",
+    "listen": "Listen",
+    "listenTo": "Listen to {name}",
+    "history": "Readings",
+    "historyOf": "Readings by {name}",
+    "what": "What will they read?",
+    "kind": {
+      "letterSounds": "Letter sounds",
+      "words": "Words",
+      "nonwords": "Made-up words",
+      "passage": "A short story"
+    },
+    "hint": {
+      "letterSounds": "Letters with a short vowel.",
+      "words": "Familiar words with their vowels.",
+      "nonwords": "Made-up words show whether the pupil sounds words out or remembers them.",
+      "passage": "The pupil reads aloud, then answers questions about the part they read."
+    },
+    "counts": "What this reading counts for",
+    "schoolWeek": "The school's reading week",
+    "nationalWeek": "The national reading week",
+    "practice": "Practice only",
+    "record": "Record this reading so I can listen again. The family agreed to this.",
+    "how": "Show the pupil the words. When they start, press start and tap each one they misread, skip or need help with. If they correct themselves, it is right.",
+    "start": "Start",
+    "running": "The minute has started",
+    "minuteOver": "The minute is over",
+    "tapMissed": "Tap what the pupil misreads",
+    "tapLast": "The minute is over. Tap the last one the pupil reached.",
+    "checkMarks": "Check the ones you marked, then save.",
+    "markedMissed": "{item}, misread",
+    "finished": "They read everything",
+    "stop": "Stop: do not count it",
+    "dontCount": "Do not count this reading",
+    "changeLast": "Change where they reached",
+    "readNone": "They could not read any",
+    "ask": "Ask these, and tick the ones answered well",
+    "save": "Save",
+    "another": "Another reading",
+    "stopped": "Stopped, not counted.",
+    "perMinute": "{n} right in a minute",
+    "accuracy": "{n}% read correctly",
+    "band": {
+      "onTrack": "On track",
+      "developing": "Developing",
+      "needsSupport": "Needs support"
+    },
+    "discontinued": "The first ten were all misread, so the reading stops there. Start with letter sounds.",
+    "understood": "Understood {right} of {asked} questions",
+    "missed": "Misread:",
+    "next": "Next:",
+    "placeholder": "The reading cards and levels are drafts by Rasikh, not official ones, so these results are for teaching only and are never reported.",
+    "noMic": "The microphone is not available, so this reading is not recorded.",
+    "notKept": "The result is saved, but the recording was not.",
+    "tierPractice": "practice",
+    "tierCheck": "reading week",
+    "listenBack": "Listen to the recording",
+    "noRecording": "There is no recording of this one.",
+    "weekOpen": "The school's reading week is open until {date}.",
+    "weekOpenNational": "The national reading week is open until {date}.",
+    "weeks": "Reading weeks",
+    "weeksIntro": "In a reading week, teachers in KG to grade 3 listen to every pupil read for a minute, and the readings count as a check.",
+    "firstDay": "First day",
+    "lastDay": "Last day",
+    "lock": "Schools cannot change it",
+    "addWeek": "Add a reading week",
+    "dropWeek": "Remove",
+    "parentTitle": "Recording your child reading",
+    "parentIntro": "The school may record short readings so the teacher can listen again. Only your child's teachers hear them, they are never sent to an AI, and they are deleted after a few weeks. If you say no, nothing changes for your child.",
+    "parentYes": "The school may record my child reading"
+  },
+  "readiness": {
+    "title": "After school: readiness and pathways",
+    "intro": "What teacher-supervised checks show so far, and where each route can lead.",
+    "classTitle": "Readiness and tracks",
+    "classIntro": "Which standards the class still needs before the certificate, from supervised checks only.",
+    "note": "This is guidance from supervised checks. It does not predict a certificate result, and it closes no route.",
+    "later": "This page opens in a later grade.",
+    "classLater": "Readiness guidance starts in a later grade. Tracks can be recorded now.",
+    "yourTrack": "Track: {track}",
+    "noTrack": "The school has not recorded a track yet, so only the standards every track shares are counted.",
+    "noStandards": "No standards are loaded for these grades yet.",
+    "track": {
+      "scientific": "Scientific",
+      "humanities": "Humanities",
+      "technological": "Technological"
+    },
+    "trackNone": "No track recorded",
+    "tracks": "Tracks",
+    "tracksIntro": "Record the track each pupil and family chose. The choice is theirs.",
+    "record": "Record track",
+    "recordFor": "Record the track of {name}",
+    "trackLabel": "Track",
+    "reason": "Note, such as the family's choice at enrolment",
+    "saveTrack": "Save track",
+    "guidance": {
+      "notEnoughEvidence": "Not enough checked yet to say.",
+      "secureSoFar": "Everything checked so far is secure.",
+      "mostlySecure": "Most of what was checked is secure.",
+      "needsSupport": "Several standards still need work."
+    },
+    "counts": "{secure} of {total} secure, {working} still being worked on, {unchecked} not clearly checked yet",
+    "next": "What to do next",
+    "why": {
+      "workingTowards": "Work on this first",
+      "planACheck": "Ask for a check on this"
+    },
+    "interests": "Pathways that interest me",
+    "interestsHint": "Choose up to {n} to read about. This decides nothing.",
+    "saveInterests": "Save my choices",
+    "saved": "Saved.",
+    "helps": "School subjects that matter most: {subjects}",
+    "opensFrom": "Usually opens from: {tracks}",
+    "bars": "Published entry requirements",
+    "average": "{n}% school average",
+    "notConfirmed": "not confirmed",
+    "bridges": "Another way in",
+    "certificate": "About the certificate",
+    "asOf": "Published information as seen on {date}. Check the source before you decide.",
+    "stem": "Science, technology and maths routes",
+    "secured": "{subject}: {n} of {total} Grade {grade} standards secure in supervised checks",
+    "classFocus": "What the class needs most",
+    "classFocusNone": "No standard is showing as needing work yet.",
+    "pupilsNeed": "Pupils still working on it: {n}",
+    "pupils": "Pupil by pupil"
+  },
+  "evidenceEntries": {
+    "plan": "School educational plan",
+    "planIntro": "Write each section in the school's own words. Section titles follow a published ministry template; Rasikh sends nothing to the ministry.",
+    "written": "written",
+    "drafted": "Rasikh has figures for this",
+    "empty": "not written yet",
+    "schoolWords": "The school's words",
+    "draftedHint": "The figures Rasikh holds for this section are added when you build the pack.",
+    "save": "Save",
+    "saved": "Saved.",
+    "leadersOnly": "Only school leaders can write here.",
+    "checklist": "Self-review checklist",
+    "checklistIntro": "For the school's own use, based on the published themes of the ministry's guide for private schools. It is not the ministry's checklist or an inspection result.",
+    "status": "Where we are",
+    "notAnswered": "Choose",
+    "is": {
+      "inPlace": "In place",
+      "inProgress": "In progress",
+      "notStarted": "Not started",
+      "notApplicable": "Does not apply"
+    },
+    "addNote": "Add a note",
+    "seeNote": "See or change the note",
+    "note": "Note: what is in place, and where to find it"
+  },
+  "packWork": {
+    "send": "Send photos of my finished pages",
+    "sendChild": "Send photos of finished pages",
+    "sending": "Sending…",
+    "sent": "Pages sent to the teacher: {n}",
+    "failed": "That did not work. Check your connection and try again.",
+    "seeMine": "See pages already sent",
+    "none": "No pages sent yet.",
+    "page": "Page {n}",
+    "whose": "Pages sent in by",
+    "choose": "Choose a pupil"
+  },
+  "benchmark": {
+    "title": "How the country is doing",
+    "intro": "Figures the education authority has published for the country, schools with your curriculum and your region. No other school is named.",
+    "none": "The education authority has not published figures for this subject and year yet.",
+    "nation": "Whole country",
+    "curriculum": "Schools with the same curriculum",
+    "region": "Your region",
+    "allGrades": "All grades",
+    "hidden": "too few pupils or schools to show",
+    "reaching": "{share} of pupils reach the standard (likely {lo} to {hi}), schools: {schools}"
+  },
+  "standardsAdmin": {
+    "intro": "Every set of standards in Rasikh, how many have published questions, and a copy in the open CASE format.",
+    "ai": "Artificial intelligence",
+    "provenance": {
+      "official": "Official",
+      "placeholder": "Placeholder, not official",
+      "unofficialMapping": "Unofficial, mapped by Rasikh"
+    },
+    "coverage": "See questions by grade",
+    "download": "Download (CASE)",
+    "grade": "Grade",
+    "gradeN": "Grade {g}",
+    "standards": "Standards",
+    "withQuestions": "With published questions",
+    "stream": {
+      "literary": "Humanities",
+      "scientific": "Scientific",
+      "technical": "Technological"
+    }
+  },
+  "aiUse": {
+    "title": "How Rasikh uses AI",
+    "intro": "Every feature that uses AI, what it is given, and who stays in charge.",
+    "back": "Back to privacy",
+    "rules": "The rules for all of them",
+    "rule": {
+      "never": "AI is never sent a pupil's name, school, class, marks or other pupils' work.",
+      "decides": "AI never decides a mark, a level, a pathway or what a pupil may open.",
+      "checked": "Fixed checks run on every reply before anyone sees it.",
+      "off": "The authority, the school and the teacher can each switch it off."
+    },
+    "what": "What it does",
+    "who": "Who can use it",
+    "sent": "What the AI is given",
+    "control": "Who is in charge",
+    "notice": "The label people see with it",
+    "feature": {
+      "taskTutor": {
+        "name": "Hints in a task",
+        "what": "Gives one hint at a time in a task the teacher set, never the answer.",
+        "who": "Pupils old enough under the authority's rule, where their teacher allows it.",
+        "sent": "The task, the standard, the teacher's own hints, the grade and language, and the pupil's short note with names hidden.",
+        "control": "The teacher switches it on for each class and task, and can read every hint."
+      },
+      "askLesson": {
+        "name": "Questions about a lesson",
+        "what": "Answers a question using only the lesson the teacher released, and quotes the part it used.",
+        "who": "Pupils old enough under the authority's rule, where their teacher allows it.",
+        "sent": "The lesson text pupils can see, the grade and language, and the question with names hidden.",
+        "control": "The teacher allows it for each class and can read the questions and answers."
+      },
+      "copilot": {
+        "name": "Drafts for teachers",
+        "what": "Drafts lesson plans, tasks at different levels and weekly family messages for a teacher to edit.",
+        "who": "Teachers.",
+        "sent": "The kind of draft, the standard, the grade, subject and language, and the teacher's notes with names hidden.",
+        "control": "Nothing reaches a pupil or parent until the teacher has read it and used it."
+      },
+      "feedbackDrafts": {
+        "name": "Feedback drafts",
+        "what": "Drafts feedback on a pupil's writing for the teacher to edit and release.",
+        "who": "Teachers. Pupils and parents see only what the teacher releases.",
+        "sent": "The task, the success criteria, the grade, subject and language, and the pupil's writing with names hidden.",
+        "control": "The teacher asks for it on each piece of work and decides every word that is released."
+      },
+      "studySpace": {
+        "name": "Study notebooks",
+        "what": "Answers questions and makes study guides, flashcards and practice questions from sources the teacher chose, showing where each point came from.",
+        "who": "Pupils old enough under the authority's rule, in notebooks their teacher shared, and class staff.",
+        "sent": "Passages from the notebook's sources, the grade and language, and the question and the two before it with names hidden.",
+        "control": "The teacher builds and shares the notebook, allows AI for the class and can read pupils' questions."
+      }
+    }
+  },
+  "checkin": {
+    "title": "How are you doing?",
+    "intro": "Three quick questions so an adult at school can help if things are hard. Skip any you like.",
+    "whoSees": "Your class teachers and the welfare team read your answers. Your family can ask the school for a copy.",
+    "whoSeesTeam": "Only the school's welfare team reads your answers. Your family can ask the school for a copy.",
+    "kept": "They are not marks, and they are deleted after {weeks} weeks.",
+    "belonging": {
+      "ask": "Do you feel you belong at this school?",
+      "short": "Belonging",
+      "a1": "Yes",
+      "a2": "Sometimes",
+      "a3": "Not really"
+    },
+    "worry": {
+      "ask": "Have you felt worried this week?",
+      "short": "Worry",
+      "a1": "Hardly at all",
+      "a2": "Sometimes",
+      "a3": "A lot"
+    },
+    "sleep": {
+      "ask": "Did you sleep well this week?",
+      "short": "Sleep",
+      "a1": "Most nights",
+      "a2": "Some nights",
+      "a3": "Hardly any"
+    },
+    "talk": "I would like to talk to someone",
+    "send": "Send",
+    "notNow": "Not now",
+    "helpNow": "I need help now",
+    "thanks": "Thank you. Your answers are saved.",
+    "told": "Thank you. An adult at school has been told that you would like to talk.",
+    "nobody": "Your answers are saved, but nobody at school is set up to read them yet. Please tell an adult you trust, or use the help page.",
+    "parent": {
+      "title": "Wellbeing check-in",
+      "intro": "The school would like to ask your child three short questions now and then: whether they feel they belong, whether they are worried and how they sleep. Your child can skip any of them.",
+      "privacy": "Only class teachers and the welfare team at the school may read the answers. They are never used in reports or marks, never leave the school, and are deleted after {weeks} weeks. You can ask the school for a copy.",
+      "isYes": "You have said yes.",
+      "isNo": "You have said no. Your child is not asked.",
+      "notYet": "Your child is not asked unless you say yes.",
+      "unlessNo": "Your child is asked unless you say no.",
+      "yes": "Yes, my child may answer",
+      "no": "No, please do not ask",
+      "stop": "Stop, and delete the answers"
+    },
+    "staff": {
+      "title": "Wellbeing check-in",
+      "intro": "What pupils said about belonging, worry and sleep, so you know who to look in on.",
+      "note": "This is a prompt for a kind word, not a test of anyone's health. Only class teachers and the welfare team may read it, and families can see who did.",
+      "taking": "Pupils taking part: {n}. Not taking part: {not}.",
+      "only": "Show only pupils to look in on",
+      "nobody": "Nobody is taking part yet. A pupil is asked once a parent has agreed.",
+      "nobodyToSee": "Nobody is waiting for you to look in.",
+      "noAnswers": "No answers yet.",
+      "week": "Week of {date}",
+      "asked": "Asked to talk to someone",
+      "skipped": "Skipped",
+      "earlier": "Earlier check-ins",
+      "lookedIn": "I have looked in on them",
+      "done": "{name} looked in on {date}",
+      "someone": "A member of staff",
+      "concern": "Worried about a child's safety? Raise a concern"
+    }
+  },
+  "paperConsent": {
+    "open": "Record a signed consent form for {name}",
+    "hint": "For a parent who signed on paper. Keep the form at the school and enter its reference here. It works only where the school accepts signed forms.",
+    "reference": "Reference of the signed form",
+    "save": "Record the consent",
+    "withdraw": "Record that a parent has withdrawn consent for {name}",
+    "withdrawHint": "Use this when a parent tells the school they no longer agree. The pupil can no longer sign in from now, and everything Rasikh holds about them is erased tonight. This cannot be undone.",
+    "withdrawSave": "Record the withdrawal",
+    "sure": "The parent has told the school, and I understand the data is erased"
   }
 }

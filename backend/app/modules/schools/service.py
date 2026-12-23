@@ -265,6 +265,53 @@ class Schools:
         if not actor.is_staff:
             raise Forbidden("Only Rasikh staff can do this.")
 
+    def staff_directory(self, actor: Actor) -> dict[str, list[dict[str, object]]]:
+        """Authorities and schools with the people who run them, for Rasikh staff only."""
+        self._staff_only(actor)
+        admins: dict[UUID, list[str]] = {}
+        for scope, email in self.db.execute(
+                select(models.MembershipRow.scope_id, User.email)
+                .join(User, User.id == models.MembershipRow.person_id)
+                .where(models.MembershipRow.revoked_at.is_(None),
+                       models.MembershipRow.role.in_(
+                           (Role.AUTHORITY_ADMIN.value, Role.SCHOOL_ADMIN.value)))
+                .order_by(User.email)):
+            admins.setdefault(scope, []).append(email)
+        authorities = self.db.scalars(select(models.Authority).order_by(
+            models.Authority.level, models.Authority.name))
+        schools = self.db.scalars(select(models.Organisation).order_by(models.Organisation.name))
+        return {
+            "authorities": [{
+                "id": str(a.id), "level": Level(a.level).name.lower(), "kind": a.kind,
+                "name": a.name, "name_ar": a.name_ar,
+                "parent_id": str(a.parent_id) if a.parent_id else None,
+                "admins": admins.get(a.id, [])} for a in authorities],
+            "schools": [{
+                "id": str(o.id), "name": o.name, "name_ar": o.name_ar,
+                "nation_id": str(o.nation_id) if o.nation_id else None,
+                "region_id": str(o.region_id) if o.region_id else None,
+                "curriculum_type": o.curriculum_type, "voucher": o.voucher,
+                "data_controller": o.controller_name,
+                "admins": admins.get(o.id, [])} for o in schools],
+        }
+
+    def schools_in_nation(self, nation_id: UUID) -> Sequence[Organisation]:
+        """Every school under a nation. Internal: the caller authorises."""
+        return [_org(r) for r in self.db.scalars(select(models.Organisation).where(
+            models.Organisation.nation_id == nation_id).order_by(models.Organisation.name))]
+
+    def authority_names(self, ids: Iterable[UUID]) -> dict[UUID, tuple[str, str]]:
+        """English and Arabic names of authorities; one name stands in for a missing other."""
+        return {a.id: (a.name, a.name_ar or a.name) for a in self.db.scalars(
+            select(models.Authority).where(models.Authority.id.in_(list(ids))))}
+
+    def emails_of(self, ids: set[UUID]) -> dict[UUID, str]:
+        """Who made a change, for people who may see that change. Pupils have no email."""
+        if not ids:
+            return {}
+        return {i: e for i, e in self.db.execute(
+            select(User.id, User.email).where(User.id.in_(ids))) if e}
+
     def create_authority(self, actor: Actor, *, level: Level, kind: str, name: str,
                          name_ar: str | None = None, parent_id: UUID | None = None
                          ) -> models.Authority:
@@ -897,6 +944,46 @@ class Schools:
         audit.record(self.db, actor.person_id, "parent_linked", "schools_parent_link",
                      str(link.id), None)
         return link
+
+    def parent_links(self, actor: Actor, class_id: UUID) -> list[tuple[models.ParentLink, str]]:
+        """Active parent links of the class's pupils with the parent's email, for the class's
+        staff: the admin who manages links and the teacher who writes to a family."""
+        klass = self.class_for(actor, class_id)
+        ids = [p.id for p in self.roster(actor, class_id)]
+        stmt = (scoped(select(models.ParentLink, User.email), models.ParentLink.organisation_id,
+                       {klass.organisation_id})
+                .join(User, User.id == models.ParentLink.parent_user_id)
+                .where(models.ParentLink.pupil_id.in_(ids),
+                       models.ParentLink.revoked_at.is_(None))
+                .order_by(models.ParentLink.created_at, models.ParentLink.id))
+        return [(link, email) for link, email in self.db.execute(stmt)]
+
+    def unlink_parent(self, actor: Actor, org_id: UUID, link_id: UUID) -> None:
+        """End a parent's link (a mistake, or a court order). Idempotent. Their parent role at
+        the school ends with their last link there, so nothing about the child stays open."""
+        self._school(actor, org_id, manage=True)
+        link = self.db.scalar(scoped(select(models.ParentLink), models.ParentLink.organisation_id,
+                                     {org_id}).where(models.ParentLink.id == link_id))
+        if link is None:
+            raise NotFound
+        if link.revoked_at is not None:
+            return
+        link.revoked_at = _now()
+        self.db.flush()
+        left = self.db.scalar(scoped(select(models.ParentLink.id),
+                                     models.ParentLink.organisation_id, {org_id})
+                              .where(models.ParentLink.parent_user_id == link.parent_user_id,
+                                     models.ParentLink.revoked_at.is_(None)).limit(1))
+        if left is None:
+            for m in self.db.scalars(select(models.MembershipRow).where(
+                    models.MembershipRow.person_id == link.parent_user_id,
+                    models.MembershipRow.organisation_id == org_id,
+                    models.MembershipRow.role == Role.PARENT.value,
+                    models.MembershipRow.revoked_at.is_(None))):
+                m.revoked_at = link.revoked_at
+        audit.record(self.db, actor.person_id, "parent_unlinked", "schools_parent_link",
+                     str(link.id), None)
+        self.db.flush()
 
     # --- b2031/B4: used by roster_import (OneRoster enrolments of an existing pupil) ---
     def enrol_pupil(self, actor: Actor, class_id: UUID, pupil_id: UUID) -> bool:

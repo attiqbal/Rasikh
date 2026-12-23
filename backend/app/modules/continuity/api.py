@@ -18,7 +18,13 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import Principal, check_origin, current_principal, get_db
 from app.modules.continuity.models import Closure, LessonPack, ReachCheck, RemoteSession
-from app.modules.continuity.service import ContinuityService, WorkItem, sync_work, work_for
+from app.modules.continuity.service import (
+    ContinuityService,
+    WorkItem,
+    local_day,
+    sync_work,
+    work_for,
+)
 from app.modules.learning_loop.api import Clock, SchoolsDep
 from app.modules.meetings.api import IdemKey, call, get_meetings, pupil_of
 from app.modules.meetings.ports import SchoolsB8Directory
@@ -124,6 +130,23 @@ def return_summary(closure_id: UUID, class_id: UUID, who: Me, svc: Svc) -> dict[
 
 
 # ---- the remote timetable -----------------------------------------------------------------
+
+@router.get("/classes/{class_id}/closure")
+def class_closure(class_id: UUID, who: Me, svc: Svc, schools: SchoolsDep, clock: Clock,
+                  pupil_id: UUID | None = None) -> dict[str, Any]:
+    """Whether the class is learning from home today, for its staff, pupils and parents."""
+    pupil, parent = _viewer(who, schools, pupil_id)
+    call(lambda: svc.view_class(who.user.id, class_id, pupil_id=pupil, parent=parent))
+    today = local_day(clock())
+    c = svc.active_for(class_id, today)
+    out: dict[str, Any] = {"closure": {
+        "reason": c.reason, "starts_on": c.starts_on.isoformat(),
+        "ends_on": c.ends_on.isoformat()} if c else None}
+    if pupil is None:
+        last = svc.last_for(class_id, today) if c is None else None
+        out["returning_from"] = str(last.id) if last else None
+    return out
+
 
 @router.get("/classes/{class_id}/timetable")
 def timetable(class_id: UUID, start: Annotated[date, Query()], end: Annotated[date, Query()],

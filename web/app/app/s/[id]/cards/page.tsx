@@ -9,7 +9,6 @@ import { useCourse } from "@/components/course";
 import { Card, ErrorNote } from "@/components/ui";
 import { Chips, DeckTile, StageBar, StageLegend } from "@/components/flashcards";
 import { useT } from "@/components/i18n-provider";
-import { SITE_NAME } from "@/lib/site";
 
 // Flashcards hub: one "review now" button for everything due, your misses, and the decks of the
 // exam you study, grouped by kind. Sits under Practice; no new tab.
@@ -94,7 +93,7 @@ export default function Flashcards({ params }: { params: Promise<{ id: string }>
         </section>
       ))}
       {data.decks.some((d) => d.draft) && (
-        <p className="text-xs text-muted-foreground">{t("cards.draftNote", { name: SITE_NAME })}</p>
+        <p className="text-xs text-muted-foreground">{t("cards.draftNote", { name: t("common.brand") })}</p>
       )}
     </div>
   );

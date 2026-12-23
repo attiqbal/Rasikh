@@ -40,7 +40,7 @@ export const post: BlogPost = {
     { t: "p", text: "These are tendencies, not rules. The only reliable way to find out is to try both." },
     { t: "h2", text: "Step 4: take a practice test of each" },
     { t: "p", text: "Do a timed section of each, then compare how it felt, not only the scores. The scales are different, so a number on one cannot be read as a number on the other. Whichever you choose, give yourself enough weeks to prepare; see [GRE format and timing](/blog/gre-format-and-timing) and [GMAT Focus Edition format](/blog/gmat-focus-format)." },
-    { t: "note", text: "Examutor is independent. GRE is a registered trademark of ETS and GMAT is a trademark of GMAC; neither is affiliated with or endorses Examutor. Always confirm acceptance and policies on the programmes' own pages." },
+    { t: "note", text: "Rasikh is independent. GRE is a registered trademark of ETS and GMAT is a trademark of GMAC; neither is affiliated with or endorses Rasikh. Always confirm acceptance and policies on the programmes' own pages." },
   ],
   sources: [
     { label: "ETS: GRE General Test structure", url: "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html" },

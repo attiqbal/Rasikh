@@ -1,4 +1,4 @@
-// Examutor's own calculator engine: the backup used when the Desmos calculator is not available
+// Rasikh's own calculator engine: the backup used when the Desmos calculator is not available
 // (no key set, the script will not load, or Desmos is down). It runs fully in the browser with no
 // outside service. It reads the kind of lines a student types into Desmos on the SAT:
 //   2^10/4        -> a number

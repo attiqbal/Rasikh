@@ -51,7 +51,7 @@ export const post: BlogPost = {
       "A reference sheet of common Math formulas is available while you work.",
       "You can mark questions for review and move back and forth inside a module, but you cannot return to a module once you have submitted it.",
     ] },
-    { t: "note", text: "Check the official SAT pages before test day. Formats and rules can change, and these are the ones we read from. Examutor is independent and is not affiliated with or endorsed by the College Board." },
+    { t: "note", text: "Check the official SAT pages before test day. Formats and rules can change, and these are the ones we read from. Rasikh is independent and is not affiliated with or endorsed by the College Board." },
     { t: "h2", text: "What to do with this" },
     { t: "p", text: "Use the structure to plan practice. Time yourself per module, not per test. Practice Reading and Writing in short bursts of 27 questions and Math in sets of 22. Our [8-week study plan](/blog/sat-study-plan-8-weeks) shows one way to fit that around school, and [how much time you get per question](/blog/sat-time-per-question) turns the numbers above into a pacing target." },
   ],

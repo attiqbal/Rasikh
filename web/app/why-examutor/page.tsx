@@ -4,8 +4,8 @@ import { ClosingCta, PageHero, PrimaryButton, SecondaryButton, SectionTitle, Sit
 
 export const metadata: Metadata = pageMeta(
   "/why-examutor",
-  "Why Examutor",
-  "What students and parents say they dislike about test prep, such as auto-renewing plans and hidden refund rules, and what Examutor does instead.",
+  "Why Rasikh",
+  "What students and parents say they dislike about test prep, such as auto-renewing plans and hidden refund rules, and what Rasikh does instead.",
 );
 
 // Written from themes that recur in public reviews of prep products (forums, review sites, app
@@ -47,10 +47,10 @@ const points: { complaint: string; answer: string }[] = [
   },
 ];
 
-export default function WhyExamutor() {
+export default function WhyRasikh() {
   return (
     <SitePage current="/why-examutor">
-      <PageHero eyebrow="Why Examutor" title={<>Fixing what students <span className="text-pulse">dislike</span></>}>
+      <PageHero eyebrow="Why Rasikh" title={<>Fixing what students <span className="text-pulse">dislike</span></>}>
         <p>
           Public reviews of test prep keep raising the same themes. These are our own paraphrases, not quotes from real people. Here is each one, and what we do about it.
         </p>
@@ -72,9 +72,9 @@ export default function WhyExamutor() {
           <SectionTitle id="honest-title" eyebrow="Straight talk">What we do not have yet</SectionTitle>
           <ul className="mt-10 grid gap-3 text-heading">
             <li className="rounded-[28px] bg-card p-6">We are new, so there is no long record of reviews. Try the free plan before you pay for anything.</li>
-            <li className="rounded-[28px] bg-card p-6">Our questions are written for Examutor. We never copy official questions, and the official practice tests from each exam body are still worth taking.</li>
+            <li className="rounded-[28px] bg-card p-6">Our questions are written for Rasikh. We never copy official questions, and the official practice tests from each exam body are still worth taking.</li>
             <li className="rounded-[28px] bg-card p-6">No live classes and no private tutors. The tutor is software: a built-in tutor for everyone and an optional AI tutor, and neither is available during a mock.</li>
-            <li className="rounded-[28px] bg-card p-6">Mock results are Examutor estimates, not official scores, and we do not promise a score.</li>
+            <li className="rounded-[28px] bg-card p-6">Mock results are Rasikh estimates, not official scores, and we do not promise a score.</li>
           </ul>
           <div className="mt-12 flex flex-wrap justify-center gap-3">
             <PrimaryButton href="/sign-up">Start free</PrimaryButton>

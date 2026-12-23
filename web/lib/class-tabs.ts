@@ -13,5 +13,6 @@ export const CLASS_TABS: ClassTab[] = [
   { key: "pupils", path: "/pupils", ready: true }, // WS3 roster and sign-ins
   { key: "study", path: "/study", ready: true }, // study space (notebooks)
   { key: "copilot", path: "/copilot", ready: true }, // B9 teacher copilot and pupil AI log
+  { key: "families", path: "/families", ready: true }, // B5 parents, messages, portfolio
   { key: "support", path: "/support", ready: true }, // B9 class pulse and early warning
 ];

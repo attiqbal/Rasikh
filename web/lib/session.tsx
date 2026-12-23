@@ -37,7 +37,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   if (!me && failed) {
     return (
       <div role="alert" className="mx-auto flex max-w-md flex-col gap-4 p-6 pt-16 text-center">
-        <h1 className="font-display text-4xl uppercase leading-[0.9] text-heading">We can&apos;t reach Examutor</h1>
+        <h1 className="font-display text-4xl uppercase leading-[0.9] text-heading">We can&apos;t reach Rasikh</h1>
         <p className="text-muted-foreground">
           Check your connection and try again. Your progress is saved on our side, so nothing is lost.
         </p>

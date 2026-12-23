@@ -10,7 +10,6 @@ import { Bar } from "@/components/progress";
 import { skillName } from "@/lib/catalogue";
 import { useCurrentStudent } from "@/lib/current-student";
 import { paceAdviceKey, span } from "@/lib/mock-pace";
-import { SITE_NAME } from "@/lib/site";
 import { MIN_SKILL_QUESTIONS, rankSkills } from "@/lib/report-skills";
 import { ReviewAnswers } from "@/components/exam/review-answers";
 import { useT } from "@/components/i18n-provider";
@@ -46,11 +45,11 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
       <p className="text-sm text-muted-foreground">{rep.label}</p>
       {rep.estimate ? (
         <Card>
-          <p className="font-display text-2xl font-light">{t("report.estimate", { name: SITE_NAME, low: rep.estimate.low, high: rep.estimate.high })}</p>
+          <p className="font-display text-2xl font-light">{t("report.estimate", { name: t("common.brand"), low: rep.estimate.low, high: rep.estimate.high })}</p>
         </Card>
       ) : (
         <Card>
-          <p>{t("report.noEstimate", { name: SITE_NAME })}</p>
+          <p>{t("report.noEstimate", { name: t("common.brand") })}</p>
         </Card>
       )}
       {incomplete.length > 0 && (

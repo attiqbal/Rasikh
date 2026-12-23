@@ -46,7 +46,7 @@ export const post: BlogPost = {
       "Learn the question types so that none of them surprises you on the day.",
       "Practise a 30-minute essay with a plan: spend the first five minutes outlining.",
     ] },
-    { t: "note", text: "Always check the official ETS pages before you register, because formats and rules can change. Examutor is independent and is not affiliated with or endorsed by ETS; GRE is a registered trademark of ETS." },
+    { t: "note", text: "Always check the official ETS pages before you register, because formats and rules can change. Rasikh is independent and is not affiliated with or endorsed by ETS; GRE is a registered trademark of ETS." },
     { t: "p", text: "For the maths side, see [what the GRE Quantitative section tests](/blog/gre-quant-whats-tested). If you are weighing the GRE against the GMAT, read [GRE or GMAT: how to choose](/blog/gre-or-gmat)." },
   ],
   sources: [{ label: "ETS: GRE General Test structure", url: "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html" }],

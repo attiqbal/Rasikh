@@ -42,6 +42,7 @@ SETTINGS_MODULES = (
     "app.modules.study_space.settings",  # study space (notebook)
     "app.modules.ai_lab.settings",  # AI lab prompt studio (B11)
     "app.modules.pathways.settings",  # learner pathways (the eight learning outcomes)
+    "app.modules.policy.catalogue_questions",  # questions schools write
 )
 
 

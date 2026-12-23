@@ -7,7 +7,8 @@ import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { ErrorNote, useTabTitle } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
-import { PathwayView, SkillsView, SubjectPicker } from "@/components/pathway";
+import { PathwayView, SkillsView } from "@/components/pathway";
+import { SubjectPicker, useSubject } from "@/components/subject-picker";
 import { useLiveRefresh } from "@/lib/live-refresh";
 import { pathwaysApi, type Pathway, type Skills } from "@/lib/pathways";
 
@@ -15,7 +16,7 @@ export default function ChildPathway({ params }: { params: Promise<{ id: string;
   const { id, cls } = use(params);
   const t = useT();
   useTabTitle(t("pathways.child.title"));
-  const [subject, setSubject] = useState("arabic");
+  const [subject, setSubject] = useSubject();
   const [p, setP] = useState<Pathway | null>(null);
   const [skills, setSkills] = useState<Skills | null>(null);
   const [error, setError] = useState<string | null>(null);

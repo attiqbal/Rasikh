@@ -17,7 +17,7 @@ export default function Page() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Free financial calculator", path: "/tools/financial-calculator" }])} />
       <PageHero eyebrow="Free tool" title="Financial calculator">
         Time value of money, NPV and IRR, bond prices and duration, loan schedules and statistics, with no sign-up.
-        Examutor is not affiliated with any calculator maker or exam body.
+        Rasikh is not affiliated with any calculator maker or exam body.
       </PageHero>
       <div className="mx-auto max-w-3xl px-4 pb-16">
         <FinancialCalculator />

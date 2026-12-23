@@ -28,8 +28,8 @@ export const post: BlogPost = {
     { t: "p", text: "The test is adaptive by module. Two students can answer the same number of questions correctly and receive different scores, because the score takes into account which questions you faced, not only how many you got right. The test maker converts performance to the scale using methods it does not publish in full, and it keeps the meaning of a score the same from one test date to the next." },
     { t: "p", text: "That is also why you will not find an official \"raw score table\" for the Digital SAT that you could use to convert a practice test by hand." },
     { t: "h2", text: "What a practice score really is" },
-    { t: "p", text: "Any practice score from a prep provider, including Examutor, is an estimate built from public information. It is useful for tracking direction (is it going up over several mocks?) and for finding weak skills. It is not a prediction of your official score, and it should never be quoted as one. In our mocks, the score is always labelled as an estimate." },
-    { t: "note", text: "Examutor is not affiliated with or endorsed by the College Board. Official scores come only from the official test." },
+    { t: "p", text: "Any practice score from a prep provider, including Rasikh, is an estimate built from public information. It is useful for tracking direction (is it going up over several mocks?) and for finding weak skills. It is not a prediction of your official score, and it should never be quoted as one. In our mocks, the score is always labelled as an estimate." },
+    { t: "note", text: "Rasikh is not affiliated with or endorsed by the College Board. Official scores come only from the official test." },
     { t: "h2", text: "How to use scores sensibly" },
     { t: "ul", items: [
       "Look at the two section scores separately. They tell you where to spend study time.",

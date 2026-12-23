@@ -43,7 +43,7 @@ from app.modules.continuity.models import (
 )
 from app.modules.continuity.ports import LESSONS, TIMETABLE
 from app.modules.contracts import notify, safeguarding
-from app.modules.contracts.files import FileScope, file_store
+from app.modules.contracts.files import LESSON_PACK_TYPE, FileScope, file_store
 from app.modules.contracts.privacy import log_access
 from app.modules.contracts.standards_tags import StandardTag, tag_object
 from app.modules.learning_loop.wellbeing import SCHOOL_TZ
@@ -160,6 +160,20 @@ class ContinuityService:
                                .where(Closure.status == "active", Closure.starts_on <= day,
                                       Closure.ends_on >= day))
         return next((r for r in rows if self._covers(r, class_id, day)), None)
+
+    def last_for(self, class_id: UUID, day: date, within: int = 30) -> Closure | None:
+        """The class's latest closure that is over, if it ended in the last `within` days: the
+        time to plan the return to school."""
+        c = self.directory.school_class(class_id)
+        if c is None:
+            return None
+        rows = self.db.scalars(scoped(select(Closure), Closure.organisation_id,
+                                      {c.organisation_id})
+                               .where(Closure.starts_on <= day,
+                                      Closure.ends_on >= day - timedelta(days=within))
+                               .order_by(Closure.starts_on.desc()))
+        return next((r for r in rows if class_id in self.classes_of(r)
+                     and (r.status != "active" or r.ends_on < day)), None)
 
     def declare(self, actor_id: UUID, org_id: UUID, *, starts_on: date, ends_on: date,
                 reason: str, class_ids: Sequence[UUID], client_key: str,
@@ -626,7 +640,7 @@ class ContinuityService:
         f = file_store(self.db).put(
             organisation_id=c.organisation_id, owner_id=actor_id,
             filename=f"rasikh-lessons-{start.isoformat()}-{end.isoformat()}.html",
-            content_type="text/html", data=pack.html, scope=FileScope.CLASS,
+            content_type=LESSON_PACK_TYPE, data=pack.html, scope=FileScope.CLASS,
             purpose="b8.lesson_pack")
         closure = self.active_for(class_id, start)
         row = LessonPack(organisation_id=c.organisation_id, class_id=class_id,

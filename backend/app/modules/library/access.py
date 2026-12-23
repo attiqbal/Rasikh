@@ -26,7 +26,12 @@ class Forbidden(PermissionError):
 
 
 class Refused(ValueError):
-    """A request that breaks a rule; the message says which."""
+    """A request that breaks a rule; the message says which. `code`, when given, is for screens
+    to translate."""
+
+    def __init__(self, message: str, code: str | None = None) -> None:
+        super().__init__(message)
+        self.code = code
 
 
 @dataclass

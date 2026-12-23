@@ -80,13 +80,15 @@ class ExemptionsService:
                           "Citizenship only")
         _check_year(academic_year)
         if ministry_reference is not None and not REFERENCE.match(ministry_reference):
-            raise Refused("the ministry reference is up to 64 letters, digits and - / .")
+            raise Refused("the ministry reference is up to 64 letters, digits and - / .",
+                          "reference")
         active = self.db.scalar(select(SubjectExemption).where(
             SubjectExemption.pupil_id == pupil_id, SubjectExemption.subject == subject,
             SubjectExemption.academic_year == academic_year,
             SubjectExemption.status == "granted"))
         if active is not None:
-            raise Refused("this pupil already has this exemption for that school year")
+            raise Refused("this pupil already has this exemption for that school year",
+                          "already_exempt")
         file_id = None
         if document is not None:
             name, content_type, data = document

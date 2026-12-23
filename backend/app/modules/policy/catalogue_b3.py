@@ -65,7 +65,7 @@ ENRICHMENT_BAR = register(SettingDef(
     key="gradebook.enrichment_bar_percent", type=int, default=90, minimum=70, maximum=100,
     setting_class=SettingClass.DISPLAY, levels=ASC, owner="B3",
     description="Pupils at or above this share of a standard's marks are suggested for an "
-                "enrichment group (MOE-8). Never lower than the mastery bar. A teaching plan, "
+                "enrichment group. Never lower than the mastery bar. A teaching plan, "
                 "never a label shown to pupils or parents."))
 
 PUPILS_SEE_MARKS = register(SettingDef(

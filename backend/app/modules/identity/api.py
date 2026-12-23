@@ -291,7 +291,7 @@ def google_finish(body: GoogleFinishIn, response: Response,
                                  "Try again.") from exc
     except NotRegistered as exc:
         raise HTTPException(404, {"error": "no_account", "message":
-                                  "No Examutor account uses this Google account yet. "
+                                  "No Rasikh account uses this Google account yet. "
                                   "Create one first."}) from exc
     except AuthError as exc:
         raise HTTPException(401, "Google sign-in did not work. Try again.") from exc

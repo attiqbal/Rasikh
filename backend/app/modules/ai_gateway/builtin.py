@@ -6,11 +6,12 @@ copied from written text (the explanation, the solution steps, the choice ration
 ladder, the skill playbook, the trap pages, the lesson notes), so it can never invent a wrong
 answer. It decides nothing about scores (invariant 1); it only picks which stored text to show.
 
-builtin-v2 coaches rather than repeats: the page already shows the answer and explanation, so
-after an answer the tutor opens with why the student's choice is wrong and the trap it set, then
-offers taps: a walkthrough one step at a time (the student tries each step before seeing the
-next), why any choice is right or wrong, the trap, a simpler retelling, a speed tip, a similar
-question and the lesson. It also answers personal-detail, stress and "who are you" messages.
+builtin-v3 has the rules of v2 and calls itself Rasikh. It coaches rather than repeats: the page
+already shows the answer and explanation, so after an answer the tutor opens with why the student's
+choice is wrong and the trap it set, then offers taps: a walkthrough one step at a time (the
+student tries each step before seeing the next), why any choice is right or wrong, the trap, a
+simpler retelling, a speed tip, a similar question and the lesson. It also answers personal-detail,
+stress and "who are you" messages.
 """
 
 import re
@@ -18,7 +19,7 @@ from dataclasses import dataclass
 
 from app.modules.ai_gateway.context import GroundedContext, Suggestion
 
-BUILTIN_VERSION = "builtin-v2"
+BUILTIN_VERSION = "builtin-v3"
 MODEL_LABEL = "builtin"
 
 _NAMED = re.compile(r"\b(?:choice|option)\s*\(?([a-d])\)?(?![a-z])|\(([a-d])\)", re.IGNORECASE)
@@ -93,9 +94,9 @@ STRESS_LINE = ("That feeling is really common, and it doesn't mean you're bad at
                "take it one small step at a time.")
 PERSONAL_REPLY = ("Please keep personal details like your name, email, phone number, address or "
                   "social accounts out of this chat. I'm a study helper that only works inside "
-                  "Examutor, so I can't meet or chat anywhere else. Ask me anything about this "
+                  "Rasikh, so I can't meet or chat anywhere else. Ask me anything about this "
                   "question.")
-WHO_REPLY = ("I'm Examutor's built-in tutor. I don't use AI: everything I say comes from notes "
+WHO_REPLY = ("I'm Rasikh's built-in tutor. I don't use AI: everything I say comes from notes "
              "people wrote for this question and this skill, so I can't make things up. I can "
              "walk you through the question, explain any choice or show you the trap.")
 

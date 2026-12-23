@@ -24,6 +24,7 @@ from app.config import Settings, get_settings
 from app.core import idempotency
 from app.core.ratelimit import RateLimiter
 from app.modules.identity.service import IdentityService
+from app.modules.policy.labels import label
 from app.modules.policy.registry import REGISTRY
 from app.modules.policy.resolve import SettingRecord
 from app.modules.schools import calendar, service
@@ -156,6 +157,16 @@ def _org_out(o: service.Organisation) -> dict[str, Any]:
             "region_id": str(o.region_id) if o.region_id else None,
             "curriculum_type": o.curriculum_type, "school_type": o.school_type.value,
             "voucher": o.voucher, "data_controller": o.controller_name}
+
+
+@router.get("/admin/directory")
+def directory(who: Me, svc: Svc) -> dict[str, Any]:
+    """Every authority and school Rasikh serves, for Rasikh staff: names, reference data and
+    who runs each one. No pupil or class details."""
+    try:
+        return svc.staff_directory(svc.actor(who.user))
+    except service.Forbidden as exc:
+        raise _errors(exc) from exc
 
 
 @router.post("/admin/authorities")
@@ -295,6 +306,27 @@ def link_parent(org_id: UUID, body: ParentLinkIn, who: Me, svc: Svc) -> dict[str
     except (service.NotFound, service.Invalid) as exc:
         raise _errors(exc) from exc
     return {"link_id": str(link.id)}
+
+
+@router.delete("/orgs/{org_id}/parent-links/{link_id}")
+def unlink_parent(org_id: UUID, link_id: UUID, who: Me, svc: Svc) -> dict[str, str]:
+    try:
+        svc.unlink_parent(svc.actor(who.user), org_id, link_id)
+    except (service.NotFound, service.Invalid) as exc:
+        raise _errors(exc) from exc
+    return {"status": "removed"}
+
+
+@router.get("/classes/{class_id}/parent-links")
+def class_parent_links(class_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
+    """Which families of this class are linked, for the class's staff."""
+    try:
+        rows = svc.parent_links(svc.actor(who.user), class_id)
+    except service.NotFound as exc:
+        raise _errors(exc) from exc
+    return {"links": [{"id": str(link.id), "pupil_id": str(link.pupil_id),
+                       "parent_id": str(link.parent_user_id), "email": email}
+                      for link, email in rows]}
 
 
 # ---- a class ------------------------------------------------------------------------------
@@ -544,7 +576,8 @@ def settings_view(level: LevelName, scope_id: UUID, who: Me, svc: Svc) -> dict[s
         d = REGISTRY.get(r.key)
         mine = own.get(r.key)
         out.append({
-            "key": r.key, "description": d.description, "class": d.setting_class.value,
+            "key": r.key, **label(r.key), "description": d.description,
+            "class": d.setting_class.value,
             "type": d.type.__name__, "value": r.value, "source": r.source.name.lower(),
             "locked_at": r.locked_at.name.lower() if r.locked_at else None,
             "minimum": r.minimum, "maximum": r.maximum,
@@ -589,8 +622,10 @@ def setting_history(level: LevelName, scope_id: UUID, key: str, who: Me, svc: Sv
         rows = svc.setting_history(svc.actor(who.user), key, _level(level), scope_id)
     except (service.NotFound, UnknownScope) as exc:
         raise _errors(exc) from exc
+    names = svc.emails_of({c.actor_id for c in rows})
     return {"history": [{"old": _rec(c.old), "new": _rec(c.new), "actor_id": str(c.actor_id),
-                         "at": c.at.isoformat(), "reason": c.reason} for c in rows]}
+                         "by": names.get(c.actor_id), "at": c.at.isoformat(),
+                         "reason": c.reason} for c in rows]}
 
 
 # ---- calendars ----------------------------------------------------------------------------

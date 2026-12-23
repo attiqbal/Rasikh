@@ -121,8 +121,9 @@ class RetrievalService:
         if not isinstance(size, int) or isinstance(size, bool):
             raise TypeError("retrieval.standards_per_set is not a whole number")
         weak = self.gradebook.weak_shares(class_id, self.catalog)
+        scopes = list(chain.ids().values())
         return method.choose(taught, start, size, weak,
-                             lambda sid: bool(self.standards.practice_items(sid)))
+                             lambda sid: bool(self.standards.practice_items(sid, scopes)))
 
     def week(self, actor_id: UUID, class_id: UUID, now: datetime) -> dict[str, Any]:
         """The teacher's weekly retrieval view. Stores this week's proposals the first time it is
