@@ -154,7 +154,7 @@ function NationPanel({ view, grade, onRegion }: { view: Overview; grade: number;
       <Card>
         <h2 className="mb-1 text-xl font-semibold text-heading">{t("national.standards")}</h2>
         <p className="mb-3 text-sm text-muted-foreground">{t("national.standardsIntro", { n: Math.round(threshold * 100) })}</p>
-        {view.standards.length === 0 ? <p className="text-muted-foreground">{t("national.noRows")}</p> : <div className="overflow-x-auto">
+        {view.standards.length === 0 ? <p className="text-muted-foreground">{t("national.noRows")}</p> : <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("national.standards")}>
           <table className="w-full text-sm">
             <thead className="text-start text-muted-foreground">
               <tr><th className="py-2 text-start">{t("national.standard")}</th><th className="text-start">{t("national.reaching")}</th><th className="text-end">{t("national.pupils")}</th></tr>
@@ -270,7 +270,7 @@ function FigureTable({ rows, name, onOpen }: { rows: Figure[]; name: (f: Figure)
   if (rows.length === 0) return <p className="text-muted-foreground">{t("national.noRows")}</p>;
   const sorted = [...rows].sort((a, b) => (a.grade ?? 0) - (b.grade ?? 0) || name(a).localeCompare(name(b)));
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("national.reaching")}>
       <table className="w-full text-sm">
         <thead className="text-muted-foreground">
           <tr>
@@ -419,7 +419,7 @@ function RegionPanel({ calls, releaseId, regionId, grade, onClose }: { calls: Na
         <Card>
           <h3 className="mb-1 text-xl font-semibold text-heading">{t("national.schoolsInRegion")}</h3>
           <p className="mb-3 text-sm text-muted-foreground">{t("national.schoolsIntro")}</p>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("national.schoolsInRegion")}>
             <table className="w-full text-sm">
               <thead className="text-muted-foreground">
                 <tr><th className="py-2 text-start">{t("national.school")}</th><th className="text-start">{t("national.reaching")}</th><th className="text-start">{t("national.sinceLast")}</th><th className="text-end">{t("national.participation")}</th></tr>

@@ -22,7 +22,7 @@ export function TimetableWeek({ week, caption, show = "class", cell }: {
   const label = (seq: number) => week.periods.find((p) => p.seq === seq);
   if (week.periods.length === 0) return <p className="text-muted-foreground">{t("b1.week.noPeriods")}</p>;
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={caption}>
       <table className="w-full min-w-[36rem] border-collapse text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
