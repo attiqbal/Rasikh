@@ -46,6 +46,9 @@ MAX_SUBJECTS = 10
 SUMMARY_MIN, SUMMARY_MAX = 10, 4000
 NOTE_MAX = 4000
 YEAR = timedelta(days=365)
+PLAN_READERS = frozenset({Role.WELFARE_TEAM, Role.SCHOOL_LEADER})
+LEADS = PLAN_READERS | {Role.SCHOOL_ADMIN}
+AGREED = ("ready", "submitted", "approved")  # plans a class teacher may see the teaching part of
 URGENCY_ORDER = {"immediate": 0, "urgent": 1, "routine": 2}
 NOTIFY_URGENCY = {"immediate": notify.Urgency.URGENT, "urgent": notify.Urgency.URGENT,
                   "routine": notify.Urgency.TIMELY}
@@ -62,7 +65,12 @@ class NotFound(LookupError):
 
 
 class Refused(ValueError):
-    """A request the rules do not allow, with a reason a person can read."""
+    """A request the rules do not allow, with a reason a person can read and a code the screens
+    translate."""
+
+    def __init__(self, message: str, code: str = "refused") -> None:
+        super().__init__(message)
+        self.code = code
 
 
 @dataclass(frozen=True)
@@ -381,7 +389,7 @@ class SafeguardingService:
         """Counts only, no names: for school leaders who do not see cases, and the welfare
         team's badge."""
         roles = self._roles(actor_id, organisation_id)
-        if not roles & {Role.WELFARE_TEAM, Role.SCHOOL_LEADER}:
+        if not roles & PLAN_READERS:
             raise Forbidden("welfare team or school leader")
         return {"counts": self._counts(organisation_id, now),
                 "welfare_team_size": len(self.directory.welfare_team(organisation_id))}
@@ -450,6 +458,9 @@ class SafeguardingService:
                               "reason": g.reason, "expires_at": g.expires_at.isoformat(),
                               "active": g.revoked_at is None and g.expires_at > now}
                              for g in gl]
+            # Who the case can be assigned, escalated or opened to.
+            out["staff"] = [{"person_id": str(i), "name": n, "roles": sorted(r)}
+                            for i, n, r in self.directory.school_staff(c.organisation_id)]
         return out
 
     def triage(self, actor_id: UUID, concern_id: UUID, now: datetime, *, category: str,
@@ -459,7 +470,7 @@ class SafeguardingService:
         if self._seen_key(c, client_key):
             return self.case(actor_id, concern_id, now)
         if c.status == "closed":
-            raise Refused("reopen the case first")
+            raise Refused("reopen the case first", "case_closed")
         if category not in m.CATEGORIES or urgency not in m.URGENCIES:
             raise Refused("unknown category or urgency")
         if assign_to is not None:
@@ -489,7 +500,7 @@ class SafeguardingService:
         if self._seen_key(c, client_key):
             return self.case(actor_id, concern_id, now)
         if c.status == "closed":
-            raise Refused("reopen the case first")
+            raise Refused("reopen the case first", "case_closed")
         text = self._text(note, "note")
         if c.status == "triaged":
             c.status = "in_progress"
@@ -506,7 +517,7 @@ class SafeguardingService:
         if self._seen_key(c, client_key):
             return self.case(actor_id, concern_id, now)
         if c.status == "closed":
-            raise Refused("reopen the case first")
+            raise Refused("reopen the case first", "case_closed")
         if to not in m.ESCALATION_TO:
             raise Refused("unknown escalation")
         if to == "external_agency":
@@ -519,7 +530,7 @@ class SafeguardingService:
             roles = self._roles(to_person, c.organisation_id)
             needed = Role.WELFARE_TEAM if to == "welfare_lead" else Role.SCHOOL_LEADER
             if needed not in roles:
-                raise Refused("that person does not hold the role")
+                raise Refused("that person does not hold the role", "wrong_role")
             self._grant(c, to_person, actor_id, now, "escalated to them")
         ref = self._text(reference, "reference", maximum=80) if reference else None
         self.db.add(Escalation(concern_id=c.id, organisation_id=c.organisation_id,
@@ -539,7 +550,7 @@ class SafeguardingService:
         if self._seen_key(c, client_key):
             return self.case(actor_id, concern_id, now)
         if c.status == "closed":
-            raise Refused("already closed")
+            raise Refused("already closed", "case_closed")
         if outcome not in m.OUTCOMES:
             raise Refused("unknown outcome")
         if outcome == "flag_not_a_concern" and c.source == FlagSource.TEACHER.value:
@@ -575,7 +586,8 @@ class SafeguardingService:
     def _grant(self, c: Concern, person_id: UUID, actor_id: UUID, now: datetime,
                reason: str) -> AccessGrant:
         if not self._roles(person_id, c.organisation_id) & STAFF:
-            raise Refused("only staff of this school can be given access")
+            raise Refused("only staff of this school can be given access",
+                          "not_staff")
         existing = self._active_grant(person_id, c.id, now)
         if existing is not None:
             return existing
@@ -594,7 +606,7 @@ class SafeguardingService:
                      person_id: UUID, reason: str) -> dict[str, Any]:
         c, _ = self._case(actor_id, concern_id, now, manage=True)
         if c.status == "closed":
-            raise Refused("reopen the case first")
+            raise Refused("reopen the case first", "case_closed")
         g = self._grant(c, person_id, actor_id, now,
                         self._text(reason, "why they need to know", minimum=5, maximum=300))
         self.db.flush()
@@ -640,7 +652,7 @@ class SafeguardingService:
         if not manage:
             if Role.SCHOOL_LEADER in roles:
                 return p, "full"
-            if (p.status in ("ready", "submitted", "approved")
+            if (p.status in AGREED
                     and actor_id in self.directory.teachers_of_pupil(p.pupil_id)):
                 return p, "teaching"
         raise NotFound("plan")
@@ -662,6 +674,7 @@ class SafeguardingService:
         out: dict[str, Any] = {
             "plan_id": str(p.id), "pupil_id": str(p.pupil_id), "status": p.status,
             "version": p.version, "format_key": p.format_key,
+            "format": formats.shape(p.format_key),
             "placeholder_format": p.format_key in formats.PLACEHOLDER_FORMATS,
             "sections": sections, "review_on": p.review_on.isoformat() if p.review_on else None,
             "view": how}
@@ -686,7 +699,8 @@ class SafeguardingService:
         if self.directory.pupil_school(pupil_id) != organisation_id:
             raise NotFound("pupil")
         if not self.directory.special_data_allowed(pupil_id):
-            raise Refused("this pupil's parental consent is not recorded yet")
+            raise Refused("this pupil's parental consent is not recorded yet",
+                          "no_parent_consent")
         if need_area not in m.NEED_AREAS:
             raise Refused("unknown need area")
         try:
@@ -745,11 +759,13 @@ class SafeguardingService:
         if need is None:
             raise Refused(f"a {p.status} plan cannot become {to}")
         if need == "voucher" and not p.voucher:
-            raise Refused("only voucher pupils' plans go to the ministry")
+            raise Refused("only voucher pupils' plans go to the ministry",
+                          "not_voucher")
         if need == "school" and p.voucher:
-            raise Refused("a voucher pupil's plan is approved by the ministry")
+            raise Refused("a voucher pupil's plan is approved by the ministry",
+                          "ministry_approves")
         if to == "ready" and formats.missing(p.format_key, p.sections):
-            raise Refused("fill the required sections first")
+            raise Refused("fill the required sections first", "sections_missing")
         if need == "reference":
             p.decision_reference = self._text(reference, "ministry reference", maximum=80)
         text = self._text(note, "reason") if need == "note" else (
@@ -764,6 +780,10 @@ class SafeguardingService:
         log_access(self.db, viewer_id=actor_id, pupil_ids=[p.pupil_id],
                    what="b6.individualPlan", organisation_id=p.organisation_id, object_id=p.id)
         out = self._plan_view(p, how)
+        out["pupil"] = self.directory.pupil_names(p.organisation_id, [p.pupil_id]).get(
+            p.pupil_id, "")
+        out["organisation_id"] = str(p.organisation_id)
+        out["can_manage"] = Role.WELFARE_TEAM in self._roles(actor_id, p.organisation_id)
         if how == "full":
             events = self.db.scalars(select(m.PlanEvent).where(m.PlanEvent.plan_id == p.id)
                                      .order_by(m.PlanEvent.seq))
@@ -788,6 +808,52 @@ class SafeguardingService:
             log_access(self.db, viewer_id=actor_id, pupil_ids=[pupil_id],
                        what="b6.individualPlans", organisation_id=org)
         return out
+
+    def pupils_of_school(self, actor_id: UUID, organisation_id: UUID) -> list[dict[str, str]]:
+        """Every pupil's name and class, so the welfare team and leaders can choose one for a
+        plan, an exemption or a concern without teaching the class themselves."""
+        if not self._roles(actor_id, organisation_id) & LEADS:
+            raise NotFound("school")
+        return [{"pupil_id": str(i), "name": n, "class": c}
+                for i, n, c in self.directory.school_pupils(organisation_id)]
+
+    def plans_for_school(self, actor_id: UUID, organisation_id: UUID) -> list[dict[str, Any]]:
+        """Every plan of the school, for its welfare team and leaders, newest change first.
+        The list carries no section text: opening a plan is what shows (and logs) it."""
+        if not self._roles(actor_id, organisation_id) & PLAN_READERS:
+            raise NotFound("school")
+        rows = list(self.db.scalars(
+            scoped(select(m.IndividualPlan), m.IndividualPlan.organisation_id, {organisation_id})
+            .order_by(m.IndividualPlan.updated_at.desc(), m.IndividualPlan.id)))
+        names = self.directory.pupil_names(organisation_id, {p.pupil_id for p in rows})
+        log_access(self.db, viewer_id=actor_id, pupil_ids=list({p.pupil_id for p in rows}),
+                   what="b6.individualPlans", organisation_id=organisation_id)
+        return [{"plan_id": str(p.id), "pupil_id": str(p.pupil_id),
+                 "pupil": names.get(p.pupil_id, ""), "status": p.status, "version": p.version,
+                 "voucher": p.voucher, "need_area": p.need_area,
+                 "review_on": p.review_on.isoformat() if p.review_on else None,
+                 "updated_at": p.updated_at.isoformat()} for p in rows]
+
+    def plans_for_class(self, actor_id: UUID, class_id: UUID) -> list[dict[str, Any]]:
+        """What a class's teachers need in the lesson: the goals and accommodations of their
+        pupils' agreed plans, and nothing else from the plan."""
+        if actor_id not in self.directory.class_teachers(class_id):
+            raise NotFound("class")
+        pupils = self.directory.pupils_in(class_id)
+        if not pupils:
+            return []
+        rows = list(self.db.scalars(select(m.IndividualPlan).where(
+            m.IndividualPlan.pupil_id.in_(pupils), m.IndividualPlan.status.in_(AGREED))
+            .order_by(m.IndividualPlan.updated_at.desc())))
+        rows = [p for p in rows if self.directory.pupil_school(p.pupil_id) == p.organisation_id]
+        if not rows:
+            return []
+        org = rows[0].organisation_id
+        names = self.directory.pupil_names(org, {p.pupil_id for p in rows})
+        log_access(self.db, viewer_id=actor_id, pupil_ids=list({p.pupil_id for p in rows}),
+                   what="b6.individualPlans", organisation_id=org, object_id=class_id)
+        return [{**self._plan_view(p, "teaching"), "pupil": names.get(p.pupil_id, "")}
+                for p in rows]
 
     def plan_export(self, actor_id: UUID, plan_id: UUID) -> dict[str, Any]:
         """The plan in its format's section order with Arabic and English labels, for the

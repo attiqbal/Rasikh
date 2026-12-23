@@ -2,7 +2,7 @@
 
 // One safeguarding case (Rasikh 2031, B6), for the welfare team and anyone they gave
 // need-to-know access to. Opening this page is logged. Notes are never edited: a correction is
-// a new note. Thin on purpose until B12's design system lands.
+// a new note.
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
@@ -11,6 +11,7 @@ import { Btn, Segmented, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Note, day } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
+import { CaseActions } from "@/components/support/case-actions";
 import { OUTCOMES, key, safeguardingApi, type Case, type Outcome } from "@/lib/safeguarding";
 
 export default function CasePage({ params }: { params: Promise<{ id: string }> }) {
@@ -50,6 +51,19 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
           ))}
         </ol>
       </Surface>
+      {c.escalations.length > 0 && (
+        <Surface className="p-5">
+          <h2 className="mb-2 text-xl font-semibold text-heading">{t("b6.case.escalations")}</h2>
+          <ul className="flex flex-col gap-1">
+            {c.escalations.map((e, i) => (
+              <li key={i}>
+                {day(e.at, locale)} · {t(`b6.to.${key(e.to)}`)}{(e.agency || e.person) && <> · <bdi>{e.agency ?? e.person}</bdi></>}
+                {e.reference && <> · {t("b6.case.reference")} <bdi dir="ltr">{e.reference}</bdi></>}
+              </li>
+            ))}
+          </ul>
+        </Surface>
+      )}
       {c.other_concerns && c.other_concerns.length > 0 && (
         <Surface className="p-5">
           <h2 className="mb-2 text-xl font-semibold text-heading">{t("b6.case.other")}</h2>
@@ -69,7 +83,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
         <Surface className="p-5">
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-heading">{t("b6.case.addNote")}</span>
-            <textarea className="min-h-24 w-full rounded-sm border border-border bg-background p-3" value={note} maxLength={4000}
+            <textarea className="min-h-24 w-full rounded-md border border-border bg-background p-3" value={note} maxLength={4000}
               onChange={(e) => setNote(e.target.value)} />
           </label>
           <div className="mt-3 flex flex-wrap gap-3">
@@ -94,6 +108,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
           )}
         </Surface>
       )}
+      {c.can_manage && <CaseActions key={`${c.status}-${c.escalations.length}`} c={c} onCase={(x) => { setC(x); setError(null); }} />}
     </div>
   );
 }

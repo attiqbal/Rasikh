@@ -533,3 +533,35 @@ def test_pattern_threshold_is_a_setting(w: World) -> None:
     _raise_by(w, w.teacher, T0)
     _raise_by(w, w.colleague, T0 + timedelta(hours=1))
     assert len(_patterns(w, T0 + timedelta(hours=1))) == 1
+
+
+def test_plan_lists_for_the_school_and_for_the_class(w: World, access_log: FakeAccessLog) -> None:
+    pid = _plan(w, voucher=False)
+    row = w.svc.plans_for_school(w.leader, w.school)[0]
+    assert row["plan_id"] == str(pid) and row["pupil"] and "sections" not in row
+    for who in (w.teacher, w.admin, w.outsider, w.parent):
+        with pytest.raises(NotFound):
+            w.svc.plans_for_school(who, w.school)
+    klass = w.schools.classes(w.school)[0].id
+    assert w.svc.plans_for_class(w.teacher, klass) == []  # a draft is not agreed yet
+    w.svc.edit_plan(w.welfare, pid, sections=GOOD, review_on=None, now=T0, client_key="e1")
+    w.svc.set_plan_status(w.welfare, pid, "ready", now=T0, client_key="s1")
+    seen = w.svc.plans_for_class(w.teacher, klass)
+    assert [set(x["sections"]) for x in seen] == [{"goals", "accommodations"}]
+    assert "need_area" not in seen[0] and "voucher" not in seen[0]
+    assert (w.teacher, (w.pupils[0],), "b6.individualPlans") in access_log.seen
+    for who in (w.colleague, w.outsider, w.parent):  # only the class's own teachers
+        with pytest.raises(NotFound):
+            w.svc.plans_for_class(who, klass)
+
+
+def test_the_welfare_team_can_choose_any_pupil_and_member_of_staff(w: World) -> None:
+    pupils = w.svc.pupils_of_school(w.welfare, w.school)
+    assert {p["pupil_id"] for p in pupils} == {str(p) for p in w.pupils}
+    assert {p["class"] for p in pupils} == {"5A"}
+    for who in (w.teacher, w.outsider, w.parent):
+        with pytest.raises(NotFound):
+            w.svc.pupils_of_school(who, w.school)
+    staff = w.svc.case(w.welfare, _raise(w), T0)["staff"]
+    assert {s["person_id"] for s in staff} >= {str(w.leader), str(w.teacher), str(w.welfare2)}
+    assert str(w.outsider) not in {s["person_id"] for s in staff}

@@ -10,9 +10,13 @@ from sqlalchemy import select
 
 from app.modules.policy.store import ScopeChain
 from app.modules.schools import models as schools_models
+from app.modules.schools.service import NotFound as SchoolsNotFound
 from app.modules.schools.service import Schools
 from app.modules.tenancy.memberships import Membership, Role
 from app.modules.tenancy.query import scoped
+
+STAFF_ROLES = tuple(r.value for r in (Role.TEACHER, Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN,
+                                      Role.WELFARE_TEAM))
 
 
 class Directory(Protocol):
@@ -24,7 +28,15 @@ class Directory(Protocol):
     def pupil_names(self, organisation_id: UUID, pupil_ids: Iterable[UUID]) -> dict[UUID, str]: ...
     def staff_labels(self, person_ids: Iterable[UUID]) -> dict[UUID, str]: ...
     def welfare_team(self, organisation_id: UUID) -> Sequence[UUID]: ...
+    def school_staff(self, organisation_id: UUID) -> Sequence[tuple[UUID, str, frozenset[str]]]:
+        """(person id, how they are named, their roles) of the school's current staff."""
+        ...
     def teachers_of_pupil(self, pupil_id: UUID) -> Sequence[UUID]: ...
+    def pupils_in(self, class_id: UUID) -> Sequence[UUID]: ...
+    def class_teachers(self, class_id: UUID) -> Sequence[UUID]: ...
+    def school_pupils(self, organisation_id: UUID) -> Sequence[tuple[UUID, str, str]]:
+        """(pupil id, name, class name) of every pupil on a current class roster."""
+        ...
     def special_data_allowed(self, pupil_id: UUID) -> bool:
         """True once the school may hold special-nature data (health, disability) about this
         pupil: demo pupils, or a real pupil with recorded parental consent. B0's NCSA-permit
@@ -64,11 +76,43 @@ class SchoolsSafeguardingDirectory:
             row.role == Role.WELFARE_TEAM.value, row.revoked_at.is_(None))
         return sorted(set(self.schools.db.scalars(stmt)), key=str)
 
+    def school_staff(self, organisation_id: UUID) -> Sequence[tuple[UUID, str, frozenset[str]]]:
+        row = schools_models.MembershipRow
+        roles: dict[UUID, set[str]] = {}
+        for person, role in self.schools.db.execute(scoped(
+                select(row.person_id, row.role), row.organisation_id, {organisation_id})
+                .where(row.revoked_at.is_(None), row.role.in_(STAFF_ROLES))):
+            roles.setdefault(person, set()).add(role)
+        labels = self.staff_labels(roles)
+        return sorted(((i, labels.get(i, ""), frozenset(r)) for i, r in roles.items()),
+                      key=lambda x: x[1])
+
     def teachers_of_pupil(self, pupil_id: UUID) -> Sequence[UUID]:
         out: set[UUID] = set()
         for c in self.schools.classes_of_pupil(pupil_id):
             out.update(self.schools.teachers_of(c.id))
         return sorted(out, key=str)
+
+    def pupils_in(self, class_id: UUID) -> Sequence[UUID]:
+        try:
+            return self.schools.pupils_in(class_id)
+        except SchoolsNotFound:
+            return []
+
+    def class_teachers(self, class_id: UUID) -> Sequence[UUID]:
+        try:
+            return self.schools.teachers_of(class_id)
+        except SchoolsNotFound:
+            return []
+
+    def school_pupils(self, organisation_id: UUID) -> Sequence[tuple[UUID, str, str]]:
+        p, c, r = schools_models.Pupil, schools_models.SchoolClass, schools_models.RosterEntry
+        stmt = (scoped(select(p.id, p.display_name, c.name), p.organisation_id,
+                       {organisation_id})
+                .join(r, r.pupil_id == p.id).join(c, c.id == r.class_id)
+                .where(p.left_at.is_(None), c.archived_at.is_(None))
+                .order_by(c.grade, c.name, p.display_name))
+        return [(i, n, k) for i, n, k in self.schools.db.execute(stmt)]
 
     def special_data_allowed(self, pupil_id: UUID) -> bool:
         p = self._pupil(pupil_id)

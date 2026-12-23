@@ -3,7 +3,7 @@
 // Safeguarding (Rasikh 2031, B6). Any member of staff records a worry here in under a minute and
 // then sees only that it was received. The welfare team sees the queue: immediate danger first,
 // then overdue, then by due time. Leaders see counts. Nothing here leaves the school or reaches
-// an AI. Thin on purpose until B12's design system lands.
+// an AI.
 
 import { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -12,13 +12,18 @@ import { Btn, Segmented, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Note, day } from "@/components/rasikh";
 import { ApiError, newKey } from "@/lib/api";
-import { schoolsApi, type ClassDetail, type SchoolClass } from "@/lib/schools";
+import { schoolsApi, type SchoolClass } from "@/lib/schools";
+import { schoolPupils } from "@/lib/support";
 import { CATEGORIES, URGENCIES, key, safeguardingApi, type Category, type Counts, type Mine, type Row, type Urgency } from "@/lib/safeguarding";
+
+type Room = { id: string; name: string; pupils: { id: string; display_name: string }[] };
 
 function RaiseForm({ org, onDone }: { org: string; onDone: () => void }) {
   const t = useT();
   const [classes, setClasses] = useState<SchoolClass[]>([]);
-  const [klass, setKlass] = useState<ClassDetail | null>(null);
+  const [klass, setKlass] = useState<Room | null>(null);
+  // The welfare team and leaders may teach no class: they choose from the whole school.
+  const [rooms, setRooms] = useState<Room[]>([]);
   const [picked, setPicked] = useState<string[]>([]);
   const [category, setCategory] = useState<Category>("distress");
   const [urgency, setUrgency] = useState<Urgency>("routine");
@@ -26,7 +31,17 @@ function RaiseForm({ org, onDone }: { org: string; onDone: () => void }) {
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
   const formKey = useMemo(() => newKey("concern"), []);
-  useEffect(() => { schoolsApi.classes(org).then((r) => setClasses(r.classes), () => setClasses([])); }, [org]);
+  useEffect(() => {
+    schoolPupils(org).then((all) => setRooms([...new Set(all.map((p) => p.class))].map((name) => ({
+      id: name, name, pupils: all.filter((p) => p.class === name).map((p) => ({ id: p.pupil_id, display_name: p.name })),
+    }))), () => schoolsApi.classes(org).then((r) => setClasses(r.classes), () => setClasses([])));
+  }, [org]);
+  const choose = (id: string) => {
+    setPicked([]);
+    const room = rooms.find((r) => r.id === id);
+    if (room || !id) setKlass(room ?? null);
+    else schoolsApi.klass(id).then(setKlass, () => setError(t("rasikh.loadFailed")));
+  };
 
   if (sent) return <Surface className="p-5"><p role="status" className="text-heading">{t("b6.raise.received")}</p></Surface>;
   const submit = async () => {
@@ -47,9 +62,9 @@ function RaiseForm({ org, onDone }: { org: string; onDone: () => void }) {
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium text-heading">{t("b6.raise.class")}</span>
           <select className="min-h-12 w-full rounded-sm border border-border bg-background px-3" value={klass?.id ?? ""}
-            onChange={(e) => { setPicked([]); if (e.target.value) schoolsApi.klass(e.target.value).then(setKlass); }}>
+            onChange={(e) => choose(e.target.value)}>
             <option value="">{t("b6.raise.chooseClass")}</option>
-            {classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            {(rooms.length > 0 ? rooms : classes).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </label>
         {klass && (
@@ -81,7 +96,7 @@ function RaiseForm({ org, onDone }: { org: string; onDone: () => void }) {
         </div>
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium text-heading">{t("b6.raise.summary")}</span>
-          <textarea className="min-h-32 w-full rounded-sm border border-border bg-background p-3" value={summary}
+          <textarea className="min-h-32 w-full rounded-md border border-border bg-background p-3" value={summary}
             minLength={10} maxLength={4000} onChange={(e) => setSummary(e.target.value)} />
           <span className="mt-1 block text-sm text-muted-foreground">{t("b6.raise.summaryHint")}</span>
         </label>

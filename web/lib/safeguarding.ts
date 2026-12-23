@@ -17,10 +17,16 @@ export type Row = {
   raised_at: string; triage_due_at: string; overdue: boolean;
   pupils: { pupil_id: string; name: string }[]; assigned_to: string | null;
 };
+export const ESCALATE_TO = ["external_agency", "school_leader", "welfare_lead"] as const;
+export type EscalateTo = (typeof ESCALATE_TO)[number];
+export type Escalation = { to: EscalateTo; to_person?: string; agency?: string; reference?: string; note: string };
+export type Opened = { person: string | null; at: string; why: string };
 export type Case = Row & {
   summary: string; raised_by: string | null; outcome: Outcome | null; access: string; can_manage: boolean;
   chronology: { kind: string; at: string; by: string | null; note: string | null }[];
-  escalations: { to: string; agency: string | null; reference: string | null; at: string }[];
+  escalations: { to: EscalateTo; agency: string | null; reference: string | null; person: string | null; at: string }[];
+  grants?: { grant_id: string; person: string | null; reason: string; expires_at: string; active: boolean }[];
+  staff?: { person_id: string; name: string; roles: string[] }[];
   other_concerns?: { concern_id: string; category: Category; status: string; raised_at: string }[];
 };
 
@@ -34,8 +40,12 @@ export const safeguardingApi = {
   summary: (org: string) => get<{ counts: Counts }>(`${G}/orgs/${org}/summary`),
   case: (id: string) => get<Case>(`${G}/concerns/${id}`),
   note: (id: string, note: string) => post<Case>(`${G}/concerns/${id}/notes`, { note }, newKey("note")),
-  triage: (id: string, category: Category, urgency: Urgency) =>
-    post<Case>(`${G}/concerns/${id}/triage`, { category, urgency }, newKey("triage")),
+  triage: (id: string, category: Category, urgency: Urgency, assign_to?: string) =>
+    post<Case>(`${G}/concerns/${id}/triage`, { category, urgency, assign_to: assign_to || null }, newKey("triage")),
+  escalate: (id: string, body: Escalation) => post<Case>(`${G}/concerns/${id}/escalations`, body, newKey("escalate")),
+  reopen: (id: string, reason: string) => post<Case>(`${G}/concerns/${id}/reopen`, { reason }, newKey("reopen")),
+  grant: (id: string, person_id: string, reason: string) => post<unknown>(`${G}/concerns/${id}/access`, { person_id, reason }, newKey("grant")),
+  accessLog: (id: string) => get<Opened[]>(`${G}/concerns/${id}/access-log`),
   close: (id: string, outcome: Outcome, note: string) => post<Case>(`${G}/concerns/${id}/close`, { outcome, note }, newKey("close")),
   revoke: (grant: string) => api("DELETE", `${G}/access/${grant}`),
 };

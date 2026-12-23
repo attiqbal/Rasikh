@@ -49,7 +49,7 @@ def _call[T](fn: Callable[[], T]) -> T:
     except (sg.NotFound, sg.Forbidden) as exc:
         raise HTTPException(404, "Not found") from exc
     except sg.Refused as exc:
-        raise HTTPException(422, str(exc)) from exc
+        raise HTTPException(422, {"error": exc.code, "message": str(exc)}) from exc
 
 
 # ---- raising -------------------------------------------------------------------------------
@@ -204,6 +204,21 @@ def create_plan(org_id: UUID, body: PlanIn, who: Me, svc: Svc, clock: Clock,
         who.user.id, org_id, body.pupil_id, voucher=body.voucher, need_area=body.need_area,
         sections=body.sections, review_on=body.review_on, now=clock(), client_key=key,
         support_plan_id=body.support_plan_id))
+
+
+@router.get("/orgs/{org_id}/pupils")
+def pupils_of_school(org_id: UUID, who: Me, svc: Svc) -> list[dict[str, str]]:
+    return _call(lambda: svc.pupils_of_school(who.user.id, org_id))
+
+
+@router.get("/orgs/{org_id}/plans")
+def plans_for_school(org_id: UUID, who: Me, svc: Svc) -> list[dict[str, Any]]:
+    return _call(lambda: svc.plans_for_school(who.user.id, org_id))
+
+
+@router.get("/classes/{class_id}/plans")
+def plans_for_class(class_id: UUID, who: Me, svc: Svc) -> list[dict[str, Any]]:
+    return _call(lambda: svc.plans_for_class(who.user.id, class_id))
 
 
 class PlanEditIn(BaseModel):

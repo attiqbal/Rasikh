@@ -79,7 +79,8 @@ def call[T](fn: Callable[[], T]) -> T:
     except (NotFound, Forbidden, FileNotFound) as exc:
         raise HTTPException(404, "Not found") from exc
     except Refused as exc:
-        raise HTTPException(422, str(exc)) from exc
+        raise HTTPException(422, {"error": exc.code, "message": str(exc)} if exc.code
+                            else str(exc)) from exc
 
 
 def pupil_id_of(who: Principal, schools: Schools) -> UUID:
@@ -317,10 +318,12 @@ def withdraw_exemption(exemption_id: UUID, who: Me, ex: Ex, clock: Clock) -> dic
 
 
 @exemptions_router.get("/schools/{org_id}")
-def school_exemptions(org_id: UUID, who: Me, ex: Ex, clock: Clock,
+def school_exemptions(org_id: UUID, who: Me, ex: Ex, clock: Clock, schools: SchoolsDep,
                       year: str | None = None) -> list[dict[str, Any]]:
     y = year or school_year_of(clock().date())
-    return [exemption_json(r) for r in call(lambda: ex.for_school(who.user.id, org_id, y))]
+    rows = call(lambda: ex.for_school(who.user.id, org_id, y))
+    names = schools.pupil_names(org_id, {r.pupil_id for r in rows})
+    return [{**exemption_json(r), "pupil": names.get(r.pupil_id, "")} for r in rows]
 
 
 @exemptions_router.get("/classes/{class_id}")

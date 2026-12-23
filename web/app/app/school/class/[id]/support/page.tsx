@@ -7,6 +7,7 @@ import { use, useEffect, useState } from "react";
 import { ErrorNote } from "@/components/ui";
 import { PageHead } from "@/components/ui/page";
 import { useT } from "@/components/i18n-provider";
+import { ClassSupportNeeds } from "@/components/support/class-needs";
 import { ClassPulse, EarlyWarning } from "@/components/early-warning";
 import { ApiError } from "@/lib/api";
 import { schoolsApi, type ClassDetail } from "@/lib/schools";
@@ -24,6 +25,7 @@ export default function ClassSupport({ params }: { params: Promise<{ id: string 
   return (
     <div className="flex flex-col gap-10">
       <PageHead title={t("b9.ew.pageTitle", { name: klass.name })} />
+      <ClassSupportNeeds classId={id} names={names} />
       <ClassPulse classId={id} names={names} />
       <EarlyWarning classId={id} roster={klass.pupils.map((p) => p.id)} names={names} />
     </div>

@@ -110,36 +110,6 @@ function SchoolPanel({ orgId }: { orgId: string }) {
     <section aria-labelledby={`s-${orgId}`} className="flex flex-col gap-4">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 id={`s-${orgId}`} className="text-2xl font-semibold text-heading">{name}</h2>
-        <span className="flex flex-wrap gap-4">
-          {leads && (
-            <Link href={`/app/school/reports/${orgId}`} className="text-sm underline">{t("rasikh.reports.schoolTitle")}</Link>
-          )}
-          {leads && (
-            <Link href={`/app/school/privacy/${orgId}`} className="text-sm underline">{t("b0.status.title")}</Link>
-          )}
-          {(school.my_roles.includes("school_leader") || school.my_roles.includes("welfare_team")) && (
-            <Link href={`/app/school/welfare/${orgId}`} className="text-sm underline">{t("rasikh.welfare.title")}</Link>
-          )}
-          {leads && (
-            <Link href={`/app/school/settings/school/${orgId}`} className="text-sm underline">
-              {t("school.settingsAndCalendar")}
-            </Link>
-          )}
-          {/* B1 timetable */}
-          <Link href={`/app/school/timetable/${orgId}`} className="text-sm underline">{t("b1.school.title")}</Link>
-          {/* B2 lessons and library */}
-          <Link href={`/app/school/lessons/${orgId}`} className="text-sm underline">{t("b2.studio.title")}</Link>
-          <Link href={`/app/school/library/${orgId}`} className="text-sm underline">{t("b2.library.title")}</Link>
-          {(leads || school.my_roles.includes("teacher")) && <Link href={`/app/questions/school/${orgId}`} className="text-sm underline">{t("questions.title")}</Link>}
-          <Link href="/app/timetable" className="text-sm underline">{t("b1.me.title")}</Link>
-          {/* B5 families */}
-          <Link href={`/app/school/notices/${orgId}`} className="text-sm underline">{t("b5.notices.title")}</Link>
-          {leads && <Link href={`/app/school/messages/${orgId}`} className="text-sm underline">{t("b5.threads.schoolTitle")}</Link>}
-          {leads && <Link href={`/app/school/surveys/${orgId}`} className="text-sm underline">{t("b5.surveys.title")}</Link>}
-          {isAdmin && (
-            <Link href={`/app/school/sign-in/${orgId}`} className="text-sm underline">{t("b4.adminTitle")}</Link>
-          )}
-        </span>
       </div>
       <p className="text-sm text-muted-foreground">
         {t("school.facts", {
@@ -148,6 +118,7 @@ function SchoolPanel({ orgId }: { orgId: string }) {
           controller: school.data_controller,
         })}
       </p>
+      <SchoolLinks org={orgId} roles={school.my_roles} />
       <Card>
         <h3 className="mb-3 font-semibold text-heading">{leads ? t("school.allClasses") : t("school.myClasses")}</h3>
         {classes.length === 0 ? (
@@ -168,6 +139,54 @@ function SchoolPanel({ orgId }: { orgId: string }) {
       </Card>
       {leads && <StaffPanel orgId={orgId} canManage={isAdmin} />}
     </section>
+  );
+}
+
+/** Everything about the school that is not one class, in four plain groups. */
+function SchoolLinks({ org, roles }: { org: string; roles: string[] }) {
+  const t = useT();
+  const is = (...r: string[]) => r.some((x) => roles.includes(x));
+  const leads = is("school_admin", "school_leader");
+  const at = (path: string) => `/app/school/${path}/${org}`;
+  const groups: [string, [boolean, string, string][]][] = [
+    ["learning", [
+      [true, at("lessons"), "b2.studio.title"],
+      [true, at("library"), "b2.library.title"],
+      [leads || is("teacher"), `/app/questions/school/${org}`, "questions.title"],
+      [leads, at("reports"), "rasikh.reports.schoolTitle"],
+    ]],
+    ["care", [
+      [true, at("safeguarding"), "b6.link"],
+      [is("school_leader", "welfare_team"), at("welfare"), "rasikh.welfare.title"],
+      [is("school_leader", "welfare_team"), at("plans"), "plans.title"],
+      [leads, at("exemptions"), "exemptions.title"],
+    ]],
+    ["families", [
+      [true, at("notices"), "b5.notices.title"],
+      [leads, at("messages"), "b5.threads.schoolTitle"],
+      [leads, at("surveys"), "b5.surveys.title"],
+    ]],
+    ["running", [
+      [true, at("timetable"), "b1.school.title"],
+      [true, "/app/timetable", "b1.me.title"],
+      [leads, at("settings/school"), "school.settingsAndCalendar"],
+      [leads, at("privacy"), "b0.status.title"],
+      [is("school_admin"), at("sign-in"), "b4.adminTitle"],
+    ]],
+  ];
+  return (
+    <nav aria-label={t("school.nav.label")} className="grid gap-x-8 gap-y-5 rounded-lg bg-card p-5 sm:grid-cols-2">
+      {groups.map(([key, links]) => (
+        <div key={key}>
+          <h3 className="font-semibold text-heading">{t(`school.nav.${key}`)}</h3>
+          <ul>
+            {links.filter(([show]) => show).map(([, href, label]) => (
+              <li key={href}><Link href={href} className="inline-flex min-h-11 items-center underline">{t(label)}</Link></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
   );
 }
 

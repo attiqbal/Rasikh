@@ -1952,7 +1952,14 @@
     "gradeShort": "Grade {grade}",
     "giveConsent": "I agree",
     "consentGiven": "You agreed",
-    "withdrawConsent": "Withdraw"
+    "withdrawConsent": "Withdraw",
+    "nav": {
+      "label": "School pages",
+      "learning": "Teaching and learning",
+      "care": "Looking after pupils",
+      "families": "Families",
+      "running": "Running the school"
+    }
   },
   "rasikh": {
     "band": "Band {n}",
@@ -3623,7 +3630,9 @@
       "saveNote": "Save note",
       "triage": "Mark as triaged",
       "outcome": "Outcome",
-      "close": "Close the case"
+      "close": "Close the case",
+      "escalations": "Referrals",
+      "reference": "reference"
     },
     "newConcern": "A new safeguarding concern needs triage.",
     "assigned": "A safeguarding case was assigned to you.",
@@ -3632,6 +3641,46 @@
     "today": {
       "open": "{open} open safeguarding concerns",
       "overdue": "{overdue} safeguarding concerns overdue for triage ({open} open)"
+    },
+    "link": "Report a worry about a pupil",
+    "to": {
+      "externalAgency": "Outside agency",
+      "schoolLeader": "School leader",
+      "welfareLead": "Welfare lead"
+    },
+    "act": {
+      "title": "Do more with this case",
+      "open": {
+        "refer": "Refer it",
+        "assign": "Assign it",
+        "access": "Let someone see it",
+        "log": "Who has opened it"
+      },
+      "choosePerson": "Choose a person",
+      "referTo": "Refer to",
+      "agency": "Which agency",
+      "reference": "Their reference number (optional)",
+      "referenceHint": "The number they gave you when you called or wrote.",
+      "person": "Who",
+      "referWhy": "Why, and what was agreed",
+      "referNote": "Rasikh keeps the record. It does not contact the agency, so call or write to them yourself first.",
+      "refer": "Record the referral",
+      "assignedNow": "Assigned to",
+      "assignTo": "Assign to",
+      "assign": "Assign",
+      "until": "until {date}",
+      "revoke": "Stop access",
+      "letSee": "Who needs to know",
+      "whySee": "Why they need to know",
+      "give": "Give access",
+      "why": {
+        "welfareTeam": "welfare team",
+        "leader": "school leader",
+        "grant": "given access"
+      },
+      "reopenTitle": "Reopen this case",
+      "reopenWhy": "Why it is being reopened",
+      "reopen": "Reopen"
     }
   },
   "b5": {
@@ -4781,5 +4830,145 @@
     "setPracticeGo": "Set a week of practice",
     "nonePractice": "No standard here has practice questions yet. Write or import some first.",
     "goWrite": "Go to the school's questions"
+  },
+  "support": {
+    "pupil": "Pupil",
+    "choosePupil": "Choose a pupil",
+    "noPupils": "No class has pupils yet.",
+    "classTitle": "Plan for these pupils",
+    "classIntro": "Goals and accommodations from agreed individual plans, and who is exempt from a compulsory subject. Reasons are never shown here.",
+    "err": {
+      "noParentConsent": "The parent has not yet given consent for this pupil's data, so a plan cannot be started.",
+      "sectionsMissing": "Fill in the required sections first.",
+      "notVoucher": "Only plans for voucher pupils go to the ministry.",
+      "ministryApproves": "The ministry approves the plan of a voucher pupil.",
+      "wrongRole": "That person no longer holds this role. Choose someone else.",
+      "notStaff": "Only this school's staff can be given access.",
+      "caseClosed": "This case is closed. Reopen it first.",
+      "alreadyExempt": "This pupil already has this exemption for that school year.",
+      "reference": "The ministry reference can have up to 64 letters, digits and - / ."
+    }
+  },
+  "plans": {
+    "title": "Individual plans",
+    "intro": "Plans for pupils who need more than the class's usual support. The welfare team writes them, leaders can read them, and class teachers see only the goals and accommodations of an agreed plan.",
+    "list": "Plans ({n})",
+    "showEnded": "Show ended plans",
+    "none": "No individual plans yet.",
+    "of": "Individual plan: {name}",
+    "back": "Back to individual plans",
+    "voucher": "Voucher pupil",
+    "voucherTick": "This pupil has a voucher, so the ministry approves the plan",
+    "newTitle": "Start a plan",
+    "needLabel": "Main area of need",
+    "needHint": "Choose the area only. Do not write a diagnosis.",
+    "start": "Start the plan",
+    "consentNote": "A plan holds sensitive information, so it can be started only once a parent has given consent for this pupil. Every opening of a plan is recorded.",
+    "need": {
+      "learning": "Learning",
+      "communication": "Communication",
+      "sensory": "Sight or hearing",
+      "physical": "Physical",
+      "socialEmotional": "Social and emotional",
+      "other": "Other"
+    },
+    "status": {
+      "draft": "Draft",
+      "ready": "Agreed in school",
+      "submitted": "Sent to the ministry",
+      "approved": "Approved",
+      "returned": "Returned by the ministry",
+      "ended": "Ended"
+    },
+    "event": {
+      "created": "Plan started",
+      "edited": "Plan edited"
+    },
+    "version": "Version {n}",
+    "reviewOn": "review on {date}",
+    "ministryRef": "Ministry reference:",
+    "placeholder": "The ministry's own form is not published yet. This is Rasikh's working format, and it will be replaced by the ministry's form when the school or authority provides it.",
+    "returnedWhy": "Why the ministry returned it",
+    "reviewLabel": "Review the plan on",
+    "empty": "Nothing written yet.",
+    "saved": "Saved.",
+    "stillNeeds": "Before it can be agreed, it still needs: {list}",
+    "save": "Save draft",
+    "agree": "Mark as agreed in school",
+    "submitted": "Record that it went to the ministry",
+    "approve": "Approve for the school",
+    "reopen": "Change it again",
+    "ministryYes": "The ministry approved it",
+    "ministryNo": "The ministry returned it",
+    "print": "Print",
+    "end": "End this plan",
+    "refLabel": "The ministry's reference",
+    "endWhy": "Why the plan is ending",
+    "returnedNote": "What the ministry asked to change",
+    "confirm": {
+      "approved": "Record the approval",
+      "returned": "Record that it came back",
+      "ended": "End the plan"
+    },
+    "history": "History",
+    "halfRow": "One row is only partly filled. Finish it or remove it.",
+    "optional": "{label} (optional)",
+    "numbered": "{label} {n}",
+    "goal": "Goal {n}",
+    "measure": "How you will know it is met",
+    "measuredBy": "Met when:",
+    "standard": "Standard code (optional)",
+    "goalReview": "Check this goal on (optional)",
+    "what": "Support",
+    "who": "Given by",
+    "howOften": "How often",
+    "remove": "Remove {n}",
+    "addRow": "Add another"
+  },
+  "exemptions": {
+    "title": "Exempt from a compulsory subject",
+    "intro": "Pupils the ministry has exempted from Arabic, Islamic education or Qatar History. Their teachers see the subject only.",
+    "year": "School year",
+    "list": "Exemptions ({n})",
+    "none": "No exemptions recorded for this year.",
+    "withdrawnList": "Withdrawn ({n})",
+    "ref": "Ministry reference:",
+    "decided": "Decided on {date}",
+    "withdraw": "Withdraw",
+    "withdrawOne": "Withdraw the exemption of {name}",
+    "withdrawYes": "Yes, withdraw it",
+    "newTitle": "Record an exemption for {year}",
+    "subjectLabel": "Subject",
+    "subject": {
+      "arabic": "Arabic",
+      "islamic": "Islamic education",
+      "qatarHistory": "Qatar History and Citizenship"
+    },
+    "refLabel": "Ministry reference (optional)",
+    "onLabel": "Date of the decision (optional)",
+    "noReason": "Do not write the reason anywhere in Rasikh. The ministry's decision holds it.",
+    "record": "Record the exemption"
+  },
+  "aiConsent": {
+    "title": "AI and my child",
+    "intro": "Your child can use AI at school only if you say yes. You can change your answer at any time.",
+    "whatTitle": "What you are agreeing to",
+    "what": {
+      "hints": "AI can give hints on set work, answer questions about a lesson from that lesson's own pages, and turn handwriting or a spoken answer into text for the teacher.",
+      "never": "It never decides a mark or a report, and it does not give the answer first.",
+      "who": "The authority, the school and the class teacher must each switch it on as well. Any of them can switch it off.",
+      "sent": "What your child writes or says to it is sent to an AI service. Your child's name is not added to it.",
+      "safe": "If your child writes something that suggests they are in danger, they see where to get help and the school's welfare team is told."
+    },
+    "answerTitle": "Your answer for {name}",
+    "now": {
+      "none": "You have not answered yet, so AI is off for your child.",
+      "yes": "You said yes. Your child can use AI where the school allows it.",
+      "no": "You said no. AI is off for your child."
+    },
+    "yes": "Yes, my child can use AI",
+    "no": "No",
+    "takeBack": "Take back my yes",
+    "noClass": "Your child is not in a class yet. You can answer once the school adds them to one."
   }
 }
