@@ -56,6 +56,11 @@ export default function ImportQuestions({ params }: { params: Promise<Place> }) 
           <Btn type="submit" className="w-fit" disabled={!file || busy}>{t(busy ? "questions.importing" : "questions.importGo")}</Btn>
         </form>
       </Card>
+      <Card>
+        <h2 className="text-lg font-semibold text-heading">{t("questions.exportTitle")}</h2>
+        <p className="mt-1 text-muted-foreground">{t("questions.exportIntro")}</p>
+        <a href={questionsApi.exportUrl(place)} download className="inline-flex min-h-11 items-center underline">{t("questions.exportGo")}</a>
+      </Card>
       {done && (
         <Card>
           <div role="status" className="flex flex-col gap-2">

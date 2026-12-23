@@ -2985,7 +2985,8 @@
       "studyInsights": "Study space summary",
       "studyQuestions": "Questions from the study space",
       "other": "Other records",
-      "b2PupilInk": "Handwritten pages (worksheets and letter practice)"
+      "b2PupilInk": "Handwritten pages (worksheets and letter practice)",
+      "b10BadgesClass": "Class badges"
     },
     "view": {
       "link": "Privacy",
@@ -5109,7 +5110,10 @@
     "setPracticeHow": "Choose up to five standards. Each pupil gets questions at their own level, for a week.",
     "setPracticeGo": "Set a week of practice",
     "nonePractice": "No standard here has practice questions yet. Write or import some first.",
-    "goWrite": "Go to the school's questions"
+    "goWrite": "Go to the school's questions",
+    "exportTitle": "Take your questions out",
+    "exportIntro": "Your published questions as a QTI 3 package, with their answers and standards, for another system.",
+    "exportGo": "Download our questions"
   },
   "support": {
     "pupil": "Pupil",
@@ -5642,5 +5646,108 @@
     "people": "People affected, if known",
     "schoolsAffected": "Schools affected",
     "saveBreach": "Record incident"
+  },
+  "badges": {
+    "title": "Badges",
+    "classTitle": "Badges: {name}",
+    "intro": "A badge records one Qatar standard a pupil secured in work a teacher checked. Practice never earns one, and a badge is not a qualification.",
+    "ours": "Our badges",
+    "noneYet": "No badges yet. Add the first one below.",
+    "add": "Add a badge",
+    "nameAr": "Name in Arabic",
+    "nameEn": "Name in English",
+    "criteriaAr": "What it takes, in Arabic (optional)",
+    "criteriaEn": "What it takes, in English (optional)",
+    "save": "Save badge",
+    "leaderFirst": "A school leader adds the school's badges first.",
+    "award": "Give a badge",
+    "which": "Badge",
+    "how": "How you checked it",
+    "howHint": "Practice on its own does not count.",
+    "source": {
+      "supervised": "A supervised check",
+      "oral": "An oral check",
+      "project": "A project",
+      "teacher": "Class work I marked"
+    },
+    "who": "Pupils",
+    "has": "has it",
+    "awardButton": "Give badge",
+    "awarded": "Given. The pupils and their parents can see it.",
+    "given": "Badges given",
+    "noneGiven": "None in this class yet.",
+    "withdraw": "Withdraw",
+    "why": "Why it is withdrawn"
+  },
+  "prep": {
+    "none": "No exam is ready to prepare for yet.",
+    "exam": "Exam",
+    "on": "preparing",
+    "start": "Start preparing",
+    "end": "Stop",
+    "later": "Planned, not ready yet: {exams}."
+  },
+  "connect": {
+    "title": "Connections to other systems",
+    "intro": "Let people open Rasikh from your school's own learning system, and let approved software read data that names no one.",
+    "off": "This is switched off for your school. A leader can switch it on in",
+    "lms": {
+      "title": "Open Rasikh from your learning system",
+      "intro": "Works with systems that support LTI 1.3, such as Moodle, Canvas and Blackboard. People sign in to Rasikh once, and after that one click opens it.",
+      "give": "Give these addresses to your learning system",
+      "login": "Login initiation address",
+      "redirect": "Redirect address",
+      "target": "Target link address",
+      "keys": "Public keys address",
+      "add": "Add your learning system",
+      "name": "Name",
+      "issuer": "Issuer (platform ID)",
+      "client": "Client ID",
+      "auth": "Sign-in address",
+      "jwks": "Its public keys address",
+      "deployments": "Deployment IDs, separated by commas",
+      "save": "Save",
+      "on": "Connected",
+      "offNow": "Stopped",
+      "people": "Linked accounts: {n}",
+      "unlink": "Unlink",
+      "stop": "Stop this connection",
+      "stopSure": "Yes, stop it"
+    },
+    "agents": {
+      "title": "Software that may read from Rasikh",
+      "intro": "For example a planning assistant. It can read the standards and the list of classes. It can never read anything about a pupil or a parent, and every request is logged.",
+      "once": "Copy this key now. It is shown only once.",
+      "copied": "I have copied it",
+      "add": "Allow new software",
+      "name": "Name",
+      "purpose": "What it is for",
+      "may": "It may read",
+      "scope": {
+        "standards": "The curriculum standards",
+        "classes": "Class names, grades and how many pupils, with no pupil names"
+      },
+      "save": "Make a key",
+      "until": "Works until {date}",
+      "ended": "Ended {date}",
+      "log": "What it has read",
+      "noCalls": "Nothing yet.",
+      "allowed": "allowed",
+      "refused": "refused",
+      "stop": "Stop access"
+    }
+  },
+  "lti": {
+    "title": "Opening Rasikh",
+    "opening": "One moment.",
+    "expired": "This link has run out. Open Rasikh from your learning system again.",
+    "linkIntro": "This is your first time here from your learning system. Sign in to Rasikh once, and next time it opens straight away.",
+    "staff": "Sign in as staff or a parent",
+    "or": "or",
+    "pupil": "sign in as a pupil",
+    "comeBack": "Come back to this page and press the button.",
+    "link": "I have signed in",
+    "signInFirst": "You are not signed in yet. Use one of the links first.",
+    "notYours": "This account does not belong to that school, or the link has run out. Open Rasikh from your learning system again."
   }
 }

@@ -40,6 +40,7 @@ from app.modules.interop.lti import LtiService
 from app.modules.interop.models import AgentCall, LtiLaunch, LtiUserLink
 from app.modules.interop.service import InteropService
 from app.modules.policy.registry import Value
+from app.modules.schools.service import NotFound as SchoolsNotFound
 from app.modules.schools.service import Schools
 from app.modules.standards import models as sm
 from app.modules.standards.importer import import_data
@@ -516,3 +517,20 @@ def test_public_routes_serve_case_jwks_and_refuse_agents_without_a_token(
     assert keys and all("d" not in k for k in keys)  # public halves only
     assert client.get("/api/v1/agent/standards").status_code == 401
     assert world.db.scalar(select(func.count()).select_from(AgentCall)) == 1  # logged
+
+
+def test_a_class_sees_its_own_badges_and_only_leaders_withdraw(
+        world: World, badges: BadgeService) -> None:
+    w = world
+    ach = badges.define(_actor(w, w.admin), w.school, framework_code=FW,
+                        standard_code="B10.01", name_ar=None, name_en="Solves equations")
+    badges.award(_actor(w, w.teacher), ach.id, w.pupils[0], evidence_source="oral")
+    with fake_access_log() as seen:
+        mine = badges.class_awards(_actor(w, w.teacher), w.klass)
+    assert [s.what for s in seen] == ["b10.badges_class"]
+    assert mine["enabled"] and not mine["can_withdraw"]
+    by = {r["pupil_id"]: [b["name_en"] for b in r["badges"]] for r in mine["pupils"]}
+    assert by == {str(p): (["Solves equations"] if p == w.pupils[0] else []) for p in w.pupils}
+    assert badges.class_awards(_actor(w, w.admin), w.klass)["can_withdraw"]
+    with pytest.raises(SchoolsNotFound):
+        badges.class_awards(_actor(w, w.outsider), w.klass)

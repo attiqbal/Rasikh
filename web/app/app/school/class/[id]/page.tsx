@@ -56,6 +56,8 @@ export default function ClassOverview({ params }: { params: Promise<{ id: string
           {/* B7 */}<Link href={`/app/school/class/${id}/evidence`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b7.class.link")}</Link>
           {/* B8 */}<Link href={`/app/school/class/${id}/live`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("live.title")}</Link>
           <Link href={`/app/school/class/${id}/remote`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b8.class.title")}</Link>
+          <Link href={`/app/school/class/${id}/badges`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("badges.title")}</Link>
+          {k.grade >= 10 && <Link href={`/app/school/class/${id}/exam-prep`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("schoolNav.examPrep")}</Link>}
           {/* learner pathways */}<Link href={`/app/school/class/${id}/pathway`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("pathways.board.link")}</Link>
         </div>
       </div>
