@@ -192,13 +192,15 @@ class ExamPrepService:
         names = self.schools.pupil_names(c.organisation_id, pupils)
         rows = self.db.scalars(select(Enrolment).where(
             Enrolment.pupil_id.in_(pupils or [UUID(int=0)]), Enrolment.ended_at.is_(None)))
-        by_pupil: dict[UUID, list[str]] = {}
+        by_pupil: dict[UUID, list[Enrolment]] = {}
         for r in rows:
-            by_pupil.setdefault(r.pupil_id, []).append(r.exam_code)
+            by_pupil.setdefault(r.pupil_id, []).append(r)
         log_access(self.db, viewer_id=actor.person_id, pupil_ids=pupils, what="b10.exam_prep_class",
                    organisation_id=c.organisation_id, object_id=class_id)
         return sorted(({"pupil_id": str(p), "name": names.get(p, ""),
-                        "exams": sorted(by_pupil.get(p, []))} for p in pupils),
+                        "exams": sorted(r.exam_code for r in by_pupil.get(p, [])),
+                        "enrolments": [{"id": str(r.id), "exam_code": r.exam_code}
+                                       for r in by_pupil.get(p, [])]} for p in pupils),
                       key=lambda d: str(d["name"]))
 
     def close_for_pupil(self, pupil_id: UUID, recorded_by: UUID, reason: str) -> int:

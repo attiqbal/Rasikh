@@ -151,6 +151,30 @@ class BadgeService:
         self.db.flush()
         return row
 
+    def class_awards(self, actor: Actor, class_id: UUID) -> dict[str, Any]:
+        """The class's roster with each pupil's live badges, for its teachers and leaders. Class
+        list order, no totals: badges are never compared."""
+        c = self.access.schools.class_for(actor, class_id)
+        pupils = list(self.access.schools.pupils_in(class_id))
+        names = self.access.schools.pupil_names(c.organisation_id, pupils)
+        rows = self.db.execute(
+            select(BadgeAward, BadgeAchievement)
+            .join(BadgeAchievement, BadgeAchievement.id == BadgeAward.achievement_id)
+            .where(BadgeAward.pupil_id.in_(pupils), BadgeAward.revoked_at.is_(None))
+            .order_by(BadgeAward.awarded_at)).all()
+        log_access(self.db, viewer_id=actor.person_id, pupil_ids=pupils, what="b10.badges_class",
+                   organisation_id=c.organisation_id, object_id=class_id)
+        return {
+            "organisation_id": str(c.organisation_id), "name": c.name,
+            "enabled": self.access.setting(c.organisation_id, SETTING) is True,
+            "can_withdraw": actor.leads_school(c.organisation_id),
+            "pupils": [{"pupil_id": str(p), "name": names.get(p, ""), "badges": [
+                {"id": str(r.id), "achievement_id": str(a.id), "standard_code": a.standard_code,
+                 "name_ar": a.name_ar, "name_en": a.name_en,
+                 "evidence_source": r.evidence_source,
+                 "awarded_at": r.awarded_at.isoformat()}
+                for r, a in rows if r.pupil_id == p]} for p in pupils]}
+
     def revoke(self, actor: Actor, award_id: uuid.UUID, reason: str) -> BadgeAward:
         row = self.db.get(BadgeAward, award_id)
         if row is None or not actor.leads_school(row.organisation_id):

@@ -23,7 +23,7 @@ export type SchoolQuestion = {
   can_change: boolean; can_review: boolean;
 };
 export type Listing = { second_check: boolean; leads: boolean; waiting: number; questions: SchoolQuestion[] };
-export type Counted = Omit<Tag, "grade"> & { stream: string | null; provenance: string; practice: number; check: number };
+export type Counted = Omit<Tag, "grade"> & { stream: string | null; provenance: string; framework?: string; practice: number; check: number };
 export type QuestionIn = {
   stem: string; options: string[]; answers: string[]; language: "ar" | "en"; level: Level; use: Use;
   passage: string | null; explanation: string | null; hints: string[]; standard_ids: string[];
@@ -55,6 +55,7 @@ export const questionsApi = {
   review: (ids: string[], accept: boolean, note: string | null) => api<{ changed: number }>("POST", `${Q}/reviews`, { body: { ids, accept, note } }),
   importFile: (p: Place, file: File, use: Use) => upload<Imported>(`${at(p)}/import?use=${use}&filename=${encodeURIComponent(file.name)}`, file),
   templateUrl: `/api/v1${Q}/template.csv`,
+  exportUrl: (p: Place) => `/api/v1${at(p)}/export`,
   checks: (p: Place) => get<Check[]>(`${at(p)}/checks`),
   setUp: (p: Place, body: CheckIn, key: string) => api<Check>("POST", `${at(p)}/checks`, { body, key }),
   drop: (p: Place, id: string) => api<void>("DELETE", `${at(p)}/checks/${id}`),

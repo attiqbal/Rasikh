@@ -76,8 +76,8 @@ class ReadResult:
 def from_engine(question_id: str, version: int, answer_type: str, content: dict[str, Any],
                 standard_codes: Sequence[str] = (), framework_code: str | None = None
                 ) -> QtiItemData:
-    """An engine item version as QTI data. Only multiple choice and student-produced responses
-    have a QTI form here; other answer types raise QtiError."""
+    """An engine item version as QTI data. Only multiple choice and typed answers (words or a
+    number) have a QTI form here; other answer types raise QtiError."""
     ident = _safe_id(f"{question_id}-v{version}")
     lang = content.get("lang") or "en"
     stem = _text(str(content.get("stem") or ""))
@@ -88,7 +88,7 @@ def from_engine(question_id: str, version: int, answer_type: str, content: dict[
             raise QtiError(f"{question_id}: the key is not one of the options")
         return QtiItemData(ident, question_id, lang, "choice", stem, options, (key,),
                            tuple(standard_codes), framework_code)
-    if answer_type == "student_produced_response":
+    if answer_type in ("student_produced_response", "numeric_entry"):
         accepted = [str(a) for a in content.get("accepted_answers")
                     or [content.get("correct_answer")] if a is not None]
         if not accepted:

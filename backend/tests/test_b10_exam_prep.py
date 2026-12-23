@@ -121,7 +121,8 @@ def test_pupil_sees_guidance_never_a_score_and_teacher_view_is_logged(w: W) -> N
         assert f'"{word}' not in text
     with fake_access_log() as seen:
         rows = w.svc.class_enrolments(w.actor(w.teacher), w.g11)
-    assert len(rows) == 3 and all(set(r) == {"pupil_id", "name", "exams"} for r in rows)
+    assert len(rows) == 3 and all(
+        set(r) == {"pupil_id", "name", "exams", "enrolments"} for r in rows)
     assert [s.what for s in seen] == ["b10.exam_prep_class"]
     assert set(seen[0].pupil_ids) == set(w.pupils)
 

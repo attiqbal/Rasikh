@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 import tests.test_learning_loop_service as base
+from app.modules.interop import qti
 from app.modules.question_bank.models import QuestionVersion
 from app.modules.school_questions import content as qc
 from app.modules.standards.service import SqlStandardsService
@@ -263,3 +264,22 @@ def test_practice_without_questions_says_so(
         "standard_ids": [std], "opens_at": T0.isoformat(),
         "closes_at": (T0 + timedelta(days=2)).isoformat()})
     assert r.status_code == 422 and r.json()["detail"]["error"] == "no_questions"
+
+
+def test_a_school_takes_its_questions_out_and_they_read_back(
+        world: World, client: TestClient, session: Session, at: list[timedelta]) -> None:
+    w, std = world, _std(session)
+    _set(w, "questions.second_check", Level.SCHOOL, base.SCHOOL, False)
+    t = _staff_login(client, session, w.teacher)
+    for body in (_body(std, passage="قرأ علي كتابًا."),
+                 _body(std, use="check", stem="كم حرفًا في قلم؟", options=[], answers=["3"])):
+        qid = client.post(_here(), headers=_idem(t), json=body).json()["id"]
+        client.post(f"{Q}/items/{qid}/submit", headers=t)
+    url = f"{_here()}/export"
+    [item] = qti.read("q.zip", client.get(url, headers=t).content).items
+    assert "قرأ علي كتابًا." in item.stem and "ما جمع كلمة كتاب؟" in item.stem
+    assert item.standard_codes == ("TL.G05.01.01",)
+    a = _staff_login(client, session, w.admin)  # leaders also get questions kept for checks
+    assert len(qti.read("q.zip", client.get(url, headers=a).content).items) == 2
+    o = _staff_login(client, session, w.outsider)
+    assert client.get(url, headers=o).status_code == 404

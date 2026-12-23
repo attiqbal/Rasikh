@@ -147,6 +147,13 @@ async def import_file(level: At, scope_id: UUID, request: Request, who: Me, svc:
         svc.schools.actor(who.user), Level[level.upper()], scope_id, filename, data, use)))
 
 
+@router.get("/{level}/{scope_id}/export")
+def export_file(level: At, scope_id: UUID, who: Me, svc: Svc) -> Response:
+    data = _call(lambda: svc.export(svc.schools.actor(who.user), Level[level.upper()], scope_id))
+    return Response(data, media_type="application/zip", headers={
+        "Content-Disposition": 'attachment; filename="rasikh-questions-qti.zip"'})
+
+
 class CheckIn(BaseModel):
     kind: Literal["diagnostic", "recheck", "check_in"] = "diagnostic"
     standard_ids: list[UUID] = Field(default_factory=list, max_length=10)

@@ -187,6 +187,7 @@ class SchoolQuestions:
                 out.append({
                     "id": str(s.id), "code": s.code, "text_ar": s.title_ar,
                     "text_en": s.title_en, "stream": s.stream, "provenance": f.provenance.value,
+                    "framework": f.code,
                     "practice": len(std.items_for_standard(s.id, scopes=scopes)),
                     "check": len(std.items_for_standard(s.id, scopes=scopes, use="check"))})
         return out
@@ -333,6 +334,27 @@ class SchoolQuestions:
             added += 1
         return {"added": added, "already_there": len(ready) - added,
                 "errors": sorted(parsed.errors, key=lambda e: (str(type(e["line"])), e["line"]))}
+
+    def export(self, actor: Actor, level: Level, scope_id: UUID) -> bytes:
+        """This place's own published questions as a QTI 3 package, answers and standards
+        included, so they can move to another system. Questions kept for checks come out only
+        for leaders."""
+        place = self.place(actor, level, scope_id)
+        rows = [(q, qv) for q, qv in bank.in_scopes(self.db, [place.id], subject=None,
+                                                    statuses=["published"])
+                if place.leads or q.use != "check"]
+        tags = self._tags([qv.id for _, qv in rows])
+        codes = {f.id: f.code for f in self.standards.frameworks()}
+        out = []
+        for q, qv in rows:
+            stds = tags[qv.id]
+            c = qv.content
+            if c.get("stimulus"):  # QTI items here have one text: the passage leads it
+                c = {**c, "stem": f"{c['stimulus']}\n\n{c['stem']}"}
+            out.append(qti.from_engine(q.id, qv.version, qv.answer_type, c,
+                                       [s.code for s in stds],
+                                       codes.get(stds[0].framework_id) if stds else None))
+        return qti.package(out)
 
     def _in_loop(self, standard_id: UUID) -> bool:
         s = self.standards.subjects_of([standard_id]).get(standard_id)

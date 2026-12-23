@@ -191,6 +191,7 @@ function SchoolLinks({ org, roles }: { org: string; roles: string[] }) {
       [true, at("library"), "b2.library.title"],
       [leads || is("teacher"), `/app/questions/school/${org}`, "questions.title"],
       [leads, at("reports"), "rasikh.reports.schoolTitle"],
+      [leads, at("badges"), "badges.title"],
     ]],
     ["care", [
       [true, at("safeguarding"), "b6.link"],
@@ -212,6 +213,7 @@ function SchoolLinks({ org, roles }: { org: string; roles: string[] }) {
       [leads, at("settings/school"), "school.settingsAndCalendar"],
       [leads, at("privacy"), "b0.status.title"],
       [is("school_admin"), at("sign-in"), "b4.adminTitle"],
+      [is("school_admin"), at("connect"), "connect.title"],
     ]],
   ];
   return (
