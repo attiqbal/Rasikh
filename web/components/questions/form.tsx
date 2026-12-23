@@ -9,6 +9,7 @@ import { Btn } from "@/components/ui/primitives";
 import { Select, TextArea } from "@/components/ui/page";
 import { placeLoader, StandardChooser, SubjectGrade, useSay } from "@/components/questions/bits";
 import { useLocale, useT } from "@/components/i18n-provider";
+import { useFormSubject } from "@/components/subject-picker";
 import { newKey } from "@/lib/api";
 import { LETTERS, LEVELS, placePath, questionsApi, type Place, type QuestionIn, type SchoolQuestion, type Use } from "@/lib/questions";
 
@@ -17,7 +18,7 @@ export function QuestionForm({ place, q, secondCheck }: { place: Place; q?: Scho
   const locale = useLocale();
   const say = useSay();
   const router = useRouter();
-  const [subject, setSubject] = useState(q?.subject ?? "arabic");
+  const [subject, setSubject] = useFormSubject(q?.subject, !q);
   const [grade, setGrade] = useState(String(q?.standards[0]?.grade ?? 1));
   const [standards, setStandards] = useState<string[]>(q?.standards.map((s) => s.id) ?? []);
   const [f, setF] = useState({

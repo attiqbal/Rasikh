@@ -23,7 +23,7 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID, uuid4
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.modules.assignments import marking, workload
@@ -60,7 +60,9 @@ from app.modules.contracts.standards_tags import tag_object
 from app.modules.gradebook.service import AssignmentInfo, GradebookService, Mark
 from app.modules.learning_loop.service import LearningLoopService
 from app.modules.policy.store import ScopeChain
+from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.query import scoped
+from app.modules.tenancy.scopes import Level
 
 KINDS = ("classwork", "homework")
 RESPONSE_TYPES = ("text", "ink", "file")
@@ -428,6 +430,23 @@ class AssignmentsService:
     def class_assignments(self, actor_id: UUID, class_id: UUID) -> list[Assignment]:
         c = require_staff(self.directory, actor_id, class_id)
         return self._for_class(c.organisation_id, class_id)
+
+    def to_mark(self, actor_id: UUID) -> list[dict[str, Any]]:
+        """What waits for this teacher, for their Today screen: each piece of work in their own
+        classes with answers handed in and no feedback given back. Counts only, no names."""
+        mine = {m.scope_id: m.organisation_id for m in self.directory.memberships_for(actor_id)
+                if m.role is Role.TEACHER and m.scope_level is Level.CLASS}
+        if not mine:
+            return []
+        rows = self.db.execute(scoped(
+            select(Assignment.id, Assignment.class_id, Assignment.title,
+                   func.count(Submission.id), func.min(Submission.submitted_at))
+            .join(Submission, Submission.assignment_id == Assignment.id)
+            .where(Assignment.class_id.in_(mine), Submission.status == "submitted")
+            .group_by(Assignment.id), Assignment.organisation_id, set(mine.values()))
+            .order_by(func.min(Submission.submitted_at), Assignment.id))
+        return [{"assignment_id": str(i), "class_id": str(c), "title": title, "waiting": n}
+                for i, c, title, n, _ in rows]
 
     def _criteria_of(self, a: Assignment) -> list[dict[str, Any]] | None:
         """What the work is marked on, shown to the pupil before they start and to the teacher

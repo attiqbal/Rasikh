@@ -118,7 +118,7 @@ export type Student = {
 export type ChildSignIn = { status: "none" | "after_consent" | "invited" | "active"; email: string | null };
 /** "learner" lands on their own study area; "parent" on the family dashboard. */
 export type AccountType = "parent" | "learner";
-export type Me = { id: string; email: string; role: string; account_type: AccountType; locale?: "en" | "ar"; has_password?: boolean; students: Student[] };
+export type Me = { id: string; email: string; role: string; account_type: AccountType; locale?: "en" | "ar"; has_password?: boolean; /** The sign-in was issued by a school. */ school_pupil?: boolean; students: Student[] };
 
 export type Question = {
   question_id: string;

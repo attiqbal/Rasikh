@@ -175,6 +175,12 @@ class AssignmentIn(BaseModel):
     task_tags: list[Literal["pisa_style"]] = Field(default=[], max_length=3)
 
 
+@router.get("/to-mark")
+def to_mark(who: Me, b3: B3Dep) -> list[dict[str, Any]]:
+    """Work handed in and waiting for the signed-in teacher's feedback, in their own classes."""
+    return b3.assignments.to_mark(who.user.id)
+
+
 @router.get("/classes/{class_id}")
 def class_assignments(class_id: UUID, who: Me, b3: B3Dep) -> list[dict[str, Any]]:
     return [assignment_json(a)

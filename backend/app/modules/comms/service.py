@@ -28,6 +28,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.db import one_at_a_time
 from app.modules.ai_gateway.provider import AIProvider
 from app.modules.comms import quiet, screen, translate, weekly
 from app.modules.comms.models import (
@@ -69,6 +70,7 @@ VOICE_PURPOSE = "b5.voice_note"
 VOICE_TYPES = ("audio/mpeg", "audio/mp4", "audio/webm", "audio/ogg", "audio/wav")
 VOICE_MAX_BYTES = 5 * 1024 * 1024  # about five minutes of compressed speech
 OTHER = {"ar": "en", "en": "ar"}
+PARENT_REPORT = "The family asked the school to look at this message."
 
 
 class Forbidden(PermissionError):
@@ -533,10 +535,10 @@ class CommsService:
         return m
 
     def _flag(self, t: Thread, m: Message, reason: sg.FlagReason,
-              raised_by: UUID | None) -> None:
+              raised_by: UUID | None, note: str | None = None) -> None:
         sg.raise_flag(self.db, sg.FlagSource.TEACHER if raised_by else sg.FlagSource.MESSAGE,
                       [t.pupil_id], reason, sg.ExcerptRef("b5.message", m.id),
-                      organisation_id=t.organisation_id, raised_by=raised_by)
+                      organisation_id=t.organisation_id, raised_by=raised_by, note=note)
         m.concern_flag = reason.value
         self.db.flush()
 
@@ -547,13 +549,17 @@ class CommsService:
             raise NotFound("message")
         t = self._thread(m.thread_id)
         try:
-            self._participant(actor_id, t.id)
+            _, role = self._participant(actor_id, t.id)
         except NotFound:
             if not self._leader_may_open(actor_id, t):
                 raise
+            role = "leader"
         if m.deliver_at > now and m.sender_id != actor_id:
             raise NotFound("message")
-        self._flag(t, m, sg.FlagReason.OTHER, raised_by=actor_id)
+        if role in ("staff", "leader"):
+            self._flag(t, m, sg.FlagReason.OTHER, raised_by=actor_id)
+        else:  # the welfare queue records only staff by name; the thread shows who wrote
+            self._flag(t, m, sg.FlagReason.OTHER, raised_by=None, note=PARENT_REPORT)
         return m
 
     def _leader_may_open(self, actor_id: UUID, t: Thread) -> bool:
@@ -664,6 +670,7 @@ class CommsService:
         if self.facts is None:
             raise Refused("weekly facts are not available")
         week = quiet.week_start(now)
+        one_at_a_time(self.db, f"weekly:{class_id}:{subject}:{week}")
         pupils = list(self.directory.pupils_in(class_id))
         have = {m.pupil_id: m for m in self.db.scalars(scoped(select(WeeklyMessage).where(
             WeeklyMessage.class_id == class_id, WeeklyMessage.subject == subject,

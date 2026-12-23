@@ -11,7 +11,7 @@ import { useT } from "@/components/i18n-provider";
 import { camel } from "@/lib/rasikh";
 import { b1Code, timetableApi, type StaffImport } from "@/lib/timetable";
 
-const EXAMPLE = "email,role,class,subject,periods_per_week\nteacher@school.qa,teacher,5A,arabic,6\nleader@school.qa,school_leader,,,";
+const EXAMPLE = "email,role,name,class,subject,periods_per_week\nteacher@school.qa,teacher,Ms Huda,5A,arabic,6\nleader@school.qa,school_leader,Mr Salem,,,";
 
 export default function StaffImportPage({ params }: { params: Promise<{ org: string }> }) {
   const { org } = use(params);
@@ -36,7 +36,7 @@ export default function StaffImportPage({ params }: { params: Promise<{ org: str
       <h1 className="font-display text-4xl uppercase leading-[0.9] tracking-[-0.03em]">{t("b1.import.title")}</h1>
       <Surface className="p-6">
         <p className="mb-2">{t("b1.import.intro")}</p>
-        <pre dir="ltr" className="mb-4 overflow-x-auto rounded-md border border-border p-3 text-xs">{EXAMPLE}</pre>
+        <pre dir="ltr" tabIndex={0} aria-label={t("b1.import.title")} className="mb-4 overflow-x-auto rounded-md border border-border p-3 text-xs">{EXAMPLE}</pre>
         <label className="mb-3 block">
           <span className="mb-1.5 block text-sm font-medium text-heading">{t("b1.import.file")}</span>
           <input type="file" accept=".csv,text/csv" onChange={(e) => void readFile(e.target.files?.[0])} className="min-h-11 w-full max-w-full" />

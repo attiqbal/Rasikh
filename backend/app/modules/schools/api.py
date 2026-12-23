@@ -149,6 +149,7 @@ class GrantIn(BaseModel):
 
 class StaffIn(GrantIn):
     role: Literal["school_admin", "school_leader", "teacher", "welfare_team"]
+    name: str | None = Field(default=None, max_length=80)
 
 
 def _org_out(o: service.Organisation) -> dict[str, Any]:
@@ -238,7 +239,7 @@ def school(org_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
 def grant_staff(org_id: UUID, body: StaffIn, who: Me, svc: Svc) -> dict[str, str]:
     """Idempotent: granting a role someone already holds returns the same membership."""
     try:
-        m = svc.grant_staff(svc.actor(who.user), org_id, body.email, Role(body.role))
+        m = svc.grant_staff(svc.actor(who.user), org_id, body.email, Role(body.role), body.name)
     except (service.NotFound, service.Invalid) as exc:
         raise _errors(exc) from exc
     return {"membership_id": str(m.id), "role": m.role}
@@ -250,7 +251,8 @@ def list_staff(org_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
         rows = svc.staff(svc.actor(who.user), org_id)
     except service.NotFound as exc:
         raise _errors(exc) from exc
-    return {"staff": [{"membership_id": str(m.id), "email": e, "role": m.role,
+    return {"staff": [{"membership_id": str(m.id), "email": e, "name": m.display_name,
+                       "role": m.role,
                        "scope_level": Level(m.scope_level).name.lower()} for m, e in rows]}
 
 

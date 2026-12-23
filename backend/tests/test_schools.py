@@ -860,3 +860,39 @@ def test_quiet_hours_cross_midnight_on_the_school_clock() -> None:
     assert in_quiet_hours(at(21), 20, 7) and in_quiet_hours(at(3), 20, 7)
     assert not in_quiet_hours(at(12), 20, 7)
     assert in_quiet_hours(at(13), 12, 14) and not in_quiet_hours(at(15), 12, 14)
+
+
+def test_a_pupil_cannot_change_or_close_the_sign_in_the_school_gave_them(
+        client: TestClient, world: World) -> None:
+    """The school issues and resets it. A child must not add an email address or, by closing the
+    account, erase the school's records."""
+    p = world.pupils_a1[0]
+    h = pupil_login(client, p["username"], p["secret"])
+    for path, body in (
+            ("me/password", {"current_password": p["secret"],
+                             "new_password": "a long new secret of my own"}),
+            ("me/email", {"new_email": "me@home.example.com", "password": p["secret"]}),
+            ("me/mfa/start", {}), ("me/passkeys/start", {}),
+            ("account/close", {"password": p["secret"], "confirm": "CLOSE"})):
+        assert client.post(f"/api/v1/{path}", headers=h, json=body).status_code == 403, path
+    assert client.get("/api/v1/me").json()["school_pupil"] is True
+    check = client.get("/api/v1/account/close-check").json()
+    assert check["can_close"] is False and check["reason"] == "school"
+
+
+def test_families_and_colleagues_see_the_name_the_school_gives_a_teacher(
+        client: TestClient, world: World, session: Session) -> None:
+    schools = schools_service.Schools(session, None)  # type: ignore[arg-type]
+    body = {"email": "teacher1@a.example.com", "role": "teacher"}
+    h = login(client, "teacher1@a.example.com")
+    assert client.put(f"{API}/orgs/{world.a}/staff", headers=h, json={
+        **body, "name": "Me"}).status_code == 404  # only the school's admin names people
+    h = login(client, "admin.a@a.example.com")
+    one = client.put(f"{API}/orgs/{world.a}/staff", headers=h, json={**body, "name": " Ms  Huda "})
+    again = client.put(f"{API}/orgs/{world.a}/staff", headers=h, json=body)
+    assert one.json() == again.json()  # the same role, and no name leaves the old one
+    staff = client.get(f"{API}/orgs/{world.a}/staff").json()["staff"]
+    person = next(s for s in staff if s["email"] == body["email"] and s["scope_level"] == "school")
+    assert person["name"] == "Ms Huda"
+    user = session.scalar(select(User).where(User.email == body["email"]))
+    assert user is not None and schools.staff_labels([user.id]) == {user.id: "Ms Huda"}

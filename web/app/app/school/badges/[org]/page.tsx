@@ -10,6 +10,7 @@ import { PageHead, TextArea } from "@/components/ui/page";
 import { placeLoader, StandardChooser, SubjectGrade } from "@/components/questions/bits";
 import { SwitchedOff, useBadgeName } from "@/components/badges";
 import { useT } from "@/components/i18n-provider";
+import { useFormSubject } from "@/components/subject-picker";
 import { b10Api } from "@/lib/b10";
 import type { Counted } from "@/lib/questions";
 import { useLoad } from "@/lib/use-load";
@@ -19,7 +20,7 @@ export default function SchoolBadges({ params }: { params: Promise<{ org: string
   const t = useT();
   const name = useBadgeName();
   const { data, error, act } = useLoad(() => b10Api.achievements(org), [org]);
-  const [subject, setSubject] = useState("arabic");
+  const [subject, setSubject] = useFormSubject();
   const [grade, setGrade] = useState("1");
   const [picked, setPicked] = useState<Counted | null>(null);
   const [f, setF] = useState({ name_ar: "", name_en: "", criteria_ar: "", criteria_en: "" });

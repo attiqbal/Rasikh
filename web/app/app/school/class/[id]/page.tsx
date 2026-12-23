@@ -6,9 +6,11 @@
 
 import { use, useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { Award, BookOpen, CalendarDays, FileCheck, GraduationCap, KeyRound, Laptop, MailOpen, Route, Timer, UserCheck, Video } from "lucide-react";
 import { ErrorNote, Field, useTabTitle } from "@/components/ui";
 import { Btn, Surface } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
+import { LinkTiles, type Tile } from "@/components/link-tiles";
 import { MinutesChecks } from "@/components/minutes-checks";
 import { TimetableWeek, subjectName } from "@/components/timetable-week";
 import { CheckInLink } from "@/components/wellbeing-checkin";
@@ -37,6 +39,25 @@ export default function ClassOverview({ params }: { params: Promise<{ id: string
 
   if (!data) return error ? <ErrorNote message={error} /> : <p className="text-muted-foreground">{t("common.loading")}</p>;
   const k = data.class;
+  const at = (page: string) => `/app/school/class/${id}/${page}`;
+  const ways: Tile[] = [
+    ...(attendance ? [{ href: at("register"), label: t("b1.register.open"), icon: UserCheck, strong: true }] : []),
+    { href: at("pathway"), label: t("pathways.board.link"), icon: Route },
+    { href: at("weekly"), label: t("b5.weekly.open"), icon: MailOpen }, // B5: the weekly parent message
+    ...(data.teaches ? [{ href: at("evidence"), label: t("b7.class.link"), icon: FileCheck }] : []), // B7: teachers judge; leaders read the evidence pack
+    { href: at("live"), label: t("live.title"), icon: Video }, // B8
+    { href: at("remote"), label: t("b8.class.title"), icon: Laptop },
+    { href: at("badges"), label: t("badges.title"), icon: Award },
+    ...(k.grade <= 3 ? [
+      { href: at("sign-in"), label: t("b4.class.teacherLink"), icon: KeyRound }, // B4: picture sign-in for the youngest
+      { href: at("reading"), label: t("reading.link"), icon: BookOpen },
+    ] : []),
+    ...(k.grade >= 10 ? [
+      { href: at("exam-prep"), label: t("schoolNav.examPrep"), icon: Timer },
+      { href: at("readiness"), label: t("readiness.classTitle"), icon: GraduationCap },
+    ] : []),
+    ...(data.can_edit_timetable ? [{ href: `/app/school/timetable/${k.organisation_id}`, label: t("b1.overview.schoolTimetable"), icon: CalendarDays }] : []),
+  ];
   return (
     <div className="flex flex-col gap-6">
       <Link href="/app/school" className="w-fit text-sm underline">{t("school.backToSchool")}</Link>
@@ -45,26 +66,8 @@ export default function ClassOverview({ params }: { params: Promise<{ id: string
         <p className="mt-2 text-muted-foreground">
           {t("school.gradeYear", { grade: k.grade, year: k.academic_year })} · {t("b1.overview.pupils", { count: data.pupils })}
         </p>
-        <div className="mt-3 flex flex-wrap gap-4">
-          {attendance && <Link href={`/app/school/class/${id}/register`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b1.register.open")}</Link>}
-          {data.can_edit_timetable && <Link href={`/app/school/timetable/${k.organisation_id}`} className="inline-flex min-h-11 items-center underline">{t("b1.overview.schoolTimetable")}</Link>}
-          {/* b2031/B4: picture sign-in for the youngest classes */}
-          {k.grade <= 3 && (
-            <Link href={`/app/school/class/${id}/sign-in`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b4.class.teacherLink")}</Link>
-          )}
-          {k.grade <= 3 && <Link href={`/app/school/class/${id}/reading`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("reading.link")}</Link>}
-          {/* b2031 B5: the weekly parent message */}
-          <Link href={`/app/school/class/${id}/weekly`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b5.weekly.open")}</Link>
-          {/* B7 */}<Link href={`/app/school/class/${id}/evidence`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b7.class.link")}</Link>
-          {/* B8 */}<Link href={`/app/school/class/${id}/live`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("live.title")}</Link>
-          <Link href={`/app/school/class/${id}/remote`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b8.class.title")}</Link>
-          <Link href={`/app/school/class/${id}/badges`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("badges.title")}</Link>
-          {k.grade >= 10 && <Link href={`/app/school/class/${id}/exam-prep`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("schoolNav.examPrep")}</Link>}
-          {k.grade >= 10 && <Link href={`/app/school/class/${id}/readiness`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("readiness.classTitle")}</Link>}
-          <CheckInLink cls={id} />
-          {/* learner pathways */}<Link href={`/app/school/class/${id}/pathway`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("pathways.board.link")}</Link>
-        </div>
       </div>
+      <LinkTiles label={k.name} tiles={ways}><CheckInLink cls={id} /></LinkTiles>
       <ErrorNote message={error} />
 
       <Surface className="p-6">
@@ -75,7 +78,7 @@ export default function ClassOverview({ params }: { params: Promise<{ id: string
             <li key={a.id} className="flex min-h-11 flex-wrap items-center justify-between gap-3">
               <span>
                 <span className="font-medium text-heading">{subjectName(a.subject, locale)}</span>
-                {a.teacher && <span className="ms-2 text-sm text-muted-foreground" dir="ltr">{a.teacher}</span>}
+                {a.teacher && <bdi className="ms-2 text-sm text-muted-foreground">{a.teacher}</bdi>}
               </span>
               <span className="flex items-center gap-3 text-sm">
                 <span className={a.scheduled < a.periods_per_week ? "text-danger" : "text-muted-foreground"}>

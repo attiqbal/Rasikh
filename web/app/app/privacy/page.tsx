@@ -41,6 +41,15 @@ export default function PrivacyAndData() {
   // A child's own sign-in belongs to the family account, which the parent closes.
   const childLogin = me.students.some((s) => s.signs_in_here && !s.managed_by_me);
 
+  if (me.school_pupil) {
+    return (
+      <div className="flex flex-col gap-5">
+        <PageTitle eyebrow={t("nav.account")} title={t("nav.privacy")}>{t("privacy.schoolIntro", { name: t("common.brand") })}</PageTitle>
+        <Card>{t("privacy.schoolPupil")}</Card>
+        <Link href="/app/ai-use" className="w-fit font-semibold text-primary underline underline-offset-4">{t("aiUse.title")}</Link>
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-5">
       <PageTitle eyebrow={t("nav.account")} title={t("nav.privacy")}>

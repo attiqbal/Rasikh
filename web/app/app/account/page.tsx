@@ -17,6 +17,14 @@ export default function Account() {
   const { me } = useMe();
   const t = useT();
   const hasPassword = me.has_password ?? true;
+  if (me.school_pupil) {
+    return (
+      <div className="flex flex-col gap-5">
+        <PageTitle eyebrow={t("nav.account")} title={t("nav.security")}>{t("account.schoolIntro")}</PageTitle>
+        <Card>{t("account.schoolBody")}</Card>
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-5">
       <PageTitle eyebrow={t("nav.account")} title={t("nav.security")}>

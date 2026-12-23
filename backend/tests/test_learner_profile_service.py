@@ -241,6 +241,21 @@ def test_a_two_period_class_gets_bands_growth_and_focus_with_reasons(world: Worl
     assert again["drawn"] == 0 and again["already_drawn"] == PUPILS
 
 
+def test_a_pupil_in_two_classes_of_a_subject_can_be_refreshed_in_both(
+        world: World, session: Session) -> None:
+    """A support group next to the main class: the second refresh shares the week's estimate."""
+    w = world
+    _two_periods(w)
+    a = w.schools.actor(session.get(User, w.admin))
+    group = w.schools.create_class(a, SCHOOL, "5 support", 5, "2026-2027")
+    assert w.schools.enrol_pupil(a, group.id, w.pupils[0])
+    assert w.svc.refresh_class(w.teacher, CLASS, NOW)["drawn"] == PUPILS
+    assert w.svc.refresh_class(w.admin, group.id, NOW)["drawn"] == 1
+    n = session.scalars(select(MasterySnapshot.standard_id).where(
+        MasterySnapshot.pupil_id == w.pupils[0])).all()
+    assert len(n) == len(set(n))
+
+
 def test_a_pupil_sees_only_their_own_data_and_percentiles_stay_off(world: World) -> None:
     w = world
     _two_periods(w)

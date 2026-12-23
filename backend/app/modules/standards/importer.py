@@ -187,7 +187,7 @@ def import_data(db: Session, data: dict[str, Any], content_hash: str) -> ImportR
         row.weight = s.get("weight")
         row.weight_provenance = weight_prov if row.weight is not None else None
         pages = s.get("source_pages")
-        row.source_ref = f"pp. {pages[0]}-{pages[1]}" if pages else None
+        row.source_ref = _pages(pages)
         by_code[s["code"]] = row
     db.flush()
 
@@ -197,6 +197,13 @@ def import_data(db: Session, data: dict[str, Any], content_hash: str) -> ImportR
     _sync_prerequisites(db, data, by_code, ids)
     db.flush()
     return ImportResult(fw.code, True, *counts)
+
+
+def _pages(pages: list[int] | None) -> str | None:
+    if not pages:
+        return None
+    first, last = pages
+    return f"p. {first}" if first == last else f"pp. {first}-{last}"
 
 
 def _sync_outcomes(db: Session, data: dict[str, Any], by_code: dict[str, Standard],

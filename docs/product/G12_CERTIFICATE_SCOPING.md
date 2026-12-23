@@ -34,7 +34,7 @@ humanities 82.24%, technological 80.14%; 16,486 sat and 10,898 scored 70% or mor
 |---|---|---|---|---|
 | Arabic | official, Arabic | literary 87, scientific 83 | literary 87, scientific 82 | ready for checks |
 | English | official, English | 33 common | 33 common | ready (no track split in the source) |
-| Maths | official, Arabic (numbers scrambled in extraction, flagged) | literary 21, scientific 48 | literary 35, scientific 55 | ready after proof-reading |
+| Maths | official, Arabic (checked against the PDF, formulas typed by hand) | literary 21, scientific 49 | literary 36, scientific 55 | ready after a maths teacher checks the formulas |
 | Science | official, English | literary 25, scientific 58 | literary 25, scientific 55 | ready (science Arabic edition still to load) |
 | Computing | official, English | common 15, technical 24, others 2 | common 15, technical 23, others 2-3 | ready |
 | Islamic education | not public | - | - | waits for official standards |

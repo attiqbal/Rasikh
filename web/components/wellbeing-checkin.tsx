@@ -5,10 +5,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { Smile } from "lucide-react";
 import { ErrorNote } from "@/components/ui";
 import { Btn, Surface } from "@/components/ui/primitives";
 import { Tick, useWhen } from "@/components/ui/page";
 import { useT } from "@/components/i18n-provider";
+import { TileItem } from "@/components/link-tiles";
 import { Note } from "@/components/rasikh";
 import { ApiError, newKey } from "@/lib/api";
 import { checkinApi, type Answers, type Choice, type Entry, type Mine, type Question, type View } from "@/lib/checkin";
@@ -109,7 +111,8 @@ export function CheckInLink({ cls, org }: { cls?: string; org?: string }) {
   const [show, setShow] = useState(false);
   useEffect(() => { checkinApi.canRead(cls ? { class_id: cls } : { org_id: org ?? "" }).then(setShow, () => setShow(false)); }, [cls, org]);
   if (!show) return null;
-  return <Link href={cls ? `/app/school/class/${cls}/wellbeing` : `/app/school/welfare/${org}/checkin`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("checkin.staff.title")}</Link>;
+  if (cls) return <TileItem tile={{ href: `/app/school/class/${cls}/wellbeing`, label: t("checkin.staff.title"), icon: Smile }} />;
+  return <Link href={`/app/school/welfare/${org}/checkin`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("checkin.staff.title")}</Link>;
 }
 
 /** What a teacher or the welfare team reads, always in name order. */

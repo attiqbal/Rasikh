@@ -253,12 +253,19 @@ class Schools:
         return {i: n for i, n in self.db.execute(stmt)}
 
     def staff_labels(self, person_ids: Iterable[UUID]) -> dict[UUID, str]:
-        """How staff are named on school reports: their sign-in email, until profiles have names."""
+        """How staff are named to families and colleagues: the name their school gave them, else
+        their sign-in email."""
         ids = list(set(person_ids))
         if not ids:
             return {}
-        return {i: e for i, e in self.db.execute(select(User.id, User.email)
-                                                 .where(User.id.in_(ids)))}
+        out = {i: e for i, e in self.db.execute(select(User.id, User.email)
+                                                .where(User.id.in_(ids)))}
+        named = select(models.MembershipRow.person_id, models.MembershipRow.display_name).where(
+            models.MembershipRow.person_id.in_(ids),
+            models.MembershipRow.display_name.is_not(None)).order_by(
+                models.MembershipRow.revoked_at.is_(None), models.MembershipRow.created_at)
+        out.update({i: n for i, n in self.db.execute(named) if n})  # a current role wins
+        return out
 
     # ---- Rasikh staff: authorities, schools, first admins --------------------------------
     def _staff_only(self, actor: Actor) -> None:
@@ -457,13 +464,20 @@ class Schools:
     def school_view(self, actor: Actor, org_id: UUID) -> Organisation:
         return _org(self._school(actor, org_id))
 
-    def grant_staff(self, actor: Actor, org_id: UUID, email: str, role: Role
-                    ) -> models.MembershipRow:
-        """School admins grant staff roles; Rasikh staff may grant a school's first admin."""
+    def grant_staff(self, actor: Actor, org_id: UUID, email: str, role: Role,
+                    name: str | None = None) -> models.MembershipRow:
+        """School admins grant staff roles; Rasikh staff may grant a school's first admin. A name
+        is how the school wants this person shown; giving it again changes it."""
         self._school(actor, org_id, manage=True, rasikh_staff_ok=True)
         if role not in SCHOOL_GRANTABLE:
             raise Invalid("Schools grant admin, leader, teacher and welfare team roles.")
-        return self._grant(actor, self._user_by_email(email), org_id, role, Level.SCHOOL, org_id)
+        row = self._grant(actor, self._user_by_email(email), org_id, role, Level.SCHOOL, org_id)
+        if name and (clean := " ".join(name.split())[:80]) and clean != row.display_name:
+            row.display_name = clean
+            audit.record(self.db, actor.person_id, "staff_named", "schools_membership",
+                         str(row.id), {})
+            self.db.flush()
+        return row
 
     def staff(self, actor: Actor, org_id: UUID) -> list[tuple[models.MembershipRow, str]]:
         self._school(actor, org_id, lead=True)

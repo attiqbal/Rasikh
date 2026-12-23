@@ -31,7 +31,7 @@ export default function Admin() {
   }
   return (
     // Wider than the student pages: tables need the room.
-    <div className="relative left-1/2 w-[min(72rem,calc(100vw-2rem))] -translate-x-1/2"> {/* i18n-lint-ignore: centring, not direction */}
+    <div className="relative start-1/2 w-[min(72rem,calc(100vw-2rem))] ltr:-translate-x-1/2 rtl:translate-x-1/2">
       <h1 className="font-display text-6xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">{t("admin.title")}</h1>
       <p className="mt-2 text-muted-foreground">{t("admin.intro")}</p>
       <p className="mt-2 flex flex-wrap gap-x-6">

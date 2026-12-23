@@ -120,6 +120,10 @@ def test_the_teacher_class_view_names_pupils_and_outsiders_get_404(
     for q in ("/refresh?subject=maths", "/refresh?subject=ai"):
         assert client.post(f"{PROFILE}/classes/{ws4.CLASS}{q}", headers=h).status_code == \
             (200 if "maths" in q else 422)
+    # Leaders open the same view.
+    lead = _staff_login(client, session, _staff(w, Role.SCHOOL_LEADER).id)
+    seen = client.get(f"{PROFILE}/classes/{ws4.CLASS}", headers=lead)
+    assert seen.status_code == 200 and len(seen.json()["pupils"]) == len(view["pupils"])
     maths = client.get(f"{PROFILE}/classes/{ws4.CLASS}?subject=maths", headers=h).json()
     assert (view["subject"], maths["subject"]) == ("arabic", "maths")
     o = _staff_login(client, session, w.outsider)

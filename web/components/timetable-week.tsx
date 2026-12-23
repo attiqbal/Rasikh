@@ -22,7 +22,7 @@ export function TimetableWeek({ week, caption, show = "class", cell }: {
   const label = (seq: number) => week.periods.find((p) => p.seq === seq);
   if (week.periods.length === 0) return <p className="text-muted-foreground">{t("b1.week.noPeriods")}</p>;
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={caption}>
       <table className="w-full min-w-[36rem] border-collapse text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
@@ -55,7 +55,7 @@ export function TimetableWeek({ week, caption, show = "class", cell }: {
                               {show === "both" && <span className="block">{l.class_name}</span>}
                               {l.week !== "all" && <span className="ms-1 text-xs">{t("b1.week.weekX", { w: l.week })}</span>}
                               {l.room && <span className="block text-xs text-muted-foreground">{l.room}</span>}
-                              {l.teacher && <span className="block text-xs text-muted-foreground" dir="ltr">{l.teacher}</span>}
+                              {l.teacher && <bdi className="block text-xs text-muted-foreground">{l.teacher}</bdi>}
                             </li>
                           ))}
                         </ul>

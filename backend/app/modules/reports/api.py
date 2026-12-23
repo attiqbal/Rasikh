@@ -22,6 +22,7 @@ from app.modules.reports import exports
 from app.modules.reports import service as rep
 from app.modules.reports.models import Exclusion, Snapshot, SupportPlan
 from app.modules.reports.ports import SchoolsReportsDirectory, SqlStandards
+from app.modules.standards.provenance import PlaceholderInEvidence
 from app.modules.standards.service import SqlStandardsService
 from app.modules.standards.subjects import LoopSubject
 
@@ -50,6 +51,9 @@ def _call[T](fn: Callable[[], T]) -> T:
         raise HTTPException(404, "Not found") from exc
     except rep.Refused as exc:
         raise HTTPException(422, str(exc)) from exc
+    except PlaceholderInEvidence as exc:
+        raise HTTPException(
+            422, "This report uses sample data, so it cannot be printed or exported.") from exc
 
 
 def _snapshot(s: Snapshot) -> dict[str, Any]:

@@ -139,6 +139,14 @@ def delete_window(window_id: UUID, level: Literal["nation", "region", "school"],
                                     clock()))
 
 
+@router.get("/start-subject")
+def start_subject(who: Me, svc: Svc, schools: SchoolsDep) -> dict[str, str | None]:
+    own = schools.pupil_of(who.user.id)
+    pupils = [own.id] if own else [p.id for p in schools.children_of(who.user.id)]
+    return {"subject": svc.start_subject(who.user.id, pupils)
+            or (svc.start_subject(who.user.id, []) if pupils and not own else None)}
+
+
 @router.get("/classes/{class_id}/windows")
 def class_windows(class_id: UUID, who: Me, svc: Svc) -> list[dict[str, Any]]:
     return [_window(w) for w in _call(lambda: svc.windows_for_class(who.user.id, class_id))]

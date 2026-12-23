@@ -16,6 +16,8 @@ export type TodayItem = {
   /** Message key and variables for the title; items never carry raw text from other pupils. */
   titleKey: string;
   titleVars?: Record<string, string | number>;
+  /** Variables that are message keys themselves (a subject's name): the view translates them. */
+  varKeys?: Record<string, string>;
   href: string;
   /** ISO start and end for things happening at a time (a lesson); due for things to finish. */
   startsAt?: string;

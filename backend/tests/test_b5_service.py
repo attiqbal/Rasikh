@@ -221,6 +221,8 @@ def test_threads_are_logged_held_through_quiet_hours_and_screened(
     assert flags[-1].excerpt_ref.id == worry.id
     svc.report_message(w.teacher, reply.id, morning)
     assert flags[-1].source is FlagSource.TEACHER
+    svc.report_message(w.parent, reply.id, morning)  # the family has the same button
+    assert flags[-1].source is FlagSource.MESSAGE and flags[-1].excerpt_ref.id == reply.id
     # Outsiders cannot open it; a leader can, and the opening is recorded.
     with pytest.raises(NotFound):
         svc.open_thread(w.outsider, t.id, morning)

@@ -25,6 +25,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.db import one_at_a_time
 from app.modules.learner_intelligence import focus as focus_rule
 from app.modules.learner_intelligence import groups, growth, mastery, signals
 from app.modules.learner_intelligence.models import FocusDraw, MasterySnapshot, Suggestion
@@ -163,6 +164,7 @@ class LearnerProfileService:
         fingerprint, _ = self._fingerprint(chain)
         notify_at = wellbeing.next_send_time(now, self._int("wellbeing.quiet_hours_start", chain),
                                              self._int("wellbeing.quiet_hours_end", chain))
+        one_at_a_time(self.db, f"profile:{org}:{subject}:{week}")
         pupils = sorted(self.directory.pupils_in(class_id), key=str)
         done = set(self.db.scalars(scoped(
             select(FocusDraw.pupil_id).where(FocusDraw.class_id == class_id,
@@ -173,11 +175,19 @@ class LearnerProfileService:
         todo = [p for p in pupils if p not in done]
         evidence = self._evidence(org, todo, now, subject)
         below = self._below_minimum_latest(self.loop.check_results_for(org, todo, subject))
+        # A pupil in two classes of one subject has one estimate for the week, not two.
+        kept = {(r.pupil_id, r.standard_id) for r in self.db.execute(scoped(
+            select(MasterySnapshot.pupil_id, MasterySnapshot.standard_id).where(
+                MasterySnapshot.pupil_id.in_(todo), MasterySnapshot.week_start == week,
+                MasterySnapshot.method_version == mastery.METHOD_VERSION),
+            MasterySnapshot.organisation_id, {org}))}
         statuses: dict[str, int] = {}
         for p in todo:
             ev = evidence.get(p, [])
             est = mastery.estimate(ev, profile, now)
             for m in est:
+                if (p, m.standard_id) in kept:
+                    continue
                 self.db.add(MasterySnapshot(
                     organisation_id=org, pupil_id=p, subject=subject,
                     standard_id=m.standard_id, week_start=week,

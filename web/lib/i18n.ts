@@ -37,9 +37,19 @@ function lookup(messages: Messages, key: string): string | undefined {
   return typeof node === "string" ? node : undefined;
 }
 
+const ARABIC = /[\u0590-\u08FF]/;
+const LATIN = /[A-Za-z]/;
+/** A name in one script inside a sentence in the other: isolated, so its full stop and the words
+ * around it stay where they belong (Unicode first-strong isolate). */
+function isolated(template: string, value: string | number): string {
+  const v = String(value);
+  const mixed = ARABIC.test(template) ? LATIN.test(v) && !ARABIC.test(v.match(/\p{L}/u)?.[0] ?? "") : ARABIC.test(v);
+  return mixed ? `\u2068${v}\u2069` : v;
+}
+
 function fill(template: string, vars?: Vars): string {
   if (!vars) return template;
-  return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in vars ? String(vars[name]) : whole));
+  return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in vars ? isolated(template, vars[name]!) : whole));
 }
 
 export function translate(messages: Messages, key: string, vars?: Vars): string {

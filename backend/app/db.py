@@ -39,6 +39,13 @@ def created_at_col() -> Mapped[object]:
     return mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
 
+def one_at_a_time(db: Session, key: str) -> None:
+    """Wait for any other request doing the same thing (a double click, two tabs, two teachers),
+    then go on. The second then finds the first one's rows and returns them (invariant 6). The
+    lock is held to the end of the transaction."""
+    db.execute(text("select pg_advisory_xact_lock(hashtextextended(:k, 0))"), {"k": key})
+
+
 def make_engine(url: str | None = None) -> Engine:
     settings = get_settings()
     return create_engine(url or settings.database_url, pool_pre_ping=True,

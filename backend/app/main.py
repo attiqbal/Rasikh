@@ -1,7 +1,11 @@
+import logging
 from collections.abc import Awaitable, Callable
 from typing import Any
 
 from fastapi import FastAPI, Request, Response
+from fastapi.responses import JSONResponse
+from psycopg.errors import UniqueViolation
+from sqlalchemy.exc import IntegrityError
 
 from app.api.privacy import router as privacy_router
 from app.api.tutor import router as tutor_router
@@ -112,12 +116,26 @@ def _register_evidence_sections() -> None:
 
 _register_evidence_sections()
 
+log = logging.getLogger(__name__)
 _dev = get_settings().env == "development"
 # The interactive docs list every admin and billing endpoint: only in development.
 app = FastAPI(title="Rasikh API", version="0.1.0",
               docs_url="/api/v1/docs" if _dev else None,
               redoc_url=None,
               openapi_url="/api/v1/openapi.json" if _dev else None)
+
+
+ALREADY_SAVED = "This was already saved. Refresh the page to see it."
+
+
+@app.exception_handler(IntegrityError)
+async def saved_twice(request: Request, exc: IntegrityError) -> Response:
+    """Two requests saved the same thing at the same moment (a double click, two tabs). The first
+    one stands, the second is rolled back, and the person is told so. Anything else is a fault."""
+    if isinstance(exc.orig, UniqueViolation):
+        log.warning("saved twice: %s %s", request.method, exc.orig.diag.constraint_name)
+        return JSONResponse({"detail": ALREADY_SAVED}, status_code=409)
+    raise exc
 
 
 @app.middleware("http")

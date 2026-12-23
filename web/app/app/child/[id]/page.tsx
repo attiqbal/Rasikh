@@ -6,9 +6,11 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
+import { Bell, Bot, CalendarDays, ClipboardPen, Images, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Band, Note } from "@/components/rasikh";
+import { LinkTiles } from "@/components/link-tiles";
 import { LiveJoin } from "@/components/live-lessons";
 import { ChildFeedbackList } from "@/components/handed-in";
 import { ChildKnowledgeMap } from "@/components/pupil-assignments";
@@ -25,6 +27,7 @@ import { ApiError } from "@/lib/api";
 import { profileApi, reportsApi, type Header, type Json, type OwnProfile, camel } from "@/lib/rasikh";
 import { readinessApi } from "@/lib/readiness";
 import { schoolsApi, type SchoolsMe } from "@/lib/schools";
+import { useLatest } from "@/lib/use-latest";
 
 export default function Child({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -41,16 +44,16 @@ export default function Child({ params }: { params: Promise<{ id: string }> }) {
     <div className="flex flex-col gap-8">
       <Link href="/app" className="w-fit text-sm underline">{t("rasikh.parent.back")}</Link>
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{child.display_name}</h1>
-      <Link href={`/app/child/${id}/timetable`} className="w-fit underline">{t("b1.child.link")}</Link>
-      <Link href={`/app/child/${id}/week`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("b5.week.open")}</Link>
-      <nav aria-label={t("b5.families.parentNav")} className="flex flex-wrap gap-x-5">
-        <Link href="/app/messages" className="inline-flex min-h-11 items-center underline">{t("b5.threads.title")}</Link>
-        <Link href="/app/notices" className="inline-flex min-h-11 items-center underline">{t("b5.notices.title")}</Link>
-        <Link href={`/app/child/${id}/portfolio`} className="inline-flex min-h-11 items-center underline">{t("b5.portfolio.title")}</Link>
-        <Link href="/app/surveys" className="inline-flex min-h-11 items-center underline">{t("b5.surveys.title")}</Link>
-        <Link href={`/app/child/${id}/ai`} className="inline-flex min-h-11 items-center underline">{t("aiConsent.title")}</Link>
-        <Link href={`/app/child/${id}/safety`} className="inline-flex min-h-11 items-center underline">{t("protection.parent.title")}</Link>
-      </nav>
+      <LinkTiles label={t("b5.families.parentNav")} tiles={[
+        { href: `/app/child/${id}/week`, label: t("b5.week.open"), icon: Sparkles, strong: true },
+        { href: `/app/child/${id}/timetable`, label: t("b1.child.link"), icon: CalendarDays },
+        { href: "/app/messages", label: t("b5.threads.title"), icon: MessageCircle },
+        { href: "/app/notices", label: t("b5.notices.title"), icon: Bell },
+        { href: `/app/child/${id}/portfolio`, label: t("b5.portfolio.title"), icon: Images },
+        { href: "/app/surveys", label: t("b5.surveys.title"), icon: ClipboardPen },
+        { href: `/app/child/${id}/ai`, label: t("aiConsent.title"), icon: Bot },
+        { href: `/app/child/${id}/safety`, label: t("protection.parent.title"), icon: ShieldCheck },
+      ]} />
       {child.classes.map((c) => <ChildClass key={c.id} pupil={id} classId={c.id} name={c.name} grade={c.grade} />)}
       <Reports pupil={id} />
       <RecordingConsent pupil={id} />
@@ -63,9 +66,10 @@ export default function Child({ params }: { params: Promise<{ id: string }> }) {
 function ChildClass({ pupil, classId, name, grade }: { pupil: string; classId: string; name: string; grade: number }) {
   const t = useT();
   const [subject, setSubject] = useSubject();
+  const latest = useLatest();
   const [profile, setProfile] = useState<OwnProfile | null>(null);
   const [failed, setFailed] = useState(false);
-  useEffect(() => { setFailed(false); profileApi.child(pupil, classId, subject).then(setProfile, () => setFailed(true)); }, [pupil, classId, subject]);
+  useEffect(() => { setFailed(false); latest(profileApi.child(pupil, classId, subject)).then(setProfile, () => setFailed(true)); }, [pupil, classId, subject, latest]);
   return (
     <section aria-labelledby={`c-${classId}`} className="flex flex-col gap-3">
       <h2 id={`c-${classId}`} className="text-2xl font-semibold text-heading">{name}</h2>

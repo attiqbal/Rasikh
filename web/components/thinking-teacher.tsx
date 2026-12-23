@@ -42,7 +42,7 @@ function Reflections({ classId, names }: { classId: string; names: Map<string, s
       <h3 className="mb-2 font-semibold text-heading">{t("rasikh.thinking.reflectionsTitle")}</h3>
       <p className="mb-3 text-sm text-muted-foreground">{t("rasikh.thinking.reflecting", { n: view.pupils_reflecting, of: view.pupils_in_class, days: view.days })}</p>
       {strategies.length === 0 ? <p className="text-muted-foreground">{t("rasikh.thinking.noReflections")}</p> : (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("rasikh.thinking.reflectionsTitle")}>
           <table className="w-full text-start text-sm">
             <thead>
               <tr>

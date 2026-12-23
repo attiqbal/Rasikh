@@ -23,6 +23,9 @@ What is official and what is not:
 - Per-standard weights (the domain's official weight split equally between its standards in a
   grade) and prerequisite links (same topic title, nearest earlier grade) are Rasikh's
   derivations (unofficial_mapping).
+
+The published file was corrected against the PDF on 23 December 2026. Running this over it
+would undo the corrections: write to another path and compare.
 """
 
 import re

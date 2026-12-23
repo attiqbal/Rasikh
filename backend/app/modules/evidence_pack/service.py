@@ -27,6 +27,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.db import one_at_a_time
 from app.modules.contracts.privacy import log_access
 from app.modules.evidence_pack import pack as pack_rules
 from app.modules.evidence_pack import sections
@@ -459,8 +460,11 @@ class EvidenceService:
 
     def class_profile_evidence(self, actor_id: UUID, class_id: UUID, subject: str
                                ) -> dict[str, list[dict[str, Any]]]:
-        """For the teacher's profile view: each pupil's reported evidence (all streams)."""
-        c = self._require_teacher(actor_id, class_id)
+        """For the staff profile view: each pupil's reported evidence (all streams). The class's
+        teachers and the school's leaders, as for the class view it is shown in."""
+        c = self._class(class_id)
+        if not self._is_leader(actor_id, c.organisation_id):
+            c = self._require_teacher(actor_id, class_id)
         # Shown inside the learner profile's class view, which owns that screen's access log.
         pupils = sorted(self.directory.pupils_in(class_id), key=str)
         return {str(p): self._staff_entries(c.organisation_id, p, subject) for p in pupils}
@@ -504,6 +508,7 @@ class EvidenceService:
                    client_key: str, now: datetime) -> dict[str, Any]:
         """One click: freeze the school's evidence for a school year into a versioned pack."""
         self._require_leader(actor_id, organisation_id)
+        one_at_a_time(self.db, f"pack:{organisation_id}:{school_year}")
         existing = self.db.scalar(scoped(select(Pack).where(Pack.client_key == client_key),
                                          Pack.organisation_id, {organisation_id}))
         if existing is not None:

@@ -29,6 +29,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.db import one_at_a_time
 from app.modules.identity.models import User
 from app.modules.identity.service import normalise_email
 from app.modules.policy import loader
@@ -185,6 +186,7 @@ class TimetableService:
         name = " ".join(name.split())
         if not 1 <= len(name) <= 80 or (name_ar is not None and len(name_ar.strip()) > 80):
             raise Refused("bad_name", "A subject name is 1 to 80 characters.")
+        one_at_a_time(self.db, f"subject:{org_id}")
         existing = self.db.scalar(scoped(select(Subject), Subject.organisation_id, {org_id})
                                   .where(Subject.code == code))
         if existing is not None:
@@ -679,6 +681,7 @@ class TimetableService:
                 "subjects": self._allocations_out(org, allocs),
                 "can_allocate": actor.manages_school(org),
                 "can_edit_timetable": actor.leads_school(org),
+                "teaches": actor.teaches(klass.id),
                 "minutes": self._minutes_rows(org, [klass], klass.academic_year)[0],
                 "timetable": self._week_view(org, klass.academic_year, slots,
                                              with_teacher=True)}
@@ -687,14 +690,15 @@ class TimetableService:
 
     def import_staff(self, actor: Actor, org_id: UUID, csv_text: str, *, apply: bool
                      ) -> StaffImport:
-        """Staff from a CSV with the header `email,role` and, optionally, `class,subject,
-        periods_per_week` to allocate a teacher in the same row. A preview (apply=False) changes
-        nothing; applying grants the roles and allocations of the rows without problems. Every
-        run is recorded with row numbers and problem codes only."""
+        """Staff from a CSV with the header `email,role` and, optionally, `name` (as the school
+        shows them) and `class,subject,periods_per_week` to allocate a teacher. A preview
+        (apply=False) changes nothing; applying grants the roles and allocations of the rows
+        without problems. Every run is recorded with row numbers and problem codes only."""
         self._school(actor, org_id, manage=True)
         rows, problems = self._parse(csv_text)
         classes = [c for c in self.schools.classes(org_id)]
         subjects = {s.code: s for s in self.subjects(actor, org_id)}
+        names: dict[int, str] = {}
         planned: list[tuple[int, str, Role, SchoolClass | None, Subject | None, int]] = []
         seen: set[tuple[str, str, str, str]] = set()
         for n, r in rows:
@@ -705,12 +709,13 @@ class TimetableService:
             klass = self._match_class(r.get("class", ""), classes)
             subj = subjects.get(r.get("subject", "").strip().lower())
             periods = int(r.get("periods_per_week") or 0)
+            names[n] = r.get("name", "")
             planned.append((n, r["email"].strip(), IMPORT_ROLES[r["role"].strip().lower()],
                             klass, subj, periods))
         if apply:
             for n, email, role, klass, subj, periods in planned:
                 try:
-                    self.schools.grant_staff(actor, org_id, email, role)
+                    self.schools.grant_staff(actor, org_id, email, role, names[n])
                     if klass is not None and subj is not None:
                         self.allocate(actor, klass.id, subject_id=subj.id, teacher_email=email,
                                       periods_per_week=periods)

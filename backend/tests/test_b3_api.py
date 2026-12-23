@@ -94,6 +94,9 @@ def test_homework_round_trip_over_http(world: World, client: TestClient, session
     h = _staff(client, session, w.teacher)
     rows = client.get(f"{A}/{aid}/submissions", headers=h).json()["pupils"]
     assert any(x["pupil_id"] == str(pupil) and x["submission"] for x in rows)
+    waiting = client.get(f"{A}/to-mark", headers=h).json()  # the teacher's Today screen
+    assert waiting == [{"assignment_id": aid, "class_id": str(base.CLASS),
+                        "title": "Describe your home", "waiting": 1}]
     fb = client.put(f"{A}/{aid}/pupils/{pupil}/feedback", headers=h,
                     json={"points": 7, "release": True,
                           "next_steps": [{"text": "Add one sentence about your street."}]})
@@ -101,6 +104,7 @@ def test_homework_round_trip_over_http(world: World, client: TestClient, session
     grid = client.get(f"{G}/classes/{base.CLASS}", headers=h).json()
     row = next(x for x in grid["rows"] if x["pupil_id"] == str(pupil))
     assert row["marks"][aid]["points"] == 7
+    assert client.get(f"{A}/to-mark", headers=h).json() == []
 
     p = _pupil(client, w, pupil)
     seen = client.get(f"{A}/{aid}/me/feedback", headers=p).json()
@@ -113,4 +117,5 @@ def test_homework_round_trip_over_http(world: World, client: TestClient, session
 
     o = _staff(client, session, w.outsider)
     assert client.get(f"{A}/{aid}/submissions", headers=o).status_code == 404
+    assert client.get(f"{A}/to-mark", headers=o).json() == []
     assert client.get(f"{A}/classes/{base.CLASS}/standards", headers=o).status_code == 404

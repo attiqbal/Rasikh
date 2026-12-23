@@ -1364,7 +1364,9 @@
     "newEmail": "New email",
     "yourPassword": "Your password",
     "emailSent": "We sent a link to {email}. Open it to confirm. Until you do, your old email keeps working. After you confirm you sign in again with the new one.",
-    "sendLink": "Send confirmation link"
+    "sendLink": "Send confirmation link",
+    "schoolIntro": "Your school gives you your sign-in and looks after it.",
+    "schoolBody": "If you forget it, or think someone else knows it, tell your teacher. They will give you a new one."
   },
   "privacy": {
     "intro": "See, download or delete what {name} holds. We keep only what your practice needs, we never sell it, and there are no ads or tracking.",
@@ -1421,7 +1423,9 @@
     "refundTerms": "refund terms",
     "typeClose": "Type CLOSE to confirm",
     "closeMine": "Close my account",
-    "keepMine": "Keep my account"
+    "keepMine": "Keep my account",
+    "schoolPupil": "Your school keeps your work and results here to help you learn. It decides what is kept and who can see it. Your parent can see everything that is held, and who has looked at it. To ask about it, talk to your teacher or your parent.",
+    "schoolIntro": "What {name} keeps about you, and who looks after it."
   },
   "pkgs": {
     "length": {
@@ -1996,7 +2000,7 @@
     "staffEmail": "Their email",
     "roleLabel": "Role",
     "addStaff": "Add",
-    "staffHint": "They need a Rasikh account with this email first.",
+    "staffHint": "They need a Rasikh account with this email first. A name you add again with the same email and role replaces the old one.",
     "classNotFound": "This class does not exist, or it is not one of yours.",
     "backToSchool": "Back to school",
     "signInsTitle": "New sign-ins",
@@ -2091,7 +2095,8 @@
       "care": "Looking after pupils",
       "families": "Families",
       "running": "Running the school"
-    }
+    },
+    "staffName": "Name families and colleagues see"
   },
   "rasikh": {
     "band": "Band {n}",
@@ -2914,6 +2919,7 @@
       "comma": ", ",
       "summary": "{n} things today, about {minutes} minutes.",
       "clear": "Nothing needs you right now.",
+      "missing": "Some of today did not load. Check your connection and open this page again.",
       "quiet": "It's quiet hours. Rest now; your work will be here in the morning.",
       "examples": "Examples for design review",
       "listTitle": "What matters today",
@@ -6177,5 +6183,18 @@
     "withdrawHint": "Use this when a parent tells the school they no longer agree. The pupil can no longer sign in from now, and everything Rasikh holds about them is erased tonight. This cannot be undone.",
     "withdrawSave": "Record the withdrawal",
     "sure": "The parent has told the school, and I understand the data is erased"
+  },
+  "today": {
+    "work": "Hand in: {title}",
+    "practice": "{subject}: practice",
+    "check": "{subject}: check",
+    "toMark": "{title}: {n} to read and answer",
+    "messages": "Unread messages: {n}",
+    "notice": "Notice: {title}",
+    "noticeConfirm": "Please confirm: {title}",
+    "yourClasses": "Your classes",
+    "allClasses": "Classes",
+    "shortcuts": "Go to",
+    "weekOf": "{name}'s week"
   }
 }

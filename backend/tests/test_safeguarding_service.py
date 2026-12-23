@@ -212,6 +212,34 @@ def test_flags_from_other_modules_reach_a_person_and_are_deduplicated(
     assert case["category"] == "self_harm" and "Open the source item" in case["summary"]
 
 
+def test_a_family_report_and_a_pupil_who_left_still_reach_the_welfare_team(
+        w: World, session: Session) -> None:
+    """A parent is not staff, and a pupil can leave with a message unread: neither loses it."""
+    from app.modules.comms.ports import SchoolsCommsDirectory
+    from app.modules.comms.service import CommsService
+    from app.modules.schools.models import Pupil
+    svc = CommsService(session, SchoolsCommsDirectory(w.schools), w.schools.store, None, None)
+    t = svc.start_thread(w.teacher, w.pupils[0], other_id=w.parent, topic="Reading",
+                         body="Please call me about the trip.", client_key="t-report", now=T0)
+    late = T0 + timedelta(days=1)
+    m = svc.open_thread(w.parent, t.id, late)["messages"][0]
+    svc.report_message(w.parent, uuid.UUID(m["id"]), late)
+    concern = session.scalars(select(Concern).where(Concern.organisation_id == w.school)).one()
+    case = w.svc.case(w.welfare, concern.id, T0)
+    assert case["source"] == "message" and "asked the school to look" in case["summary"]
+    pupil = session.get(Pupil, w.pupils[1])
+    assert pupil is not None
+    pupil.left_at = T0
+    session.flush()
+    ref = contract.ExcerptRef("b5.message", uuid.uuid4())
+    assert w.svc.raise_flag(contract.FlagSource.TEACHER, [w.pupils[1]], contract.FlagReason.OTHER,
+                            ref, organisation_id=w.school, raised_by=w.admin, now=T0).flag_id
+    with pytest.raises(Refused):  # never another school's pupil
+        w.svc.raise_flag(contract.FlagSource.TEACHER, [w.other_pupil], contract.FlagReason.OTHER,
+                         contract.ExcerptRef("b5.message", uuid.uuid4()),
+                         organisation_id=w.school, raised_by=w.admin, now=T0)
+
+
 def test_a_flag_is_never_a_label_on_the_pupil(w: World, session: Session) -> None:
     """NDS-10: a flag creates a case for a person to read; it changes nothing about the
     pupil and is closed by a person, who may say it was not a concern."""

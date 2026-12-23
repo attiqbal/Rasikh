@@ -31,6 +31,12 @@ test("lookup, interpolation and fallbacks", () => {
   assert.equal(translate({}, "no.such.key"), "no.such.key", "falls back to the key");
 });
 
+test("a name in the other script is isolated, so the sentence keeps its order", () => {
+  assert.equal(translate({ a: { b: "مرحبًا {name}" } }, "a.b", { name: "Mariam N." }), "مرحبًا \u2068Mariam N.\u2069");
+  assert.equal(translate({ a: { b: "{title}: {n} to mark" } }, "a.b", { title: "كلمات", n: 5 }), "\u2068كلمات\u2069: 5 to mark");
+  assert.equal(translate({ a: { b: "مرحبًا {name}" } }, "a.b", { name: "مريم" }), "مرحبًا مريم");
+});
+
 test("direction and locale guard", () => {
   assert.equal(dirFor("ar"), "rtl");
   assert.equal(dirFor("en"), "ltr");
