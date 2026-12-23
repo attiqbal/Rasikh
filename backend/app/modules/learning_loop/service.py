@@ -16,6 +16,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.db import one_at_a_time
 from app.modules.adaptive import method as adaptive
 from app.modules.contracts.evidence import EvidenceEvent, EvidenceSource, record_evidence
 from app.modules.learning_loop import (
@@ -931,6 +932,7 @@ class LearningLoopService:
         count = self._int("loop.focus_standards_per_pupil", chain)
         prereq = {r.standard_id: list(self.items.prerequisites(r.standard_id)) for r in results}
         chosen = planning.focus_for(results, profile, count, prereq)
+        one_at_a_time(self.db, f"focus:{s.pupil_id}")
         current = self._active_focus(s.organisation_id, s.pupil_id, s.subject)
         if any(f.set_by == "teacher" for f in current):
             return  # the teacher has set this pupil's focus: Rasikh does not override it
@@ -1004,6 +1006,7 @@ class LearningLoopService:
             raise Refused("name the subject whose focus to clear")
         else:
             _require_subject(subject)
+        one_at_a_time(self.db, f"focus:{pupil_id}")
         current = self._active_focus(c.organisation_id, pupil_id, subject)
         if [f.standard_id for f in current] == list(standard_ids) and all(
                 f.set_by == "teacher" for f in current):
@@ -1160,6 +1163,7 @@ class LearningLoopService:
         teacher has set this pupil's focus in the subject. Idempotent for the same picks."""
         if picks and self._subject_of([sid for sid, _ in picks]) != subject:
             raise Refused(f"focus picks must all be {subject} standards")
+        one_at_a_time(self.db, f"focus:{pupil_id}")
         current = self._active_focus(organisation_id, pupil_id, subject)
         if any(f.set_by == "teacher" for f in current):
             return False

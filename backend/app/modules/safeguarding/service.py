@@ -370,8 +370,11 @@ class SafeguardingService:
                 return FlagReceipt(existing.id, duplicate=True)
         if raised_by is not None:
             self._require_staff(raised_by, organisation_id)
+        # A worry about something a pupil wrote or received is never lost because they have left.
         ids = list(dict.fromkeys(subject_ids))[:MAX_SUBJECTS]
-        if not ids or any(self.directory.pupil_school(p) != organisation_id for p in ids):
+        if not ids or not all(self.directory.pupil_ever_at(p, organisation_id) if excerpt_ref
+                              else self.directory.pupil_school(p) == organisation_id
+                              for p in ids):
             raise Refused("every pupil must be a current pupil of this school")
         summary = (self._text(note, "note", maximum=SUMMARY_MAX) if note
                    else f"Flag from {source.value.replace('_', ' ')}: {reason.value}. "

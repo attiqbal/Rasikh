@@ -24,6 +24,9 @@ class Directory(Protocol):
     def pupil_school(self, pupil_id: UUID) -> UUID | None:
         """The school of a pupil who has not left, else None."""
         ...
+    def pupil_ever_at(self, pupil_id: UUID, organisation_id: UUID) -> bool:
+        """The pupil's record is this school's, whether or not the pupil has left."""
+        ...
     def pupil_of(self, user_id: UUID) -> UUID | None:
         """The pupil record a person signs in as, if any."""
         ...
@@ -64,6 +67,10 @@ class SchoolsSafeguardingDirectory:
     def pupil_school(self, pupil_id: UUID) -> UUID | None:
         p = self._pupil(pupil_id)
         return None if p is None or p.left_at is not None else p.organisation_id
+
+    def pupil_ever_at(self, pupil_id: UUID, organisation_id: UUID) -> bool:
+        p = self._pupil(pupil_id)
+        return p is not None and p.organisation_id == organisation_id
 
     def pupil_of(self, user_id: UUID) -> UUID | None:
         p = self.schools.pupil_of(user_id)

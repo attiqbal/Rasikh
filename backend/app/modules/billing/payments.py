@@ -11,11 +11,12 @@ from datetime import timedelta
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import func, select, text, update
+from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.config import Settings
+from app.db import one_at_a_time
 from app.modules.admin_audit import service as audit
 from app.modules.billing import notify, siblings, usage
 from app.modules.billing import service as bs
@@ -76,8 +77,7 @@ class PaymentsService:
             raise BadRequest("Choose a package first.")
         # One checkout at a time per student and package, so a double click or a second tab waits
         # for the first and then gets the same order (invariant 6).
-        self.db.execute(text("select pg_advisory_xact_lock(hashtextextended(:k, 0))"),
-                        {"k": f"checkout:{profile.id}:{pkg.id}"})
+        one_at_a_time(self.db, f"checkout:{profile.id}:{pkg.id}")
 
         voucher: Voucher | None = None
         discount = 0

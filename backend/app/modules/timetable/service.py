@@ -29,6 +29,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.db import one_at_a_time
 from app.modules.identity.models import User
 from app.modules.identity.service import normalise_email
 from app.modules.policy import loader
@@ -185,6 +186,7 @@ class TimetableService:
         name = " ".join(name.split())
         if not 1 <= len(name) <= 80 or (name_ar is not None and len(name_ar.strip()) > 80):
             raise Refused("bad_name", "A subject name is 1 to 80 characters.")
+        one_at_a_time(self.db, f"subject:{org_id}")
         existing = self.db.scalar(scoped(select(Subject), Subject.organisation_id, {org_id})
                                   .where(Subject.code == code))
         if existing is not None:
