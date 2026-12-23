@@ -85,6 +85,12 @@ benchmark profile are official. Today both are placeholders, so nothing is repor
   below English norms with wide spread, so English norms are not borrowed). Placeholder only.
 - Probe bank: Rasikh-written placeholders, Arabic needs review by an early-reading specialist;
   one passage pair serves grades 1-3. A partner should supply graded, equated forms.
-- Wiring: `Guardians` and `PupilConsent` now use WS3 (parent links; generated pupils only until WS3's under-13 consent records land here),
-  `AudioStore` to the school's storage, HTTP API and teacher screen on the screens branch,
-  `evidence_for` into WS5 reports, r0011's down_revision onto the last Rasikh revision.
+- `evidence_for` into WS5 reports once a partner supplies official probes and benchmarks (until
+  then nothing is reportable).
+
+## Screens and API (23 Dec 2026)
+
+`app/modules/reading_fluency/api.py` (`/api/v1/fluency`). Teachers: class page, "Reading checks"
+(KG to grade 3). Leaders and authorities: reading weeks on the Checks tab of the question bank.
+Parents: the recording choice appears on the child's page only when the school records readings.
+Recordings go to the school file store as `p5.reading`; the nightly privacy job deletes them.

@@ -44,6 +44,7 @@ from app.modules.timetable.api import router as timetable_router  # B1
 from app.modules.assignments.api import router as assignments_router
 from app.modules.gradebook.api import router as gradebook_router
 from app.modules.pathways.api import router as pathways_router
+from app.modules.reading_fluency.api import router as reading_router  # P5
 from app.modules.retrieval.api import router as retrieval_router
 
 # --- end B3 ---
@@ -185,8 +186,10 @@ app.include_router(assignments_router)
 app.include_router(gradebook_router)
 app.include_router(retrieval_router)
 app.include_router(pathways_router)
+app.include_router(reading_router)
 app.include_router(school_questions_router)
 # --- end B3 ---
+
 # --- B6 safeguarding (Rasikh 2031) ---
 app.include_router(safeguarding_router)
 # --- end B6 ---

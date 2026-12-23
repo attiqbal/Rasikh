@@ -41,6 +41,7 @@ from app.modules.identity.service import IdentityService
 from app.modules.interop import lti
 from app.modules.privacy import access as privacy_access
 from app.modules.privacy import breaches as privacy_breaches
+from app.modules.reading_fluency.jobs import purge_recordings as purge_readings
 from app.modules.safeguarding.service import purge_expired as safeguarding_purge
 from app.modules.schools import retention as school_retention
 from app.privacy import notices
@@ -80,6 +81,7 @@ def run(db: Session, mailer: EmailSender, settings: Settings,
         # ---- B0 (Rasikh 2031): end ----
         ("copilot_logs_deleted", lambda: copilot.purge_expired(db, t)),
         ("welfare_cases_deleted", lambda: safeguarding_purge(db, t)),
+        ("reading_recordings_deleted", lambda: purge_readings(db, accounts.identity, t)),
         ("lti_login_states_deleted", lambda: lti.purge_expired(db, t)),
         # --- b2031/B4 ---
         ("sso_mfa_housekeeping", lambda: sso_service.housekeeping(db, t)),
