@@ -205,7 +205,7 @@ def qti_export_engine(body: EngineExportIn, who: Me, db: Db, a: AccessDep) -> Re
     data = _call(lambda: InteropService(db, a).export_engine_items(a.actor(who.user),
                                                                     body.version_ids))
     return Response(data, media_type="application/zip", headers={
-        "Content-Disposition": 'attachment; filename="examutor-qti.zip"'})
+        "Content-Disposition": 'attachment; filename="rasikh-qti.zip"'})
 
 
 # ---- LTI 1.3 -------------------------------------------------------------------------------

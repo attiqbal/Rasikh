@@ -113,7 +113,7 @@ _register_evidence_sections()
 
 _dev = get_settings().env == "development"
 # The interactive docs list every admin and billing endpoint: only in development.
-app = FastAPI(title="Examutor API", version="0.1.0",
+app = FastAPI(title="Rasikh API", version="0.1.0",
               docs_url="/api/v1/docs" if _dev else None,
               redoc_url=None,
               openapi_url="/api/v1/openapi.json" if _dev else None)

@@ -13,7 +13,7 @@ export const post: BlogPost = {
     "Level I has 180 multiple-choice questions with three answer options, in two sessions of 135 minutes each.",
     "Only certain calculators are allowed: the TI BA II Plus (and Professional) and the HP 12C family.",
     "The result is pass or fail against a minimum passing score, not a ranking against other candidates.",
-    "Examutor does not yet offer a CFA course; this guide and our free financial calculator are what we have today.",
+    "Rasikh does not yet offer a CFA course; this guide and our free financial calculator are what we have today.",
   ],
   blocks: [
     { t: "p", text: "The CFA programme has three levels. Level I is the first and is the widest: it covers a broad range of investment topics at a foundational level. Here is what is useful to know before you plan your study time." },
@@ -36,7 +36,7 @@ export const post: BlogPost = {
       "Practise questions early and often. Reading alone does not prepare you for exam-style items.",
       "Leave the last weeks for full mock exams and review.",
     ] },
-    { t: "note", text: "CFA and Chartered Financial Analyst are registered trademarks owned by CFA Institute. CFA Institute does not endorse, promote or warrant the accuracy or quality of Examutor. Confirm all rules with CFA Institute." },
+    { t: "note", text: "CFA and Chartered Financial Analyst are registered trademarks owned by CFA Institute. CFA Institute does not endorse, promote or warrant the accuracy or quality of Rasikh. Confirm all rules with CFA Institute." },
   ],
   sources: [],
   related: ["learn-from-your-mistakes", "gre-or-gmat", "digital-sat-format"],

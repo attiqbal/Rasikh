@@ -1,16 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ApiError, newKey, post } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { Button, Card, CourseSelect, ErrorNote, Field } from "@/components/ui";
 import { PageTitle } from "@/components/app-nav";
 import { StudentCard } from "@/components/family";
 import { useT } from "@/components/i18n-provider";
+import { forgetSchoolMe, useSchoolMe } from "@/lib/school-me";
+import { usesSchool } from "@/lib/school-nav";
 
 // The family dashboard (parent accounts) and "Account and settings" (learner accounts): every
 // student this account holds, with progress, plan and settings; add a child; start studying
 // yourself. A learner lands in their own area after sign-in and reaches this from the menu.
+// Someone here through a school goes to Today instead, and an adult whose school has not linked
+// them yet is told so, before anything about exam preparation.
 
 export default function Dashboard() {
   const { me, reload } = useMe();
@@ -19,7 +23,13 @@ export default function Dashboard() {
   const invitedChild = me.role === "student"; // a child signed in with their own login
   const own = me.students.find((s) => s.is_self || s.signs_in_here);
   const children = me.students.filter((s) => s !== own);
-  const [adding, setAdding] = useState(parent && me.students.length === 0);
+  const [adding, setAdding] = useState(false);
+  const school = useSchoolMe();
+  const empty = me.students.length === 0;
+  const toSchool = empty && usesSchool(school);
+  useEffect(() => { if (toSchool) window.location.replace("/app/today"); }, [toSchool]);
+  if (empty && (school === undefined || toSchool)) return <p role="status" className="text-muted-foreground">{t("common.loading")}</p>;
+  if (empty && parent && !adding) return <Unlinked email={me.email} onAdd={() => setAdding(true)} onDone={reload} />;
 
   return (
     <div className="flex flex-col gap-5">
@@ -37,6 +47,32 @@ export default function Dashboard() {
         </Button>
       )}
       {!own && !invitedChild && <StudyYourself onDone={reload} />}
+    </div>
+  );
+}
+
+/** An adult account no school has linked yet, with exam preparation as the second choice. */
+function Unlinked({ email, onAdd, onDone }: { email: string; onAdd: () => void; onDone: () => Promise<void> }) {
+  const t = useT();
+  return (
+    <div className="flex flex-col gap-5">
+      <PageTitle title={t("family.welcomeTitle")} />
+      <Card>
+        <div className="flex flex-col items-start gap-4">
+          <h2 className="text-2xl font-semibold text-heading">{t("family.waitTitle")}</h2>
+          <p className="text-muted-foreground">{t("family.waitBody")}</p>
+          <p dir="ltr" className="max-w-full break-all rounded-sm border border-border px-3 py-2 font-semibold text-heading">{email}</p>
+          <Button onClick={() => { forgetSchoolMe(); window.location.reload(); }}>{t("family.waitCheck")}</Button>
+        </div>
+      </Card>
+      <Card>
+        <div className="flex flex-col items-start gap-4">
+          <h2 className="text-xl font-semibold text-heading">{t("family.prepTitle")}</h2>
+          <p className="text-muted-foreground">{t("family.prepBody")}</p>
+          <Button variant="ghost" onClick={onAdd}>{t("family.addChild")}</Button>
+        </div>
+      </Card>
+      <StudyYourself onDone={onDone} />
     </div>
   );
 }

@@ -5,8 +5,9 @@ practise, feedback, re-check, with school and national views built from what tha
 Its purpose and rules are in [ADR 0003](docs/architecture/ADR/0003-rasikh.md).
 
 Rasikh started from Examutor's code (AI-assisted exam preparation; not affiliated with or endorsed
-by the College Board) and is now a standalone product. Inherited exam-prep features and names are
-still present and are being renamed or removed workstream by workstream.
+by the College Board) and is now a standalone product. Exam preparation is still here, one link away
+from the school site. The old name stays only in the legal documents, `EXAMUTOR_*` settings, storage
+keys, server paths and the examutor.com addresses.
 
 ## Layout
 - `backend/` FastAPI modular monolith (`app/modules/*`, one owner per table)

@@ -41,7 +41,7 @@ test.describe("Arabic, signed out", () => {
     await checkLayout(page, "sign-in");
     await accessible(page, "sign-in (ar)");
     await page.goto("/sign-up");
-    await expect(page.getByRole("button", { name: /أريد أن أدرس/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /أستعدّ لاختبار/ })).toBeVisible();
     await checkLayout(page, "sign-up");
     await accessible(page, "sign-up (ar)");
   });

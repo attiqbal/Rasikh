@@ -20,7 +20,7 @@ from tests.test_accounts import GOOD, link_token, sign_in
 def test_results_email_is_pure_optional_and_carries_no_token() -> None:
     link = "https://x.test/app/results?exam=cfa-l1"
     exam = ExamInfo("cfa-l1", "CFA Level I", "CFA L1", "CFA is a registered trademark of CFA "
-                    "Institute, which is not affiliated with Examutor.")
+                    "Institute, which is not affiliated with Rasikh.")
     ctx = MailContext.from_settings(get_settings())
     msg = catalog.build(ctx, "exam_feedback", "a@x.test", nickname="Ali", exam=exam, link=link)
     subject, text = msg.subject, msg.text

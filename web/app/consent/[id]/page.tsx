@@ -7,7 +7,6 @@ import { ageText } from "@/lib/age";
 import { Button, ErrorNote, Shell } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
 import { richT } from "@/components/rich-t";
-import { SITE_NAME } from "@/lib/site";
 
 // What the guardian sees before the one button. It follows the Guardian Consent Agreement
 // (docs/legal/guardian-consent.md): who the student is, what is agreed, three separate
@@ -118,9 +117,9 @@ function Inner() {
               privacy: <a href="/legal/privacy" target="_blank" rel="noopener" className={LINK}>{t("consent.privacyPolicy")}</a>,
             })}
           </li>
-          <li>{t("consent.agree3", { site: SITE_NAME })}</li>
+          <li>{t("consent.agree3", { site: t("common.brand") })}</li>
           <li>{t("consent.agree4", { name: info.student })}</li>
-          <li>{t("consent.agree5", { site: SITE_NAME })}</li>
+          <li>{t("consent.agree5", { site: t("common.brand") })}</li>
         </ol>
         <p className="text-muted-foreground">
           {richT(t("consent.fullText", { name: info.student }), {
@@ -141,7 +140,7 @@ function Inner() {
         </label>
         <label className="flex items-start gap-3 py-1 text-sm">
           <input type="checkbox" className="mt-0.5 size-5 shrink-0" checked={research} onChange={(e) => setResearch(e.target.checked)} />
-          <span><strong>{t("consent.researchHead", { site: SITE_NAME })}</strong> {t("consent.researchBody")}</span>
+          <span><strong>{t("consent.researchHead", { site: t("common.brand") })}</strong> {t("consent.researchBody")}</span>
         </label>
         <label className="flex items-start gap-3 py-1 text-sm">
           <input type="checkbox" className="mt-0.5 size-5 shrink-0" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />

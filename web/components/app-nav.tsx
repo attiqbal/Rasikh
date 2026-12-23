@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTabTitle } from "@/components/ui";
-import { ArrowLeft, Check, ChevronDown, Home, PlayCircle, Plus, Target, Timer, type LucideIcon } from "lucide-react";
+import { ArrowLeft, Bell, BookOpen, CalendarDays, Check, ChevronDown, HeartHandshake, Home, MessageCircle, PlayCircle, Plus, School, Target, Timer, UserRound, type LucideIcon } from "lucide-react";
 import { ApiError, csrf, post, put, type Student } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { studentHref, useCurrentStudent } from "@/lib/current-student";
@@ -13,8 +13,9 @@ import { Logo } from "@/components/logo";
 import { InstallMenuItem } from "@/components/pwa";
 import { forgetDevice } from "@/lib/offline-sync";
 import { useT } from "@/components/i18n-provider";
-import { SITE_NAME } from "@/lib/site";
-import { schoolsApi, staffSchools } from "@/lib/schools";
+import { staffSchools } from "@/lib/schools";
+import { useSchoolMe } from "@/lib/school-me";
+import { activeSchoolTab, schoolTabs, usesSchool } from "@/lib/school-nav";
 import { RasikhLinks } from "@/components/rasikh-links";
 import { LanguageSwitch } from "@/components/language-switch";
 
@@ -22,6 +23,8 @@ import { LanguageSwitch } from "@/components/language-switch";
 // Mock), a bottom bar on phones and in the top header on wider screens. Pages one level down carry
 // a back link in their title instead of a second menu. The study plan opens from Home and the
 // account menu. All of it hides during a mock (focus mode has its own bars).
+// People who use Rasikh through a school get their own four tabs instead (lib/school-nav.ts);
+// they see the exam preparation tabs only while they are inside exam preparation.
 
 type Tab = "today" | "learn" | "practice" | "mock";
 
@@ -42,6 +45,39 @@ export function tabFor(path: string): Tab | null {
   return null;
 }
 
+const SCHOOL_ICONS: Record<string, LucideIcon> = {
+  today: Home, school: School, timetable: CalendarDays, messages: MessageCircle, learning: BookOpen,
+  help: HeartHandshake, child: UserRound, children: UserRound, notices: Bell,
+};
+
+type NavTab = { key: string; label: string; icon: LucideIcon; href: string };
+
+/** The tabs for this person on this page; none while we are still asking who they are. */
+function useNav(): { home: string; tabs: NavTab[]; active: string | null; school: boolean } {
+  const path = usePathname();
+  const student = useCurrentStudent();
+  const me = useSchoolMe();
+  const { me: account } = useMe();
+  const prep = tabFor(path);
+  if (usesSchool(me) && me && !prep) {
+    const tabs = schoolTabs(me);
+    return {
+      home: "/app/today",
+      tabs: tabs.map((x) => ({ key: x.key, label: x.label, icon: SCHOOL_ICONS[x.key], href: x.href })),
+      active: activeSchoolTab(tabs, path),
+      school: true,
+    };
+  }
+  // Nothing to open yet: still asking, or an account no school has linked and no exam student uses.
+  const waiting = (me === undefined || account.students.length === 0) && !prep;
+  return {
+    home: usesSchool(me) ? "/app/today" : studentHref(student, "", "/app"),
+    tabs: waiting ? [] : TABS.map((x) => ({ key: x.key, label: x.label, icon: x.icon, href: studentHref(student, x.sub, x.chooser) })),
+    active: prep,
+    school: usesSchool(me) || account.students.length === 0,
+  };
+}
+
 const inExam = (path: string) => path.startsWith("/app/exam/") && !path.endsWith("/report");
 
 async function signOut() {
@@ -59,19 +95,19 @@ export function AppHeader() {
   const path = usePathname();
   const student = useCurrentStudent();
   const t = useT();
+  const { home, tabs, active, school } = useNav();
   if (inExam(path)) return null;
-  const active = tabFor(path);
   return (
     <header className="sticky top-0 z-30 bg-background/90 px-3 pb-2 pt-3 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-full bg-[#232323] px-2 text-[#fdf9f0]">
-        <a href={studentHref(student, "", "/app")} className="flex items-center gap-2 font-display text-lg" aria-label={t("nav.logoHome", { name: SITE_NAME })}>
+        <a href={home} className="flex items-center gap-2 font-display text-lg" aria-label={t("nav.logoHome", { name: t("common.brandBoth") })}>
           <Logo wordmark="sm" />
         </a>
         <nav aria-label={t("nav.main")} className="hidden items-center gap-1 text-sm font-medium md:flex">
-          {TABS.map((tab) => (
+          {tabs.map((tab) => (
             <a
               key={tab.key}
-              href={studentHref(student, tab.sub, tab.chooser)}
+              href={tab.href}
               aria-current={active === tab.key ? "page" : undefined}
               className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 ${active === tab.key ? "bg-primary text-primary-foreground" : "hover:bg-[#333]"}`}
             >
@@ -82,7 +118,7 @@ export function AppHeader() {
         </nav>
         <div className="flex items-center gap-1">
           {/* WCAG 2.2 SC 3.2.6: help in the same place on every signed-in screen. */}
-          <a href="/how-it-works" className="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-medium hover:bg-[#333]">
+          <a href={school ? "/help" : "/how-it-works"} className="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-medium hover:bg-[#333]">
             {t("nav.helpShort")}
           </a>
           <AccountMenu student={student} />
@@ -92,22 +128,17 @@ export function AppHeader() {
   );
 }
 
-/** Whether the signed-in person works at a school or is a linked parent (Rasikh WS3). */
-function useIsSchoolStaff(): boolean {
-  const [yes, setYes] = useState(false);
-  useEffect(() => {
-    schoolsApi.me().then((m) => setYes(staffSchools(m).size > 0 || m.children.length > 0), () => setYes(false));
-  }, []);
-  return yes;
-}
-
 /** Student switcher, course switcher and account links. <details> keeps it working without extra state. */
 function AccountMenu({ student }: { student: Student | null }) {
   const { me } = useMe();
   const t = useT();
   const others = me.students.filter((s) => s.consents.guardian_consent && s.id !== student?.id);
   const parent = me.account_type === "parent";
-  const school = useIsSchoolStaff();
+  const schoolMe = useSchoolMe();
+  const throughSchool = usesSchool(schoolMe);
+  const school = !!schoolMe && (staffSchools(schoolMe).size > 0 || schoolMe.children.length > 0 || schoolMe.memberships.some((m) => m.role === "authority_admin"));
+  // Someone who only uses Rasikh through a school has no exam account to manage or packages to buy.
+  const examPrep = me.students.length > 0;
   return (
     <details className="group relative [&_summary::-webkit-details-marker]:hidden">
       <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border-2 border-primary ps-1 pe-3 text-sm font-medium">
@@ -140,14 +171,18 @@ function AccountMenu({ student }: { student: Student | null }) {
               <a href={`/app/s/${student.id}/plan`} className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.studyPlan")}</a>
             </li>
           )}
-          <li>
-            <a href="/app" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">
-              {parent ? t("nav.yourFamily") : t("nav.accountSettings")}
-            </a>
-          </li>
-          <li>
-            <a href="/app/packages" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.packages")}</a>
-          </li>
+          {examPrep && (
+            <>
+              <li>
+                <a href="/app" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">
+                  {throughSchool ? t("schoolNav.examPrep") : parent ? t("nav.yourFamily") : t("nav.accountSettings")}
+                </a>
+              </li>
+              <li>
+                <a href="/app/packages" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.packages")}</a>
+              </li>
+            </>
+          )}
           <li>
             <a href="/app/account" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.security")}</a>
           </li>
@@ -166,7 +201,7 @@ function AccountMenu({ student }: { student: Student | null }) {
             </li>
           )}
           <li>
-            <a href="/how-it-works" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.help", { name: SITE_NAME })}</a>
+            <a href={throughSchool || me.students.length === 0 ? "/help" : "/how-it-works"} className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.help", { name: t("common.brand") })}</a>
           </li>
           <InstallMenuItem />
           <li>
@@ -248,23 +283,22 @@ function CourseSwitcher({ student }: { student: Student }) {
   );
 }
 
-/** Phone bottom bar with the same four tabs. */
+/** Phone bottom bar with the same tabs. */
 export function TabBar() {
   const path = usePathname();
-  const student = useCurrentStudent();
   const t = useT();
-  if (inExam(path)) return null;
-  const active = tabFor(path);
+  const { tabs, active } = useNav();
+  if (inExam(path) || tabs.length === 0) return null;
   return (
     <nav
       aria-label={t("nav.tabs")}
       className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-xl rounded-full bg-[#232323] p-1.5 md:hidden"
     >
       <ul className="flex items-center justify-between gap-0.5">
-        {TABS.map(({ key, label, icon: Icon, sub, chooser }) => (
+        {tabs.map(({ key, label, icon: Icon, href }) => (
           <li key={key} className="flex-1">
             <a
-              href={studentHref(student, sub, chooser)}
+              href={href}
               aria-current={active === key ? "page" : undefined}
               className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[11px] font-medium transition-colors ${active === key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-heading"}`}
             >
@@ -309,7 +343,7 @@ export function PageTitle({ eyebrow, back, title, children }: {
   title: string;
   children?: React.ReactNode;
 }) {
-  // Each page names its browser tab ("Practice | Examutor"), so several open tabs can be told apart.
+  // Each page names its browser tab ("Practice | Rasikh"), so several open tabs can be told apart.
   useTabTitle(title);
   return (
     <div className="flex flex-col gap-2">

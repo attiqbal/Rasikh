@@ -7,7 +7,7 @@ import {
 } from "@/lib/calc";
 import { useT } from "@/components/i18n-provider";
 
-// Examutor's own calculator. It is the backup for Desmos (see calculator.tsx) and needs no key,
+// Rasikh's own calculator. It is the backup for Desmos (see calculator.tsx) and needs no key,
 // no script and no network. Two views over the same list of lines, like Desmos: "Calculator"
 // shows each line's answer, "Graph" draws every line that has x or y in it.
 

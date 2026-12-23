@@ -11,7 +11,9 @@
     "homeOf": "{name} home",
     "backToSite": "Back to the {name} website",
     "loading": "Loading…",
-    "minutes": "{n} min"
+    "minutes": "{n} min",
+    "brand": "Rasikh",
+    "brandBoth": "راسخ Rasikh"
   },
   "nav": {
     "helpShort": "Help",
@@ -60,12 +62,16 @@
   "signUp": {
     "paths": {
       "learner": {
-        "title": "I want to study",
-        "body": "For learners aged 18 or older. You go straight to lessons, practice and mocks."
+        "title": "I am preparing for an exam",
+        "body": "SAT, GRE or GMAT, for learners aged 18 or older. You go straight to lessons, practice and mocks."
       },
       "parent": {
-        "title": "I'm a parent or guardian",
+        "title": "My child is preparing for an exam",
         "body": "Add your children (13 or older), follow each one's progress and choose their plans."
+      },
+      "school": {
+        "title": "I am with a school",
+        "body": "For parents, teachers and school leaders. Use the email your school has for you."
       }
     },
     "startFree": "Start free",
@@ -104,7 +110,12 @@
     "sendLink": "Send them the link",
     "ageLimit": "{name} is for learners aged 13 and older.",
     "back": "Back",
-    "haveAccount": "Already have an account?"
+    "haveAccount": "Already have an account?",
+    "createSchool": "Create your account",
+    "schoolIntro": "Your school then links this email to your child or your classes. Pupils do not sign up: they use the username their school gave them.",
+    "thenSchool": "Then ask your school to link this email address.",
+    "titleNew": "Create an account",
+    "pupilLink": "Pupil sign-in"
   },
   "question": {
     "readingTools": "Reading tools",
@@ -245,7 +256,48 @@
     "openLesson": "Open the lesson",
     "lessonAndVideo": "Open the lesson and 1 video",
     "lessonAndVideos": "Open the lesson and {n} videos",
-    "openSkillMap": "Open skill map"
+    "openSkillMap": "Open skill map",
+    "eyebrow": "For schools in Qatar",
+    "title": "Learning that {word}",
+    "titleWord": "takes root",
+    "intro": "Lessons, practice, supervised checks and clear reports in one place, in Arabic and English. Teachers lead, families follow along, and every pupil can see their next step.",
+    "signIn": "Staff and families: sign in",
+    "pupilSignIn": "Pupils: sign in",
+    "whoTitle": "What each person gets",
+    "whoEyebrow": "One school, one place",
+    "pupils": {
+      "title": "Pupils",
+      "body": "A calm page for today, practice that adjusts to each answer, feedback in plain words, and someone to turn to when something is wrong."
+    },
+    "teachers": {
+      "title": "Teachers",
+      "body": "Lessons, tasks, marking and groups for each class. AI can draft; the teacher decides what is sent, and whether pupils may use AI at all."
+    },
+    "families": {
+      "title": "Families",
+      "body": "What the child is learning this week, how to help at home, notices to sign, and messages with the teacher."
+    },
+    "leaders": {
+      "title": "School leaders",
+      "body": "Progress against the national standards from supervised checks only, support plans, attendance, and the evidence a school review asks for."
+    },
+    "promiseEyebrow": "What does not change",
+    "promiseTitle": "Our promises",
+    "promise": {
+      "rank": "No pupil is ever ranked. There are no leaderboards, and no school can switch them on.",
+      "marks": "Reported scores follow fixed, checked rules, never an AI's opinion.",
+      "practice": "Practice is for learning. Only supervised checks count in reports.",
+      "wellbeing": "What a child says about their wellbeing never leaves the school."
+    },
+    "joinTitle": "How to get in",
+    "joinEyebrow": "Your school opens the door",
+    "join": {
+      "pupil": "Pupils use the username and secret their school gave them. No email is needed.",
+      "family": "Parents make an account with the email the school holds, then the school links it to the child.",
+      "staff": "Staff make an account with their school email, then a school administrator adds them.",
+      "cta": "Create an account",
+      "help": "More help"
+    }
   },
   "tutor": {
     "hintOf": "Hint {n} of 3",
@@ -1216,7 +1268,13 @@
     "saved": "Saved",
     "dateFailed": "Could not save the date.",
     "examDate": "Exam date",
-    "examDateHelp": "Optional. When you know the day of the real exam, add it here and we email you a few days after it to ask how it went."
+    "examDateHelp": "Optional. When you know the day of the real exam, add it here and we email you a few days after it to ask how it went.",
+    "waitTitle": "Waiting for your school",
+    "waitBody": "Your account is ready. Give your school the email below. Once the school links it, your child or your classes appear here.",
+    "waitCheck": "Check again",
+    "prepTitle": "Preparing for the SAT, GRE or GMAT?",
+    "prepBody": "Exam preparation is separate from school. Add a child aged 13 or older, or study yourself.",
+    "welcomeTitle": "Welcome"
   },
   "account": {
     "intro": "Change your password or the email you sign in with. Students and children are looked after from your family page.",
@@ -1780,7 +1838,7 @@
       "allLegal": "All legal documents"
     },
     "tagline": "Online testing and tuition.",
-    "operator": "{site} is a trading name of {name}, a company registered in England and Wales (company number {number}).",
+    "operator": "{site} is run by {name}, a company registered in England and Wales (company number {number}).",
     "original": "Practice content is original.",
     "disclaimer": "SAT is a trademark registered by the College Board, GRE is a registered trademark of ETS and GMAT is a trademark of GMAC. None of them is affiliated with or endorses {site}. Mock results are {site} estimates, not official scores.",
     "cta": {
@@ -1812,7 +1870,12 @@
     "intro": "{site} is run by a small team. Email is the way to reach us, and every message is read.",
     "whoEyebrow": "Who to write to",
     "need": "What do you need?",
-    "operator": "{site} is a trading name of {name}, registered in England and Wales (company number {number}), 20 Wenlock Road, London N1 7GU."
+    "operator": "{site} is run by {name}, registered in England and Wales (company number {number}), 20 Wenlock Road, London N1 7GU.",
+    "school": {
+      "title": "Your school account",
+      "body": "Your school holds the accounts of its pupils, families and staff, so it can fix sign-in and links fastest. The {help} says who to ask.",
+      "help": "help page"
+    }
   },
   "legal": {
     "title": "The small print, in plain words",
@@ -5146,6 +5209,63 @@
       "back": "Back to my child",
       "none": "Ask the school office for the student protection officer.",
       "callNow": "If a child is in danger now, call the police first."
+    }
+  },
+  "schoolNav": {
+    "today": "Today",
+    "school": "School",
+    "timetable": "Timetable",
+    "messages": "Messages",
+    "learning": "My learning",
+    "help": "I need help",
+    "child": "My child",
+    "children": "My children",
+    "notices": "Notices",
+    "examPrep": "Exam preparation"
+  },
+  "schoolSite": {
+    "tagline": "Learning that takes root, for schools in Qatar.",
+    "help": "Help",
+    "examPrep": "Exam preparation (SAT, GRE, GMAT)",
+    "app": "Open Rasikh",
+    "pupils": "Pupils"
+  },
+  "help": {
+    "metaTitle": "Help",
+    "eyebrow": "Help",
+    "title": "Who can {word}",
+    "titleWord": "help you",
+    "intro": "Most answers are at your school, because the school holds the accounts. Find your case below.",
+    "what": "What do you need?",
+    "whatEyebrow": "Find your case",
+    "pupilSignIn": {
+      "title": "I am a pupil and cannot sign in",
+      "body": "Ask your teacher. They can give you a new secret in a minute. Use the pupil sign-in page, not the one for adults."
+    },
+    "worry": {
+      "title": "Something is worrying me or a child",
+      "body": "Pupils: sign in and press I need help. Families: open your child's page, then “{safety}”. In danger now, call 999."
+    },
+    "parent": {
+      "title": "I am a parent and cannot see my child",
+      "body": "Give the school office the email you sign in with. Only the school can link a parent to a child, so that nobody else can."
+    },
+    "staff": {
+      "title": "I am a teacher and cannot see my classes",
+      "body": "Ask your school administrator to add the email you sign in with and give you your classes."
+    },
+    "password": {
+      "title": "I forgot my password",
+      "body": "Adults can {reset}. We email a link that works for one hour.",
+      "reset": "choose a new one"
+    },
+    "privacy": {
+      "title": "I want to see or correct our data",
+      "body": "Sign in and open Privacy. For a school pupil, the school decides, and the request goes to it."
+    },
+    "wrong": {
+      "title": "Something is broken",
+      "body": "Write to {email} and say what you were doing and what you saw. Please leave out pupils' names."
     }
   }
 }

@@ -1,4 +1,4 @@
-// Examutor's financial calculator engine for the CFA courses. Pure code, no DOM, no network.
+// Rasikh's financial calculator engine for the CFA courses. Pure code, no DOM, no network.
 // Worksheets: time value of money, cash flows (NPV, IRR, NFV, payback), amortisation, bonds,
 // depreciation, statistics, interest conversion and dates. The layout and look are our own; the
 // worksheet names follow the standard finance ones. Correctness is checked in fincalc.test.ts

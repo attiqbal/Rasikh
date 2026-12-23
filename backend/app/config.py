@@ -25,13 +25,13 @@ class Settings(BaseSettings):
 
     # Email: "console" prints to the log (development); "postmark" or "resend" sends for real.
     email_provider: str = "console"
-    email_from: str = "Examutor <no-reply@examutor.com>"
+    email_from: str = "Rasikh <no-reply@examutor.com>"
     # Footer details printed in every email. Contact addresses default to the published ones; the
     # postal address stays empty (and is left out) until Atif supplies it. The
     # terms and privacy links are left out until those web pages exist. See docs/product/EMAILS.md.
     support_email: str = "support@examutor.com"
     privacy_email: str = "privacy@examutor.com"
-    legal_entity: str = "Maiz AI Ltd"  # Examutor is its trading name
+    legal_entity: str = "Maiz AI Ltd"  # the company that runs Rasikh
     company_number: str = "17579512"  # Companies House, England and Wales
     legal_address: str = "20 Wenlock Road, London, N1 7GU, England"  # registered office
     terms_url: str = ""  # empty: <public_base_url>/legal/terms, the site's own page

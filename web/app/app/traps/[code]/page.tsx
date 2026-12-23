@@ -11,7 +11,6 @@ import { skillName } from "@/lib/catalogue";
 import { useCurrentStudent } from "@/lib/current-student";
 import { useT } from "@/components/i18n-provider";
 import { sectionName } from "@/lib/sections";
-import { SITE_NAME } from "@/lib/site";
 
 // One trap: what it is, how it fools you, the checklist that keeps you safe, and examples.
 export default function TrapDetail({ params }: { params: Promise<{ code: string }> }) {
@@ -107,7 +106,7 @@ export default function TrapDetail({ params }: { params: Promise<{ code: string 
           </ul>
         </Card>
       )}
-      <p className="text-xs text-muted-foreground">{t("trap.original", { name: SITE_NAME })}</p>
+      <p className="text-xs text-muted-foreground">{t("trap.original", { name: t("common.brand") })}</p>
     </div>
   );
 }

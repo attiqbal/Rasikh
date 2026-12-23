@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { BlockView, Inline } from "@/components/blog-view";
 import { EXAM_LABEL, readMinutes } from "@/lib/blog";
 import { POSTS, getPost, postHref, relatedPosts } from "@/lib/blog-data";
-import { SITE_NAME, blogMeta, blogPostJsonLd, breadcrumbJsonLd } from "@/lib/site";
+import { blogMeta, blogPostJsonLd, breadcrumbJsonLd } from "@/lib/site";
 import { getLocale, getT } from "@/lib/i18n-server";
 import { richT } from "@/components/rich-t";
 
@@ -38,7 +38,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </nav>
         <h1 className="mt-4 font-display text-4xl leading-[0.95] text-heading md:text-6xl">{post.title}</h1>
         <p className="mt-4 text-sm text-muted-foreground">
-          {t("blog.by", { site: SITE_NAME })} · {richT(t("blog.updated"), { date: <time dateTime={post.updated}>{fmt(post.updated, locale)}</time> })} · {t("blog.minRead", { n: readMinutes(post) })} · {t("blog.for", { who: post.audience })}
+          {t("blog.by", { site: t("common.brand") })} · {richT(t("blog.updated"), { date: <time dateTime={post.updated}>{fmt(post.updated, locale)}</time> })} · {t("blog.minRead", { n: readMinutes(post) })} · {t("blog.for", { who: post.audience })}
         </p>
 
         <aside aria-labelledby="key-points" className="mt-8 rounded-[var(--radius-lg)] bg-card p-6">
@@ -80,7 +80,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="mt-5 flex justify-center"><PrimaryButton href={post.cta.href}>{post.cta.label}</PrimaryButton></div>
         </div>
 
-        <p className="mt-10 text-xs leading-relaxed text-muted-foreground">{t("site.disclaimer", { site: SITE_NAME })}</p>
+        <p className="mt-10 text-xs leading-relaxed text-muted-foreground">{t("site.disclaimer", { site: t("common.brand") })}</p>
       </article>
       <ClosingCta />
     </SitePage>

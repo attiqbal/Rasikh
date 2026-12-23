@@ -37,7 +37,7 @@ export const post: BlogPost = {
     { t: "p", text: "Rereading an explanation feels productive, but it is passive. After a few days, solve the same question again from scratch, without looking. If you get it right, push the next retry further out. If you get it wrong, the rule needs work. This is the idea behind spaced practice, and it is why flashcards and repeated sets help." },
     { t: "h2", text: "Review the log weekly" },
     { t: "p", text: "Count the causes. If half your misses are careless slips, the next week should include a checking routine, not new topics. If one skill appears five times, that is your top priority. Plans that follow from your own data beat plans that follow a generic order." },
-    { t: "p", text: "A spreadsheet or a notebook works. Examutor does this automatically: missed questions become flashcards that return until you get them right, and the skill map and traps pages show your patterns. But the method works without any software." },
+    { t: "p", text: "A spreadsheet or a notebook works. Rasikh does this automatically: missed questions become flashcards that return until you get them right, and the skill map and traps pages show your patterns. But the method works without any software." },
     { t: "p", text: "Put the habit to use on a specific section: [SAT Math habits](/blog/sat-math-mistakes) and [SAT grammar traps](/blog/sat-reading-writing-mistakes) are good places to start." },
   ],
   sources: [],

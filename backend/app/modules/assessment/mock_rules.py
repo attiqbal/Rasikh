@@ -86,9 +86,9 @@ def _break_text(exam: str, mock: bool, names: dict[str, str]) -> str:
 def _finish_note(exam: str) -> str:
     short = exams.get(exam).short
     if exam == "sat":
-        return ("On the real SAT you cannot end a module before the timer runs out. Examutor "
+        return ("On the real SAT you cannot end a module before the timer runs out. Rasikh "
                 "lets you, so you can move faster through practice.")
-    return (f"The real {short} may not let you end a timed part early. Examutor does, so you "
+    return (f"The real {short} may not let you end a timed part early. Rasikh does, so you "
             "can move faster through practice.")
 
 
@@ -109,7 +109,7 @@ def build(exam: str, mode: str) -> dict[str, Any]:
                      "when you plan for test day."))
     elif exam.startswith("cfa"):
         calc_a = ("The real exam allows two financial calculators: the TI BA II Plus and the "
-                  "HP 12C. Examutor does not put a calculator on this screen; bring your own "
+                  "HP 12C. Rasikh does not put a calculator on this screen; bring your own "
                   "model and practise with it.")
     else:
         calc_a = "This test has no on-screen calculator."
@@ -119,7 +119,7 @@ def build(exam: str, mode: str) -> dict[str, Any]:
         tools_a += (" Select some text and tap Highlight selection to highlight it. The Line "
                     "reader helps you keep your place.")
     else:
-        tools_a += (" Examutor also gives you highlighting and a line reader as study aids; "
+        tools_a += (" Rasikh also gives you highlighting and a line reader as study aids; "
                     f"the real {short} may not have them.")
     faq = [
         {"topic": "timing", "q": "How does the timer work?",

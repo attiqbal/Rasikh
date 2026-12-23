@@ -59,10 +59,10 @@ def _days(n: int) -> str:
 
 def verify_email(ctx: MailContext, *, link: str, hours_valid: int = 48) -> Spec:
     return Spec(
-        kind="verify_email", subject="Confirm your Examutor email", category="account",
+        kind="verify_email", subject="Confirm your Rasikh email", category="account",
         icon="mail", preheader="One tap to finish creating your account.",
         heading="Confirm your email", greeting="Hello,",
-        paragraphs=("Thank you for creating an Examutor account. Please confirm that this is your "
+        paragraphs=("Thank you for creating a Rasikh account. Please confirm that this is your "
                     "email address to finish setting it up.",),
         button=Button("Confirm my email", link),
         after=(f"This link works once and expires in {hours_valid} hours. If you did not create "
@@ -74,30 +74,37 @@ def welcome(ctx: MailContext, *, name: str, exam: ExamInfo | None, link: str,
             is_parent: bool = False) -> Spec:
     exam_name = exam.name if exam else "your exam"
     if is_parent:
-        first = ("Add your child from the family page. We will email you to confirm consent "
-                 "before they can save any progress.")
+        # A parent or teacher here through a school, or a parent of an exam student: we cannot tell
+        # yet, so the school comes first and exam preparation second.
+        first = ("If your school uses Rasikh, give it this email address. Your child or your "
+                 "classes appear once the school links it.")
+        steps = ("Ask your school to link this email address, if it has not already.",
+                 "Open Rasikh to see your child's week, or your classes.",
+                 "Preparing for the SAT, GRE or GMAT instead? Add your child from the first page. "
+                 "We will email you to confirm consent before they can save any progress.")
+        after: tuple[str, ...] = ()
     else:
         first = (f"Take the short starting check for {exam_name}. It shows which skills to work "
                  "on first and builds your study plan.")
+        steps = ("Do the starting check.", "Learn each skill with a short lesson "
+                 "and video, then practise it.", "Sit a timed mock exam when you feel ready. The "
+                 "clock runs on our server, as in the real test.")
+        after = ("Lessons, practice questions, flashcards and the built-in tutor are free.",)
     return Spec(
-        kind="welcome", subject="Welcome to Examutor", category="account", icon="spark",
+        kind="welcome", subject="Welcome to Rasikh", category="account", icon="spark",
         preheader="Your account is ready. Here is where to start.",
-        heading="Welcome to Examutor", greeting=_hi(name), exam=exam,
+        heading="Welcome to Rasikh", greeting=_hi(name), exam=exam,
         paragraphs=("Your email is confirmed and your account is ready.", first),
-        steps=("Do the starting check or add a student.", "Learn each skill with a short lesson "
-               "and video, then practise it.", "Sit a timed mock exam when you feel ready. The "
-               "clock runs on our server, as in the real test."),
-        button=Button("Open Examutor", link),
-        after=("Lessons, practice questions, flashcards and the built-in tutor are free.",),
+        steps=steps, button=Button("Open Rasikh", link), after=after,
     )
 
 
 def reset_password(ctx: MailContext, *, link: str, minutes_valid: int = 60) -> Spec:
     return Spec(
-        kind="reset_password", subject="Reset your Examutor password", category="security",
+        kind="reset_password", subject="Reset your Rasikh password", category="security",
         icon="key", preheader="Choose a new password. The link works for one hour.",
         heading="Reset your password", greeting="Hello,",
-        paragraphs=("We received a request to reset the password for your Examutor account. "
+        paragraphs=("We received a request to reset the password for your Rasikh account. "
                     "Use the button below to choose a new one.",),
         button=Button("Choose a new password", link),
         note=("Did not ask for this?", f"Ignore this email. The link works once and expires in "
@@ -107,10 +114,10 @@ def reset_password(ctx: MailContext, *, link: str, minutes_valid: int = 60) -> S
 
 def password_changed(ctx: MailContext, *, when: str) -> Spec:
     return Spec(
-        kind="password_changed", subject="Your Examutor password was changed",
+        kind="password_changed", subject="Your Rasikh password was changed",
         category="security", icon="shield", preheader="If this was not you, act now.",
         heading="Your password was changed", greeting="Hello,",
-        paragraphs=("The password for your Examutor account was changed. You have been signed "
+        paragraphs=("The password for your Rasikh account was changed. You have been signed "
                     "out on other devices.",),
         facts=(("When", when),),
         button=Button("Reset my password", ctx.url("/reset-password")),
@@ -122,10 +129,10 @@ def password_changed(ctx: MailContext, *, when: str) -> Spec:
 def account_exists(ctx: MailContext, *, closed: bool = False) -> Spec:
     if closed:
         return Spec(
-            kind="account_exists", subject="Your Examutor account is closed",
+            kind="account_exists", subject="Your Rasikh account is closed",
             category="security", icon="lock", preheader="Someone tried to sign up with your email.",
             heading="This account is closed", greeting="Hello,",
-            paragraphs=("Someone tried to create an Examutor account with this email address. "
+            paragraphs=("Someone tried to create a Rasikh account with this email address. "
                         "An account with this email was closed. For 14 days after closing its "
                         "data is still there, and we can reopen it.",),
             note=("Want it back?", f"Write to {ctx.brand.support_email} from this email "
@@ -134,10 +141,10 @@ def account_exists(ctx: MailContext, *, closed: bool = False) -> Spec:
             after=("If it was not you, you can ignore this message.",),
         )
     return Spec(
-        kind="account_exists", subject="You already have an Examutor account",
+        kind="account_exists", subject="You already have a Rasikh account",
         category="security", icon="lock", preheader="Someone tried to sign up with your email.",
         heading="You already have an account", greeting="Hello,",
-        paragraphs=("Someone tried to create an Examutor account with this email address, but "
+        paragraphs=("Someone tried to create a Rasikh account with this email address, but "
                     "an account already exists. If it was you, sign in, or reset your password "
                     "if you have forgotten it.",),
         button=Button("Sign in", ctx.url("/sign-in")),
@@ -148,10 +155,10 @@ def account_exists(ctx: MailContext, *, closed: bool = False) -> Spec:
 
 def email_change(ctx: MailContext, *, link: str, hours_valid: int = 24) -> Spec:
     return Spec(
-        kind="email_change", subject="Confirm your new Examutor email",
+        kind="email_change", subject="Confirm your new Rasikh email",
         category="security", icon="mail", preheader="One tap to make this your sign-in email.",
         heading="Confirm your new email", greeting="Hello,",
-        paragraphs=("You asked to use this address to sign in to Examutor. Use the button "
+        paragraphs=("You asked to use this address to sign in to Rasikh. Use the button "
                     "below to confirm it. Until you do, your old email keeps working.",),
         facts=(("Link valid for", f"{hours_valid} hours"),),
         button=Button("Confirm this email", link),
@@ -161,10 +168,10 @@ def email_change(ctx: MailContext, *, link: str, hours_valid: int = 24) -> Spec:
 
 def email_changed(ctx: MailContext, *, when: str) -> Spec:
     return Spec(
-        kind="email_changed", subject="The email on your Examutor account was changed",
+        kind="email_changed", subject="The email on your Rasikh account was changed",
         category="security", icon="shield", preheader="If this was not you, act now.",
         heading="Your sign-in email was changed", greeting="Hello,",
-        paragraphs=("The sign-in email of your Examutor account was changed. This address no "
+        paragraphs=("The sign-in email of your Rasikh account was changed. This address no "
                     "longer signs in. You have been signed out on every device.",),
         facts=(("When", when),),
         note=("Was this not you?", f"Write to {ctx.brand.support_email} straight away so we "
@@ -183,10 +190,10 @@ def guardian_consent(ctx: MailContext, *, student: str, link: str, days_valid: i
         category="account", icon="family", exam=exam,
         preheader=f"{s} cannot save progress until you confirm.",
         heading="Confirm consent for your student", greeting="Hello,",
-        paragraphs=(f"You added {s} to Examutor. Because they are under 18, we need a parent "
+        paragraphs=(f"You added {s} to Rasikh. Because they are under 18, we need a parent "
                     "or guardian to review what we collect and confirm consent before they can "
                     "save any progress.",
-                    "Examutor keeps a nickname, a login, and the answers and results from "
+                    "Rasikh keeps a nickname, a login, and the answers and results from "
                     "practice. We do not sell personal information, show ads, or ask for an "
                     "official score, school, phone number or location."),
         facts=(("Student", s), ("Link valid for", _days(days_valid))),
@@ -222,7 +229,7 @@ def guardian_consent_reminder(ctx: MailContext, *, student: str, link: str,
         category="account", icon="family",
         preheader="Without it the profile is removed in a few days.",
         heading="Please confirm consent", greeting="Hello,",
-        paragraphs=(f"You added {s} to Examutor, but we have not had your consent yet. Under 18s "
+        paragraphs=(f"You added {s} to Rasikh, but we have not had your consent yet. Under 18s "
                     "cannot save progress until a parent or guardian confirms. If nothing "
                     f"happens, we delete {s}'s pending profile automatically.",),
         facts=(("Student", s), ("New link valid for", _days(days_valid))),
@@ -236,13 +243,13 @@ def child_invite(ctx: MailContext, *, nickname: str, link: str, days_valid: int 
                  exam: ExamInfo | None = None) -> Spec:
     n = clean(nickname)
     return Spec(
-        kind="child_invite", subject="Your Examutor sign-in is ready", category="account",
+        kind="child_invite", subject="Your Rasikh sign-in is ready", category="account",
         icon="spark", exam=exam, preheader="Choose how you sign in.",
         heading="Your sign-in is ready", greeting=_hi(n),
-        paragraphs=(f"A parent or guardian set up Examutor for you as {n}. Open the link below "
+        paragraphs=(f"A parent or guardian set up Rasikh for you as {n}. Open the link below "
                     "to choose how you sign in: with a password, or with Continue with Google.",
                     "Your parent or guardian can see your progress and manage your account. "
-                    "Practice results are Examutor estimates, never official scores."),
+                    "Practice results are Rasikh estimates, never official scores."),
         facts=(("Link valid for", _days(days_valid)),),
         button=Button("Set up my sign-in", link),
         after=("If you were not expecting this, you can ignore it.",),
@@ -255,7 +262,7 @@ def child_joined(ctx: MailContext, *, student: str) -> Spec:
         kind="child_joined", subject=f"{s} has set up their sign-in", category="account",
         icon="check", preheader="Their account is ready.",
         heading=f"{s} is signed up", greeting="Hello,",
-        paragraphs=(f"{s} has chosen how to sign in to Examutor. You can follow their progress, "
+        paragraphs=(f"{s} has chosen how to sign in to Rasikh. You can follow their progress, "
                     "study plan and mock results from your family page.",),
         button=Button("Open the family page", ctx.url("/app")),
     )
@@ -264,18 +271,18 @@ def child_joined(ctx: MailContext, *, student: str) -> Spec:
 def account_handover(ctx: MailContext, *, student: str, is_guardian: bool) -> Spec:
     s = clean(student)
     if is_guardian:
-        paras = (f"{s} is now 18, so their Examutor account is theirs. You no longer manage "
+        paras = (f"{s} is now 18, so their Rasikh account is theirs. You no longer manage "
                  "their settings, and you can no longer see their progress.",)
         head, sub, hi = f"{s} now has their own account", f"{s}'s account is now theirs", _hi("")
     else:
-        paras = ("You are now 18, so your Examutor account is yours. Your parent or guardian "
+        paras = ("You are now 18, so your Rasikh account is yours. Your parent or guardian "
                  "no longer manages it or sees your progress, unless you chose to keep them "
                  "linked. You can review your settings and privacy choices at any time.",)
-        head, sub, hi = "Your account is now yours", "Your Examutor account is now yours", _hi(s)
+        head, sub, hi = "Your account is now yours", "Your Rasikh account is now yours", _hi(s)
     return Spec(
         kind="account_handover", subject=sub, category="account", icon="family",
         preheader="Guardian control has ended.", heading=head, greeting=hi, paragraphs=paras,
-        button=Button("Open Examutor", ctx.url("/app")),
+        button=Button("Open Rasikh", ctx.url("/app")),
     )
 
 
@@ -283,7 +290,7 @@ def turning_18(ctx: MailContext, *, student: str, is_guardian: bool, days: int =
     s = clean(student)
     who = f"{s} turns" if is_guardian else "You turn"
     return Spec(
-        kind="turning_18", subject="Your Examutor account is changing hands soon"
+        kind="turning_18", subject="Your Rasikh account is changing hands soon"
         if not is_guardian else f"{s} is turning 18",
         category="account", icon="family",
         preheader="At 18 the learner takes over their own account.",
@@ -316,7 +323,7 @@ def access_granted(ctx: MailContext, *, name: str, plan: str, ends: str, source:
 def purchase_receipt(ctx: MailContext, *, name: str, plan: str, amount: str, order_ref: str,
                      paid_on: str, ends: str, exam: ExamInfo | None = None) -> Spec:
     return Spec(
-        kind="purchase_receipt", subject=f"Your Examutor receipt ({order_ref})",
+        kind="purchase_receipt", subject=f"Your Rasikh receipt ({order_ref})",
         category="billing", icon="receipt", exam=exam,
         preheader=f"Thank you. {plan} is active until {ends}.",
         heading="Thank you for your purchase", greeting=_hi(name),
@@ -364,7 +371,7 @@ def order_needs_attention(ctx: MailContext, *, order_ref: str, reason: str, amou
         kind="order_needs_attention", subject=f"Order {order_ref} needs your attention",
         category="billing", icon="receipt", preheader="A payment arrived with no package given.",
         heading="A paid order needs fixing", greeting="Hello,",
-        paragraphs=("A customer paid, but Examutor could not give them the package by itself.",),
+        paragraphs=("A customer paid, but Rasikh could not give them the package by itself.",),
         facts=(("Order reference", order_ref), ("Amount", amount), ("Why", reason)),
         button=Button("Open Admin orders", ctx.url("/app/admin")),
         after=("In Admin, open Orders. You can give the package by hand or refund the payment.",),
@@ -376,7 +383,7 @@ def safety_alert(ctx: MailContext, *, student: str) -> Spec:
     message text is sent, only that it happened."""
     return Spec(
         kind="safety_alert", subject=f"Please check in with {clean(student)}",
-        category="security", icon="shield", preheader="A gentle heads-up from the Examutor tutor.",
+        category="security", icon="shield", preheader="A gentle heads-up from the Rasikh tutor.",
         heading="Please check in with your child", greeting="Hello,",
         paragraphs=(f"While using the study tutor, {clean(student)} wrote something that suggested "
                     "they may be having a hard time. The tutor replied kindly and pointed them to "
@@ -394,11 +401,11 @@ def safety_alert_notice(ctx: MailContext, *, students: str) -> Spec:
     """One-time notice to guardians who consented before the safety alert existed."""
     return Spec(
         kind="safety_alert_notice",
-        subject="A change to how the Examutor tutor looks after children",
+        subject="A change to how the Rasikh tutor looks after children",
         category="account", icon="shield",
         preheader="We will now tell you if the tutor shows a safety message.",
         heading="We will tell you if the tutor shows a safety message", greeting="Hello,",
-        paragraphs=(f"You added {clean(students)} to Examutor. If the study tutor ever shows them "
+        paragraphs=(f"You added {clean(students)} to Rasikh. If the study tutor ever shows them "
                     "its safety message, for example after they write about hurting themselves, we "
                     "will now email you so you can check in with them. The email will not include "
                     "what they wrote, and we send at most one a day.",
@@ -439,7 +446,7 @@ def mock_report_ready(ctx: MailContext, *, name: str, exam: ExamInfo, mock_name:
         heading="Your mock report is ready", greeting=_hi(name),
         paragraphs=(f"You finished {mock_name}. The report shows how many questions you got "
                     "right in each section and skill, the questions to review and what to "
-                    "practise next. Examutor does not give a score estimate yet, so the report "
+                    "practise next. Rasikh does not give a score estimate yet, so the report "
                     "shows exact counts only.",),
         button=Button("Open my report", link),
     )
@@ -456,7 +463,7 @@ def exam_feedback(ctx: MailContext, *, nickname: str, exam: ExamInfo, link: str)
                     "us how it went. It takes one tap, it is optional, and you can choose "
                     "\"prefer not to say\".",),
         button=Button("Tell us how it went", link),
-        after=("Your answer helps us check whether Examutor practice matches real results. It "
+        after=("Your answer helps us check whether Rasikh practice matches real results. It "
                "is never shown to anyone else and does not change your practice scores.",),
     )
 
@@ -466,10 +473,10 @@ def exam_feedback(ctx: MailContext, *, nickname: str, exam: ExamInfo, link: str)
 
 def data_export_ready(ctx: MailContext, *, link: str, hours_valid: int = 24) -> Spec:
     return Spec(
-        kind="data_export_ready", subject="Your Examutor data export is ready",
+        kind="data_export_ready", subject="Your Rasikh data export is ready",
         category="security", icon="download", preheader="Download it while the link is valid.",
         heading="Your data export is ready", greeting="Hello,",
-        paragraphs=("You asked for a copy of the data Examutor holds. It is ready to download "
+        paragraphs=("You asked for a copy of the data Rasikh holds. It is ready to download "
                     "after you sign in.",),
         facts=(("Link valid for", f"{hours_valid} hours"),),
         button=Button("Download my data", link),
@@ -481,7 +488,7 @@ def data_export_ready(ctx: MailContext, *, link: str, hours_valid: int = 24) -> 
 def deletion_requested(ctx: MailContext, *, link: str, subject_of: str = "your account",
                        days_to_delete: int = 30) -> Spec:
     return Spec(
-        kind="deletion_requested", subject="Confirm deleting your Examutor data",
+        kind="deletion_requested", subject="Confirm deleting your Rasikh data",
         category="security", icon="shield", preheader="Nothing is deleted until you confirm.",
         heading="Confirm deletion", greeting="Hello,",
         paragraphs=(f"We received a request to delete {subject_of} and its data. Nothing is "
@@ -497,9 +504,9 @@ def deletion_requested(ctx: MailContext, *, link: str, subject_of: str = "your a
 def account_closed(ctx: MailContext, *, delete_on: str, inactive: bool = False) -> Spec:
     why = ("This account has not been used for 24 months, so we have closed it, as our "
            "retention policy says." if inactive else
-           "As you asked, your Examutor account is closed. Nobody can sign in to it now.")
+           "As you asked, your Rasikh account is closed. Nobody can sign in to it now.")
     return Spec(
-        kind="account_closed", subject="Your Examutor account is closed",
+        kind="account_closed", subject="Your Rasikh account is closed",
         category="security", icon="shield",
         preheader=f"Its personal data is deleted on {delete_on}.",
         heading="Your account is closed", greeting="Hello,",
@@ -516,11 +523,11 @@ def account_closed(ctx: MailContext, *, delete_on: str, inactive: bool = False) 
 
 def inactivity_warning(ctx: MailContext, *, close_on: str) -> Spec:
     return Spec(
-        kind="inactivity_warning", subject="Your Examutor account closes soon unless you sign in",
+        kind="inactivity_warning", subject="Your Rasikh account closes soon unless you sign in",
         category="account", icon="shield",
         preheader=f"Sign in before {close_on} to keep it.",
         heading="Do you still want your account?", greeting="Hello,",
-        paragraphs=("Nobody has signed in to this Examutor account for almost two years. We "
+        paragraphs=("Nobody has signed in to this Rasikh account for almost two years. We "
                     "keep personal data only while an account is in use, so an account that "
                     "stays unused for 24 months is closed and its data deleted.",
                     f"To keep the account, sign in once before {close_on}. Nothing else is "
@@ -533,7 +540,7 @@ def inactivity_warning(ctx: MailContext, *, close_on: str) -> Spec:
 
 def deletion_complete(ctx: MailContext) -> Spec:
     return Spec(
-        kind="deletion_complete", subject="Your Examutor data has been deleted",
+        kind="deletion_complete", subject="Your Rasikh data has been deleted",
         category="security", icon="check", preheader="This is the last email we will send.",
         heading="Your data has been deleted", greeting="Hello,",
         paragraphs=("As requested, we have deleted the account and its personal data. Records "
@@ -546,8 +553,8 @@ def deletion_complete(ctx: MailContext) -> Spec:
 
 def support_reply(ctx: MailContext, *, name: str, case_ref: str, reply: str) -> Spec:
     return Spec(
-        kind="support_reply", subject=f"Re: your Examutor question ({case_ref})",
-        category="account", icon="chat", preheader="A reply from Examutor support.",
+        kind="support_reply", subject=f"Re: your Rasikh question ({case_ref})",
+        category="account", icon="chat", preheader="A reply from Rasikh support.",
         heading="A reply from support", greeting=_hi(name),
         paragraphs=tuple(p for p in reply.split("\n\n") if p.strip()),
         facts=(("Case", case_ref),),

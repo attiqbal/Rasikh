@@ -1,4 +1,4 @@
-// Thin client for the Examutor API. Every state-changing call carries the CSRF token and, where
+// Thin client for the Rasikh API. Every state-changing call carries the CSRF token and, where
 // the server requires one, an Idempotency-Key so a retry cannot repeat the action.
 
 const CSRF_KEY = "examutor.csrf";
@@ -36,7 +36,7 @@ export const csrf = {
  * A link cut short by an email app fails validation, which would otherwise read as a form error.
  */
 export function linkError(err: unknown): string {
-  if (!(err instanceof ApiError)) return "We could not reach Examutor. Check your connection and open the link again.";
+  if (!(err instanceof ApiError)) return "We could not reach Rasikh. Check your connection and open the link again.";
   if (err.status === 422 && Array.isArray(err.detail)) return "This link is incomplete. Open it again from the email, or copy the whole address.";
   return err.message;
 }

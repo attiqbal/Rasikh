@@ -129,7 +129,7 @@ export function lessonHref(studentId: string, skillId: string): string {
   return `/app/s/${studentId}/lessons/LESSON-${skillId}`;
 }
 
-/** The order Examutor teaches in: subjects, then units, foundations first (content/sat/learning_path.json). */
+/** The order Rasikh teaches in: subjects, then units, foundations first (content/sat/learning_path.json). */
 export const learningPath: LearningPath = catalogue.path;
 /** Hand-built paths of the other live courses, by exam id. */
 export const coursePaths: Record<string, LearningPath> = catalogue.paths ?? {};

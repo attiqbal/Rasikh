@@ -11,13 +11,13 @@ export const generateStaticParams = () => POSTS.map((p) => ({ slug: p.slug }));
 export default async function PostImage({ params }: { params: Promise<{ slug: string }> }) {
   const post = getPost((await params).slug);
   const title = post?.title ?? "Study guides";
-  const tag = post ? EXAM_LABEL[post.exam] : "Examutor";
+  const tag = post ? EXAM_LABEL[post.exam] : "Rasikh";
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#141414", color: "#fdf9f0", padding: 72 }}>
-        <div style={{ display: "flex", fontSize: 34, fontWeight: 800, letterSpacing: -1 }}>EXAMUTOR · <span style={{ color: "#C7FF69", marginLeft: 12 }}>{tag.toUpperCase()}</span></div>
+        <div style={{ display: "flex", fontSize: 34, fontWeight: 800, letterSpacing: -1 }}>RASIKH · <span style={{ color: "#C7FF69", marginLeft: 12 }}>{tag.toUpperCase()}</span></div>
         <div style={{ display: "flex", fontSize: title.length > 60 ? 62 : 74, lineHeight: 1.05, letterSpacing: -2 }}>{title}</div>
-        <div style={{ display: "flex", fontSize: 26, color: "#A3A3A3" }}>Study guides · examutor.com</div>
+        <div style={{ display: "flex", fontSize: 26, color: "#A3A3A3" }}>Study guides</div>
       </div>
     ),
     size,

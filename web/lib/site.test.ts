@@ -23,7 +23,7 @@ test("structured data makes no ratings, reviews or official claims", () => {
   for (const key of ['"aggregateRating"', '"review"', '"reviews"', '"award"']) assert.ok(!all.includes(key), `found ${key}`);
   assert.ok(!/official (sat )?score(?!s\b)|official scores(?! )/i.test(all.replace(/not official scores/gi, "")), "official score claim");
   const course = courseJsonLd("sat");
-  assert.equal((course.provider as { name: string }).name, "Examutor");
+  assert.equal((course.provider as { name: string }).name, "Rasikh");
   assert.match(String(course.description), /not affiliated/);
   assert.throws(() => courseJsonLd("nope"));
 });
@@ -34,9 +34,9 @@ test("JSON-LD cannot close its script tag early", () => {
 
 test("llms.txt lists every public page, the disclaimer and the FAQ", () => {
   const txt = llmsTxt();
-  assert.ok(txt.startsWith("# Examutor\n\n> "));
+  assert.ok(txt.startsWith("# Rasikh\n\n> "));
   for (const p of PUBLIC_PAGES) assert.ok(txt.includes(`](${abs(p.path)})`), p.path);
-  assert.match(txt, /None of them is affiliated with or endorses Examutor/);
+  assert.match(txt, /None of them is affiliated with or endorses Rasikh/);
   assert.match(txt, /not official scores/);
   for (const f of FAQS) assert.ok(txt.includes(`### ${f.q}`));
   assert.ok(!/\/app\/s\//.test(txt));

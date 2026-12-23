@@ -49,9 +49,29 @@ test.describe("signed out", () => {
   // A visitor who has never signed in (a signed-in one is sent from the home page to the app).
   test.use({ storageState: { cookies: [], origins: [] } });
 
+  test("the front page is for schools, in Arabic too, and exam preparation is one link away", async ({ page, context }) => {
+    for (const path of ["/", "/help", "/contact", "/legal"]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.getByRole("contentinfo")).toBeVisible();
+      await accessible(page, path);
+    }
+    await page.goto("/");
+    await expect(page).toHaveTitle(/^Rasikh راسخ/);
+    await expect(page.getByRole("main").getByRole("link", { name: "Pupils: sign in" })).toHaveAttribute("href", "/pupil-sign-in");
+    await expect(page.getByRole("main")).not.toContainText(/SAT|GMAT|Examutor/);
+    await page.getByRole("contentinfo").getByRole("link", { name: /Exam preparation/ }).click();
+    await page.waitForURL("**/exam-prep");
+    await context.addCookies([{ name: "rasikh_locale", value: "ar", url: page.url() }]);
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("يترسّخ");
+    await accessible(page, "home in Arabic");
+  });
+
   test("signed-out pages have the site menu and footer", async ({ page }) => {
     for (const [path, heading] of [
-      ["/", /Test\. Learn/],
+      ["/exam-prep", /Test\. Learn/],
       ["/courses/sat", /Digital/],
       ["/how-it-works", /Test\. Learn/],
       ["/packages", /Packages/],
@@ -98,12 +118,12 @@ test.describe("signed out", () => {
     expect(sitemap).not.toContain("/app/");
     const llms = await request.get("/llms.txt");
     expect(llms.headers()["content-type"]).toContain("text/markdown");
-    expect(await llms.text()).toContain("None of them is affiliated with or endorses Examutor");
+    expect(await llms.text()).toContain("None of them is affiliated with or endorses Rasikh");
     await page.goto("/courses/sat");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/courses\/sat$/);
     await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2); // course + breadcrumb
-    // The home page is short: no prices or FAQ there any more; the FAQ lives on How it works.
-    await page.goto("/");
+    // The front page is short: no prices or FAQ there; the FAQ lives on How it works.
+    await page.goto("/exam-prep");
     await expect(page.locator("#packages, #faq")).toHaveCount(0);
     await page.goto("/how-it-works#faq");
     await expect(page.getByRole("heading", { name: "Good to know" })).toBeVisible();
@@ -246,11 +266,11 @@ test("finish a lesson and ask the tutor a question", async ({ page }) => {
 
   const cont = page.getByRole("button", { name: /Continue|Finish lesson/, disabled: false });
   const reveal = page.getByRole("button", { name: /Show (first|next) step/ });
-  for (let i = 0; i < 40 && !(await page.getByText("Lesson done").count()); i++) {
+  for (let i = 0; i < 80 && !(await page.getByText("Lesson done").count()); i++) {
     if (await reveal.count()) await reveal.first().click();
     else if (await page.getByRole("button", { name: "Check answer" }).count()) await answerQuestion(page);
     // A new block can replace the one just finished between the check and the click; try again.
-    else if (await cont.count()) await cont.first().click({ timeout: 2000 }).catch(() => undefined);
+    else if (await cont.count()) await cont.first().click({ timeout: 500 }).catch(() => undefined);
     else await page.waitForTimeout(150);
   }
   await expect(page.getByText("Lesson done")).toBeVisible();
@@ -282,7 +302,7 @@ test("ask the examiner during a mock", async ({ page }) => {
   const now = Date.now();
   const state = {
     id: "e2e-exam", mode: "mock", status: "in_progress", server_now: new Date(now).toISOString(),
-    label: "Examutor simulation; not an official SAT score",
+    label: "Rasikh simulation; not an official SAT score",
     rules: { exam: "SAT", unit: "Module", calculator_sections: ["math"], finish_note: null, faq: [
       { topic: "questions", q: "Can you help me with a question?", a: "No. Just like on test day, the examiner can't explain, hint at or check any question." },
     ] },
@@ -324,11 +344,15 @@ test.describe("sign-up as a visitor", () => {
   // A signed-in person is sent on to the study area, so the choice is only seen signed out.
   test.use({ storageState: { cookies: [], origins: [] } });
 
-test("sign-up offers two paths and the courses page lists the exams", async ({ page }) => {
+test("sign-up asks school or exam first, and the courses page lists the exams", async ({ page }) => {
   await page.goto("/sign-up");
-  await expect(page.getByRole("button", { name: /I want to study/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /I am preparing for an exam/ })).toBeVisible();
   await accessible(page, "sign-up choice");
-  await page.getByRole("button", { name: /parent or guardian/ }).click();
+  await page.getByRole("button", { name: /I am with a school/ }).click();
+  await expect(page.getByText(/Your school then links this email/)).toBeVisible();
+  await expect(page.getByLabel(/test|exam|course/i)).toHaveCount(0);
+  await page.goto("/sign-up");
+  await page.getByRole("button", { name: /My child is preparing/ }).click();
   await expect(page.getByRole("heading", { name: /parent account/i })).toBeVisible();
   await page.goto("/sign-up?as=learner");
   await expect(page.getByLabel("What should we call you?")).toBeVisible();
@@ -352,7 +376,7 @@ test("the built-in calculator works in a Math module", async ({ page }) => {
   const now = Date.now();
   const state = {
     id: "e2e-calc", mode: "mock", status: "in_progress", server_now: new Date(now).toISOString(),
-    label: "Examutor simulation; not an official SAT score",
+    label: "Rasikh simulation; not an official SAT score",
     rules: { exam: "SAT", unit: "Module", calculator_sections: ["math"], finish_note: null, faq: [
       { topic: "questions", q: "Can you help me with a question?", a: "No. Just like on test day, the examiner can't explain, hint at or check any question." },
     ] },
@@ -425,7 +449,7 @@ test("the mock tab lists finished mocks and a report shows where the time went",
     ],
   } }));
   await page.route("**/api/v1/exams/m2/report", (r) => r.fulfill({ json: {
-    id: "m2", mode: "mock", label: "Examutor simulation; not an official SAT score", estimate: null,
+    id: "m2", mode: "mock", label: "Rasikh simulation; not an official SAT score", estimate: null,
     score_method_version: "raw-counts-v1", routing_policy_version: "routing-v1-fraction",
     counts: { sections, domains: {}, skills: { "MATH-ALG-01": { correct: 1, scored: 2 } } },
     pacing: { pace_version: "mock-pace-v1", timed: 2, sections: { math: {

@@ -450,7 +450,7 @@ class ExamService:
 
     @staticmethod
     def _label(attempt: ExamAttempt) -> str:
-        return f"Examutor simulation; not an official {exams.get(attempt.exam_code).short} score"
+        return f"Rasikh simulation; not an official {exams.get(attempt.exam_code).short} score"
 
     # ---- student actions --------------------------------------------------------------
     def view(self, user: User, attempt_id: UUID) -> dict[str, Any]:

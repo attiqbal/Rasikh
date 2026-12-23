@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { DISCLAIMER, pageMeta } from "@/lib/site";
 import { ClosingCta, PageHero, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
-export const metadata: Metadata = pageMeta("/about", "About Examutor: online test prep and tuition", "Examutor is made for the student who knew it, got it wrong anyway and wants to know why. Practice, lessons and mock exams for the SAT, GRE and GMAT.");
+export const metadata: Metadata = pageMeta("/about", "About Rasikh: online test prep and tuition", "Rasikh is made for the student who knew it, got it wrong anyway and wants to know why. Practice, lessons and mock exams for the SAT, GRE and GMAT.");
 
 const moments = [
   {
     title: "“I knew that!”",
-    body: "You did. You read the question too fast, solved for x when it asked for 2x, or picked the answer that sounded smart. That is not a lack of ability, it is a habit, and habits can be fixed. Examutor names yours and shows you when you dodge it.",
+    body: "You did. You read the question too fast, solved for x when it asked for 2x, or picked the answer that sounded smart. That is not a lack of ability, it is a habit, and habits can be fixed. Rasikh names yours and shows you when you dodge it.",
   },
   {
     title: "Stuck at 11pm",
@@ -26,7 +26,7 @@ const moments = [
 const promises = [
   "You can be wrong here. Nothing is judged, and every miss is just information.",
   "No ads and no selling your data, ever.",
-  "No copied test material. Every question and lesson is written for Examutor, developed from careful research and cross-examined by independent reviews.",
+  "No copied test material. Every question and lesson is written for Rasikh, developed from careful research and cross-examined by independent reviews.",
   "No score promises. Our mock score is an honest estimate, and we say so.",
 ];
 
@@ -36,7 +36,7 @@ export default function About() {
       <PageHero eyebrow="Why this exists" title={<>Made for the <span className="text-pulse">late-night</span> you</>}>
         <p>
           The one with a phone in one hand, a practice question that will not make sense, and a test that feels a long way
-          off and far too close at the same time. Examutor is built for that person.
+          off and far too close at the same time. Rasikh is built for that person.
         </p>
       </PageHero>
 
@@ -85,7 +85,7 @@ export default function About() {
         <div className="mx-auto max-w-3xl text-center">
           <SectionTitle id="now-title" eyebrow="Where we are">Early, on purpose</SectionTitle>
           <p className="mt-8 leading-relaxed text-foreground">
-            Examutor is open, and all the practice, lessons, videos and mocks are free. A paid plan adds a day-by-day schedule to your test date. The Digital SAT came first; the GRE and the GMAT
+            Rasikh is open, and all the practice, lessons, videos and mocks are free. A paid plan adds a day-by-day schedule to your test date. The Digital SAT came first; the GRE and the GMAT
             followed, and more exams come once each one is right. Our <a href="/packages" className="font-medium text-primary underline underline-offset-4">prices</a> and{" "}
             <a href="/legal" className="font-medium text-primary underline underline-offset-4">legal terms</a> are public.
           </p>

@@ -5,7 +5,6 @@ import { Hand, X } from "lucide-react";
 import { ApiError, newKey, post, type ExamRules } from "@/lib/api";
 import { Button } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
-import { SITE_NAME } from "@/lib/site";
 
 // "Ask examiner": the test-day "raise your hand". The examiner explains how the test works and
 // takes reports of problems. Like a real proctor it never helps with the questions themselves,
@@ -125,7 +124,7 @@ function Sheet({ examId, faq, onClose }: { examId: string; mock: boolean; faq: {
           {sent ? (
             <div role="status" className="flex flex-col gap-3 rounded-md border border-primary p-3">
               <p>
-                {t("examiner.sent", { name: SITE_NAME })}
+                {t("examiner.sent", { name: t("common.brand") })}
               </p>
               {removed && (
                 <p className="text-sm text-muted-foreground">{t("examiner.removed")}</p>

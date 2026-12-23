@@ -21,7 +21,7 @@ SCHOOL_SUFFIXES = (".sch.uk", ".sch.ae", ".sch.id", ".school.nz", ".schools.nsw.
 
 
 class TooYoung(ValueError):
-    """Under 13: Examutor cannot be used at all."""
+    """Under 13: exam preparation cannot be used at all. Schools have their own sign-in."""
 
 
 @dataclass(frozen=True)
@@ -47,7 +47,8 @@ def band_for(birth: date, today: date) -> str:
     """The age band for a birth date. Raises TooYoung under 13."""
     age = age_on(birth, today)
     if age < MIN_AGE:
-        raise TooYoung("Examutor is for students aged 13 and over.")
+        raise TooYoung("Exam preparation is for students aged 13 and over. "
+                       "Younger pupils sign in with the username their school gives them.")
     if age < 16:
         return "13-15"
     return "16-17" if age < ADULT_AGE else "18+"

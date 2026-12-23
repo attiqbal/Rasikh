@@ -156,7 +156,7 @@ def test_closing_needs_the_password_locks_the_family_and_is_erased_after_14_days
                         headers=csrf)
         assert r.status_code == 200 and r.json()["status"] == "closed"
         assert mail.sent[-1].to == "g@example.com"
-        assert mail.sent[-1].subject == "Your Examutor account is closed"
+        assert mail.sent[-1].subject == "Your Rasikh account is closed"
         # Everyone is signed out and nobody can sign in again.
         assert client.get("/api/v1/me").status_code == 401
         assert kid.get("/api/v1/me").status_code == 401
@@ -170,7 +170,7 @@ def test_closing_needs_the_password_locks_the_family_and_is_erased_after_14_days
     session.expire_all()
     assert session.get(StudentProfile, sid) is None
     assert session.scalar(select(func.count()).select_from(TutorInteraction)) == 0
-    assert mail.sent[-1].subject == "Your Examutor data has been deleted"
+    assert mail.sent[-1].subject == "Your Rasikh data has been deleted"
     emails = set(session.scalars(select(User.email)))
     assert all(e.endswith("@deleted.invalid") for e in emails) and len(emails) == 2
     assert all(u.password_hash is None and u.purged_at for u in session.scalars(select(User)))

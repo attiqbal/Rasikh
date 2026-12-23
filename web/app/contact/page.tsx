@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { OPERATOR, SITE_NAME, pageMeta } from "@/lib/site";
+import { OPERATOR, pageMeta } from "@/lib/site";
 import { getT } from "@/lib/i18n-server";
 import { richT } from "@/components/rich-t";
-import { ClosingCta, PageHero, SectionTitle, SitePage } from "@/components/marketing";
+import { PageHero, SectionTitle, SitePage } from "@/components/marketing";
 
-export const metadata: Metadata = pageMeta("/contact", "Contact Examutor", "How to reach Examutor support and the privacy team, and what to include in your message so we can help quickly.");
+export const metadata: Metadata = pageMeta("/contact", "Contact Rasikh", "How to reach Rasikh support and the privacy team, and what to include in your message so we can help quickly.");
 
 const link = "font-medium text-primary underline underline-offset-4";
 
@@ -12,6 +12,7 @@ export default async function Contact() {
   const t = await getT();
   const support = <a href="mailto:support@examutor.com" dir="ltr" className={link}>support@examutor.com</a>;
   const topics = [
+    { title: t("contact.school.title"), body: richT(t("contact.school.body"), { help: <a href="/help" className={link}>{t("contact.school.help")}</a> }) },
     { title: t("contact.account.title"), body: richT(t("contact.account.body"), { email: support }) },
     { title: t("contact.refund.title"), body: richT(t("contact.refund.body"), { email: support, terms: <a href="/legal/terms" className={link}>{t("site.footer.terms")}</a> }) },
     { title: t("contact.wrong.title"), body: t("contact.wrong.body") },
@@ -26,7 +27,7 @@ export default async function Contact() {
   return (
     <SitePage current="/contact">
       <PageHero eyebrow={t("contact.eyebrow")} title={richT(t("contact.title"), { person: <span className="text-pulse">{t("contact.person")}</span> })}>
-        <p>{t("contact.intro", { site: SITE_NAME })}</p>
+        <p>{t("contact.intro", { site: t("common.brand") })}</p>
       </PageHero>
       <section className="band-cream px-4 py-20 sm:px-6 md:py-28" aria-labelledby="topics-title">
         <div className="mx-auto max-w-4xl">
@@ -40,11 +41,10 @@ export default async function Contact() {
             ))}
           </ul>
           <p className="mt-10 text-center text-sm text-muted-foreground">
-            {t("contact.operator", { site: SITE_NAME, name: OPERATOR.name, number: OPERATOR.number })}
+            {t("contact.operator", { site: t("common.brand"), name: OPERATOR.name, number: OPERATOR.number })}
           </p>
         </div>
       </section>
-      <ClosingCta />
     </SitePage>
   );
 }

@@ -8,7 +8,6 @@ import { PageTitle } from "@/components/app-nav";
 import { Button, Card, ErrorNote, Field, PasswordField } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { richT } from "@/components/rich-t";
-import { SITE_NAME } from "@/lib/site";
 
 // "Privacy and data": everything the privacy policy says an account holder can do, in one place.
 // See and download what is held, change the optional consents, delete a student, close the
@@ -44,7 +43,7 @@ export default function PrivacyAndData() {
   return (
     <div className="flex flex-col gap-5">
       <PageTitle eyebrow={t("nav.account")} title={t("nav.privacy")}>
-        {t("privacy.intro", { name: SITE_NAME })}
+        {t("privacy.intro", { name: t("common.brand") })}
       </PageTitle>
 
       {mine.map((s) => (
@@ -248,7 +247,7 @@ function AccountData({ email, hasPassword, childLogin, staff }: { email: string;
     setError(null);
     setBusy(true);
     try {
-      await download("/account/export", "examutor-account-data.json");
+      await download("/account/export", "rasikh-account-data.json");
     } catch (err) {
       setError(problem(err, t("privacy.copyFailed")));
     } finally {
@@ -277,7 +276,7 @@ function AccountData({ email, hasPassword, childLogin, staff }: { email: string;
         <p className="text-muted-foreground">
           {t("privacy.closedBody", { date: closed.data_deleted_on_text, email, support: "support@examutor.com" })}
         </p>
-        <a href="/" className="font-medium text-primary underline underline-offset-4">{t("privacy.backHome", { name: SITE_NAME })}</a>
+        <a href="/" className="font-medium text-primary underline underline-offset-4">{t("privacy.backHome", { name: t("common.brand") })}</a>
       </Card>
     );
   }

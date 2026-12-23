@@ -76,7 +76,7 @@ test.describe("on an iPhone", () => {
     await page.goto("/app");
     await page.locator("header summary").click();
     await page.getByRole("button", { name: /Install the app/ }).click();
-    const dialog = page.getByRole("dialog", { name: "Install Examutor" });
+    const dialog = page.getByRole("dialog", { name: "Install Rasikh" });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText("Add to Home Screen")).toBeVisible();
     await accessible(page, "install guide");

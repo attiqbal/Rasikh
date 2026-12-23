@@ -11,15 +11,15 @@ from app.core.mail.layout import ExamInfo
 
 SAT = ExamInfo("sat", "Digital SAT", "SAT",
                "SAT is a trademark registered by the College Board, which is not affiliated with "
-               "Examutor.")
+               "Rasikh.")
 GRE = ExamInfo("gre", "GRE General Test", "GRE",
-               "GRE is a registered trademark of ETS, which is not affiliated with Examutor.")
+               "GRE is a registered trademark of ETS, which is not affiliated with Rasikh.")
 GMAT = ExamInfo("gmat", "GMAT Focus Edition", "GMAT",
-                "GMAT is a trademark of GMAC, which is not affiliated with Examutor.")
+                "GMAT is a trademark of GMAC, which is not affiliated with Rasikh.")
 CFA = ExamInfo("cfa-l1", "CFA Level I", "CFA L1",
                "CFA and Chartered Financial Analyst are registered trademarks owned by CFA "
                "Institute. CFA Institute does not endorse, promote or warrant the accuracy or "
-               "quality of Examutor.")
+               "quality of Rasikh.")
 
 LINK = "https://examutor.com/verify-email?token=SAMPLE-TOKEN-NOT-REAL"
 

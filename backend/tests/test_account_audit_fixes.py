@@ -211,7 +211,7 @@ def test_change_email_to_a_taken_address_looks_the_same(
     r = client.post("/api/v1/me/email", headers=csrf,
                     json={"new_email": "b@example.com", "password": GOOD})
     assert r.status_code == 202
-    assert "already have an Examutor account" in mail.sent[-1].subject
+    assert "already have a Rasikh account" in mail.sent[-1].subject
     assert mail.sent[-1].to == "b@example.com"
 
 

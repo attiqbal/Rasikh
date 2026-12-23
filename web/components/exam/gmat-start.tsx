@@ -6,7 +6,6 @@ import { ApiError, newKey, post, type ExamState } from "@/lib/api";
 import { sectionName } from "@/lib/sections";
 import { Button, Card, ErrorNote } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
-import { SITE_NAME } from "@/lib/site";
 
 const DEFAULT_ORDER = ["quantitative_reasoning", "verbal_reasoning", "data_insights"];
 const LENGTH: Record<string, number> = { quantitative_reasoning: 21, verbal_reasoning: 23, data_insights: 20 }; // questions; 45 min each
@@ -62,7 +61,7 @@ export function GmatStart({ studentId }: { studentId: string }) {
       </ul>
       <ErrorNote message={error} />
       <Button onClick={start} disabled={busy}>{t("gmat.start")}</Button>
-      <p className="text-sm text-muted-foreground">{t("mock.notOfficial", { name: SITE_NAME, exam: "GMAT" })}</p>
+      <p className="text-sm text-muted-foreground">{t("mock.notOfficial", { name: t("common.brand"), exam: "GMAT" })}</p>
     </Card>
   );
 }

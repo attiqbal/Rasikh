@@ -4,7 +4,6 @@ import { useEffect, useId, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { liveExams } from "@/lib/catalogue";
-import { SITE_NAME } from "@/lib/site";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { rememberLocale } from "@/components/language-switch";
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
@@ -109,11 +108,12 @@ export function CourseSelect({ value, onChange, label }: { value: string; onChan
 /** "1 video", "3 videos": a count with the right word. */
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-/** Names the browser tab for a page ("Practice | Examutor"), so open tabs can be told apart. */
+/** Names the browser tab for a page ("Practice | Rasikh"), so open tabs can be told apart. */
 export function useTabTitle(title: string | null | undefined) {
+  const brand = useT()("common.brand");
   useEffect(() => {
-    if (title) document.title = `${title} | ${SITE_NAME}`;
-  }, [title]);
+    if (title) document.title = `${title} | ${brand}`;
+  }, [title, brand]);
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -138,7 +138,7 @@ export function Shell({ title, children }: { title: string; children: ReactNode 
   return (
     <main id="main" className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-5 px-4 py-10">
       <div className="flex items-center justify-between gap-3">
-        <a href="/" aria-label={t("common.homeOf", { name: SITE_NAME })} className="w-fit text-heading">
+        <a href="/" aria-label={t("common.homeOf", { name: t("common.brandBoth") })} className="w-fit text-heading">
           <Logo />
         </a>
         <LanguageToggle />
@@ -146,7 +146,7 @@ export function Shell({ title, children }: { title: string; children: ReactNode 
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{title}</h1>
       {children}
       <a href="/" className="inline-flex min-h-11 w-fit items-center text-sm text-muted-foreground underline">
-        {t("common.backToSite", { name: SITE_NAME })}
+        {t("common.backToSite", { name: t("common.brand") })}
       </a>
     </main>
   );

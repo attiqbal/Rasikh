@@ -80,7 +80,7 @@ test("no score promises, guarantees, invented statistics or rival names", () => 
 });
 
 test("every post page renders the shared disclaimer (page template uses DISCLAIMER)", () => {
-  assert.match(DISCLAIMER, /None of them is affiliated with or endorses Examutor/);
+  assert.match(DISCLAIMER, /None of them is affiliated with or endorses Rasikh/);
   assert.match(DISCLAIMER, /not official scores/);
 });
 

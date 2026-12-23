@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { ApiError, linkError, post } from "@/lib/api";
 import { Button, ErrorNote, Field, PasswordField, Shell } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
-import { SITE_NAME } from "@/lib/site";
 
 function Inner() {
   const token = useSearchParams().get("token");
@@ -23,7 +22,7 @@ function Inner() {
       else await post("/auth/password-reset/request", { email });
       setDone(true);
     } catch (err) {
-      setError(token ? linkError(err) : err instanceof ApiError ? err.message : t("reset.unreachable", { name: SITE_NAME }));
+      setError(token ? linkError(err) : err instanceof ApiError ? err.message : t("reset.unreachable", { name: t("common.brand") }));
     }
   }
 

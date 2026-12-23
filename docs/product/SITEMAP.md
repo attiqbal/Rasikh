@@ -5,29 +5,51 @@ file when you add a page or change a menu.
 
 ## Signed out (public site)
 
-Shared header and footer: `web/components/marketing.tsx`. Header menu on laptops; the same links in
+Rasikh has two public sites since 23 Dec 2026, both drawn by `web/components/marketing.tsx`.
+
+**The school site** has a small header (Help, the other language, Sign in) and a small footer. Every
+string is in Arabic and English.
+
+| Page | Path | What it is for |
+| --- | --- | --- |
+| Home | `/` | What each person gets, the promises no school can switch off, and how each person gets in. Names no exam and no price |
+| Help | `/help` | Who to ask: cannot sign in, cannot see a child or a class, a worry about a child, data, a fault. The Help link on every signed-in school screen |
+| Contact, Legal, Not found | `/contact`, `/legal`, any other address | As below, in the school site's frame |
+
+**Exam preparation** (SAT, GRE, GMAT) is one link away in the school site's footer and keeps the
+pages and menu below. Header menu on laptops; the same links in
 a drop-down (hamburger) on phones, plus a "Start free" bar in the thumb zone.
 
 | Page | Path | What it is for |
 | --- | --- | --- |
 | Courses | `/courses` | Every live exam (and planned ones Atif chose to list), same Test, Learn, Practise, Re-test shape |
-| Home | `/` | Short and routing (2026-11-05): hero, Pick your course (score-scale cards), one merged "What you get · How it works" strip (Test, Learn, Practise, Re-test, each tool marked Plan or Add-on when not free, each linking to its page), "Look inside" demo, learner/parent ways in. No prices or FAQ here |
+| Exam preparation | `/exam-prep` (was `/`) | Short and routing (2026-11-05): hero, Pick your course (score-scale cards), one merged "What you get · How it works" strip (Test, Learn, Practise, Re-test, each tool marked Plan or Add-on when not free, each linking to its page), "Look inside" demo, learner/parent ways in. No prices or FAQ here |
 | Digital SAT course | `/courses/sat` | Test format, every skill with its lesson title, minutes and video count, getting-started videos |
 | GRE and GMAT courses | `/courses/gre`, `/courses/gmat` | One page per live course other than the SAT (`web/app/courses/[exam]`), built from that course's outline in the catalogue: format, sections, every skill with its lesson. "Start free" carries the course to sign-up (`/sign-up?course=gre`) |
 | How it works | `/how-it-works` | Test, learn, practise, re-test loop; the four in-app tabs; our promises; devices; the general FAQ (`#faq`) |
-| Why Examutor | `/why-examutor` | Common complaints about test prep (renewals, guarantee fine print, video hours, unclear explanations) and what we do; ends with what we do not have yet. No rival is named (2026-12-03) |
+| Why Rasikh | `/why-examutor` | Common complaints about test prep (renewals, guarantee fine print, video hours, unclear explanations) and what we do; ends with what we do not have yet. No rival is named (2026-12-03) |
 | Packages | `/packages` (`/plans` redirects) | Free starter, Sprint, Prep, Mastery cards with prices from the API (Admin edits them), voucher code box, add-ons, free vs plan table, FAQ |
 | About | `/about` | How we work, where we are, disclaimers |
 | Financial calculator | `/tools/financial-calculator` | Free tool, no sign-up: time value of money, NPV/IRR, bonds, loans, statistics. Linked from the footer ("Free") and listed in the sitemap and `llms.txt` since 2026-12-03 (it was public but linked from nowhere) |
-| Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account. Sign-up asks "I want to study" or "I'm a parent" (`?as=learner` / `?as=parent` skip the question); under-18s get a link to send a parent. A learner picks their course (`?course=` preselects it). `?package=` (from a package card) is remembered on the device, so the first sign-in opens Packages and codes with that package chosen |
+| Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account. Sign-up asks "I am with a school", "I am preparing for an exam" or "My child is preparing for an exam" (`?as=school`, `?as=learner`, `?as=parent` skip the question); under-18s get a link to send a parent. A learner picks their course (`?course=` preselects it). `?package=` (from a package card) is remembered on the device, so the first sign-in opens Packages and codes with that package chosen |
 | Legal | `/legal`, `/legal/<slug>` | Terms, Privacy, Cookies, Guardian Consent, Student Notice, AI Tutor Terms, Data Retention, Subprocessors. Generated from `docs/legal/*.md` by `web/scripts/build-legal.mjs` into `web/lib/legal.json` (`npm run legal`; `npm test` fails when stale). Linked from sign-up, the child invite, the footer and email footers |
 | Not found | any other address | `web/app/not-found.tsx`: branded 404 with links to Home, the courses, Packages and the account |
 
 Header menu (laid out like Mock Test Room's, 2026-11-05; "Digital SAT" became "Courses" 2026-11-13): logo as Home, Courses, Try free,
 Packages, How it works, About, then Sign in and Start free (2026-11-10: the separate "Sign up" link
 went, it was the same page as Start free). Phones and tablets keep every link in a bottom tab bar
-(no hidden menu; signed in, its last slot reads "My area" instead of "Start free"). Footer: Courses (every live course), Free, Account, Examutor and Legal columns with one link per destination
-(2026-11-10: duplicates removed), the giant EXAMUTOR wordmark and the small print. Logo: `web/components/logo.tsx` (also `app/icon.svg`).
+(no hidden menu; signed in, its last slot reads "My area" instead of "Start free"). Footer: Courses (every live course), Free, Account, Rasikh and Legal columns with one link per destination
+(2026-11-10: duplicates removed), the giant wordmark and the small print. Logo: `web/components/logo.tsx` (also `app/icon.svg`).
+
+## Signed in through a school
+
+`web/lib/school-nav.ts` gives four tabs at most: staff get Today, School, Timetable, Messages; an
+authority gets Today and School; pupils get Today, My learning, Timetable, I need help; parents get
+Today, My child, Messages, Notices. The exam preparation tabs, its tutor chat and Packages show only
+to accounts with an exam student, or while inside exam preparation. An adult no school has linked
+yet sees what to give the school before anything about exams (`web/app/app/page.tsx`).
+
+## Search and exam preparation details
 
 Search engines and AI agents: every public page sets its own title, description, canonical link
 and share card; `/robots.txt`, `/sitemap.xml` and `/llms.txt` are built from `web/lib/site.ts`. A new
@@ -60,7 +82,7 @@ id such as `LESSON-GRE-...`, or `?course=gre`), otherwise the one last opened on
 otherwise the student's first course. Courses other than the SAT get their learning path from
 the catalogue outline (a subject per section, a unit per domain); unit checks, the trap tools, the
 exam guide videos and study plans are SAT-only for now and are hidden elsewhere. Each page names
-its browser tab ("Practice | Examutor").
+its browser tab ("Practice \| Rasikh").
 
 Flashcards (`/app/s/<id>/cards`) go one level further, each with a back link: a deck
 (`/cards/<deck>`), a study session (`/cards/study`), a deck quiz (`/cards/quiz/<id>`) and Your

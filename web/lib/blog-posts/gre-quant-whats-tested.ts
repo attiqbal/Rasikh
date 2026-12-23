@@ -44,7 +44,7 @@ export const post: BlogPost = {
       "Finish with mixed timed sets so you practise switching topics, as the test does.",
     ] },
     { t: "p", text: "A very common mistake is to answer a quantitative comparison by checking only one convenient number. Try zero, a negative number, a fraction and a large number, whenever the problem allows, before you decide that the answer is \"cannot be determined\" or not." },
-    { t: "note", text: "Topics and rules come from the exam owner's public pages. Check them before you register. GRE is a registered trademark of ETS, which is not affiliated with Examutor." },
+    { t: "note", text: "Topics and rules come from the exam owner's public pages. Check them before you register. GRE is a registered trademark of ETS, which is not affiliated with Rasikh." },
     { t: "p", text: "See how the whole test fits together in [GRE format and timing](/blog/gre-format-and-timing)." },
   ],
   sources: [{ label: "ETS: GRE General Test structure", url: "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html" }],

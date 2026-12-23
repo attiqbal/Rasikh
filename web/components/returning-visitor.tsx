@@ -84,3 +84,14 @@ export function HeaderAccount() {
     </>
   );
 }
+
+/** The school site's header button: Sign in, or back into the app for someone signed in. */
+export function SchoolHeaderAccount() {
+  const t = useT();
+  const me = useSignedIn();
+  return (
+    <a href={me ? homeFor(me) : "/sign-in"} className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 text-primary-foreground hover:brightness-105">
+      {me ? t("schoolSite.app") : t("auth.signIn")} <ArrowRight aria-hidden className="hidden size-4 sm:block" />
+    </a>
+  );
+}

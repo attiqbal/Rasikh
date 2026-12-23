@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { wantedPackage } from "@/lib/landing";
-import { GraduationCap, Users, type LucideIcon } from "lucide-react";
+import { GraduationCap, School, Users, type LucideIcon } from "lucide-react";
 import { ApiError, csrf, get, post, type AccountType, type Me } from "@/lib/api";
 import { afterSignIn } from "@/lib/landing";
 import { ResendConfirmation } from "@/components/resend-confirmation";
@@ -11,27 +11,29 @@ import { liveExams } from "@/lib/catalogue";
 import { GoogleButton } from "@/components/google-button";
 import { useT } from "@/components/i18n-provider";
 import { richT } from "@/components/rich-t";
-import { SITE_NAME } from "@/lib/site";
 
-// Two ways in (docs/architecture/ACCOUNTS.md): study for yourself, or sign up as a parent and
-// add your children. `?as=learner` or `?as=parent` skips the first step, and `?course=gre` (from
-// a course page) starts a learner on that course instead of the Digital SAT.
+// Three ways in (docs/architecture/ACCOUNTS.md). With a school: a parent, teacher or leader makes
+// the account and the school links it. For exam preparation: study for yourself, or sign up as a
+// parent and add your children. `?as=school`, `?as=learner` or `?as=parent` skips the first step,
+// and `?course=gre` (from a course page) starts a learner on that course instead of the Digital SAT.
 
 // Message keys under signUp.paths.
-const PATHS: { type: AccountType; icon: LucideIcon }[] = [
+type Way = AccountType | "school";
+const PATHS: { type: Way; icon: LucideIcon }[] = [
+  { type: "school", icon: School },
   { type: "learner", icon: GraduationCap },
   { type: "parent", icon: Users },
 ];
 
 export default function SignUp() {
   const t = useT();
-  const [as, setAs] = useState<AccountType | null>(null);
+  const [as, setAs] = useState<Way | null>(null);
   const [under18, setUnder18] = useState(false);
   const [course, setCourse] = useState("sat");
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     const q = query.get("as");
-    if (q === "learner" || q === "parent") setAs(q);
+    if (q === "school" || q === "learner" || q === "parent") setAs(q);
     if (query.get("ask") === "parent") setUnder18(true);
     const c = query.get("course");
     if (c && liveExams.some((e) => e.id === c)) setCourse(c);
@@ -51,7 +53,7 @@ export default function SignUp() {
   if (under18) return <AskAParent onBack={() => setUnder18(false)} />;
   if (!as) {
     return (
-      <Shell title={t("signUp.startFree")}>
+      <Shell title={t("signUp.titleNew")}>
         <p className="text-muted-foreground">{t("signUp.whoFor")}</p>
         <ul className="flex flex-col gap-3">
           {PATHS.map((p) => (
@@ -71,6 +73,7 @@ export default function SignUp() {
             </li>
           ))}
         </ul>
+        <a href="/pupil-sign-in" className="inline-flex min-h-11 w-fit items-center text-sm font-semibold text-primary underline">{t("signUp.pupilLink")}</a>
         <p className="text-sm text-muted-foreground">
           {t("signUp.under18")}{" "}
           <button onClick={() => setUnder18(true)} className="inline-flex min-h-11 items-center font-semibold text-primary underline">
@@ -84,8 +87,11 @@ export default function SignUp() {
   return <SignUpForm as={as} course={course} onCourse={setCourse} onBack={() => setAs(null)} />;
 }
 
-function SignUpForm({ as, course, onCourse, onBack }: { as: AccountType; course: string; onCourse: (exam: string) => void; onBack: () => void }) {
+function SignUpForm({ as, course, onCourse, onBack }: { as: Way; course: string; onCourse: (exam: string) => void; onBack: () => void }) {
   const learner = as === "learner";
+  const school = as === "school";
+  // The school decides what this account may see; until then it is an adult account with nothing in it.
+  const accountType: AccountType = learner ? "learner" : "parent";
   const t = useT();
   const [nickname, setNickname] = useState("");
   const [email, setEmail] = useState("");
@@ -106,7 +112,7 @@ function SignUpForm({ as, course, onCourse, onBack }: { as: AccountType; course:
         password,
         accepted_terms: terms,
         is_adult: adult,
-        account_type: as,
+        account_type: accountType,
         ...(learner ? { nickname, exam: course } : {}),
       });
       setDone(true);
@@ -122,7 +128,7 @@ function SignUpForm({ as, course, onCourse, onBack }: { as: AccountType; course:
       <Shell title={t("signUp.checkEmail")}>
         <p>
           {richT(t("signUp.sentLink"), { email: <strong>{email}</strong> })}{" "}
-          {learner ? t("signUp.studyAreaReady") : t("signUp.thenAddChild")}
+          {learner ? t("signUp.studyAreaReady") : school ? t("signUp.thenSchool") : t("signUp.thenAddChild")}
         </p>
         <details className="text-sm">
           <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-primary underline">
@@ -140,11 +146,11 @@ function SignUpForm({ as, course, onCourse, onBack }: { as: AccountType; course:
     );
   }
   return (
-    <Shell title={learner ? t("signUp.createYours") : t("signUp.createParent")}>
+    <Shell title={learner ? t("signUp.createYours") : school ? t("signUp.createSchool") : t("signUp.createParent")}>
       <p className="text-muted-foreground">
         {learner
           ? t("signUp.learnerIntro")
-          : t("signUp.parentIntro")}{" "}
+          : school ? t("signUp.schoolIntro") : t("signUp.parentIntro")}{" "}
         <button onClick={onBack} className="font-semibold text-primary underline">
           {t("signUp.change")}
         </button>
@@ -194,7 +200,7 @@ function SignUpForm({ as, course, onCourse, onBack }: { as: AccountType; course:
         disabled={!terms || !adult || (learner && !nickname.trim())}
         start={{
           intent: "sign_up",
-          account_type: as,
+          account_type: accountType,
           accepted_terms: terms,
           is_adult: adult,
           ...(learner ? { nickname, exam: course } : {}),
@@ -211,9 +217,9 @@ function AskAParent({ onBack }: { onBack: () => void }) {
   const [copied, setCopied] = useState(false);
   const link = typeof window === "undefined" ? "/sign-up?as=parent" : `${window.location.origin}/sign-up?as=parent`;
   async function share() {
-    const text = t("signUp.askParentMessage", { name: SITE_NAME, link });
+    const text = t("signUp.askParentMessage", { name: t("common.brand"), link });
     try {
-      if (navigator.share) await navigator.share({ title: SITE_NAME, text });
+      if (navigator.share) await navigator.share({ title: t("common.brand"), text });
       else {
         await navigator.clipboard.writeText(text);
         setCopied(true);
@@ -228,7 +234,7 @@ function AskAParent({ onBack }: { onBack: () => void }) {
         {t("signUp.askParentBody")}
       </p>
       <Button onClick={share}>{copied ? t("signUp.copied") : t("signUp.sendLink")}</Button>
-      <p className="text-sm text-muted-foreground">{t("signUp.ageLimit", { name: SITE_NAME })}</p>
+      <p className="text-sm text-muted-foreground">{t("signUp.ageLimit", { name: t("common.brand") })}</p>
       <button onClick={onBack} className="w-fit font-semibold text-primary underline">
         {t("signUp.back")}
       </button>

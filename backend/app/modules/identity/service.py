@@ -701,7 +701,8 @@ class IdentityService:
             raise InvalidInput("Use the Google account for the email your parent entered.")
         birth = ident.birth_date
         if birth is not None and age.age_on(birth, now().date()) < age.MIN_AGE:
-            raise InvalidInput("Examutor is for students aged 13 and over.")
+            raise InvalidInput("Exam preparation is for students aged 13 and over. "
+                               "Younger pupils sign in with the username their school gives them.")
         if user is None:
             if not row.payload.get("accepted_terms"):
                 raise InvalidInput("Accept the Terms and Privacy Policy to continue.")

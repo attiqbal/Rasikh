@@ -13,14 +13,14 @@ import { POSTS, postHref } from "./blog-data.ts";
 
 /** The public address. EXAMUTOR_SITE_URL overrides it (a staging host, say); no trailing slash. */
 export const SITE_URL = (process.env.EXAMUTOR_SITE_URL || "https://examutor.com").replace(/\/+$/, "");
-/** The company behind the Examutor brand (Companies House, England and Wales). */
+/** The company that runs Rasikh (Companies House, England and Wales). */
 export const OPERATOR = { name: "Maiz AI Ltd", number: "17579512" } as const;
-export const SITE_NAME = "Examutor";
-export const SITE_TAGLINE = "Online testing and tuition";
+export const SITE_NAME = "Rasikh";
+export const SITE_TAGLINE = "Learning that takes root";
 export const SITE_DESCRIPTION =
-  "Practice tests, timed mock exams, lessons, short videos and a tutor in one place, with a study plan that adapts to your results. Courses for the Digital SAT, the GRE and the GMAT.";
+  "Lessons, practice, supervised checks and clear reports for schools in Qatar, in Arabic and English. Teachers lead, families follow along, and every pupil can see their next step.";
 export const DISCLAIMER =
-  "SAT is a trademark registered by the College Board, GRE is a registered trademark of ETS and GMAT is a trademark of GMAC. None of them is affiliated with or endorses Examutor. Mock results are Examutor estimates, not official scores.";
+  "SAT is a trademark registered by the College Board, GRE is a registered trademark of ETS and GMAT is a trademark of GMAC. None of them is affiliated with or endorses Rasikh. Mock results are Rasikh estimates, not official scores.";
 
 export const abs = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`);
 
@@ -28,7 +28,9 @@ export type PublicPage = { path: string; title: string; summary: string; priorit
 
 /** Every page a crawler may index, in menu order. A new public page goes here and in SITEMAP.md. */
 export const PUBLIC_PAGES: PublicPage[] = [
-  { path: "/", title: "Home", summary: "What Examutor is, the courses, and a free try-out of practice, lessons and mocks.", priority: 1 },
+  { path: "/", title: "Home", summary: "What Rasikh does for pupils, teachers, families and school leaders, what it promises, and how each person gets in.", priority: 1 },
+  { path: "/help", title: "Help", summary: "Who to ask when you cannot sign in, cannot see your child or classes, or are worried about someone.", priority: 0.6 },
+  { path: "/exam-prep", title: "Exam preparation", summary: "The SAT, GRE and GMAT courses, and a free try-out of practice, lessons and mocks.", priority: 0.8 },
   { path: "/courses", title: "Courses", summary: "Every exam course, live and coming next.", priority: 0.8 },
   ...liveExams.map((e) => ({
     path: courseHref(e.id),
@@ -37,14 +39,14 @@ export const PUBLIC_PAGES: PublicPage[] = [
     priority: 0.9,
   })),
   { path: "/how-it-works", title: "How it works", summary: "The test, learn, practise, re-test loop, the four app tabs, our promises and the FAQ.", priority: 0.7 },
-  { path: "/why-examutor", title: "Why Examutor", summary: "What students dislike about test prep, and what Examutor does instead, plus what we do not have yet.", priority: 0.6 },
+  { path: "/why-examutor", title: "Why Rasikh", summary: "What students dislike about test prep, and what Rasikh does instead, plus what we do not have yet.", priority: 0.6 },
   { path: "/packages", title: "Packages and prices", summary: "What is free, the Sprint, Prep and Mastery study plans, the AI tutor add-on and voucher codes.", priority: 0.7 },
   { path: "/blog", title: "Study guides", summary: "Original guides to the Digital SAT, GRE, GMAT and CFA: test formats, timing, scores, common mistakes and study plans.", priority: 0.7 },
   ...POSTS.map((p) => ({ path: postHref(p.slug), title: p.title, summary: p.description, priority: 0.6, lastModified: p.updated })),
   { path: "/tools/financial-calculator", title: "Free financial calculator", summary: "Time value of money, cash flows, bonds, loans and statistics in your browser. No sign-up.", priority: 0.5 },
-  { path: "/about", title: "About", summary: "Who Examutor is for and why it exists.", priority: 0.5 },
-  { path: "/contact", title: "Contact", summary: "How to reach Examutor support and the privacy team, and what to include so we can help.", priority: 0.4 },
-  { path: "/sign-up", title: "Sign up", summary: "Free account for a learner or a parent.", priority: 0.4 },
+  { path: "/about", title: "About", summary: "Who the exam preparation courses are for and why they exist.", priority: 0.5 },
+  { path: "/contact", title: "Contact", summary: "How to reach Rasikh support and the privacy team, and what to include so we can help.", priority: 0.4 },
+  { path: "/sign-up", title: "Create an account", summary: "For parents and staff whose school uses Rasikh, and for learners preparing for an exam.", priority: 0.4 },
   { path: "/legal", title: "Legal", summary: "Terms of service, privacy policy, cookie notice and the other documents that cover an account.", priority: 0.3 },
   ...legalDocs.map((d) => ({ path: legalHref(d.slug), title: d.title, summary: d.summary, priority: 0.2 })),
 ];
@@ -54,7 +56,7 @@ export const PRIVATE_PATHS = ["/app/", "/api/", "/consent/", "/reset-password", 
 
 /**
  * Per-page title, description, canonical link and share card. `title` is the page's own name;
- * the layout's template adds " | Examutor". The share image is app/opengraph-image.tsx.
+ * the layout's template adds " | Rasikh". The share image is app/opengraph-image.tsx.
  */
 export function pageMeta(path: string, title: string, description: string): Metadata {
   return {
@@ -76,15 +78,15 @@ export type Faq = { q: string; a: string };
 /** General questions, shown on How it works and marked up as FAQPage there. */
 export const FAQS: Faq[] = [
   {
-    q: "What is Examutor?",
-    a: "An online testing and tuition service. You take practice tests and mock exams, learn from lessons, videos and a tutor, and follow a plan that adapts to your results. Courses are open for the Digital SAT, the GRE General Test and the GMAT Focus Edition.",
+    q: "What is Rasikh's exam preparation?",
+    a: "Online testing and tuition, separate from Rasikh for schools. You take practice tests and mock exams, learn from lessons, videos and a tutor, and follow a plan that adapts to your results. Courses are open for the Digital SAT, the GRE General Test and the GMAT Focus Edition.",
   },
   {
     q: "What can I use for free?",
     a: "Signing up is free and includes the starting check, practice questions with explanations, lessons, videos and mock exams, so you can see how it works before choosing a study plan.",
   },
   {
-    q: "I am under 18. Can I use Examutor?",
+    q: "I am under 18. Can I use Rasikh?",
     a: "Yes, from age 13. A parent or guardian signs up on a family account, adds you with your email address and gives consent by email. You then get your own sign-in link and choose a password. Ask them to open the sign-up page and choose the parent option.",
   },
   {
@@ -97,7 +99,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Is this the official test?",
-    a: "No. Examutor is an independent practice service and is not affiliated with or endorsed by the College Board (SAT), ETS (GRE) or GMAC (GMAT). Our mock results are Examutor estimates, not official scores.",
+    a: "No. Rasikh is an independent practice service and is not affiliated with or endorsed by the College Board (SAT), ETS (GRE) or GMAC (GMAT). Our mock results are Rasikh estimates, not official scores.",
   },
   {
     q: "Who writes the questions and lessons?",
@@ -134,7 +136,7 @@ export function siteJsonLd(): Json {
         name: SITE_NAME,
         url: abs("/"),
         description: SITE_DESCRIPTION,
-        inLanguage: "en",
+        inLanguage: ["ar", "en"],
         publisher: { "@id": ORG_ID },
       },
     ],
@@ -192,7 +194,7 @@ export function calculatorJsonLd(): Json {
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "Examutor financial calculator",
+    name: "Rasikh financial calculator",
     url: abs("/tools/financial-calculator"),
     description: "Time value of money, cash flows (NPV and IRR), bonds, loans and statistics in your browser. Free, no sign-up.",
     applicationCategory: "FinanceApplication",
@@ -280,7 +282,7 @@ export function llmsTxt(): string {
   lines.push(`# ${SITE_NAME}`, "");
   lines.push(`> ${SITE_TAGLINE}. ${SITE_DESCRIPTION}`, "");
   lines.push(
-    "Examutor is an independent practice service. Every question and lesson is original, developed from careful research into the real test and cross-examined by independent reviews before release. Marking, timers and scores come from fixed, checked rules on our server, never from an AI. Students are 13 or older; a parent or guardian consents for students aged 13 to 17.",
+    "Rasikh is a learning service for schools in Qatar. Pupils, families and staff get in through their school. It also has separate exam preparation courses, which most of this file describes. In those courses, every question and lesson is original, developed from careful research into the real test and cross-examined by independent reviews before release. Marking, timers and scores come from fixed, checked rules on our server, never from an AI. Exam preparation students are 13 or older; a parent or guardian consents for students aged 13 to 17.",
     "",
     DISCLAIMER,
     "",

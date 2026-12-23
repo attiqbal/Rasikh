@@ -1,7 +1,7 @@
 # Installable app (PWA) and offline study
 
 Status: built on a branch, not deployed (2026-11-11). Android, iPhone, iPad and desktop browsers can
-add Examutor to the home screen; it opens full screen like an app. No app store, no second codebase.
+add Rasikh to the home screen; it opens full screen like an app. No app store, no second codebase.
 
 ## What is in it
 

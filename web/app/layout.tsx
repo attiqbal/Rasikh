@@ -21,7 +21,7 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 // pageMeta() (lib/site.ts). See docs/product/SEO.md.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME}: ${SITE_TAGLINE.toLowerCase()}`, template: `%s | ${SITE_NAME}` },
+  title: { default: `${SITE_NAME} راسخ: ${SITE_TAGLINE}`, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US" },

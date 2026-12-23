@@ -233,7 +233,7 @@ Layout decisions use container queries for cards (a card looks right wherever it
 | Primary colour | Decided 2026-11-03: acid lime `#C7FF69` actions on pitch black, with cream and orange bands (section 4.1) | |
 | Display font | Decided 2026-11-03: Archivo Black, Inter for UI and body | |
 | Default theme | Decided 2026-11-03: dark app screens, banded landing page | A light "reading mode" for long passages, if students ask |
-| Logo | Interim: orange "e" tile plus "examutor" in Archivo Black, with the five icon tiles as the lockup; commission a designer once the name is final | Monogram "E" |
+| Logo | Rasikh mark (23 Dec 2026, for Atif to approve): three bars widening to the ground with a lime dot on top, for "firmly rooted", beside راسخ and RASIKH. Symmetrical, so it needs no mirroring | Commission a designer |
 | Mascot | None at launch | Commission one later |
 | Tone | Friendly and direct, light humour | More playful / more serious |
 | Social share card | Yes, opt-in | Skip at launch |

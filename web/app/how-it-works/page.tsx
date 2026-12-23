@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { ClosingCta, PageHero, PrimaryButton, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
-export const metadata: Metadata = pageMeta("/how-it-works", "How Examutor works: test, learn, practise, re-test", "Test, learn, practise and re-test: how the tests, lessons, videos, tutor and plans fit together, plus answers to common questions.");
+export const metadata: Metadata = pageMeta("/how-it-works", "How Rasikh works: test, learn, practise, re-test", "Test, learn, practise and re-test: how the tests, lessons, videos, tutor and plans fit together, plus answers to common questions.");
 
 const loop: { icon: ReactNode; title: string; body: string; tools: string[] }[] = [
   {
@@ -62,7 +62,7 @@ const menu: { icon: ReactNode; title: string; body: string }[] = [
 ];
 
 const promises: { icon: ReactNode; title: string; body: string }[] = [
-  { icon: <ShieldCheck />, title: "Researched, cross-examined questions", body: "Every question and lesson is developed for Examutor from careful research into the real test, then cross-examined by independent reviews before students see it." },
+  { icon: <ShieldCheck />, title: "Researched, cross-examined questions", body: "Every question and lesson is developed for Rasikh from careful research into the real test, then cross-examined by independent reviews before students see it." },
   { icon: <Clock />, title: "A fair clock", body: "Timers, marking and scores come from fixed, checked rules on our server. Never from an AI." },
   { icon: <Brain />, title: "A tutor that teaches", body: "The AI tutor gives hints and explains reviewed solutions. It is never available during a mock." },
   { icon: <UserCheck />, title: "Guardians in control", body: "Students aged 13 to 17 need a guardian's consent. The AI tutor is a separate choice the guardian makes." },
@@ -74,7 +74,7 @@ export default function HowItWorks() {
     <SitePage current="/how-it-works">
       <PageHero eyebrow="How it works" title={<>Test. Learn. <span className="text-pulse">Improve.</span></>}>
         <p>
-          Examutor joins testing and tuition into one loop. Tests find the gaps, lessons and the tutor close them,
+          Rasikh joins testing and tuition into one loop. Tests find the gaps, lessons and the tutor close them,
           practice locks them in, and the next test proves it.
         </p>
       </PageHero>
@@ -115,7 +115,7 @@ export default function HowItWorks() {
             ))}
           </ul>
           <div className="mt-10 flex justify-center">
-            <a href="/#look-inside" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#141414] px-6 font-medium text-[#fdf9f0]">
+            <a href="/exam-prep#look-inside" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#141414] px-6 font-medium text-[#fdf9f0]">
               Try sample screens without an account
             </a>
           </div>

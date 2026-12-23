@@ -189,10 +189,10 @@ def account_export(db: Session, user_id: UUID, profile_ids: list[UUID]) -> dict[
             "students": [{"tables": d} for d in people]}
 
 
-ABOUT = ("This file is a copy of the personal data Examutor holds. Each list is one kind of "
+ABOUT = ("This file is a copy of the personal data Rasikh holds. Each list is one kind of "
          "record, named after where it is stored: for example identity_student_profiles is the "
          "student's profile, assessment_* are practice sets, mock exams and answers, learn_* are "
          "lesson, video and flashcard progress, study_planner_* is the study plan, billing_* are "
          "packages and payments, ai_gateway_interactions are tutor conversations and "
          "identity_consent_records is the consent history. Passwords and sign-in tokens are not "
-         "included. Questions about this file: see the privacy policy on the Examutor website.")
+         "included. Questions about this file: see the privacy policy on the Rasikh website.")

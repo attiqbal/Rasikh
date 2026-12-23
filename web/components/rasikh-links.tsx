@@ -6,14 +6,14 @@
 import { useEffect, useState } from "react";
 import { useT } from "@/components/i18n-provider";
 import { notificationsApi } from "@/lib/family";
-import { schoolsApi, type SchoolsMe } from "@/lib/schools";
+import { useSchoolMe } from "@/lib/school-me";
+import { usesSchool } from "@/lib/school-nav";
 
 export function RasikhLinks() {
   const t = useT();
-  const [me, setMe] = useState<SchoolsMe | null>(null);
-  useEffect(() => { schoolsApi.me().then(setMe, () => setMe(null)); }, []);
+  const me = useSchoolMe();
   const [unread, setUnread] = useState(0);
-  const inSchool = !!me && (me.memberships.length > 0 || me.children.length > 0 || !!me.pupil);
+  const inSchool = usesSchool(me);
   useEffect(() => {
     if (inSchool) notificationsApi.list().then((n) => setUnread(n.unread), () => setUnread(0));
   }, [inSchool]);

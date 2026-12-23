@@ -10,6 +10,7 @@ import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import { camel } from "@/lib/rasikh";
+import { staffRows } from "@/lib/school-nav";
 import { schoolYear, schoolsApi, staffSchools, type School, type SchoolClass, type SchoolsMe, type Staff } from "@/lib/schools";
 
 export default function SchoolHome() {
@@ -235,7 +236,7 @@ function StaffPanel({ orgId, canManage }: { orgId: string; canManage: boolean })
   const [role, setRole] = useState<string>("teacher");
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(async () => {
-    try { setStaff((await schoolsApi.staff(orgId)).staff); } catch (e) { setError(e instanceof ApiError ? e.message : t("school.loadFailed")); }
+    try { setStaff(staffRows((await schoolsApi.staff(orgId)).staff)); } catch (e) { setError(e instanceof ApiError ? e.message : t("school.loadFailed")); }
   }, [orgId, t]);
   useEffect(() => { void load(); }, [load]);
   async function add(e: FormEvent) {
