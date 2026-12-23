@@ -88,5 +88,5 @@ SMALL_GROUPS = register(SettingDef(
     key="profile.small_groups", type=bool, default=False,
     setting_class=SettingClass.DISPLAY, levels=SC, owner="WS9",
     description="Besides class-level suggestions (what most of the class needs), suggest small "
-                "groups of pupils who share a focus standard. Off by default (red-team review); "
+                "groups of pupils who share a focus standard. Off by default; "
                 "the teacher approves or edits every group."))

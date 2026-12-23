@@ -25,7 +25,7 @@ PRACTICE_CAP = register(SettingDef(
     key="wellbeing.practice_session_cap_minutes", type=int, default=30, minimum=10, maximum=60,
     setting_class=SettingClass.DISPLAY, levels=ASC, owner="WS0",
     description="After this many minutes of practice in one sitting, Rasikh suggests a break and "
-                "ends the session. Separate from WS4's session length guide."))
+                "ends the session. Separate from the suggested practice length."))
 
 # No notifications late in the evening. Hours are school-local (Asia/Qatar by default).
 QUIET_START = register(SettingDef(
@@ -51,4 +51,4 @@ CHECKIN_ENABLED = register(SettingDef(
     setting_class=SettingClass.DISPLAY, levels=frozenset({Level.SCHOOL}), owner="WS0",
     requires="wellbeing.checkin_permitted",
     description="The school's switch for the few-question pupil check-in (belonging, worry, "
-                "sleep), shown to the class teacher and welfare team only. Built in Phase 2."))
+                "sleep), shown to the class teacher and welfare team only."))

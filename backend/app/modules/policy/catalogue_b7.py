@@ -12,7 +12,7 @@ MAX_CHECKS = register(SettingDef(
     key="evidence.max_checks_per_pupil_per_week", type=int, default=5, minimum=1, maximum=10,
     setting_class=SettingClass.DISPLAY, levels=ASC, owner="B7",
     description="Most supervised or oral checks a pupil is part of in seven days. More time "
-                "learning, less time testing (principle 2)."))
+                "learning, less time testing."))
 
 PUPILS_SEE = register(SettingDef(
     key="evidence.pupils_see_teacher_evidence", type=bool, default=True,

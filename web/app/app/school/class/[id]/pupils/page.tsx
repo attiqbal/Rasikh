@@ -6,6 +6,7 @@
 import { use, useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
+import { TextArea, useWhen } from "@/components/ui/page";
 import { useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import { schoolsApi, type ClassDetail, type SignIn } from "@/lib/schools";
@@ -13,6 +14,7 @@ import { schoolsApi, type ClassDetail, type SignIn } from "@/lib/schools";
 export default function ClassPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const t = useT();
+  const when = useWhen();
   const [klass, setKlass] = useState<ClassDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [issued, setIssued] = useState<SignIn[]>([]);
@@ -95,16 +97,18 @@ export default function ClassPage({ params }: { params: Promise<{ id: string }> 
       <Card>
         <h2 className="mb-3 font-semibold text-heading">{t("school.joinTitle")}</h2>
         <p className="mb-3 text-sm text-muted-foreground">{t("school.joinHint")}</p>
+        <p className="mb-3 text-sm">{t("classCode.where")} <bdi dir="ltr" className="font-mono text-heading">{typeof window === "undefined" ? "" : window.location.host}/class-code</bdi></p>
         {code && (
           <p className="mb-3">
             {t("school.codeIs")} <strong dir="ltr" className="font-mono text-2xl tracking-widest text-heading">{code.code}</strong>
-            <span className="ms-2 text-sm text-muted-foreground">{t("school.codeExpires", { date: new Date(code.expires_at).toLocaleDateString() })}</span>
+            <span className="ms-2 text-sm text-muted-foreground">{t("school.codeExpires", { date: when(code.expires_at) })}</span>
           </p>
         )}
         <div className="flex flex-wrap gap-3">
           <Button variant="ghost" onClick={() => run(async () => setCode(await schoolsApi.joinCode(id)))}>{t("school.newCode")}</Button>
           <Button variant="danger" onClick={() => run(async () => { await schoolsApi.revokeCodes(id); setCode(null); })}>{t("school.stopCodes")}</Button>
         </div>
+        <Expected classId={id} />
         {klass.join_requests.length > 0 && (
           <ul className="mt-5 flex flex-col gap-2 border-t border-border pt-5">
             {klass.join_requests.map((r) => (
@@ -123,6 +127,32 @@ export default function ClassPage({ params }: { params: Promise<{ id: string }> 
       <Teachers klass={klass} onChange={load} />
       <Link href={`/app/school/settings/class/${id}`} className="w-fit text-sm underline">{t("school.classSettings")}</Link>
     </div>
+  );
+}
+
+/** Names the teacher expects: a pupil who types the code with one of them is let in at once. */
+function Expected({ classId }: { classId: string }) {
+  const t = useT();
+  const [text, setText] = useState("");
+  const [added, setAdded] = useState<number | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const names = text.split("\n").map((n) => n.trim()).filter(Boolean);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setAdded(null); setError(null);
+    try { setAdded((await schoolsApi.expected(classId, names)).added); setText(""); }
+    catch (err) { setError(err instanceof ApiError ? err.message : t("school.saveFailed")); }
+  }
+  return (
+    <details className="mt-4">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium underline">{t("classCode.expect")}</summary>
+      <form onSubmit={submit} className="mt-2 flex flex-col gap-3">
+        <TextArea label={t("classCode.expectLabel")} hint={t("classCode.expectHint")} value={text} onChange={(e) => setText(e.target.value)} />
+        <Button type="submit" className="w-fit" disabled={names.length === 0 || names.length > 60}>{t("classCode.expectSave")}</Button>
+        <p role="status">{added !== null && t("classCode.expectSaved", { count: added })}</p>
+        <ErrorNote message={error} />
+      </form>
+    </details>
   );
 }
 

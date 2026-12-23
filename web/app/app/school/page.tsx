@@ -11,7 +11,7 @@ import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import { camel } from "@/lib/rasikh";
 import { staffRows } from "@/lib/school-nav";
-import { schoolYear, schoolsApi, staffSchools, type School, type SchoolClass, type SchoolsMe, type Staff } from "@/lib/schools";
+import { schoolYear, schoolsApi, staffSchools, type AuthoritySchool, type School, type SchoolClass, type SchoolsMe, type Staff } from "@/lib/schools";
 
 export default function SchoolHome() {
   const t = useT();
@@ -31,17 +31,10 @@ export default function SchoolHome() {
       {me.children.length > 0 && <Children me={me} onChange={async () => setMe(await schoolsApi.me())} />}
       {schools.length === 0 && authorities.length === 0 && me.children.length === 0 && <p className="text-muted-foreground">{t("school.noSchool")}</p>}
       {authorities.length > 0 && (
-        <Card>
-          <h2 className="mb-2 text-2xl font-semibold text-heading">{t("questions.authority")}</h2>
-          <ul className="flex flex-col gap-1">
-            {authorities.map((m) => (
-              <li key={m.scope_id} className="flex flex-wrap gap-x-5">
-                <Link href={`/app/questions/${m.scope_level}/${m.scope_id}`} className="inline-flex min-h-11 items-center underline">{t("questions.title")}</Link>
-                <Link href={`/app/questions/${m.scope_level}/${m.scope_id}/checks`} className="inline-flex min-h-11 items-center underline">{t("questions.checksTitle")}</Link>
-              </li>
-            ))}
-          </ul>
-        </Card>
+        <section aria-labelledby="authority" className="flex flex-col gap-4">
+          <h2 id="authority" className="text-2xl font-semibold text-heading">{t("questions.authority")}</h2>
+          {authorities.map((m) => <AuthorityPanel key={m.scope_id} level={m.scope_level} id={m.scope_id} />)}
+        </section>
       )}
       {schools.map((id) => <SchoolPanel key={id} orgId={id} />)}
     </div>
@@ -83,6 +76,49 @@ function Children({ me, onChange }: { me: SchoolsMe; onChange: () => Promise<voi
       </ul>
       <ErrorNote message={error} />
     </Card>
+  );
+}
+
+/** What a ministry, region or group runs: its settings, questions, checks and figures, and the
+ * schools it covers with counts only. No pupil or member of staff is named to an authority. */
+function AuthorityPanel({ level, id }: { level: string; id: string }) {
+  const t = useT();
+  const locale = useLocale();
+  const [schools, setSchools] = useState<AuthoritySchool[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    schoolsApi.authoritySchools(id).then((r) => setSchools(r.schools), () => setError(t("school.loadFailed")));
+  }, [id, t]);
+  const links: [string, string][] = [
+    [`/app/school/settings/${level}/${id}`, "school.settingsAndCalendar"],
+    [`/app/questions/${level}/${id}`, "questions.title"],
+    [`/app/questions/${level}/${id}/checks`, "questions.checksTitle"],
+    ["/app/national", "nationalReal.title"],
+  ];
+  return (
+    <>
+      <nav aria-label={t("questions.authority")} className="rounded-lg bg-card p-5">
+        <ul className="grid gap-x-8 sm:grid-cols-2">
+          {links.map(([href, label]) => <li key={href}><Link href={href} className="inline-flex min-h-11 items-center underline">{t(label)}</Link></li>)}
+        </ul>
+      </nav>
+      <Card>
+        <h3 className="mb-1 font-semibold text-heading">{t("authority.schools", { count: schools?.length ?? 0 })}</h3>
+        <p className="mb-3 text-sm text-muted-foreground">{t("authority.schoolsIntro")}</p>
+        <ErrorNote message={error} />
+        {schools?.length === 0 && <p className="text-muted-foreground">{t("authority.noSchools")}</p>}
+        <ul className="flex flex-col divide-y divide-border">
+          {(schools ?? []).map((s) => (
+            <li key={s.id} className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 py-2">
+              <span className="font-medium text-heading">{locale === "ar" && s.name_ar ? s.name_ar : s.name}</span>
+              <span className="text-sm text-muted-foreground">
+                {t(`school.curriculum.${camel(s.curriculum_type)}`)} · {s.voucher ? t("school.voucherYes") : t("school.voucherNo")} · {t("authority.classes", { count: s.classes })}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </>
   );
 }
 

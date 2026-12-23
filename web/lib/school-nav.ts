@@ -16,7 +16,7 @@ export function usesSchool(me: SchoolsMe | null | undefined): boolean {
 }
 
 export function schoolTabs(me: SchoolsMe): SchoolTab[] {
-  const school: SchoolTab = { key: "school", href: "/app/school", label: "schoolNav.school", also: ["/app/questions"] };
+  const school: SchoolTab = { key: "school", href: "/app/school", label: "schoolNav.school", also: ["/app/questions", "/app/national"] };
   if (me.memberships.some((m) => STAFF.includes(m.role))) return [TODAY, school, TIMETABLE, MESSAGES];
   if (me.memberships.some((m) => m.role === "authority_admin")) return [TODAY, school]; // an authority has no lessons or families of its own
   if (me.pupil) {

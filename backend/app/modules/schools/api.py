@@ -24,6 +24,7 @@ from app.config import Settings, get_settings
 from app.core import idempotency
 from app.core.ratelimit import RateLimiter
 from app.modules.identity.service import IdentityService
+from app.modules.policy.labels import label
 from app.modules.policy.registry import REGISTRY
 from app.modules.policy.resolve import SettingRecord
 from app.modules.schools import calendar, service
@@ -156,6 +157,16 @@ def _org_out(o: service.Organisation) -> dict[str, Any]:
             "region_id": str(o.region_id) if o.region_id else None,
             "curriculum_type": o.curriculum_type, "school_type": o.school_type.value,
             "voucher": o.voucher, "data_controller": o.controller_name}
+
+
+@router.get("/admin/directory")
+def directory(who: Me, svc: Svc) -> dict[str, Any]:
+    """Every authority and school Rasikh serves, for Rasikh staff: names, reference data and
+    who runs each one. No pupil or class details."""
+    try:
+        return svc.staff_directory(svc.actor(who.user))
+    except service.Forbidden as exc:
+        raise _errors(exc) from exc
 
 
 @router.post("/admin/authorities")
@@ -565,7 +576,8 @@ def settings_view(level: LevelName, scope_id: UUID, who: Me, svc: Svc) -> dict[s
         d = REGISTRY.get(r.key)
         mine = own.get(r.key)
         out.append({
-            "key": r.key, "description": d.description, "class": d.setting_class.value,
+            "key": r.key, **label(r.key), "description": d.description,
+            "class": d.setting_class.value,
             "type": d.type.__name__, "value": r.value, "source": r.source.name.lower(),
             "locked_at": r.locked_at.name.lower() if r.locked_at else None,
             "minimum": r.minimum, "maximum": r.maximum,
@@ -610,8 +622,10 @@ def setting_history(level: LevelName, scope_id: UUID, key: str, who: Me, svc: Sv
         rows = svc.setting_history(svc.actor(who.user), key, _level(level), scope_id)
     except (service.NotFound, UnknownScope) as exc:
         raise _errors(exc) from exc
+    names = svc.emails_of({c.actor_id for c in rows})
     return {"history": [{"old": _rec(c.old), "new": _rec(c.new), "actor_id": str(c.actor_id),
-                         "at": c.at.isoformat(), "reason": c.reason} for c in rows]}
+                         "by": names.get(c.actor_id), "at": c.at.isoformat(),
+                         "reason": c.reason} for c in rows]}
 
 
 # ---- calendars ----------------------------------------------------------------------------

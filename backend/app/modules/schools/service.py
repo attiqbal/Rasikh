@@ -265,6 +265,43 @@ class Schools:
         if not actor.is_staff:
             raise Forbidden("Only Rasikh staff can do this.")
 
+    def staff_directory(self, actor: Actor) -> dict[str, list[dict[str, object]]]:
+        """Authorities and schools with the people who run them, for Rasikh staff only."""
+        self._staff_only(actor)
+        admins: dict[UUID, list[str]] = {}
+        for scope, email in self.db.execute(
+                select(models.MembershipRow.scope_id, User.email)
+                .join(User, User.id == models.MembershipRow.person_id)
+                .where(models.MembershipRow.revoked_at.is_(None),
+                       models.MembershipRow.role.in_(
+                           (Role.AUTHORITY_ADMIN.value, Role.SCHOOL_ADMIN.value)))
+                .order_by(User.email)):
+            admins.setdefault(scope, []).append(email)
+        authorities = self.db.scalars(select(models.Authority).order_by(
+            models.Authority.level, models.Authority.name))
+        schools = self.db.scalars(select(models.Organisation).order_by(models.Organisation.name))
+        return {
+            "authorities": [{
+                "id": str(a.id), "level": Level(a.level).name.lower(), "kind": a.kind,
+                "name": a.name, "name_ar": a.name_ar,
+                "parent_id": str(a.parent_id) if a.parent_id else None,
+                "admins": admins.get(a.id, [])} for a in authorities],
+            "schools": [{
+                "id": str(o.id), "name": o.name, "name_ar": o.name_ar,
+                "nation_id": str(o.nation_id) if o.nation_id else None,
+                "region_id": str(o.region_id) if o.region_id else None,
+                "curriculum_type": o.curriculum_type, "voucher": o.voucher,
+                "data_controller": o.controller_name,
+                "admins": admins.get(o.id, [])} for o in schools],
+        }
+
+    def emails_of(self, ids: set[UUID]) -> dict[UUID, str]:
+        """Who made a change, for people who may see that change. Pupils have no email."""
+        if not ids:
+            return {}
+        return {i: e for i, e in self.db.execute(
+            select(User.id, User.email).where(User.id.in_(ids))) if e}
+
     def create_authority(self, actor: Actor, *, level: Level, kind: str, name: str,
                          name_ar: str | None = None, parent_id: UUID | None = None
                          ) -> models.Authority:

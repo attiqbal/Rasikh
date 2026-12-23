@@ -27,7 +27,8 @@ for _subject in SUBJECTS.values():
         choices=(_subject.framework,), setting_class=SettingClass.MEASUREMENT,
         effect=Effect.NEXT_PERIOD, levels=AS, owner="Phase 3",
         description=f"The {_subject.name_en} standards framework that practice, check-ins and "
-                    "reports use. Only the 2018 Qatar national standards are approved so far."))
+                    f"reports use. Only the {_subject.framework.rsplit('-', 1)[1]} Qatar national "
+                    "standards are approved so far."))
 
 # Teachers like the textbook page next to an item; some schools use other books.
 SHOW_TEXTBOOK_REFS = register(SettingDef(

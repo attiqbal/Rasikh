@@ -41,6 +41,7 @@ export default function PupilSignIn() {
         <Button disabled={busy}>{busy ? t("auth.signingIn") : t("auth.signIn")}</Button>
       </form>
       <p className="text-sm text-muted-foreground">{t("rasikh.pupil.lostSecret")}</p>
+      <a href="/class-code" className="inline-flex min-h-11 w-fit items-center text-sm font-semibold text-primary underline">{t("classCode.link")}</a>
     </Shell>
   );
 }

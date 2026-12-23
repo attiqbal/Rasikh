@@ -200,6 +200,11 @@ function AccountMenu({ student }: { student: Student | null }) {
               <a href="/app/admin" className="flex min-h-11 items-center rounded-full px-4 font-medium text-primary hover:bg-[#333]">{t("nav.admin")}</a>
             </li>
           )}
+          {me.role === "admin" && (
+            <li>
+              <a href="/app/admin/schools" className="flex min-h-11 items-center rounded-full px-4 font-medium text-primary hover:bg-[#333]">{t("staff.schoolsTitle")}</a>
+            </li>
+          )}
           <li>
             <a href={throughSchool || me.students.length === 0 ? "/help" : "/how-it-works"} className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">{t("nav.help", { name: t("common.brand") })}</a>
           </li>

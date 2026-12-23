@@ -118,3 +118,10 @@ sign-in. The account menu also has a Course switcher (the student's enrolled exa
 - Plan tasks: practice to the Practice hub, focus to the skill map, videos to the lesson's Videos
   tab, flashcards, Spot the trap, mocks to the Mock hub.
 - Leaving or ending a mock returns to the Mock tab.
+
+## Setting up (staff, authorities, joining)
+
+- `/app/admin/schools`: Rasikh staff add ministries, regions, groups and schools, and name who runs each. `/app/admin/privacy`: permits for children's data and the data incident register.
+- `/app/school` for an authority: its settings, questions, checks, national figures (`/app/national`) and its schools with counts only.
+- `/app/school/settings/{level}/{id}`: every setting by group, named and explained in both languages (`backend/app/modules/policy/labels.json`), with its history. A ministry or region can lock a value.
+- `/class-code`: a pupil joins a class with the teacher's code; `/pupil-sign-in` links to it.
