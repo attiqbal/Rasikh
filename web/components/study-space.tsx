@@ -33,7 +33,7 @@ function useErr() {
   const t = useT();
   return useCallback((e: unknown) => {
     if (e instanceof ApiError && e.status === 422) {
-      const key = `notebook.refusal.${camelKey(String(e.message).split(":")[0])}`;
+      const key = `notebook.refusal.${camelKey(e.raw.split(":")[0])}`;
       const text = t(key);
       return text === key ? t("notebook.failed") : text;
     }

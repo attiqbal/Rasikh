@@ -20,6 +20,7 @@ import { RemoteToday } from "@/components/remote-day";
 import { SubjectPicker, useSubject, useSubjectName } from "@/components/subject-picker";
 import { ChildReflections } from "@/components/thinking-card";
 import { StandardTitle } from "@/components/report-bits";
+import { CheckInChoice } from "@/components/wellbeing-checkin";
 import { ApiError } from "@/lib/api";
 import { profileApi, reportsApi, type Header, type Json, type OwnProfile, camel } from "@/lib/rasikh";
 import { readinessApi } from "@/lib/readiness";
@@ -53,6 +54,7 @@ export default function Child({ params }: { params: Promise<{ id: string }> }) {
       {child.classes.map((c) => <ChildClass key={c.id} pupil={id} classId={c.id} name={c.name} grade={c.grade} />)}
       <Reports pupil={id} />
       <RecordingConsent pupil={id} />
+      <CheckInChoice pupil={id} />
       <Badges pupil={id} />
     </div>
   );

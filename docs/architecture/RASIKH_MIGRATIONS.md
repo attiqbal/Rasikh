@@ -47,3 +47,4 @@ Rules:
 | r0030 | B7 oral transcripts | Teacher-confirmed transcripts of what a pupil said in an oral check (typed, or a draft from the server's own speech engine); no audio stored. B9 class feature `oral_transcribe` |
 | r0031 | School questions | Questions schools and authorities write: who a question belongs to (nation, region or school), its author, whether it is kept for checks; the `school` section |
 | r0032 | Student protection policy | A school's named protection officer and deputies, the school's own dates for each year (policy shared, staff trained, reviewed), five more kinds of concern, the member of staff an allegation is about, which outside body a case was referred to, investigation steps |
+| r0033 | Wellbeing check-in | A pupil's tapped answers (belonging, worry, sleep, "I would like to talk") by school week, whether an adult looked in, and parents' yes or no (append-only) |

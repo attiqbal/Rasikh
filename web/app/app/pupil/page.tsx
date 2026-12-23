@@ -19,6 +19,7 @@ import { ClassNotebooks } from "@/components/study-space"; // study space
 import { LiveJoin } from "@/components/live-lessons";
 import { RemoteToday } from "@/components/remote-day";
 import { PupilAssignments } from "@/components/pupil-assignments"; // b2031 B3
+import { CheckInCard } from "@/components/wellbeing-checkin";
 import { ApiError } from "@/lib/api";
 import { loopApi, newSittingKey, profileApi, type MyWork, type OwnProfile, camel } from "@/lib/rasikh";
 import { portfolioApi } from "@/lib/family";
@@ -46,6 +47,7 @@ export default function PupilHome() {
         <Link href="/app/surveys" className="inline-flex min-h-11 items-center underline">{t("b5.surveys.title")}</Link>
         <Link href="/app/pupil/help" className="inline-flex min-h-11 items-center font-semibold underline">{t("protection.pupil.link")}</Link>
       </nav>
+      <CheckInCard />
       {me.pupil.classes.length === 0 && <p className="text-muted-foreground">{t("rasikh.pupil.noClasses")}</p>}
       {me.pupil.classes.map((c) => <ClassWork key={c.id} classId={c.id} name={c.name} grade={c.grade} />)}
       {/* B10 (Rasikh 2031) */}

@@ -44,6 +44,7 @@ from app.modules.privacy import breaches as privacy_breaches
 from app.modules.reading_fluency.jobs import purge_recordings as purge_readings
 from app.modules.safeguarding.service import purge_expired as safeguarding_purge
 from app.modules.schools import retention as school_retention
+from app.modules.wellbeing.jobs import purge_answers as purge_wellbeing
 from app.privacy import notices
 
 log = logging.getLogger("examutor.retention")
@@ -82,6 +83,7 @@ def run(db: Session, mailer: EmailSender, settings: Settings,
         ("copilot_logs_deleted", lambda: copilot.purge_expired(db, t)),
         ("welfare_cases_deleted", lambda: safeguarding_purge(db, t)),
         ("reading_recordings_deleted", lambda: purge_readings(db, accounts.identity, t)),
+        ("wellbeing_answers_deleted", lambda: purge_wellbeing(db, accounts.identity, t)),
         ("lti_login_states_deleted", lambda: lti.purge_expired(db, t)),
         # --- b2031/B4 ---
         ("sso_mfa_housekeeping", lambda: sso_service.housekeeping(db, t)),

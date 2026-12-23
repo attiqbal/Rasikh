@@ -2342,7 +2342,6 @@
       "windowDates": "{from} to {to}"
     },
     "welfare": {
-      "checkinNotBuilt": "The optional wellbeing check-in is not built yet. It needs the authority's permission and its answers will never leave the school.",
       "falling": "Practice falling off",
       "individualPlans": "Pupils on individual plans",
       "intro": "For the school's welfare team only. Practice here is a reason to check in with a child, never evidence, and nothing on this page leaves the school.",
@@ -2987,7 +2986,8 @@
       "studyQuestions": "Questions from the study space",
       "other": "Other records",
       "b2PupilInk": "Handwritten pages (worksheets and letter practice)",
-      "b10BadgesClass": "Class badges"
+      "b10BadgesClass": "Class badges",
+      "b6WellbeingCheckins": "The wellbeing check-in"
     },
     "view": {
       "link": "Privacy",
@@ -4091,7 +4091,8 @@
         "closure": "The school is closed. See the plan for learning at home",
         "closureEnded": "The school is open again",
         "welfare": "Something needs the welfare team",
-        "other": "Something new at school"
+        "other": "Something new at school",
+        "asksToTalk": "A pupil would like to talk. Open the wellbeing check-in."
       }
     },
     "portfolio": {
@@ -6100,6 +6101,71 @@
         "sent": "Passages from the notebook's sources, the grade and language, and the question and the two before it with names hidden.",
         "control": "The teacher builds and shares the notebook, allows AI for the class and can read pupils' questions."
       }
+    }
+  },
+  "checkin": {
+    "title": "How are you doing?",
+    "intro": "Three quick questions so an adult at school can help if things are hard. Skip any you like.",
+    "whoSees": "Your class teachers and the welfare team read your answers. Your family can ask the school for a copy.",
+    "whoSeesTeam": "Only the school's welfare team reads your answers. Your family can ask the school for a copy.",
+    "kept": "They are not marks, and they are deleted after {weeks} weeks.",
+    "belonging": {
+      "ask": "Do you feel you belong at this school?",
+      "short": "Belonging",
+      "a1": "Yes",
+      "a2": "Sometimes",
+      "a3": "Not really"
+    },
+    "worry": {
+      "ask": "Have you felt worried this week?",
+      "short": "Worry",
+      "a1": "Hardly at all",
+      "a2": "Sometimes",
+      "a3": "A lot"
+    },
+    "sleep": {
+      "ask": "Did you sleep well this week?",
+      "short": "Sleep",
+      "a1": "Most nights",
+      "a2": "Some nights",
+      "a3": "Hardly any"
+    },
+    "talk": "I would like to talk to someone",
+    "send": "Send",
+    "notNow": "Not now",
+    "helpNow": "I need help now",
+    "thanks": "Thank you. Your answers are saved.",
+    "told": "Thank you. An adult at school has been told that you would like to talk.",
+    "nobody": "Your answers are saved, but nobody at school is set up to read them yet. Please tell an adult you trust, or use the help page.",
+    "parent": {
+      "title": "Wellbeing check-in",
+      "intro": "The school would like to ask your child three short questions now and then: whether they feel they belong, whether they are worried and how they sleep. Your child can skip any of them.",
+      "privacy": "Only class teachers and the welfare team at the school may read the answers. They are never used in reports or marks, never leave the school, and are deleted after {weeks} weeks. You can ask the school for a copy.",
+      "isYes": "You have said yes.",
+      "isNo": "You have said no. Your child is not asked.",
+      "notYet": "Your child is not asked unless you say yes.",
+      "unlessNo": "Your child is asked unless you say no.",
+      "yes": "Yes, my child may answer",
+      "no": "No, please do not ask",
+      "stop": "Stop, and delete the answers"
+    },
+    "staff": {
+      "title": "Wellbeing check-in",
+      "intro": "What pupils said about belonging, worry and sleep, so you know who to look in on.",
+      "note": "This is a prompt for a kind word, not a test of anyone's health. Only class teachers and the welfare team may read it, and families can see who did.",
+      "taking": "Pupils taking part: {n}. Not taking part: {not}.",
+      "only": "Show only pupils to look in on",
+      "nobody": "Nobody is taking part yet. A pupil is asked once a parent has agreed.",
+      "nobodyToSee": "Nobody is waiting for you to look in.",
+      "noAnswers": "No answers yet.",
+      "week": "Week of {date}",
+      "asked": "Asked to talk to someone",
+      "skipped": "Skipped",
+      "earlier": "Earlier check-ins",
+      "lookedIn": "I have looked in on them",
+      "done": "{name} looked in on {date}",
+      "someone": "A member of staff",
+      "concern": "Worried about a child's safety? Raise a concern"
     }
   }
 }

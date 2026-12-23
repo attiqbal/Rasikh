@@ -136,6 +136,32 @@ type = "forbidden"
 source_modules = ["app.modules.reading_fluency"]
 forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
 
+# Wellbeing answers never leave the school: nothing that reports, scores, flags or sends data out
+# may read them, and the check-in itself calls no AI.
+[[tool.importlinter.contracts]]
+name = "the wellbeing check-in calls no AI"
+type = "forbidden"
+source_modules = ["app.modules.wellbeing"]
+forbidden_modules = ["app.modules.ai_gateway", "app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "wellbeing answers never reach reports, national figures, other systems or an AI"
+type = "forbidden"
+source_modules = [
+  "app.modules.reports",
+  "app.modules.national",
+  "app.modules.evidence_pack",
+  "app.modules.interop",
+  "app.modules.early_warning",
+  "app.modules.learner_intelligence",
+  "app.modules.copilot",
+  "app.modules.ai_gateway",
+  "app.modules.comms",
+]
+forbidden_modules = ["app.modules.wellbeing"]
+# The demo seed loads every table's definition through app.models; it reads no answers.
+ignore_imports = ["app.models -> app.modules.wellbeing.models"]
+
 # Rasikh (WS9) contracts: the learner profile is deterministic code, and the loop it reads does
 # not depend on it.
 # Learner pathways: routes, mastery and next steps are deterministic code, never an AI.
@@ -282,6 +308,7 @@ forbidden_modules = [
   "app.modules.study_planner",
   "app.modules.tenancy",
   "app.modules.thinking_skills",
+  "app.modules.wellbeing",
   "app.privacy",
   "app.api",
 ]

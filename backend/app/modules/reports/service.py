@@ -988,10 +988,9 @@ class ReportsService:
             "no_recent_practice": [who(p) for p in by_name(no_practice)],
             "practice_falling": [who(p) for p in by_name(falling)],
             "engagement_method": ENGAGEMENT_VERSION,
-            "wellbeing_checkin": {"enabled": bool(checkin), "built": False,
-                                  "note": "The optional wellbeing check-in is not built yet; it "
-                                          "needs the authority's permission and stays in the "
-                                          "school."},
+            # Only whether the school runs it: the answers are the wellbeing module's own and
+            # are never read by reports.
+            "wellbeing_checkin": {"enabled": bool(checkin)},
             "note": "For the school's welfare team only. Practice is a support signal here, "
                     "never evidence, and nothing on this page leaves the school.",
         }

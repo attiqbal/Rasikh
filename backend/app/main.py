@@ -206,6 +206,12 @@ app.include_router(meetings_router)
 app.include_router(continuity_router)
 # ---- B8 (Rasikh 2031) routers: end ----
 
+# ---- Wellbeing check-in ----
+from app.modules.wellbeing.api import router as wellbeing_router  # noqa: E402
+
+app.include_router(wellbeing_router)
+# ---- end wellbeing check-in ----
+
 # ---- B9 (Rasikh 2031 AI layer) ----
 from app.modules.copilot.api import router as copilot_router  # noqa: E402
 from app.modules.early_warning.api import router as early_warning_router  # noqa: E402

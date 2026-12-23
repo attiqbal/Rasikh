@@ -11,6 +11,7 @@ import { useT } from "@/components/i18n-provider";
 import { Note } from "@/components/rasikh";
 import { OpenPlan, PlanItem, type PlanPupil } from "@/components/support-plan";
 import { SubjectPicker, useSubject, useSubjectName } from "@/components/subject-picker";
+import { CheckInLink } from "@/components/wellbeing-checkin";
 import { ApiError } from "@/lib/api";
 import { reportsApi, type Json, type Plan } from "@/lib/rasikh";
 
@@ -62,6 +63,7 @@ export default function Welfare({ params }: { params: Promise<{ org: string }> }
       <Link href="/app/school" className="w-fit text-sm underline">{t("school.backToSchool")}</Link>
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("rasikh.welfare.title")}</h1>
       <Note>{t("rasikh.welfare.intro")}</Note>
+      <CheckInLink org={org} />
       {plans(t("rasikh.welfare.reviewsDue"), "reviews_due")}
       {plans(t("rasikh.welfare.individualPlans"), "individual_plans")}
       {plans(t("rasikh.welfare.classPlans"), "class_plans")}
@@ -71,7 +73,6 @@ export default function Welfare({ params }: { params: Promise<{ org: string }> }
       </Card>
       {block(t("rasikh.welfare.noPractice", { days: Number(data.no_practice_for_days ?? 14) }), list("no_recent_practice"))}
       {block(t("rasikh.welfare.falling"), list("practice_falling"))}
-      <Note>{t("rasikh.welfare.checkinNotBuilt")}</Note>
     </div>
   );
 }

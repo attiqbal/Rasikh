@@ -11,6 +11,7 @@ const TABLE: Record<string, { key: string; href: (d: Note["data"]) => string }> 
   "b5.portfolio_item": { key: "portfolio", href: (d) => (d.pupil_id ? `/app/child/${d.pupil_id}/portfolio` : "/app/school") },
   "b3.assignment_set": { key: "assignment", href: () => "/app/pupil" },
   "b3.feedback_ready": { key: "feedback", href: () => "/app/pupil" },
+  "wellbeing.asksToTalk": { key: "asksToTalk", href: () => "/app/school" },
   "b1.absence_guardian": { key: "absence", href: (d) => (d.pupil_id ? `/app/child/${d.pupil_id}` : "/app/school") },
   "b8.closure_declared": { key: "closure", href: () => "/app/school" },
   "b8.closure_declared_staff": { key: "closure", href: () => "/app/school" },
