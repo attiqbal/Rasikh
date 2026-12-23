@@ -1,6 +1,6 @@
 # Examutor web app image for the private server (see docs/operations/DEPLOYMENT.md).
 # Build context is the repo root; web.Dockerfile.dockerignore decides what gets in.
-FROM node:22-bookworm-slim AS build
+FROM node:25-bookworm-slim AS build
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
@@ -15,7 +15,7 @@ ENV EXAMUTOR_STANDALONE=1 \
     NEXT_PUBLIC_DESMOS_API_KEY=$NEXT_PUBLIC_DESMOS_API_KEY
 RUN npm run build
 
-FROM node:22-bookworm-slim
+FROM node:25-bookworm-slim
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
 WORKDIR /web
 COPY --from=build --chown=node:node /web/.next/standalone ./
