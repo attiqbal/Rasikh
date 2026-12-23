@@ -30,7 +30,9 @@ export default function TodayPage() {
   const locale = useLocale();
   const { apple, setGrade, setLargeTypeMaxGrade } = usePreferences();
   const [me, setMe] = useState<SchoolsMe | null>(null);
+  const [known, setKnown] = useState(false); // who is reading: until then, nothing is "all done"
   const [items, setItems] = useState<TodayItem[] | null>(null);
+  const [missing, setMissing] = useState(false); // a list did not arrive
   const [showLater, setShowLater] = useState(false);
   const [now, setNow] = useState(() => new Date());
   const preview = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("preview");
@@ -41,19 +43,20 @@ export default function TodayPage() {
       setMe(m);
       if (m.experience) setLargeTypeMaxGrade(m.experience.large_type_max_grade);
       if (m.pupil) setGrade(m.pupil.grade);
-    }).catch(() => setMe(null));
+    }).catch(() => setMe(null)).finally(() => setKnown(true));
     const id = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(id);
   }, [setGrade, setLargeTypeMaxGrade]);
 
   useEffect(() => {
+    if (!known) return;
     if (preview) { setItems(exampleItems(audience, new Date())); return; }
-    loadToday(audience).then((r) => setItems(r.items)).catch(() => setItems([]));
-  }, [audience, preview]);
+    loadToday(audience).then((r) => { setItems(r.items); setMissing(r.failed.length > 0 || !navigator.onLine); }).catch(() => { setItems([]); setMissing(true); });
+  }, [audience, preview, known]);
 
   // Live: new feedback, notices and tasks appear without reloading (item 21). Quietly: a failed
   // refresh keeps what is on screen.
-  useLiveRefresh(() => { if (!preview) loadToday(audience).then((r) => setItems(r.items), () => {}); });
+  useLiveRefresh(() => { if (known && !preview) loadToday(audience).then((r) => { setItems(r.items); setMissing(r.failed.length > 0 || !navigator.onLine); }, () => {}); });
 
   const plan = useMemo(() => planToday(items ?? [], { now, audience, quiet: quietWindow(me?.experience) }), [items, now, audience, me]);
   const name = me?.pupil?.display_name;
@@ -73,7 +76,7 @@ export default function TodayPage() {
           {name ? <span className="text-heading">{t("b12.today.comma")}{name}</span> : null}
         </h1>
         <p className="measure text-lg text-muted-foreground">
-          {plan.quiet ? t("b12.today.quiet") : plan.now.length + plan.next.length === 0 ? t("b12.today.clear") : t("b12.today.summary", { n: plan.now.length + plan.next.length, minutes: plan.minutes })}
+          {plan.quiet ? t("b12.today.quiet") : items === null ? t("b12.common.loading") : plan.now.length + plan.next.length === 0 ? t(missing ? "b12.today.missing" : "b12.today.clear") : t("b12.today.summary", { n: plan.now.length + plan.next.length, minutes: plan.minutes })}
         </p>
         {preview && <p className="self-start rounded-full bg-warning px-3 py-1 text-sm font-semibold text-background">{t("b12.today.examples")}</p>}
       </header>
@@ -103,7 +106,6 @@ export default function TodayPage() {
       <div className={`grid gap-6 ${audience === "pupil" ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] landscape:md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : ""}`}>
         <section aria-labelledby="b12-today-list" className="flex flex-col gap-3">
           <h2 id="b12-today-list" className="sr-only">{t("b12.today.listTitle")}</h2>
-          {items === null && <p role="status" className="text-muted-foreground">{t("b12.common.loading")}</p>}
           {plan.now.map((i) => <ItemCard key={`${i.source}:${i.id}`} item={i} now />)}
           {plan.next.map((i) => <ItemCard key={`${i.source}:${i.id}`} item={i} />)}
           {plan.later.length > 0 && (
@@ -116,7 +118,7 @@ export default function TodayPage() {
               {showLater && <div className="mt-2 flex flex-col gap-3">{plan.later.map((i) => <ItemCard key={`${i.source}:${i.id}`} item={i} />)}</div>}
             </div>
           )}
-          {items !== null && plan.now.length + plan.next.length === 0 && !plan.quiet && (
+          {items !== null && !missing && plan.now.length + plan.next.length === 0 && !plan.quiet && (
             <Surface level={1} className="flex items-center gap-3 p-5 text-muted-foreground">
               <BookOpen aria-hidden className="size-6" />{t("b12.today.nothing")}
             </Surface>

@@ -1,6 +1,7 @@
 // B1 on the Today view: today's lessons from the person's own timetable (teacher or pupil).
 // Lessons on a two-week cycle say which week they belong to, because the school's current
 // week is not known here. Offline or no timetable: nothing, never an error on screen.
+import { ApiError } from "@/lib/api";
 import { registerTodaySource } from "@/lib/today";
 import { schoolYear } from "@/lib/schools";
 import { timetableApi } from "@/lib/timetable";
@@ -16,8 +17,9 @@ registerTodaySource({
       const week = await timetableApi.me(schoolYear(now));
       const lang = typeof document !== "undefined" ? document.documentElement.lang : "en";
       return lessonsToday(week.lessons, now, lang, "/app/timetable");
-    } catch {
-      return [];
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 404) return []; // no timetable of their own
+      throw e;
     }
   },
 });
