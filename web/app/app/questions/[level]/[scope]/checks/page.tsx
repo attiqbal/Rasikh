@@ -9,6 +9,7 @@ import { Button, Card, ErrorNote, Field } from "@/components/ui";
 import { Btn } from "@/components/ui/primitives";
 import { Select, Tick, useWhen } from "@/components/ui/page";
 import { placeLoader, PlaceFrame, StandardChooser, SubjectGrade, useSay } from "@/components/questions/bits";
+import { ReadingWeeks } from "@/components/reading-weeks";
 import { useT } from "@/components/i18n-provider";
 import { newKey } from "@/lib/api";
 import { questionsApi, type Check, type Place } from "@/lib/questions";
@@ -54,6 +55,7 @@ export default function Checks({ params }: { params: Promise<Place> }) {
               </li>
             ))}
           </ul>
+          {data.leads && <ReadingWeeks place={place} />}
         </>
       )}
     </PlaceFrame>

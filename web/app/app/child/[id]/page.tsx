@@ -13,6 +13,7 @@ import { LiveJoin } from "@/components/live-lessons";
 import { ChildFeedbackList } from "@/components/handed-in";
 import { OwnMarks } from "@/components/own-marks";
 import { OwnProfileCard } from "@/components/own-profile";
+import { RecordingConsent } from "@/components/reading-check";
 import { Badges } from "@/components/badges";
 import { RemoteToday } from "@/components/remote-day";
 import { SubjectPicker, useSubject, useSubjectName } from "@/components/subject-picker";
@@ -49,6 +50,7 @@ export default function Child({ params }: { params: Promise<{ id: string }> }) {
       </nav>
       {child.classes.map((c) => <ChildClass key={c.id} pupil={id} classId={c.id} name={c.name} />)}
       <Reports pupil={id} />
+      <RecordingConsent pupil={id} />
       <Badges pupil={id} />
     </div>
   );

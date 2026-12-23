@@ -50,6 +50,12 @@ NATION = SCHOOL = CLASS = OTHER_CLASS = uuid.uuid4()
 @dataclass
 class FakeAudio:
     deleted: list[str] = field(default_factory=list)
+    saved: list[str] = field(default_factory=list)
+
+    def save(self, *, organisation_id: uuid.UUID, teacher_id: uuid.UUID, pupil_id: uuid.UUID,
+             content_type: str, data: bytes, days: int) -> str:
+        self.saved.append(f"{organisation_id}/{uuid.uuid4()}")
+        return self.saved[-1]
 
     def delete(self, storage_ref: str) -> None:
         self.deleted.append(storage_ref)
@@ -354,3 +360,47 @@ def test_erase_pupil_removes_readings_audio_and_consents(world: World, session: 
     for model in (Reading, Recording, AudioConsent):
         assert session.scalars(select(model).where(
             model.pupil_id == world.pupils[0])).all() == []  # type: ignore[attr-defined]
+
+
+def test_reading_weeks_are_listed_opened_and_removed_only_before_they_start(world: World) -> None:
+    w = world.svc.create_window(world.admin, level=Level.SCHOOL, scope_id=SCHOOL, grade=2,
+                                opens_at=T0 + timedelta(days=1), closes_at=T0 + timedelta(days=6),
+                                supervised=True, locked=False, client_key="week-one")
+    assert [x.id for x in world.svc.weeks_at(world.admin, Level.SCHOOL, SCHOOL, T0)] == [w.id]
+    with pytest.raises(Forbidden):
+        world.svc.weeks_at(world.teacher, Level.SCHOOL, SCHOOL, T0)
+    assert world.svc.open_weeks(world.teacher, CLASS, T0) == []
+    open_at = T0 + timedelta(days=2)
+    assert [x.id for x in world.svc.open_weeks(world.teacher, CLASS, open_at)] == [w.id]
+    with pytest.raises(NotFound):
+        world.svc.remove_week(world.teacher, w.id, T0)
+    with pytest.raises(Refused):
+        world.svc.remove_week(world.admin, w.id, open_at)
+    world.svc.remove_week(world.admin, w.id, T0)
+    assert world.svc.open_weeks(world.teacher, CLASS, open_at) == []
+
+
+def test_kinds_follow_the_grade(world: World) -> None:
+    assert world.svc.kinds_for(0) == [Kind.LETTER_SOUNDS]
+    assert Kind.PASSAGE in world.svc.kinds_for(2)
+
+
+def test_nothing_is_stored_unless_every_yes_is_given(world: World) -> None:
+    pupil = world.pupils[0]
+    r = world.svc.start(world.teacher, CLASS, pupil, Kind.WORDS, T0, client_key="rec-one-1")
+    rid = r["reading_id"]
+    with pytest.raises(Refused):
+        world.svc.record(world.teacher, rid, T0, content_type="audio/webm", data=b"x")
+    assert world.audio.saved == []
+    assert world.svc.audio_choice(world.parent, pupil) == {"asked": False, "granted": False}
+    _set(world, "fluency.audio_recording_permitted", Level.NATION, NATION, True)
+    _set(world, "fluency.audio_recording_enabled", Level.SCHOOL, SCHOOL, True)
+    world.svc.set_audio_consent(world.parent, pupil, SCHOOL, True, T0)
+    assert world.svc.audio_choice(world.parent, pupil) == {"asked": True, "granted": True}
+    world.svc.record(world.teacher, rid, T0, content_type="audio/webm", data=b"x")
+    world.svc.record(world.teacher, rid, T0, content_type="audio/webm", data=b"x")
+    assert len(world.audio.saved) == 1
+    with pytest.raises(NotFound):
+        world.svc.audio_choice(world.parent, world.pupils[1])
+    world.svc.set_audio_consent(world.parent, pupil, SCHOOL, False, T0 + timedelta(minutes=5))
+    assert world.audio.deleted == world.audio.saved

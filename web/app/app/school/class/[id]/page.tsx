@@ -51,6 +51,7 @@ export default function ClassOverview({ params }: { params: Promise<{ id: string
           {k.grade <= 3 && (
             <Link href={`/app/school/class/${id}/sign-in`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b4.class.teacherLink")}</Link>
           )}
+          {k.grade <= 3 && <Link href={`/app/school/class/${id}/reading`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("reading.link")}</Link>}
           {/* b2031 B5: the weekly parent message */}
           <Link href={`/app/school/class/${id}/weekly`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b5.weekly.open")}</Link>
           {/* B7 */}<Link href={`/app/school/class/${id}/evidence`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{t("b7.class.link")}</Link>
