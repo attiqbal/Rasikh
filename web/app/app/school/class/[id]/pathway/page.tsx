@@ -16,6 +16,7 @@ import { SubjectPicker, useSubject } from "@/components/subject-picker";
 import { ApiError } from "@/lib/api";
 import { pathwaysApi, type Board, type Change, type Pathway, type Step, type StepStatus } from "@/lib/pathways";
 import { schoolsApi, type ClassDetail } from "@/lib/schools";
+import { useLatest } from "@/lib/use-latest";
 
 const MARK: Record<StepStatus, string> = { secure: "●", slipping: "◐", working: "◑", ready: "○", later: "·", skipped: "–" };
 
@@ -24,6 +25,8 @@ export default function PathwayBoard({ params }: { params: Promise<{ id: string 
   const t = useT();
   useTabTitle(t("pathways.board.title"));
   const [subject, setSubject] = useSubject();
+  const latest = useLatest();
+  const latestPupil = useLatest();
   const [board, setBoard] = useState<Board | null>(null);
   const [klass, setKlass] = useState<ClassDetail | null>(null);
   const [pupil, setPupil] = useState<string | null>(null);
@@ -31,13 +34,13 @@ export default function PathwayBoard({ params }: { params: Promise<{ id: string 
   const [note, setNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const fail = useCallback((e: unknown) => setError(e instanceof ApiError && e.status === 422 ? e.message : t("rasikh.loadFailed")), [t]);
-  const load = useCallback(() => { pathwaysApi.board(id, subject).then(setBoard, fail); }, [id, subject, fail]);
+  const load = useCallback(() => { latest(pathwaysApi.board(id, subject)).then(setBoard, fail); }, [id, subject, fail, latest]);
   useEffect(() => { setBoard(null); setError(null); load(); }, [load]);
   useEffect(() => { schoolsApi.klass(id).then(setKlass, () => setKlass(null)); }, [id]);
   useEffect(() => {
     if (!pupil) { setDetail(null); return; }
-    pathwaysApi.pupil(id, pupil, subject).then(setDetail, fail);
-  }, [id, pupil, subject, fail]);
+    latestPupil(pathwaysApi.pupil(id, pupil, subject)).then(setDetail, fail);
+  }, [id, pupil, subject, fail, latestPupil]);
 
   const name = (p: string) => klass?.pupils.find((x) => x.id === p)?.display_name ?? t("pathways.board.pupil");
 
@@ -53,7 +56,7 @@ export default function PathwayBoard({ params }: { params: Promise<{ id: string 
     if ((action === "skip" || action === "confirm") && !reason) return;
     try {
       await pathwaysApi.adjust(id, pupil, step.standard_id, action, reason);
-      pathwaysApi.pupil(id, pupil, subject).then(setDetail, fail);
+      latestPupil(pathwaysApi.pupil(id, pupil, subject)).then(setDetail, fail);
       load();
     } catch (e) { fail(e); }
   }
@@ -106,10 +109,10 @@ export default function PathwayBoard({ params }: { params: Promise<{ id: string 
               <tbody>
                 {board.pupils.map((row) => (
                   <tr key={row.pupil_id} className="border-t border-hairline">
-                    <th scope="row" className="py-2 text-start font-normal">
+                    <th scope="row" className="py-2 text-start whitespace-nowrap pe-4 font-normal">
                       <button type="button" className="min-h-11 underline" onClick={() => setPupil(row.pupil_id)}>{name(row.pupil_id)}</button>
                     </th>
-                    <td>{t("pathways.board.of", { secure: row.progress.secure, total: row.progress.on_route })}</td>
+                    <td className="whitespace-nowrap pe-3">{t("pathways.board.of", { secure: row.progress.secure, total: row.progress.on_route })}</td>
                     {board.route.map((s) => {
                       const st = row.steps[s] ?? "ready";
                       return <td key={s} className="px-1 text-center" title={t(`pathways.status.${st}`)} aria-label={t(`pathways.status.${st}`)}>{MARK[st]}</td>;

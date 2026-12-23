@@ -16,6 +16,7 @@ import { PeriodSittings } from "@/components/period-sittings";
 import { SubjectPicker, useSubject, useSubjectName } from "@/components/subject-picker";
 import { ApiError } from "@/lib/api";
 import { reportsApi, schoolYearStart, type Json, type Snapshot } from "@/lib/rasikh";
+import { useLatest } from "@/lib/use-latest";
 
 type Period = Json & { snapshot_id: string; school: Figures | null; grades: (Figures & { grade: number; by_standard: (Figures & { code: string; standard_id: string })[] })[] };
 
@@ -26,6 +27,7 @@ export default function SchoolReports({ params }: { params: Promise<{ org: strin
   const locale = useLocale();
   const subjectName = useSubjectName();
   const [subject, setSubject] = useSubject();
+  const latest = useLatest();
   const [year, setYear] = useState(schoolYearStart());
   const [snaps, setSnaps] = useState<Snapshot[]>([]);
   const [summary, setSummary] = useState<Json | null>(null);
@@ -35,13 +37,13 @@ export default function SchoolReports({ params }: { params: Promise<{ org: strin
   const load = useCallback(async () => {
     setError(null);
     try {
-      const [s, sum] = await Promise.all([reportsApi.snapshots(org, subject, true), reportsApi.summary(org, year, subject)]);
+      const [s, sum] = await latest(Promise.all([reportsApi.snapshots(org, subject, true), reportsApi.summary(org, year, subject)]));
       setSnaps(s.filter((x) => x.school_year === year));
       setSummary(sum);
     } catch (e) {
       setError(e instanceof ApiError && e.status === 404 ? t("rasikh.notFound") : t("rasikh.loadFailed"));
     }
-  }, [org, subject, year, t]);
+  }, [org, subject, year, t, latest]);
   useEffect(() => { void load(); }, [load]);
 
   async function take(seq: number, preview: boolean) {
@@ -192,7 +194,8 @@ function SelfReview({ org, year, subject }: { org: string; year: number; subject
   const t = useT();
   const locale = useLocale();
   const [pack, setPack] = useState<Json | null>(null);
-  const load = useCallback(() => { reportsApi.selfReview(org, year, subject).then(setPack, () => setPack(null)); }, [org, subject, year]);
+  const latest = useLatest();
+  const load = useCallback(() => { latest(reportsApi.selfReview(org, year, subject)).then(setPack, () => setPack(null)); }, [org, subject, year, latest]);
   useEffect(() => { load(); }, [load]);
   if (!pack) return null;
   const domains = (pack.domains as { code: string; name_en: string; name_ar: string; criteria: Criterion[] }[]) ?? [];

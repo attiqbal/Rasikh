@@ -17,6 +17,13 @@ test("each person gets a menu for what they do, never exam preparation", () => {
   assert.deepEqual(keys(me({ children: [child("a"), child("b")] })), ["today", "children", "messages", "notices"]);
 });
 
+test("only a teacher has a week of their own; leaders open the school's", () => {
+  const tab = (role: string) => schoolTabs(me({ memberships: [job(role)] })).find((t) => t.key === "timetable")?.href;
+  assert.equal(tab("teacher"), "/app/timetable");
+  assert.equal(tab("school_leader"), "/app/school/timetable/o1");
+  assert.equal(tab("welfare_team"), undefined);
+});
+
 test("a teacher who is also a parent keeps the staff menu", () => {
   assert.equal(keys(me({ memberships: [job("teacher")], children: [child("a")] }))[1], "school");
 });

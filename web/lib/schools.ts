@@ -44,7 +44,7 @@ export type School = {
   my_roles: string[];
 };
 export type SchoolClass = { id: string; organisation_id: string; name: string; grade: number; academic_year: string };
-export type Staff = { membership_id: string; email: string; role: string; scope_level: string };
+export type Staff = { membership_id: string; email: string; name?: string | null; role: string; scope_level: string };
 export type ClassDetail = SchoolClass & {
   can_manage: boolean;
   teachers: { membership_id: string; email: string }[];
@@ -92,7 +92,7 @@ export const schoolsApi = {
   school: (org: string) => get<School>(`${S}/orgs/${org}`),
   classes: (org: string) => get<{ classes: SchoolClass[] }>(`${S}/orgs/${org}/classes`),
   staff: (org: string) => get<{ staff: Staff[] }>(`${S}/orgs/${org}/staff`),
-  grantStaff: (org: string, email: string, role: string) => put(`${S}/orgs/${org}/staff`, { email, role }),
+  grantStaff: (org: string, email: string, role: string, name?: string) => put(`${S}/orgs/${org}/staff`, { email, role, name }),
   revokeStaff: (org: string, id: string) => api("DELETE", `${S}/orgs/${org}/staff/${id}`),
   createClass: (org: string, body: { name: string; grade: number; academic_year: string }) =>
     post<SchoolClass>(`${S}/orgs/${org}/classes`, body, newKey("class")),

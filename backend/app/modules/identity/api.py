@@ -30,6 +30,7 @@ from app.core.ratelimit import RateLimiter
 from app.modules.ai_gateway import tutor
 from app.modules.identity.google import GoogleClient
 from app.modules.identity.models import User
+from app.modules.identity.school_sign_in import is_school_pupil, own_sign_in
 from app.modules.identity.security import PasswordPolicyError
 from app.modules.identity.service import (
     AskAParent,
@@ -364,6 +365,7 @@ def me(who: Me, identity: Identity) -> dict[str, Any]:
         "id": str(who.user.id), "email": who.user.email, "role": who.user.role,
         "account_type": who.user.account_type, "locale": who.user.locale,
         "has_password": who.user.password_hash is not None,
+        "school_pupil": is_school_pupil(identity.db, who.user.id),
         "students": [_student_for(identity, who.user, p)
                      for p in identity.list_students(who.user)],
     }
@@ -387,7 +389,7 @@ def set_locale(body: LocaleIn, response: Response, who: Me, identity: Identity,
     return {"locale": locale}
 
 
-@router.post("/me/password")
+@router.post("/me/password", dependencies=[Depends(own_sign_in)])
 def change_password(body: PasswordChangeIn, request: Request, who: Me, identity: Identity,
                     limiter: Limiter) -> dict[str, str]:
     limit(request, limiter, "change-password", str(who.user.id), 10, 3600)
@@ -401,7 +403,8 @@ def change_password(body: PasswordChangeIn, request: Request, who: Me, identity:
     return {"status": "password_changed"}
 
 
-@router.post("/me/email", status_code=status.HTTP_202_ACCEPTED)
+@router.post("/me/email", status_code=status.HTTP_202_ACCEPTED,
+             dependencies=[Depends(own_sign_in)])
 def change_email(body: EmailChangeIn, request: Request, who: Me, identity: Identity,
                  limiter: Limiter) -> dict[str, str]:
     """Ask to sign in with another email. A confirmation link goes to the new address."""

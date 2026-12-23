@@ -55,7 +55,7 @@ export function TimetableWeek({ week, caption, show = "class", cell }: {
                               {show === "both" && <span className="block">{l.class_name}</span>}
                               {l.week !== "all" && <span className="ms-1 text-xs">{t("b1.week.weekX", { w: l.week })}</span>}
                               {l.room && <span className="block text-xs text-muted-foreground">{l.room}</span>}
-                              {l.teacher && <span className="block text-xs text-muted-foreground" dir="ltr">{l.teacher}</span>}
+                              {l.teacher && <bdi className="block text-xs text-muted-foreground">{l.teacher}</bdi>}
                             </li>
                           ))}
                         </ul>

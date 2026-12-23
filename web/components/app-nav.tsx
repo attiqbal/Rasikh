@@ -17,6 +17,7 @@ import { staffSchools } from "@/lib/schools";
 import { useSchoolMe } from "@/lib/school-me";
 import { activeSchoolTab, schoolTabs, usesSchool } from "@/lib/school-nav";
 import { RasikhLinks } from "@/components/rasikh-links";
+import { CommandBar } from "@/components/command-bar";
 import { LanguageSwitch } from "@/components/language-switch";
 
 // Signed-in navigation (docs/product/SITEMAP.md): one level only. Four tabs (Home, Learn, Practice,
@@ -117,6 +118,8 @@ export function AppHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-1">
+          {/* The command bar (B12): one button in the header, never over the page. Cmd/Ctrl+K too. */}
+          <CommandBar />
           {/* WCAG 2.2 SC 3.2.6: help in the same place on every signed-in screen. */}
           <a href={school ? "/help" : "/how-it-works"} className="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-medium hover:bg-[#333]">
             {t("nav.helpShort")}
@@ -375,11 +378,13 @@ export function BackLink({ label, href }: { label: string; href: string }) {
  * path itself, so they skip the tracker; their lessons and videos keep it.
  */
 const WIDE = /^\/app\/s\/[^/]+\/((lessons|mock)\/.|watch|skills|practice)/;
+/** School pages carry tables (timetables, registers, gradebooks), which a narrow column cuts off. */
+const ROOMY = /^\/app\/(school|timetable|questions|national|admin)(\/|$)/;
 
 export function AppMain({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const wide = WIDE.test(path);
-  const className = `mx-auto min-h-dvh px-4 pb-[calc(9.5rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 md:pb-32 ${wide ? "max-w-3xl lg:max-w-6xl" : "max-w-3xl"}`;
+  const className = `mx-auto min-h-dvh px-4 pb-[calc(9.5rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 md:pb-32 ${wide ? "max-w-3xl lg:max-w-6xl" : ROOMY.test(path) ? "max-w-3xl lg:max-w-5xl" : "max-w-3xl"}`;
   // A running mock draws its own <main> (one per page), so the app's frame stays a plain box there.
   if (inExam(path)) return <div className={className}>{children}</div>;
   return (

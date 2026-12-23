@@ -9,7 +9,7 @@ import { displayCombo } from "@/lib/shortcuts";
 import { schoolsApi, staffSchools } from "@/lib/schools";
 import { appendTranscript } from "@/lib/voice";
 import { useLocale, useT } from "@/components/i18n-provider";
-import { Btn, Kbd, Sheet } from "@/components/ui/primitives";
+import { Btn, Sheet } from "@/components/ui/primitives";
 import { usePreferences, useShortcut } from "@/components/ui/preferences";
 import { VoiceButton } from "@/components/voice-input";
 import "@/lib/b3-commands"; // b2031 B3: places and runners
@@ -91,11 +91,10 @@ export function CommandBar() {
         type="button"
         onClick={show}
         aria-label={t("b12.command.open")}
-        className="glass target fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] start-4 z-30 inline-flex items-center gap-2 rounded-full px-4 text-sm text-heading shadow-[var(--glow)] md:bottom-6"
+        title={`${t("b12.command.ask")} (${displayCombo("mod+k", apple).join(" ")})`}
+        className="inline-grid size-11 shrink-0 place-items-center rounded-full hover:bg-[#333]"
       >
-        <Sparkles aria-hidden className="size-4" />
-        <span className="hidden sm:inline">{t("b12.command.ask")}</span>
-        <span className="hidden md:inline"><Kbd keys={displayCombo("mod+k", apple)} /></span>
+        <Search aria-hidden className="size-5" />
       </button>
       <Sheet open={open} onClose={() => setOpen(false)} title={t("b12.command.title")} wide>
         <div className="flex flex-col gap-4" onKeyDown={onKey}>

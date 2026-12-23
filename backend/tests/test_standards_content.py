@@ -67,3 +67,11 @@ def test_prerequisites_point_one_step_down_and_are_marked_as_rasikh_derived(data
         a, b = by_code[link["standard"]], by_code[link["prerequisite"]]
         assert a["grade"] - b["grade"] in (0, 1) and a["code"] != b["code"]
         assert link["provenance"] == Provenance.UNOFFICIAL_MAPPING
+
+
+def test_a_number_is_read_where_it_belongs() -> None:
+    """The text copy of the ministry's PDF moved numbers to the front of Arabic sentences."""
+    maths = json.loads((FILE.parent / "qa-maths-moehe-2018.json").read_text(encoding="utf-8"))
+    moved = [s["code"] for s in maths["standards"]
+             if (s["text_ar"] or "")[:1].isdigit() or (s["text_ar"] or "").rstrip().endswith(".:")]
+    assert moved == []

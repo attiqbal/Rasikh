@@ -287,12 +287,15 @@ function Plans({ classId, names, subject }: { classId: string; names: Map<string
   const t = useT();
   const subjectName = useSubjectName();
   const [plans, setPlans] = useState<Plan[] | null>(null);
+  const [hidden, setHidden] = useState(false); // plans are for the class's teachers and the welfare team
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(async () => {
-    try { setPlans(await reportsApi.plans(classId)); } catch { setError(t("rasikh.loadFailed")); }
+    try { setPlans(await reportsApi.plans(classId)); }
+    catch (e) { if (e instanceof ApiError && e.status === 404) setHidden(true); else setError(t("rasikh.loadFailed")); }
   }, [classId, t]);
   useEffect(() => { void load(); }, [load]);
 
+  if (hidden) return null;
   return (
     <section aria-labelledby="plans" className="flex flex-col gap-3">
       <h2 id="plans" className="text-2xl font-semibold text-heading">{t("rasikh.plans.title")}</h2>

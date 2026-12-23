@@ -48,3 +48,4 @@ Rules:
 | r0031 | School questions | Questions schools and authorities write: who a question belongs to (nation, region or school), its author, whether it is kept for checks; the `school` section |
 | r0032 | Student protection policy | A school's named protection officer and deputies, the school's own dates for each year (policy shared, staff trained, reviewed), five more kinds of concern, the member of staff an allegation is about, which outside body a case was referred to, investigation steps |
 | r0033 | Wellbeing check-in | A pupil's tapped answers (belonging, worry, sleep, "I would like to talk") by school week, whether an adult looked in, and parents' yes or no (append-only) |
+| r0034 | Staff names | The name a school gives a member of staff, on their school membership, shown to families and colleagues instead of a sign-in email |

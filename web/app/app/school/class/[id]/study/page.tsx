@@ -11,5 +11,10 @@ export default function ClassStudyPage({ params }: { params: Promise<{ id: strin
   const { id } = use(params);
   const t = useT();
   useTabTitle(t("notebook.listTitle"));
-  return <ClassNotebooks classId={id} canCreate />;
+  return (
+    <>
+      <h1 className="sr-only">{t("notebook.listTitle")}</h1>
+      <ClassNotebooks classId={id} canCreate />
+    </>
+  );
 }

@@ -61,9 +61,11 @@ export default function SchoolTimetable({ params }: { params: Promise<{ org: str
         </div>
       </div>
       <ErrorNote message={error} />
+      {/* The week first once there is one; until then, the steps that make one. */}
+      {week.lessons.length > 0 && <Grid week={week} org={org} run={run} />}
       {week.can_edit && <Subjects subjects={subjects} org={org} run={run} />}
       {week.can_edit && <Bells week={week} org={org} year={year} run={run} />}
-      <Grid week={week} org={org} run={run} />
+      {week.lessons.length === 0 && <Grid week={week} org={org} run={run} />}
       {week.can_edit && <Solver org={org} year={year} run={run} onError={fail} />}
       {week.can_edit && minutes.length > 0 && (
         <Surface className="p-6">

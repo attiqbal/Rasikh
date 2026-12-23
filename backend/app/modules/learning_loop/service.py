@@ -158,6 +158,16 @@ class LearningLoopService:
     settings_store: SettingStore
     items: ItemsByStandard
 
+    def start_subject(self, person_id: UUID, pupil_ids: Sequence[UUID]) -> str | None:
+        """The subject a person's screens open on: what the pupil (or a parent's child) last
+        worked on, or what a teacher last set. Only their own rows are read."""
+        if pupil_ids:
+            return self.db.scalar(select(Sitting.subject).where(
+                Sitting.pupil_id.in_(list(pupil_ids))).order_by(
+                    Sitting.started_at.desc()).limit(1))
+        return self.db.scalar(select(Assignment.subject).where(
+            Assignment.created_by == person_id).order_by(Assignment.opens_at.desc()).limit(1))
+
     # ---- authorisation ---------------------------------------------------------------------
 
     def _memberships(self, person_id: UUID) -> Sequence[Membership]:

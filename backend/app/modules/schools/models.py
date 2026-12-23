@@ -98,6 +98,7 @@ class MembershipRow(Base):
     scope_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
     granted_by: Mapped[uuid.UUID | None] = mapped_column(Uuid)
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    display_name: Mapped[str | None] = mapped_column(String(80))  # as the school shows them
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 

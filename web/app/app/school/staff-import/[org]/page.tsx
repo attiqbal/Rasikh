@@ -11,7 +11,7 @@ import { useT } from "@/components/i18n-provider";
 import { camel } from "@/lib/rasikh";
 import { b1Code, timetableApi, type StaffImport } from "@/lib/timetable";
 
-const EXAMPLE = "email,role,class,subject,periods_per_week\nteacher@school.qa,teacher,5A,arabic,6\nleader@school.qa,school_leader,,,";
+const EXAMPLE = "email,role,name,class,subject,periods_per_week\nteacher@school.qa,teacher,Ms Huda,5A,arabic,6\nleader@school.qa,school_leader,Mr Salem,,,";
 
 export default function StaffImportPage({ params }: { params: Promise<{ org: string }> }) {
   const { org } = use(params);

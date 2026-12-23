@@ -10,6 +10,7 @@ import { ErrorNote, Field, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Btn, Surface } from "@/components/ui/primitives";
 import { StandardName, when } from "@/components/rasikh";
+import { SubjectPicker, useFormSubject } from "@/components/subject-picker";
 import { ApiError, newKey } from "@/lib/api";
 import {
   b3Api, isoFrom,
@@ -89,7 +90,9 @@ function SetWork({ classId, orgId, picker, onMade }: { classId: string; orgId: s
   const [rubric, setRubric] = useState("");
   useEffect(() => { b3Api.rubrics(orgId).then((r) => setRubrics(latest(r)), () => setRubrics([])); }, [orgId]);
   const [key, setKey] = useState(() => newKey("assignment"));
-  const subject = picker.find((s) => s.id === chosen[0])?.subject;
+  const [own, setSubject] = useFormSubject();
+  const subjects = [...new Set(picker.map((s) => s.subject))];
+  const subject = subjects.includes(own) ? own : subjects[0];
 
   function toggle<T>(list: T[], v: T): T[] { return list.includes(v) ? list.filter((x) => x !== v) : [...list, v]; }
 
@@ -128,10 +131,11 @@ function SetWork({ classId, orgId, picker, onMade }: { classId: string; orgId: s
           <fieldset>
             <legend className="mb-1 text-sm font-medium text-heading">{t("b3.set.standards")}</legend>
             <p className="mb-2 text-sm text-muted-foreground">{t("b3.set.standardsHint")}</p>
-            {picker.length === 0 ? <p className="text-muted-foreground">{t("b3.set.noStandards")}</p> : (
-              <ul className="flex max-h-64 flex-col gap-1 overflow-y-auto">
-                {picker.map((s) => {
-                  const off = (subject !== undefined && s.subject !== subject) || (chosen.length >= 5 && !chosen.includes(s.id));
+            {picker.length === 0 ? <p className="text-muted-foreground">{t("b3.set.noStandards")}</p> : (<>
+              <div className="mb-2"><SubjectPicker value={subject} only={subjects} onChange={(s) => { setSubject(s); setChosen([]); }} /></div>
+              <ul className="flex max-h-64 flex-col gap-1 overflow-y-auto rounded-md border border-border px-3 py-1" tabIndex={0} aria-label={t("b3.set.standards")}>
+                {picker.filter((s) => s.subject === subject).map((s) => {
+                  const off = chosen.length >= 5 && !chosen.includes(s.id);
                   return (
                     <li key={s.id}>
                       <label className={`inline-flex min-h-11 items-start gap-2 ${off ? "opacity-50" : ""}`}>
@@ -145,7 +149,7 @@ function SetWork({ classId, orgId, picker, onMade }: { classId: string; orgId: s
                   );
                 })}
               </ul>
-            )}
+            </>)}
           </fieldset>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t("b3.set.opens")} name="opens_at" type="datetime-local" required />

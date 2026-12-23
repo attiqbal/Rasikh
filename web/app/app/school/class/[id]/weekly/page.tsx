@@ -12,17 +12,19 @@ import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import { SubjectPicker, useSubject } from "@/components/subject-picker";
 import { familyApi, type ClassWeek, type LabelledStandard, type Tip, type Weekly } from "@/lib/family";
+import { useLatest } from "@/lib/use-latest";
 
 export default function ClassWeekly({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const t = useT();
   const locale = useLocale();
   const [subject, setSubject] = useSubject();
+  const latest = useLatest();
   const [week, setWeek] = useState<ClassWeek | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const fail = useCallback((e: unknown) => setError(e instanceof ApiError ? e.message : t("b5.loadFailed")), [t]);
-  useEffect(() => { setWeek(null); familyApi.classWeek(id, subject).then(setWeek, fail); }, [id, subject, fail]);
+  useEffect(() => { setWeek(null); latest(familyApi.classWeek(id, subject)).then(setWeek, fail); }, [id, subject, fail, latest]);
   const label = (s: LabelledStandard) => (locale === "ar" ? s.text_ar : s.text_en ?? s.text_ar) ?? s.code ?? "";
   const drafts = week?.messages.filter((m) => m.status === "draft") ?? [];
   return (
@@ -34,10 +36,10 @@ export default function ClassWeekly({ params }: { params: Promise<{ id: string }
       <ErrorNote message={error} />
       {done && <p role="status" aria-live="polite">{done}</p>}
       <div className="flex flex-wrap gap-3">
-        <Btn tone="outline" onClick={() => familyApi.build(id, subject).then(setWeek, fail)}>{t("b5.weekly.draft")}</Btn>
+        <Btn tone="outline" onClick={() => latest(familyApi.build(id, subject)).then(setWeek, fail)}>{t("b5.weekly.draft")}</Btn>
         <Btn disabled={drafts.length === 0} onClick={() => familyApi.approve(id, drafts.map((m) => m.id)).then((r) => {
           setDone(t("b5.weekly.approved", { n: r.approved }));
-          return familyApi.classWeek(id, subject).then(setWeek);
+          return latest(familyApi.classWeek(id, subject)).then(setWeek);
         }, fail)}>{t("b5.weekly.approveAll", { n: drafts.length })}</Btn>
       </div>
       {!week ? <p className="text-muted-foreground">{t("common.loading")}</p> : week.messages.length === 0 ? (
@@ -54,9 +56,9 @@ export default function ClassWeekly({ params }: { params: Promise<{ id: string }
               <p className="text-sm">{t("b5.week.nextSteps")} {m.next_steps.map(label).join("، ") || "—"}</p>
               {m.tip && <p className="text-sm">{t("b5.week.atHome")} {locale === "ar" ? m.tip.ar : m.tip.en}</p>}
               {(m.note_ar || m.note_en) && <p dir="auto" className="mt-2 border-s-4 border-primary ps-3 text-sm">{(locale === "ar" ? m.note_ar : m.note_en) ?? m.note_ar ?? m.note_en}</p>}
-              {m.status === "draft" && <WeeklyEdit key={`${m.id}-${m.note_ar}-${m.note_en}`} m={m} tips={week.tips} label={label} onSaved={() => familyApi.classWeek(id, subject).then(setWeek, fail)} />}
+              {m.status === "draft" && <WeeklyEdit key={`${m.id}-${m.note_ar}-${m.note_en}`} m={m} tips={week.tips} label={label} onSaved={() => latest(familyApi.classWeek(id, subject)).then(setWeek, fail)} />}
               {m.status === "draft" && (
-                <Btn tone="quiet" className="mt-2" onClick={() => familyApi.skip(m.id).then(() => familyApi.classWeek(id, subject).then(setWeek), fail)}>{t("b5.weekly.skip")}</Btn>
+                <Btn tone="quiet" className="mt-2" onClick={() => familyApi.skip(m.id).then(() => latest(familyApi.classWeek(id, subject)).then(setWeek), fail)}>{t("b5.weekly.skip")}</Btn>
               )}
             </Surface></li>
           ))}

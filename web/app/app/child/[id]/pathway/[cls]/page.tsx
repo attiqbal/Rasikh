@@ -11,22 +11,24 @@ import { PathwayView, SkillsView } from "@/components/pathway";
 import { SubjectPicker, useSubject } from "@/components/subject-picker";
 import { useLiveRefresh } from "@/lib/live-refresh";
 import { pathwaysApi, type Pathway, type Skills } from "@/lib/pathways";
+import { useLatest } from "@/lib/use-latest";
 
 export default function ChildPathway({ params }: { params: Promise<{ id: string; cls: string }> }) {
   const { id, cls } = use(params);
   const t = useT();
   useTabTitle(t("pathways.child.title"));
   const [subject, setSubject] = useSubject();
+  const latest = useLatest();
   const [p, setP] = useState<Pathway | null>(null);
   const [skills, setSkills] = useState<Skills | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     setP(null); setError(null);
-    pathwaysApi.child(id, cls, subject).then(setP, () => setError(t("pathways.child.notShown")));
+    latest(pathwaysApi.child(id, cls, subject)).then(setP, () => setError(t("pathways.child.notShown")));
     pathwaysApi.childSkills(id, cls).then(setSkills, () => setSkills(null));
-  }, [id, cls, subject, t]);
+  }, [id, cls, subject, t, latest]);
   // Live: progress updates as new checks and practice come in, without reloading (item 21).
-  useLiveRefresh(() => { pathwaysApi.child(id, cls, subject).then(setP, () => {}); });
+  useLiveRefresh(() => { latest(pathwaysApi.child(id, cls, subject)).then(setP, () => {}); });
   return (
     <div className="flex flex-col gap-6">
       <Link href={`/app/child/${id}`} className="w-fit text-sm underline">{t("pathways.back")}</Link>

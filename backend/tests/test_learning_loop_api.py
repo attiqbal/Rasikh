@@ -91,10 +91,14 @@ def test_a_pupil_sits_the_diagnostic_over_http(world: World, client: TestClient,
     assert res["standards"] and all(x["band"] == 1 and x["placeholder_note"]
                                     for x in res["standards"])
 
+    # Screens open on the subject they last worked on; a pupil who has done nothing gets none.
+    assert client.get(f"{API}/start-subject", headers=p).json() == {"subject": "arabic"}
     # Another pupil cannot see it; the teacher sees the class picture.
     other = _pupil_login(client, w, w.pupils[1])
     assert client.get(f"{API}/sittings/{sid}", headers=other).status_code == 404
+    assert client.get(f"{API}/start-subject", headers=other).json() == {"subject": None}
     h = _staff_login(client, session, w.teacher)
+    assert client.get(f"{API}/start-subject", headers=h).json() == {"subject": "arabic"}
     pic = client.get(f"{API}/classes/{_class(w)}/windows/{win}/picture", headers=h).json()
     assert pic["sat"] == 1 and pic["reportable"] is False
 

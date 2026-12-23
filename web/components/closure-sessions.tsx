@@ -9,7 +9,7 @@ import { ErrorNote, Field } from "@/components/ui";
 import { Btn, Surface } from "@/components/ui/primitives";
 import { Select } from "@/components/ui/page";
 import { useT } from "@/components/i18n-provider";
-import { useSubjectName } from "@/components/subject-picker";
+import { useFormSubject, useSubjectName } from "@/components/subject-picker";
 import { ApiError } from "@/lib/api";
 import { continuityApi, span, type RemoteSession, type ReturnSummary } from "@/lib/continuity";
 import { qatarTime } from "@/lib/qatar-time";
@@ -60,13 +60,14 @@ export function AddSession({ classId, onSaved }: { classId: string; onSaved: () 
   const t = useT();
   const subjectName = useSubjectName();
   const { error, save } = useSave();
-  const [v, setV] = useState({ day: span(0)[0], time: "09:00", minutes: 30, subject: "arabic", title: "", mode: "live" as RemoteSession["mode"] });
+  const [subject, setSubject] = useFormSubject();
+  const [v, setV] = useState({ day: span(0)[0], time: "09:00", minutes: 30, title: "", mode: "live" as RemoteSession["mode"] });
   const set = (x: Partial<typeof v>) => setV((c) => ({ ...c, ...x }));
   async function add(e: FormEvent) {
     e.preventDefault();
     const start = qatarTime(v.day, v.time);
     if (await save(() => continuityApi.addSession(classId, {
-      day: v.day, starts_at: start.toISOString(), ends_at: new Date(start.getTime() + v.minutes * 60_000).toISOString(), subject: v.subject, title: v.title.trim(), mode: v.mode,
+      day: v.day, starts_at: start.toISOString(), ends_at: new Date(start.getTime() + v.minutes * 60_000).toISOString(), subject, title: v.title.trim(), mode: v.mode,
     }))) { set({ title: "" }); onSaved(); }
   }
   return (
@@ -75,7 +76,7 @@ export function AddSession({ classId, onSaved }: { classId: string; onSaved: () 
         <h2 className="text-xl font-semibold text-heading">{t("b8.tools.add")}</h2>
         <Field label={t("live.name")} required maxLength={120} value={v.title} onChange={(e) => set({ title: e.target.value })} />
         <div className="grid gap-3 sm:grid-cols-2">
-          <Select label={t("b7.subject")} value={v.subject} onChange={(e) => set({ subject: e.target.value })}>{SUBJECTS.map((s) => <option key={s} value={s}>{subjectName(s)}</option>)}</Select>
+          <Select label={t("b7.subject")} value={subject} onChange={(e) => setSubject(e.target.value)}>{SUBJECTS.map((s) => <option key={s} value={s}>{subjectName(s)}</option>)}</Select>
           <Select label={t("b8.tools.mode")} value={v.mode} onChange={(e) => set({ mode: e.target.value as RemoteSession["mode"] })}>
             <option value="live">{t("b8.mode.live")}</option><option value="self_paced">{t("b8.mode.selfPaced")}</option>
           </Select>

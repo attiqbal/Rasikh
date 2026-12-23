@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 
 import pytest
+from fastapi import HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -25,6 +26,7 @@ from app.modules.learning_loop.service import LearningLoopService
 from app.modules.learning_loop.windows import WindowKind
 from app.modules.policy.registry import Value
 from app.modules.question_bank.models import Question, QuestionVersion
+from app.modules.reports import api as reports_api
 from app.modules.reports import exports
 from app.modules.reports.models import SnapshotCell, SnapshotPupil, SupportEvent
 from app.modules.reports.ports import SchoolsReportsDirectory, SqlStandards
@@ -407,6 +409,9 @@ def test_placeholder_data_never_reaches_a_report_or_export(
         w.rep.evidence_pack(w.t_a, C5A, prev.id, AFTER_S1)
     with pytest.raises(PlaceholderInEvidence):
         w.rep.evidence_pack_rows(w.t_a, C5A, prev.id, AFTER_S1)
+    with pytest.raises(HTTPException) as shown:  # the page gets a sentence, not a server error
+        reports_api._call(lambda: w.rep.evidence_pack(w.t_a, C5A, prev.id, AFTER_S1))
+    assert shown.value.status_code == 422 and "sample data" in shown.value.detail
     with pytest.raises(Refused, match="placeholder"):
         w.rep.parent_report(w.parent, w.pupils[C5A][0], prev.id)
     # Reports skip previews unless asked; previews never count as an earlier period.

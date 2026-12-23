@@ -6,8 +6,10 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { Award, Bell, CalendarClock, CalendarDays, ChartNoAxesColumn, ClipboardList, ClipboardPen, CloudRain, FileMinus, Globe, HeartHandshake, KeyRound, Library, ListChecks, Lock, MessageCircle, Plug, Presentation, Scale, Settings, ShieldAlert, ShieldCheck, Users, Video, type LucideIcon } from "lucide-react";
 import { Button, Card, ErrorNote, Field, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
+import { LinkRows, LinkTiles } from "@/components/link-tiles";
 import { ApiError } from "@/lib/api";
 import { camel } from "@/lib/rasikh";
 import { staffRows } from "@/lib/school-nav";
@@ -89,19 +91,15 @@ function AuthorityPanel({ level, id }: { level: string; id: string }) {
   useEffect(() => {
     schoolsApi.authoritySchools(id).then((r) => setSchools(r.schools), () => setError(t("school.loadFailed")));
   }, [id, t]);
-  const links: [string, string][] = [
-    [`/app/school/settings/${level}/${id}`, "school.settingsAndCalendar"],
-    [`/app/questions/${level}/${id}`, "questions.title"],
-    [`/app/questions/${level}/${id}/checks`, "questions.checksTitle"],
-    ["/app/national", "nationalReal.title"],
+  const links: [string, string, LucideIcon][] = [
+    [`/app/school/settings/${level}/${id}`, "school.settingsAndCalendar", Settings],
+    [`/app/questions/${level}/${id}`, "questions.title", ListChecks],
+    [`/app/questions/${level}/${id}/checks`, "questions.checksTitle", ClipboardList],
+    ["/app/national", "nationalReal.title", Globe],
   ];
   return (
     <>
-      <nav aria-label={t("questions.authority")} className="rounded-lg bg-card p-5">
-        <ul className="grid gap-x-8 sm:grid-cols-2">
-          {links.map(([href, label]) => <li key={href}><Link href={href} className="inline-flex min-h-11 items-center underline">{t(label)}</Link></li>)}
-        </ul>
-      </nav>
+      <LinkTiles label={t("questions.authority")} tiles={links.map(([href, label, icon]) => ({ href, label: t(label), icon }))} />
       <Card>
         <h3 className="mb-1 font-semibold text-heading">{t("authority.schools", { count: schools?.length ?? 0 })}</h3>
         <p className="mb-3 text-sm text-muted-foreground">{t("authority.schoolsIntro")}</p>
@@ -155,25 +153,21 @@ function SchoolPanel({ orgId }: { orgId: string }) {
           controller: school.data_controller,
         })}
       </p>
+      <h3 className="text-xl font-semibold text-heading">{leads ? t("school.allClasses") : t("school.myClasses")}</h3>
+      {classes.length === 0 ? (
+        <p className="text-muted-foreground">{leads ? t("school.noClassesYet") : t("school.noClassesAssigned")}</p>
+      ) : (
+        <LinkTiles label={leads ? t("school.allClasses") : t("school.myClasses")} tiles={classes.map((c) => ({
+          href: `/app/school/class/${c.id}`, label: c.name, icon: Users, note: t("school.gradeYear", { grade: c.grade, year: c.academic_year }),
+        }))} />
+      )}
+      {isAdmin && (
+        <details className="rounded-[var(--radius-lg)] border border-hairline bg-surface-1 px-5">
+          <summary className="flex min-h-12 cursor-pointer items-center font-semibold text-primary">{t("school.addClass")}</summary>
+          <NewClass orgId={orgId} onDone={load} />
+        </details>
+      )}
       <SchoolLinks org={orgId} roles={school.my_roles} />
-      <Card>
-        <h3 className="mb-3 font-semibold text-heading">{leads ? t("school.allClasses") : t("school.myClasses")}</h3>
-        {classes.length === 0 ? (
-          <p className="text-muted-foreground">{leads ? t("school.noClassesYet") : t("school.noClassesAssigned")}</p>
-        ) : (
-          <ul className="flex flex-col gap-2">
-            {classes.map((c) => (
-              <li key={c.id}>
-                <Link href={`/app/school/class/${c.id}`} className="flex min-h-11 items-center justify-between gap-3 rounded-sm px-2 hover:bg-[#333]">
-                  <span className="font-medium">{c.name}</span>
-                  <span className="text-sm text-muted-foreground">{t("school.gradeYear", { grade: c.grade, year: c.academic_year })}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-        {isAdmin && <NewClass orgId={orgId} onDone={load} />}
-      </Card>
       {leads && <StaffPanel orgId={orgId} canManage={isAdmin} />}
     </section>
   );
@@ -184,50 +178,45 @@ function SchoolLinks({ org, roles }: { org: string; roles: string[] }) {
   const t = useT();
   const is = (...r: string[]) => r.some((x) => roles.includes(x));
   const leads = is("school_admin", "school_leader");
+  const teaches = leads || is("teacher"); // the welfare team sees care, not lessons or notices
   const at = (path: string) => `/app/school/${path}/${org}`;
-  const groups: [string, [boolean, string, string][]][] = [
+  const groups: [string, [boolean, string, string, LucideIcon][]][] = [
     ["learning", [
-      [true, at("lessons"), "b2.studio.title"],
-      [true, at("library"), "b2.library.title"],
-      [leads || is("teacher"), `/app/questions/school/${org}`, "questions.title"],
-      [leads || is("teacher"), at("rubrics"), "rubric.title"],
-      [leads, at("reports"), "rasikh.reports.schoolTitle"],
-      [leads, at("badges"), "badges.title"],
+      [teaches, at("lessons"), "b2.studio.title", Presentation],
+      [teaches, at("library"), "b2.library.title", Library],
+      [teaches, `/app/questions/school/${org}`, "questions.title", ListChecks],
+      [teaches, at("rubrics"), "rubric.title", Scale],
+      [leads, at("reports"), "rasikh.reports.schoolTitle", ChartNoAxesColumn],
+      [leads, at("badges"), "badges.title", Award],
     ]],
     ["care", [
-      [true, at("safeguarding"), "b6.link"],
-      [true, at("protection"), "protection.title"],
-      [is("school_leader", "welfare_team"), at("welfare"), "rasikh.welfare.title"],
-      [is("school_leader", "welfare_team"), at("plans"), "plans.title"],
-      [leads, at("exemptions"), "exemptions.title"],
+      [true, at("safeguarding"), "b6.link", ShieldAlert],
+      [true, at("protection"), "protection.title", ShieldCheck],
+      [is("school_leader", "welfare_team"), at("welfare"), "rasikh.welfare.title", HeartHandshake],
+      [is("school_leader", "welfare_team"), at("plans"), "plans.title", ClipboardList],
+      [leads, at("exemptions"), "exemptions.title", FileMinus],
     ]],
     ["families", [
-      [true, at("notices"), "b5.notices.title"],
-      [leads, at("messages"), "b5.threads.schoolTitle"],
-      [leads, at("surveys"), "b5.surveys.title"],
+      [teaches, at("notices"), "b5.notices.title", Bell],
+      [leads, at("messages"), "b5.threads.schoolTitle", MessageCircle],
+      [leads, at("surveys"), "b5.surveys.title", ClipboardPen],
     ]],
     ["running", [
-      [true, at("timetable"), "b1.school.title"],
-      [true, "/app/timetable", "b1.me.title"],
-      [true, at("live"), "live.connections.title"],
-      [leads, at("closures"), "b8.closures.title"],
-      [leads, at("settings/school"), "school.settingsAndCalendar"],
-      [leads, at("privacy"), "b0.status.title"],
-      [is("school_admin"), at("sign-in"), "b4.adminTitle"],
-      [is("school_admin"), at("connect"), "connect.title"],
+      [true, at("timetable"), "b1.school.title", CalendarDays],
+      [is("teacher"), "/app/timetable", "b1.me.title", CalendarClock],
+      [teaches, at("live"), "live.connections.title", Video],
+      [leads, at("closures"), "b8.closures.title", CloudRain],
+      [leads, at("settings/school"), "school.settingsAndCalendar", Settings],
+      [leads, at("privacy"), "b0.status.title", Lock],
+      [is("school_admin"), at("sign-in"), "b4.adminTitle", KeyRound],
+      [is("school_admin"), at("connect"), "connect.title", Plug],
     ]],
   ];
   return (
-    <nav aria-label={t("school.nav.label")} className="grid gap-x-8 gap-y-5 rounded-lg bg-card p-5 sm:grid-cols-2">
-      {groups.map(([key, links]) => (
-        <div key={key}>
-          <h3 className="font-semibold text-heading">{t(`school.nav.${key}`)}</h3>
-          <ul>
-            {links.filter(([show]) => show).map(([, href, label]) => (
-              <li key={href}><Link href={href} className="inline-flex min-h-11 items-center underline">{t(label)}</Link></li>
-            ))}
-          </ul>
-        </div>
+    <nav aria-label={t("school.nav.label")} className="grid items-start gap-3 sm:grid-cols-2">
+      {groups.filter(([, links]) => links.some(([show]) => show)).map(([key, links]) => (
+        <LinkRows key={key} title={t(`school.nav.${key}`)}
+          rows={links.filter(([show]) => show).map(([, href, label, icon]) => ({ href, label: t(label), icon }))} />
       ))}
     </nav>
   );
@@ -254,7 +243,7 @@ function NewClass({ orgId, onDone }: { orgId: string; onDone: () => Promise<void
     }
   }
   return (
-    <form onSubmit={submit} className="mt-5 flex flex-wrap items-end gap-3 border-t border-border pt-5">
+    <form onSubmit={submit} className="flex flex-wrap items-end gap-3 pb-5">
       <div className="min-w-40 flex-1"><Field label={t("school.className")} value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} /></div>
       <label className="block">
         <span className="mb-1.5 block text-sm font-medium text-heading">{t("school.grade")}</span>
@@ -274,6 +263,7 @@ function StaffPanel({ orgId, canManage }: { orgId: string; canManage: boolean })
   const t = useT();
   const [staff, setStaff] = useState<Staff[]>([]);
   const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
   const [role, setRole] = useState<string>("teacher");
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(async () => {
@@ -283,7 +273,7 @@ function StaffPanel({ orgId, canManage }: { orgId: string; canManage: boolean })
   async function add(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    try { await schoolsApi.grantStaff(orgId, email, role); setEmail(""); await load(); }
+    try { await schoolsApi.grantStaff(orgId, email, role, name.trim() || undefined); setEmail(""); setName(""); await load(); }
     catch (err) { setError(err instanceof ApiError ? err.message : t("school.saveFailed")); }
   }
   async function remove(id: string) {
@@ -297,7 +287,10 @@ function StaffPanel({ orgId, canManage }: { orgId: string; canManage: boolean })
       <ul className="flex flex-col gap-1">
         {staff.map((s) => (
           <li key={s.membership_id} className="flex min-h-11 items-center justify-between gap-3">
-            <span className="break-all">{s.email}</span>
+            <span className="min-w-0">
+              {s.name && <bdi className="block font-medium text-heading">{s.name}</bdi>}
+              <bdi dir="ltr" className={s.name ? "block break-all text-sm text-muted-foreground" : "break-all"}>{s.email}</bdi>
+            </span>
             <span className="flex items-center gap-3 text-sm text-muted-foreground">
               {t(`school.role.${camel(s.role)}`)}
               {canManage && (
@@ -311,6 +304,7 @@ function StaffPanel({ orgId, canManage }: { orgId: string; canManage: boolean })
       </ul>
       {canManage && (
         <form onSubmit={add} className="mt-5 flex flex-wrap items-end gap-3 border-t border-border pt-5">
+          <div className="min-w-48 flex-1"><Field label={t("school.staffName")} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} /></div>
           <div className="min-w-48 flex-1"><Field label={t("school.staffEmail")} type="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-heading">{t("school.roleLabel")}</span>

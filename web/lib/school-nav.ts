@@ -17,7 +17,14 @@ export function usesSchool(me: SchoolsMe | null | undefined): boolean {
 
 export function schoolTabs(me: SchoolsMe): SchoolTab[] {
   const school: SchoolTab = { key: "school", href: "/app/school", label: "schoolNav.school", also: ["/app/questions", "/app/national"] };
-  if (me.memberships.some((m) => STAFF.includes(m.role))) return [TODAY, school, TIMETABLE, MESSAGES];
+  const roles = new Set(me.memberships.map((m) => m.role as string));
+  if (STAFF.some((r) => roles.has(r))) {
+    // Only teachers have lessons of their own; leaders open the whole school's week instead.
+    const lead = me.memberships.find((m) => m.role === "school_admin" || m.role === "school_leader");
+    const week = roles.has("teacher") ? [TIMETABLE]
+      : lead?.organisation_id ? [{ ...TIMETABLE, href: `/app/school/timetable/${lead.organisation_id}` }] : [];
+    return [TODAY, school, ...week, MESSAGES];
+  }
   if (me.memberships.some((m) => m.role === "authority_admin")) return [TODAY, school]; // an authority has no lessons or families of its own
   if (me.pupil) {
     return [

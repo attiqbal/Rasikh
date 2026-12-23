@@ -11,6 +11,7 @@ import Link from "next/link";
 import { Card, ErrorNote, Field } from "@/components/ui";
 import { Btn, LiveStatus, Segmented } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
+import { useFormSubject } from "@/components/subject-picker";
 import { ApiError } from "@/lib/api";
 import { TagPicker } from "@/components/tag-picker";
 import { camelKey } from "@/lib/ai";
@@ -115,7 +116,7 @@ export function LessonList({ org }: { org: string }) {
 function NewLesson({ org, onError }: { org: string; onError: (e: unknown) => void }) {
   const t = useT();
   const locale = useLocale();
-  const [subject, setSubject] = useState<string>("arabic");
+  const [subject, setSubject] = useFormSubject();
   const [grade, setGrade] = useState(5);
   const [language, setLanguage] = useState<Lang>(locale === "en" ? "en" : "ar");
   const [template, setTemplate] = useState<"rosenshine-v1" | "free-v1">("rosenshine-v1");

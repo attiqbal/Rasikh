@@ -42,6 +42,7 @@ from app.modules.identity import national_id
 from app.modules.identity.google import GoogleClient
 from app.modules.identity.mfa import MfaKeyError
 from app.modules.identity.passkeys import Ceremony, Passkeys, PasskeysOff
+from app.modules.identity.school_sign_in import own_sign_in
 from app.modules.identity.service import (
     AuthError,
     IdentityService,
@@ -278,7 +279,7 @@ def _own(fn: Any) -> Any:
         raise HTTPException(503, "Authenticator set-up is not available yet.") from exc
 
 
-@router.post("/me/mfa/start")
+@router.post("/me/mfa/start", dependencies=[Depends(own_sign_in)])
 def my_mfa_start(body: OptionalCodeIn, request: Request, who: Me, svc: Svc,
                  limiter: Limiter) -> dict[str, str]:
     limit(request, limiter, "mfa-user", str(who.user.id), 10, 900)
@@ -286,7 +287,7 @@ def my_mfa_start(body: OptionalCodeIn, request: Request, who: Me, svc: Svc,
     return {"secret": e.secret, "otpauth_uri": e.otpauth_uri}
 
 
-@router.post("/me/mfa/confirm")
+@router.post("/me/mfa/confirm", dependencies=[Depends(own_sign_in)])
 def my_mfa_confirm(body: OwnCodeIn, request: Request, who: Me, svc: Svc,
                    limiter: Limiter) -> dict[str, list[str]]:
     limit(request, limiter, "mfa-user", str(who.user.id), 10, 900)
@@ -452,14 +453,14 @@ def my_passkeys(who: Me, keys: Keys) -> dict[str, Any]:
     return {"available": keys.allowed(who.user), "passkeys": keys.listing(who.user)}
 
 
-@router.post("/me/passkeys/start")
+@router.post("/me/passkeys/start", dependencies=[Depends(own_sign_in)])
 def my_passkey_start(body: OptionalCodeIn, request: Request, who: Me, keys: Keys,
                      limiter: Limiter) -> dict[str, Any]:
     limit(request, limiter, "mfa-user", str(who.user.id), 10, 900)
     return _ceremony(_pk(lambda: keys.start_registration(who.user, who.session, body.code)))
 
 
-@router.post("/me/passkeys/finish")
+@router.post("/me/passkeys/finish", dependencies=[Depends(own_sign_in)])
 def my_passkey_finish(body: NewPasskeyIn, request: Request, who: Me, keys: Keys,
                       limiter: Limiter) -> dict[str, Any]:
     limit(request, limiter, "mfa-user", str(who.user.id), 10, 900)

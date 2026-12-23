@@ -13,22 +13,24 @@ import { ApiError } from "@/lib/api";
 import { continuityApi } from "@/lib/continuity";
 import { useLiveRefresh } from "@/lib/live-refresh";
 import { pathwaysApi, type Pathway, type Skills } from "@/lib/pathways";
+import { useLatest } from "@/lib/use-latest";
 
 export default function MyPathway({ params }: { params: Promise<{ cls: string }> }) {
   const { cls } = use(params);
   const t = useT();
   useTabTitle(t("pathways.mine.title"));
   const [subject, setSubject] = useSubject();
+  const latest = useLatest();
   const [p, setP] = useState<Pathway | null>(null);
   const [skills, setSkills] = useState<Skills | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     setP(null); setError(null);
-    pathwaysApi.mine(cls, subject).then(setP, (e) => setError(e instanceof ApiError && e.status === 422 ? e.message : t("rasikh.loadFailed")));
+    latest(pathwaysApi.mine(cls, subject)).then(setP, (e) => setError(e instanceof ApiError && e.status === 422 ? e.message : t("rasikh.loadFailed")));
     pathwaysApi.mySkills(cls).then(setSkills, () => setSkills(null));
-  }, [cls, subject, t]);
+  }, [cls, subject, t, latest]);
   // Live: progress updates as new checks and practice come in, without reloading (item 21).
-  useLiveRefresh(() => { pathwaysApi.mine(cls, subject).then(setP, () => {}); });
+  useLiveRefresh(() => { latest(pathwaysApi.mine(cls, subject)).then(setP, () => {}); });
   return (
     <div className="flex flex-col gap-6">
       <Link href="/app/pupil" className="w-fit text-sm underline">{t("pathways.back")}</Link>

@@ -18,7 +18,7 @@ export type MinutesCheck = { subject: string; required: number; planned: number;
 export type ClassMinutes = { class_id: string; class_name: string; grade: number; minutes: Record<string, number>; rule_set: string; checks: MinutesCheck[] };
 export type Overview = {
   class: { id: string; name: string; grade: number; academic_year: string; organisation_id: string };
-  pupils: number; subjects: Allocation[]; can_allocate: boolean; can_edit_timetable: boolean;
+  pupils: number; subjects: Allocation[]; can_allocate: boolean; can_edit_timetable: boolean; teaches?: boolean;
   minutes: ClassMinutes; timetable: Week;
 };
 export type SchoolWeek = Week & {
