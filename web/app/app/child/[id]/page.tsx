@@ -9,6 +9,7 @@ import Link from "next/link";
 import { Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Band, Note } from "@/components/rasikh";
+import { OwnMarks } from "@/components/own-marks";
 import { OwnProfileCard } from "@/components/own-profile";
 import { SubjectPicker, useSubject, useSubjectName } from "@/components/subject-picker";
 import { ChildReflections } from "@/components/thinking-card";
@@ -60,6 +61,7 @@ function ChildClass({ pupil, classId, name }: { pupil: string; classId: string; 
       {/* learner pathways */}<Link href={`/app/child/${pupil}/pathway/${classId}`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("pathways.child.link")}</Link>
       <SubjectPicker value={subject} onChange={setSubject} />
       {failed ? <p className="text-muted-foreground">{t("rasikh.loadFailed")}</p> : profile ? <OwnProfileCard profile={profile} /> : <p className="text-muted-foreground">{t("common.loading")}</p>}
+      <OwnMarks classId={classId} pupil={pupil} />
       <ChildReflections pupil={pupil} classId={classId} />
     </section>
   );

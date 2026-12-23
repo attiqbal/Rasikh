@@ -6,7 +6,7 @@
 import { use, useCallback, useEffect, useState } from "react";
 import { ErrorNote, useTabTitle } from "@/components/ui";
 import { useT } from "@/components/i18n-provider";
-import { Gradebook, Groups, type Names } from "@/components/b3-grades";
+import { Competencies, Gradebook, Groups, type Names } from "@/components/b3-grades";
 import { ApiError } from "@/lib/api";
 import type { Labels } from "@/lib/rasikh";
 import { schoolsApi, type ClassDetail } from "@/lib/schools";
@@ -29,6 +29,7 @@ export default function ClassGrades({ params }: { params: Promise<{ id: string }
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("b3.gradesTitle", { name: klass.name })}</h1>
       <Gradebook classId={id} names={names} />
       <Groups classId={id} names={names} labels={labels} addLabels={addLabels} />
+      <Competencies classId={id} />
     </div>
   );
 }

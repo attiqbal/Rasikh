@@ -145,6 +145,11 @@ class SqlStandardsService:
             .join(m.StandardTag, m.StandardTag.tag_id == m.CompetencyTag.id)
             .where(m.StandardTag.standard_id == standard_id).order_by(m.CompetencyTag.code)))
 
+    def competency_names(self) -> dict[str, tuple[str, str]]:
+        """Every competency's English and Arabic name, by code."""
+        return {t.code: (t.name_en or t.name_ar, t.name_ar)
+                for t in self.db.scalars(select(m.CompetencyTag))}
+
     def standards_for_item(self, question_version_id: UUID) -> Sequence[Standard]:
         stmt = (select(m.Standard)
                 .join(m.ItemStandard, m.ItemStandard.standard_id == m.Standard.id)

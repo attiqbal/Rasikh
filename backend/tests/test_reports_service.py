@@ -265,6 +265,14 @@ def test_two_semesters_produce_every_report_and_totals_reconcile(world: World,
     w.rep.exclude(w.leader, s2[3].id, "absent_or_ill", AFTER_S2)
     with pytest.raises(Forbidden):
         w.rep.exclude(w.t_a, s2[4].id, "other", AFTER_S2)
+    # The leader sees who sat, with the exclusion and no scores; a teacher does not.
+    sat = w.rep.period_sittings(w.leader, SCHOOL, "arabic", 2026, 2, AFTER_S2)
+    left_out = [r for r in sat["sittings"] if r["exclusion"]]
+    assert [r["sitting_id"] for r in left_out] == [str(s2[3].id)]
+    assert left_out[0]["exclusion"]["reason"] == "absent_or_ill" and left_out[0]["name"]
+    assert {"score", "share", "band"}.isdisjoint(sat["sittings"][0])
+    with pytest.raises(Forbidden):
+        w.rep.period_sittings(w.t_a, SCHOOL, "arabic", 2026, 2, AFTER_S2)
     snap2 = w.rep.take_snapshot(w.admin, SCHOOL, subject="arabic", school_year=2026,
                                 period_seq=2, client_key="snap-s2", now=AFTER_S2)
     assert snap2.integrity["excluded_by_school"] == {"absent_or_ill": 1}
@@ -501,11 +509,19 @@ def test_support_plans_follow_tiers_and_the_welfare_view_stays_in_school(
     with pytest.raises(Forbidden):
         w.rep.change_level(w.t_a, plan.id, 2, now)
     w.rep.change_level(w.welfare, plan.id, 2, now)
-    assert w.rep.plans_for_class(w.t_a, C5A)[0]["awaiting_parent_agreement"] is True
+    seen = w.rep.plans_for_class(w.t_a, C5A)[0]
+    assert seen["awaiting_parent_agreement"] is True and seen["can_change"] is False
+    assert w.rep.welfare_view(w.welfare, SCHOOL, now)["individual_plans"][0]["actions"] == \
+        "Small group reading twice a week."
+    everyone = w.rep.welfare_view(w.welfare, SCHOOL, now)["pupils"]
+    assert {"pupil_id": str(p), "class_id": str(C5A)}.items() <= next(
+        x for x in everyone if x["pupil_id"] == str(p)).items()
     w.rep.record_parent_agreement(w.welfare, plan.id, date(2026, 9, 20), now)
     with pytest.raises(Forbidden):
         w.rep.plans_for_class(w.t_b, C5A)
-    kinds = [e["kind"] for e in w.rep.plan_history(w.welfare, plan.id)]
+    history = w.rep.plan_history(w.welfare, plan.id)
+    assert all(e["by_name"] for e in history)
+    kinds = [e["kind"] for e in history]
     assert kinds == ["opened", "level_changed", "parent_agreed"]
     with pytest.raises(Forbidden):
         w.rep.plan_history(w.t_a, plan.id)

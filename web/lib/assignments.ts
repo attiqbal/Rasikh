@@ -47,6 +47,10 @@ export type Grid = {
   summary: Record<string, { marked: number; missing: number; mean_percent: number | null }>;
   rows: { pupil_id: string; marks: Record<string, Entry>; standards: Record<string, { percent: number | null; below_bar: boolean }> }[];
 };
+export type MarkState = { status: Entry["status"]; points: number | null; max_points: number | null };
+export type MarkChange = { action: "create" | "change"; before: MarkState | null; after: MarkState; reason: string | null; at: string };
+export type OwnMark = { assignment_id: string; title: string; subject: string; status: Entry["status"]; points: number | null; max_points: number | null };
+export type Competencies = { bar_percent: number; competencies: { code: string; name_en: string; name_ar: string; pupils_with_evidence: number; at_or_above_bar: number }[] };
 export type Suggested = {
   bar_percent: number; enrichment_bar_percent: number; method_version: string;
   standards: { standard_id: string; catch_up: string[]; enrichment: string[] }[];
@@ -96,6 +100,14 @@ export const b3Api = {
     post<{ step: number; response: string }>(`${A}/feedback/${feedback}/steps/${step}`, { response }, newKey("step")),
   // gradebook
   grid: (cls: string) => get<Grid>(`${G}/classes/${cls}`),
+  setStatus: (cls: string, assignment: string, pupil: string, status: "missing" | "excused", reason: string | null) =>
+    put<Entry>(`${G}/classes/${cls}/assignments/${assignment}/pupils/${pupil}/status`, { status, reason }),
+  setPoints: (cls: string, assignment: string, pupil: string, points: number, reason: string) =>
+    put<Entry>(`${G}/classes/${cls}/assignments/${assignment}/pupils/${pupil}/points`, { points, reason }),
+  markHistory: (cls: string, entry: string) => get<MarkChange[]>(`${G}/classes/${cls}/entries/${entry}/history`),
+  competencies: (cls: string) => get<Competencies>(`${G}/classes/${cls}/competencies`),
+  myMarks: (cls: string) => get<OwnMark[]>(`${G}/classes/${cls}/me`),
+  childMarks: (cls: string, pupil: string) => get<OwnMark[]>(`${G}/classes/${cls}/pupils/${pupil}`),
   suggested: (cls: string) => get<Suggested>(`${G}/classes/${cls}/groups/suggested`),
   groups: (cls: string) => get<Group[]>(`${G}/classes/${cls}/groups`),
   createGroup: (cls: string, body: { kind: Group["kind"]; standard_id: string; pupil_ids: string[] }) =>

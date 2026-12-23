@@ -59,6 +59,7 @@ class Standards(Protocol):
     def practice_items(self, standard_id: UUID, scopes: Sequence[UUID] = ()
                        ) -> Sequence[UUID]: ...
     def competencies(self, standard_id: UUID) -> Sequence[str]: ...
+    def competency_names(self) -> dict[str, tuple[str, str]]: ...
 
 
 class SqlB3Standards:
@@ -79,6 +80,9 @@ class SqlB3Standards:
 
     def competencies(self, standard_id: UUID) -> Sequence[str]:
         return self.standards.competencies(standard_id)
+
+    def competency_names(self) -> dict[str, tuple[str, str]]:
+        return self.standards.competency_names()
 
 
 # ---- reading photographed or handwritten work (B9 binds a model-backed reader) --------------
