@@ -25,11 +25,10 @@ from app.modules.learning_loop.tracks import Track
 from app.modules.learning_loop.windows import WindowKind
 from app.modules.schools.service import Schools
 from app.modules.standards.service import SqlStandardsService
+from app.modules.standards.subjects import LoopSubject
 from app.modules.tenancy.scopes import Level
 
-# The subjects the loop runs in (app.modules.standards.subjects.LOOP_SUBJECTS); a test keeps
-# the two lists the same.
-Subject = Literal["arabic", "english", "maths", "science", "computing", "islamic"]
+Subject = LoopSubject
 
 router = APIRouter(prefix="/api/v1/loop", tags=["learning loop"],
                    dependencies=[Depends(check_origin)])

@@ -31,6 +31,7 @@ from app.modules.learning_loop import service as loop
 from app.modules.learning_loop.api import Clock, SchoolsDep, get_loop
 from app.modules.schools.service import Schools
 from app.modules.standards.service import SqlStandardsService
+from app.modules.standards.subjects import LoopSubject
 
 router = APIRouter(prefix="/api/v1/profile", tags=["learner profile"],
                    dependencies=[Depends(check_origin)])
@@ -87,8 +88,8 @@ def _pupil(who: Principal, schools: Schools) -> UUID:
 
 @router.get("/classes/{class_id}")
 def class_view(class_id: UUID, who: Me, svc: Svc, db: Db, schools: SchoolsDep,
-               clock: Clock) -> dict[str, Any]:
-    view = _call(lambda: svc.class_view(who.user.id, class_id, clock()))
+               clock: Clock, subject: LoopSubject = "arabic") -> dict[str, Any]:
+    view = _call(lambda: svc.class_view(who.user.id, class_id, clock(), subject))
     org = schools.scope_chain(class_id).school
     names = schools.pupil_names(org, (UUID(p["pupil_id"]) for p in view["pupils"])) \
         if org else {}
@@ -98,23 +99,25 @@ def class_view(class_id: UUID, who: Me, svc: Svc, db: Db, schools: SchoolsDep,
 
 
 @router.post("/classes/{class_id}/refresh")
-def refresh(class_id: UUID, who: Me, svc: Svc, clock: Clock) -> dict[str, Any]:
+def refresh(class_id: UUID, who: Me, svc: Svc, clock: Clock,
+            subject: LoopSubject = "arabic") -> dict[str, Any]:
     """Recompute this week's study bands, focus suggestions and class suggestions. Running it
     again in the same week changes nothing (the draws are keyed by week)."""
-    _call(lambda: svc.refresh_class(who.user.id, class_id, clock()))
+    _call(lambda: svc.refresh_class(who.user.id, class_id, clock(), subject))
     return {"ok": True}
 
 
 class FocusDecisionIn(BaseModel):
     week: date
     approve: bool
+    subject: LoopSubject = "arabic"
 
 
 @router.put("/classes/{class_id}/pupils/{pupil_id}/focus-decision")
 def decide_focus(class_id: UUID, pupil_id: UUID, body: FocusDecisionIn, who: Me, svc: Svc,
                  clock: Clock) -> dict[str, Any]:
     d = _call(lambda: svc.decide_focus(who.user.id, class_id, pupil_id, body.week,
-                                       body.approve, clock()))
+                                       body.approve, clock(), body.subject))
     return {"pupil_id": str(d.pupil_id), "week_start": d.week_start.isoformat(),
             "status": d.status}
 
@@ -136,13 +139,13 @@ def decide_suggestion(suggestion_id: UUID, body: SuggestionIn, who: Me, svc: Svc
 
 @router.get("/classes/{class_id}/mine")
 def my_profile(class_id: UUID, who: Me, svc: Svc, db: Db, schools: SchoolsDep,
-               clock: Clock) -> dict[str, Any]:
+               clock: Clock, subject: LoopSubject = "arabic") -> dict[str, Any]:
     pupil = _pupil(who, schools)
-    return _with_labels(db, _call(lambda: svc.pupil_view(pupil, class_id, clock())))
+    return _with_labels(db, _call(lambda: svc.pupil_view(pupil, class_id, clock(), subject)))
 
 
 @router.get("/children/{pupil_id}/classes/{class_id}")
 def child_profile(pupil_id: UUID, class_id: UUID, who: Me, svc: Svc, db: Db,
-                  clock: Clock) -> dict[str, Any]:
+                  clock: Clock, subject: LoopSubject = "arabic") -> dict[str, Any]:
     return _with_labels(db, _call(lambda: svc.parent_view(who.user.id, pupil_id, class_id,
-                                                          clock())))
+                                                          clock(), subject)))

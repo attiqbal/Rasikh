@@ -17,7 +17,7 @@ export type Reach = {
 };
 export type FamilyWeek = {
   pupil_id: string; pupil_name: string | null; week_start: string;
-  weekly_message: Weekly | null;
+  weekly_messages: Weekly[];
   portfolio: { added_this_week: number; latest: { id: string; kind: string; area?: string; caption: string | null }[] };
   notices_unread: number; notices_to_acknowledge: number; messages_unread: number;
 };
@@ -36,8 +36,6 @@ export const familyApi = {
   reach: (cls: string) => get<Reach>(`${F}/classes/${cls}/weekly/reach`),
   skip: (id: string) => post<Weekly>(`${F}/weekly/${id}/skip`, { reason: "teacher_choice" }, newKey("wk-skip")),
 };
-
-export const SUBJECTS = ["arabic", "english", "maths", "science", "computing"] as const;
 
 // ---- parents linked to pupils (WS3) ----------------------------------------------------------
 

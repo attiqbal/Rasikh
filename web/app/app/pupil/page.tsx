@@ -11,6 +11,7 @@ import { Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { StandardName, when } from "@/components/rasikh";
 import { OwnProfileCard } from "@/components/own-profile";
+import { SubjectPicker, useSubject, useSubjectName } from "@/components/subject-picker";
 import { ThinkingCard } from "@/components/thinking-card";
 import { PupilLessonsCard } from "@/components/b2-lessons";
 import { LettersCard } from "@/components/letters";
@@ -54,13 +55,15 @@ export default function PupilHome() {
 function ClassWork({ classId, name }: { classId: string; name: string }) {
   const t = useT();
   const locale = useLocale();
+  const subjectName = useSubjectName();
+  const [subject, setSubject] = useSubject();
   const [work, setWork] = useState<MyWork | null>(null);
   const [profile, setProfile] = useState<OwnProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    loopApi.mine(classId).then(setWork, () => setError(t("rasikh.loadFailed")));
-    profileApi.mine(classId).then(setProfile, () => setProfile(null));
-  }, [classId, t]);
+    loopApi.mine(classId, subject).then(setWork, () => setError(t("rasikh.loadFailed")));
+    profileApi.mine(classId, subject).then(setProfile, () => setProfile(null));
+  }, [classId, subject, t]);
 
   async function open(assignment: string, sittings: { sitting_id: string; status: string }[]) {
     const going = sittings.find((s) => s.status === "in_progress");
@@ -91,7 +94,7 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
               return (
                 <li key={a.assignment_id} className="flex flex-wrap items-center justify-between gap-3">
                   <span>
-                    <span className="font-semibold text-heading">{t(`rasikh.kind.${camel(a.kind)}`)}</span>{" "}
+                    <span className="font-semibold text-heading">{subjectName(a.subject)}: {t(`rasikh.kind.${camel(a.kind)}`)}</span>{" "}
                     <span className="text-sm text-muted-foreground">{t("rasikh.closes", { when: when(a.closes_at, locale) })}</span>
                   </span>
                   {isCheck && done ? (
@@ -108,6 +111,7 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
         )}
       </Card>
 
+      <SubjectPicker value={subject} onChange={setSubject} />
       {work && work.focus.length > 0 && (
         <Card>
           <h3 className="mb-3 font-semibold text-heading">{t("rasikh.pupil.focusTitle")}</h3>
@@ -122,6 +126,8 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
         </Card>
       )}
 
+      {profile && <OwnProfileCard profile={profile} />}
+
       <PupilLessonsCard classId={classId} />
       <LettersCard classId={classId} />
       <ClassNotebooks classId={classId} canCreate={false} hideWhenEmpty />
@@ -130,7 +136,6 @@ function ClassWork({ classId, name }: { classId: string; name: string }) {
 
       <ThinkingCard classId={classId} />
 
-      {profile && <OwnProfileCard profile={profile} />}
     </section>
   );
 }

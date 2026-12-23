@@ -11,6 +11,7 @@ import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Note } from "@/components/rasikh";
 import { FiguresRow, ReportHeader, StandardTitle, type Figures } from "@/components/report-bits";
+import { SubjectPicker, useSubject, useSubjectName } from "@/components/subject-picker";
 import { ApiError } from "@/lib/api";
 import { reportsApi, schoolYearStart, type Json, type Snapshot } from "@/lib/rasikh";
 
@@ -20,6 +21,9 @@ export default function SchoolReports({ params }: { params: Promise<{ org: strin
   const { org } = use(params);
   const t = useT();
   useTabTitle(t("rasikh.reports.schoolTitle"));
+  const locale = useLocale();
+  const subjectName = useSubjectName();
+  const [subject, setSubject] = useSubject();
   const [year, setYear] = useState(schoolYearStart());
   const [snaps, setSnaps] = useState<Snapshot[]>([]);
   const [summary, setSummary] = useState<Json | null>(null);
@@ -29,21 +33,22 @@ export default function SchoolReports({ params }: { params: Promise<{ org: strin
   const load = useCallback(async () => {
     setError(null);
     try {
-      const [s, sum] = await Promise.all([reportsApi.snapshots(org, true), reportsApi.summary(org, year)]);
+      const [s, sum] = await Promise.all([reportsApi.snapshots(org, subject, true), reportsApi.summary(org, year, subject)]);
       setSnaps(s.filter((x) => x.school_year === year));
       setSummary(sum);
     } catch (e) {
       setError(e instanceof ApiError && e.status === 404 ? t("rasikh.notFound") : t("rasikh.loadFailed"));
     }
-  }, [org, year, t]);
+  }, [org, subject, year, t]);
   useEffect(() => { void load(); }, [load]);
 
   async function take(seq: number, preview: boolean) {
     setError(null);
     setDone(null);
     try {
-      await reportsApi.take(org, { school_year: year, period_seq: seq, preview });
-      setDone(t("rasikh.reports.taken"));
+      const made = await reportsApi.closePeriod(org, { school_year: year, period_seq: seq, preview });
+      setDone(t("rasikh.reports.taken", { subjects: made.map((s) => subjectName(s.subject)).join(t("common.listJoin")) }));
+      if (!made.some((s) => s.subject === subject)) setSubject(made[0].subject);
       await load();
     } catch (e) {
       setError(e instanceof ApiError ? e.message : t("rasikh.saveFailed"));
@@ -78,13 +83,14 @@ export default function SchoolReports({ params }: { params: Promise<{ org: strin
           {snaps.length > 0 && (
             <ul className="mt-3 text-sm">
               {snaps.map((s) => (
-                <li key={s.id}>{t("rasikh.reports.snapshotLine", { period: s.period.name_en, version: s.version })}{s.evidence !== "reported" ? ` · ${t("rasikh.reports.previewShort")}` : ""}</li>
+                <li key={s.id}>{t("rasikh.reports.snapshotLine", { period: locale === "ar" ? s.period.name_ar : s.period.name_en, version: s.version })}{s.evidence !== "reported" ? ` · ${t("rasikh.reports.previewShort")}` : ""}</li>
               ))}
             </ul>
           )}
         </Card>
       </section>
 
+      <SubjectPicker value={subject} onChange={setSubject} />
       <section aria-labelledby="summary" className="flex flex-col gap-3">
         <h2 id="summary" className="text-2xl font-semibold text-heading">{t("rasikh.reports.summary")}</h2>
         {periods.length === 0 ? <p className="text-muted-foreground">{t("rasikh.reports.noneYet")}</p> : periods.map((p) => (
@@ -106,7 +112,7 @@ export default function SchoolReports({ params }: { params: Promise<{ org: strin
       </section>
 
       <Readiness org={org} year={year} />
-      <SelfReview org={org} year={year} />
+      <SelfReview org={org} year={year} subject={subject} />
     </div>
   );
 }
@@ -119,15 +125,25 @@ function TeacherResults({ org, snapshot }: { org: string; snapshot: string }) {
     try { setData(await reportsApi.teachers(org, snapshot)); }
     catch (e) { setMessage(e instanceof ApiError && e.status === 422 ? t("rasikh.reports.teacherResultsOff") : t("rasikh.loadFailed")); }
   }
-  const rows = (data?.teachers as { name: string; seen_pack?: boolean; classes?: unknown[] }[] | undefined) ?? [];
+  const rows = (data?.teachers as (Figures & { teacher_id: string; name: string; status: "shown" | "waiting_for_teacher" | "too_few_pupils" })[] | undefined) ?? [];
   return (
     <div className="mt-3">
       {!data && <button type="button" className="min-h-11 underline" onClick={open}>{t("rasikh.reports.teacherResults")}</button>}
       {message && <p className="text-sm text-muted-foreground">{message}</p>}
       {data && (
-        <ul className="text-sm">
-          {rows.map((r) => <li key={r.name}>{r.name}</li>)}
-        </ul>
+        <div className="flex flex-col gap-3">
+          <Note>{t("rasikh.reports.teacherResultsNote")}</Note>
+          <ul className="flex flex-col gap-2">
+            {rows.map((r) => (
+              <li key={r.teacher_id} className="flex flex-col">
+                <span className="font-semibold text-heading">{r.name}</span>
+                {r.status === "shown" ? <FiguresRow f={{ ...r, small_group: false }} /> : (
+                  <span className="text-sm text-muted-foreground">{r.status === "too_few_pupils" ? t("rasikh.reports.teacherTooFew", { n: Number(data.minimum_pupils ?? 0) }) : t("rasikh.reports.teacherWaiting")}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );
@@ -168,11 +184,11 @@ function Readiness({ org, year }: { org: string; year: number }) {
 
 type Criterion = { code: string; en: string; ar: string; no_rasikh_evidence: boolean; judgement: string; actions: string; revision: number };
 
-function SelfReview({ org, year }: { org: string; year: number }) {
+function SelfReview({ org, year, subject }: { org: string; year: number; subject: string }) {
   const t = useT();
   const locale = useLocale();
   const [pack, setPack] = useState<Json | null>(null);
-  const load = useCallback(() => { reportsApi.selfReview(org, year).then(setPack, () => setPack(null)); }, [org, year]);
+  const load = useCallback(() => { reportsApi.selfReview(org, year, subject).then(setPack, () => setPack(null)); }, [org, subject, year]);
   useEffect(() => { load(); }, [load]);
   if (!pack) return null;
   const domains = (pack.domains as { code: string; name_en: string; name_ar: string; criteria: Criterion[] }[]) ?? [];

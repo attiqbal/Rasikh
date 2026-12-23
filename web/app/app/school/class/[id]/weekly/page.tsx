@@ -10,13 +10,14 @@ import { Btn, Surface } from "@/components/ui/primitives";
 import { Select, TextArea, Tick } from "@/components/ui/page";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
-import { familyApi, SUBJECTS, type ClassWeek, type LabelledStandard, type Tip, type Weekly } from "@/lib/family";
+import { SubjectPicker, useSubject } from "@/components/subject-picker";
+import { familyApi, type ClassWeek, type LabelledStandard, type Tip, type Weekly } from "@/lib/family";
 
 export default function ClassWeekly({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const t = useT();
   const locale = useLocale();
-  const [subject, setSubject] = useState<string>("arabic");
+  const [subject, setSubject] = useSubject();
   const [week, setWeek] = useState<ClassWeek | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
@@ -29,12 +30,7 @@ export default function ClassWeekly({ params }: { params: Promise<{ id: string }
       <Link href={`/app/school/class/${id}`} className="w-fit text-sm underline">{t("b5.weekly.back")}</Link>
       <h1 className="font-display text-4xl leading-tight">{t("b5.weekly.title")}</h1>
       <p className="text-muted-foreground">{t("b5.weekly.intro")}</p>
-      <label className="flex w-fit flex-col gap-1">
-        <span className="text-sm font-medium">{t("b5.weekly.subject")}</span>
-        <select className="min-h-11 rounded border px-3" value={subject} onChange={(e) => setSubject(e.target.value)}>
-          {SUBJECTS.map((s) => <option key={s} value={s}>{t(`b5.subject.${s}`)}</option>)}
-        </select>
-      </label>
+      <SubjectPicker value={subject} onChange={setSubject} />
       <ErrorNote message={error} />
       {done && <p role="status" aria-live="polite">{done}</p>}
       <div className="flex flex-wrap gap-3">

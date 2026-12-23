@@ -10,7 +10,8 @@ import { ErrorNote, useTabTitle } from "@/components/ui";
 import { Btn, Surface } from "@/components/ui/primitives";
 import { useT } from "@/components/i18n-provider";
 import { StandardName } from "@/components/rasikh";
-import { PathwayView, SubjectPicker } from "@/components/pathway";
+import { PathwayView } from "@/components/pathway";
+import { SubjectPicker, useSubject } from "@/components/subject-picker";
 import { ApiError } from "@/lib/api";
 import { pathwaysApi, type Board, type Change, type Pathway, type Step, type StepStatus } from "@/lib/pathways";
 import { schoolsApi, type ClassDetail } from "@/lib/schools";
@@ -21,7 +22,7 @@ export default function PathwayBoard({ params }: { params: Promise<{ id: string 
   const { id } = use(params);
   const t = useT();
   useTabTitle(t("pathways.board.title"));
-  const [subject, setSubject] = useState("arabic");
+  const [subject, setSubject] = useSubject();
   const [board, setBoard] = useState<Board | null>(null);
   const [klass, setKlass] = useState<ClassDetail | null>(null);
   const [pupil, setPupil] = useState<string | null>(null);

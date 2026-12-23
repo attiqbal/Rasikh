@@ -11,7 +11,6 @@ export type Place = { level: "nation" | "region" | "school"; scope: string };
 export type Use = "practice" | "check";
 export type Level = "easy" | "medium" | "hard";
 export type Status = "draft" | "in_review" | "published" | "retired";
-export const QUESTION_SUBJECTS = ["arabic", "islamic", "english", "maths", "science", "computing"] as const;
 export const LEVELS: Level[] = ["easy", "medium", "hard"];
 export const STATUSES: Status[] = ["draft", "in_review", "published", "retired"];
 export const LETTERS = ["A", "B", "C", "D", "E", "F"];

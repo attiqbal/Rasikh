@@ -12,6 +12,8 @@ from collections.abc import Sequence
 from html import escape
 from typing import Any
 
+from app.modules.standards import subjects
+
 PACK_COLUMNS = ("pupil", "standard", "band", "band_range", "answers_scored", "correct",
                 "below_minimum", "too_few_answers", "profile", "method")
 
@@ -36,7 +38,7 @@ def _safe_cell(v: object) -> str:
 def pack_csv(rows: Sequence[dict[str, Any]], header: dict[str, Any]) -> str:
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow([f"# {header['period']['name_en']} {header['school_year']}",
+    w.writerow([f"# {_subject(header)[0]}, {header['period']['name_en']} {header['school_year']}",
                 f"snapshot {header['snapshot_id']} v{header['version']}",
                 f"method {header['method_version']}",
                 f"settings {header['settings_fingerprint']}"])
@@ -46,6 +48,12 @@ def pack_csv(rows: Sequence[dict[str, Any]], header: dict[str, Any]) -> str:
     for r in rows:
         w.writerow([_safe_cell(r[c]) for c in PACK_COLUMNS])
     return buf.getvalue()
+
+
+def _subject(h: dict[str, Any]) -> tuple[str, str]:
+    """The report's subject in English and Arabic."""
+    s = subjects.get(h["subject"])
+    return s.name_en, s.name_ar
 
 
 def _pct(x: float | None) -> str:
@@ -80,11 +88,13 @@ def pack_html(pack: dict[str, Any]) -> str:
         f'{g["matched_pupils"]} pupils measured on the same standards in both periods.')
     loop = pack["support_loop"]
     integ = pack.get("integrity") or {}
+    subject_en, subject_ar = (escape(x) for x in _subject(pack))
     return f"""<!DOCTYPE html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <title>Evidence pack: {escape(pack["class_name"])}</title><style>{_CSS}</style></head><body>
-<section dir="ltr"><h1>Class evidence pack: {escape(pack["class_name"])} (grade {pack["grade"]})
-</h1><p>{escape(pack["period"]["name_en"])}, {pack["school_year"]}. Supervised checks only.</p>
+<section dir="ltr"><h1>Class evidence pack: {escape(pack["class_name"])} (grade {pack["grade"]}),
+{subject_en}</h1><p>{escape(pack["period"]["name_en"])}, {pack["school_year"]}. Supervised checks
+only.</p>
 <p>Pupils on roster {w.get("roster", 0)}, sat {w.get("sat", 0)}, with results
 {w.get("pupils_with_result", 0)}. Mean share correct {_pct(w.get("mean_share"))}
 (range {_range(w.get("range", [None, None]))}). Below the minimum: {w.get("below_minimum", 0)}.
@@ -102,7 +112,7 @@ retakes not counted {integ.get("retakes", 0)}; rapid guesses not scored
 {integ.get("rapid_guesses_not_scored", 0)}; median time per item
 {integ.get("median_time_per_item_ms") or "–"} ms.</p>
 <p>{escape(pack["licence_note"])}</p></section>
-<section dir="rtl" lang="ar"><h1>ملف أدلة الصف: {escape(pack["class_name"])}</h1>
+<section dir="rtl" lang="ar"><h1>ملف أدلة الصف: {escape(pack["class_name"])}، {subject_ar}</h1>
 <p>{escape(pack["period"]["name_ar"])}، {pack["school_year"]}. الاختبارات المراقَبة فقط.</p>
 <p>عدد الطلبة في الصف {w.get("roster", 0)}، أدّوا الاختبار {w.get("sat", 0)}، دون الحد الأدنى
 {w.get("below_minimum", 0)}.</p></section>
@@ -126,11 +136,13 @@ def parent_html(report: dict[str, Any]) -> str:
                 if ar else "<th>Standard</th><th></th><th>Where now</th><th>Band</th>"
                            "<th>Focus now</th>")
         title = "تقرير ولي الأمر" if ar else "Report for parents"
+        comma = "، " if ar else ", "
         period = report["period"]["name_ar" if ar else "name_en"]
         note = report["note_ar" if ar else "note_en"]
+        subject = _subject(report)[1 if ar else 0]
         parts.append(
             f'<section dir="{"rtl" if ar else "ltr"}" lang="{lang}"><h1>{title}: '
-            f'{escape(report["name"])}</h1><p>{escape(period)}{"، " if ar else ", "}'
+            f'{escape(report["name"])}</h1><p>{escape(subject)}{comma}{escape(period)}{comma}'
             f'{report["school_year"]}</p>'
             f'<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
             f'<p>{escape(note)}</p></section>')

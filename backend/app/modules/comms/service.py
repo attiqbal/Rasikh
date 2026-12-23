@@ -56,6 +56,7 @@ from app.modules.policy.registry import REGISTRY, Value
 from app.modules.policy.resolve import resolve
 from app.modules.policy.store import ScopeChain, SettingStore
 from app.modules.schools.service import SchoolClass
+from app.modules.standards.subjects import LOOP_SUBJECTS
 from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.query import scoped
 from app.modules.tenancy.scopes import Level
@@ -64,7 +65,6 @@ STAFF = (Role.TEACHER, Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN)
 LEADERS = (Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN)
 NOTICE_AUDIENCES = ("families", "parents", "pupils", "staff")
 SKIP_REASONS = ("teacher_choice", "absent_week", "spoke_in_person", "no_family_linked")
-LOOP_SUBJECTS = ("arabic", "english", "maths", "science", "computing")
 VOICE_PURPOSE = "b5.voice_note"
 VOICE_TYPES = ("audio/mpeg", "audio/mp4", "audio/webm", "audio/ogg", "audio/wav")
 VOICE_MAX_BYTES = 5 * 1024 * 1024  # about five minutes of compressed speech

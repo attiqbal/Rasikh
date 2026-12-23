@@ -11,7 +11,7 @@ import { Card, ErrorNote } from "@/components/ui";
 import { Btn, LiveStatus, Segmented } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { when } from "@/components/rasikh";
-import { SubjectPicker } from "@/components/pathway";
+import { SubjectPicker, useSubject } from "@/components/subject-picker";
 import { ApiError } from "@/lib/api";
 import {
   camelKey, copilotApi, DRAFT_KINDS, JOB_TEMPLATES,
@@ -104,7 +104,7 @@ function AskForm({ locale, onDraft, onJob }: {
   const [kind, setKind] = useState<DraftKind>("lesson_plan");
   const [tpl, setTpl] = useState<JobTemplate>("lesson_and_task");
   const [language, setLanguage] = useState<"ar" | "en">(locale === "en" ? "en" : "ar");
-  const [subject, setSubject] = useState("arabic");
+  const [subject, setSubject] = useSubject();
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
 

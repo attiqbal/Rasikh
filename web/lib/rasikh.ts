@@ -15,7 +15,7 @@ export type Window = {
 };
 export type Assignment = { id: string; class_id: string; kind: string; window_id: string | null; opens_at: string; closes_at: string };
 export type MyWork = {
-  assignments: { assignment_id: string; kind: string; closes_at: string; sittings: { sitting_id: string; status: string }[] }[];
+  assignments: { assignment_id: string; kind: string; subject: string; closes_at: string; sittings: { sitting_id: string; status: string }[] }[];
   focus: { standard_id: string; reason: string }[];
   labels: Labels;
 };
@@ -53,7 +53,7 @@ export const loopApi = {
   assignPractice: (cls: string, standard_ids: string[], opens_at: string, closes_at: string) =>
     post<Assignment>(`${L}/classes/${cls}/practice`, { standard_ids, opens_at, closes_at }, newKey("practice")),
   picture: (cls: string, win: string) => get<Picture>(`${L}/classes/${cls}/windows/${win}/picture`),
-  mine: (cls: string) => get<MyWork>(`${L}/classes/${cls}/mine`),
+  mine: (cls: string, subject: string) => get<MyWork>(`${L}/classes/${cls}/mine?subject=${subject}`),
   start: (assignment: string, key: string) => post<{ id: string; kind: string; status: string }>(`${L}/assignments/${assignment}/sittings`, undefined, key),
   sitting: (id: string) => get<SittingView>(`${L}/sittings/${id}`),
   answer: (id: string, q: string, body: { answer: string; revision: number; time_ms?: number; confidence?: string }) =>
@@ -90,13 +90,13 @@ export type ClassProfile = {
 
 const P = "/profile";
 export const profileApi = {
-  klass: (cls: string) => get<ClassProfile>(`${P}/classes/${cls}`),
-  refresh: (cls: string) => post<{ ok: boolean }>(`${P}/classes/${cls}/refresh`),
-  decideFocus: (cls: string, pupil: string, week: string, approve: boolean) =>
-    put(`${P}/classes/${cls}/pupils/${pupil}/focus-decision`, { week, approve }),
+  klass: (cls: string, subject: string) => get<ClassProfile>(`${P}/classes/${cls}?subject=${subject}`),
+  refresh: (cls: string, subject: string) => post<{ ok: boolean }>(`${P}/classes/${cls}/refresh?subject=${subject}`),
+  decideFocus: (cls: string, pupil: string, week: string, approve: boolean, subject: string) =>
+    put(`${P}/classes/${cls}/pupils/${pupil}/focus-decision`, { week, approve, subject }),
   decideSuggestion: (id: string, status: "approved" | "dismissed") => put(`${P}/suggestions/${id}`, { status }),
-  mine: (cls: string) => get<OwnProfile>(`${P}/classes/${cls}/mine`),
-  child: (pupil: string, cls: string) => get<OwnProfile>(`${P}/children/${pupil}/classes/${cls}`),
+  mine: (cls: string, subject: string) => get<OwnProfile>(`${P}/classes/${cls}/mine?subject=${subject}`),
+  child: (pupil: string, cls: string, subject: string) => get<OwnProfile>(`${P}/children/${pupil}/classes/${cls}?subject=${subject}`),
 };
 
 // ---- reports -------------------------------------------------------------------------------
@@ -106,11 +106,11 @@ export type Snapshot = {
   evidence: "reported" | "placeholder_preview"; method_version: string; locally_configured: string[]; taken_at: string;
 };
 export type Header = {
-  snapshot_id: string; version: number; school_year: number; period: Period; evidence: string;
+  snapshot_id: string; version: number; subject: string; school_year: number; period: Period; evidence: string;
   method_version: string; stamp_en: string | null; stamp_ar: string | null; placeholder_note: string | null;
 };
 export type Plan = {
-  plan_id: string; pupil_id: string; name?: string; level: number; standards: string[]; actions: string;
+  plan_id: string; pupil_id: string; name?: string; subject: string; level: number; standards: string[]; actions: string;
   review_on: string; parent_agreed_on: string | null; awaiting_parent_agreement?: boolean; status?: string;
 };
 // Report bodies are rich and versioned by the server; pages read the fields they show.
@@ -118,21 +118,21 @@ export type Json = Record<string, unknown>;
 
 const R = "/reports";
 export const reportsApi = {
-  snapshots: (org: string, preview = false) => get<Snapshot[]>(`${R}/orgs/${org}/snapshots?include_preview=${preview}`),
-  take: (org: string, body: { school_year: number; period_seq: number; preview: boolean }) =>
-    post<Snapshot>(`${R}/orgs/${org}/snapshots`, { subject: "arabic", ...body }, newKey("snap")),
-  summary: (org: string, year: number) => get<Json>(`${R}/orgs/${org}/summary?school_year=${year}`),
+  snapshots: (org: string, subject: string, preview = false) => get<Snapshot[]>(`${R}/orgs/${org}/snapshots?subject=${subject}&include_preview=${preview}`),
+  closePeriod: (org: string, body: { school_year: number; period_seq: number; preview: boolean }) =>
+    post<Snapshot[]>(`${R}/orgs/${org}/period-snapshots`, body, newKey("snap")),
+  summary: (org: string, year: number, subject: string) => get<Json>(`${R}/orgs/${org}/summary?school_year=${year}&subject=${subject}`),
   readiness: (org: string, year: number) => get<Json>(`${R}/orgs/${org}/readiness?school_year=${year}`),
   teachers: (org: string, snap: string) => get<Json>(`${R}/orgs/${org}/snapshots/${snap}/teachers`),
-  selfReview: (org: string, year: number) => get<Json>(`${R}/orgs/${org}/self-review?school_year=${year}`),
+  selfReview: (org: string, year: number, subject: string) => get<Json>(`${R}/orgs/${org}/self-review?school_year=${year}&subject=${subject}`),
   saveSelfReview: (org: string, criterion: string, body: { school_year: number; judgement: string; actions: string; revision: number }) =>
     put<{ revision: number }>(`${R}/orgs/${org}/self-review/${criterion}`, body),
   welfare: (org: string) => get<Json>(`${R}/orgs/${org}/welfare`),
   classReport: (cls: string, snap: string) => get<Json>(`${R}/classes/${cls}/snapshots/${snap}`),
   packUrl: (cls: string, snap: string, format: "csv" | "html") => `/api/v1${R}/classes/${cls}/snapshots/${snap}/pack?format=${format}`,
   plans: (cls: string) => get<Plan[]>(`${R}/classes/${cls}/plans`),
-  openPlan: (cls: string, body: { pupil_id: string; level: number; actions: string; review_on: string; standard_ids: string[] }) =>
-    post<Plan>(`${R}/classes/${cls}/plans`, { subject: "arabic", ...body }, newKey("plan")),
+  openPlan: (cls: string, body: { pupil_id: string; subject: string; level: number; actions: string; review_on: string; standard_ids: string[] }) =>
+    post<Plan>(`${R}/classes/${cls}/plans`, body, newKey("plan")),
   closePlan: (plan: string, reason: "met" | "moved_school" | "escalated" | "other") => put<Plan>(`${R}/plans/${plan}/closed`, { reason }),
   childReports: (pupil: string) => get<Header[]>(`${R}/children/${pupil}`),
   childReport: (pupil: string, snap: string) => get<Json>(`${R}/children/${pupil}/snapshots/${snap}`),

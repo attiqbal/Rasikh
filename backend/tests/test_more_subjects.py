@@ -275,8 +275,13 @@ def test_only_arabic_has_tracks(world: World) -> None:  # noqa: F811
 def test_the_loop_api_accepts_exactly_the_loop_subjects() -> None:
     from typing import get_args
 
-    from app.modules.learning_loop.api import Subject
-    assert set(get_args(Subject)) == set(subjects.LOOP_SUBJECTS)
+    assert set(get_args(subjects.LoopSubject)) == set(subjects.LOOP_SUBJECTS)
+
+
+def test_the_compulsory_subjects_say_which_ones_rasikh_covers() -> None:
+    from app.modules.reports import domains
+    rated = {s.code: s.in_rasikh for s in domains.load().subjects}
+    assert rated == {c: subjects.get(c).in_loop for c in rated}
 
 
 # ---- B2: Islamic education, SEC 2012 edition --------------------------------------------------
@@ -302,3 +307,15 @@ def test_islamic_education_is_the_official_2012_edition_flagged_for_review(
     assert first.changed
     assert import_file(session, CONTENT / "qa-islamic-moehe-2012.json").changed is False
     assert subjects.get("islamic").in_loop
+
+
+def test_every_mini_lesson_outline_has_words_in_both_languages() -> None:
+    from pathlib import Path
+
+    from app.modules.learner_intelligence.groups import OUTLINE
+    for lang in ("en", "ar"):
+        path = Path(__file__).parents[2] / "web" / "messages" / f"{lang}.json"
+        words = json.loads(path.read_text(encoding="utf-8"))["rasikh"]["outline"]
+        for key in set(OUTLINE.values()):
+            first, *rest = key.removeprefix("profile.outline.").split("_")
+            assert words[first + "".join(w.title() for w in rest)]

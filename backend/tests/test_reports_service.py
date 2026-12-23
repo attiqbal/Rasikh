@@ -49,13 +49,14 @@ OFFICIAL = bands.BandProfile(
     note="Test fixture marked official.")
 
 
-def _framework(code: str, provenance: str) -> dict[str, object]:
+def _framework(code: str, provenance: str, subject: str = "arabic") -> dict[str, object]:
     return {
         "provenance": provenance,
         **({"source": {"publisher": "Test", "year": 2026, "url": "https://example.test"}}
            if provenance == "official" else {}),
-        "framework": {"code": code, "subject": "arabic", "title_ar": "إطار اختبار",
-                      "title_en": "Test framework", "version": "0", "track": "native"},
+        "framework": {"code": code, "subject": subject, "title_ar": "إطار اختبار",
+                      "title_en": "Test framework", "version": "0",
+                      **({"track": "native"} if subject == "arabic" else {})},
         "domains": [{"code": "reading", "name_ar": "القراءة", "name_en": "Reading"}],
         "strands": [{"band": "4-6", "number": 1, "domain": "reading", "name_ar": "محور",
                      "name_en": "Strand"}],
@@ -177,11 +178,12 @@ def world(session: Session, mail: FakeEmailSender, monkeypatch: pytest.MonkeyPat
     return _build(session, mail, monkeypatch, official=True)
 
 
-def _window(w: World, opens: datetime, key: str, profile: str = OFFICIAL.key) -> uuid.UUID:
+def _window(w: World, opens: datetime, key: str, profile: str = OFFICIAL.key,
+            subject: str = "arabic", set_key: str | None = None) -> uuid.UUID:
     win = w.loop.create_window(
         w.authority, level=Level.NATION, scope_id=NATION, kind=WindowKind.DIAGNOSTIC,
-        subject="arabic", grade=5, opens_at=opens, closes_at=opens + timedelta(days=14),
-        supervised=True, locked=True, form_set_key=w.set_key, client_key=key,
+        subject=subject, grade=5, opens_at=opens, closes_at=opens + timedelta(days=14),
+        supervised=True, locked=True, form_set_key=set_key or w.set_key, client_key=key,
         measurement_profile=profile)
     return win.id
 
@@ -301,7 +303,8 @@ def test_two_semesters_produce_every_report_and_totals_reconcile(world: World,
     ready = w.rep.readiness_view(w.leader, SCHOOL, 2026)
     assert "Unofficial" in ready["label_en"] and ready["criterion"] == "3.2"
     subj = {s["code"]: s for s in ready["subjects"]}
-    assert len(subj["arabic"]["periods"]) == 2 and subj["islamic"]["in_rasikh"] is False
+    assert len(subj["arabic"]["periods"]) == 2 and subj["islamic"]["in_rasikh"] is True
+    assert subj["islamic"]["periods"] == [] and subj["qatar_history"]["in_rasikh"] is False
     pack_sr = w.rep.self_review_pack(w.leader, SCHOOL, 2026)
     crit = {c["code"]: c for d in pack_sr["domains"] for c in d["criteria"]}
     assert crit["3.2"]["rasikh_evidence"] and crit["3.2"]["judgement"] == ""
@@ -401,6 +404,83 @@ def test_placeholder_data_never_reaches_a_report_or_export(
     # Reports skip previews unless asked; previews never count as an earlier period.
     assert w.rep.leader_summary(w.leader, SCHOOL, "arabic", 2026)["periods"][0]["evidence"] \
         == "reported"
+
+
+def _maths_check(w: World, session: Session, opens: datetime) -> None:
+    """The same school takes a maths check too, on its own standards and questions."""
+    code = f"m{uuid.uuid4().hex[:6]}-official"
+    import_data(session, _framework(code, "official", "maths"), "reports-test")
+    svc = SqlStandardsService(session)
+    fw = svc.framework(code)
+    assert fw is not None
+    pool = {x.id: [_item(session, f"m{x.code}-{j}") for j in range(6)]
+            for x in svc.standards_for(fw.id, 5)}
+    for sid, qs in pool.items():
+        for q in qs:
+            svc.link_item(q, [sid])
+    w.loop.build_forms(f"rep-{code}", "maths", 5, None, pool, {}, 3, Provenance.OFFICIAL)
+    a = w.loop.assign_check(w.t_a, C5A, _window(w, opens, "m1", subject="maths",
+                                                set_key=f"rep-{code}"),
+                            opens_at=None, closes_at=None, client_key="m1", now=opens)
+    for i, p in enumerate(w.pupils[C5A]):
+        _sit(w, p, a.id, right=min(9, 2 + i), now=opens + timedelta(hours=2))
+
+
+def test_a_period_is_closed_once_for_every_subject_with_a_check(
+        world: World, session: Session) -> None:
+    w = world
+
+    def close(who: uuid.UUID, seq: int, now: datetime) -> dict[str, uuid.UUID]:
+        return {s.subject: s.id for s in w.rep.take_period(
+            who, SCHOOL, school_year=2026, period_seq=seq, client_key=f"close-{seq}", now=now)}
+
+    _semester(w, S1, "s1")
+    _maths_check(w, session, S1)
+    with pytest.raises(Forbidden):
+        close(w.t_a, 1, AFTER_S1)
+    with pytest.raises(Refused, match="ended"):
+        close(w.leader, 1, S1 + timedelta(days=30))
+    snaps = close(w.leader, 1, AFTER_S1)
+    assert set(snaps) == {"arabic", "maths"}
+    assert close(w.leader, 1, AFTER_S1) == snaps  # a retry finds them (invariant 6)
+    with pytest.raises(Refused, match="no pupil took a check"):
+        close(w.leader, 2, AFTER_S2)
+
+    # Each subject's report holds its own pupils and standards only.
+    maths = w.rep.leader_summary(w.leader, SCHOOL, "maths", 2026)["periods"]
+    assert [p["snapshot_id"] for p in maths] == [str(snaps["maths"])]
+    assert maths[0]["school"]["sat"] == 8 and maths[0]["subject"] == "maths"
+    assert w.rep.leader_summary(w.leader, SCHOOL, "arabic", 2026)["periods"][0]["school"][
+        "sat"] == 16
+    # A parent gets one report per subject, and each page says which subject it is.
+    child = w.pupils[C5A][0]
+    assert {r["subject"] for r in w.rep.parent_reports(w.parent, child)} == {"arabic", "maths"}
+    page = exports.parent_html(w.rep.parent_report(w.parent, child, snaps["maths"]))
+    assert "Mathematics" in page and "الرياضيات" in page
+    pack = w.rep.evidence_pack(w.t_a, C5A, snaps["maths"], AFTER_S1)
+    assert "Mathematics" in exports.pack_html(pack)
+    assert "Mathematics" in exports.pack_csv([], pack)
+
+
+def test_a_pupil_can_have_one_open_plan_in_each_subject(world: World) -> None:
+    w = world
+    p, now = w.pupils[C5A][0], S1 + timedelta(days=10)
+
+    def plan(subject: str, level: int, key: str) -> uuid.UUID:
+        return w.rep.open_plan(w.leader, C5A, p, subject=subject, level=level, standard_ids=[],
+                               actions="Short daily practice.", review_on=date(2026, 10, 15),
+                               client_key=key, now=now).id
+
+    plan("maths", 2, "p1")
+    plan("arabic", 1, "p2")
+    with pytest.raises(Refused, match="in this subject"):
+        plan("maths", 1, "p3")
+    assert [(x["subject"], x["level"]) for x in w.rep.plans_for_class(w.t_a, C5A)] == \
+        [("arabic", 1), ("maths", 2)]
+    view = w.rep.welfare_view(w.welfare, SCHOOL, datetime(2026, 10, 16, 6, tzinfo=UTC))
+    assert [x["subject"] for x in view["individual_plans"]] == ["maths"]
+    assert [x["subject"] for x in view["reviews_due"]] == ["arabic", "maths"]
+    assert {x["plan_level"] for x in view["reviews_due"]} == {2}
 
 
 def test_support_plans_follow_tiers_and_the_welfare_view_stays_in_school(

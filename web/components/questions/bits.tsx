@@ -9,7 +9,8 @@ import { PageHead, Select } from "@/components/ui/page";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import { camel } from "@/lib/rasikh";
-import { placePath, questionsApi, QUESTION_SUBJECTS, type Counted, type Place, type Tag, type Use } from "@/lib/questions";
+import { placePath, questionsApi, type Counted, type Place, type Tag, type Use } from "@/lib/questions";
+import { LOOP_SUBJECTS } from "@/lib/subjects";
 import { useLoad } from "@/lib/use-load";
 
 const KNOWN = new Set([
@@ -60,7 +61,7 @@ export function SubjectGrade({ subject, grade, onSubject, onGrade, any }: {
     <>
       <Select label={t("questions.subject")} value={subject} onChange={(e) => onSubject(e.target.value)}>
         {any && <option value="">{t("questions.anySubject")}</option>}
-        {QUESTION_SUBJECTS.map((s) => <option key={s} value={s}>{t(`b7.subjects.${s}`)}</option>)}
+        {LOOP_SUBJECTS.map((s) => <option key={s} value={s}>{t(`b7.subjects.${s}`)}</option>)}
       </Select>
       <Select label={t("school.grade")} value={grade} onChange={(e) => onGrade(e.target.value)}>
         {any && <option value="">{t("questions.anyGrade")}</option>}

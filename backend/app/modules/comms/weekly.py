@@ -55,6 +55,10 @@ TIPS: tuple[Tip, ...] = (
     Tip("computing.explain", "computing",
         "اطلبوا من طفلكم أن يعلّمكم شيئًا تعلمه في الحاسوب هذا الأسبوع.",
         "Ask your child to teach you one thing they learned in computing this week."),
+    Tip("islamic.value_at_home", "islamic",
+        "اسألوا طفلكم عن قيمة تعلّمها هذا الأسبوع، واتفقوا على طريقة لتطبيقها في البيت.",
+        "Ask your child about a value they learned this week, and agree one way to practise it "
+        "at home."),
     Tip("any.praise_effort", "any",
         "امدحوا الجهد والطريقة، لا السرعة: «أعجبني أنك حاولت مرة أخرى».",
         "Praise effort and method, not speed: \"I liked that you tried again.\""),

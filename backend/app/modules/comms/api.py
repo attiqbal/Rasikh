@@ -38,6 +38,7 @@ from app.modules.portfolio import service as ps
 from app.modules.portfolio.models import CAPTION_MAX, COMMENT_MAX, FAMILY_NOTE_MAX
 from app.modules.schools.service import Schools
 from app.modules.standards.service import SqlStandardsService
+from app.modules.standards.subjects import LoopSubject
 
 router = APIRouter(prefix="/api/v1/family", tags=["families and messages"],
                    dependencies=[Depends(check_origin)])
@@ -323,7 +324,7 @@ def school_threads(organisation_id: UUID, who: Me, svc: Svc) -> list[dict[str, A
 
 # ---- staff: the weekly family message -------------------------------------------------------
 
-Subject = Literal["arabic", "english", "maths", "science", "computing"]
+Subject = LoopSubject
 
 
 @router.post("/classes/{class_id}/weekly/build")

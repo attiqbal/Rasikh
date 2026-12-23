@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
+import { SubjectPicker, useSubjectName } from "@/components/subject-picker";
 import { ApiError } from "@/lib/api";
 import type { NationalCalls } from "@/lib/national-api";
 import { camel } from "@/lib/rasikh";
@@ -50,6 +51,14 @@ export function NationalView({ calls, title, empty, heading, children }: {
   }, [calls, releaseId, grade, t]);
   useEffect(() => { void load(); }, [load]);
 
+  const subject = releases?.find((r) => r.id === releaseId)?.subject ?? "arabic";
+  const taught = [...new Set((releases ?? []).map((r) => r.subject))];
+  const inSubject = (releases ?? []).filter((r) => r.subject === subject);
+  function chooseSubject(s: string) {
+    const last = (releases ?? []).filter((r) => r.subject === s).at(-1);
+    if (last) { setReleaseId(last.id); setRegion(null); }
+  }
+
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -61,11 +70,12 @@ export function NationalView({ calls, title, empty, heading, children }: {
       {view && <Banner release={view.release} locale={locale} />}
       {releases && releases.length > 0 && (
         <div className="flex flex-wrap items-end gap-4">
+          {taught.length > 1 && <SubjectPicker value={subject} only={taught} onChange={chooseSubject} />}
           <label className="flex flex-col gap-1 text-sm">
             <span className="text-muted-foreground">{t("national.period")}</span>
             <select value={releaseId ?? ""} onChange={(e) => { setReleaseId(e.target.value); setRegion(null); }}
               className="min-h-11 rounded-sm border border-border bg-card px-3 text-heading">
-              {releases.map((r) => <option key={r.id} value={r.id}>{r.period[locale]}</option>)}
+              {inSubject.map((r) => <option key={r.id} value={r.id}>{r.period[locale]}</option>)}
             </select>
           </label>
           <label className="flex flex-col gap-1 text-sm">
@@ -100,12 +110,13 @@ function Banner({ release, locale }: { release: ReleaseHeader; locale: Locale })
 function NationPanel({ view, grade, onRegion }: { view: Overview; grade: number; onRegion: (id: string) => void }) {
   const t = useT();
   const locale = useLocale() as Locale;
+  const subjectName = useSubjectName();
   const head = view.headline.find((f) => (f.grade ?? 0) === grade) ?? null;
   const threshold = Number(view.release.settings["national.weak_standard_reaching_pct"] ?? 40) / 100;
   return (
     <>
       <Card>
-        <h2 className="mb-4 text-xl font-semibold text-heading">{t("national.headline")}</h2>
+        <h2 className="mb-4 text-xl font-semibold text-heading">{t("national.headline", { subject: subjectName(view.release.subject) })}</h2>
         {head && !head.hidden ? <Headline f={head} /> : <p className="text-muted-foreground">{t("national.hiddenFigure")}</p>}
         <Trend trend={view.trend} />
       </Card>
@@ -135,15 +146,15 @@ function NationPanel({ view, grade, onRegion }: { view: Overview; grade: number;
         <Card>
           <h2 className="mb-3 text-xl font-semibold text-heading">{t("national.voucherTitle")}</h2>
           <FigureTable rows={view.breakdowns.voucher} name={(f) => t(f.value === "true" ? "national.voucherYes" : "national.voucherNo")} />
-          <h2 className="mb-3 mt-6 text-xl font-semibold text-heading">{t("national.tracks")}</h2>
-          <FigureTable rows={view.tracks} name={(f) => grade ? t(`national.track.${f.track}`) : t("national.trackInGrade", { track: t(`national.track.${f.track}`), n: f.grade ?? "" })} />
+          {view.tracks.length > 0 && <h2 className="mb-3 mt-6 text-xl font-semibold text-heading">{t("national.tracks")}</h2>}
+          {view.tracks.length > 0 && <FigureTable rows={view.tracks} name={(f) => grade ? t(`national.track.${f.track}`) : t("national.trackInGrade", { track: t(`national.track.${f.track}`), n: f.grade ?? "" })} />}
         </Card>
       </div>
 
       <Card>
         <h2 className="mb-1 text-xl font-semibold text-heading">{t("national.standards")}</h2>
         <p className="mb-3 text-sm text-muted-foreground">{t("national.standardsIntro", { n: Math.round(threshold * 100) })}</p>
-        <div className="overflow-x-auto">
+        {view.standards.length === 0 ? <p className="text-muted-foreground">{t("national.noRows")}</p> : <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-start text-muted-foreground">
               <tr><th className="py-2 text-start">{t("national.standard")}</th><th className="text-start">{t("national.reaching")}</th><th className="text-end">{t("national.pupils")}</th></tr>
@@ -162,7 +173,7 @@ function NationPanel({ view, grade, onRegion }: { view: Overview; grade: number;
               ))}
             </tbody>
           </table>
-        </div>
+        </div>}
       </Card>
 
       <Method release={view.release} />
@@ -256,6 +267,7 @@ function HiddenNote({ reason }: { reason: string }) {
 
 function FigureTable({ rows, name, onOpen }: { rows: Figure[]; name: (f: Figure) => string; onOpen?: (f: Figure) => void }) {
   const t = useT();
+  if (rows.length === 0) return <p className="text-muted-foreground">{t("national.noRows")}</p>;
   const sorted = [...rows].sort((a, b) => (a.grade ?? 0) - (b.grade ?? 0) || name(a).localeCompare(name(b)));
   return (
     <div className="overflow-x-auto">
@@ -263,7 +275,7 @@ function FigureTable({ rows, name, onOpen }: { rows: Figure[]; name: (f: Figure)
         <thead className="text-muted-foreground">
           <tr>
             <th className="py-2 text-start">{t("national.group")}</th>
-            <th className="text-start">{t("national.reaching")}</th>
+            <th className="ps-2 text-start">{t("national.reaching")}</th>
             <th className="ps-3 text-end">{t("national.schools")}</th>
             <th className="ps-3 text-end">{t("national.pupils")}</th>
             <th className="ps-3 text-end">{t("national.participation")}</th>

@@ -9,15 +9,17 @@ import Link from "next/link";
 import { Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Note, day } from "@/components/rasikh";
+import { useSubjectName } from "@/components/subject-picker";
 import { ApiError } from "@/lib/api";
 import { reportsApi, type Json } from "@/lib/rasikh";
 
-type Who = { pupil_id: string; name: string; class: string; plan_level: number | null; review_on?: string; parent_agreed?: boolean };
+type Who = { pupil_id: string; plan_id?: string; subject?: string; level?: number; name: string; class: string; plan_level: number | null; review_on?: string; parent_agreed?: boolean };
 
 export default function Welfare({ params }: { params: Promise<{ org: string }> }) {
   const { org } = use(params);
   const t = useT();
   const locale = useLocale();
+  const subjectName = useSubjectName();
   useTabTitle(t("rasikh.welfare.title"));
   const [data, setData] = useState<Json | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -33,9 +35,9 @@ export default function Welfare({ params }: { params: Promise<{ org: string }> }
       {rows.length === 0 ? <p className="text-muted-foreground">{t("rasikh.welfare.nobody")}</p> : (
         <ul className="flex flex-col gap-1">
           {rows.map((w) => (
-            <li key={w.pupil_id}>
+            <li key={w.plan_id ?? w.pupil_id}>
               <span className="font-semibold text-heading">{w.name}</span>{" "}
-              <span className="text-sm text-muted-foreground">{w.class}{w.plan_level ? ` · ${t("rasikh.plans.level", { n: w.plan_level })}` : ""}{extra ? ` · ${extra(w)}` : ""}</span>
+              <span className="text-sm text-muted-foreground">{w.class}{w.subject ? ` · ${subjectName(w.subject)}` : ""}{(w.level ?? w.plan_level) ? ` · ${t("rasikh.plans.level", { n: w.level ?? w.plan_level ?? 1 })}` : ""}{extra ? ` · ${extra(w)}` : ""}</span>
             </li>
           ))}
         </ul>

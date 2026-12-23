@@ -20,6 +20,7 @@ from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
+from hashlib import sha256
 from typing import Any
 from uuid import UUID
 
@@ -43,17 +44,17 @@ from app.modules.reports.models import (
     SupportEvent,
     SupportPlan,
 )
-from app.modules.reports.ports import ReportsDirectory, StandardLabel, Standards
+from app.modules.reports.ports import PeriodInfo, ReportsDirectory, StandardLabel, Standards
 from app.modules.standards.provenance import (
     PLACEHOLDER_LABEL,
     PlaceholderInEvidence,
     Provenance,
 )
+from app.modules.standards.subjects import LOOP_SUBJECTS
 from app.modules.tenancy.memberships import Membership, Role
 from app.modules.tenancy.query import scoped
 from app.modules.tenancy.scopes import Level
 
-SUBJECTS = ("arabic",)
 LEADERS = (Role.SCHOOL_LEADER, Role.SCHOOL_ADMIN)
 WELFARE = (Role.WELFARE_TEAM, Role.SCHOOL_LEADER)
 EXCLUSION_REASONS = ("absent_or_ill", "accommodation_not_given", "technical_problem",
@@ -132,25 +133,28 @@ class ReportsService:
 
     # ---- snapshots -------------------------------------------------------------------------
 
+    def _period(self, org: UUID, school_year: int, seq: int, now: datetime, preview: bool
+                ) -> PeriodInfo:
+        period = next((p for p in self.directory.periods(org, school_year) if p.seq == seq), None)
+        if period is None:
+            raise NotFound("period")
+        if not preview and now.astimezone(readout.SCHOOL_TZ).date() < period.ends_on:
+            raise Refused("a period's snapshot is taken once the period has ended")
+        return period
+
     def take_snapshot(self, actor_id: UUID, organisation_id: UUID, *, subject: str,
                       school_year: int, period_seq: int, client_key: str, now: datetime,
                       preview: bool = False) -> Snapshot:
         """Freeze a period's evidence. A reported snapshot is taken once the period has ended;
         a placeholder preview may be taken at any time for demos."""
         self._require_school(actor_id, organisation_id, LEADERS)
-        if subject not in SUBJECTS:
+        if subject not in LOOP_SUBJECTS:
             raise Refused(f"{subject}: not a Rasikh subject yet")
         found = self.db.scalar(select(Snapshot).where(
             Snapshot.organisation_id == organisation_id, Snapshot.client_key == client_key))
         if found:
             return found
-        period = next((p for p in self.directory.periods(organisation_id, school_year)
-                       if p.seq == period_seq), None)
-        if period is None:
-            raise NotFound("period")
-        today = now.astimezone(readout.SCHOOL_TZ).date()
-        if not preview and today < period.ends_on:
-            raise Refused("a period's snapshot is taken once the period has ended")
+        period = self._period(organisation_id, school_year, period_seq, now, preview)
         classes = self._class_infos(organisation_id)
         sittings = readout.check_sittings(self.db, organisation_id, subject, period.starts_on,
                                           period.ends_on)
@@ -211,6 +215,23 @@ class ReportsService:
                 profile_key=r.profile_key, method_version=r.method_version))
         self.db.flush()
         return snap
+
+    def take_period(self, actor_id: UUID, organisation_id: UUID, *, school_year: int,
+                    period_seq: int, client_key: str, now: datetime, preview: bool = False
+                    ) -> list[Snapshot]:
+        """A snapshot for every subject with a check in the period, so a leader closes a period
+        once and not once per subject. Each subject's key comes from the caller's, so a retry
+        finds the snapshots already taken."""
+        self._require_school(actor_id, organisation_id, LEADERS)
+        period = self._period(organisation_id, school_year, period_seq, now, preview)
+        sat = [s for s in LOOP_SUBJECTS if readout.check_sittings(
+            self.db, organisation_id, s, period.starts_on, period.ends_on)]
+        if not sat:
+            raise Refused("no pupil took a check in this period")
+        return [self.take_snapshot(
+            actor_id, organisation_id, subject=s, school_year=school_year,
+            period_seq=period_seq, now=now, preview=preview,
+            client_key=sha256(f"{client_key}:{s}".encode()).hexdigest()) for s in sat]
 
     def _class_infos(self, org: UUID) -> dict[UUID, aggregate.ClassInfo]:
         return {c.id: aggregate.ClassInfo(c.id, c.grade, tuple(self.directory.pupils_in(c.id)),
@@ -428,7 +449,8 @@ class ReportsService:
         whole = next((x for x in cells if x.standard_id is None), None)
         loop = self._support_loop(c.organisation_id, rows, snap)
         below = loop.pop("_below")
-        plans = self._open_plans(c.organisation_id, list(below))
+        plans = {p: ps[0] for p, ps in self._open_plans(
+            c.organisation_id, list(below), snap.subject).items()}
         return {
             **self._header(snap), "class_id": str(class_id), "class_name": c.name,
             "grade": c.grade,
@@ -707,13 +729,20 @@ class ReportsService:
 
     # ---- support plans (tiered support, Finland) -------------------------------------------
 
-    def _open_plans(self, org: UUID, pupils: Sequence[UUID]) -> dict[UUID, SupportPlan]:
+    def _open_plans(self, org: UUID, pupils: Sequence[UUID], subject: str | None = None
+                    ) -> dict[UUID, list[SupportPlan]]:
+        """Each pupil's open plans, at most one per subject, in subject order."""
         if not pupils:
             return {}
-        return {p.pupil_id: p for p in self.db.scalars(scoped(
-            select(SupportPlan).where(SupportPlan.pupil_id.in_(list(pupils)),
-                                      SupportPlan.status == "open"),
-            SupportPlan.organisation_id, {org}))}
+        stmt = select(SupportPlan).where(SupportPlan.pupil_id.in_(list(pupils)),
+                                         SupportPlan.status == "open")
+        if subject is not None:
+            stmt = stmt.where(SupportPlan.subject == subject)
+        out: dict[UUID, list[SupportPlan]] = defaultdict(list)
+        for p in self.db.scalars(scoped(stmt.order_by(SupportPlan.subject),
+                                        SupportPlan.organisation_id, {org})):
+            out[p.pupil_id].append(p)
+        return dict(out)
 
     def _plan_counts(self, org: UUID) -> dict[str, int]:
         rows = self.db.execute(scoped(
@@ -757,8 +786,8 @@ class ReportsService:
             raise Refused("describe the learning actions in 1 to 500 characters")
         if review_on <= now.astimezone(readout.SCHOOL_TZ).date():
             raise Refused("the review date must be in the future")
-        if self._open_plans(c.organisation_id, [pupil_id]):
-            raise Refused("this pupil already has an open plan: change it instead")
+        if self._open_plans(c.organisation_id, [pupil_id], subject):
+            raise Refused("this pupil already has an open plan in this subject: change it instead")
         p = SupportPlan(organisation_id=c.organisation_id, pupil_id=pupil_id, class_id=class_id,
                         subject=subject, level=level,
                         standard_ids=[str(s) for s in standard_ids], actions=actions,
@@ -846,8 +875,9 @@ class ReportsService:
         roster = list(self.directory.pupils_in(class_id))
         plans = self._open_plans(c.organisation_id, roster)
         names = self.directory.names(c.organisation_id, plans)
-        return [_plan_view(plans[p], names.get(p, ""))
-                for p in sorted(plans, key=lambda p: (names.get(p, ""), str(p)))]
+        return [_plan_view(plan, names.get(p, ""))
+                for p in sorted(plans, key=lambda p: (names.get(p, ""), str(p)))
+                for plan in plans[p]]
 
     def plan_history(self, actor_id: UUID, plan_id: UUID) -> list[dict[str, Any]]:
         p = self._plan(plan_id)
@@ -896,20 +926,24 @@ class ReportsService:
         def who(p: UUID) -> dict[str, Any]:
             c = classes.get(pupil_class[p])
             return {"pupil_id": str(p), "name": names.get(p, ""),
-                    "class": c.name if c else "", "plan_level": plans[p].level
-                    if p in plans else None}
+                    "class": c.name if c else "",
+                    "plan_level": max((x.level for x in plans.get(p, ())), default=None)}
 
         def by_name(ps: Sequence[UUID]) -> list[UUID]:
             return sorted(ps, key=lambda p: (names.get(p, ""), str(p)))
 
         checkin = self._setting("wellbeing.checkin_enabled", chain)
         return {
-            "individual_plans": [who(p) | {"level": plans[p].level,
-                                           "parent_agreed": plans[p].parent_agreed_on is not None,
-                                           "review_on": plans[p].review_on.isoformat()}
-                                 for p in by_name([p for p in plans if plans[p].level >= 2])],
-            "reviews_due": [who(p) | {"review_on": plans[p].review_on.isoformat()}
-                            for p in by_name([p for p in plans if plans[p].review_on <= today])],
+            "individual_plans": [who(p) | {"plan_id": str(x.id), "subject": x.subject,
+                                           "level": x.level,
+                                           "parent_agreed": x.parent_agreed_on is not None,
+                                           "review_on": x.review_on.isoformat()}
+                                 for p in by_name(list(plans)) for x in plans[p]
+                                 if x.level >= 2],
+            "reviews_due": [who(p) | {"plan_id": str(x.id), "subject": x.subject,
+                                      "review_on": x.review_on.isoformat()}
+                            for p in by_name(list(plans)) for x in plans[p]
+                            if x.review_on <= today],
             "no_practice_for_days": quiet_days,
             "no_recent_practice": [who(p) for p in by_name(no_practice)],
             "practice_falling": [who(p) for p in by_name(falling)],
@@ -998,7 +1032,8 @@ def _used(r: SnapshotPupil) -> aggregate.UsedRow:
 
 
 def _plan_view(p: SupportPlan, name: str) -> dict[str, Any]:
-    return {"plan_id": str(p.id), "pupil_id": str(p.pupil_id), "name": name, "level": p.level,
+    return {"plan_id": str(p.id), "pupil_id": str(p.pupil_id), "name": name,
+            "subject": p.subject, "level": p.level,
             "standards": list(p.standard_ids), "actions": p.actions,
             "review_on": p.review_on.isoformat(),
             "parent_agreed_on": p.parent_agreed_on.isoformat() if p.parent_agreed_on else None,

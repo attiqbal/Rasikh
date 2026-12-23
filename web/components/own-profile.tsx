@@ -12,20 +12,21 @@ import { camel, type OwnProfile } from "@/lib/rasikh";
 export function OwnProfileCard({ profile }: { profile: OwnProfile }) {
   const t = useT();
   const g = profile.growth;
+  const own = profile.audience === "pupil"; // a parent reads about their child, not about "you"
   return (
     <Card>
-      <h3 className="mb-3 font-semibold text-heading">{t("rasikh.profile.myStudy")}</h3>
+      <h3 className="mb-3 font-semibold text-heading">{t(own ? "rasikh.profile.myStudy" : "rasikh.profile.childStudy")}</h3>
       <div className="flex flex-col gap-4">
         {g.band_now !== null && (
           <p>
             {g.band_start !== null && g.band_start !== g.band_now
-              ? t("rasikh.profile.movedBands", { from: g.band_start, to: g.band_now })
-              : t("rasikh.profile.bandNow", { band: g.band_now })}
+              ? t(own ? "rasikh.profile.movedBands" : "rasikh.profile.childMovedBands", { from: g.band_start, to: g.band_now })
+              : t(own ? "rasikh.profile.bandNow" : "rasikh.profile.childBandNow", { band: g.band_now })}
             {g.percentile !== null && <span className="text-muted-foreground"> {t("rasikh.profile.percentile", { p: g.percentile })}</span>}
           </p>
         )}
         {profile.standards.length === 0 ? (
-          <p className="text-muted-foreground">{t("rasikh.profile.noStudyYet")}</p>
+          <p className="text-muted-foreground">{t(own ? "rasikh.profile.noStudyYet" : "rasikh.profile.childNoStudyYet")}</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {profile.standards.map((s) => (

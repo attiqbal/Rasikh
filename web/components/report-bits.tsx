@@ -6,9 +6,10 @@
 
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Note } from "@/components/rasikh";
+import { useSubjectName } from "@/components/subject-picker";
 
 export type Figures = {
-  roster: number; sat: number; participation: number | null; mean_share: number | null;
+  roster: number; sat: number; pupils_with_result: number; participation: number | null; mean_share: number | null;
   range: [number | null, number | null]; below_minimum: number; small_group: boolean;
 };
 
@@ -17,9 +18,11 @@ const pct = (x: number | null | undefined) => (x === null || x === undefined ? "
 export function ReportHeader({ h }: { h: Record<string, unknown> }) {
   const t = useT();
   const locale = useLocale();
+  const subjectName = useSubjectName();
   const period = h.period as { name_en: string; name_ar: string } | undefined;
   return (
     <div className="flex flex-col gap-2">
+      {typeof h.subject === "string" && <h3 className="text-xl font-semibold text-heading">{subjectName(h.subject)}</h3>}
       <p className="text-sm text-muted-foreground">
         {t("rasikh.reports.headerLine", {
           period: period ? (locale === "ar" ? period.name_ar : period.name_en) : "",
@@ -34,6 +37,13 @@ export function ReportHeader({ h }: { h: Record<string, unknown> }) {
 
 export function FiguresRow({ f }: { f: Figures }) {
   const t = useT();
+  // Pupils sat, but nothing they did may be reported: say why, never show a row of dashes.
+  if (f.sat > 0 && f.pupils_with_result === 0) return (
+    <span className="flex flex-col gap-1 text-sm">
+      <span>{t("rasikh.reports.sat", { sat: f.sat, roster: f.roster })}</span>
+      <span className="text-muted-foreground">{t("rasikh.reports.nothingCounts")}</span>
+    </span>
+  );
   return (
     <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
       <span>{t("rasikh.reports.sat", { sat: f.sat, roster: f.roster })}</span>

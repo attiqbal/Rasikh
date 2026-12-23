@@ -475,7 +475,7 @@ class LearningLoopService:
             mine = list(self.db.scalars(select(Sitting).where(
                 Sitting.assignment_id == a.id, Sitting.pupil_id == pupil_id)
                 .order_by(Sitting.started_at)))
-            out.append({"assignment_id": str(a.id), "kind": a.kind,
+            out.append({"assignment_id": str(a.id), "kind": a.kind, "subject": a.subject,
                         "closes_at": a.closes_at.isoformat(),
                         "sittings": [{"sitting_id": str(x.id), "status": x.status}
                                      for x in mine]})

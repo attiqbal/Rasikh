@@ -116,6 +116,12 @@ def test_the_teacher_class_view_names_pupils_and_outsiders_get_404(
     assert len(view["pupils"]) == len(w.pupils)
     assert all(p["name"].startswith("Generated pupil") for p in view["pupils"])
     assert view["min_group"] >= 5 and all(p["percentile_now"] is None for p in view["pupils"])
+    # Every loop subject has its own profile; a subject without official standards has none.
+    for q in ("/refresh?subject=maths", "/refresh?subject=ai"):
+        assert client.post(f"{PROFILE}/classes/{ws4.CLASS}{q}", headers=h).status_code == \
+            (200 if "maths" in q else 422)
+    maths = client.get(f"{PROFILE}/classes/{ws4.CLASS}?subject=maths", headers=h).json()
+    assert (view["subject"], maths["subject"]) == ("arabic", "maths")
     o = _staff_login(client, session, w.outsider)
     assert client.get(f"{PROFILE}/classes/{ws4.CLASS}", headers=o).status_code == 404
     assert client.get(f"{REPORTS}/classes/{ws4.CLASS}/plans", headers=o).status_code == 404
@@ -138,6 +144,10 @@ def test_reports_over_http(world: World, client: TestClient, session: Session,  
     key = _idem(h)
     first = client.post(f"{REPORTS}/orgs/{ws4.SCHOOL}/snapshots", headers=key, json=body)
     assert first.status_code == 201, first.text
+    # Closing the whole period says so when no pupil took a check in any subject.
+    none = client.post(f"{REPORTS}/orgs/{ws4.SCHOOL}/period-snapshots", headers=_idem(h),
+                       json={"school_year": 2026, "period_seq": 2, "preview": True})
+    assert none.status_code == 422 and "no pupil took a check" in none.text
     again = client.post(f"{REPORTS}/orgs/{ws4.SCHOOL}/snapshots", headers=key, json=body)
     assert again.json()["id"] == first.json()["id"]  # idempotent
     snap = first.json()["id"]

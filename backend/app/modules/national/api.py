@@ -4,8 +4,7 @@
   releases only (fictional schools, generated results), so it can be shown to the ministry
   before any real data exists.
 - `/api/v1/national/...`: real releases for authority admins (nation or region) and the school
-  benchmark for school leaders. Memberships come from WS3's directory; until its adapter is
-  wired, nobody holds an authority role and these answer 404.
+  benchmark for school leaders. Memberships, schools and settings come from the schools module.
 """
 
 from datetime import UTC, datetime
@@ -19,25 +18,27 @@ from sqlalchemy.orm import Session
 from app.api.deps import Principal, check_origin, current_principal, get_db
 from app.modules.national import gaps
 from app.modules.national.ports import (
-    DefaultSettings,
     NationalDirectory,
-    NoDirectory,
+    SchoolsNationalDirectory,
     SettingsRecords,
 )
 from app.modules.national.service import Forbidden, NationalService, NotFound, Refused
+from app.modules.schools.api import get_schools
+from app.modules.schools.service import Schools
 
 router = APIRouter(prefix="/api/v1/national", tags=["national"],
                    dependencies=[Depends(check_origin)])
 
 
-def get_national_directory() -> NationalDirectory:
-    """Overridden by WS3's adapter once wired (and by tests)."""
-    return NoDirectory()
+SchoolsDep = Annotated[Schools, Depends(get_schools)]
 
 
-def get_national_settings() -> SettingsRecords:
-    """Overridden by WS3's setting store once wired (and by tests)."""
-    return DefaultSettings()
+def get_national_directory(schools: SchoolsDep) -> NationalDirectory:
+    return SchoolsNationalDirectory(schools)
+
+
+def get_national_settings(schools: SchoolsDep) -> SettingsRecords:
+    return schools.store
 
 
 def get_service(db: Annotated[Session, Depends(get_db)],

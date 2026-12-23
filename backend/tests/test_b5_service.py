@@ -344,6 +344,13 @@ def test_weekly_message_is_drafted_approved_sent_and_counted(
     summary = family_week(svc, _portfolio(w, session), w.parent, child, THURSDAY)
     assert summary["weekly_message"]["id"] == str(mine.id)
     assert summary["messages_unread"] == 0
+    # A second subject's message is shown beside the first, not instead of it.
+    other = next(r for r in svc.build_week(w.teacher, base.CLASS, "islamic", NOW)
+                 if r.pupil_id == child)
+    svc.approve_weekly(w.teacher, base.CLASS, [other.id], NOW)
+    assert svc.send_due(THURSDAY) == 1
+    both = family_week(svc, _portfolio(w, session), w.parent, child, THURSDAY)
+    assert [m["subject"] for m in both["weekly_messages"]] == ["arabic", "islamic"]
     with pytest.raises(NotFound):
         family_week(svc, _portfolio(w, session), w.parent, w.pupils[1], THURSDAY)
 

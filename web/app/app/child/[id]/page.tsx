@@ -10,6 +10,7 @@ import { Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Band, Note } from "@/components/rasikh";
 import { OwnProfileCard } from "@/components/own-profile";
+import { SubjectPicker, useSubject, useSubjectName } from "@/components/subject-picker";
 import { ChildReflections } from "@/components/thinking-card";
 import { StandardTitle } from "@/components/report-bits";
 import { ApiError } from "@/lib/api";
@@ -49,13 +50,15 @@ export default function Child({ params }: { params: Promise<{ id: string }> }) {
 
 function ChildClass({ pupil, classId, name }: { pupil: string; classId: string; name: string }) {
   const t = useT();
+  const [subject, setSubject] = useSubject();
   const [profile, setProfile] = useState<OwnProfile | null>(null);
   const [failed, setFailed] = useState(false);
-  useEffect(() => { profileApi.child(pupil, classId).then(setProfile, () => setFailed(true)); }, [pupil, classId]);
+  useEffect(() => { setFailed(false); profileApi.child(pupil, classId, subject).then(setProfile, () => setFailed(true)); }, [pupil, classId, subject]);
   return (
     <section aria-labelledby={`c-${classId}`} className="flex flex-col gap-3">
       <h2 id={`c-${classId}`} className="text-2xl font-semibold text-heading">{name}</h2>
       {/* learner pathways */}<Link href={`/app/child/${pupil}/pathway/${classId}`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("pathways.child.link")}</Link>
+      <SubjectPicker value={subject} onChange={setSubject} />
       {failed ? <p className="text-muted-foreground">{t("rasikh.loadFailed")}</p> : profile ? <OwnProfileCard profile={profile} /> : <p className="text-muted-foreground">{t("common.loading")}</p>}
       <ChildReflections pupil={pupil} classId={classId} />
     </section>
@@ -65,6 +68,7 @@ function ChildClass({ pupil, classId, name }: { pupil: string; classId: string; 
 function Reports({ pupil }: { pupil: string }) {
   const t = useT();
   const locale = useLocale();
+  const subjectName = useSubjectName();
   const [list, setList] = useState<Header[] | null>(null);
   const [report, setReport] = useState<Json | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -81,7 +85,7 @@ function Reports({ pupil }: { pupil: string }) {
           <ul className="flex flex-col gap-2">
             {list.map((h) => (
               <li key={h.snapshot_id} className="flex flex-wrap items-center justify-between gap-2">
-                <span>{locale === "ar" ? h.period.name_ar : h.period.name_en} {h.school_year}</span>
+                <span><span className="font-semibold text-heading">{subjectName(h.subject)}</span>: {locale === "ar" ? h.period.name_ar : h.period.name_en} {h.school_year}</span>
                 <span className="flex gap-3 text-sm">
                   <button type="button" className="min-h-11 underline" onClick={() => reportsApi.childReport(pupil, h.snapshot_id).then(setReport, (e) => setError(e instanceof ApiError ? e.message : t("rasikh.loadFailed")))}>{t("rasikh.reports.open")}</button>
                   <a className="inline-flex min-h-11 items-center underline" href={reportsApi.childReportUrl(pupil, h.snapshot_id)}>{t("rasikh.parent.print")}</a>
@@ -93,6 +97,7 @@ function Reports({ pupil }: { pupil: string }) {
       </Card>
       {report && (
         <Card>
+          <h3 className="mb-2 text-xl font-semibold text-heading">{subjectName(String(report.subject))}</h3>
           <ul className="flex flex-col gap-2">
             {items.map((s) => (
               <li key={s.standard_id} className="flex flex-wrap items-center justify-between gap-2">

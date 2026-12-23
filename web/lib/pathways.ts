@@ -54,5 +54,3 @@ export const pathwaysApi = {
     post<{ assignments: { assignment_id: string; standards: string[]; pupils: number }[]; pupils_with_practice: number; pupils_without: number }>(
       `${P}/classes/${cls}/practice${q(subject)}`, undefined, newKey("pw-send")),
 };
-
-export const PATHWAY_SUBJECTS = ["arabic", "english", "maths", "science", "computing"] as const;

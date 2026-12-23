@@ -295,6 +295,16 @@ class Schools:
                 "admins": admins.get(o.id, [])} for o in schools],
         }
 
+    def schools_in_nation(self, nation_id: UUID) -> Sequence[Organisation]:
+        """Every school under a nation. Internal: the caller authorises."""
+        return [_org(r) for r in self.db.scalars(select(models.Organisation).where(
+            models.Organisation.nation_id == nation_id).order_by(models.Organisation.name))]
+
+    def authority_names(self, ids: Iterable[UUID]) -> dict[UUID, tuple[str, str]]:
+        """English and Arabic names of authorities; one name stands in for a missing other."""
+        return {a.id: (a.name, a.name_ar or a.name) for a in self.db.scalars(
+            select(models.Authority).where(models.Authority.id.in_(list(ids))))}
+
     def emails_of(self, ids: set[UUID]) -> dict[UUID, str]:
         """Who made a change, for people who may see that change. Pupils have no email."""
         if not ids:

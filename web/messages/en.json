@@ -13,7 +13,8 @@
     "loading": "Loading…",
     "minutes": "{n} min",
     "brand": "Rasikh",
-    "brandBoth": "راسخ Rasikh"
+    "brandBoth": "راسخ Rasikh",
+    "listJoin": ", "
   },
   "nav": {
     "helpShort": "Help",
@@ -2106,7 +2107,8 @@
       "openButton": "Open plan",
       "reviewDate": "Review on",
       "reviewOn": "review on {date}",
-      "title": "Support plans"
+      "title": "Support plans",
+      "openIn": "Open a support plan in {subject}"
     },
     "profile": {
       "bandNow": "You are at band {band} overall.",
@@ -2116,7 +2118,11 @@
       "myStudy": "My study",
       "noStudyYet": "Nothing here yet. Do a little practice and it will fill in.",
       "percentile": "(percentile {p} in the group)",
-      "reviewDue": "time to review"
+      "reviewDue": "time to review",
+      "childStudy": "Study so far",
+      "childBandNow": "At band {band} overall.",
+      "childMovedBands": "Moved from band {from} to band {to}.",
+      "childNoStudyYet": "No practice to show in this subject yet."
     },
     "pupil": {
       "backHome": "Back to my learning",
@@ -2166,16 +2172,20 @@
       "selfReview": "Self-review",
       "selfReviewIntro": "The evidence Rasikh holds, set against each rating criterion. The judgement and actions are the school's own words; Rasikh never writes or predicts them.",
       "smallGroup": "small group: read with care",
-      "snapshotIntro": "Take a period's snapshot once the term or semester has ended. Reports are built from it and never change; a new snapshot makes a new version.",
+      "snapshotIntro": "Close a period once the term has ended. Rasikh then makes a report for every subject that had a check. Reports never change: closing the period again makes a new version.",
       "snapshotLine": "{period}, version {version}",
-      "snapshots": "Period snapshots",
+      "snapshots": "Close a period",
       "summary": "Summary by grade",
-      "takePeriod": "Take period {n}",
+      "takePeriod": "Close period {n}",
       "takePreview": "Placeholder preview",
-      "taken": "Snapshot taken.",
+      "taken": "Reports made for: {subjects}.",
       "teacherResults": "Results by teacher",
       "teacherResultsOff": "Results by teacher are off for this school (the default).",
-      "unofficialMap": "The link to rating criteria is Rasikh's own mapping, not an official one."
+      "unofficialMap": "The link to rating criteria is Rasikh's own mapping, not an official one.",
+      "teacherResultsNote": "Results depend on who is in a class, so read them with their ranges. They are never a ranking, and each teacher sees their own results first.",
+      "teacherWaiting": "Shown once this teacher has seen their own report, or after a week.",
+      "teacherTooFew": "Not shown: fewer than {n} pupils with results.",
+      "nothingCounts": "No results count yet. Either the checks used sample questions, or the ministry's official level boundaries are not in Rasikh. Sample results are never reported."
     },
     "sitting": {
       "breakNow": "That's enough for one sitting. Take a break and come back later.",
@@ -2303,6 +2313,12 @@
       "markSkipped": "Skipped",
       "parentTitle": "Thinking about learning",
       "parentSummary": "Made {plans} plans before practice; said their plan helped {helped} times."
+    },
+    "outline": {
+      "reteach": "Ten minutes to teach it again: show one worked example and say each step aloud. Do the next one together. Pupils try one alone while you watch, then each explains one step.",
+      "guidedPractice": "Ten minutes of guided practice: start with one example pupils finish off, then two they do in pairs, then one alone. Give feedback at each step and stop to clear up any mistake two pupils share.",
+      "bridgeFromPrerequisite": "Ten minutes to build the bridge: check the earlier skill with two quick questions, teach again whatever is missing, then show how the new skill grows out of it with one example.",
+      "quickReview": "Ten minutes of review: pupils answer three questions from memory with no notes, check with a partner, then correct their own work."
     }
   },
   "national": {
@@ -2313,7 +2329,7 @@
     "grade": "Grade",
     "allGrades": "All grades",
     "gradeN": "Grade {n}",
-    "headline": "Arabic across the country",
+    "headline": "{subject} across the country",
     "hiddenFigure": "This figure is hidden because the group is too small.",
     "reaching": "Reaching the expected band",
     "meanScore": "Mean score",
@@ -2403,7 +2419,8 @@
     "school": "School",
     "sinceLast": "Since last period",
     "regionLevers": "Levers for a region",
-    "trackInGrade": "{track}, grade {n}"
+    "trackInGrade": "{track}, grade {n}",
+    "noRows": "No figures to show here for this period."
   },
   "b1": {
     "tabs": {
@@ -3793,7 +3810,6 @@
       "back": "Back to the class",
       "title": "This week's family messages",
       "intro": "Rasikh drafts each message from this week's learning. Nothing reaches a family until you approve it.",
-      "subject": "Subject",
       "draft": "Draft this week's messages",
       "approveAll": "Approve all drafts ({n})",
       "approved": "Approved {n}. They go out on the school's send day.",
@@ -3811,13 +3827,6 @@
       "approved": "Approved",
       "sent": "Sent",
       "skipped": "Not sent"
-    },
-    "subject": {
-      "arabic": "Arabic",
-      "english": "English",
-      "maths": "Maths",
-      "science": "Science",
-      "computing": "Computing"
     },
     "audience": {
       "families": "Families (parents and pupils)",
@@ -5289,10 +5298,10 @@
     "empty": "There are no figures yet. They appear here once the ministry has collected a period's results.",
     "emptyNation": "There are no figures yet. When schools have closed their results for a period, collect them below.",
     "takeTitle": "Collect a period's results",
-    "takeIntro": "This adds up the results schools have closed for one period of {year}, in Arabic. Only totals leave a school. Collecting the same period again makes a new version and keeps the old one.",
+    "takeIntro": "This adds up the results schools have closed for one period of {year}, in every subject that has any. Only totals leave a school. Collecting the same period again makes a new version and keeps the old one.",
     "periodN": "Period {n}",
     "take": "Collect results",
-    "taken": "Collected. The figures above are the new ones.",
+    "taken": "Collected: {subjects}. The figures above are the new ones.",
     "noSnapshots": "No school has closed its results for this period yet."
   },
   "authority": {
