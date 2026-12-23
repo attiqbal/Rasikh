@@ -631,12 +631,79 @@
     "onBreak": "On the break",
     "mockInProgress": "Mock exam in progress",
     "practiceInProgress": "Practice exam in progress",
-    "where": "{where}.",
+    "where": "Where it happens",
     "whereLeft": "{where}: about {n} minutes left on the clock.",
     "whereLeftOne": "{where}: about 1 minute left on the clock.",
     "timerKept": "The timer kept running while you were away.",
     "resume": "Resume",
-    "endTest": "End this test"
+    "endTest": "End this test",
+    "title": "Live lessons",
+    "classTitle": "Live lessons: {name}",
+    "intro": "Plan an online lesson on any day, for a pupil at home or a joint class. Pupils join through Rasikh, so their names are not sent to the video service.",
+    "failed": "That did not work. Try again.",
+    "join": "Join",
+    "opensLater": "Opens 15 minutes before",
+    "plan": "Plan a live lesson",
+    "name": "Lesson name",
+    "noNames": "Leave pupils' names out: the video service sees this name.",
+    "date": "Date",
+    "time": "Start time (Qatar)",
+    "length": "Length",
+    "link": "Meeting link",
+    "planButton": "Plan lesson",
+    "planned": "Lesson planned. Pupils and parents can see it.",
+    "coming": "Coming up",
+    "noneComing": "No live lessons planned.",
+    "past": "Last two weeks",
+    "recorded": "recorded",
+    "start": "Start as host",
+    "move": "Move",
+    "moveSave": "Save new time",
+    "cancel": "Cancel lesson",
+    "cancelSure": "Yes, cancel it",
+    "provider": {
+      "manual": "A link you paste",
+      "zoom": "Zoom",
+      "teams": "Microsoft Teams",
+      "meet": "Google Meet"
+    },
+    "recordings": {
+      "open": "Recordings",
+      "none": "No recording is ready yet.",
+      "recording": "Recording",
+      "transcript": "Transcript",
+      "until": "kept until {date}",
+      "where": "Open it from your account with the video service."
+    },
+    "attendance": {
+      "open": "Attendance",
+      "check": "Rasikh suggests this list from who joined. Correct it, then confirm.",
+      "confirmed": "Confirmed.",
+      "confirm": "Confirm attendance",
+      "unmatched": "Joined under names Rasikh could not match: {names}. They are not kept once you confirm."
+    },
+    "connections": {
+      "link": "Video services",
+      "title": "Video services",
+      "intro": "Teachers can always paste a meeting link. Connect a service and Rasikh makes the meeting for them.",
+      "manual": "Always available. The teacher makes the meeting and pastes its link.",
+      "on": "Connected. Terms: {terms}. Data kept in: {region}.",
+      "off": "Not connected.",
+      "connect": "Connect",
+      "change": "Change",
+      "disconnect": "Disconnect",
+      "disconnected": "Disconnected.",
+      "ref": "Name of the secret on the server",
+      "refHint": "The Rasikh operator puts the service's keys on the server and gives you this name. Never type a password or key here.",
+      "terms": "Data agreement with the service",
+      "region": "Where the service keeps data",
+      "save": "Save connection",
+      "saved": "Connected.",
+      "account": "Your account with this service, if it is not your Rasikh email",
+      "accountSave": "Save account",
+      "accountSaved": "Account saved."
+    },
+    "linkHint": "Use a Zoom, Teams or Google Meet link that starts with https."
   },
   "trend": {
     "title": "Your mocks so far",
@@ -2090,7 +2157,8 @@
       "focusNow": "practising this now",
       "noReports": "No period reports yet. The school sends one after each term or semester.",
       "print": "Print",
-      "reports": "Reports from school"
+      "reports": "Reports from school",
+      "backToChild": "Back to my child"
     },
     "plans": {
       "actions": "What we will do",
@@ -4357,7 +4425,10 @@
       "today": "Today's lessons",
       "join": "Join the lesson",
       "watch": "Watch the explanation",
-      "packsIntro": "Open a pack to work offline. Write, type or take a photo; your work is saved and sent when you are online."
+      "packsIntro": "Open a pack to work offline. Write, type or take a photo; your work is saved and sent when you are online.",
+      "closedToday": "School is closed today. Lessons are at home.",
+      "childHere": "My child is here today",
+      "childThanks": "Thank you. The teacher can see your child is here."
     },
     "recap": {
       "add": "Add a recap",
@@ -4374,6 +4445,27 @@
       "clear": "Remove the recap",
       "cleared": "Recap removed.",
       "close": "Close"
+    },
+    "tools": {
+      "open": "Change",
+      "addLink": "Add the meeting link",
+      "link": "Meeting link",
+      "saveLink": "Save link",
+      "video": "Recorded explanation (link)",
+      "saveVideo": "Save explanation",
+      "makeSelfPaced": "Make self-paced",
+      "makeLive": "Make live",
+      "mode": "How it runs",
+      "add": "Add a remote lesson",
+      "addButton": "Add lesson"
+    },
+    "return": {
+      "title": "Back to school: where to start",
+      "taught": "Taught at home, worth checking again",
+      "noStandards": "No standards were recorded for these days.",
+      "catchUp": "Pupils who were rarely reached",
+      "nobody": "Everyone was reached on most days.",
+      "reached": "reached on {n} of {of} days"
     }
   },
   "b9": {

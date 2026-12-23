@@ -9,8 +9,10 @@ import Link from "next/link";
 import { Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Band, Note } from "@/components/rasikh";
+import { LiveJoin } from "@/components/live-lessons";
 import { OwnMarks } from "@/components/own-marks";
 import { OwnProfileCard } from "@/components/own-profile";
+import { RemoteToday } from "@/components/remote-day";
 import { SubjectPicker, useSubject, useSubjectName } from "@/components/subject-picker";
 import { ChildReflections } from "@/components/thinking-card";
 import { StandardTitle } from "@/components/report-bits";
@@ -59,6 +61,8 @@ function ChildClass({ pupil, classId, name }: { pupil: string; classId: string; 
     <section aria-labelledby={`c-${classId}`} className="flex flex-col gap-3">
       <h2 id={`c-${classId}`} className="text-2xl font-semibold text-heading">{name}</h2>
       {/* learner pathways */}<Link href={`/app/child/${pupil}/pathway/${classId}`} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline">{t("pathways.child.link")}</Link>
+      <RemoteToday cls={classId} pupil={pupil} />
+      <LiveJoin classId={classId} pupil={pupil} />
       <SubjectPicker value={subject} onChange={setSubject} />
       {failed ? <p className="text-muted-foreground">{t("rasikh.loadFailed")}</p> : profile ? <OwnProfileCard profile={profile} /> : <p className="text-muted-foreground">{t("common.loading")}</p>}
       <OwnMarks classId={classId} pupil={pupil} />

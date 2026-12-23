@@ -207,6 +207,8 @@ function SchoolLinks({ org, roles }: { org: string; roles: string[] }) {
     ["running", [
       [true, at("timetable"), "b1.school.title"],
       [true, "/app/timetable", "b1.me.title"],
+      [true, at("live"), "live.connections.title"],
+      [leads, at("closures"), "b8.closures.title"],
       [leads, at("settings/school"), "school.settingsAndCalendar"],
       [leads, at("privacy"), "b0.status.title"],
       [is("school_admin"), at("sign-in"), "b4.adminTitle"],

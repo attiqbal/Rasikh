@@ -27,6 +27,11 @@ export type ReachRow = {
 export type Reach = { closure: string | null; day: string; late?: boolean; pupils: ReachRow[] };
 export type Pack = { id: string; from_day: string; to_day: string; language: "ar" | "en" | "both"; lessons: number; size_bytes: number };
 
+export type ReturnSummary = {
+  school_days: number; standards: { framework_id: string; standard_code: string }[];
+  pupils: { pupil_id: string; name: string; reached_days: number; needs: Need[]; catch_up: boolean }[];
+};
+
 const q = (pupil?: string) => (pupil ? `pupil_id=${pupil}` : "");
 
 export const continuityApi = {
@@ -36,6 +41,13 @@ export const continuityApi = {
   end: (id: string) => post<Closure>(`${C}/closures/${id}/end`),
   timetable: (cls: string, start: string, end: string, pupil?: string) =>
     get<RemoteSession[]>(`${C}/classes/${cls}/timetable?start=${start}&end=${end}&${q(pupil)}`),
+  closure: (cls: string, pupil?: string) => get<{ closure: { reason: Reason; starts_on: string; ends_on: string } | null; returning_from?: string | null }>(`${C}/classes/${cls}/closure?${q(pupil)}`),
+  addSession: (cls: string, body: { day: string; starts_at: string; ends_at: string; subject: string; title: string; mode: RemoteSession["mode"] }) =>
+    post<RemoteSession>(`${C}/classes/${cls}/sessions`, body),
+  setLink: (session: string, provider: string, link: string | null) => put<RemoteSession>(`${C}/sessions/${session}/link`, { provider, link }),
+  setExplanation: (session: string, url: string | null) => put<RemoteSession>(`${C}/sessions/${session}/explanation`, { url }),
+  setMode: (session: string, mode: RemoteSession["mode"]) => put<RemoteSession>(`${C}/sessions/${session}/mode`, { mode }),
+  returnSummary: (closure: string, cls: string) => get<ReturnSummary>(`${C}/closures/${closure}/classes/${cls}/return`),
   checkIn: (need: Need | null, pupil?: string) => post<unknown>(`${C}/check-in?${q(pupil)}`, { need }),
   reach: (cls: string) => get<Reach>(`${C}/classes/${cls}/reach`),
   contact: (cls: string, pupil: string, outcome: "reached" | "no_answer") =>

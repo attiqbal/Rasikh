@@ -19,11 +19,13 @@ from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.core.email import FakeEmailSender
+from app.main import app
 from app.modules.continuity import ports as cports
 from app.modules.continuity import service as cs
 from app.modules.continuity.models import Closure, RemoteSession
@@ -39,6 +41,7 @@ from app.modules.contracts.meetings import (
 from app.modules.contracts.notify import Urgency
 from app.modules.contracts.standards_tags import StandardTag
 from app.modules.identity.service import IdentityService
+from app.modules.learning_loop.api import get_clock
 from app.modules.meetings import service as ms
 from app.modules.meetings.credentials import Credential, MissingCredential
 from app.modules.meetings.models import AttendanceLine, JoinClick, Meeting
@@ -50,6 +53,7 @@ from app.modules.schools.service import Schools
 from app.modules.tenancy.memberships import Role
 from app.modules.tenancy.scopes import Level
 from tests.test_learner_profile_service import _user
+from tests.test_learning_loop_api import _staff_login
 
 # Sunday 20 Dec 2026, 08:00 in Doha. The closure runs Sun 20 to Tue 22 Dec.
 NOW = datetime(2026, 12, 20, 5, 0, tzinfo=UTC)
@@ -509,3 +513,30 @@ def test_nightly_retention_clears_old_reach_checks(world: World) -> None:
     assert cs.purge_expired(w.db, at(SUN, 18) + timedelta(days=30)) == 0
     assert cs.purge_expired(w.db, at(SUN, 18) + timedelta(days=91)) == 1
     assert w.db.scalar(select(func.count()).select_from(RemoteSession)) == 0  # no timetable
+
+
+def test_closure_over_http_and_the_days_after_it(world: World, client: TestClient,
+                                                 session: Session) -> None:
+    """Everyone in the class can see that it is learning from home; only its staff are pointed
+    to the return plan, for a month; anyone else gets 404."""
+    w = world
+    now = [at(MON, 9)]
+    app.dependency_overrides[get_clock] = lambda: (lambda: now[0])
+    try:
+        url = f"/api/v1/continuity/classes/{w.g3}/closure"
+        c = declare(w)
+        _staff_login(client, session, w.parent)
+        assert client.get(url, params={"pupil_id": str(w.pupils[1])}).status_code == 404
+        mine = client.get(url, params={"pupil_id": str(w.pupils[0])}).json()
+        assert mine["closure"]["reason"] == c.reason and "returning_from" not in mine
+        _staff_login(client, session, w.other_teacher)
+        assert client.get(url).status_code == 404
+        _staff_login(client, session, w.teacher)
+        assert client.get(url).json()["returning_from"] is None
+        w.svc.end(w.admin, c.id, at(MON, 18))
+        now[0] = at(MON, 9) + timedelta(days=2)
+        assert client.get(url).json() == {"closure": None, "returning_from": str(c.id)}
+        now[0] = at(MON, 9) + timedelta(days=60)
+        assert client.get(url).json()["returning_from"] is None
+    finally:
+        app.dependency_overrides.pop(get_clock, None)
