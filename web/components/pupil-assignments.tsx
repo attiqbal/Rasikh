@@ -17,6 +17,8 @@ import { useLocale, useT } from "@/components/i18n-provider";
 import { StandardName, when } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
 import { b3Api, type Feedback, type KnowledgeMap, type MyAssignment } from "@/lib/assignments";
+import { OpenFile, TeacherMedia } from "@/components/handed-in";
+import { Criteria } from "@/components/rubrics";
 import { OwnMarks } from "@/components/own-marks";
 import { camel, type Labels } from "@/lib/rasikh";
 
@@ -83,6 +85,8 @@ function Task({ task, labels, onChange }: { task: MyAssignment; labels: Labels; 
   const [note, setNote] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Feedback[] | null>(null);
   const handedIn = task.submission?.status === "submitted" || task.submission?.status === "returned";
+  // After feedback the pupil can improve the work and hand it in again: a second round.
+  const [again, setAgain] = useState(false);
   const only = task.required_input;
   const inputs = {
     ink: task.response_types.includes("ink") && (!only || only === "ink"),
@@ -121,13 +125,15 @@ function Task({ task, labels, onChange }: { task: MyAssignment; labels: Labels; 
       <ul className="flex flex-col gap-1 text-sm">
         {task.standard_ids.map((s) => <li key={s}><StandardName labels={labels} id={s} /></li>)}
       </ul>
+      {task.criteria && <Criteria criteria={task.criteria} levels={feedback?.at(-1)?.levels ?? null} />}
       {task.required_input && <p className="text-sm text-muted-foreground">{t("b3.pupil.required", { input: t(`b3.input.${task.required_input}`) })}</p>}
       <ErrorNote message={error} />
       {note && <p role="status" className="text-sm">{note}</p>}
-      {handedIn ? (
+      {handedIn && !again ? (
         <>
           <p className="text-sm text-muted-foreground">{task.submission?.late ? t("b3.pupil.handedInLate") : t("b3.pupil.handedIn")}</p>
           {feedback?.map((f) => <FeedbackView key={f.id} feedback={f} onAnswered={loadFeedback} />)}
+          {task.submission?.status === "returned" && task.accepting && <Btn tone="outline" className="self-start" onClick={() => setAgain(true)}>{t("handed.again")}</Btn>}
         </>
       ) : !task.accepting ? (
         <p className="text-sm text-muted-foreground">{t("b3.pupil.closed")}</p>
@@ -148,11 +154,21 @@ function Task({ task, labels, onChange }: { task: MyAssignment; labels: Labels; 
               )}
             </label>
           )}
+          {task.submission && task.submission.file_ids.length > 0 && (
+            <ul className="flex flex-wrap gap-3">
+              {task.submission.file_ids.map((f, i) => (
+                <li key={f} className="flex items-center gap-2">
+                  <OpenFile assignmentId={task.id} pupil={task.submission!.pupil_id} file={f} n={i + 1} />
+                  <button type="button" className="min-h-11 text-sm underline" aria-label={t("handed.removeFile", { n: i + 1 })} onClick={() => act(() => b3Api.removeFile(task.id, f), t("handed.removed"))}>{t("handed.remove")}</button>
+                </li>
+              ))}
+            </ul>
+          )}
           <TaskHints taskId={task.id} />
           {task.late_now && <p className="text-sm text-muted-foreground">{t("b3.pupil.lateNow")}</p>}
           <span className="flex flex-wrap gap-2">
             {canAnswer && <Btn tone="outline" onClick={() => act(save, t("b3.pupil.saved"))}>{t("b3.pupil.save")}</Btn>}
-            <Btn onClick={() => act(async () => { await save(); await b3Api.submit(task.id); }, t("b3.pupil.submitted"))}>
+            <Btn onClick={() => act(async () => { await save(); await b3Api.submit(task.id); setAgain(false); }, t("b3.pupil.submitted"))}>
               {t("b3.pupil.handIn")}
             </Btn>
           </span>
@@ -177,7 +193,7 @@ function FeedbackView({ feedback, onAnswered }: { feedback: Feedback; onAnswered
     <div className="flex flex-col gap-2 rounded-sm border border-border p-3">
       <p className="font-medium text-heading">{t("b3.pupil.feedback")}</p>
       {feedback.comment && <p className="whitespace-pre-wrap">{feedback.comment}</p>}
-      {feedback.has_voice && <p className="text-sm text-muted-foreground">{t("b3.pupil.voice")}</p>}
+      <TeacherMedia feedback={feedback} />
       <ol className="ms-5 flex list-decimal flex-col gap-2">
         {feedback.next_steps.map((s) => (
           <li key={s.step}>

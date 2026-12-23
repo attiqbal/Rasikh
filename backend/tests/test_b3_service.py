@@ -209,6 +209,14 @@ def test_hand_in_feedback_next_steps_and_marks(b3: B3, session: Session) -> None
     assert b3.asg.my_feedback(me, a)[0]["points"] == 4
     # Parents see their own child's feedback with points; nobody else's.
     assert b3.asg.child_feedback(w.parent, a, me)[0]["points"] == 4
+    # The parent's list of what was said; the pupil and the teacher see what it was marked on.
+    [said] = b3.asg.child_class_feedback(w.parent, base.CLASS, me)
+    assert said["assignment_id"] == str(a) and said["title"] and said["released_at"]
+    with pytest.raises(Forbidden):
+        b3.asg.child_class_feedback(w.parent, base.CLASS, w.pupils[1])
+    mine = next(x for x in b3.asg.my_assignments(me, base.CLASS, NOW) if x["id"] == str(a))
+    marked_on = b3.asg.submissions(w.teacher, a)["assignment"]["criteria"]
+    assert mine["criteria"] == marked_on and len(marked_on) == 2
     with pytest.raises(Forbidden):
         b3.asg.child_feedback(w.parent, a, w.pupils[1])
     with pytest.raises(NotFound):

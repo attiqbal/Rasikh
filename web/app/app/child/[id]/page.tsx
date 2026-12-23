@@ -10,6 +10,7 @@ import { Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
 import { Band, Note } from "@/components/rasikh";
 import { LiveJoin } from "@/components/live-lessons";
+import { ChildFeedbackList } from "@/components/handed-in";
 import { OwnMarks } from "@/components/own-marks";
 import { OwnProfileCard } from "@/components/own-profile";
 import { Badges } from "@/components/badges";
@@ -68,6 +69,7 @@ function ChildClass({ pupil, classId, name }: { pupil: string; classId: string; 
       <SubjectPicker value={subject} onChange={setSubject} />
       {failed ? <p className="text-muted-foreground">{t("rasikh.loadFailed")}</p> : profile ? <OwnProfileCard profile={profile} /> : <p className="text-muted-foreground">{t("common.loading")}</p>}
       <OwnMarks classId={classId} pupil={pupil} />
+      <ChildFeedbackList classId={classId} pupil={pupil} />
       <ChildReflections pupil={pupil} classId={classId} />
     </section>
   );

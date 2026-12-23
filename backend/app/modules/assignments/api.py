@@ -386,6 +386,12 @@ def respond(feedback_id: UUID, step: int, body: ResponseIn, who: Me, b3: B3Dep,
 
 # ---- parent ---------------------------------------------------------------------------------
 
+@router.get("/classes/{class_id}/pupils/{pupil_id}/feedback")
+def child_class_feedback(class_id: UUID, pupil_id: UUID, who: Me,
+                         b3: B3Dep) -> list[dict[str, Any]]:
+    return call(lambda: b3.assignments.child_class_feedback(who.user.id, class_id, pupil_id))
+
+
 @router.get("/{assignment_id}/pupils/{pupil_id}/feedback")
 def child_feedback(assignment_id: UUID, pupil_id: UUID, who: Me,
                    b3: B3Dep) -> list[dict[str, Any]]:

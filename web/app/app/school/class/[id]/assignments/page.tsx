@@ -13,10 +13,15 @@ import { StandardName, when } from "@/components/rasikh";
 import { ApiError, newKey } from "@/lib/api";
 import {
   b3Api, isoFrom,
-  type Assignment, type InputKind, type PickStandard, type Submissions, type Week,
+  type Assignment, type InputKind, type PickStandard, type Rubric, type Submissions, type Week,
 } from "@/lib/assignments";
+import { INK_CONTENT_TYPE, serialiseInk, type InkDocument } from "@/lib/ink";
 import { camel, type Labels } from "@/lib/rasikh";
 import { schoolsApi, type ClassDetail } from "@/lib/schools";
+import { Select } from "@/components/ui/page";
+import { HandedIn, LevelPicker, MarkOnPage, TeacherMedia } from "@/components/handed-in";
+import { latest } from "@/components/rubrics";
+import { Recorder } from "@/components/families/threads";
 import { useRun, type Names } from "@/components/b3-grades";
 import { TaskTutorSettings } from "@/components/ai-pupil";
 
@@ -62,7 +67,7 @@ export default function ClassAssignments({ params }: { params: Promise<{ id: str
       <Link href={`/app/school/class/${id}`} className="w-fit text-sm underline">{t("b3.backToClass")}</Link>
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{t("b3.title", { name: klass.name })}</h1>
       <ErrorNote message={error} />
-      <SetWork classId={id} picker={picker} onMade={load} />
+      <SetWork classId={id} orgId={klass.organisation_id} picker={picker} onMade={load} />
       <WorkList list={list} labels={labels} names={names} onChange={load} />
       <Retrieval classId={id} labels={labels} addLabels={addLabels} />
     </div>
@@ -71,7 +76,7 @@ export default function ClassAssignments({ params }: { params: Promise<{ id: str
 
 // ---- set work ----------------------------------------------------------------------------------
 
-function SetWork({ classId, picker, onMade }: { classId: string; picker: PickStandard[]; onMade: () => Promise<void> }) {
+function SetWork({ classId, orgId, picker, onMade }: { classId: string; orgId: string; picker: PickStandard[]; onMade: () => Promise<void> }) {
   const t = useT();
   const locale = useLocale();
   const { error, done, run } = useRun();
@@ -80,6 +85,9 @@ function SetWork({ classId, picker, onMade }: { classId: string; picker: PickSta
   const [inputs, setInputs] = useState<InputKind[]>(["text", "ink"]);
   const [required, setRequired] = useState<InputKind | "">("");
   const [pisa, setPisa] = useState(false);
+  const [rubrics, setRubrics] = useState<Rubric[]>([]);
+  const [rubric, setRubric] = useState("");
+  useEffect(() => { b3Api.rubrics(orgId).then((r) => setRubrics(latest(r)), () => setRubrics([])); }, [orgId]);
   const [key, setKey] = useState(() => newKey("assignment"));
   const subject = picker.find((s) => s.id === chosen[0])?.subject;
 
@@ -92,7 +100,7 @@ function SetWork({ classId, picker, onMade }: { classId: string; picker: PickSta
     const ok = await run(() => b3Api.create(classId, {
       kind, title: String(f.get("title")), instructions: String(f.get("instructions")), standard_ids: chosen,
       opens_at: isoFrom(String(f.get("opens_at"))), due_at: isoFrom(String(f.get("due_at"))),
-      estimated_minutes: Number(f.get("minutes")), max_points: points > 0 ? points : undefined,
+      estimated_minutes: Number(f.get("minutes")), max_points: !rubric && points > 0 ? points : undefined, rubric_id: rubric || undefined,
       response_types: inputs, required_input: required || null, task_tags: pisa ? ["pisa_style"] : [],
     }, key), t("b3.set.saved"));
     if (ok) { setKey(newKey("assignment")); setChosen([]); await onMade(); }
@@ -143,8 +151,13 @@ function SetWork({ classId, picker, onMade }: { classId: string; picker: PickSta
             <Field label={t("b3.set.opens")} name="opens_at" type="datetime-local" required />
             <Field label={t("b3.set.due")} name="due_at" type="datetime-local" required />
             <Field label={t("b3.set.minutes")} name="minutes" type="number" min={1} max={240} defaultValue={20} required />
-            <Field label={t("b3.set.points")} hint={t("b3.set.pointsHint")} name="max_points" type="number" min={1} max={1000} />
+            {!rubric && <Field label={t("b3.set.points")} hint={t("b3.set.pointsHint")} name="max_points" type="number" min={1} max={1000} />}
+            <Select label={t("rubric.use")} hint={t("rubric.useHint")} value={rubric} onChange={(e) => setRubric(e.target.value)}>
+              <option value="">{t("rubric.none")}</option>
+              {rubrics.map((r) => <option key={r.id} value={r.id}>{r.title} ({t("rubric.points", { n: r.max_points })})</option>)}
+            </Select>
           </div>
+          <Link href={`/app/school/rubrics/${orgId}`} className="inline-flex min-h-11 w-fit items-center underline">{t("rubric.title")}</Link>
           <fieldset className="flex flex-wrap gap-4">
             <legend className="mb-1 text-sm font-medium text-heading">{t("b3.set.inputs")}</legend>
             {(["text", "ink", "file"] as const).map((k) => (
@@ -268,9 +281,9 @@ function HandIns({ assignmentId, names }: { assignmentId: string; names: Names }
                 {p.submission.late && <p className="text-sm text-muted-foreground">{t("b3.handIns.late")}</p>}
                 {p.submission.text && <p className="my-2 whitespace-pre-wrap">{p.submission.text}</p>}
                 {(p.submission.file_ids.length > 0 || p.submission.ink_ids.length > 0) && (
-                  <p className="text-sm text-muted-foreground">{t("b3.handIns.attachments", { n: p.submission.file_ids.length + p.submission.ink_ids.length })}</p>
+                  <HandedIn assignmentId={assignmentId} pupil={p.pupil_id} name={names.get(p.pupil_id) ?? ""} submission={p.submission} />
                 )}
-                <FeedbackForm assignment={data.assignment} pupilId={p.pupil_id} current={p.feedback}
+                <FeedbackForm assignment={data.assignment} pupilId={p.pupil_id} current={p.feedback} inkId={p.submission.ink_ids.at(-1)}
                   onSaved={async (released) => { await load(); await run(async () => undefined, released ? t("b3.feedback.released") : t("b3.feedback.saved")); }}
                   onError={(m) => run(() => Promise.reject(new ApiError(422, m)))} />
               </>
@@ -282,25 +295,36 @@ function HandIns({ assignmentId, names }: { assignmentId: string; names: Names }
   );
 }
 
-function FeedbackForm({ assignment, pupilId, current, onSaved, onError }: {
-  assignment: Assignment; pupilId: string; current: Submissions["pupils"][number]["feedback"];
+function FeedbackForm({ assignment, pupilId, current, inkId, onSaved, onError }: {
+  assignment: Submissions["assignment"]; pupilId: string; inkId?: string; current: Submissions["pupils"][number]["feedback"];
   onSaved: (released: boolean) => Promise<void>; onError: (message: string) => void;
 }) {
   const t = useT();
   const released = Boolean(current?.released_at);
   const [steps, setSteps] = useState<string[]>(current?.next_steps.map((s) => s.text) ?? [""]);
+  const [levels, setLevels] = useState<Record<string, number>>(current?.levels ?? {});
+  const [voice, setVoice] = useState<Blob | null>(null);
+  const [marked, setMarked] = useState<InkDocument | null>(null);
+  const criteria = assignment.criteria ?? [];
+  const ready = steps.some((s) => s.trim()) && criteria.every((c) => levels[c.code] !== undefined);
 
   async function save(e: FormEvent<HTMLFormElement>, release: boolean) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const points = f.get("points");
     try {
-      await b3Api.feedback(assignment.id, pupilId, {
+      // The voice note and pen marks go on a draft: feedback cannot change once it is released.
+      const extras = voice !== null || marked !== null;
+      const saved = await b3Api.feedback(assignment.id, pupilId, {
         next_steps: steps.filter((s) => s.trim()).map((text) => ({ text })),
         comment: String(f.get("comment") || "") || undefined,
         points: points === null || points === "" ? undefined : Number(points),
-        release,
+        levels: criteria.length ? levels : undefined,
+        release: release && !extras,
       });
+      if (voice) await b3Api.sendVoice(saved.id, voice);
+      if (marked) await b3Api.sendInk(saved.id, serialiseInk(marked), INK_CONTENT_TYPE);
+      if (release && extras) await b3Api.release(saved.id);
       await onSaved(release);
     } catch (err) { onError(err instanceof ApiError ? String(err.message) : t("b3.saveFailed")); }
   }
@@ -309,6 +333,8 @@ function FeedbackForm({ assignment, pupilId, current, onSaved, onError }: {
     return (
       <div className="mt-2 text-sm">
         <p className="font-medium text-heading">{t("b3.feedback.releasedOn")}</p>
+        {current.comment && <p className="whitespace-pre-wrap">{current.comment}</p>}
+        <TeacherMedia feedback={current} />
         <ol className="ms-5 list-decimal">
           {current.next_steps.map((s) => (
             <li key={s.step}>{s.text}{s.response ? <span className="block text-muted-foreground">{t("b3.feedback.answer", { text: s.response })}</span> : null}</li>
@@ -335,9 +361,13 @@ function FeedbackForm({ assignment, pupilId, current, onSaved, onError }: {
       {assignment.max_points && !assignment.rubric_id && (
         <Field label={t("b3.feedback.points", { max: assignment.max_points })} name="points" type="number" min={0} max={assignment.max_points} defaultValue={current?.points ?? undefined} />
       )}
+      {criteria.length > 0 && <LevelPicker criteria={criteria} value={levels} onChange={setLevels} />}
+      <Recorder voice={voice} setVoice={setVoice} />
+      {inkId && <MarkOnPage assignmentId={assignment.id} pupil={pupilId} file={inkId} value={marked} onChange={setMarked} />}
+      {current && !voice && !marked && <TeacherMedia feedback={current} />}
       <span className="flex flex-wrap gap-2">
-        <Btn type="submit" tone="outline" value="save" disabled={!steps.some((s) => s.trim())}>{t("b3.feedback.save")}</Btn>
-        <Btn type="submit" value="release" disabled={!steps.some((s) => s.trim())}>{t("b3.feedback.release")}</Btn>
+        <Btn type="submit" tone="outline" value="save" disabled={!ready}>{t("b3.feedback.save")}</Btn>
+        <Btn type="submit" value="release" disabled={!ready}>{t("b3.feedback.release")}</Btn>
       </span>
     </form>
   );
