@@ -159,7 +159,7 @@ function Reply({ id, staff, act }: { id: string; staff: boolean; act: (a: () => 
 
 const MAX_SECONDS = 300;
 
-function Recorder({ voice, setVoice }: { voice: Blob | null; setVoice: (b: Blob | null) => void }) {
+export function Recorder({ voice, setVoice }: { voice: Blob | null; setVoice: (b: Blob | null) => void }) {
   const t = useT();
   const rec = useRef<MediaRecorder | null>(null);
   const timer = useRef<number | null>(null);

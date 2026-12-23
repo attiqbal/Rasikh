@@ -25,15 +25,21 @@ export type Feedback = {
   next_steps: NextStep[]; levels: Record<string, number> | null; points: number | null; max_points: number | null;
   points_hidden: boolean; method_version: string; released_at: string | null;
 };
-export type MyAssignment = Assignment & { accepting: boolean; late_now: boolean; submission: Submission | null };
+export type Words = { ar?: string; en?: string };
+export type Criterion = Words & { code: string; standard_id: string | null; levels: (Words & { points: number })[] };
+export type Rubric = { id: string; family_id: string; version: number; title: string; criteria: Criterion[]; max_points: number; status: "draft" | "published" };
+export type RubricIn = { title: string; criteria: { code: string; ar: string | null; en: string | null; standard_id: string | null; levels: { points: number; ar: string | null; en: string | null }[] }[] };
+export type Reading = { text: string; method: string; at: string };
+export type ChildFeedback = Feedback & { assignment_id: string; title: string; subject: string };
+export type MyAssignment = Assignment & { criteria: Criterion[] | null;  accepting: boolean; late_now: boolean; submission: Submission | null };
 export type Submissions = {
-  assignment: Assignment;
-  pupils: { pupil_id: string; submission: (Submission & { transcripts: Record<string, unknown> }) | null; feedback: Feedback | null }[];
+  assignment: Assignment & { criteria: Criterion[] | null };
+  pupils: { pupil_id: string; submission: (Submission & { transcripts: Record<string, Reading> }) | null; feedback: Feedback | null }[];
 };
 export type Published = Assignment & { over_homework_limit: Record<string, number> };
 export type NewAssignment = {
   kind: "classwork" | "homework"; title: string; instructions: string; standard_ids: string[];
-  opens_at: string; due_at: string; estimated_minutes: number; max_points?: number;
+  opens_at: string; due_at: string; estimated_minutes: number; max_points?: number; rubric_id?: string;
   response_types: InputKind[]; required_input?: InputKind | null; task_tags?: "pisa_style"[];
 };
 
@@ -81,8 +87,21 @@ export const b3Api = {
   publish: (id: string) => post<Published>(`${A}/${id}/publish`),
   close: (id: string) => post<Assignment>(`${A}/${id}/close`),
   submissions: (id: string) => get<Submissions>(`${A}/${id}/submissions`),
-  feedback: (id: string, pupil: string, body: { next_steps: { text: string }[]; comment?: string; points?: number; release: boolean }) =>
+  feedback: (id: string, pupil: string, body: { next_steps: { text: string }[]; comment?: string; points?: number; levels?: Record<string, number>; release: boolean }) =>
     put<Feedback>(`${A}/${id}/pupils/${pupil}/feedback`, body),
+  release: (feedback: string) => post<Feedback>(`${A}/feedback/${feedback}/release`),
+  sendVoice: (feedback: string, audio: Blob) => upload<Feedback>(`${A}/feedback/${feedback}/voice`, audio, audio.type.split(";")[0]),
+  sendInk: (feedback: string, body: string, contentType: string) => upload<Feedback>(`${A}/feedback/${feedback}/ink`, body, contentType),
+  /** A short-lived link to one handed-in file, or to the teacher's voice or pen marks. */
+  fileUrl: async (id: string, pupil: string, file: string) => (await get<{ url: string }>(`${A}/${id}/pupils/${pupil}/files/${file}`)).url,
+  mediaUrl: async (feedback: string, media: "voice" | "ink") => (await get<{ url: string }>(`${A}/feedback/${feedback}/${media}`)).url,
+  readFile: (id: string, pupil: string, file: string) => post<Reading>(`${A}/${id}/pupils/${pupil}/files/${file}/read`),
+  removeFile: (id: string, file: string) => api<Submission>("DELETE", `${A}/${id}/me/files/${file}`),
+  childFeedback: (cls: string, pupil: string) => get<ChildFeedback[]>(`${A}/classes/${cls}/pupils/${pupil}/feedback`),
+  rubrics: (org: string) => get<Rubric[]>(`${A}/schools/${org}/rubrics`),
+  saveRubric: (org: string, id: string | null, body: RubricIn, key: string) =>
+    id ? api<Rubric>("PUT", `${A}/schools/${org}/rubrics/${id}`, { body, key }) : post<Rubric>(`${A}/schools/${org}/rubrics`, body, key),
+  publishRubric: (org: string, id: string) => post<Rubric>(`${A}/schools/${org}/rubrics/${id}/publish`),
   releaseAll: (id: string) => post<unknown>(`${A}/${id}/release-all`),
   // pupil
   mine: (cls: string) => get<MyAssignment[]>(`${A}/classes/${cls}/me`),

@@ -190,6 +190,7 @@ function SchoolLinks({ org, roles }: { org: string; roles: string[] }) {
       [true, at("lessons"), "b2.studio.title"],
       [true, at("library"), "b2.library.title"],
       [leads || is("teacher"), `/app/questions/school/${org}`, "questions.title"],
+      [leads || is("teacher"), at("rubrics"), "rubric.title"],
       [leads, at("reports"), "rasikh.reports.schoolTitle"],
       [leads, at("badges"), "badges.title"],
     ]],
