@@ -48,15 +48,23 @@ CONCERNS = "safeguarding_concerns.id"
 
 # Sources and reasons are B0's `contracts.safeguarding` FlagSource and FlagReason values.
 SOURCES = tuple(s.value for s in FlagSource)
-# Staff may also record a behaviour note, which goes to the welfare lead (NDS-8).
-CATEGORIES = (*(r.value for r in FlagReason), "behaviour")
+# Staff may also record a behaviour note, which goes to the welfare lead (NDS-8). The last five
+# complete the risks of the ministry's Student Protection and Care Policy (MoEHE circular 15 of
+# 2025, Art. 3-3). `staff_allegation` covers any adult at school: staff, substitutes, volunteers
+# and contractors.
+CATEGORIES = (*(r.value for r in FlagReason), "behaviour", "neglect", "peer_abuse",
+              "inappropriate_content", "staff_allegation", "critical_incident")
 URGENCIES = ("routine", "urgent", "immediate")
 STATUSES = ("new", "triaged", "in_progress", "escalated", "closed")
 OUTCOMES = ("no_further_action", "support_in_school", "monitoring", "referred_external",
             "noted", "flag_not_a_concern")
 ACTION_KINDS = ("raised", "triage", "assign", "note", "escalate", "access_grant",
-                "access_revoke", "close", "reopen")
+                "access_revoke", "close", "reopen", "investigation")
 ESCALATION_TO = ("welfare_lead", "school_leader", "external_agency")
+# Outside bodies the ministry's policy names (Arts. 3-1-7, 3-1-8, 3-3(4), 3-12), and "other".
+AGENCY_KEYS = ("scap", "police", "aman", "hmc", "phcc", "ministry", "other")
+# The internal investigation of an allegation against an adult at school (Art. 3-12).
+INVESTIGATION_STAGES = ("started", "ministry_told", "ministry_approved", "finished")
 
 
 def _in(col: str, values: tuple[str, ...]) -> str:
@@ -102,6 +110,9 @@ class Concern(Base):
     triage_due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     triaged_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     assigned_to: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey(USERS))
+    # The member of staff an allegation is about. They never see the case or its counts, whatever
+    # their role.
+    about_person: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey(USERS))
     outcome: Mapped[str | None] = mapped_column(String(20))
     closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     retain_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -159,6 +170,8 @@ class Escalation(Base):
         CheckConstraint(_in("escalated_to", ESCALATION_TO), name="escalated_to"),
         CheckConstraint("escalated_to <> 'external_agency' or agency is not null",
                         name="agency_named"),
+        CheckConstraint(f"agency_key is null or {_in('agency_key', AGENCY_KEYS)}",
+                        name="agency_key"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
@@ -168,6 +181,7 @@ class Escalation(Base):
     escalated_to: Mapped[str] = mapped_column(String(16))
     to_person: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey(USERS))
     agency: Mapped[str | None] = mapped_column(String(120))
+    agency_key: Mapped[str | None] = mapped_column(String(12))
     reference: Mapped[str | None] = mapped_column(String(80))
     escalated_by: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
     escalated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
@@ -204,6 +218,65 @@ class AccessLog(Base):
     person_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
     at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     why: Mapped[str] = mapped_column(String(16))  # welfare_team | grant | leader
+
+
+OFFICER_KINDS = ("officer", "deputy")
+
+
+class Officer(Base):
+    """A school's named Student Protection and Care Officer or a deputy (MoEHE circular 15 of
+    2025, Art. 3-1-10: one or more, at all times, on and off campus). Rows are ended, never
+    deleted, so the school can show who held the duty on any day."""
+
+    __tablename__ = "safeguarding_officers"
+    __table_args__ = (
+        UniqueConstraint("organisation_id", "client_key"),
+        CheckConstraint(_in("kind", OFFICER_KINDS), name="kind"),
+        CheckConstraint("ended_on is null or ended_on >= started_on", name="ends_after_start"),
+        Index("uq_safeguarding_officers_current", "organisation_id", "person_id", unique=True,
+              postgresql_where=text("ended_on is null")),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORGS), index=True)
+    person_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
+    client_key: Mapped[str] = mapped_column(String(64))
+    kind: Mapped[str] = mapped_column(String(8))
+    name: Mapped[str] = mapped_column(String(80))  # as staff, pupils and families know them
+    phone: Mapped[str | None] = mapped_column(String(24))
+    covers: Mapped[str | None] = mapped_column(String(120))  # e.g. school trips
+    accreditation: Mapped[str | None] = mapped_column(String(120))
+    trained_on: Mapped[date | None] = mapped_column(Date)
+    ministry_told_on: Mapped[date | None] = mapped_column(Date)
+    started_on: Mapped[date] = mapped_column(Date)
+    ended_on: Mapped[date | None] = mapped_column(Date)
+    appointed_by: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
+    ended_by: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey(USERS))
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+
+
+class ProtectionYear(Base):
+    """What a school did about the student protection policy in one school year, for the yearly
+    report: dates a person confirms, not figures Rasikh can count."""
+
+    __tablename__ = "safeguarding_protection_years"
+    __table_args__ = (
+        UniqueConstraint("organisation_id", "school_year"),
+        CheckConstraint("staff_trained is null or staff_trained >= 0", name="staff_trained"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    organisation_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(ORGS), index=True)
+    school_year: Mapped[str] = mapped_column(String(9))
+    shared_with_staff_on: Mapped[date | None] = mapped_column(Date)
+    shared_with_families_on: Mapped[date | None] = mapped_column(Date)
+    pupils_taught_on: Mapped[date | None] = mapped_column(Date)
+    staff_trained_on: Mapped[date | None] = mapped_column(Date)
+    staff_trained: Mapped[int | None] = mapped_column(SmallInteger)
+    backgrounds_checked_on: Mapped[date | None] = mapped_column(Date)
+    policy_reviewed_on: Mapped[date | None] = mapped_column(Date)
+    updated_by: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey(USERS))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 PLAN_STATUSES = ("draft", "ready", "submitted", "approved", "returned", "ended")
@@ -289,6 +362,10 @@ for _table in ("safeguarding_concerns", "safeguarding_subjects", "safeguarding_a
 for _table in ("safeguarding_individual_plans", "safeguarding_plan_events"):
     classify(_table, Classification.C3, "While the pupil is at the school; erased with the "
                                         "pupil's record (WS3 retention).")
+classify("safeguarding_officers", Classification.C2,
+         "Kept while the school uses Rasikh, so it can show who held the duty on any day.")
+classify("safeguarding_protection_years", Classification.C2,
+         "Kept while the school uses Rasikh; dates and one count, no names of pupils.")
 KEEP_REASON = ("Safeguarding cases are kept until their retention date even when the pupil's "
                "other data is erased (child protection duty); the link to the pupil record is "
                "cleared and the name at the time stays. Pending Qatar legal review.")

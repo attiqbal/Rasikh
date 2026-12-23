@@ -236,7 +236,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
 
 /* Paper: black on white, without the app's own frame. */
 @media print {
-  :root, body { --background: #fff; --card: #fff; --foreground: #111; --card-foreground: #111; --heading: #000; --muted-foreground: #333; --border: #999; background: #fff; color: #111; }
+  :root, body { --background: #fff; --card: #fff; --foreground: #111; --card-foreground: #111; --heading: #000; --muted-foreground: #333; --border: #999; --danger: #b00020; background: #fff; color: #111; }
   .sticky, .fixed { display: none !important; }
   main { padding: 0 !important; }
 }

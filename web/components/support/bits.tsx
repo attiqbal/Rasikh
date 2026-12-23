@@ -12,7 +12,8 @@ import { useLoad } from "@/lib/use-load";
 
 const KNOWN = new Set([
   "no_parent_consent", "sections_missing", "not_voucher", "ministry_approves", "wrong_role", "not_staff",
-  "case_closed", "already_exempt", "reference",
+  "case_closed", "already_exempt", "reference", "named_in_case", "investigation_needed",
+  "not_welfare", "already_officer", "future_date", "name_needed", "ended",
 ]);
 
 export function useSaySupport() {

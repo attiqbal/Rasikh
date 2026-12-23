@@ -46,3 +46,4 @@ Rules:
 | r0029 | AI lab prompt studio | The log of prompt-studio runs (pupils Grade 8 and up with B9's permission, and class staff), with prompt and checklist versions, kept for the AI log period |
 | r0030 | B7 oral transcripts | Teacher-confirmed transcripts of what a pupil said in an oral check (typed, or a draft from the server's own speech engine); no audio stored. B9 class feature `oral_transcribe` |
 | r0031 | School questions | Questions schools and authorities write: who a question belongs to (nation, region or school), its author, whether it is kept for checks; the `school` section |
+| r0032 | Student protection policy | A school's named protection officer and deputies, the school's own dates for each year (policy shared, staff trained, reviewed), five more kinds of concern, the member of staff an allegation is about, which outside body a case was referred to, investigation steps |

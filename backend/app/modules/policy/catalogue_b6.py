@@ -65,3 +65,25 @@ PATTERN_MIN = register(SettingDef(
     setting_class=SettingClass.DISPLAY, levels=AS, owner="B6",
     description="A pattern alert is raised when at least this many concerns about one pupil, "
                 "from at least two different people or sources, fall inside the window."))
+
+# MoEHE Student Protection and Care Policy in Private Schools and Kindergartens (circular 15 of
+# 2025).
+CONTACTS = register(SettingDef(
+    key="safeguarding.contacts", type=str, default="qatar", choices=("qatar", "none"),
+    setting_class=SettingClass.DISPLAY, levels=A, owner="B6",
+    description="The child protection phone numbers shown to staff, pupils and families: the "
+                "police, Sidra Medicine's child protection programme (S-CAP) and the Aman "
+                "Centre. Turn off only where the authority gives its own numbers another way."))
+
+PUPILS_CAN_ASK = register(SettingDef(
+    key="safeguarding.pupils_can_ask", type=bool, default=True,
+    setting_class=SettingClass.DISPLAY, levels=A, owner="B6",
+    description="Pupils can tell the school's welfare team about a worry from their own home "
+                "page. The ministry's policy (Art. 3-4) asks for a clear way for pupils to "
+                "report abuse without fear, so only an authority can turn it off."))
+
+OFFICER_SHOWN = register(SettingDef(
+    key="safeguarding.officer_shown_to_families", type=bool, default=True,
+    setting_class=SettingClass.DISPLAY, levels=AS, owner="B6",
+    description="Parents and pupils see the name and school phone of the student protection "
+                "officer. Staff always see them."))

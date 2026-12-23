@@ -41,6 +41,7 @@ export default function PupilHome() {
         <Link href="/app/timetable" className="inline-flex min-h-11 items-center underline">{t("b1.me.pupilLink")}</Link>
         <Link href="/app/notices" className="inline-flex min-h-11 items-center underline">{t("b5.notices.title")}</Link>
         <Link href="/app/surveys" className="inline-flex min-h-11 items-center underline">{t("b5.surveys.title")}</Link>
+        <Link href="/app/pupil/help" className="inline-flex min-h-11 items-center font-semibold underline">{t("protection.pupil.link")}</Link>
       </nav>
       {me.pupil.classes.length === 0 && <p className="text-muted-foreground">{t("rasikh.pupil.noClasses")}</p>}
       {me.pupil.classes.map((c) => <ClassWork key={c.id} classId={c.id} name={c.name} />)}

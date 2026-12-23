@@ -24,6 +24,10 @@ class Directory(Protocol):
     def pupil_school(self, pupil_id: UUID) -> UUID | None:
         """The school of a pupil who has not left, else None."""
         ...
+    def pupil_of(self, user_id: UUID) -> UUID | None:
+        """The pupil record a person signs in as, if any."""
+        ...
+    def parents_of(self, pupil_id: UUID) -> Sequence[UUID]: ...
     def school_chain(self, organisation_id: UUID) -> ScopeChain: ...
     def pupil_names(self, organisation_id: UUID, pupil_ids: Iterable[UUID]) -> dict[UUID, str]: ...
     def staff_labels(self, person_ids: Iterable[UUID]) -> dict[UUID, str]: ...
@@ -60,6 +64,13 @@ class SchoolsSafeguardingDirectory:
     def pupil_school(self, pupil_id: UUID) -> UUID | None:
         p = self._pupil(pupil_id)
         return None if p is None or p.left_at is not None else p.organisation_id
+
+    def pupil_of(self, user_id: UUID) -> UUID | None:
+        p = self.schools.pupil_of(user_id)
+        return p.id if p else None
+
+    def parents_of(self, pupil_id: UUID) -> Sequence[UUID]:
+        return self.schools.parents_of(pupil_id)
 
     def school_chain(self, organisation_id: UUID) -> ScopeChain:
         return self.schools.school_chain(organisation_id)

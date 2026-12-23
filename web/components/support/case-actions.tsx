@@ -9,9 +9,9 @@ import { Btn, Surface } from "@/components/ui/primitives";
 import { Select, TextArea, useWhen } from "@/components/ui/page";
 import { useSaySupport } from "@/components/support/bits";
 import { useT } from "@/components/i18n-provider";
-import { ESCALATE_TO, key, safeguardingApi, type Case, type EscalateTo, type Opened } from "@/lib/safeguarding";
+import { AGENCIES, ESCALATE_TO, STAGES, key, safeguardingApi, type Agency, type Case, type EscalateTo, type Opened, type Stage } from "@/lib/safeguarding";
 
-type Panel = "refer" | "assign" | "access" | "log";
+type Panel = "investigate" | "refer" | "assign" | "access" | "log";
 
 export function CaseActions({ c, onCase }: { c: Case; onCase: (c: Case) => void }) {
   const t = useT();
@@ -22,6 +22,9 @@ export function CaseActions({ c, onCase }: { c: Case; onCase: (c: Case) => void 
   const [error, setError] = useState<string | null>(null);
   const [to, setTo] = useState<EscalateTo>("external_agency");
   const [person, setPerson] = useState("");
+  const [body, setBody] = useState<Agency>(c.report_now ? "scap" : "aman");
+  const next = STAGES.find((s) => !c.investigation.includes(s)) ?? "finished";
+  const [stage, setStage] = useState<Stage>(next);
   const [agency, setAgency] = useState("");
   const [reference, setReference] = useState("");
   const [note, setNote] = useState("");
@@ -59,13 +62,23 @@ export function CaseActions({ c, onCase }: { c: Case; onCase: (c: Case) => void 
       </Surface>
     );
   }
-  const tabs: Panel[] = ["refer", "assign", "access", "log"];
+  const tabs: Panel[] = [...(c.category === "staff_allegation" ? ["investigate" as const] : []), "refer", "assign", "access", "log"];
   return (
     <Surface className="flex flex-col gap-4 p-5">
       <h2 className="text-xl font-semibold text-heading">{t("b6.act.title")}</h2>
       <div className="flex flex-wrap gap-2">
         {tabs.map((p) => <Btn key={p} tone="outline" aria-expanded={panel === p} onClick={() => show(p)}>{t(`b6.act.open.${p}`)}</Btn>)}
       </div>
+      {c.category === "staff_allegation" && <p>{t("b6.act.investigateRule")}</p>}
+      {panel === "investigate" && (
+        <div className="flex flex-col gap-4">
+          <Select label={t("b6.act.stage")} value={stage} onChange={(e) => setStage(e.target.value as Stage)}>
+            {STAGES.map((s) => <option key={s} value={s} disabled={s !== "started" && c.investigation.length === 0}>{t(`b6.stage.${key(s)}`)}</option>)}
+          </Select>
+          <TextArea label={t("b6.act.stageNote")} maxLength={4000} value={note} onChange={(e) => setNote(e.target.value)} />
+          <span><Btn disabled={!note.trim()} onClick={() => run(() => safeguardingApi.investigate(id, stage, note))}>{t("b6.act.recordStage")}</Btn></span>
+        </div>
+      )}
       {panel === "refer" && (
         <div className="flex flex-col gap-4">
           <Select label={t("b6.act.referTo")} value={to} onChange={(e) => { setTo(e.target.value as EscalateTo); setPerson(""); }}>
@@ -73,14 +86,18 @@ export function CaseActions({ c, onCase }: { c: Case; onCase: (c: Case) => void 
           </Select>
           {to === "external_agency" ? (
             <>
-              <Field label={t("b6.act.agency")} maxLength={120} value={agency} onChange={(e) => setAgency(e.target.value)} />
+              <Select label={t("b6.act.agency")} value={body} onChange={(e) => setBody(e.target.value as Agency)}>
+                {AGENCIES.map((a) => <option key={a} value={a}>{t(`protection.agency.${a}`)}</option>)}
+              </Select>
+              {body === "ministry" || c.category !== "staff_allegation" ? null : <p className="text-sm text-muted-foreground">{t("b6.act.approvalFirst")}</p>}
+              {body === "other" && <Field label={t("b6.act.agencyName")} maxLength={120} value={agency} onChange={(e) => setAgency(e.target.value)} />}
               <Field label={t("b6.act.reference")} hint={t("b6.act.referenceHint")} maxLength={80} dir="ltr" value={reference} onChange={(e) => setReference(e.target.value)} />
             </>
           ) : people(withRole(to === "school_leader" ? "school_leader" : "welfare_team"), t("b6.act.person"))}
           <TextArea label={t("b6.act.referWhy")} maxLength={4000} value={note} onChange={(e) => setNote(e.target.value)} />
           <p className="text-sm text-muted-foreground">{t("b6.act.referNote")}</p>
-          <span><Btn disabled={!note.trim() || (to === "external_agency" ? agency.trim().length < 2 : !person)}
-            onClick={() => run(() => safeguardingApi.escalate(id, { to, note, ...(to === "external_agency" ? { agency, reference: reference.trim() || undefined } : { to_person: person }) }))}>{t("b6.act.refer")}</Btn></span>
+          <span><Btn disabled={!note.trim() || (to === "external_agency" ? body === "other" && agency.trim().length < 2 : !person)}
+            onClick={() => run(() => safeguardingApi.escalate(id, { to, note, ...(to === "external_agency" ? { agency_key: body, ...(body === "other" ? { agency } : {}), reference: reference.trim() || undefined } : { to_person: person }) }))}>{t("b6.act.refer")}</Btn></span>
         </div>
       )}
       {panel === "assign" && (

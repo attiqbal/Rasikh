@@ -39,6 +39,7 @@ export default function Child({ params }: { params: Promise<{ id: string }> }) {
         <Link href={`/app/child/${id}/portfolio`} className="inline-flex min-h-11 items-center underline">{t("b5.portfolio.title")}</Link>
         <Link href="/app/surveys" className="inline-flex min-h-11 items-center underline">{t("b5.surveys.title")}</Link>
         <Link href={`/app/child/${id}/ai`} className="inline-flex min-h-11 items-center underline">{t("aiConsent.title")}</Link>
+        <Link href={`/app/child/${id}/safety`} className="inline-flex min-h-11 items-center underline">{t("protection.parent.title")}</Link>
       </nav>
       {child.classes.map((c) => <ChildClass key={c.id} pupil={id} classId={c.id} name={c.name} />)}
       <Reports pupil={id} />

@@ -3552,22 +3552,31 @@
       "pupils": "Which pupils",
       "category": "What it is about",
       "urgency": "How urgent",
-      "immediateNote": "If a child is in danger now, also tell the welfare lead in person or by phone straight away.",
+      "immediateNote": "If a child is in danger now, call Sidra child protection (S-CAP) or the police straight away, and tell the protection officer in person.",
       "summary": "What you saw or heard",
       "summaryHint": "At least 10 characters. You cannot edit it later; add to it through the welfare team.",
       "send": "Send to the welfare team",
       "received": "Received. The welfare team has been told. Thank you.",
-      "checkForm": "Check the pupils and what you wrote."
+      "checkForm": "Check the pupils and what you wrote.",
+      "aboutPerson": "Who the allegation is about",
+      "aboutPersonHint": "The person you choose will never see this, even if they are on the welfare team.",
+      "aboutOther": "Someone not in this list (say who below)",
+      "unread": "Recorded, but nobody at the school can read it: there is no welfare team member or leader free to act on it. Call one of these now, and tell the school's leaders to add someone."
     },
     "category": {
       "selfHarm": "Self-harm",
-      "abuse": "Abuse or neglect",
+      "abuse": "Abuse or violence",
       "bullying": "Bullying",
       "distress": "Distress or low mood",
       "inappropriateContact": "Inappropriate contact",
       "attendance": "Attendance",
       "behaviour": "Behaviour note",
-      "other": "Something else"
+      "other": "Something else",
+      "neglect": "Neglect",
+      "peerAbuse": "Abuse by another pupil",
+      "inappropriateContent": "Sharing inappropriate pictures or content",
+      "staffAllegation": "Allegation about an adult at school",
+      "criticalIncident": "Critical incident"
     },
     "urgency": {
       "routine": "Routine",
@@ -3606,7 +3615,8 @@
       "accessGrant": "Access given",
       "accessRevoke": "Access removed",
       "close": "Closed",
-      "reopen": "Reopened"
+      "reopen": "Reopened",
+      "investigation": "Investigation"
     },
     "queue": {
       "title": "Concern queue",
@@ -3632,7 +3642,9 @@
       "outcome": "Outcome",
       "close": "Close the case",
       "escalations": "Referrals",
-      "reference": "reference"
+      "reference": "reference",
+      "reportNow": "Marked as immediate danger and not yet reported. The ministry requires a report to S-CAP or the police at once. Call, then record it under \"Refer it\".",
+      "aboutPerson": "About:"
     },
     "newConcern": "A new safeguarding concern needs triage.",
     "assigned": "A safeguarding case was assigned to you.",
@@ -3654,7 +3666,8 @@
         "refer": "Refer it",
         "assign": "Assign it",
         "access": "Let someone see it",
-        "log": "Who has opened it"
+        "log": "Who has opened it",
+        "investigate": "Record the investigation"
       },
       "choosePerson": "Choose a person",
       "referTo": "Refer to",
@@ -3680,7 +3693,19 @@
       },
       "reopenTitle": "Reopen this case",
       "reopenWhy": "Why it is being reopened",
-      "reopen": "Reopen"
+      "reopen": "Reopen",
+      "investigateRule": "The school's internal complaints committee must start an investigation at once. The case can be closed only after that is recorded.",
+      "stage": "Step",
+      "stageNote": "What was done, and by whom",
+      "recordStage": "Record this step",
+      "approvalFirst": "A criminal case about a member of staff goes to the authorities after the ministry approves. A child in danger is always reported at once.",
+      "agencyName": "Name of the agency"
+    },
+    "stage": {
+      "started": "Internal investigation started",
+      "ministryTold": "Ministry told",
+      "ministryApproved": "Ministry approved referral to the authorities",
+      "finished": "Investigation finished"
     }
   },
   "b5": {
@@ -4846,7 +4871,14 @@
       "notStaff": "Only this school's staff can be given access.",
       "caseClosed": "This case is closed. Reopen it first.",
       "alreadyExempt": "This pupil already has this exemption for that school year.",
-      "reference": "The ministry reference can have up to 64 letters, digits and - / ."
+      "reference": "The ministry reference can have up to 64 letters, digits and - / .",
+      "namedInCase": "The case is about that person, so they cannot be given it.",
+      "investigationNeeded": "Record that the internal investigation has started first.",
+      "notWelfare": "Give them the welfare team role first.",
+      "alreadyOfficer": "That person already has a post.",
+      "futureDate": "That date is in the future.",
+      "nameNeeded": "Write the officer's name.",
+      "ended": "That post has ended."
     }
   },
   "plans": {
@@ -4970,5 +5002,150 @@
     "no": "No",
     "takeBack": "Take back my yes",
     "noClass": "Your child is not in a class yet. You can answer once the school adds them to one."
+  },
+  "protection": {
+    "title": "Student protection",
+    "intro": "Who looks after pupils' safety at this school, and what the ministry's Student Protection and Care Policy (circular 15 of 2025) asks for each year.",
+    "officersTitle": "Student protection officers",
+    "noOfficer": "The school has not named a student protection officer yet. The ministry requires one at all times.",
+    "callTitle": "Who to call",
+    "contact": {
+      "police": "Police and ambulance, any time",
+      "scapSchools": "Sidra child protection (S-CAP), line for schools, 8:00 to midnight",
+      "scapHelpline": "Sidra child helpline",
+      "aman": "Aman Centre, protection from violence"
+    },
+    "kind": {
+      "officer": "Protection officer",
+      "deputy": "Deputy"
+    },
+    "agency": {
+      "scap": "Sidra child protection (S-CAP)",
+      "police": "Police",
+      "aman": "Aman Centre",
+      "hmc": "Hamad Medical Corporation",
+      "phcc": "Primary Health Care Corporation",
+      "ministry": "Ministry of Education and Higher Education",
+      "other": "Another agency"
+    },
+    "manageTitle": "Name the officers",
+    "manageIntro": "One officer, and a deputy for trips and days away, so someone is always responsible. Staff, pupils and families see the name and phone you write here.",
+    "form": {
+      "person": "Member of the welfare team",
+      "personHint": "Only the welfare team can open cases, so officers come from it.",
+      "kind": "Post",
+      "name": "Name people know them by",
+      "nameHint": "Shown to staff, pupils and families.",
+      "phone": "School phone",
+      "phoneHint": "A school number, not a private one.",
+      "covers": "When they cover",
+      "coversHint": "For example: school trips.",
+      "accreditation": "Accreditation or training",
+      "trainedOn": "Date trained",
+      "ministryToldOn": "Date their details went to the ministry",
+      "ministryToldHint": "Rasikh does not send them for you."
+    },
+    "ministryTold": "Details sent to the ministry on {date}",
+    "ministryNotTold": "Details not yet sent to the ministry",
+    "leftTeam": "No longer on the welfare team, so not shown to anyone. End the post or give the role back.",
+    "add": "Name an officer",
+    "appoint": "Save the officer",
+    "edit": "Change",
+    "end": "End the post",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Saved.",
+    "noTeam": "Everyone on the welfare team already has a post. Add people to the team in the staff list first.",
+    "past": "Earlier officers ({n})",
+    "fromTo": "{from} to {to}",
+    "since": "since {date}",
+    "year": "School year",
+    "datesTitle": "What the school did this year",
+    "datesIntro": "Fill in the date each was last done. Leave a box empty if it has not happened yet.",
+    "date": {
+      "sharedWithStaffOn": "Policy shared with all staff",
+      "sharedWithFamiliesOn": "Policy shared with families",
+      "pupilsTaughtOn": "Pupils taught how to stay safe and report",
+      "staffTrainedOn": "Staff training workshop",
+      "staffTrained": "Number of staff trained",
+      "backgroundsCheckedOn": "Background checks finished for staff, substitutes, volunteers and contractors",
+      "policyReviewedOn": "Policy reviewed"
+    },
+    "reportTitle": "Student protection report",
+    "school": "School",
+    "madeOn": "made on {date}",
+    "print": "Print or save as PDF",
+    "csv": "Download the figures",
+    "reportNote": "Counts and dates only, with no pupil's name. Small numbers can still point to a child, so share this only with the ministry and those who need it. Rasikh does not send it to anyone.",
+    "dutiesTitle": "What the policy asks for",
+    "duty": {
+      "officerNamed": "Protection officer named",
+      "ministryTold": "Officers' details sent to the ministry",
+      "sharedWithStaff": "Policy shared with staff",
+      "sharedWithFamilies": "Policy shared with families",
+      "pupilsTaught": "Pupils taught how to report",
+      "staffTrained": "Staff trained",
+      "backgroundsChecked": "Background checks finished",
+      "policyReviewed": "Policy reviewed in the last three years",
+      "dangerReported": "Every child in immediate danger reported to S-CAP or the police",
+      "allegationsInvestigated": "Every allegation against an adult investigated"
+    },
+    "state": {
+      "done": "Done",
+      "missing": "Not done",
+      "none": "No cases"
+    },
+    "figuresTitle": "Concerns this year",
+    "n": {
+      "total": "Concerns raised",
+      "open": "Still open",
+      "askedByPupils": "Raised by pupils themselves",
+      "readLate": "First read late",
+      "median": "Typical hours until first read",
+      "immediate": "Immediate danger",
+      "immediateReported": "Of these, reported to S-CAP or the police",
+      "allegations": "Allegations against an adult at school",
+      "allegationsInvestigated": "Of these, investigation started"
+    },
+    "by": {
+      "category": "By kind",
+      "agency": "Referred to",
+      "outcome": "How they ended"
+    },
+    "noneYet": "None",
+    "pupil": {
+      "link": "I need help",
+      "title": "I need help",
+      "intro": "If something is wrong, you can tell someone. You are not in trouble, and it is not your fault.",
+      "back": "Back to my page",
+      "callNow": "If you are in danger now, call one of these or tell an adult near you.",
+      "talkTo": "People you can talk to at school",
+      "tellTitle": "Tell the school",
+      "about": "What is it about?",
+      "words": "Tell us in your own words",
+      "wordsHint": "A few words are enough.",
+      "danger": "I am in danger now",
+      "dangerNote": "Please also call one of the numbers above or go to an adult now. The school may not read this straight away.",
+      "whoReads": "The school's welfare team will read this. Your teachers and classmates will not see it. If you are not safe, the team may need to tell someone who can help.",
+      "send": "Send",
+      "sent": "Sent. You did the right thing. Someone from the welfare team will talk to you.",
+      "sentDanger": "If you are in danger now, call one of the numbers above.",
+      "failed": "It was not sent. Try again, or tell an adult you trust.",
+      "unread": "Nobody at school can read this yet. Please call one of the numbers above, or tell an adult you trust now."
+    },
+    "worry": {
+      "abuse": "Someone is hurting me or making me feel unsafe",
+      "bullying": "Bullying",
+      "distress": "I feel very sad or worried",
+      "inappropriateContent": "Something online or a picture",
+      "other": "Something else, or a friend"
+    },
+    "parent": {
+      "title": "Keeping my child safe",
+      "intro": "Who looks after pupils' safety at the school, and who to call if you are worried about a child.",
+      "back": "Back to my child",
+      "none": "Ask the school office for the student protection officer.",
+      "callNow": "If a child is in danger now, call the police first."
+    }
   }
 }

@@ -3,14 +3,16 @@
 
 import { api, get, newKey, post } from "@/lib/api";
 
-export type Category = "self_harm" | "abuse" | "bullying" | "distress" | "inappropriate_contact" | "attendance" | "other" | "behaviour";
+export type Category = "self_harm" | "abuse" | "bullying" | "distress" | "inappropriate_contact" | "attendance" | "other" | "behaviour"
+  | "neglect" | "peer_abuse" | "inappropriate_content" | "staff_allegation" | "critical_incident";
 export type Urgency = "routine" | "urgent" | "immediate";
 export type Outcome = "no_further_action" | "support_in_school" | "monitoring" | "referred_external" | "noted" | "flag_not_a_concern";
-export const CATEGORIES: Category[] = ["bullying", "distress", "self_harm", "abuse", "inappropriate_contact", "attendance", "behaviour", "other"];
+export const CATEGORIES: Category[] = ["bullying", "distress", "self_harm", "abuse", "neglect", "peer_abuse", "inappropriate_contact", "inappropriate_content",
+  "staff_allegation", "critical_incident", "attendance", "behaviour", "other"];
 export const URGENCIES: Urgency[] = ["routine", "urgent", "immediate"];
 export const OUTCOMES: Outcome[] = ["no_further_action", "support_in_school", "monitoring", "referred_external", "noted", "flag_not_a_concern"];
 
-export type Mine = { concern_id: string; raised_at: string; received: boolean; state: "open" | "closed" | null };
+export type Mine = { concern_id: string; raised_at: string; received: boolean; told?: boolean; state: "open" | "closed" | null };
 export type Counts = { open: number; new: number; overdue: number; immediate: number };
 export type Row = {
   concern_id: string; source: string; category: Category; urgency: Urgency; status: string;
@@ -19,12 +21,18 @@ export type Row = {
 };
 export const ESCALATE_TO = ["external_agency", "school_leader", "welfare_lead"] as const;
 export type EscalateTo = (typeof ESCALATE_TO)[number];
-export type Escalation = { to: EscalateTo; to_person?: string; agency?: string; reference?: string; note: string };
+// Outside bodies the ministry's policy names, most urgent first.
+export const AGENCIES = ["scap", "police", "aman", "hmc", "phcc", "ministry", "other"] as const;
+export type Agency = (typeof AGENCIES)[number];
+export const STAGES = ["started", "ministry_told", "ministry_approved", "finished"] as const;
+export type Stage = (typeof STAGES)[number];
+export type Escalation = { to: EscalateTo; to_person?: string; agency_key?: Agency; agency?: string; reference?: string; note: string };
 export type Opened = { person: string | null; at: string; why: string };
 export type Case = Row & {
   summary: string; raised_by: string | null; outcome: Outcome | null; access: string; can_manage: boolean;
-  chronology: { kind: string; at: string; by: string | null; note: string | null }[];
-  escalations: { to: EscalateTo; agency: string | null; reference: string | null; person: string | null; at: string }[];
+  chronology: { kind: string; at: string; by: string | null; note: string | null; data?: { stage?: Stage } }[];
+  report_now: boolean; investigation: Stage[]; contacts: { key: string; phone: string }[]; about_person?: string | null;
+  escalations: { to: EscalateTo; agency: string | null; agency_key: Agency | null; reference: string | null; person: string | null; at: string }[];
   grants?: { grant_id: string; person: string | null; reason: string; expires_at: string; active: boolean }[];
   staff?: { person_id: string; name: string; roles: string[] }[];
   other_concerns?: { concern_id: string; category: Category; status: string; raised_at: string }[];
@@ -33,8 +41,10 @@ export type Case = Row & {
 const G = "/safeguarding";
 export const safeguardingApi = {
   // One key per form, so a double tap or a retry records one concern.
-  raise: (org: string, body: { pupil_ids: string[]; category: Category; urgency: Urgency; summary: string }, key: string) =>
+  raise: (org: string, body: { pupil_ids: string[]; category: Category; urgency: Urgency; summary: string; about_person?: string }, key: string) =>
     post<Mine>(`${G}/orgs/${org}/concerns`, body, key),
+  staff: (org: string) => get<{ person_id: string; name: string }[]>(`${G}/orgs/${org}/staff`),
+  investigate: (id: string, stage: Stage, note: string) => post<Case>(`${G}/concerns/${id}/investigation`, { stage, note }, newKey("investigation")),
   mine: (org: string) => get<Mine[]>(`${G}/orgs/${org}/concerns/mine`),
   queue: (org: string) => get<{ concerns: Row[]; counts: Counts }>(`${G}/orgs/${org}/queue`),
   summary: (org: string) => get<{ counts: Counts }>(`${G}/orgs/${org}/summary`),

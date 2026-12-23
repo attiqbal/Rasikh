@@ -144,7 +144,8 @@ def test_any_staff_member_can_raise_and_then_sees_only_that_it_was_received(w: W
         res = w.svc.raise_concern(w.teacher, w.school, pupil_ids=[w.pupils[0], w.pupils[1]],
                                   category="bullying", urgency="routine", summary=SUMMARY,
                                   now=T0, client_key="k1")
-    assert set(res) == {"concern_id", "raised_at", "received", "state"}
+    assert set(res) == {"concern_id", "raised_at", "received", "state", "told"}
+    assert res["told"] is True
     assert res["state"] == "open"
     # Both welfare team members are told, with ids only (no names, category or text).
     assert {s.recipient for s in sent} == {w.welfare, w.welfare2}

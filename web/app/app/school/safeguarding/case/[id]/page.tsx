@@ -12,6 +12,8 @@ import { useLocale, useT } from "@/components/i18n-provider";
 import { Note, day } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
 import { CaseActions } from "@/components/support/case-actions";
+import { useSaySupport } from "@/components/support/bits";
+import { Contacts } from "@/components/support/protection";
 import { OUTCOMES, key, safeguardingApi, type Case, type Outcome } from "@/lib/safeguarding";
 
 export default function CasePage({ params }: { params: Promise<{ id: string }> }) {
@@ -21,31 +23,39 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
   useTabTitle(t("b6.case.title"));
   const [c, setC] = useState<Case | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const say = useSaySupport();
   const [note, setNote] = useState("");
   const [outcome, setOutcome] = useState<Outcome>("no_further_action");
   useEffect(() => {
     safeguardingApi.case(id).then(setC, (e) => setError(e instanceof ApiError && e.status === 404 ? t("rasikh.notFound") : t("rasikh.loadFailed")));
   }, [id, t]);
   if (!c) return error ? <ErrorNote message={error} /> : <p className="text-muted-foreground">{t("common.loading")}</p>;
-  const act = (p: Promise<Case>) => p.then((x) => { setC(x); setNote(""); setError(null); }, () => setError(t("rasikh.saveFailed")));
+  const act = (p: Promise<Case>) => p.then((x) => { setC(x); setNote(""); setError(null); }, (e) => setError(say(e)));
   const open = c.status !== "closed";
 
   return (
     <div className="flex flex-col gap-6">
       <h1 className="font-display text-4xl uppercase leading-[0.9]">{c.pupils.map((p) => p.name).join("، ")}</h1>
       <Note>{t("b6.case.logged")}</Note>
+      {c.report_now && (
+        <div role="alert" className="rounded-lg border-2 border-danger bg-card p-5">
+          <p className="font-semibold text-danger">{t("b6.case.reportNow")}</p>
+          <Contacts rows={c.contacts} />
+        </div>
+      )}
       <Surface className="p-5">
         <p className="text-sm text-muted-foreground">
           {t(`b6.category.${key(c.category)}`)} · {t(`b6.urgency.${key(c.urgency)}`)} · {t(`b6.status.${key(c.status)}`)} · {t(`b6.source.${key(c.source)}`)}
         </p>
         <p className="mt-2 whitespace-pre-wrap text-heading">{c.summary}</p>
+        {c.about_person && <p className="mt-2 text-sm">{t("b6.case.aboutPerson")} <bdi>{c.about_person}</bdi></p>}
       </Surface>
       <Surface className="p-5">
         <h2 className="mb-2 text-xl font-semibold text-heading">{t("b6.case.chronology")}</h2>
         <ol className="flex flex-col gap-2">
           {c.chronology.map((x, i) => (
             <li key={i}>
-              <span className="text-sm text-muted-foreground">{day(x.at, locale)} · {t(`b6.action.${key(x.kind)}`)}{x.by ? ` · ${x.by}` : ""}</span>
+              <span className="text-sm text-muted-foreground">{day(x.at, locale)} · {t(`b6.action.${key(x.kind)}`)}{x.data?.stage ? `: ${t(`b6.stage.${key(x.data.stage)}`)}` : ""}{x.by ? ` · ${x.by}` : ""}</span>
               {x.note && <p className="whitespace-pre-wrap">{x.note}</p>}
             </li>
           ))}
@@ -57,7 +67,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
           <ul className="flex flex-col gap-1">
             {c.escalations.map((e, i) => (
               <li key={i}>
-                {day(e.at, locale)} · {t(`b6.to.${key(e.to)}`)}{(e.agency || e.person) && <> · <bdi>{e.agency ?? e.person}</bdi></>}
+                {day(e.at, locale)} · {t(`b6.to.${key(e.to)}`)}{(e.agency || e.person) && <> · <bdi>{e.agency_key && e.agency_key !== "other" ? t(`protection.agency.${e.agency_key}`) : e.agency ?? e.person}</bdi></>}
                 {e.reference && <> · {t("b6.case.reference")} <bdi dir="ltr">{e.reference}</bdi></>}
               </li>
             ))}

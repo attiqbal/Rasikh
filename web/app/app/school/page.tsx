@@ -157,6 +157,7 @@ function SchoolLinks({ org, roles }: { org: string; roles: string[] }) {
     ]],
     ["care", [
       [true, at("safeguarding"), "b6.link"],
+      [true, at("protection"), "protection.title"],
       [is("school_leader", "welfare_team"), at("welfare"), "rasikh.welfare.title"],
       [is("school_leader", "welfare_team"), at("plans"), "plans.title"],
       [leads, at("exemptions"), "exemptions.title"],
