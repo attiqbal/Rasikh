@@ -75,3 +75,31 @@ def test_a_number_is_read_where_it_belongs() -> None:
     moved = [s["code"] for s in maths["standards"]
              if (s["text_ar"] or "")[:1].isdigit() or (s["text_ar"] or "").rstrip().endswith(".:")]
     assert moved == []
+
+
+def test_arabic_and_maths_are_complete_and_readable() -> None:
+    """Checked against the ministry's PDFs: nothing missing, nothing glued on, nothing split."""
+    folder = FILE.parent
+    arabic = json.loads(FILE.read_text(encoding="utf-8"))["standards"]
+    maths = json.loads((folder / "qa-maths-moehe-2018.json").read_text(encoding="utf-8"))[
+        "standards"]
+    assert (len(arabic), len(maths)) == (1201, 555)
+    # Standards and outcomes are numbered without gaps, except where the ministry's own list
+    # skips (Grade 12 advanced maths 3.5-3.7, Grade 8 Arabic 11.6 and outcome 7.2.1).
+    numbers: dict[tuple[str, int], set[int]] = defaultdict(set)
+    for s in arabic + maths:
+        numbers[(s["code"].rsplit(".", 2)[0], s["strand"])].add(s["number"])
+    gaps = {k for k, n in numbers.items() if n != set(range(1, len(n) + 1))}
+    assert gaps == {("MA.G12S", 3), ("AR.G08", 11)}
+    skipped = {s["code"] for s in arabic
+               if [o["number"] for o in s["outcomes"]] != list(range(1, len(s["outcomes"]) + 1))}
+    assert skipped == {"AR.G08.07.02"}
+    # Grade 2's last page of writing standards is not Grade 3's.
+    lists = next(s for s in arabic if s["code"] == "AR.G02.11.05")
+    assert lists["text_ar"].startswith("كتابة قوائم بسيطة") and lists["source_pages"] == [116, 116]
+    bad = re.compile(r"ـ[ء-ي]|�|[𝐀-𝟿]|لم يُستخرج|\d\.\d\.\d|التقصي والبحث$")
+    texts = [(s["code"], t) for s in arabic + maths
+             for t in (s["text_ar"], *(o["text_ar"] for o in s["outcomes"]))]
+    assert [c for c, t in texts if not t.strip() or bad.search(t)] == []
+    # A formula inside an Arabic sentence is isolated, so it reads left to right.
+    assert all(t.count("\u2066") == t.count("\u2069") for _, t in texts)

@@ -17,6 +17,9 @@ What is official and what is not:
 
 Codes in the PDF are written right to left: "3.1.2" in the text is strand 2, standard 1,
 outcome 3. Rasikh codes are AR.<grade>.<strand>.<standard>[.<outcome>], e.g. AR.G03.09.02.
+
+The published file was corrected against the PDF on 23 December 2026. Running this over it
+would undo the corrections: write to another path and compare.
 """
 
 import hashlib
