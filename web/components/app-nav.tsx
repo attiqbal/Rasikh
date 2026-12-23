@@ -148,7 +148,7 @@ function AccountMenu({ student }: { student: Student | null }) {
         <span className="max-w-28 truncate">{student?.nickname ?? t("nav.account")}</span>
         <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
       </summary>
-      <div className="absolute end-0 top-12 z-40 w-64 rounded-[var(--radius-lg)] bg-[#232323] p-2 ring-2 ring-hairline">
+      <div className="absolute end-0 top-12 z-40 max-h-[calc(100dvh-5rem)] w-64 overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] bg-[#232323] p-2 ring-2 ring-hairline">
         {others.length > 0 && (
           <>
             <p className="eyebrow px-4 pb-1 pt-2 text-muted-foreground">{t("nav.switchStudent")}</p>
