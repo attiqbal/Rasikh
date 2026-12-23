@@ -364,6 +364,7 @@ class EvidenceService:
                 "reportable": c.reportable, "method_version": c.method_version,
                 "held_at": c.held_at.isoformat(),
                 "voided": c.voided_at is not None, "void_reason": c.void_reason,
+                "correct_until": (c.held_at + CORRECTION_WINDOW).isoformat(),
                 "results": [self._result_view(r) for r in results]}
 
     def class_evidence(self, actor_id: UUID, class_id: UUID, subject: str | None = None

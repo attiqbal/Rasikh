@@ -2108,7 +2108,36 @@
       "reviewDate": "Review on",
       "reviewOn": "review on {date}",
       "title": "Support plans",
-      "openIn": "Open a support plan in {subject}"
+      "openIn": "Open a support plan in {subject}",
+      "review": "Review",
+      "changeLevel": "Change level",
+      "recordAgreement": "Record parent agreement",
+      "close": "Close",
+      "history": "History",
+      "nextReview": "Next review on",
+      "saveReview": "Save review",
+      "saveLevel": "Save level",
+      "agreementAgain": "This level needs the parents' agreement. Record it once you have it.",
+      "agreedDate": "The parents agreed on",
+      "saveAgreement": "Save agreement",
+      "agreedOn": "parents agreed on {date}",
+      "whyClose": "Why the plan is closing",
+      "closeButton": "Close plan",
+      "closed": {
+        "met": "The goal is met",
+        "movedSchool": "The pupil moved school",
+        "escalated": "Passed to a specialist",
+        "other": "Another reason"
+      },
+      "welfareKeeps": "The welfare team or a school leader keeps this plan.",
+      "event": {
+        "opened": "Plan opened",
+        "levelChanged": "Level changed from {from} to {to}",
+        "reviewed": "Reviewed, next review on {date}",
+        "parentAgreed": "Parents agreed on {date}",
+        "closed": "Closed: {reason}"
+      },
+      "levelNotYours": "The welfare team or a school leader opens plans at levels 2 and 3. Ask them, or open level 1."
     },
     "profile": {
       "bandNow": "You are at band {band} overall.",
@@ -2252,7 +2281,8 @@
       "nobody": "Nobody right now.",
       "parentAgreed": "parent agreed",
       "reviewsDue": "Plan reviews due",
-      "title": "Welfare"
+      "title": "Welfare",
+      "classPlans": "Support in class (level 1)"
     },
     "thinking": {
       "cardTitle": "Thinking about my learning",
@@ -2319,6 +2349,26 @@
       "guidedPractice": "Ten minutes of guided practice: start with one example pupils finish off, then two they do in pairs, then one alone. Give feedback at each step and stop to clear up any mistake two pupils share.",
       "bridgeFromPrerequisite": "Ten minutes to build the bridge: check the earlier skill with two quick questions, teach again whatever is missing, then show how the new skill grows out of it with one example.",
       "quickReview": "Ten minutes of review: pupils answer three questions from memory with no notes, check with a partner, then correct their own work."
+    },
+    "sittings": {
+      "title": "Who took the checks",
+      "intro": "Leave a sitting out of the report when something went wrong on the day. Scores are not shown here, and the report counts every sitting left out with its reason. Close the period again afterwards to update its report.",
+      "period": "Period",
+      "choose": "Choose a period",
+      "periodN": "Period {n}",
+      "none": "No pupil took a check in this subject and period.",
+      "noPeriod": "The school calendar has no such period this year.",
+      "leaveOut": "Leave out because…",
+      "leaveOutFor": "Leave out {name}'s sitting",
+      "leftOut": "Left out: {reason}",
+      "putBack": "Put back",
+      "reason": {
+        "absentOrIll": "absent or ill",
+        "accommodationNotGiven": "agreed support was not given",
+        "technicalProblem": "technical problem",
+        "newArrival": "new to the school",
+        "other": "another reason"
+      }
     }
   },
   "national": {
@@ -3555,7 +3605,20 @@
       "pupil": "Pupil",
       "marked": "Marked",
       "missing": "Missing",
-      "excused": "Excused"
+      "excused": "Excused",
+      "noMark": "no mark",
+      "change": "{pupil}, {task}: {mark}. Change or see history",
+      "sheet": "{pupil}: {task}",
+      "firstMark": "A mark appears here when you release feedback on the work. Until then you can mark it missing or excused.",
+      "whatChanges": "Mark",
+      "points": "Points",
+      "pointsOf": "Points out of {max}",
+      "reason": "Reason for the change",
+      "reasonOptional": "Reason (optional)",
+      "save": "Save",
+      "history": "History",
+      "fromTo": "from {from} to {to}",
+      "released": "feedback released"
     },
     "groups": {
       "title": "Catch-up and enrichment groups",
@@ -3619,7 +3682,17 @@
         "secure": "Secure"
       }
     },
-    "gradesTitle": "{name}: grades"
+    "gradesTitle": "{name}: grades",
+    "competencies": {
+      "title": "National curriculum competencies",
+      "intro": "How many pupils reach the mastery bar ({bar}%) in marked work linked to each competency. Counts only, never a predicted score.",
+      "count": "{n} of {of} pupils"
+    },
+    "marks": {
+      "child": "Marks",
+      "mine": "My marks",
+      "outOf": "{points} out of {max}"
+    }
   },
   "b6": {
     "title": "Safeguarding",
@@ -4048,7 +4121,8 @@
       "english": "English",
       "maths": "Mathematics",
       "science": "Science",
-      "computing": "Computing and IT"
+      "computing": "Computing and IT",
+      "ai": "Artificial intelligence"
     },
     "kind": {
       "inClass": "In-class check",
@@ -4199,6 +4273,23 @@
         "notAudio": "That is not a recording the server can read.",
         "audioUnreadable": "The recording could not be read. Try again."
       }
+    },
+    "results": {
+      "open": "Results",
+      "hide": "Hide results",
+      "correctUntil": "You can correct a result until {date}. The first judgement is kept in the record.",
+      "tooLate": "Results can be corrected for 14 days after the check. That time has passed.",
+      "corrected": "corrected",
+      "nextStep": "Next step: {step}",
+      "correct": "Correct",
+      "newJudgement": "Judgement",
+      "save": "Save correction",
+      "saved": "Correction saved.",
+      "cancel": "Cancel",
+      "withdraw": "Withdraw this check",
+      "withdrawExplained": "Withdraw a check that should not count, for example one recorded for the wrong class. Its results stop counting everywhere, and this cannot be undone.",
+      "withdrawReason": "Reason",
+      "withdrawConfirm": "Withdraw check"
     }
   },
   "b8": {

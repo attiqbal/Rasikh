@@ -17,6 +17,7 @@ import { useLocale, useT } from "@/components/i18n-provider";
 import { StandardName, when } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
 import { b3Api, type Feedback, type KnowledgeMap, type MyAssignment } from "@/lib/assignments";
+import { OwnMarks } from "@/components/own-marks";
 import { camel, type Labels } from "@/lib/rasikh";
 
 export function PupilAssignments({ classId }: { classId: string }) {
@@ -50,6 +51,7 @@ export function PupilAssignments({ classId }: { classId: string }) {
           </ul>
         )}
       </Surface>
+      <OwnMarks classId={classId} />
       {map && map.standards.length > 0 && (
         <Surface className="p-5">
           <h3 className="mb-1 font-semibold text-heading">{t("b3.map.title")}</h3>

@@ -12,7 +12,7 @@ from datetime import date
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, Header, HTTPException, Path, Query, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -120,6 +120,14 @@ class ExclusionIn(BaseModel):
                     "new_arrival", "other"]
 
 
+@router.get("/orgs/{org_id}/periods/{period_seq}/sittings")
+def period_sittings(org_id: UUID, period_seq: Annotated[int, Path(ge=1, le=6)],
+                    school_year: SchoolYear, who: Me, svc: Svc, clock: Clock,
+                    subject: Subject = "arabic") -> dict[str, Any]:
+    return _call(lambda: svc.period_sittings(who.user.id, org_id, subject, school_year,
+                                             period_seq, clock()))
+
+
 @router.put("/sittings/{sitting_id}/exclusion")
 def exclude(sitting_id: UUID, body: ExclusionIn, who: Me, svc: Svc,
             clock: Clock) -> dict[str, Any]:
@@ -207,7 +215,7 @@ class PlanIn(BaseModel):
     subject: LoopSubject = "arabic"
     level: int = Field(ge=1, le=3)
     standard_ids: list[UUID] = Field(default_factory=list, max_length=20)
-    actions: str = Field(min_length=1, max_length=2000)
+    actions: str = Field(min_length=1, max_length=500)
     review_on: date
 
 
@@ -236,7 +244,7 @@ def change_level(plan_id: UUID, body: LevelIn, who: Me, svc: Svc,
 
 
 class ReviewIn(BaseModel):
-    actions: str = Field(min_length=1, max_length=2000)
+    actions: str = Field(min_length=1, max_length=500)
     review_on: date
 
 

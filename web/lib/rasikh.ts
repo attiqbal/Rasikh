@@ -112,6 +112,13 @@ export type Header = {
 export type Plan = {
   plan_id: string; pupil_id: string; name?: string; subject: string; level: number; standards: string[]; actions: string;
   review_on: string; parent_agreed_on: string | null; awaiting_parent_agreement?: boolean; status?: string;
+  can_change?: boolean; is_welfare?: boolean;
+};
+export type PlanEvent = { kind: string; detail: Record<string, unknown>; by_name: string; at: string };
+export type ExclusionReason = "absent_or_ill" | "accommodation_not_given" | "technical_problem" | "new_arrival" | "other";
+export type PeriodSitting = {
+  sitting_id: string; pupil_id: string; name: string; class: string; kind: string; status: string; started_at: string;
+  exclusion: { id: string; reason: ExclusionReason } | null;
 };
 // Report bodies are rich and versioned by the server; pages read the fields they show.
 export type Json = Record<string, unknown>;
@@ -134,6 +141,14 @@ export const reportsApi = {
   openPlan: (cls: string, body: { pupil_id: string; subject: string; level: number; actions: string; review_on: string; standard_ids: string[] }) =>
     post<Plan>(`${R}/classes/${cls}/plans`, body, newKey("plan")),
   closePlan: (plan: string, reason: "met" | "moved_school" | "escalated" | "other") => put<Plan>(`${R}/plans/${plan}/closed`, { reason }),
+  reviewPlan: (plan: string, body: { actions: string; review_on: string }) => put<Plan>(`${R}/plans/${plan}/review`, body),
+  planLevel: (plan: string, level: number) => put<Plan>(`${R}/plans/${plan}/level`, { level }),
+  planAgreed: (plan: string, agreed_on: string) => put<Plan>(`${R}/plans/${plan}/parent-agreement`, { agreed_on }),
+  planHistory: (plan: string) => get<PlanEvent[]>(`${R}/plans/${plan}/history`),
+  periodSittings: (org: string, seq: number, year: number, subject: string) =>
+    get<{ sittings: PeriodSitting[] }>(`${R}/orgs/${org}/periods/${seq}/sittings?school_year=${year}&subject=${subject}`),
+  exclude: (sitting: string, reason: ExclusionReason) => put<unknown>(`${R}/sittings/${sitting}/exclusion`, { reason }),
+  putBack: (exclusion: string) => api<unknown>("DELETE", `${R}/exclusions/${exclusion}`),
   childReports: (pupil: string) => get<Header[]>(`${R}/children/${pupil}`),
   childReport: (pupil: string, snap: string) => get<Json>(`${R}/children/${pupil}/snapshots/${snap}`),
   childReportUrl: (pupil: string, snap: string) => `/api/v1${R}/children/${pupil}/snapshots/${snap}?format=html`,

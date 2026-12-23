@@ -480,11 +480,14 @@ class GradebookService:
                     cell = acc[code][pupil]
                     cell[0] += pts
                     cell[1] += avail
+        titles = self.standards.competency_names()
         pisa = sum(1 for a in by_id.values() if "pisa_style" in a.task_tags
                    and a.status != "draft")
         return {"bar_percent": bar, "method_version": MASTERY_VERSION,
                 "pisa_style_tasks": pisa,
-                "competencies": [{"code": code, "pupils_with_evidence": len(pp),
+                "competencies": [{"code": code, "name_en": titles.get(code, (code, code))[0],
+                                  "name_ar": titles.get(code, (code, code))[1],
+                                  "pupils_with_evidence": len(pp),
                                   "at_or_above_bar": sum(1 for v in pp.values()
                                                          if (_pct(*v) or 0) >= bar)}
                                  for code, pp in sorted(acc.items())]}

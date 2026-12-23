@@ -20,6 +20,7 @@ import {
   type ClassProfile, type Json, type Picture, type Plan, type Snapshot, type Window, camel } from "@/lib/rasikh";
 import { schoolsApi, type ClassDetail } from "@/lib/schools";
 import { StandardChooser, useSay } from "@/components/questions/bits";
+import { OpenPlan, PlanItem } from "@/components/support-plan";
 import { SubjectPicker, useSubject, useSubjectName } from "@/components/subject-picker";
 import { questionsApi } from "@/lib/questions";
 
@@ -285,33 +286,12 @@ function ProfileSection({ classId, subject }: { classId: string; subject: string
 function Plans({ classId, names, subject }: { classId: string; names: Map<string, string>; subject: string }) {
   const t = useT();
   const subjectName = useSubjectName();
-  const locale = useLocale();
   const [plans, setPlans] = useState<Plan[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [pupil, setPupil] = useState("");
-  const [level, setLevel] = useState(1);
-  const [actions, setActions] = useState("");
-  const [review, setReview] = useState("");
   const load = useCallback(async () => {
     try { setPlans(await reportsApi.plans(classId)); } catch { setError(t("rasikh.loadFailed")); }
   }, [classId, t]);
   useEffect(() => { void load(); }, [load]);
-
-  async function open(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
-    try {
-      await reportsApi.openPlan(classId, { pupil_id: pupil, subject, level, actions, review_on: review, standard_ids: [] });
-      setActions("");
-      await load();
-    } catch (err) { setError(err instanceof ApiError ? err.message : t("rasikh.saveFailed")); }
-  }
-
-  async function close(plan: string) {
-    setError(null);
-    try { await reportsApi.closePlan(plan, "met"); await load(); }
-    catch (err) { setError(err instanceof ApiError ? err.message : t("rasikh.saveFailed")); }
-  }
 
   return (
     <section aria-labelledby="plans" className="flex flex-col gap-3">
@@ -322,40 +302,13 @@ function Plans({ classId, names, subject }: { classId: string; names: Map<string
           <p className="text-muted-foreground">{t("rasikh.plans.none")}</p>
         ) : (
           <ul className="flex flex-col gap-3">
-            {plans.map((p) => (
-              <li key={p.plan_id} className="flex flex-col gap-1">
-                <span className="font-semibold text-heading">{p.name || names.get(p.pupil_id) || "?"} · {subjectName(p.subject)} · {t("rasikh.plans.level", { n: p.level })}</span>
-                <span className="text-sm">{p.actions}</span>
-                <span className="text-xs text-muted-foreground">
-                  {t("rasikh.plans.reviewOn", { date: day(p.review_on, locale) })}
-                  {p.awaiting_parent_agreement ? ` · ${t("rasikh.plans.awaitingParent")}` : ""}
-                </span>
-                <button type="button" className="min-h-11 w-fit underline" onClick={() => close(p.plan_id)}>{t("rasikh.plans.closeMet")}</button>
-              </li>
-            ))}
+            {plans.map((p) => <PlanItem key={`${p.plan_id}-${p.review_on}-${p.level}`} plan={{ ...p, name: p.name || names.get(p.pupil_id) }} onChanged={load} />)}
           </ul>
         )}
       </Card>
       <Card>
-        <form onSubmit={open} className="flex flex-col gap-3">
-          <h3 className="font-semibold text-heading">{t("rasikh.plans.openIn", { subject: subjectName(subject) })}</h3>
-          <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-heading">{t("rasikh.teacher.pupil")}</span>
-            <select required value={pupil} onChange={(e) => setPupil(e.target.value)} className="min-h-12 w-full rounded-sm border border-border bg-background px-3">
-              <option value="">{t("rasikh.plans.choosePupil")}</option>
-              {[...names.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([pid, n]) => <option key={pid} value={pid}>{n}</option>)}
-            </select>
-          </label>
-          <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-heading">{t("rasikh.plans.levelLabel")}</span>
-            <select value={level} onChange={(e) => setLevel(Number(e.target.value))} className="min-h-12 w-full rounded-sm border border-border bg-background px-3">
-              {[1, 2, 3].map((n) => <option key={n} value={n}>{t(`rasikh.plans.levelName${n}`)}</option>)}
-            </select>
-          </label>
-          <Field label={t("rasikh.plans.actions")} required maxLength={500} value={actions} onChange={(e) => setActions(e.target.value)} />
-          <Field label={t("rasikh.plans.reviewDate")} type="date" required value={review} onChange={(e) => setReview(e.target.value)} />
-          <Button className="self-start">{t("rasikh.plans.openButton")}</Button>
-        </form>
+        <OpenPlan heading={t("rasikh.plans.openIn", { subject: subjectName(subject) })} subject={subject} onOpened={load}
+          pupils={[...names.entries()].map(([id, name]) => ({ pupil_id: id, name, class_id: classId }))} />
       </Card>
     </section>
   );

@@ -27,6 +27,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.modules.contracts.privacy import log_access
 from app.modules.learning_loop import bands, readout
 from app.modules.policy import loader
 from app.modules.policy.registry import REGISTRY, Value
@@ -311,6 +312,36 @@ class ReportsService:
             e.withdrawn_at, e.withdrawn_by = now, actor_id
             self.db.flush()
         return e
+
+    def period_sittings(self, actor_id: UUID, organisation_id: UUID, subject: str,
+                        school_year: int, period_seq: int, now: datetime) -> dict[str, Any]:
+        """Who sat a period's checks in a subject, with any exclusion, so a leader can leave a
+        sitting out before (or after) the period is closed. No results are shown here: an
+        exclusion is decided by what happened on the day, never by the score."""
+        self._require_school(actor_id, organisation_id, LEADERS)
+        if subject not in LOOP_SUBJECTS:
+            raise Refused(f"{subject}: not a Rasikh subject yet")
+        period = self._period(organisation_id, school_year, period_seq, now, True)
+        sittings = readout.check_sittings(self.db, organisation_id, subject, period.starts_on,
+                                          period.ends_on, aggregate.PERIOD_KINDS)
+        out = {e.sitting_id: e for e in self.db.scalars(scoped(
+            select(Exclusion).where(Exclusion.withdrawn_at.is_(None)),
+            Exclusion.organisation_id, {organisation_id}))}
+        pupils = sorted({s.pupil_id for s in sittings}, key=str)
+        names = self.directory.names(organisation_id, pupils)
+        classes = {c.id: c.name for c in self.directory.classes(organisation_id)}
+        log_access(self.db, viewer_id=actor_id, pupil_ids=pupils, what="ws5.period_sittings",
+                   organisation_id=organisation_id)
+        rows = [{"sitting_id": str(s.sitting_id), "pupil_id": str(s.pupil_id),
+                 "name": names.get(s.pupil_id, ""), "class": classes.get(s.class_id, ""),
+                 "kind": s.kind, "status": s.status, "started_at": s.started_at.isoformat(),
+                 "exclusion": ({"id": str(out[s.sitting_id].id),
+                                "reason": out[s.sitting_id].reason}
+                               if s.sitting_id in out else None)} for s in sittings]
+        rows.sort(key=lambda r: (str(r["class"]), str(r["name"]), str(r["started_at"])))
+        return {"subject": subject, "period": {"seq": period.seq, "name_en": period.name_en,
+                                               "name_ar": period.name_ar},
+                "sittings": rows}
 
     # ---- shared pieces ---------------------------------------------------------------------
 
@@ -875,7 +906,9 @@ class ReportsService:
         roster = list(self.directory.pupils_in(class_id))
         plans = self._open_plans(c.organisation_id, roster)
         names = self.directory.names(c.organisation_id, plans)
-        return [_plan_view(plan, names.get(p, ""))
+        welfare = self._school_role(actor_id, c.organisation_id, WELFARE)
+        return [_plan_view(plan, names.get(p, "")) | {"can_change": welfare or plan.level == 1,
+                                                      "is_welfare": welfare}
                 for p in sorted(plans, key=lambda p: (names.get(p, ""), str(p)))
                 for plan in plans[p]]
 
@@ -885,8 +918,10 @@ class ReportsService:
             raise Forbidden("the welfare team or a school leader")
         evs = self.db.scalars(select(SupportEvent).where(SupportEvent.plan_id == p.id)
                               .order_by(SupportEvent.seq))
+        rows = list(evs)
+        names = self.directory.names(p.organisation_id, {e.actor_id for e in rows})
         return [{"kind": e.kind, "detail": e.detail, "by": str(e.actor_id),
-                 "at": e.at.isoformat()} for e in evs]
+                 "by_name": names.get(e.actor_id, ""), "at": e.at.isoformat()} for e in rows]
 
     # ---- welfare team (Finland) ------------------------------------------------------------
 
@@ -934,16 +969,21 @@ class ReportsService:
 
         checkin = self._setting("wellbeing.checkin_enabled", chain)
         return {
-            "individual_plans": [who(p) | {"plan_id": str(x.id), "subject": x.subject,
-                                           "level": x.level,
-                                           "parent_agreed": x.parent_agreed_on is not None,
-                                           "review_on": x.review_on.isoformat()}
+            "individual_plans": [who(p) | _plan_view(x, names.get(p, ""))
+                                 | {"can_change": True, "is_welfare": True}
                                  for p in by_name(list(plans)) for x in plans[p]
                                  if x.level >= 2],
-            "reviews_due": [who(p) | {"plan_id": str(x.id), "subject": x.subject,
-                                      "review_on": x.review_on.isoformat()}
+            "reviews_due": [who(p) | _plan_view(x, names.get(p, ""))
+                            | {"can_change": True, "is_welfare": True}
                             for p in by_name(list(plans)) for x in plans[p]
                             if x.review_on <= today],
+            "class_plans": [who(p) | _plan_view(x, names.get(p, ""))
+                            | {"can_change": True, "is_welfare": True}
+                            for p in by_name(list(plans)) for x in plans[p] if x.level == 1],
+            # So the team can open an individual plan itself: a teacher may open level 1 only.
+            "pupils": [{"pupil_id": str(p), "name": names.get(p, ""),
+                        "class_id": str(pupil_class[p]), "class": classes[pupil_class[p]].name}
+                       for p in by_name(pupils)],
             "no_practice_for_days": quiet_days,
             "no_recent_practice": [who(p) for p in by_name(no_practice)],
             "practice_falling": [who(p) for p in by_name(falling)],

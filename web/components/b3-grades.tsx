@@ -3,13 +3,13 @@
 // The gradebook and catch-up/enrichment groups for a class (Rasikh B3), shared by the Grades tab.
 // Pupils are listed by name and never ranked; marks are decided by the server (mark-v1).
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { ErrorNote } from "@/components/ui";
 import { useLocale, useT } from "@/components/i18n-provider";
-import { Btn, Surface } from "@/components/ui/primitives";
-import { StandardName } from "@/components/rasikh";
+import { Btn, Segmented, Sheet, Surface } from "@/components/ui/primitives";
+import { StandardName, day } from "@/components/rasikh";
 import { ApiError } from "@/lib/api";
-import { b3Api, type Grid, type Group, type Suggested } from "@/lib/assignments";
+import { b3Api, type Competencies as Comps, type Entry, type Grid, type Group, type MarkChange, type MarkState, type Suggested } from "@/lib/assignments";
 import { camel, type Labels } from "@/lib/rasikh";
 
 export type Names = Map<string, string>;
@@ -33,9 +33,9 @@ export function Gradebook({ classId, names }: { classId: string; names: Names })
   const t = useT();
   const [grid, setGrid] = useState<Grid | null>(null);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => {
-    b3Api.grid(classId).then(setGrid, () => setError(t("b3.loadFailed")));
-  }, [classId, t]);
+  const [cell, setCell] = useState<Cell | null>(null);
+  const load = useCallback(() => b3Api.grid(classId).then(setGrid, () => setError(t("b3.loadFailed"))), [classId, t]);
+  useEffect(() => { void load(); }, [load]);
 
   return (
     <section aria-labelledby="gradebook" className="flex flex-col gap-3">
@@ -62,9 +62,15 @@ export function Gradebook({ classId, names }: { classId: string; names: Names })
                       <th scope="row" className="p-2 text-start font-medium">{names.get(r.pupil_id) ?? t("b3.unknownPupil")}</th>
                       {grid.assignments.map((a) => {
                         const e = r.marks[a.id];
-                        const text = !e ? "–" : e.status === "marked" ? (e.points !== null && e.max_points ? `${e.points}/${e.max_points}` : t("b3.grades.marked"))
-                          : t(`b3.grades.${e.status}`);
-                        return <td key={a.id} className="p-2" dir={e?.status === "marked" ? "ltr" : undefined}>{text}</td>;
+                        const name = names.get(r.pupil_id) ?? t("b3.unknownPupil");
+                        const text = markText(e, t);
+                        if (!a.max_points) return <td key={a.id} className="p-2">{text}</td>;
+                        return (
+                          <td key={a.id} className="p-2">
+                            <button type="button" className="target underline" aria-label={t("b3.grades.change", { pupil: name, task: a.title, mark: e ? text : t("b3.grades.noMark") })}
+                              onClick={() => setCell({ pupil: r.pupil_id, name, assignment: a.id, title: a.title, max: a.max_points ?? 0, entry: e ?? null })}><bdi>{text}</bdi></button>
+                          </td>
+                        );
                       })}
                     </tr>
                   ))}
@@ -73,6 +79,96 @@ export function Gradebook({ classId, names }: { classId: string; names: Names })
             </div>
           </>
         )}
+      </Surface>
+      <Sheet open={cell !== null} onClose={() => setCell(null)} title={cell ? t("b3.grades.sheet", { pupil: cell.name, task: cell.title }) : ""}>
+        {cell && <MarkEditor classId={classId} cell={cell} onSaved={async () => { setCell(null); await load(); }} />}
+      </Sheet>
+    </section>
+  );
+}
+
+type Cell = { pupil: string; name: string; assignment: string; title: string; max: number; entry: Entry | null };
+
+function markText(e: MarkState | null | undefined, t: ReturnType<typeof useT>): string {
+  if (!e) return "–";
+  if (e.status !== "marked") return t(`b3.grades.${e.status}`);
+  return e.points !== null && e.max_points ? `${e.points}/${e.max_points}` : t("b3.grades.marked");
+}
+
+/** Change one mark: new points, missing or excused. A change to an existing mark needs a reason, and
+ * the mark's whole history stays readable. A first mark comes from releasing feedback. */
+function MarkEditor({ classId, cell, onSaved }: { classId: string; cell: Cell; onSaved: () => Promise<void> }) {
+  const t = useT();
+  const locale = useLocale();
+  const { error, run } = useRun();
+  const [what, setWhat] = useState<"points" | "missing" | "excused">(cell.entry ? "points" : "missing");
+  const [points, setPoints] = useState(cell.entry?.points === null || !cell.entry ? "" : String(cell.entry.points));
+  const [reason, setReason] = useState("");
+  const [history, setHistory] = useState<MarkChange[]>([]);
+  const entry = cell.entry?.id;
+  useEffect(() => { if (entry) b3Api.markHistory(classId, entry).then(setHistory, () => setHistory([])); }, [classId, entry]);
+  const field = "min-h-11 w-full rounded-sm border border-border bg-background px-3";
+  async function save(e: FormEvent) {
+    e.preventDefault();
+    const ok = await run(() => what === "points"
+      ? b3Api.setPoints(classId, cell.assignment, cell.pupil, Number(points), reason.trim())
+      : b3Api.setStatus(classId, cell.assignment, cell.pupil, what, reason.trim() || null));
+    if (ok) await onSaved();
+  }
+  return (
+    <form onSubmit={save} className="flex flex-col gap-4">
+      {!cell.entry && <p className="text-sm text-muted-foreground">{t("b3.grades.firstMark")}</p>}
+      <Segmented label={t("b3.grades.whatChanges")} value={what} onChange={setWhat} options={[
+        ...(cell.entry ? [{ value: "points" as const, label: t("b3.grades.points") }] : []),
+        { value: "missing" as const, label: t("b3.grades.missing") }, { value: "excused" as const, label: t("b3.grades.excused") }]} />
+      {what === "points" && (
+        <label className="flex flex-col gap-1">
+          <span className="text-sm font-medium text-heading">{t("b3.grades.pointsOf", { max: cell.max })}</span>
+          <input type="number" min={0} max={cell.max} step={1} required value={points} onChange={(e) => setPoints(e.target.value)} className={field} />
+        </label>
+      )}
+      <label className="flex flex-col gap-1">
+        <span className="text-sm font-medium text-heading">{t(cell.entry ? "b3.grades.reason" : "b3.grades.reasonOptional")}</span>
+        <input required={cell.entry !== null} maxLength={280} value={reason} onChange={(e) => setReason(e.target.value)} className={field} />
+      </label>
+      <ErrorNote message={error} />
+      <Btn type="submit" className="self-start">{t("b3.grades.save")}</Btn>
+      {history.length > 0 && (
+        <section aria-labelledby="mark-history" className="flex flex-col gap-1 border-t border-hairline pt-3">
+          <h3 id="mark-history" className="font-semibold text-heading">{t("b3.grades.history")}</h3>
+          <ul className="flex flex-col gap-1 text-sm">
+            {history.map((h, i) => (
+              <li key={i}>{day(h.at, locale)}: {h.before ? <>{t("b3.grades.fromTo", { from: markText(h.before, t), to: markText(h.after, t) })}</> : <bdi>{markText(h.after, t)}</bdi>}
+                {h.reason && <span className="text-muted-foreground"> · {h.reason === "feedback released" ? t("b3.grades.released") : <bdi>{h.reason}</bdi>}</span>}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </form>
+  );
+}
+
+// ---- national curriculum competencies --------------------------------------------------------------
+
+export function Competencies({ classId }: { classId: string }) {
+  const t = useT();
+  const locale = useLocale();
+  const [data, setData] = useState<Comps | null>(null);
+  useEffect(() => { b3Api.competencies(classId).then(setData, () => setData(null)); }, [classId]);
+  if (!data || data.competencies.length === 0) return null;
+  return (
+    <section aria-labelledby="competencies" className="flex flex-col gap-3">
+      <h2 id="competencies" className="text-2xl font-semibold text-heading">{t("b3.competencies.title")}</h2>
+      <Surface className="p-5">
+        <p className="mb-3 text-sm text-muted-foreground">{t("b3.competencies.intro", { bar: data.bar_percent })}</p>
+        <ul className="flex flex-col gap-1">
+          {data.competencies.map((c) => (
+            <li key={c.code} className="flex flex-wrap justify-between gap-2">
+              <span className="font-medium text-heading">{locale === "ar" ? c.name_ar : c.name_en}</span>
+              <span className="text-sm">{t("b3.competencies.count", { n: c.at_or_above_bar, of: c.pupils_with_evidence })}</span>
+            </li>
+          ))}
+        </ul>
       </Surface>
     </section>
   );

@@ -35,6 +35,14 @@ export type ClassEvidence = {
   follow_up: { pupil_id: string; standard_id: string }[];
 };
 
+export type CheckResult = {
+  id: string; pupil_id: string; standard_id: string; outcome: Outcome; next_step: string | null; note: string | null;
+  explained: string | null; supersedes_id: string | null;
+};
+export type CheckView = {
+  check_id: string; title: string; kind: Kind; standard_ids: string[]; voided: boolean; correct_until: string; results: CheckResult[];
+};
+
 export type PackHeader = { pack_id: string; school_year: number; version: number; status: string; built_at: string; sha256: string };
 
 export type Criterion = {
@@ -66,6 +74,10 @@ export const evidenceApi = {
   standards: (cls: string, subject = "arabic") => get<PickStandard[]>(`${E}/classes/${cls}/standards?subject=${subject}`),
   classView: (cls: string) => get<ClassEvidence>(`${E}/classes/${cls}`),
   record: (cls: string, body: CheckIn, key: string) => post<Json>(`${E}/classes/${cls}/checks`, body, key),
+  check: (id: string) => get<CheckView>(`${E}/checks/${id}`),
+  correct: (result: string, body: { outcome: Outcome; next_step: string | null; note: string | null; explained: string | null }) =>
+    put<CheckResult>(`${E}/results/${result}`, body),
+  voidCheck: (id: string, reason: string) => post<CheckView>(`${E}/checks/${id}/void`, { reason }),
   tracker: (org: string, year: number) => get<Tracker>(`${E}/orgs/${org}/tracker?school_year=${year}`),
   packs: (org: string, year: number) => get<PackHeader[]>(`${E}/orgs/${org}/packs?school_year=${year}`),
   build: (org: string, year: number) => post<PackHeader>(`${E}/orgs/${org}/packs?school_year=${year}`, {}, newKey("pack")),
