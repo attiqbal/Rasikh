@@ -26,6 +26,11 @@ export function Logo({ wordmark = "always" }: { wordmark?: "always" | "sm" }) {
       <LogoMark />
       <span aria-hidden className={`items-baseline gap-2 leading-none ${wordmark === "sm" ? "hidden sm:inline-flex" : "inline-flex"}`}>
         <span lang="ar" dir="rtl" className="text-[1.3rem] font-bold">{NAME.ar}</span>
+        {/* A real space between the two names. The gap above is only spacing, so without it the
+            text reads as one word, "راسخRasikh", to anything that reads the page's text, and a
+            link's name ("راسخ Rasikh home") no longer contains what the link shows (WCAG 2.5.3).
+            A space alone inside a flex row is not drawn, so the layout is unchanged. */}
+        {" "}
         <span lang="en" dir="ltr" className="font-display text-[1.05rem] uppercase tracking-[-0.02em]">{NAME.en}</span>
       </span>
     </span>
