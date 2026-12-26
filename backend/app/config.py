@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     session_cookie_name: str = "examutor_session"
     session_ttl_days: int = 30
     session_idle_days: int = 7
+    # A pupil who signs in with pictures or a card does so on a classroom device the whole class
+    # shares, and young pupils do not sign out. That session ends after one school day, so the
+    # next child to pick the device up is not inside someone else's account (26 Dec 2026 audit).
+    shared_device_session_hours: int = 10
 
     # Email: "console" prints to the log (development); "postmark" or "resend" sends for real.
     email_provider: str = "console"

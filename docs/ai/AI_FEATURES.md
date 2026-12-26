@@ -16,7 +16,7 @@ registered prompt version or a notice in both languages.
 Never sent to a model by any feature: names, ids, school, class, marks, other pupils' work.
 Early warning and class pulse use no AI. Every pupil message to any AI feature (study space,
 task tutor, ask this lesson, feedback drafts, exam-prep tutor) passes the fixed safety screen
-(`ai_gateway/safety_screen.py`, `screen-v2`) before any model sees it. A flagged message gets
+(`ai_gateway/safety_screen.py`, `screen-v3`) before any model sees it. A flagged message gets
 the fixed Qatar reply (trusted adult, 999, AMAN 919 unless the authority sets
 `ai.safety_helpline` to none) and a flag to the school's welfare queue with the screen's reason.
 

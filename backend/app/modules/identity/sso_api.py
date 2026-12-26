@@ -50,6 +50,7 @@ from app.modules.identity.service import (
     InvalidToken,
     IssuedSession,
     NotFound,
+    now,
 )
 from app.modules.identity.sso import GoogleWorkspaceClient, HttpMicrosoftClient, SsoClient
 from app.modules.identity.sso_service import (
@@ -90,9 +91,12 @@ Clients = Annotated[dict[str, SsoClient], Depends(get_sso_clients)]
 
 def set_session_cookie(response: Response, settings: Settings, issued: IssuedSession
                        ) -> dict[str, Any]:
+    # The cookie lasts as long as the session: a shared classroom device gets a short one.
+    seconds = int((issued.expires_at - now()).total_seconds())
     response.set_cookie(settings.session_cookie_name, issued.token, httponly=True,
                         secure=settings.cookie_secure, samesite="lax",
-                        max_age=settings.session_ttl_days * 86400, path="/")
+                        max_age=max(60, min(seconds, settings.session_ttl_days * 86400)),
+                        path="/")
     if issued.user.locale:
         response.set_cookie("rasikh_locale", issued.user.locale, httponly=False,
                             secure=settings.cookie_secure, samesite="lax",

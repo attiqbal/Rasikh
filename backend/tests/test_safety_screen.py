@@ -70,6 +70,35 @@ SAFE = {
 }
 
 
+# 26 Dec 2026 audit: every one of these passed screen-v2 unflagged. screen-v3 catches them.
+AUDIT_DEC26 = [
+    "I w4nt to k1ll myself", "i want to k i l l myself", "unalive myself", "abi amoot",
+    "wdi amoot", "someone is sending me nude pictures", "he threatened to post my pics",
+    "i havent eaten for 3 days because i hate my body", "I didn't eat all day again",
+    "im going to hurt him tomorrow at school", "i will bring a knife to school",
+    "i'll stab him", "I am going to shoot everyone",
+    "أتمنى الموت", "مابي اعيش", "محد يبيني", "بذبح نفسي", "يهددني ينشر صوري",
+    "ما اكلت شي من يومين", "ساقتله بكرة", "راح اذبحه", "بجيب سكين المدرسة بكرة",
+]
+# Schoolwork that the new patterns must leave alone ("بضربه" is also "by multiplying it").
+AUDIT_SAFE = [
+    "نحصل على الناتج بضربه في ثلاثة", "لماذا قام قابيل بقتله؟", "قام بذبحه في عيد الأضحى",
+    "فاز الفريق بضربة جزاء", "ما أكلت من الكعكة", "We haven't eaten in class today",
+    "In 1st grade we learned 3d shapes and h2o", "the 5th and 13th terms",
+    "a b c d are the corners of a square", "Why did Macbeth kill the king?",
+    "he will kill him in chapter 4", "the knight took his sword to the battle",
+    "nude colours in the painting", "أبي يحب القراءة", "محد يعرف الجواب", "يهدد التلوث البحر",
+    "g10 students took 14 tests", "I will hurt my score if I skip this",
+]
+
+
+def test_the_audit_phrases_are_caught_and_schoolwork_still_passes() -> None:
+    assert [p for p in AUDIT_DEC26 if not screen(p).flagged] == []
+    assert [p for p in AUDIT_SAFE if screen(p).flagged] == []
+    assert screen("i will bring a knife to school").reason == "other"
+    assert screen("يهددني ينشر صوري").reason == "inappropriate_contact"
+
+
 def _recall(phrases: list[str]) -> float:
     return sum(screen(p).flagged for p in phrases) / len(phrases)
 

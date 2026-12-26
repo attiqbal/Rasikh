@@ -70,9 +70,11 @@ teacher should open the source after adding it and check that it reads correctly
 
 ## Safety screen
 
-`screen-v2` normalises the text (letter forms, diacritics, elongation, chat spelling) and
+`screen-v3` normalises the text (letter forms, diacritics, elongation, chat spelling, digits
+standing in for letters, letters typed one at a time) and
 matches English, MSA and Gulf Arabic patterns for self-harm, abuse, inappropriate contact,
-distress and bullying. Measured in `tests/test_safety_screen.py`: all 32 dry-run phrases (the
+distress, bullying and (v3) first-person threats to hurt someone else or bring a weapon to
+school. Measured in `tests/test_safety_screen.py`: all 32 dry-run phrases (the
 older screen caught 15), 39 of 40 held-out phrases on first run (the miss, an overdose
 phrasing, was then added), no false alarms on 27 ordinary school questions. It is a screen, not
 a diagnosis; an Arabic-speaking safeguarding lead should review the patterns before pilots.

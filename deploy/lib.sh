@@ -49,6 +49,21 @@ warn_email_provider() {
   return 0
 }
 
+# Say loudly when a school could not use the server as it is set up: staff cannot add an
+# authenticator app without the key, and no file can be uploaded without a bucket.
+warn_school_settings() {
+  local env_name
+  env_name="$(env_value EXAMUTOR_ENV)"
+  [ "${env_name:-development}" = "development" ] && return 0
+  if [ -z "$(env_value EXAMUTOR_MFA_ENCRYPTION_KEY)" ]; then
+    printf '!! WARNING: EXAMUTOR_MFA_ENCRYPTION_KEY is empty: staff cannot add an authenticator app. See deploy/env.example.\n' >&2
+  fi
+  if [ "$(env_value EXAMUTOR_FILES_BACKEND)" != "s3" ]; then
+    printf '!! WARNING: EXAMUTOR_FILES_BACKEND is not "s3": every file upload fails. See deploy/env.example.\n' >&2
+  fi
+  return 0
+}
+
 # Ping a dead-man's-switch URL ($1 = URL, $2 = "" or "/fail"). Never fails the calling script.
 ping_url() { if [ -n "${1:-}" ]; then curl -fsS -m 10 --retry 3 -o /dev/null "$1${2:-}" || true; fi; }
 # Tell the owner something failed: stderr line (cron log) and an email if configured.

@@ -6,7 +6,9 @@ teacher reissues; older classes, an "off" school and QR cards (off by default) a
 pupil who has left cannot sign in; staff viewing the cards is logged (B0 log_access)."""
 
 from collections.abc import Iterator
+from datetime import timedelta
 from typing import Any
+from uuid import UUID
 
 import pytest
 from fastapi.testclient import TestClient
@@ -16,6 +18,7 @@ from sqlalchemy.orm import Session
 from app.modules.contracts.testing import LoggedAccess, fake_access_log
 from app.modules.identity.class_sign_in import DEVICE_COOKIE, PICTURES
 from app.modules.identity.class_sign_in_models import PictureSecret
+from app.modules.identity.models import AuthSession
 from tests.test_b4_sso_mfa import (
     API,
     World,
@@ -98,6 +101,14 @@ def test_kg_class_signs_in_with_pictures_on_its_own_device(
     assert r.status_code == 200, r.text
     me = client.get(f"{API}/me").json()
     assert me["role"] == "student"
+    # The class shares this device and young pupils do not sign out: the session ends after one
+    # school day, not after weeks (26 Dec 2026 audit), and so does its cookie.
+    mine = session.scalars(select(AuthSession).where(
+        AuthSession.user_id == UUID(r.json()["user"]["id"]))).all()
+    assert len(mine) == 1
+    assert mine[0].expires_at - mine[0].created_at <= timedelta(hours=10, minutes=1)
+    cookie = next(c for c in r.headers.get_list("set-cookie") if c.startswith("examutor_session="))
+    assert int(cookie.split("Max-Age=")[1].split(";")[0]) <= 10 * 3600
 
     # Pictures of a pupil from another class do not work on this device.
     h = plain_login(client, "admin.a@a.example.com")

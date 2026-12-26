@@ -232,20 +232,25 @@ class IdentityService:
         if user.inactivity_warned_at is not None:
             user.inactivity_warned_at = None
 
-    def _new_session(self, user: User) -> IssuedSession:
+    def _new_session(self, user: User, lifetime: timedelta | None = None) -> IssuedSession:
         self._touch(user, now())
         token, csrf = security.new_token(), security.new_token()
-        expires = now() + timedelta(days=self.settings.session_ttl_days)
+        expires = now() + (lifetime or timedelta(days=self.settings.session_ttl_days))
         self.db.add(AuthSession(user_id=user.id, token_hash=security.token_hash(token),
                                 csrf_hash=security.token_hash(csrf), expires_at=expires))
         self.db.flush()
         return IssuedSession(token, csrf, expires, user)
 
-    def start_session(self, user: User) -> IssuedSession:
+    def start_session(self, user: User, *, shared_device: bool = False) -> IssuedSession:
         """A session for a user another module has authenticated (a school pupil signing in with
-        a school-issued username and secret: schools.service). The caller checks credentials."""
+        a school-issued username and secret: schools.service). The caller checks credentials.
+        `shared_device` is a sign-in on a classroom device the class shares: it ends after one
+        school day (settings.shared_device_session_hours) instead of the usual weeks."""
         if user.status != "active":
             raise AuthError
+        if shared_device:
+            return self._new_session(
+                user, timedelta(hours=self.settings.shared_device_session_hours))
         return self._new_session(user)
 
     def resolve_session(self, token: str) -> tuple[User, AuthSession]:

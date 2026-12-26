@@ -204,7 +204,7 @@ def mask_work(text: str) -> tuple[str, int]:
 def mentions_harm(text: str) -> bool:
     """True when writing may disclose harm to the pupil or by others, in English or Arabic.
     Such writing is never sent to an AI."""
-    # The fixed screen (screen-v2) first; the older patterns stay as a floor, so this can only
+    # The fixed safety screen first; the older patterns stay as a floor, so this can only
     # catch more than before, never less (dry run 16 Dec 2026: 6/16 EN and 9/16 AR before).
     return (safety_screen.flags(text) or bool(_CRISIS.search(text))
             or bool(_CRISIS_AR.search(text)))

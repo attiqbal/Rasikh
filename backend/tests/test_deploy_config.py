@@ -17,6 +17,17 @@ def test_deploy_script_guards_test_switches() -> None:
     assert "EXAMUTOR_ALLOW_TEST_SWITCHES" in (DEPLOY / "lib.sh").read_text()
 
 
+def test_a_new_server_can_enrol_staff_authenticators() -> None:
+    # 26 Dec 2026 audit: a server set up as documented had no MFA key, so staff sign-in ended at
+    # "Authenticator set-up is not available yet" (503), and nothing said why.
+    template = (DEPLOY / "env.example").read_text().splitlines()
+    assert "EXAMUTOR_MFA_ENCRYPTION_KEY=" in template  # empty in git: the real key is a secret
+    assert "EXAMUTOR_MFA_ENCRYPTION_KEY=k1:$(openssl rand -base64 32)" in (
+        DEPLOY / "setup-env.sh").read_text()
+    assert "EXAMUTOR_FILES_BACKEND=s3" in "\n".join(template)
+    assert "warn_school_settings" in (DEPLOY / "deploy.sh").read_text()
+
+
 def test_caddy_caps_webhook_and_redacts_logs() -> None:
     caddy = (DEPLOY / "Caddyfile").read_text()
     assert "max_size 256KB" in caddy

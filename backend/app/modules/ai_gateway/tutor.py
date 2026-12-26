@@ -79,7 +79,7 @@ CRISIS_REPLY = safety_screen.safety_reply("en")
 
 
 def _is_crisis(text: str) -> bool:
-    """The fixed screen (screen-v2) or the older English patterns, whichever catches it."""
+    """The fixed safety screen or the older English patterns, whichever catches it."""
     return safety_screen.flags(text) or bool(_CRISIS.search(text))
 CRISIS_SUGGESTIONS = (Suggestion("I'm OK, back to the question", "back to the question"),)
 __all__ = ["CRISIS_REPLY", "GroundedContext", "LessonContext", "SkillHelp", "Suggestion",

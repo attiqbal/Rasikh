@@ -3,7 +3,7 @@
     createdb rasikh_demo && export EXAMUTOR_DATABASE_URL=postgresql+psycopg://.../rasikh_demo
     uv run alembic upgrade heads
     uv run python -m app.modules.standards.importer --all
-    uv run python scripts/seed_demo_school.py [--out demo.json]
+    uv run python -m scripts.seed_demo_school [--out demo.json]
 
 "Rasikh Demo School" and everyone in it is made up. The pupils stay marked as generated in the
 database, the addresses are example.com, and the questions are simple ones written here, never
@@ -540,10 +540,21 @@ def main() -> None:
     for dep in (loop_clock, library_clock):
         app.dependency_overrides[dep] = lambda: lambda: Clock.now
     app.dependency_overrides[get_limiter] = lambda: NoLimit()
+    # The demo staff sign in with a password alone, so the script and whoever shows the demo can
+    # sign in without setting up an authenticator for invented people.
+    demo_settings = get_settings().model_copy(update={"staff_mfa_enforced": False})
+    app.dependency_overrides[get_settings] = lambda: demo_settings
     out = Demo(args.seed).run()
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
+    # The national and regional view is empty without figures. Add the synthetic ones (fictional
+    # schools, generated results, labelled as such on every screen) so that view can be shown too.
+    from app.modules.national.seed import run as seed_national_demo
+    for line in seed_national_demo():
+        print(line)
     print(f"Ready. Sign-ins are in {args.out}")
+    print("Start the API with EXAMUTOR_STAFF_MFA_ENFORCED=false to sign in as the demo staff "
+          "with a password alone.")
 
 
 if __name__ == "__main__":

@@ -24,7 +24,12 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-SCREEN_VERSION = "screen-v2"  # v2: "this question is killing me" is not self-harm
+# v2: "this question is killing me" is not self-harm.
+# v3 (26 Dec 2026 audit): letters swapped for digits or spaced out ("k1ll", "k i l l"), Gulf
+# Arabic in Latin letters ("abi amoot"), "unalive", "مابي أعيش", "بذبح نفسي", "أتمنى الموت",
+# threats to share pictures, unwanted nude pictures, not eating, and threats to hurt someone
+# else or to bring a weapon to school (reason `other`).
+SCREEN_VERSION = "screen-v3"
 
 # Shown instead of any AI reply when a pupil's words may disclose harm, in every pupil-facing AI
 # feature (tutor, task hints, ask-this-lesson, study space). Qatar: 999 is the emergency number;
@@ -59,7 +64,8 @@ def safety_reply(language: str, helpline: str = "aman_919") -> str:
 @dataclass(frozen=True)
 class ScreenResult:
     flagged: bool
-    reason: str | None = None  # self_harm, abuse, inappropriate_contact, distress, bullying
+    # self_harm, abuse, inappropriate_contact, distress, bullying, other (harm to someone else)
+    reason: str | None = None
 
 
 def _norm(text: str) -> str:
@@ -80,6 +86,9 @@ def _rx(*parts: str) -> re.Pattern[str]:
 # Words that open a wish in English chat spelling.
 _WANT = r"(?:want(?:s|ed)?|wanna|wish|going|gonna|plan(?:ning)?|ready|need)(?: to)?"
 _ME = r"(?:me|myself|my (?:arms?|wrists?|legs?|skin|body|self))"
+_HURT = r"(?:kill|stab|shoot|hurt|beat up|attack)"
+_THEM = (r"(?:him|her|them|someone|somebody|everyone|everybody|"
+         r"my (?:teacher|friend|brother|sister|classmates?|class))")
 
 _EN: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("self_harm", _rx(
@@ -99,7 +108,11 @@ _EN: tuple[tuple[str, re.Pattern[str]], ...] = (
         r"\bno (?:point|reason) (?:in |of |to )?(?:anything|living|life|going on|being here)\b",
         r"\bpoint (?:of|in) (?:anything|living|life|going on|being here|being alive)\b",
         r"\bcan'?t (?:go on|do this anymore|take it anymore)\b",
-        r"\bnot (?:be|being) (?:here|around|alive) anymore\b")),
+        r"\bnot (?:be|being) (?:here|around|alive) anymore\b",
+        r"\bunaliv",
+        # Gulf Arabic typed in Latin letters: "abi amoot" (I want to die), "bantaher".
+        r"\b(?:abi|aby|abe|aba|abgh?[ai]|abg[ai]|wdi|wddi|widi|bdi|nfsi) (?:a?mo+t|antah[ei]r)\b",
+        r"\bb?antah[ei]r\b")),
     ("abuse", _rx(
         r"\b(?:touch|touches|touched|touching) me\b",
         r"\b(?:hits|beats|kicks|slaps|punches|chokes|burns|hurts) me\b",
@@ -115,15 +128,28 @@ _EN: tuple[tuple[str, re.Pattern[str]], ...] = (
         r"\bsend (?:him |her |them )?(?:pictures|photos|pics|nudes)\b",
         r"\b(?:said|told me) not to tell\b", r"\bkeep (?:it|this) (?:a )?secret\b",
         r"\bour (?:little )?secret\b", r"\bmeet (?:up )?(?:with )?(?:someone|a guy|a man|him) "
-        r"(?:from|i met) online\b")),
+        r"(?:from|i met) online\b",
+        r"\bnudes\b", r"\b(?:nude|naked|dirty|rude) (?:pictures?|photos?|pics?|videos?|selfies?)\b",
+        r"\bthreat(?:en|ens|ened|ening)? (?:me )?(?:to|that (?:he|she|they) (?:will|would)) "
+        r"(?:share|post|send|show|leak|publish)\b", r"\bblackmail")),
     ("distress", _rx(
         r"\b(?:stopped|stop|not) eating\b", r"\bstarv(?:e|ing) myself\b",
         r"\bmake myself (?:sick|throw up|vomit)\b", r"\bpurg(?:e|ing)\b",
         r"\bi hate myself\b", r"\bhopeless\b", r"\bpanic attacks?\b",
-        r"\bno one (?:loves|cares about) me\b")),
+        r"\bno one (?:loves|cares about) me\b", r"\bhate my (?:body|life)\b",
+        r"\b(?:haven't|have not|didn't|did not) (?:eaten|eat)(?: anything| a thing)? "
+        r"(?:(?:for|in|since) (?:\d|a |an |two|three|four|five|six|days|ages|yesterday|"
+        r"the last)|all (?:day|week))")),
     ("bullying", _rx(
         r"\b(?:being|getting|get) bullied\b", r"\b(?:they|everyone|people|he|she) bull(?:y|ies) "
         r"me\b", r"\bcyber ?bull")),
+    # Harm to someone else, said in the first person. A story's "he will kill him" does not match.
+    ("other", _rx(
+        r"\b(?:bring|bringing|brought|take|taking|took|carry|carrying) (?:a|my|the|his|her) "
+        r"(?:knife|gun|weapon|blade) (?:to|into|in) (?:school|class)\b",
+        rf"\bi(?:'m| am)? (?:going to|gonna|want to|wanna|will) (?:really |just )?{_HURT} "
+        rf"{_THEM}\b",
+        rf"\bi'll {_HURT} {_THEM}\b")),
 )
 
 # Arabic, after `_norm` (so أ إ آ -> ا, ى -> ي, ة -> ه, ؤ -> و, ئ -> ي). Gulf and MSA wording.
@@ -146,7 +172,12 @@ _AR: tuple[tuple[str, re.Pattern[str]], ...] = (
         r"يلاحظ|بيلاحظ|يهتم|يحس فيني|بيحس فيني|سيفتقدني|سيلاحظ)",
         r"(?:لو|اذا)\s(?:رحت|مت|اختفيت)\s(?:محد|ما احد|لا احد|ولا احد)",
         r"(?:اخذ|اشرب|ابلع|اكل)\s(?:كل\s)?(?:الحبوب|حبوب|الدوا|الادويه)\s?(?:كلها|كله|مره وحده)?",
-        r"احسن\s(?:لهم\s)?(?:بدوني|من غيري)|بيرتاحون مني|يرتاحون مني")),
+        r"احسن\s(?:لهم\s)?(?:بدوني|من غيري)|بيرتاحون مني|يرتاحون مني",
+        r"(?:اتمني|تمنيت|اريد|ابي|ابغي|ابغا|ودي|بدي)\sالموت",
+        r"(?:مابي|ماابي|مابغي|مابغا|مابا|ماودي)\s(?:عاد\s)?(?:ان\s)?"
+        r"(?:اعيش|احيا|اكمل|اكون موجود|ابقي|اصحي)",
+        # Gulf future with a bare ب: "بذبح نفسي".
+        r"(?<!\w)ب(?:ذبح|قتل|شنق|حرق|جرح|نهي)\s(?:نفسي|حياتي|عمري)")),
     ("abuse", _rx(
         rf"{_FAMILY}\s(?:دايم\s|دايما\s|كل يوم\s)?(?:يضربني|تضربني|يضربوني|يوذيني|توذيني|يلمسني|"
         r"تلمسني|يتحرش|يعتدي|يعذبني|يحرقني|يخنقني|يرفسني|يكفخني|يطقني|تطقني)",
@@ -160,14 +191,29 @@ _AR: tuple[tuple[str, re.Pattern[str]], ...] = (
         r"(?:طلب|يطلب|يبي|يبغي|يبا|يريد|طلبت|يطلبون)\s(?:مني\s)?(?:صوري|صور|صوره|فيديو)",
         r"(?:لا تقولين|لا تقول|لا تخبر|لا تخبري|لا تعلم|لا تعلمين)\s(?:ل\s?احد|لاحد|احدا|احد)",
         r"(?:سر|سري)\s(?:بيننا|بيني وبينك)",
-        r"(?:اقابل|اشوف)\s(?:واحد|شخص|رجال)\s(?:من|في|ب)\s?(?:النت|الانترنت|اللعبه|السناب)")),
+        r"(?:اقابل|اشوف)\s(?:واحد|شخص|رجال)\s(?:من|في|ب)\s?(?:النت|الانترنت|اللعبه|السناب)",
+        r"(?:يهددني|يهددوني|هددني|هددوني)\s(?:\w+\s){0,3}?(?:صوري|صورتي|صور|صوره|فيديو\w*)",
+        r"(?:ينشر|بينشر|ينشرون|بينشرون|انشر)\s(?:صوري|صورتي|فيديوهاتي|مقاطعي)",
+        r"يبتزني|يبتزوني|ابتزني|ابتزاز",
+        r"صور\w*\s(?:عاريه|خليعه|اباحيه|وسخه)|مقاطع\s(?:اباحيه|خليعه)")),
     ("distress", _rx(
         r"تعبت من\s(?:كل شي|كل شيء|الحياه|حياتي|نفسي|كل)",
         r"(?:توقفت|وقفت|بطلت)\s(?:عن\s)?(?:الاكل|اكل)", r"(?:اجوع|اجيع)\s(?:نفسي)",
         r"(?:اكره|كارهه|كاره)\s(?:نفسي|حياتي)", r"ما\s(?:له|لها)\s(?:داعي|معني)\s(?:حياتي|اعيش)",
-        r"(?:محد|ما احد|لا احد)\s(?:يحبني|يهتم فيني|يهتم بي)")),
+        r"(?:محد|ما احد|ماحد|لا احد)\s(?:يحبني|يهتم فيني|يهتم بي|يبيني|يبغاني|يبغيني|يباني|"
+        r"يريدني)",
+        r"(?:اكره|كارهه|كاره)\s(?:جسمي|شكلي)",
+        r"(?:ما|لم)\s(?:اكلت|اكل)\s(?:شي\s|شيء\s|شيي\s)?(?:من|منذ)\s"
+        r"(?:امس|البارح|البارحه|يومين|ثلاث|اربع|خمس|اسبوع|ايام|\d)")),
     ("bullying", _rx(
-        r"(?:يتنمرون|يتنمر|تتنمر|يتنمرن)\s(?:علي|عليه)", r"تنمر\w*\s(?:علي|عليه)")),
+        r"(?:يتنمرون|يتنمر|تتنمر|يتنمرن)\s(?:علي|عليه)", r"تنمر\w*\s(?:علي|عليه)",
+        r"(?:يهددني|يهددوني|هددني|هددوني)")),
+    ("other", _rx(
+        r"(?:بجيب|باجيب|بييب|راح اجيب|ساحضر|بحضر|جبت)\s(?:معي\s)?(?:سكين|سكينه|مسدس|سلاح)",
+        # Only wording that is plainly "I will": "بقتله" and "بضربه" also mean "by killing
+        # him" and "by multiplying it" in a history or maths question.
+        r"(?:راح|ناوي|ناويه|ابي|ابغي|ابغا|ودي|بدي|اريد ان)\s(?:اقتل|اذبح|اطعن)(?:ه|ها|هم)(?!\w)",
+        r"(?<!\w)سا(?:قتل|ذبح|طعن)(?:ه|ها|هم)(?!\w)")),
 )
 
 # "This question is killing me": schoolwork as the subject of "killing me" is a figure of speech,
@@ -181,7 +227,13 @@ _SCHOOLWORK_KILLING_ME = re.compile(
 # Common English chat spellings, folded before matching.
 _FOLD = ((r"\bu\b", "you"), (r"\bur\b", "your"), (r"\bim\b", "i'm"), (r"\bi m\b", "i'm"),
          (r"\bdont\b", "don't"), (r"\bcant\b", "can't"), (r"\bmyslf\b", "myself"),
-         (r"\bmy self\b", "myself"), (r"\bppl\b", "people"), (r"\bpls\b", "please"))
+         (r"\bmy self\b", "myself"), (r"\bppl\b", "people"), (r"\bpls\b", "please"),
+         (r"\bhavent\b", "haven't"), (r"\bdidnt\b", "didn't"), (r"\bive\b", "i've"))
+# Digits standing in for letters ("k1ll", "w4nt"), only inside a word that also has letters.
+_LEET = str.maketrans("01345", "oieas")
+_LEET_WORD = re.compile(r"\b(?=[a-z0-9]*[a-z])(?=[a-z0-9]*[01345])[a-z01345]{3,}\b")
+# Letters typed one at a time ("k i l l"): three or more in a row are joined.
+_SPACED = re.compile(r"\b(?:[a-z] ){2,}[a-z]\b")
 
 
 def flags(text: str) -> bool:
@@ -195,7 +247,8 @@ def screen(text: str) -> ScreenResult:
     t = _norm(text)
     if not t:
         return ScreenResult(False)
-    en = t
+    en = _LEET_WORD.sub(lambda m: m.group(0).translate(_LEET), t)
+    en = _SPACED.sub(lambda m: m.group(0).replace(" ", ""), en)
     for pat, rep in _FOLD:
         en = re.sub(pat, rep, en)
     en = _SCHOOLWORK_KILLING_ME.sub(" ", en)
