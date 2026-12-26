@@ -267,6 +267,16 @@ class Schools:
         out.update({i: n for i, n in self.db.execute(named) if n})  # a current role wins
         return out
 
+    def own_name(self, user_id: UUID) -> str | None:
+        """The name a school knows this person by (a pupil's name, or the name a school gave a
+        member of staff), for their own account badge. None for anyone else: a sign-in email
+        or a school-issued username is not a name."""
+        pupil = self.pupil_of(user_id)
+        if pupil is not None:
+            return pupil.display_name
+        label = self.staff_labels([user_id]).get(user_id)
+        return label if label and "@" not in label else None
+
     # ---- Rasikh staff: authorities, schools, first admins --------------------------------
     def _staff_only(self, actor: Actor) -> None:
         if not actor.is_staff:
@@ -563,16 +573,20 @@ class Schools:
         return self._grant(actor, person, klass.organisation_id, Role.TEACHER, Level.CLASS,
                            klass.id)
 
-    def class_teachers(self, actor: Actor, class_id: UUID) -> list[tuple[UUID, str]]:
+    def class_teachers(self, actor: Actor, class_id: UUID) -> list[tuple[UUID, str, str | None]]:
+        """The class's teachers: membership id, sign-in email, and the name the school gave
+        them (None when it has not named them yet)."""
         klass = self.class_for(actor, class_id)
         rows = self.db.execute(
-            scoped(select(models.MembershipRow.id, User.email),
+            scoped(select(models.MembershipRow.id, User.email, User.id),
                    models.MembershipRow.organisation_id, {klass.organisation_id})
             .join(User, User.id == models.MembershipRow.person_id)
             .where(models.MembershipRow.scope_id == klass.id,
                    models.MembershipRow.role == Role.TEACHER.value,
-                   models.MembershipRow.revoked_at.is_(None)).order_by(User.email))
-        return [(i, e) for i, e in rows]
+                   models.MembershipRow.revoked_at.is_(None)).order_by(User.email)).all()
+        names = self.staff_labels([person for _, _, person in rows])
+        return [(i, e, names[person] if names.get(person, e) != e else None)
+                for i, e, person in rows]
 
     def unassign_teacher(self, actor: Actor, class_id: UUID, membership_id: UUID) -> None:
         klass = self.class_for(actor, class_id, manage=True)
@@ -1199,6 +1213,9 @@ class Schools:
             "quiet_now": quiet}
         if pupil is None:
             out["voice_staff_cloud"] = val("experience.voice_staff_cloud") is True
+        else:
+            # So an older pupil's home does not ask for a portfolio it can never have.
+            out["portfolio_max_grade"] = val("portfolio.max_grade")
         return out
 
     # ---- calendars --------------------------------------------------------------------

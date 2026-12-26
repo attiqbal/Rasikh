@@ -419,6 +419,7 @@ def test_join_with_code_waits_for_the_teacher_and_the_sign_in_is_collected_once(
     link_and_consent(client, world, got["sign_in"]["pupil_id"])
     pupil_login(client, got["sign_in"]["username"], got["sign_in"]["secret"])
     assert client.get(f"{API}/me").json()["pupil"]["display_name"] == "Mariam A."
+    assert client.get(f"{API}/me").json()["name"] == "Mariam A."  # not the school username
 
 
 @pytest.mark.usefixtures("real_pupils")
@@ -840,12 +841,13 @@ def test_me_carries_the_display_settings_the_web_honours(
     assert exp["large_type_max_grade"] == 2 and exp["handwriting_recognition"] is True
     assert exp["quiet_hours"] == {"start": 20, "end": 7, "for": "pupil"}
     assert isinstance(exp["quiet_now"], bool) and "voice_staff_cloud" not in exp
+    assert exp["portfolio_max_grade"] == 6  # so an older pupil's home does not ask for one
     h = login(client, "admin.a@a.example.com")
     client.put(f"{API}/settings/school/{world.a}/experience.large_type_max_grade", headers=h,
                json={"value": 4})
     adult = client.get(f"{API}/me", headers=h).json()["experience"]
     assert adult["large_type_max_grade"] == 4 and adult["quiet_hours"]["for"] == "adult"
-    assert adult["voice_staff_cloud"] is False
+    assert adult["voice_staff_cloud"] is False and "portfolio_max_grade" not in adult
     pupil_login(client, p["username"], p["secret"])
     assert client.get(f"{API}/me").json()["experience"]["large_type_max_grade"] == 4
 
@@ -896,3 +898,15 @@ def test_families_and_colleagues_see_the_name_the_school_gives_a_teacher(
     assert person["name"] == "Ms Huda"
     user = session.scalar(select(User).where(User.email == body["email"]))
     assert user is not None and schools.staff_labels([user.id]) == {user.id: "Ms Huda"}
+    # The class page lists its teachers by that name (it listed sign-in emails).
+    assert client.put(f"{API}/classes/{world.class_a1}/teachers", headers=h,
+                      json={"email": "teacher2@a.example.com"}).status_code == 200
+    listed = {x["email"]: x["name"]
+              for x in client.get(f"{API}/classes/{world.class_a1}").json()["teachers"]}
+    assert listed == {body["email"]: "Ms Huda", "teacher2@a.example.com": None}
+    # Their own account badge shows that name's first letter, never the sign-in email's
+    # (audit of 26 Dec 2026). An account no school has named gets no name at all.
+    login(client, "teacher1@a.example.com")
+    assert client.get(f"{API}/me").json()["name"] == "Ms Huda"
+    login(client, "admin.a@a.example.com")
+    assert "name" not in client.get(f"{API}/me").json()

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DISCLAIMER, pageMeta } from "@/lib/site";
 import { ClosingCta, PageHero, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
-export const metadata: Metadata = pageMeta("/about", "About Rasikh: online test prep and tuition", "Rasikh is made for the student who knew it, got it wrong anyway and wants to know why. Practice, lessons and mock exams for the SAT, GRE and GMAT.");
+export const metadata: Metadata = pageMeta("/about", "About Rasikh exam prep: SAT, GRE and GMAT", "Rasikh is made for the student who knew it, got it wrong anyway and wants to know why. Practice, lessons and mock exams for the SAT, GRE and GMAT.");
 
 const moments = [
   {
@@ -33,10 +33,14 @@ const promises = [
 export default function About() {
   return (
     <SitePage current="/about">
-      <PageHero eyebrow="Why this exists" title={<>Made for the <span className="text-pulse">late-night</span> you</>}>
+      <PageHero eyebrow="About exam prep" title={<>Made for the <span className="text-pulse">late-night</span> you</>}>
         <p>
           The one with a phone in one hand, a practice question that will not make sense, and a test that feels a long way
-          off and far too close at the same time. Rasikh is built for that person.
+          off and far too close at the same time. Rasikh exam prep is built for that person.
+        </p>
+        <p className="mt-4 text-base">
+          This page is about the exam preparation courses for the SAT, the GRE and the GMAT. Rasikh for schools, the
+          learning platform for Qatar&apos;s classrooms, is on the <a href="/" className="font-medium underline underline-offset-4">front page</a>.
         </p>
       </PageHero>
 
@@ -85,7 +89,7 @@ export default function About() {
         <div className="mx-auto max-w-3xl text-center">
           <SectionTitle id="now-title" eyebrow="Where we are">Early, on purpose</SectionTitle>
           <p className="mt-8 leading-relaxed text-foreground">
-            Rasikh is open, and all the practice, lessons, videos and mocks are free. A paid plan adds a day-by-day schedule to your test date. The Digital SAT came first; the GRE and the GMAT
+            Rasikh exam prep is open, and all the practice, lessons, videos and mocks are free. A paid plan adds a day-by-day schedule to your test date. The Digital SAT came first; the GRE and the GMAT
             followed, and more exams come once each one is right. Our <a href="/packages" className="font-medium text-primary underline underline-offset-4">prices</a> and{" "}
             <a href="/legal" className="font-medium text-primary underline underline-offset-4">legal terms</a> are public.
           </p>

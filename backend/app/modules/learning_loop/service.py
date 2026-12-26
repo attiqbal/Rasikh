@@ -619,17 +619,30 @@ class LearningLoopService:
         s = self._sitting_for(pupil_id, sitting_id)
         given = {str(a.question_version_id): a for a in self.db.scalars(
             select(Answer).where(Answer.sitting_id == s.id))}
+        # A finished practice shows the pupil what they did: only the questions they answered,
+        # each marked right or not yet (they saw that feedback when they answered), and a count.
+        # A check never says right or wrong here; its results come as bands (`results`).
+        done_practice = s.kind == "practice" and s.status != "in_progress"
         questions = []
         for it in s.items:
             if "out" in it:
                 continue  # taken off by adaptive-live-v1
+            mine = given.get(it["q"])
+            if done_practice and mine is None:
+                continue  # never asked, or left unanswered: nothing to look back on
             qv = qb.get_version(self.db, UUID(it["q"]))
             if qv is not None:
                 questions.append({"question_version_id": it["q"], **qb.public_view(qv),
-                                  "answered": it["q"] in given, **_own_answer(given.get(it["q"]))})
+                                  "answered": mine is not None, **_own_answer(mine),
+                                  **({"is_correct": mine.is_correct}
+                                     if done_practice and mine is not None else {})})
         chain = self.directory.scope_chain(s.class_id)
+        summary = ({"summary": {
+            "answered": len(questions),
+            "right": sum(1 for q in questions if q.get("is_correct") is True)}}
+            if done_practice else {})
         return {"sitting_id": str(s.id), "kind": s.kind, "status": s.status,
-                "questions": questions,
+                "questions": questions, **summary,
                 # Practice adapts as the pupil goes: the screen shows one new question at a time.
                 "adaptive": s.kind == "practice" and self.setting(
                     "loop.adapt_in_session", self.directory.scope_chain(s.class_id)) is True,

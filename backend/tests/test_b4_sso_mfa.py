@@ -277,6 +277,52 @@ def test_school_setting_off_means_no_second_factor_but_parents_and_rasikh_staff_
     assert first_factor(client, "staff@rasikh.example.com")["mfa"] == "enrol"
 
 
+def _session_hours(session: Session, email: str) -> float:
+    """How long the newest sign-in of this person lasts, in hours."""
+    from app.modules.identity.models import AuthSession
+    user = session.scalar(select(User).where(User.email == email))
+    assert user is not None
+    row = session.scalars(select(AuthSession).where(AuthSession.user_id == user.id)
+                          .order_by(AuthSession.created_at.desc())).first()
+    assert row is not None
+    return (row.expires_at - row.created_at).total_seconds() / 3600
+
+
+def _cookie_seconds(client: TestClient, email: str) -> int:
+    client.cookies.clear()
+    r = client.post(f"{API}/auth/login", json={"email": email, "password": PASSWORD})
+    assert r.status_code == 200 and "csrf_token" in r.json(), r.text
+    cookie = next(c for c in r.headers.get_list("set-cookie")
+                  if c.startswith("examutor_session="))
+    return int(cookie.split("Max-Age=")[1].split(";")[0])
+
+
+def test_staff_are_signed_out_after_a_working_day_and_parents_are_not(
+        client: TestClient, world: World, session: Session) -> None:
+    """Audit of 26 Dec 2026: a member of staff stayed signed in for 30 days, so a laptop left
+    open or lost stayed inside pupils' records. Staff now get one working day unless the school
+    chooses otherwise (identity.staff_session_hours); parents keep the usual length."""
+    assert _cookie_seconds(client, "t1@a.example.com") <= 12 * 3600
+    assert 11.9 < _session_hours(session, "t1@a.example.com") < 12.1
+    assert _cookie_seconds(client, "admin.a@a.example.com") <= 12 * 3600
+    assert _cookie_seconds(client, "staff@rasikh.example.com") <= 12 * 3600
+    assert _cookie_seconds(client, "parent@home.example.com") > 29 * 86400
+    assert _session_hours(session, "parent@home.example.com") > 29 * 24
+
+    # A school may choose its own length, up to a week and never zero.
+    h = plain_login(client, "admin.a@a.example.com")
+    _set(client, h, "school", world.a, "identity.staff_session_hours", 72)
+    for bad in (0, 169, 720):
+        r = client.put(f"{S}/settings/school/{world.a}/identity.staff_session_hours", headers=h,
+                       json={"value": bad, "locked": False, "reason": "test"})
+        assert r.status_code in (400, 422), r.text
+    assert 71.9 < _cookie_seconds(client, "t1@a.example.com") / 3600 <= 72
+    # Staff of two schools: the shorter time wins (school B kept one day).
+    assert _cookie_seconds(client, "both@a.example.com") <= 12 * 3600
+    # People who see across schools never get longer than the default.
+    assert _cookie_seconds(client, "staff@rasikh.example.com") <= 12 * 3600
+
+
 @pytest.mark.usefixtures("enforced")
 def test_school_can_turn_staff_passwords_off(client: TestClient, world: World) -> None:
     h = admin_with_mfa(client, "admin.a@a.example.com")

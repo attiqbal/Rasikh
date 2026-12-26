@@ -19,7 +19,9 @@ with the platform `sub` stored only as a keyed hash; states and hand-offs expire
 
 import hashlib
 import hmac
+import ipaddress
 import secrets
+import socket
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
@@ -71,6 +73,10 @@ class HttpJwks:
         hit = self._cache.get(url)
         if hit and time.monotonic() - hit[0] < self.ttl:
             return hit[1]
+        # A school types this address. Checked again at every fetch, because a name that was
+        # public when it was registered can be pointed inside our network later.
+        if not leads_outside(urlparse(url).hostname or ""):
+            raise ValueError("the keys address does not lead to the public internet")
         resp = httpx.get(url, timeout=5.0, follow_redirects=False)
         resp.raise_for_status()
         data: Mapping[str, Any] = resp.json()
@@ -93,6 +99,54 @@ def _https(url: str, field_name: str) -> str:
     u = urlparse(url)
     if u.scheme != "https" or not u.netloc:
         raise Refused(f"{field_name} must be an https address")
+    return url
+
+
+_INSIDE_NAMES = ("localhost", ".localhost", ".local", ".internal", ".lan", ".home", ".corp")
+
+
+def _public(ip: str) -> bool:
+    try:
+        return ipaddress.ip_address(ip.split("%")[0]).is_global
+    except ValueError:
+        return False
+
+
+def named_inside(host: str) -> bool:
+    """True when the host is written as an address or a name inside a private network: a
+    number such as 10.0.0.5, 127.0.0.1, 169.254.169.254 or [::1], or a name like localhost."""
+    host = host.strip().strip("[]").rstrip(".").lower()
+    if not host:
+        return True
+    try:
+        return not ipaddress.ip_address(host).is_global
+    except ValueError:
+        pass
+    # 2130706433 or 0x7f.1 are also read as addresses by the network library.
+    if host.replace(".", "").isdigit() or host.startswith("0x"):
+        return True
+    return host == "localhost" or host.endswith(_INSIDE_NAMES[1:])
+
+
+def leads_outside(host: str,
+                  lookup: Callable[..., list[Any]] = socket.getaddrinfo) -> bool:
+    """True only when every address the name has is on the public internet. Rasikh fetches a
+    platform's keys from an address a school admin typed; without this the server could be
+    sent to read its own network (the cloud's metadata service, the database host)."""
+    if named_inside(host):
+        return False
+    try:
+        found = lookup(host.strip("[]"), 443, type=socket.SOCK_STREAM)
+    except OSError:
+        return False
+    return bool(found) and all(_public(str(a[4][0])) for a in found)
+
+
+def _outside(url: str, field_name: str) -> str:
+    """At registration only the written form is checked (no lookup: the LMS may not be live
+    yet). The lookup happens at every fetch (HttpJwks.keys)."""
+    if named_inside(urlparse(_https(url, field_name)).hostname or ""):
+        raise Refused(f"{field_name} must be an address on the public internet")
     return url
 
 
@@ -125,7 +179,7 @@ class LtiService:
                           issuer=_https(issuer, "issuer"), client_id=client_id.strip(),
                           deployment_ids=[d.strip() for d in deployment_ids],
                           auth_login_url=_https(auth_login_url, "auth_login_url"),
-                          jwks_url=_https(jwks_url, "jwks_url"), created_by=actor.person_id)
+                          jwks_url=_outside(jwks_url, "jwks_url"), created_by=actor.person_id)
         self.db.add(row)
         self.db.flush()
         return row

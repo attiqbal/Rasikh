@@ -29,6 +29,7 @@ else
   sed -e "s|^EXAMUTOR_DOMAIN=.*|EXAMUTOR_DOMAIN=$domain|" \
       -e "s|^ACME_EMAIL=.*|ACME_EMAIL=$email|" \
       -e "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 32)|" \
+      -e "s|^EXAMUTOR_MFA_ENCRYPTION_KEY=.*|EXAMUTOR_MFA_ENCRYPTION_KEY=k1:$(openssl rand -base64 32)|" \
       env.example > .env
   chmod 600 .env
   echo "Wrote deploy/.env for https://$domain (readable by root only)."

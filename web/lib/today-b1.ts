@@ -3,6 +3,7 @@
 // week is not known here. Offline or no timetable: nothing, never an error on screen.
 import { ApiError } from "@/lib/api";
 import { registerTodaySource } from "@/lib/today";
+import { askSchoolMe } from "@/lib/school-me";
 import { schoolYear } from "@/lib/schools";
 import { timetableApi } from "@/lib/timetable";
 import { lessonsToday } from "@/lib/b1-today";
@@ -13,6 +14,9 @@ registerTodaySource({
   async load() {
     if (typeof navigator !== "undefined" && !navigator.onLine) return [];
     const now = new Date();
+    // Only teachers and pupils have a week of lessons; do not ask for leaders or the welfare team.
+    const me = await askSchoolMe();
+    if (me && !me.pupil && !me.memberships.some((m) => m.role === "teacher")) return [];
     try {
       const week = await timetableApi.me(schoolYear(now));
       const lang = typeof document !== "undefined" ? document.documentElement.lang : "en";

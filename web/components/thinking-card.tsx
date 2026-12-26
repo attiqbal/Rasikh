@@ -39,11 +39,23 @@ export function ThinkingCard({ classId }: { classId: string }) {
       <div className="flex flex-col gap-6">
         <ErrorNote message={error} />
         {saved && <p role="status" className="text-sm text-heading">{saved}</p>}
-        {p.review_plan_id ? (
-          <ReviewForm data={data} onSave={(body) => run(() => thinkingApi.review(classId, p.review_plan_id as string, body), t("rasikh.thinking.reviewSaved"))} />
-        ) : p.offer_plan ? (
-          <PlanForm data={data} onSave={(body) => run(() => thinkingApi.plan(classId, body), t("rasikh.thinking.planSaved"))} />
-        ) : null}
+        {(p.review_plan_id || p.offer_plan) && (
+          // The plan and the look back are optional and long, so they stay folded until the
+          // pupil opens them. What is due for recall below is short and always shown.
+          <details className="group rounded-sm border border-border">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-3 [&::-webkit-details-marker]:hidden">
+              <span className="font-medium text-heading">{p.review_plan_id ? t("rasikh.thinking.reviewTitle") : t("rasikh.thinking.planTitle")}</span>
+              <span className="shrink-0 text-sm underline group-open:hidden">{t("rasikh.thinking.open")}</span>
+            </summary>
+            <div className="border-t border-border p-3">
+              {p.review_plan_id ? (
+                <ReviewForm data={data} onSave={(body) => run(() => thinkingApi.review(classId, p.review_plan_id as string, body), t("rasikh.thinking.reviewSaved"))} />
+              ) : (
+                <PlanForm data={data} onSave={(body) => run(() => thinkingApi.plan(classId, body), t("rasikh.thinking.planSaved"))} />
+              )}
+            </div>
+          </details>
+        )}
         {data.calibration && <CalibrationNote data={data} />}
         {data.recall && data.recall.due.length > 0 && <RecallList data={data} />}
       </div>
@@ -90,7 +102,6 @@ function PlanForm({ data, onSave }: { data: MyThinking; onSave: (b: { goal: stri
   const [note, setNote] = useState("");
   return (
     <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); onSave({ goal, strategy, ...(note.trim() ? { note } : {}) }); }}>
-      <p className="font-medium text-heading">{t("rasikh.thinking.planTitle")}</p>
       <Pick legend={t("rasikh.thinking.goalLegend")} name="goal" options={data.prompts.goals} value={goal} onChange={setGoal} />
       <Pick legend={t("rasikh.thinking.strategyLegend")} name="strategy" options={data.prompts.strategies} value={strategy} onChange={setStrategy} />
       <NoteBox data={data} value={note} onChange={setNote} />
@@ -109,7 +120,6 @@ function ReviewForm({ data, onSave }: { data: MyThinking; onSave: (b: { outcome:
   const [note, setNote] = useState("");
   return (
     <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); onSave({ outcome, ...(next ? { next } : {}), ...(note.trim() ? { note } : {}) }); }}>
-      <p className="font-medium text-heading">{t("rasikh.thinking.reviewTitle")}</p>
       <Pick legend={t("rasikh.thinking.outcomeLegend")} name="outcome" options={data.prompts.outcomes} value={outcome} onChange={setOutcome} />
       <Pick legend={t("rasikh.thinking.nextLegend")} name="next" options={data.prompts.next} value={next} onChange={setNext} />
       <NoteBox data={data} value={note} onChange={setNote} />

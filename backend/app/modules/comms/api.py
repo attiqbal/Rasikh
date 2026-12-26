@@ -148,9 +148,13 @@ class OpenIn(BaseModel):
 @router.post("/notices/{notice_id}/open")
 def open_notice(notice_id: UUID, body: OpenIn, who: Me, svc: Svc, schools: SchoolsDep,
                 clock: Clock) -> dict[str, Any]:
-    pupil = body.pupil_id
-    if pupil is None and (p := schools.pupil_of(who.user.id)) is not None:
-        pupil = p.id
+    # A pupil opens a notice as themselves, whatever the request names. Anyone else may name a
+    # pupil only if they are that pupil's parent: otherwise naming a pupil of another school
+    # would show that school's notice (found in the 26 Dec 2026 audit).
+    own = schools.pupil_of(who.user.id)
+    pupil = own.id if own is not None else body.pupil_id
+    if own is None and pupil is not None and not svc.directory.is_parent_of(who.user.id, pupil):
+        raise HTTPException(404, "Not found")
     return _call(lambda: svc.open_notice(who.user.id, notice_id, acknowledge=body.acknowledge,
                                          now=clock(), pupil_id=pupil))
 

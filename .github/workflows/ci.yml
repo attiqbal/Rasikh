@@ -63,7 +63,8 @@ jobs:
         continue-on-error: true
   e2e:
     # Real browser on a phone-sized screen against the real API and a seeded throwaway database:
-    # sign in, practise, finish a lesson, ask the tutor, flashcards, with an axe accessibility
+    # sign in, practise, finish a lesson, ask the tutor, flashcards, then a school day as a
+    # teacher, a leader, a parent and pupils of the demo school, with an axe accessibility
     # scan on every page it visits. Private-test settings (drafts served, tutor on) are for this
     # database only.
     runs-on: ubuntu-latest
@@ -96,6 +97,10 @@ jobs:
           uv sync
           uv run alembic upgrade head
           uv run python -m scripts.seed_e2e
+          # The school journeys (web/e2e/school.spec.ts) need the official standards and the
+          # invented demo school; its sign-ins land in backend/var/demo-school.json.
+          uv run python -m app.modules.standards.importer --all
+          uv run python -m scripts.seed_demo_school
           # Run the venv's uvicorn directly: a long-lived `uv run` holds uv's cache lock, and the
           # setup-uv cache prune at job end then waits on it until it times out and fails the job
           # (seen whenever the lockfile changes and the cache is rebuilt).

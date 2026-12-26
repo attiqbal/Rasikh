@@ -166,7 +166,11 @@ body:has([data-action-bar]) .tutor-dock { bottom: calc(9.5rem + env(safe-area-in
    a word too long for one line breaks instead of running off the side. */
 h1, h2, h3 { overflow-wrap: break-word; }
 @media (max-width: 480px) {
-  h1.text-5xl { font-size: clamp(2rem, 11.5vw, 3rem); hyphens: auto; }
+  /* Sized so that a long single word ("Safeguarding", "Accessibility") fits on one line of a
+     small phone instead of losing its last letter to the next line. Browsers do not hyphenate
+     capitals, so smaller type is the only thing that keeps the word whole. */
+  h1.text-5xl, h1.text-6xl { font-size: clamp(1.7rem, 8.6vw, 3rem); hyphens: auto; }
+  h1.text-4xl { font-size: clamp(1.6rem, 8vw, 2.25rem); hyphens: auto; }
 }
 
 /* Installed app (docs/product/PWA.md): full screen, so keep clear of the notch and rounded

@@ -4,7 +4,7 @@
 #   sudo deploy/deploy.sh --no-pull  deploy what is checked out now
 # Database migrations run automatically when the API starts. A backup is taken first.
 source "$(dirname "$0")/lib.sh"
-need_root; need_env; check_test_switches; warn_email_provider
+need_root; need_env; check_test_switches; warn_email_provider; warn_school_settings
 
 if [ "${1:-}" != "--no-pull" ]; then
   say "Fetching the latest code"

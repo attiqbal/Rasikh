@@ -42,6 +42,7 @@ from app.modules.identity.service import (
     IssuedSession,
     NotFound,
     NotRegistered,
+    cookie_seconds,
 )
 from app.modules.identity.sso_api import challenge_out  # b2031/B4
 from app.modules.identity.sso_service import PasswordOff, StaffSignIn  # b2031/B4
@@ -180,7 +181,7 @@ def _locale_cookie(response: Response, settings: Settings, locale: str) -> None:
 def _signed_in(response: Response, settings: Settings, issued: IssuedSession) -> dict[str, Any]:
     response.set_cookie(
         settings.session_cookie_name, issued.token, httponly=True, secure=settings.cookie_secure,
-        samesite="lax", max_age=settings.session_ttl_days * 86400, path="/",
+        samesite="lax", max_age=cookie_seconds(issued, settings), path="/",
     )
     # The account's language, once chosen, follows the person to a new device.
     if issued.user.locale:

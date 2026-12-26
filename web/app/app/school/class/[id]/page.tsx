@@ -16,6 +16,7 @@ import { TimetableWeek, subjectName } from "@/components/timetable-week";
 import { CheckInLink } from "@/components/wellbeing-checkin";
 import { ApiError } from "@/lib/api";
 import { attendanceApi, b1Code, timetableApi, type Overview, type Subject } from "@/lib/timetable";
+import { gradeYear } from "@/lib/grade";
 
 export default function ClassOverview({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -64,7 +65,7 @@ export default function ClassOverview({ params }: { params: Promise<{ id: string
       <div>
         <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{k.name}</h1>
         <p className="mt-2 text-muted-foreground">
-          {t("school.gradeYear", { grade: k.grade, year: k.academic_year })} · {t("b1.overview.pupils", { count: data.pupils })}
+          {gradeYear(t, k.grade, k.academic_year)} · {t("b1.overview.pupils", { count: data.pupils })}
         </p>
       </div>
       <LinkTiles label={k.name} tiles={ways}><CheckInLink cls={id} /></LinkTiles>

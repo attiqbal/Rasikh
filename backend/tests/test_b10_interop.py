@@ -349,6 +349,41 @@ def test_unlinked_launch_links_after_the_person_signs_in(world: World, lti: Lti)
         LtiUserLink.subject == "new")) == world.teacher.id
 
 
+INSIDE = ["https://127.0.0.1/jwks", "https://10.0.0.5/keys", "https://169.254.169.254/latest",
+          "https://[::1]/jwks", "https://192.168.1.10:8443/k", "https://localhost/jwks",
+          "https://db.internal/jwks", "https://2130706433/jwks", "https://0x7f.1/jwks",
+          "https://[fd00::1]/jwks", "https://[::ffff:10.0.0.1]/jwks", "https://printer.local/k"]
+
+
+def test_lti_keys_address_must_be_on_the_public_internet(world: World, lti: Lti) -> None:
+    """The server fetches the platform's keys from an address a school admin types. It must
+    never be sent to read its own network (the cloud's metadata service, the database)."""
+    from app.modules.interop.lti import HttpJwks, leads_outside, named_inside
+    for n, url in enumerate(INSIDE):
+        with pytest.raises(Refused, match="public internet"):
+            lti.svc.register_platform(_actor(world, world.admin), world.school, name="x",
+                                      issuer=f"https://lms{n}.example.com", client_id="c",
+                                      deployment_ids=["d"], auth_login_url=f"{ISS}/a",
+                                      jwks_url=url)
+    assert not named_inside("lms.school.qa") and not named_inside("8.8.8.8")
+
+    def dns(answers: list[str]) -> Any:
+        return lambda *a, **k: [(2, 1, 6, "", (ip, 443)) for ip in answers]
+
+    assert leads_outside("lms.school.qa", dns(["8.8.8.8"]))
+    # A public-looking name that points inside, now or later (checked at every fetch).
+    assert not leads_outside("lms.school.qa", dns(["10.1.2.3"]))
+    assert not leads_outside("lms.school.qa", dns(["8.8.8.8", "127.0.0.1"]))
+    assert not leads_outside("lms.school.qa", dns(["fe80::1%eth0"]))
+    assert not leads_outside("lms.school.qa", dns([]))
+
+    def no_such_name(*a: Any, **k: Any) -> Any:
+        raise OSError("no such host")
+    assert not leads_outside("lms.school.qa", no_such_name)
+    with pytest.raises(ValueError, match="public internet"):
+        HttpJwks().keys("https://127.0.0.1/jwks")  # refused before any request is made
+
+
 def test_lti_follows_the_setting_and_https(world: World, lti: Lti) -> None:
     with pytest.raises(Refused):
         lti.svc.register_platform(_actor(world, world.admin), world.school, name="x",

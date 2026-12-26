@@ -10,6 +10,7 @@ import { TextArea, Tick, useWhen } from "@/components/ui/page";
 import { useT } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/api";
 import { schoolsApi, type ClassDetail, type SignIn } from "@/lib/schools";
+import { gradeYear } from "@/lib/grade";
 
 export default function ClassPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -39,7 +40,7 @@ export default function ClassPage({ params }: { params: Promise<{ id: string }> 
       <Link href="/app/school" className="w-fit text-sm underline">{t("school.backToSchool")}</Link>
       <div>
         <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{klass.name}</h1>
-        <p className="mt-2 text-muted-foreground">{t("school.gradeYear", { grade: klass.grade, year: klass.academic_year })}</p>
+        <p className="mt-2 text-muted-foreground">{gradeYear(t, klass.grade, klass.academic_year)}</p>
         <Link href={`/app/school/class/${id}/learning`} className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary underline">{t("rasikh.teacher.openLearning")}</Link>
       </div>
       <ErrorNote message={error} />
@@ -215,7 +216,11 @@ function Teachers({ klass, onChange }: { klass: ClassDetail; onChange: () => Pro
       <ul className="flex flex-col gap-1">
         {klass.teachers.map((m) => (
           <li key={m.membership_id} className="flex min-h-11 items-center justify-between gap-3">
-            <span className="break-all">{m.email}</span>
+            {/* The name the school gave the teacher; the sign-in email only where there is no name yet, or for whoever manages the class. */}
+            <span className="flex min-w-0 flex-col">
+              <span>{m.name ?? <span className="break-all" dir="ltr">{m.email}</span>}</span>
+              {m.name && klass.can_manage && <span className="break-all text-sm text-muted-foreground" dir="ltr">{m.email}</span>}
+            </span>
             {klass.can_manage && (
               <button type="button" className="min-h-11 text-sm underline" onClick={async () => { await schoolsApi.unassignTeacher(klass.id, m.membership_id); await onChange(); }}>
                 {t("school.remove")}

@@ -149,7 +149,8 @@ def _pupil_session(fn: Any, response: Response, settings: Settings,
                                   "message": "Ask your teacher for new pictures."}) from exc
     except WrongPictures as exc:
         raise HTTPException(401, {"error": "wrong", "message": "Try again."}) from exc
-    return set_session_cookie(response, settings, identity.start_session(user))
+    return set_session_cookie(response, settings,
+                              identity.start_session(user, shared_device=True))
 
 
 @router.post("/auth/class-device/pictures",

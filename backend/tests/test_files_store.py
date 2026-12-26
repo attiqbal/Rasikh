@@ -129,3 +129,125 @@ def test_s3_requests_are_sigv4_signed() -> None:
     auth = seen[0].headers["authorization"]
     assert auth.startswith("AWS4-HMAC-SHA256 Credential=GOOGKEY/")
     assert "/me-central1/s3/aws4_request" in auth and "authorization" not in auth.lower()[30:]
+
+
+# ---- audit of 26 Dec 2026: a file must be what it says it is --------------------------------
+
+HONEST = [
+    ("application/pdf", b"%PDF-1.7\n"), ("image/png", b"\x89PNG\r\n\x1a\n"),
+    ("image/jpeg", b"\xff\xd8\xff\xe0"), ("image/gif", b"GIF89a"),
+    ("image/webp", b"RIFF\x24\x00\x00\x00WEBPVP8 "), ("image/heic", b"\x00\x00\x00\x18ftypheic"),
+    ("application/zip", b"PK\x03\x04rest"), ("application/msword", b"\xd0\xcf\x11\xe0\xa1\xb1"),
+    ("application/vnd.openxmlformats-officedocument.wordprocessingml.document", b"PK\x03\x04"),
+    ("audio/webm", b"\x1a\x45\xdf\xa3voice"), ("audio/mpeg", b"ID3\x04"),
+    ("video/mp4", b"\x00\x00\x00\x20ftypisom"), ("text/plain", b"<p>pupils write code</p>"),
+    ("text/csv", b"name,class\n"), (INK_TYPE, b'{"strokes": []}'),
+    (LESSON_PACK_TYPE, b"<!doctype html><title>pack</title>"),
+]
+DISGUISED = [
+    ("image/png", b"<html><script>alert(1)</script></html>"),
+    ("image/jpeg", b"MZ\x90\x00\x03"), ("application/pdf", b"PK\x03\x04"),
+    ("image/gif", b"\x7fELF\x02\x01"), ("image/webp", b"RIFF\x24\x00\x00\x00WAVEfmt "),
+    ("application/zip", b"%PDF-1.7"), ("image/heic", b"<svg onload=alert(1)>"),
+    ("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", b"MZ\x90\x00"),
+    ("application/vnd.ms-excel", b"PK\x03\x04"),
+    ("audio/webm", b"<!doctype html><script>"), ("audio/mpeg", b"MZ\x90\x00"),
+    ("video/mp4", b"\n  <svg xmlns='http://www.w3.org/2000/svg'>"), ("video/webm", b"#!/bin/sh\n"),
+    ("audio/wav", b"\x7fELF"),
+]
+
+
+def test_a_file_must_begin_like_the_kind_it_claims(session: Session, tmp_path: Path) -> None:
+    org = _org(session)
+    store = DbFileStore(session, LocalDisk(str(tmp_path)))
+    for ctype, data in HONEST:
+        f = store.put(organisation_id=org, owner_id=None, filename="f", content_type=ctype,
+                      data=data, scope=FileScope.CLASS, purpose="b2.resource")
+        assert f.content_type == ctype
+    for ctype, data in DISGUISED:
+        with pytest.raises(FileError, match="not the kind it says"):
+            store.put(organisation_id=org, owner_id=None, filename="holiday.png",
+                      content_type=ctype, data=data, scope=FileScope.CLASS,
+                      purpose="b2.resource")
+    # Nothing refused was written.
+    assert len(list(tmp_path.rglob("*"))) == len(HONEST) + 1  # the files and the school's folder
+
+
+def test_the_test_store_keeps_the_same_rule() -> None:
+    from app.modules.contracts.testing import FakeFileStore
+    fake = FakeFileStore()
+    with pytest.raises(FileError):
+        fake.put(organisation_id=uuid.uuid4(), owner_id=None, filename="x.png",
+                 content_type="image/png", data=b"<html>", scope=FileScope.CLASS,
+                 purpose="b2.resource")
+
+
+class _Clamd:
+    """A stand-in for the ClamAV daemon: reads INSTREAM chunks and answers as clamd does."""
+
+    def __init__(self, reply: bytes) -> None:
+        import socket
+        import threading
+        self.reply, self.seen = reply, b""
+        self.sock = socket.socket()
+        self.sock.bind(("127.0.0.1", 0))
+        self.sock.listen(1)
+        self.port = self.sock.getsockname()[1]
+        self.thread = threading.Thread(target=self._serve, daemon=True)
+        self.thread.start()
+
+    def _read(self, conn: object, n: int) -> bytes:
+        out = b""
+        while len(out) < n:
+            got = conn.recv(n - len(out))  # type: ignore[attr-defined]
+            if not got:
+                break
+            out += got
+        return out
+
+    def _serve(self) -> None:
+        import struct
+        conn, _ = self.sock.accept()
+        with conn:
+            assert self._read(conn, 10) == b"zINSTREAM\0"
+            while True:
+                (size,) = struct.unpack("!I", self._read(conn, 4))
+                if size == 0:
+                    break
+                self.seen += self._read(conn, size)
+            conn.sendall(self.reply)
+        self.sock.close()
+
+
+def test_virus_check_when_a_scanner_is_named(session: Session, tmp_path: Path) -> None:
+    from app.modules.files.scan import ClamdScanner, build_scanner
+    org = _org(session)
+    big = b"%PDF-1.7 " + b"x" * 200_000  # more than one chunk
+
+    def put(scan: ClamdScanner) -> None:
+        DbFileStore(session, LocalDisk(str(tmp_path)), scan).put(
+            organisation_id=org, owner_id=None, filename="w.pdf",
+            content_type="application/pdf", data=big, scope=FileScope.CLASS,
+            purpose="b2.resource")
+
+    clean = _Clamd(b"stream: OK\0")
+    put(ClamdScanner("127.0.0.1", clean.port))
+    clean.thread.join(5)
+    assert clean.seen == big, "every byte reaches the scanner"
+
+    infected = _Clamd(b"stream: Win.Test.EICAR_HDB-1 FOUND\0")
+    with pytest.raises(FileError, match="did not pass the virus check"):
+        put(ClamdScanner("127.0.0.1", infected.port))
+
+    # The scanner is switched on but silent, or answers something else: refuse, never wave through.
+    with pytest.raises(FileError, match="could not be checked"):
+        put(ClamdScanner("127.0.0.1", 1, timeout=1))
+    loading = _Clamd(b"INSTREAM size limit exceeded. ERROR\0")
+    with pytest.raises(FileError, match="could not be checked"):
+        put(ClamdScanner("127.0.0.1", loading.port))
+    assert len([p for p in tmp_path.rglob("*") if p.is_file()]) == 1, "only the clean file is kept"
+
+    assert build_scanner(Settings()) is None, "off unless the server names a scanner"
+    named = build_scanner(Settings(files_scan_clamd="clamav:3310"))
+    assert isinstance(named, ClamdScanner) and (named.host, named.port) == ("clamav", 3310)
+    assert build_scanner(Settings(files_scan_clamd="clamav")).port == 3310  # type: ignore[union-attr]

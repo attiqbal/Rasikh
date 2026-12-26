@@ -96,8 +96,16 @@ def test_family_flows_over_http(world: World, client: TestClient, session: Sessi
     h = _pupil_login(client, w, child)  # type: ignore[arg-type]
     assert [n["id"] for n in client.get(f"{API}/me/notices", headers=h).json()] == [notice]
     assert client.get(f"{API}/threads/{thread}", headers=h).status_code == 404
+    # A pupil opens a notice as themselves, whatever pupil the request names.
+    r = client.post(f"{API}/notices/{notice}/open", headers=h,
+                    json={"pupil_id": str(w.pupils[1])})
+    assert r.status_code == 200, r.text
     o = _staff_login(client, session, w.outsider)
     assert client.get(f"{API}/threads/{thread}", headers=o).status_code == 404
+    # Naming a pupil of this school does not let an outsider open its notice (26 Dec 2026 audit:
+    # it used to return the notice and count a read). Only the pupil or their parent may.
+    r = client.post(f"{API}/notices/{notice}/open", headers=o, json={"pupil_id": str(child)})
+    assert r.status_code == 404, r.text
     assert client.get(f"{API}/classes/{base.CLASS}/weekly", headers=o).status_code == 404
     assert client.get(f"{API}/notices/{uuid.uuid4()}/reach", headers=o).status_code == 404
 

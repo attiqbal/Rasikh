@@ -13,6 +13,8 @@ export type ConsentStatus = "not_needed" | "pending" | "given" | "withdrawn";
 export type ClassRef = { id: string; name: string; grade: number };
 export type SchoolsMe = {
   rasikh_staff: boolean;
+  /** The name a school knows this person by (a pupil, or staff the school has named). Never an email or username. */
+  name?: string;
   memberships: Membership[];
   pupil?: { id: string; display_name: string; grade: number; organisation_id: string; ai_help: boolean; classes: ClassRef[] };
   children: { id: string; display_name: string; grade: number; organisation_id: string; consent_status: ConsentStatus; classes: ClassRef[] }[];
@@ -23,6 +25,8 @@ export type Experience = {
   large_type_max_grade: number;
   handwriting_recognition: boolean;
   voice_staff_cloud?: boolean;
+  /** Pupils only: the highest grade that keeps a portfolio at this school. */
+  portfolio_max_grade?: number;
   quiet_hours: { start: number; end: number; for: "pupil" | "adult" };
   quiet_now: boolean;
 };
@@ -47,7 +51,7 @@ export type SchoolClass = { id: string; organisation_id: string; name: string; g
 export type Staff = { membership_id: string; email: string; name?: string | null; role: string; scope_level: string };
 export type ClassDetail = SchoolClass & {
   can_manage: boolean;
-  teachers: { membership_id: string; email: string }[];
+  teachers: { membership_id: string; email: string; name?: string | null }[];
   pupils: { id: string; display_name: string; username: string; generated: boolean; consent_status: ConsentStatus }[];
   join_requests: { id: string; display_name: string; created_at: string }[];
 };

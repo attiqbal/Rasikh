@@ -14,6 +14,7 @@ import { ApiError } from "@/lib/api";
 import { camel } from "@/lib/rasikh";
 import { staffRows } from "@/lib/school-nav";
 import { schoolYear, schoolsApi, staffSchools, type AuthoritySchool, type School, type SchoolClass, type SchoolsMe, type Staff } from "@/lib/schools";
+import { gradeYear } from "@/lib/grade";
 
 export default function SchoolHome() {
   const t = useT();
@@ -158,7 +159,7 @@ function SchoolPanel({ orgId }: { orgId: string }) {
         <p className="text-muted-foreground">{leads ? t("school.noClassesYet") : t("school.noClassesAssigned")}</p>
       ) : (
         <LinkTiles label={leads ? t("school.allClasses") : t("school.myClasses")} tiles={classes.map((c) => ({
-          href: `/app/school/class/${c.id}`, label: c.name, icon: Users, note: t("school.gradeYear", { grade: c.grade, year: c.academic_year }),
+          href: `/app/school/class/${c.id}`, label: c.name, icon: Users, note: gradeYear(t, c.grade, c.academic_year),
         }))} />
       )}
       {isAdmin && (

@@ -21,7 +21,8 @@ from sqlalchemy.orm import Session
 from app.api.deps import Principal, check_origin, current_principal, get_db, get_identity
 from app.config import Settings, get_settings
 from app.modules.identity.models import User
-from app.modules.identity.service import IdentityService
+from app.modules.identity.service import IdentityService, cookie_seconds
+from app.modules.identity.sso_service import StaffSignIn
 from app.modules.interop import access as acc
 from app.modules.interop import case
 from app.modules.interop.agents import SCOPES, AgentDenied, AgentService
@@ -259,10 +260,11 @@ class HandoffIn(BaseModel):
 
 def _signed_in(response: Response, settings: Settings, identity: IdentityService,
                user: User, path: str) -> dict[str, Any]:
-    issued = identity.start_session(user)
+    # Staff arriving from the school's LMS get the same sign-in length as at the front door.
+    issued = StaffSignIn(identity.db, identity, settings).start(user)
     response.set_cookie(settings.session_cookie_name, issued.token, httponly=True,
                         secure=settings.cookie_secure, samesite="lax",
-                        max_age=settings.session_ttl_days * 86400, path="/")
+                        max_age=cookie_seconds(issued, settings), path="/")
     return {"status": "signed_in", "csrf_token": issued.csrf, "path": path,
             "user": {"id": str(user.id), "role": user.role, "locale": user.locale}}
 

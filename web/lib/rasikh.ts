@@ -26,8 +26,10 @@ export type Question = {
 // `answered` and `adaptive` (practice that picks each next question from the answers so far,
 // adaptive-live-v1) were added 21 Dec 2026; older servers leave them out.
 export type SittingView = {
-  sitting_id: string; kind: string; status: string; questions: (Question & { answered?: boolean; answer?: string; revision?: number })[];
-  ask_confidence: boolean; adaptive?: boolean;
+  sitting_id: string; kind: string; status: string;
+  // `is_correct` and `summary` come only with a finished practice: what the pupil answered and how it went.
+  questions: (Question & { answered?: boolean; answer?: string; revision?: number; is_correct?: boolean | null })[];
+  ask_confidence: boolean; adaptive?: boolean; summary?: { answered: number; right: number };
 };
 export type Saved = {
   question_version_id: string; revision: number; is_correct: boolean | null;

@@ -13,7 +13,9 @@ branch_labels = None
 depends_on = None
 
 T = 'ai_gateway_interactions'
-CK = op.f('ck_ai_gateway_interactions_mode')
+# conv() is what op.f() returns. Called here, op.f() needs a running migration, which made
+# `alembic heads` and `alembic history` fail while they were only reading this file.
+CK = sa.sql.naming.conv('ck_ai_gateway_interactions_mode')
 
 
 def upgrade() -> None:

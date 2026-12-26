@@ -53,6 +53,7 @@ from app.modules.policy.catalogue_b4 import (
     SSO_COUNTS_AS_MFA,
     STAFF_MFA_REQUIRED,
     STAFF_PASSWORD_SIGN_IN,
+    STAFF_SESSION_HOURS,
 )
 from app.modules.policy.registry import SettingDef
 from app.modules.schools.access import STAFF_ROLES
@@ -156,6 +157,21 @@ class StaffSignIn:
         return all(v is True for v in self._school_values(STAFF_PASSWORD_SIGN_IN,
                                                           self.staff_schools(user.id)))
 
+    def session_lifetime(self, user: User) -> timedelta | None:
+        """How long this person's sign-in lasts. Staff get the shortest time any of their
+        schools has set (identity.staff_session_hours, one working day unless a school
+        chooses otherwise); people who see across schools never get longer than the default.
+        Parents and learners keep the usual length (None)."""
+        hours = [int(str(v)) for v in self._school_values(STAFF_SESSION_HOURS,
+                                                          self.staff_schools(user.id))]
+        if self._sees_across_schools(user):
+            hours.append(int(str(STAFF_SESSION_HOURS.default)))
+        return timedelta(hours=min(hours)) if hours else None
+
+    def start(self, user: User) -> IssuedSession:
+        """Every staff sign-in ends here, so the school's sign-in length always applies."""
+        return self.identity.start_session(user, lifetime=self.session_lifetime(user))
+
     # ---- first factor -> session or challenge -------------------------------------------
     def password_sign_in(self, email: str, password: str) -> SignInOutcome:
         user = self.identity.check_password(email, password)
@@ -174,12 +190,12 @@ class StaffSignIn:
         if (via in ("microsoft", "google") and self._sso_counts_as_mfa(user)) or (
                 via == national_id.PROVIDER
                 and self._all_schools(user, NATIONAL_ID_COUNTS_AS_MFA)):
-            return SignInOutcome(session=self.identity.start_session(user))
+            return SignInOutcome(session=self.start(user))
         if self._has_second_factor(user.id):
             return SignInOutcome(challenge=self._challenge(user, "verify", via))
         if self.mfa_required(user):
             return SignInOutcome(challenge=self._challenge(user, "enrol", via))
-        return SignInOutcome(session=self.identity.start_session(user))
+        return SignInOutcome(session=self.start(user))
 
     def gate(self, issued: IssuedSession, via: str) -> Challenge | None:
         """For a sign-in path that already made a session (Continue with Google, built for
@@ -260,7 +276,7 @@ class StaffSignIn:
             self._failed(row)
             raise AuthError
         row.used_at = now()
-        return self.identity.start_session(user)
+        return self.start(user)
 
     def _begin(self, user: User) -> Enrolment:
         key_id, key = self._key()
@@ -311,7 +327,7 @@ class StaffSignIn:
             self._failed(row)
             raise AuthError
         row.used_at = now()
-        return Confirmed(codes, self.identity.start_session(user))
+        return Confirmed(codes, self.start(user))
 
     # ---- signed in: manage your own authenticator ---------------------------------------
     def status(self, user: User) -> dict[str, object]:

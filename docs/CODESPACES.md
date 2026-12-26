@@ -81,6 +81,12 @@ cd web && npm run typecheck && npm run build
 Browser checks: with the app running, open a second terminal and run `cd web && npm run e2e`.
 They reuse the running app and the test account. Chromium is already in the image.
 
+The school journeys (`web/e2e/school.spec.ts`: a teacher, a leader, a parent and pupils) need
+the demo school. Make it once with
+`cd backend && uv run python -m app.modules.standards.importer --all && uv run python -m scripts.seed_demo_school`;
+without it those tests skip. It is invented data, and the script refuses any database that is
+not a development one.
+
 ## How the setup is built
 
 | File | Runs | Does |

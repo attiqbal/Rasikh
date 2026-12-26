@@ -26,9 +26,11 @@ from app.modules.contracts.files import (
     FileScope,
     StoredFile,
     allowed_type,
+    check_content,
 )
 from app.modules.files.backends import BlobBackend, build_backend, download_link, link_key
 from app.modules.files.models import StoredObject
+from app.modules.files.scan import Scanner, build_scanner
 
 PURPOSE_RE = re.compile(r"^[a-z0-9]+\.[a-z0-9_]+$")
 MAX_SIGNED_URL_SECONDS = 3600
@@ -37,6 +39,11 @@ MAX_SIGNED_URL_SECONDS = 3600
 @lru_cache
 def backend() -> BlobBackend:
     return build_backend(get_settings())
+
+
+@lru_cache
+def scanner() -> Scanner | None:
+    return build_scanner(get_settings())
 
 
 def clean_filename(name: str) -> str:
@@ -57,9 +64,11 @@ def _out(row: StoredObject) -> StoredFile:
 
 
 class DbFileStore:
-    def __init__(self, db: Session, blobs: BlobBackend | None = None) -> None:
+    def __init__(self, db: Session, blobs: BlobBackend | None = None,
+                 scan: Scanner | None = None) -> None:
         self.db = db
         self.blobs = blobs or backend()
+        self.scan = scan or scanner()
 
     def _row(self, file_id: uuid.UUID, organisation_id: uuid.UUID) -> StoredObject:
         row = self.db.get(StoredObject, file_id)
@@ -76,6 +85,7 @@ class DbFileStore:
         if len(data) > MAX_BYTES:
             raise FileError("file too large")
         ctype = allowed_type(content_type)
+        check_content(ctype, data)
         if not PURPOSE_RE.match(purpose):
             raise FileError("purpose must look like 'b3.submission'")
         if retention_days is not None and retention_days < 1:
@@ -84,6 +94,8 @@ class DbFileStore:
         if replaces is not None:
             previous = self._row(replaces, organisation_id)
             version = previous.version + 1
+        if (virus_check := self.scan) is not None:
+            virus_check.check(data)
         file_id = uuid.uuid4()
         key = f"{organisation_id}/{file_id}"
         self.blobs.write(key, data, ctype)

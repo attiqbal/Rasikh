@@ -67,7 +67,9 @@ def test_names_notices_and_the_pupils_own_portfolio(
     t = _staff_login(client, session, w.teacher)
     r = client.post(f"{API}/threads", headers=_idem(t), json={
         "pupil_id": str(child), "other_id": str(w.parent), "topic": "Reading", "body": "Well done"})
-    assert r.status_code == 201 and r.json()["pupil_name"] and r.json()["parent_label"]
+    assert r.status_code == 201 and r.json()["pupil_name"]
+    # The parent's sign-in email is not a name: staff see "their parent" (audit of 26 Dec 2026).
+    assert r.json()["parent_label"] is None and r.json()["staff_label"]
     client.post(f"{API}/notices", headers=_idem(t), json={
         "organisation_id": str(base.SCHOOL), "class_id": str(base.CLASS), "audience": "families",
         "title_en": "Trip", "body_en": "Thursday"})
