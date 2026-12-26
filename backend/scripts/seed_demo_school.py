@@ -23,6 +23,7 @@ import re
 import uuid
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 from fastapi.testclient import TestClient
@@ -652,7 +653,10 @@ def main() -> None:
     demo_settings = get_settings().model_copy(update={"staff_mfa_enforced": False})
     app.dependency_overrides[get_settings] = lambda: demo_settings
     out = Demo(args.seed, args.names).run()
-    with open(args.out, "w", encoding="utf-8") as f:
+    # backend/var is git-ignored, so on a fresh checkout (CI, a new Codespace) it is not there yet.
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     # The national and regional view is empty without figures. Add the synthetic ones (fictional
     # schools, generated results, labelled as such on every screen) so that view can be shown too.
