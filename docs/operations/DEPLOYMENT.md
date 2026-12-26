@@ -90,7 +90,7 @@ up. `deploy/.env` stays root-only on purpose.
 ### 4. Deploy
 
 ```bash
-sudo deploy/deploy.sh --no-pull && sudo deploy/account.sh create attiqbal@gmail.com Atif 18+
+sudo deploy/deploy.sh --no-pull && sudo deploy/account.sh create you@example.com Atif 18+
 ```
 
 The first build takes about 10 minutes on 1 core. Open `https://<public-ip>.sslip.io`, then sign in to Examutor with the email and the password
