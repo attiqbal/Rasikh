@@ -46,7 +46,10 @@ export default function PupilHome() {
       </h1>
       <CheckInCard />
       {me.pupil.classes.length === 0 && <p className="text-muted-foreground">{t("rasikh.pupil.noClasses")}</p>}
-      {me.pupil.classes.map((c) => <ClassWork key={c.id} classId={c.id} name={c.name} grade={c.grade} />)}
+      {me.pupil.classes.map((c) => (
+        <ClassWork key={c.id} classId={c.id} name={c.name} grade={c.grade}
+          portfolioTo={me.experience?.portfolio_max_grade ?? 12} />
+      ))}
       <LinkTiles label={t("screens.moreLinks")} tiles={[
         { href: "/app/timetable", label: t("b1.me.pupilLink"), icon: CalendarDays },
         { href: "/app/notices", label: t("b5.notices.title"), icon: Bell },
@@ -58,7 +61,7 @@ export default function PupilHome() {
   );
 }
 
-function ClassWork({ classId, name, grade }: { classId: string; name: string; grade: number }) {
+function ClassWork({ classId, name, grade, portfolioTo }: { classId: string; name: string; grade: number; portfolioTo: number }) {
   const t = useT();
   const locale = useLocale();
   const subjectName = useSubjectName();
@@ -69,7 +72,10 @@ function ClassWork({ classId, name, grade }: { classId: string; name: string; gr
   const [profile, setProfile] = useState<OwnProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [portfolio, setPortfolio] = useState(false); // younger grades, and only where the school keeps one
-  useEffect(() => { portfolioApi.list(classId, null).then(() => setPortfolio(true), () => setPortfolio(false)); }, [classId]);
+  useEffect(() => {
+    if (grade > portfolioTo) { setPortfolio(false); return; }
+    portfolioApi.list(classId, null).then(() => setPortfolio(true), () => setPortfolio(false));
+  }, [classId, grade, portfolioTo]);
   useEffect(() => {
     latestWork(loopApi.mine(classId, subject)).then(setWork, () => setError(t("rasikh.loadFailed")));
     latestProfile(profileApi.mine(classId, subject)).then(setProfile, () => setProfile(null));
@@ -125,8 +131,13 @@ function ClassWork({ classId, name, grade }: { classId: string; name: string; gr
         )}
       </Card>
 
+      {/* What is due comes straight after what is open now; study aids and looking back follow. */}
+      <LiveJoin classId={classId} />
+      <div id="work" className="flex scroll-mt-24 flex-col gap-4"><PupilAssignments classId={classId} /></div>
+
       <SubjectPicker value={subject} onChange={setSubject} />
-      {work && work.focus.length > 0 && (
+      {/* The study card below repeats this week's focus, so show it alone only when there is no study card. */}
+      {work && work.focus.length > 0 && !profile && (
         <Card>
           <h3 className="mb-3 font-semibold text-heading">{t("rasikh.pupil.focusTitle")}</h3>
           <ul className="flex flex-col gap-2">
@@ -145,10 +156,6 @@ function ClassWork({ classId, name, grade }: { classId: string; name: string; gr
       <PupilLessonsCard classId={classId} />
       <LettersCard classId={classId} />
       <ClassNotebooks classId={classId} canCreate={false} hideWhenEmpty />
-      {/* b2031 B3: assignments, feedback and knowledge map */}
-      <LiveJoin classId={classId} />
-      <div id="work" className="flex scroll-mt-24 flex-col gap-4"><PupilAssignments classId={classId} /></div>
-
       <ThinkingCard classId={classId} />
 
     </section>

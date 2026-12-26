@@ -11,16 +11,20 @@ export function forgetSchoolMe() {
   asked = null;
 }
 
+/** The one shared answer: who this person is at school. null when the server cannot say. */
+export function askSchoolMe(): Promise<SchoolsMe | null> {
+  return asked ??= schoolsApi.me().catch(() => {
+    asked = null; // try again on the next screen
+    return null;
+  });
+}
+
 /** undefined while asking, null when the server cannot say. */
 export function useSchoolMe(): SchoolsMe | null | undefined {
   const [me, setMe] = useState<SchoolsMe | null | undefined>(undefined);
   useEffect(() => {
     let live = true;
-    asked ??= schoolsApi.me().catch(() => {
-      asked = null; // try again on the next screen
-      return null;
-    });
-    void asked.then((m) => { if (live) setMe(m); });
+    void askSchoolMe().then((m) => { if (live) setMe(m); });
     return () => { live = false; };
   }, []);
   return me;

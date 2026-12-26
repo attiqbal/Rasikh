@@ -430,7 +430,7 @@ def test_voice_feedback_and_pdppl_erase_remove_rows_and_files(b3: B3, session: S
     me = w.pupils[0]
     user = session.scalar(text("select user_id from schools_pupils where id = :p"), {"p": me})
     s = b3.asg.attach_file(me, user, a, filename="p.png", content_type="image/png",
-                           data=b"png", now=NOW)
+                           data=b"\x89PNG\r\n\x1a\npng", now=NOW)
     b3.asg.save_draft(me, a, text="x", now=NOW)
     b3.asg.submit(me, a, NOW)
     f = b3.asg.give_feedback(w.teacher, a, me, next_steps=STEPS[:1], points=6, now=NOW)

@@ -8,6 +8,7 @@ import { useT } from "@/components/i18n-provider";
 import { get } from "@/lib/api";
 import { schoolYear } from "@/lib/schools";
 import { isLoopSubject, LOOP_SUBJECTS, mostTaught, type LoopSubject } from "@/lib/subjects";
+import { askSchoolMe } from "@/lib/school-me";
 import { timetableApi } from "@/lib/timetable";
 
 const KEY = "rasikh.subject";
@@ -18,6 +19,10 @@ function startSubject(): Promise<LoopSubject> {
   return start ??= (async () => {
     const { subject } = await get<{ subject: string | null }>("/loop/start-subject");
     if (isLoopSubject(subject)) return subject;
+    // Only a teacher has a week of their own lessons to judge by. Asking for everyone else
+    // (leaders, the welfare team, parents) was a request that could only answer "not found".
+    const me = await askSchoolMe();
+    if (!me?.memberships.some((m) => m.role === "teacher")) return "arabic";
     const week = await timetableApi.me(schoolYear());
     return week.role === "teacher" ? mostTaught(week.lessons.map((l) => l.subject.code)) ?? "arabic" : "arabic";
   })().catch((): LoopSubject => { start = null; return "arabic"; });

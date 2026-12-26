@@ -2308,7 +2308,18 @@
       "right": "Right!",
       "saved": "Saved",
       "typeAnswer": "Your answer (a number)",
-      "saveAnswer": "Save answer"
+      "saveAnswer": "Save answer",
+      "finishedTitle": "Practice finished",
+      "finishedSummary": "You got {right} of {answered} right. Practice is for learning: it is never a test result.",
+      "finishedNone": "You finished before answering a question. Start again whenever you are ready.",
+      "yourAnswers": "What you answered",
+      "confirmFinish": "Finish practice now? You can start another one any time.",
+      "confirmHandIn": "Hand it in now? You cannot change your answers after that.",
+      "confirmHandInOpen": "{n} of the questions have no answer yet. Hand it in anyway? You cannot change your answers after that.",
+      "yesFinish": "Yes, finish",
+      "yesHandIn": "Yes, hand it in",
+      "keepGoing": "Keep going",
+      "notYetShort": "Not yet."
     },
     "teacher": {
       "approveFocus": "Use this focus",
@@ -2415,7 +2426,8 @@
       "markDone": "Done",
       "markSkipped": "Skipped",
       "parentTitle": "Thinking about learning",
-      "parentSummary": "Made {plans} plans before practice; said their plan helped {helped} times."
+      "parentSummary": "Made {plans} plans before practice; said their plan helped {helped} times.",
+      "open": "Open"
     },
     "outline": {
       "reteach": "Ten minutes to teach it again: show one worked example and say each step aloud. Do the next one together. Pupils try one alone while you watch, then each explains one step.",
@@ -3752,7 +3764,10 @@
       "voice": "Your teacher left a voice note.",
       "stepAnswer": "Your answer to next step {n}",
       "send": "Send",
-      "pointsAfterSteps": "Your points show once you have answered the next steps."
+      "pointsAfterSteps": "Your points show once you have answered the next steps.",
+      "begin": "Start my answer",
+      "carryOn": "Carry on with my answer",
+      "putAway": "Close for now"
     },
     "map": {
       "title": "My knowledge map",
@@ -4078,7 +4093,8 @@
       "discard": "Remove the recording",
       "noRecorder": "This device cannot record here. Check the microphone permission.",
       "schoolTitle": "All home and school messages",
-      "schoolIntro": "Every conversation between parents and staff. Opening one is recorded."
+      "schoolIntro": "Every conversation between parents and staff. Opening one is recorded.",
+      "theirParent": "their parent"
     },
     "notifications": {
       "title": "Notifications",

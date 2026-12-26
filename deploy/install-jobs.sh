@@ -6,6 +6,7 @@
 #   03:45 nightly   privacy retention job
 #   every 15 minutes   family messages: held notifications and approved weekly messages
 #   04:30 on the 1st of each month   restore test of the newest backup
+#   every 5 minutes   watch: is the service answering, is it logging errors (deploy/watch.sh)
 # Logs: the server journal keeps 90 days, as the data retention policy says for security and
 # access logs. The app's containers write to the journal (deploy/compose.yml).
 source "$(dirname "$0")/lib.sh"
@@ -26,12 +27,16 @@ cat > /etc/cron.d/examutor-family-messages <<CRON
 # Rasikh: held notifications and teacher-approved weekly family messages, on the school's send day
 */15 * * * * root flock -n /run/examutor-family-messages.lock $DEPLOY_DIR/family-messages.sh >> /var/log/examutor-family-messages.log 2>&1
 CRON
-chmod 644 /etc/cron.d/examutor-family-messages /etc/cron.d/examutor-backup /etc/cron.d/examutor-retention /etc/cron.d/examutor-restore-test
+cat > /etc/cron.d/examutor-watch <<CRON
+# Rasikh: is the service answering and is it logging errors? Mails the owner when that changes.
+*/5 * * * * root flock -n /run/examutor-watch.lock $DEPLOY_DIR/watch.sh >> /var/log/examutor-watch.log 2>&1
+CRON
+chmod 644 /etc/cron.d/examutor-family-messages /etc/cron.d/examutor-backup /etc/cron.d/examutor-retention /etc/cron.d/examutor-restore-test /etc/cron.d/examutor-watch
 mkdir -p /var/backups/examutor && chmod 700 /var/backups/examutor
 
 # Our own job logs: weekly files, 13 kept (about 90 days).
 cat > /etc/logrotate.d/examutor <<ROTATE
-/var/log/examutor-backup.log /var/log/examutor-retention.log /var/log/examutor-restore-test.log /var/log/examutor-family-messages.log {
+/var/log/examutor-backup.log /var/log/examutor-retention.log /var/log/examutor-restore-test.log /var/log/examutor-family-messages.log /var/log/examutor-watch.log {
   weekly
   rotate 13
   missingok
@@ -57,4 +62,4 @@ if [ -f "$DEPLOY_DIR/.env" ] && ! grep -q '^EXAMUTOR_LOG_DRIVER=' "$DEPLOY_DIR/.
   printf '\n# Where container logs go (set by deploy/install-jobs.sh)\nEXAMUTOR_LOG_DRIVER=%s\n' \
     "$EXAMUTOR_LOG_DRIVER" >> "$DEPLOY_DIR/.env"
 fi
-echo "Jobs installed: family messages every 15 minutes, backup 03:15, retention 03:45, restore test monthly; logs kept 90 days."
+echo "Jobs installed: watch every 5 minutes, family messages every 15 minutes, backup 03:15, retention 03:45, restore test monthly; logs kept 90 days."

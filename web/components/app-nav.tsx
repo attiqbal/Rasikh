@@ -142,13 +142,16 @@ function AccountMenu({ student }: { student: Student | null }) {
   const school = !!schoolMe && (staffSchools(schoolMe).size > 0 || schoolMe.children.length > 0 || schoolMe.memberships.some((m) => m.role === "authority_admin"));
   // Someone who only uses Rasikh through a school has no exam account to manage or packages to buy.
   const examPrep = me.students.length > 0;
+  // The letter and the name on the badge: the exam student's nickname, else the name the school
+  // knows this person by. A school pupil's sign-in is a made-up username, not their name.
+  const known = student?.nickname ?? schoolMe?.name;
   return (
     <details className="group relative [&_summary::-webkit-details-marker]:hidden">
       <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border-2 border-primary ps-1 pe-3 text-sm font-medium">
         <span aria-hidden className="grid size-7 place-items-center rounded-full bg-primary font-display text-xs uppercase text-primary-foreground">
-          {(student?.nickname ?? me.email).slice(0, 1)}
+          {Array.from(known ?? me.email)[0]}
         </span>
-        <span className="max-w-28 truncate">{student?.nickname ?? t("nav.account")}</span>
+        <span className="max-w-28 truncate">{known ?? t("nav.account")}</span>
         <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
       </summary>
       <div className="absolute end-0 top-12 z-40 max-h-[calc(100dvh-5rem)] w-64 overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] bg-[#232323] p-2 ring-2 ring-hairline">

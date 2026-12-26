@@ -25,7 +25,7 @@ export function ThreadList({ threads, leader }: { threads: Thread[]; leader?: bo
             <span className="min-w-0">
               <span dir="auto" className={`block [overflow-wrap:anywhere] ${th.unread ? "font-semibold text-heading" : ""}`}>{th.topic}</span>
               <span className="block text-sm text-muted-foreground [overflow-wrap:anywhere]">
-                {[th.pupil_name, leader ? `${th.parent_label ?? ""}, ${th.staff_label ?? ""}` : th.mine_as === "parent" ? th.staff_label : th.parent_label].filter(Boolean).join(" · ")}
+                {[th.pupil_name, leader ? `${th.parent_label ?? t("b5.threads.parent")}, ${th.staff_label ?? ""}` : th.mine_as === "parent" ? th.staff_label : th.parent_label ?? t("b5.threads.parent")].filter(Boolean).join(" · ")}
               </span>
             </span>
             <span className="flex gap-2 text-sm">
@@ -73,7 +73,7 @@ export function Conversation({ thread, act }: { thread: OpenThread; act: (a: () 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted-foreground [overflow-wrap:anywhere]">
-        {t("b5.threads.between", { child: thread.pupil_name ?? "", staff: thread.staff_label ?? "", parent: thread.parent_label ?? "" })}
+        {t("b5.threads.between", { child: thread.pupil_name ?? "", staff: thread.staff_label ?? "", parent: thread.parent_label ?? t("b5.threads.theirParent") })}
       </p>
       {thread.viewer === "leader" && <p className="rounded-sm border border-border px-3 py-2 text-sm">{t("b5.threads.leaderNote")}</p>}
       {thread.viewer === "parent" && <p className="text-sm text-muted-foreground">{t("b5.threads.replyTime", { n: thread.reply_within_school_days })}</p>}

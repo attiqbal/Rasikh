@@ -31,6 +31,14 @@ STAFF_PASSWORD_SIGN_IN = register(SettingDef(
                 "Microsoft or Google tenant can turn this off so staff use only their school "
                 "account (leavers then lose access when the school disables them)."))
 
+STAFF_SESSION_HOURS = register(SettingDef(
+    key="identity.staff_session_hours", type=int, default=12, minimum=1, maximum=168,
+    setting_class=SettingClass.DISPLAY, levels=_AS, owner="B4",
+    description="How many hours a member of staff stays signed in before Rasikh asks them to "
+                "sign in again. Twelve hours is one working day, so a laptop left open or "
+                "lost does not stay inside pupils' records for weeks. A school may choose "
+                "up to one week."))
+
 # ---- part 2: passkeys, young pupils' picture sign-in, national digital ID -----------------
 
 STAFF_PASSKEYS = register(SettingDef(

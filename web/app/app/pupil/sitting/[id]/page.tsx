@@ -21,6 +21,7 @@ export default function Sitting({ params }: { params: Promise<{ id: string }> })
   const [results, setResults] = useState<Results | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [ended, setEnded] = useState<string | null>(null);
+  const [confirming, setConfirming] = useState(false);
   useTabTitle(view ? t(`rasikh.kind.${camel(view.kind)}`) : null);
 
   const load = useCallback(async () => {
@@ -36,6 +37,7 @@ export default function Sitting({ params }: { params: Promise<{ id: string }> })
 
   async function handIn() {
     setError(null);
+    setConfirming(false);
     try {
       await loopApi.submit(id);
       await load();
@@ -52,6 +54,8 @@ export default function Sitting({ params }: { params: Promise<{ id: string }> })
   const live = practice && view.adaptive === true && open;
   const firstOpen = view.questions.findIndex((q) => !q.answered);
   const shown = live && firstOpen >= 0 ? view.questions.slice(0, firstOpen + 1) : view.questions;
+  const unanswered = view.questions.filter((q) => !q.answered).length;
+  const finished = practice && view.status !== "in_progress";
   return (
     <div className="flex flex-col gap-6">
       <Link href="/app/pupil" className="w-fit text-sm underline">{t("rasikh.pupil.backHome")}</Link>
@@ -63,6 +67,17 @@ export default function Sitting({ params }: { params: Promise<{ id: string }> })
         <ResultsCard results={results} />
       ) : (
         <>
+          {finished && view.summary && (
+            <Card>
+              <h2 className="mb-2 text-xl font-semibold text-heading">{t("rasikh.sitting.finishedTitle")}</h2>
+              <p role="status">
+                {view.summary.answered > 0
+                  ? t("rasikh.sitting.finishedSummary", { right: view.summary.right, answered: view.summary.answered })
+                  : t("rasikh.sitting.finishedNone")}
+              </p>
+            </Card>
+          )}
+          {finished && shown.length > 0 && <h2 className="text-lg font-semibold text-heading">{t("rasikh.sitting.yourAnswers")}</h2>}
           <ol className="flex flex-col gap-4">
             {shown.map((q, i) => (
               <QuestionCard key={q.question_version_id} sitting={id} n={i + 1} q={q} practice={practice}
@@ -70,8 +85,21 @@ export default function Sitting({ params }: { params: Promise<{ id: string }> })
                 onSaved={live ? load : undefined} />
             ))}
           </ol>
-          {open && (
-            <Button onClick={handIn} className="self-start">{practice ? t("rasikh.sitting.finishPractice") : t("rasikh.sitting.handIn")}</Button>
+          {open && !confirming && (
+            <Button onClick={() => setConfirming(true)} className="self-start">{practice ? t("rasikh.sitting.finishPractice") : t("rasikh.sitting.handIn")}</Button>
+          )}
+          {open && confirming && (
+            // One tap used to end it. Now the pupil is asked once, and told what cannot be undone.
+            <div role="group" aria-label={practice ? t("rasikh.sitting.finishPractice") : t("rasikh.sitting.handIn")} className="flex flex-col gap-3">
+              <Note tone="warn">
+                {practice ? t("rasikh.sitting.confirmFinish")
+                  : unanswered > 0 ? t("rasikh.sitting.confirmHandInOpen", { n: unanswered }) : t("rasikh.sitting.confirmHandIn")}
+              </Note>
+              <div className="flex flex-wrap gap-3">
+                <Button variant="accent" onClick={handIn}>{practice ? t("rasikh.sitting.yesFinish") : t("rasikh.sitting.yesHandIn")}</Button>
+                <Button variant="ghost" onClick={() => setConfirming(false)}>{t("rasikh.sitting.keepGoing")}</Button>
+              </div>
+            </div>
           )}
           {!open && practice && <Link href="/app/pupil" className="underline">{t("rasikh.pupil.backHome")}</Link>}
         </>
@@ -153,7 +181,7 @@ function QuestionCard({ sitting, n, q, practice, askConfidence, disabled, onEnde
             );
           })}
         </fieldset>
-        {practice && askConfidence && !saved && (
+        {practice && askConfidence && !saved && !disabled && !q.answered && (
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("rasikh.sitting.howSure")}>
             {["sure", "think", "guess"].map((c) => (
               <button key={c} type="button" aria-pressed={confidence === c} onClick={() => setConfidence(c)}
@@ -173,6 +201,9 @@ function QuestionCard({ sitting, n, q, practice, askConfidence, disabled, onEnde
             {!saved.is_correct && q.answer_type === "numeric_entry" && saved.feedback?.correct_answer && <p>{t("questions.answerIs")} <bdi dir="ltr">{saved.feedback.correct_answer}</bdi></p>}
             {saved.feedback?.explanation && <p className="text-sm text-muted-foreground">{saved.feedback.explanation}</p>}
           </div>
+        )}
+        {practice && !saved && typeof q.is_correct === "boolean" && (
+          <p className="mt-3 font-semibold text-heading">{q.is_correct ? t("rasikh.sitting.right") : t("rasikh.sitting.notYetShort")}</p>
         )}
         {!practice && saved && <p role="status" className="mt-2 text-sm text-muted-foreground">{t("rasikh.sitting.saved")}</p>}
         <ErrorNote message={error} />

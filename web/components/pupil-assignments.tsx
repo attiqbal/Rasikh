@@ -108,6 +108,9 @@ function Task({ task, labels, onChange }: { task: MyAssignment; labels: Labels; 
   const handedIn = task.submission?.status === "submitted" || task.submission?.status === "returned";
   // After feedback the pupil can improve the work and hand it in again: a second round.
   const [again, setAgain] = useState(false);
+  // The answer area (a page to write on, files, hints) opens when the pupil starts. Shown for
+  // every open task at once it made the home page many screens long before the first one.
+  const [working, setWorking] = useState(false);
   const only = task.required_input;
   const inputs = {
     ink: task.response_types.includes("ink") && (!only || only === "ink"),
@@ -158,6 +161,10 @@ function Task({ task, labels, onChange }: { task: MyAssignment; labels: Labels; 
         </>
       ) : !task.accepting ? (
         <p className="text-sm text-muted-foreground">{t("b3.pupil.closed")}</p>
+      ) : !working && !again ? (
+        <Btn className="self-start" onClick={() => setWorking(true)}>
+          {task.submission || visibleStrokes(ink).length > 0 ? t("b3.pupil.carryOn") : t("b3.pupil.begin")}
+        </Btn>
       ) : (
         <>
           {canAnswer && (
@@ -192,6 +199,7 @@ function Task({ task, labels, onChange }: { task: MyAssignment; labels: Labels; 
             <Btn onClick={() => act(async () => { await save(); await b3Api.submit(task.id); setAgain(false); }, t("b3.pupil.submitted"))}>
               {t("b3.pupil.handIn")}
             </Btn>
+            {!again && <button type="button" className="min-h-11 px-2 text-sm underline" onClick={() => setWorking(false)}>{t("b3.pupil.putAway")}</button>}
           </span>
         </>
       )}

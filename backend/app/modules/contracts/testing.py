@@ -166,6 +166,7 @@ class FakeFileStore:
         if len(data) > files.MAX_BYTES:
             raise files.FileError("file too large")
         content_type = files.allowed_type(content_type)
+        files.check_content(content_type, data)
         version = 1
         if replaces is not None:
             version = self.get(replaces, organisation_id=organisation_id).version + 1

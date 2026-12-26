@@ -3,12 +3,17 @@
     createdb rasikh_demo && export EXAMUTOR_DATABASE_URL=postgresql+psycopg://.../rasikh_demo
     uv run alembic upgrade heads
     uv run python -m app.modules.standards.importer --all
-    uv run python -m scripts.seed_demo_school [--out demo.json]
+    uv run python -m scripts.seed_demo_school [--out demo.json] [--names ar]
 
 "Rasikh Demo School" and everyone in it is made up. The pupils stay marked as generated in the
 database, the addresses are example.com, and the questions are simple ones written here, never
 official material. It works through the real API as each person would, with the server's clock set
 to the day each thing happened, so every rule applies. It refuses to run outside development.
+
+The school has six classes from KG to Grade 11, so every stage has a screen to show: KG2 and
+Grade 2 (large type, letter practice, picture sign-in), two Grade 5 classes with a term of
+checks, practice, homework and family messages, Grade 8, and Grade 11 (tracks and pathways).
+`--names ar` writes the invented names in Arabic script, for a demo given in Arabic.
 """
 
 import argparse
@@ -39,14 +44,46 @@ PASSWORD = "correct horse battery staple 42"  # noqa: S105 (throwaway demo datab
 YEAR = "2026-2027"
 DOHA = timedelta(hours=3)
 NAMES = {"admin": "Ms Reem H", "leader": "Dr Salem A", "maths": "Mr Yousef K",
-         "arabic": "Ms Huda M", "english": "Ms Clare B", "welfare": "Ms Aisha T"}
+         "arabic": "Ms Huda M", "english": "Ms Clare B", "welfare": "Ms Aisha T",
+         "early": "Ms Fatima N", "primary": "Ms Mariam R", "senior": "Mr Ahmed S",
+         "senior2": "Ms Noor J"}
+NAMES_AR = {"admin": "أ. ريم ح", "leader": "د. سالم ع", "maths": "أ. يوسف ك",
+            "arabic": "أ. هدى م", "english": "أ. كلير ب", "welfare": "أ. عائشة ت",
+            "early": "أ. فاطمة ن", "primary": "أ. مريم ر", "senior": "أ. أحمد س",
+            "senior2": "أ. نور ج"}
 GIRLS = ["Noora", "Maryam", "Aisha", "Hessa", "Fatima", "Sara", "Lina", "Dana", "Reem", "Shaikha",
          "Amna", "Jawaher", "Layla", "Moza", "Haya", "Yasmin", "Lulwa", "Salma"]
 BOYS = ["Hamad", "Khalid", "Omar", "Yousef", "Abdulla", "Jassim", "Ali", "Saad", "Nasser", "Rashid",
         "Faisal", "Ibrahim", "Tariq", "Zaid", "Majid", "Karim", "Bilal", "Adam"]
 LETTERS = "ABDFHJKMNRSTZ"
+GIRLS_AR = ["نورة", "مريم", "عائشة", "حصة", "فاطمة", "سارة", "لينا", "دانة", "ريم", "شيخة",
+            "آمنة", "جواهر", "ليلى", "موزة", "هيا", "ياسمين", "لولوة", "سلمى"]
+BOYS_AR = ["حمد", "خالد", "عمر", "يوسف", "عبدالله", "جاسم", "علي", "سعد", "ناصر", "راشد",
+           "فيصل", "إبراهيم", "طارق", "زيد", "ماجد", "كريم", "بلال", "آدم"]
+LETTERS_AR = "أبتجحخدرسشصعفقكلمنهـ"[:19]
 STAFF = {"root": None, "admin": "school_admin", "leader": "school_leader",
-         "maths": "teacher", "arabic": "teacher", "english": "teacher", "welfare": "welfare_team"}
+         "maths": "teacher", "arabic": "teacher", "english": "teacher", "welfare": "welfare_team",
+         "early": "teacher", "primary": "teacher", "senior": "teacher", "senior2": "teacher"}
+# Each class: grade (0 is KG), pupils, and who teaches what for how many lessons a week. The
+# first teacher named takes the register.
+CLASSES: dict[str, tuple[int, int, list[tuple[str, str, int]]]] = {
+    "KG2": (0, 12, [("arabic", "early", 6), ("maths", "early", 5), ("english", "early", 5),
+                    ("islamic", "early", 3)]),
+    "2A": (2, 14, [("arabic", "primary", 7), ("maths", "primary", 5), ("english", "primary", 5),
+                   ("islamic", "primary", 3), ("science", "primary", 3)]),
+    "5A": (5, 20, [("maths", "maths", 5), ("arabic", "arabic", 6), ("islamic", "arabic", 4),
+                   ("science", "maths", 4), ("english", "english", 6),
+                   ("computing", "english", 2)]),
+    "5B": (5, 18, [("maths", "maths", 5), ("arabic", "arabic", 6), ("islamic", "arabic", 4),
+                   ("science", "maths", 4), ("english", "english", 6),
+                   ("computing", "english", 2)]),
+    "8A": (8, 16, [("maths", "maths", 5), ("arabic", "arabic", 6), ("islamic", "arabic", 4),
+                   ("science", "maths", 4), ("english", "english", 6),
+                   ("computing", "english", 2)]),
+    "11A": (11, 12, [("maths", "senior", 6), ("science", "senior", 7), ("arabic", "senior2", 5),
+                     ("english", "senior2", 5), ("islamic", "senior2", 2),
+                     ("computing", "senior2", 2)]),
+}
 
 
 class Clock:
@@ -156,8 +193,10 @@ ARABIC = {  # adad and taraduf, the plural of a word, and words from one root
 
 
 class Demo:
-    def __init__(self, seed: int) -> None:
+    def __init__(self, seed: int, names: str = "en") -> None:
         self.rng = random.Random(seed)  # noqa: S311 (made-up marks, not secrets)
+        self.arabic_names = names == "ar"
+        self.names = NAMES_AR if self.arabic_names else NAMES
         self.today = (datetime.now(UTC) + DOHA).date()
         self.out: dict[str, Any] = {"password": PASSWORD, "staff": {}, "classes": {}}
         self.engine = make_engine()
@@ -204,23 +243,23 @@ class Demo:
         org = root("POST", "/schools/admin/organisations", {
             "name": "Rasikh Demo School", "name_ar": "مدرسة راسخ التجريبية", "nation_id": nation,
             "curriculum_type": "national", "controller_name": "Rasikh Demo School"})["id"]
-        root("PUT", f"/schools/orgs/{org}/staff", {"email": mail["admin"], "name": NAMES["admin"],
-                                                   "role": "school_admin"})
+        root("PUT", f"/schools/orgs/{org}/staff", {
+            "email": mail["admin"], "name": self.names["admin"], "role": "school_admin"})
         self.out |= {"nation": nation, "org": org}
         self.org = org
         admin = self.admin = self.person("admin")
         for who, role in STAFF.items():
             if role and who != "admin":
                 admin("PUT", f"/schools/orgs/{org}/staff", {
-                    "email": mail[who], "role": role, "name": NAMES[who]})
+                    "email": mail[who], "role": role, "name": self.names[who]})
         admin("PUT", f"/schools/calendars/school/{org}/{YEAR}", {
             "structure": "two_semesters", "terms": [
                 {"name": "Semester 1", "name_ar": "الفصل الأول", "starts_on": "2026-08-30",
                  "ends_on": "2027-01-21"},
                 {"name": "Semester 2", "name_ar": "الفصل الثاني", "starts_on": "2027-01-31",
                  "ends_on": "2027-06-17"}]})
-        for name, grade, size in (("5A", 5, 20), ("5B", 5, 18), ("8A", 8, 16)):
-            self.add_class(name, grade, size)
+        for name, (grade, size, taught) in CLASSES.items():
+            self.add_class(name, grade, size, list(dict.fromkeys(who for _, who, _ in taught)))
         first, second = self.out["classes"]["5A"]["pupils"], self.out["classes"]["8A"]["pupils"]
         for email, pupil in (("parent", first[0]), ("parent", second[0]), ("parent2", first[1])):
             admin("PUT", f"/schools/orgs/{org}/parent-links", {
@@ -228,25 +267,30 @@ class Demo:
         self.maths, self.arabic = self.person("maths"), self.person("arabic")
         self.leader, self.parent = self.person("leader"), self.person("parent")
         self.authority = self.person("authority")
+        self.teachers = {"maths": self.maths, "arabic": self.arabic} | {
+            who: self.person(who) for who in ("english", "early", "primary", "senior", "senior2")}
 
-    def add_class(self, name: str, grade: int, size: int) -> None:
+    def add_class(self, name: str, grade: int, size: int, teachers: list[str]) -> None:
         cls = self.admin("POST", f"/schools/orgs/{self.org}/classes", {
             "name": name, "grade": grade, "academic_year": YEAR})["id"]
-        for who in ("maths", "arabic", "english"):
+        for who in teachers:
             self.admin("PUT", f"/schools/classes/{cls}/teachers", {
                 "email": self.out["staff"][who]})
         signs = self.admin("POST", f"/schools/classes/{cls}/generated-pupils",
                            {"count": size})["sign_ins"]
-        firsts = self.rng.sample(GIRLS, size - size // 2) + self.rng.sample(BOYS, size // 2)
+        girls, boys, letters = ((GIRLS_AR, BOYS_AR, LETTERS_AR) if self.arabic_names
+                                else (GIRLS, BOYS, LETTERS))
+        firsts = self.rng.sample(girls, size - size // 2) + self.rng.sample(boys, size // 2)
         self.rng.shuffle(firsts)
         with sessionmaker(self.engine)() as db:  # first names only; the rows stay "generated"
             for s, first in zip(signs, firsts, strict=True):
                 row = db.get(Pupil, uuid.UUID(s["pupil_id"]))
                 if row is None:
                     raise SystemExit("a pupil is missing")
-                row.display_name = s["name"] = f"{first} {self.rng.choice(LETTERS)}"
+                row.display_name = s["name"] = f"{first} {self.rng.choice(letters)}"
             db.commit()
-        self.out["classes"][name] = {"id": cls, "pupils": signs}
+        self.out["classes"][name] = {"id": cls, "grade": grade, "teacher": teachers[0],
+                                     "pupils": signs}
 
     # ---- the week --------------------------------------------------------------------------
 
@@ -259,10 +303,8 @@ class Demo:
         self.admin("PUT", f"{t}/schools/{self.org}/periods?year={YEAR}", {"periods": [
             {"weekday": d, "seq": i + 1, "label": f"P{i + 1}", "starts_at": a, "ends_at": b}
             for d in (7, 1, 2, 3, 4) for i, (a, b) in enumerate(zip(starts, ends, strict=True))]})
-        for c in self.out["classes"].values():
-            for code, who, n in (("arabic", "arabic", 6), ("islamic", "arabic", 4),
-                                 ("maths", "maths", 5), ("science", "maths", 4),
-                                 ("english", "english", 6), ("computing", "english", 2)):
+        for name, c in self.out["classes"].items():
+            for code, who, n in CLASSES[name][2]:
                 self.admin("POST", f"{t}/classes/{c['id']}/allocations", {
                     "subject_id": subjects[code], "teacher_email": mail[who],
                     "periods_per_week": n})
@@ -283,7 +325,8 @@ class Demo:
                                   "status": "excused" if away else
                                   "late" if roll > 0.96 else "present",
                                   **({"reason": "illness"} if away else {})})
-                self.maths("PUT", f"/attendance/classes/{c['id']}/days/{d}", {"marks": marks})
+                self.teachers[c["teacher"]]("PUT", f"/attendance/classes/{c['id']}/days/{d}",
+                                            {"marks": marks})
 
     # ---- learning ----------------------------------------------------------------------------
 
@@ -343,8 +386,8 @@ class Demo:
         """A starting check in September, practice, and a check in December: the class has moved."""
         ids = [self.std[c] for c in MATHS]
         checks = f"/questions/nation/{self.out['nation']}/checks"
-        self.pupils = {n: [Person(pupil=p) for p in c["pupils"]]
-                       for n, c in self.out["classes"].items() if n != "8A"}
+        self.pupils = {n: [Person(pupil=p) for p in self.out["classes"][n]["pupils"]]
+                       for n in ("5A", "5B")}
         able = {n: [min(0.93, max(0.2, self.rng.gauss(0.5, 0.17))) for _ in ps]
                 for n, ps in self.pupils.items()}
         for kind, first, gain in (("diagnostic", date(2026, 9, 8), 0.0),
@@ -504,6 +547,68 @@ class Demo:
             "actions": "Ten minutes with fraction strips before the lesson, three days a week.",
             "review_on": (self.today + timedelta(days=30)).isoformat()})
 
+    def protection(self) -> None:
+        """The school names its student protection officer and a deputy, and records this
+        year's dates, as the ministry's policy asks. No telephone number: every one would be
+        invented, and a made-up number on a help page is worse than none."""
+        ids = {}
+        with sessionmaker(self.engine)() as db:
+            for who in ("welfare", "leader"):
+                ids[who] = str(db.scalar(select(User.id).where(
+                    User.email == self.out["staff"][who])))
+        self.admin("PUT", f"/schools/orgs/{self.org}/staff", {
+            "email": self.out["staff"]["leader"], "role": "welfare_team",
+            "name": self.names["leader"]})
+        Clock.now = at(date(2026, 9, 2), 9)
+        for who, kind, covers in (("welfare", "officer", "KG to Grade 12"),
+                                  ("leader", "deputy", "When the officer is away")):
+            self.admin("POST", f"/safeguarding/orgs/{self.org}/officers", {
+                "person_id": ids[who], "kind": kind, "name": self.names[who], "covers": covers,
+                "trained_on": "2026-08-27", "ministry_told_on": "2026-09-01"})
+        Clock.now = at(self.day(3), 9)
+        self.leader("PUT", f"/safeguarding/orgs/{self.org}/protection-years/{YEAR}", {
+            "shared_with_staff_on": "2026-08-27", "shared_with_families_on": "2026-09-06",
+            "pupils_taught_on": "2026-09-14", "staff_trained_on": "2026-08-27",
+            "staff_trained": len(STAFF) - 1, "backgrounds_checked_on": "2026-08-20",
+            "policy_reviewed_on": "2026-08-18"})
+
+    def other_stages(self) -> None:
+        """Something to open in Grade 8 and Grade 11, so those pupils' pages are not bare."""
+        d = self.day(1)
+        Clock.now = at(d, 12, 30)
+        for name, who, title, ask in (
+                ("8A", "english", "A place I know well",
+                 "Write one paragraph about a place you know well. Use three describing words "
+                 "and one comparison."),
+                ("11A", "senior", "Revision plan for the mock exams",
+                 "List the three topics you find hardest in maths and say what you will do "
+                 "about each one this week.")):
+            cls, teacher = self.out["classes"][name]["id"], self.teachers[who]
+            prefix = "EN." if who == "english" else "MA."
+            standard = next(x["id"] for x in teacher(
+                "GET", f"/assignments/classes/{cls}/standards") if x["code"].startswith(prefix))
+            a = teacher("POST", f"/assignments/classes/{cls}", {
+                "kind": "homework", "title": title, "instructions": ask,
+                "standard_ids": [standard],
+                "opens_at": at(d, 13).isoformat(),
+                "due_at": at(self.today + timedelta(days=3), 18).isoformat(),
+                "estimated_minutes": 25, "max_points": 10, "response_types": ["text"]})
+            teacher("POST", f"/assignments/{a['id']}/publish")
+        # Grade 11: the track each family chose at enrolment, and a few pupils' own interests.
+        seniors = self.out["classes"]["11A"]
+        Clock.now = at(date(2026, 9, 6), 10)
+        for i, p in enumerate(seniors["pupils"]):
+            self.teachers["senior"](
+                "PUT", f"/readiness/classes/{seniors['id']}/pupils/{p['pupil_id']}/track",
+                {"track": ("scientific", "technological", "humanities")[i % 3],
+                 "reason": "The family's choice at enrolment"})
+        some = [x["id"] for x in self.admin("GET", "/readiness/pathways").get("pathways", [])]
+        Clock.now = at(self.day(4), 17)
+        for i, p in enumerate(seniors["pupils"][:5]):
+            if some:
+                Person(pupil=p)("PUT", f"/readiness/classes/{seniors['id']}/mine/interests",
+                                {"pathway_ids": [some[(i + k) % len(some)] for k in range(2)]})
+
     def results(self) -> None:
         Clock.now = at(self.day(1), 14)
         for preview in (True,):
@@ -524,7 +629,7 @@ class Demo:
     def run(self) -> dict[str, Any]:
         for step in (self.accounts, self.school, self.timetable, self.registers, self.questions,
                      self.checks, self.homework, self.lessons, self.families, self.care,
-                     self.results):
+                     self.protection, self.other_stages, self.results):
             step()
             print(f"done: {step.__name__}", flush=True)
         return self.out
@@ -536,6 +641,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--out", default="var/demo-school.json")
+    parser.add_argument("--names", choices=("en", "ar"), default="en",
+                        help="write the invented names in Latin letters (en) or Arabic (ar)")
     args = parser.parse_args()
     for dep in (loop_clock, library_clock):
         app.dependency_overrides[dep] = lambda: lambda: Clock.now
@@ -544,7 +651,7 @@ def main() -> None:
     # sign in without setting up an authenticator for invented people.
     demo_settings = get_settings().model_copy(update={"staff_mfa_enforced": False})
     app.dependency_overrides[get_settings] = lambda: demo_settings
-    out = Demo(args.seed).run()
+    out = Demo(args.seed, args.names).run()
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     # The national and regional view is empty without figures. Add the synthetic ones (fictional

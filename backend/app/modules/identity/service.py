@@ -4,6 +4,7 @@ profiles and consent. Everything that decides who someone is, or who may see wha
 """
 
 import logging
+import math
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -118,6 +119,13 @@ class IssuedSession:
     csrf: str
     expires_at: datetime
     user: User
+
+
+def cookie_seconds(issued: IssuedSession, settings: Settings) -> int:
+    """How long the browser keeps the session cookie: never longer than the session itself lasts
+    on the server (a shared classroom device and staff have shorter sessions)."""
+    seconds = math.ceil((issued.expires_at - now()).total_seconds())
+    return max(60, min(seconds, settings.session_ttl_days * 86400))
 
 
 class IdentityService:
@@ -241,17 +249,19 @@ class IdentityService:
         self.db.flush()
         return IssuedSession(token, csrf, expires, user)
 
-    def start_session(self, user: User, *, shared_device: bool = False) -> IssuedSession:
+    def start_session(self, user: User, *, shared_device: bool = False,
+                      lifetime: timedelta | None = None) -> IssuedSession:
         """A session for a user another module has authenticated (a school pupil signing in with
         a school-issued username and secret: schools.service). The caller checks credentials.
         `shared_device` is a sign-in on a classroom device the class shares: it ends after one
-        school day (settings.shared_device_session_hours) instead of the usual weeks."""
+        school day (settings.shared_device_session_hours) instead of the usual weeks.
+        `lifetime` is a shorter life the caller has worked out (staff: sso_service)."""
         if user.status != "active":
             raise AuthError
         if shared_device:
             return self._new_session(
                 user, timedelta(hours=self.settings.shared_device_session_hours))
-        return self._new_session(user)
+        return self._new_session(user, lifetime)
 
     def resolve_session(self, token: str) -> tuple[User, AuthSession]:
         sess = self.db.scalar(

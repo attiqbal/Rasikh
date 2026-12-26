@@ -136,6 +136,19 @@ def test_practice_over_http_gives_hints_and_feedback(world: World,  # noqa: F811
                        json={"answer": "B", "revision": 1, "confidence": "think"}).json()
     assert saved["is_correct"] is False and saved["feedback"]["correct_answer"] == "A"
 
+    # Audit of 26 Dec 2026: finishing early showed every unasked question and no word on how
+    # it went. While practice is open the view says nothing about right or wrong; once the
+    # pupil finishes it shows only what they answered, each marked, and a count.
+    during = client.get(f"{API}/sittings/{sid}", headers=p).json()
+    assert "summary" not in during and all("is_correct" not in x for x in during["questions"])
+    assert len(during["questions"]) > 1, "more questions were waiting"
+    assert client.post(f"{API}/sittings/{sid}/submit", headers=_idem(p)).status_code == 200
+    after = client.get(f"{API}/sittings/{sid}", headers=p).json()
+    assert after["status"] == "submitted"
+    assert after["summary"] == {"answered": 1, "right": 0}
+    assert [x["question_version_id"] for x in after["questions"]] == [qid]
+    assert after["questions"][0]["is_correct"] is False and after["questions"][0]["answer"] == "B"
+
 
 def _class(w: World) -> uuid.UUID:
     from tests import test_learning_loop_service as t

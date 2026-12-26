@@ -221,7 +221,7 @@ class Passkeys:
         mc.used_at = now()
         # Recovery codes too: a lost phone must not lock a teacher out on a school morning.
         codes = self.staff._new_recovery_codes(user.id)
-        return Confirmed(codes, self.staff.identity.start_session(user))
+        return Confirmed(codes, self.staff.start(user))
 
     # ---- sign in with a passkey ---------------------------------------------------------
     def _request_options(self, purpose: str, user: User | None,
@@ -272,7 +272,7 @@ class Passkeys:
         row = self._open(token, "sign_in")
         user = self._check(row, credential)
         audit.record(self.db, user.id, "passkey_sign_in", "user", str(user.id), None)
-        return self.staff.identity.start_session(user)
+        return self.staff.start(user)
 
     # At the second step: a passkey instead of the six-digit code.
     def start_verify(self, challenge_token: str) -> Ceremony:
@@ -293,7 +293,7 @@ class Passkeys:
             self.staff._failed(mc)
             raise
         mc.used_at = now()
-        return self.staff.identity.start_session(user)
+        return self.staff.start(user)
 
     # ---- manage -----------------------------------------------------------------------------
     def listing(self, user: User) -> list[dict[str, Any]]:

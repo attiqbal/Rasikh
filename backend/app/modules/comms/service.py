@@ -615,10 +615,15 @@ class CommsService:
     def _named(self, t: Thread) -> dict[str, Any]:
         """A thread with the names both sides already know: the child's, and who is writing."""
         labels = self.directory.staff_labels([t.staff_id, t.parent_id])
+        # A parent is known to the school by a sign-in email, which is not a name and is not
+        # shown around: the screen says "their parent". (A parent who is also staff of the
+        # school has the name the school gave them.)
+        parent = labels.get(t.parent_id)
         return {**thread_json(t),
                 "pupil_name": self.directory.pupil_names(t.organisation_id,
                                                          [t.pupil_id]).get(t.pupil_id),
-                "staff_label": labels.get(t.staff_id), "parent_label": labels.get(t.parent_id)}
+                "staff_label": labels.get(t.staff_id),
+                "parent_label": parent if parent and "@" not in parent else None}
 
     def school_threads(self, actor_id: UUID, organisation_id: UUID) -> list[dict[str, Any]]:
         """For leaders' oversight: every thread of the school, without message text."""

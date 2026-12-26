@@ -61,6 +61,53 @@ def allowed_type(content_type: str) -> str:
     return ctype
 
 
+_ZIP = (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")
+_OLD_OFFICE = (b"\xd0\xcf\x11\xe0",)
+_OOXML = "application/vnd.openxmlformats-officedocument."
+# How a file of each kind begins. The name and the declared type are whatever the sender says;
+# the first bytes are what the file is.
+_STARTS: dict[str, tuple[bytes, ...]] = {
+    "application/pdf": (b"%PDF",),
+    "image/png": (b"\x89PNG",),
+    "image/jpeg": (b"\xff\xd8",),
+    "image/gif": (b"GIF8",),
+    "application/zip": _ZIP,
+    _OOXML + "wordprocessingml.document": _ZIP,
+    _OOXML + "spreadsheetml.sheet": _ZIP,
+    _OOXML + "presentationml.presentation": _ZIP,
+    "application/msword": _OLD_OFFICE,
+    "application/vnd.ms-excel": _OLD_OFFICE,
+    "application/vnd.ms-powerpoint": _OLD_OFFICE,
+}
+# Sound and video come in too many honest shapes to list (each browser records its own), so
+# for those only the beginnings that are plainly something else are refused: a program, a web
+# page, a document, an archive.
+_NOT_MEDIA = (b"MZ", b"\x7fELF", b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"\xca\xfe\xba\xbe",
+              b"#!", b"<", b"%PDF", b"PK\x03\x04")
+MISMATCH = "this file is not the kind it says it is"
+
+
+def check_content(ctype: str, data: bytes) -> None:
+    """Refuse a file whose first bytes disagree with the type it claims (`FileError`): a
+    program or a web page renamed to look like a picture, a worksheet or a voice note. Every
+    store runs this after `allowed_type`. Text, tables and Rasikh's own formats have no fixed
+    beginning and are not checked here; they are never served as a page (see ALLOWED_TYPES)."""
+    head = data[:16]
+    starts = _STARTS.get(ctype)
+    if starts is not None:
+        ok = head.startswith(starts)
+    elif ctype == "image/webp":
+        ok = head[:4] == b"RIFF" and head[8:12] == b"WEBP"
+    elif ctype == "image/heic":
+        ok = head[4:8] == b"ftyp"
+    elif ctype.startswith(("audio/", "video/")):
+        ok = not data[:64].lstrip().startswith(_NOT_MEDIA)
+    else:
+        ok = True
+    if not ok:
+        raise FileError(MISMATCH)
+
+
 class FileScope(StrEnum):
     """Who the owning module may show the file to. A hint for that module's checks and for the
     retention job, not a permission in itself."""

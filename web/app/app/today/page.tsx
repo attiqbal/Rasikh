@@ -16,6 +16,7 @@ import { LinkTiles, type Tile } from "@/components/link-tiles";
 import { Kbd, Surface } from "@/components/ui/primitives";
 import { usePreferences } from "@/components/ui/preferences";
 import { InkCanvas, useInkDraft } from "@/components/ui/ink-canvas";
+import { gradeName } from "@/lib/grade";
 
 const INPUT_ICONS = { ink: PenLine, keyboard: Keyboard, voice: Mic, photo: Camera } as const;
 
@@ -91,7 +92,7 @@ export default function TodayPage() {
                   <Surface level={1} className="flex items-center justify-between gap-3 p-5">
                     <span>
                       <span className="block text-xl font-semibold text-heading">{c.display_name}</span>
-                      <span className="text-sm text-muted-foreground">{t("school.gradeShort", { grade: c.grade })}</span>
+                      <span className="text-sm text-muted-foreground">{gradeName(t, c.grade)}</span>
                     </span>
                     <ArrowRight aria-hidden className="size-5 text-primary" />
                   </Surface>
@@ -171,7 +172,7 @@ function WaysIn({ me }: { me: SchoolsMe }) {
         <section aria-labelledby="today-classes" className="flex flex-col gap-3">
           <h2 id="today-classes" className="text-xl font-semibold text-heading">{t(leads.length > 0 ? "today.allClasses" : "today.yourClasses")}</h2>
           <LinkTiles label={t("today.yourClasses")} tiles={classes.slice(0, 9).map((c) => ({
-            href: `/app/school/class/${c.id}`, label: c.name, icon: Users, note: t("school.gradeShort", { grade: c.grade }),
+            href: `/app/school/class/${c.id}`, label: c.name, icon: Users, note: gradeName(t, c.grade),
           }))} />
         </section>
       )}

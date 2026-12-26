@@ -101,6 +101,8 @@ def my_memberships(who: Me, svc: Svc) -> dict[str, Any]:
         {"role": m.role.value, "organisation_id": str(m.organisation_id),
          "scope_level": m.scope_level.name.lower(), "scope_id": str(m.scope_id)}
         for m in actor.memberships]}
+    if (name := svc.own_name(who.user.id)) is not None:
+        out["name"] = name  # for the account badge: never the sign-in email or username
     pupil = svc.pupil_of(who.user.id)
     if pupil is not None:
         out["pupil"] = {"id": str(pupil.id), "display_name": pupil.display_name,
@@ -347,7 +349,7 @@ def class_detail(class_id: UUID, who: Me, svc: Svc) -> dict[str, Any]:
         "id": str(klass.id), "organisation_id": str(klass.organisation_id), "name": klass.name,
         "grade": klass.grade, "academic_year": klass.academic_year,
         "can_manage": actor.manages_school(klass.organisation_id),
-        "teachers": [{"membership_id": str(i), "email": e} for i, e in teachers],
+        "teachers": [{"membership_id": str(i), "email": e, "name": n} for i, e, n in teachers],
         "pupils": [{"id": str(p.id), "display_name": p.display_name, "username": p.username,
                     "generated": p.generated, "consent_status": p.consent_status}
                    for p in pupils],

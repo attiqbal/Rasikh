@@ -174,6 +174,9 @@ class Settings(BaseSettings):
     files_allowed_regions: list[str] = ["me-central1"]
     files_access_key: str = ""  # secret: set only through the environment, never committed
     files_secret_key: str = ""  # secret: set only through the environment, never committed
+    # Virus check for uploads: "host:port" of a ClamAV daemon on the server's own network
+    # (app/modules/files/scan.py). Empty: uploads are checked for type only.
+    files_scan_clamd: str = ""
     # Signs download links. Left empty, a key is derived from files_secret_key.
     files_url_signing_key: str = ""  # secret: set only through the environment
     # ---- B0 (Rasikh 2031) files: end ----

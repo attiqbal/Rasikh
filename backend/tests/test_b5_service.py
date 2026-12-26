@@ -391,7 +391,7 @@ def test_portfolio_consent_access_review_and_erasure(
     # Media need a parent's recorded consent first.
     with pytest.raises(ps.Refused):
         port.upload(w.teacher, base.CLASS, child, kind="photo", filename="model.jpg",
-                    content_type="image/jpeg", data=b"jpeg")
+                    content_type="image/jpeg", data=b"\xff\xd8\xffjpeg")
     note = port.add_item(w.teacher, base.CLASS, child, kind="note", file_id=None,
                          caption="Built a strong bridge from straws", caption_language="en",
                          standard_ids=[w.standards[0]], share_with_family=True,
@@ -410,7 +410,7 @@ def test_portfolio_consent_access_review_and_erasure(
     with pytest.raises(ps.NotFound):
         port.set_media_consent(w.parent, other, True, NOW)  # not their child
     f = port.upload(w.teacher, base.CLASS, child, kind="photo", filename="model.jpg",
-                    content_type="image/jpeg", data=b"jpeg")
+                    content_type="image/jpeg", data=b"\xff\xd8\xffjpeg")
     photo = port.add_item(w.teacher, base.CLASS, child, kind="photo", file_id=f.id,
                           caption="الجسر", caption_language="ar", standard_ids=[],
                           share_with_family=True, client_key="i2", now=NOW)

@@ -2,11 +2,15 @@ import logging
 from collections.abc import Awaitable, Callable
 from typing import Any
 
-from fastapi import FastAPI, Request, Response
+import redis
+from fastapi import Depends, FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from psycopg.errors import UniqueViolation
+from sqlalchemy import text
+from sqlalchemy.engine import Engine
 from sqlalchemy.exc import IntegrityError
 
+from app.api.deps import get_engine
 from app.api.privacy import router as privacy_router
 from app.api.tutor import router as tutor_router
 from app.config import get_settings
@@ -263,3 +267,42 @@ app.include_router(ai_lab_router)
 def health() -> dict[str, str]:
     """Liveness probe. Contains no secrets or environment values."""
     return {"status": "ok", "env": get_settings().env}
+
+
+@app.get("/api/v1/health/ready")
+def ready(engine: Engine = Depends(get_engine)) -> JSONResponse:  # noqa: B008
+    """Readiness probe for the uptime monitor (docs/operations/DEPLOYMENT.md): can the API
+    reach its database, and the rate-limit store when one is in use? Answers 503 when it
+    cannot, so a server that is up but cannot serve a lesson still raises the alarm. Says which
+    part failed and nothing else: no addresses, names or error text."""
+    parts = {"database": _reaches_database(engine), "rate_limits": _reaches_rate_limits()}
+    ok = all(parts.values())
+    body = {"status": "ok" if ok else "unavailable",
+            **{name: "ok" if up else "unavailable" for name, up in parts.items()}}
+    return JSONResponse(body, status_code=200 if ok else 503)
+
+
+def _reaches_database(engine: Engine) -> bool:
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("select 1"))
+        return True
+    except Exception:
+        log.warning("readiness: the database did not answer")
+        return False
+
+
+def _reaches_rate_limits() -> bool:
+    settings = get_settings()
+    if settings.rate_limit_backend != "redis":
+        return True
+    try:
+        client = redis.Redis.from_url(settings.redis_url, socket_timeout=2,
+                                      socket_connect_timeout=2)
+        try:
+            return bool(client.ping())
+        finally:
+            client.close()
+    except Exception:
+        log.warning("readiness: the rate-limit store did not answer")
+        return False

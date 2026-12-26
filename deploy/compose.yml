@@ -119,7 +119,25 @@ services:
       interval: 5s
       retries: 20
 
+  # Optional virus check for uploads (backend/app/modules/files/scan.py). Starts only with the
+  # "scan" profile: COMPOSE_PROFILES=scan and EXAMUTOR_FILES_SCAN_CLAMD=clamav:3310 in
+  # deploy/.env. No published port: only the API reaches it, on the private network. Its only
+  # traffic out is fetching virus signatures (first start takes a few minutes).
+  clamav:
+    image: clamav/clamav:1.5
+    profiles: ["scan"]
+    restart: unless-stopped
+    logging: *logging
+    <<: *hardening
+    # Like Postgres, it starts as root to fix file ownership, then drops to its own user.
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    mem_limit: 3g
+    volumes:
+      - clamav_db:/var/lib/clamav
+
 volumes:
+  clamav_db:
   pgdata:
   caddy_data:
   caddy_config:

@@ -231,14 +231,29 @@ deploys need Atif's explicit approval (CLAUDE.md).
 
 Nothing in the stack pages anyone by itself; set these up once (no credentials belong in the repo).
 
-- **Uptime:** add an external monitor (UptimeRobot, Better Stack or similar, free tiers are enough)
-  on `https://<domain>/api/v1/health` every minute, expecting HTTP 200 and the text `"status":"ok"`,
-  with email or phone alerts to the owner. Add a second one on `https://<domain>/` for the web app.
+- **Uptime, from outside:** add an external monitor (UptimeRobot, Better Stack or similar, free
+  tiers are enough) on `https://<domain>/api/v1/health/ready` every minute, expecting HTTP 200 and
+  the text `"status":"ok"`, with email or phone alerts to the owner. That address answers 503 when
+  the API is up but cannot reach its database or its rate-limit store, so it catches a server that
+  is running and serving nothing. (`/api/v1/health` only says the API process is alive.) Add a
+  second monitor on `https://<domain>/` for the web app.
+- **Uptime and errors, from the server:** `deploy/watch.sh` runs every 5 minutes
+  (`deploy/install-jobs.sh` installs it). It asks the same readiness check and the web app, counts
+  unhandled errors in the API log, and mails `EXAMUTOR_ALERT_EMAIL` when the service stops
+  answering, when it is back, and at most hourly while errors keep coming. Set
+  `EXAMUTOR_WATCH_PING_URL` to a dead-man's-switch address so that silence from the server is
+  noticed too. It reads and sends nothing about a person.
 - **Payments:** in the Stripe dashboard turn on webhook failure emails (Developers, Webhooks, the
   endpoint, alerts). A failing webhook means paid customers are not unlocked.
 - **Backups:** a dead-man's-switch check (healthchecks.io style) per job; see
   `docs/operations/BACKUP_RESTORE.md`.
-- **Errors:** `docker compose -f deploy/compose.yml logs --tail 200 api | grep -i -E 'error|traceback'`
-  after a deploy; an error tracker is a later step and must scrub personal data before sending.
+- **Errors:** the watch job above mails a count; read the errors themselves with
+  `docker compose -f deploy/compose.yml logs --since 15m api | grep -i -E -A 20 'traceback'`.
+  A hosted error tracker is a later step and must scrub personal data before sending anything
+  off the server.
+- **Virus check for uploads:** off by default. Every upload is always checked to be the kind of
+  file it claims; to scan for viruses as well set `COMPOSE_PROFILES=scan` and
+  `EXAMUTOR_FILES_SCAN_CLAMD=clamav:3310` in `deploy/.env` (see `deploy/env.example`) and deploy.
+  The scanner (ClamAV) needs about 2 GB of memory.
 - The API's interactive docs (`/api/v1/docs`, `/api/v1/openapi.json`) exist only when
   `EXAMUTOR_ENV=development`.
