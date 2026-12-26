@@ -23,7 +23,7 @@ jobs:
     env:
       EXAMUTOR_TEST_DATABASE_URL: postgresql+psycopg://examutor:examutor@localhost:5432/postgres
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
       - run: uv run ruff check .
@@ -39,7 +39,7 @@ jobs:
     # The compose file must parse and the shell scripts must be valid bash.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: |
           touch deploy/.env
           POSTGRES_PASSWORD=x EXAMUTOR_DOMAIN=ci.example ACME_EMAIL=ci@example.com \
@@ -50,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: web } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
       - run: npm ci
@@ -87,7 +87,7 @@ jobs:
       # backend suite does in conftest); staff MFA has its own tests in test_b4_*.py.
       EXAMUTOR_STAFF_MFA_ENFORCED: "false"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v5
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
@@ -131,7 +131,7 @@ jobs:
   secrets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - uses: gitleaks/gitleaks-action@v2
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
